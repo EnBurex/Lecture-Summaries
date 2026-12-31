@@ -1,0 +1,421 @@
+[00:00:00]
+[Lecturer]: So, yesterday we have derived the conditions of Legendre transformations and the properties of the generalized thermodynamical potentials, and what we are going to do today—probably maybe the last part of thermodynamics, I'm not sure that we'll finish today, maybe we'll somehow do it also next week—and we are going to talk about stability criteria. Stability criteria. Okay?
+
+[00:00:46]
+[Lecturer]: Now, what is stability criteria, and where this term is coming from? It's actually coming from mechanics. So if you remember, usually in classical mechanics—or analytical mechanics—if I have a one-dimensional problem, and for this one-dimensional problem I can define potential energy $U(x)$, right? The moment that I have $U(x)$ in one dimension, the problem is solved. I hope you all know this: for any one-dimensional problem in classical mechanics, the moment that I know what $U(x)$ is, I can solve it exactly—maybe I cannot solve the integral over there, but the solution is always known. So let's assume that I have some sort of potential that looks like this. Okay?
+
+[00:01:43]
+[Lecturer]: So this is my potential, and I know that there is a condition that the force $F = -\frac{dU}{dx}$. What it means? It means that if my system is located at some $x_1$ over here, I should look at the derivative, or at the slope of the function at this exact point, okay? So if the slope is negative, $\frac{dU}{dx}$ is negative, due to the minus sign over here the force is going to be positive, and the particle will feel a force that will drag it to the right. Okay? If the particle is sitting in this position, call it $x_2$, the slope is positive, due to the minus sign over here the force is going to be to the left.
+
+[00:02:43]
+[Lecturer]: So we can imagine as if we have a small ball over here that actually is driven by those forces, and it's going from left to right and from right to left, etc., etc., etc. Okay? So as if I have a slope, and I have a roller coaster, and I have a ball and it's just rolling on top of this roller coaster. Great.
+
+[00:03:17]
+[Lecturer]: Now, stability is something that we deal with when we look at the extremum of our potential. Now, if I place my small ball exactly at the minimum of my potential energy, call it $x_m$, small $m$, the derivative of the potential at this point is zero. So there are absolutely no forces acting on the particle when it's exactly at the lowest—at the minimum—point. Okay? Great, so no forces. Stability means that if I'll drag my particle a little bit to the left or a little bit to the right, the system will act to return it to the original position, right? So if I'm dragging the particle a little bit to the left, the force is to the right. If I'm dragging my particle a little bit to the right, the force is to the left. So I have always restoring forces, and the system is stable.
+
+[00:04:27]
+[Lecturer]: Stable to what? To small fluctuations, right? In classical mechanics, the moment that I put the system at a specific position, specifically where there are no forces, it's going to stay there. In statistical physics, or a real normal system, we have always fluctuations. We have always small effects—noise, interactions—that will try and drag the system a little bit to the left or a little bit to the right. So in order for the system to stay in equilibrium, okay, it has to be at a minimal point somewhere. Okay? So it's not enough that it has to be an extremum; it has to be a minimum.
+
+[00:05:04]
+[Lecturer]: This is why, right, you remember we derived from the first and the second law of thermodynamics that the equilibrium state occurs when the energy of the system is minimal, right? We can have extremum points, like over here, which are not stable, right? So for example, if I put my ball in this maximal position over here, at $x_M$, what happens is if I'll drag my particle a little bit to the right, there are going to be forces that will drag the particle further away from this $x_M$ large. If I'll shift my particle a little bit to the left, there are going to be forces that will act on the particle and move it further, further away from its original point.
+
+[00:05:56]
+[Lecturer]: So when I'm speaking about equilibrium, I'm also assuming that equilibrium has to be stable, right? Because what are the conditions for equilibrium? The condition that if I leave the system at this state, okay, it will not go anywhere, right? This is what equilibrium is, and we know that in equilibrium the entropy is maximal, and the energy—as for this picture over here—it's at minimum. Okay. Yes?
+[Student]: את השיעור שלו לא מקבלים... [inaudible, Hebrew question about classroom/mic audio]
+[Lecturer]: Well, there it's not my problem, actually. There is nothing that I can do, I'm sorry. I can say that everything is recorded, and as I know this equipment over here, they will hear me in the recording. Sorry about that. Yes?
+[Student]: This is not any specific model, right? It's just a generalized...
+[Lecturer]: A generalized potential, yes. A generalized potential, generalized idea.
+[Student]: Just a generalized force.
+[Lecturer]: Yep.
+
+[00:06:57]
+[Lecturer]: The same goes for our case, right? So we need stability criteria for our system, or a general system at equilibrium. Because what we need to assume is that: (a) the system is at some sort of minimum, right? It has to be there, otherwise there are going to be forces that will drag the system away, okay; (b) it's indeed a minimum, not just some extremum point, so that small fluctuations—that are always present for any system where the temperature is not zero, there are always some small fluctuations, microscopical fluctuations and some macroscopical fluctuations—that those fluctuations won't drag away this point from the equilibrium, right? Equilibrium is a stable state. So this is what we want to derive today: those stability criteria.
+
+[00:07:55]
+[Lecturer]: Now, the first part, of extremum, is actually pretty simple, and we've seen what happens over there, right? So we've seen that, for example, at equilibrium, the temperature is exactly the same everywhere in two systems. So what we have done, to remind you: if I take my system and separate it into two different systems, okay? So for example, this is going to be $E_1$, and this is $E_2$, and here I will have $T_1$ and here I have $T_2$, and here I have $S_1$ and here I have $S_2$. What we know is that if those two different systems are in contact and in equilibrium, we have shown that $T_1 = T_2$, right?
+
+[00:08:46]
+[Lecturer]: Now I can extend this idea from two systems to three systems. For example, I will add an additional system, I will put everything in contact, I will wait, it will reach eventually an equilibrium, so it will have $E_3$ over here with $T_3$ and $S_3$. By extending the argument that we already used to show that $T_1$ has to be equal to $T_2$, also it has to be equal to $T_3$, and etc., etc., etc. What it means is that if I'll construct a huge system—or I'll have a general system that is combined from many, many, many parts, okay?—by using this argument, okay, so here I have $T_4$ and here I have $T_6$ and $T_7$ and etc., etc., etc., by extending this argument, I can say: well, the temperature at every macroscopical part of my system has to be exactly the same.
+
+[00:09:55]
+[Lecturer]: Now, it's not just that the temperature is exactly the same everywhere—it's uniform. Actually, any generalized force has to be uniform across the system, right? So let's show it, and we use exactly the same idea as we used for $T_1$ and $T_2$. We will start with two systems, and we'll see what happens if they are in equilibrium. Okay, so I have again $E_1$ and $T_1$ and $S_1$, and let's assume that I also have $V_1$ and I have $\mu_1$ and I have $N_1$—so anything that I have—or $P_1$. So my system has a specific energy, it has temperature, it has entropy, volume, pressure, number of particles, chemical potential. If you have additional generalized forces, we can include them in this description. The same goes for $E_2$, and $T_2$, and $S_2$, and $V_2$, and $\mu_2$, what do we have also, $N_2$, and $P_2$. Okay?
+
+[00:11:11]
+[Lecturer]: Now we know that $d(E_1 + E_2) = 0$. Right? So the moment that we put the system and the system is at equilibrium, if there is some flow of energy from part 1 to part 2, okay, it has to be performed in such a way that the total energy of the system is not modified; it stays constant. So we can say that $dE_1 + dE_2 = 0$. What else can we say? Well, $d(V_1 + V_2)$ is also zero, okay? So the extensive variables are not modified, because the total system is in equilibrium, nothing happens, so the volume stays the same, the energy stays the same. What else stays the same? The entropy stays the same, right? [Lecturer says "temperature" as a slip of the tongue while writing $d(S_1 + S_2) = 0$.] $d(S_1 + S_2) = 0$, and $d(N_1 + N_2) = 0$. Extensive variables are exactly the same; there can be some exchange of those variables between system 1 and system 2, but in general they stay exactly the same.
+
+[00:12:31]
+[Lecturer]: Okay, so if we have this, let's focus on this equation over here, right? We write $dE_1 + dE_2$, and we know that it equals to zero. Okay. Now let's use the expression for the differential of the energy for each system. So here we have $T_1 dS_1 - P_1 dV_1 + \mu_1 dN_1$. Right? So this is the expression for the differential of the energy of the left-hand side. Plus, we also have the same expression for $dE_2$: it's going to be $T_2 dS_2 - P_2 dV_2 + \mu_2 dN_2$.
+
+[00:13:30]
+[Lecturer]: Now, there are some connections between the extensive variables, right? We have written this over here. So since the differential of $V_1 + V_2 = 0$, $dV_1 = -dV_2$. And $dS_1 = -dS_2$. And $dN_1 = -dN_2$. Right? So let's plug everything inside into this form. So we have $(T_1 - T_2) dS_1$—okay, I replaced $dS_2$ by $-dS_1$. We also have $-(P_1 - P_2) dV_1$. Also we have $+(\mu_1 - \mu_2) dN_1$.
+
+[00:14:38]
+[Lecturer]: Yes?
+[Student]: Wait, you said the temperature should be the same...
+[Lecturer]: Oh, oh, oh, oh, oh! Let's assume that they are not, and you will see what happens, okay? And we know that everything here equals to zero. The next statement is: "Oh, the temperatures should be the same." So look at this. So we have something multiplied by $dS_1$, something multiplied by $dV_1$, something multiplied by $dN_1$, equals to zero.
+
+[00:15:02]
+[Lecturer]: Now, there is no connection, okay? They are not connected to each other; they are free variables. $dS_1$ is not exactly dependent on $dV_1$ and $dN_1$. They are completely independent of each other, okay? $dS_1$ independent of $dV_1$, independent of $dN_1$ in general, and they are not restricted, okay? I can make $dS_1$ as large or as small as I like; I can make $dV_1$ as large or as small as I like; and I can make $dN_1$ as large or as small as I like. Okay? It doesn't matter what the fluctuations do to the system—maybe some energy goes from here to there, some fluctuations of the volume, some fluctuations of the number of particles—but in total I know, so they are completely independent and not restricted generally, but I know no matter what happens, it always has to be zero. So since it always has to be zero, what I obtain? I obtain that everything that stands in front of $dS_1$, and $dV_1$, and $dN_1$ has to be zero as well.
+
+[00:16:17]
+[Lecturer]: It's the only—it's like vectors, right? When I have a sum of independent vectors, and this sum equals to zero, the only way it can happen is when the coefficients of those vectors equal to zero. The same thing as I have over there. Right? So we have $T_1 = T_2$, and we have $P_1 = P_2$, and we have $\mu_1 = \mu_2$. If you have some additional generalized forces, they're also going to be exactly the same.
+
+[00:16:54]
+[Lecturer]: Okay, so what this condition means? This means that in equilibrium, all the generalized forces across the system, as the temperature, are uniform—on average, right? Because we always measure average values. There are always some fluctuations, because we have a macroscopical system. But on average, the pressure everywhere inside the system is exactly the same. On average, all the chemical potential is exactly the same, all the temperature is exactly the same.
+
+[00:17:24]
+[Lecturer]: Now, what this means: when the forces are equal to each other, it means that there are no flows, right? If I have a force, okay, if the force over here is larger than the force over there, eventually this force will win and it will drag me towards there, right? Equilibrium is achieved when everything equilibrates, and there is no way that I can push one particle systematically from here to there. Why? Because the forces are opposing each other. This is what happens, right? All the forces are exactly the same. This means that in equilibrium, if all the forces are the same, there are no currents.
+
+[00:18:10]
+[Lecturer]: So you're basically sitting over here, or over there. This is your minimum. Okay? No forces, no currents. This is what happens in equilibrium. Okay. Yes?
+[Student]: I want to ask, how do we know that the total entropy is conserved? Because...
+[Lecturer]: I closed my system, I haven't let the adiabatic—I imposed adiabatic boundary constraints.
+[Student]: But what if we...
+[Lecturer]: Otherwise, the system won't reach equilibrium.
+[Student]: But for example, we know that when we have, say, a barrier with one half of the container full of gas and one...
+[Lecturer]: Well, this is not equilibrium! I'm saying: the system *at* equilibrium. Of course you can do something peculiar to your system, okay, say "Stas, look at this, I'm looking at the system and the entropy grows." Of course, because you prepared the system out of equilibrium, and as it reaches equilibrium, the entropy will grow.
+
+[00:19:31]
+[Lecturer]: We are not talking about this situation at all; it's static. I'm looking at the system and I'm saying: this is an equilibrium system already. Everything is in equilibrium.
+[Student]: Oh, so this applies to quasi-static...
+[Lecturer]: Not exactly. Any other questions? All right.
+
+[00:19:50]
+[Lecturer]: Now, but you see what I tried to explain to you before is that we need to be at a minimum, right? So those my conditions about the equivalence—or that all the forces are exactly in the same position, okay, or exactly have the same values—can be applicable to this point and that point. Because the only thing that I used, remember, is that the differential equals to zero. I somehow need to use the fact that it's a minimum, right? But this is still not enough to say those are the stability criteria. Those are criteria saying that the system at equilibrium is in some sort of extremum point, okay? So how do we obtain the stability criteria? We need to use the fact that the system somehow is at a minimum—a minimum of energy, maximum of entropy, this kind of stuff.
+
+[00:20:53]
+[Lecturer]: Okay, so what we're going to do now, we're going to develop the properties of those forces by saying we have to be at a minimum point. Now, how are we going to do this? Remember, we have developed this principle of maximum of entropy, or minimum of energy, and this is what I want to use. I want to start with the maximal entropy principle in order to describe what and how the system is going to behave—when I push it a little bit out of equilibrium. So I know that at equilibrium there are no forces, great. The idea is: what happens if I push it a little bit to the right or a little bit to the left? I expect the system to go back to its original state, okay?
+
+[00:21:51]
+[Lecturer]: So again, let's play this game with two systems, okay? So let's assume that I have a system—and they're exactly the same, I put them together, they're exactly the same. So here, the entropy, which will depend on the energy, and it will depend on the volume, and it will depend on the number of particles, okay, so this on the left-hand side, it equals exactly—because it's exactly the same system—to the entropy on the right-hand side, which has exactly the same energy, volume, and number of particles.
+
+[00:22:37]
+[Lecturer]: Now let's assume that some sort of fluctuation brought a little bit of the energy from the left-hand side to the right-hand side, okay? So what I'm doing, again, I'm taking this ball over here and I'm pushing it a little bit to the right or a little bit to the left, okay? That's the idea. So it's not exactly the equilibrium; I want to push the system outside of this small equilibrium. So remember, they are exactly equal to each other. Consider I replicated one system, brought it in contact to itself, and waited a while. So I have $S(E - \Delta E, V, N)$—okay, so I allowed only some transformation of energy from here to there, so it's going to be minus—and here it's going to be $S(E + \Delta E, V, N)$.
+
+[00:23:39]
+[Lecturer]: Now what I know? I know that if something like that happens, and there are adiabatic boundary conditions, the system will return to its original state. I know this for sure, right? Because I assumed the system is in equilibrium, and *this* is equilibrium, and *this* is not equilibrium, okay? So it's like the law of nature for me: when I do something like that, or I'm looking at a system that looks like this, I know that eventually, somehow, the system will go backwards, right? Now keep it in mind, and let's see what—how exactly—what...
+
+[00:24:10]
+[Lecturer]: ...that eventually, somehow, the system will go backwards. Right? Now, keep it in mind, and let's see what—how exactly, what it means on the properties of the function $S$ as a function of the energy. So what we know about entropy and energy—this is the second law, right? So we know that entropy is a growing function of energy.
+
+[00:24:45]
+[Lecturer]: This was an axiom, what we call the second law of thermodynamics, and, well, I can say if it's a growing function, it can look like this. Right? So here I will have $S$, here I will have $E$. For this system, okay? Let's assume that this is how the entropy grows as a function of energy. Um, is it right? Well, it doesn't break anything, right? So the second law of thermodynamics states that it's a growing function. How exactly it's growing, we don't really know. Okay?
+
+[00:25:20]
+[Lecturer]: So let's try and play this game of adding energy, subtracting energy, and how it affects this plot over here. Okay. So let's assume that this is the energy of the left-hand system before the modification, on the left-hand side and the right-hand side. Okay. When we shift or we contribute the energy from left to right, the energy of the right-hand system is changing to $E + \Delta E$, and the energy of the left-hand system changes to $E - \Delta E$. Okay?
+[Student]: [Question asking whether the two systems are identical.]
+[Lecturer]: Exactly the same. Everything else is exactly the same. So you took a system, you replicated it, and made them in contact. Okay? Everything is exactly the same.
+[Student]: [Follow-up comment.]
+[Lecturer]: Yeah, yeah, yeah, yeah, yeah. Let's assume that's exactly the same. The argument is that they are exactly the same systems.
+
+[00:26:25]
+[Lecturer]: Okay. So at this point, we know that—well, we can say that we are not modifying the volume and the number of particles, so let's forget about them for a second. So at this point, this is $S(E)$, right? Now, at this point, this is $S(E - \Delta E)$. And at this point, this is $S(E + \Delta E)$. Okay.
+
+[00:27:15]
+[Lecturer]: Now, let's plot a chord that connects those two points, a straight line that starts from here and goes over there. Okay? So this is my straight line. Why am I plotting this straight line? So if I have this straight line that connects $S(E + \Delta E)$ and $S(E - \Delta E)$, I can go over here, right? I can go over here and say, well, the total energy $E$, according to this straight line, okay, when it crosses it, it fits what value of the entropy? It's exactly in the middle between those two lines, right?
+[Student]: Divided by two.
+[Lecturer]: Exactly. So this is $\frac{S(E + \Delta E) + S(E - \Delta E)}{2}$. So this is this value over here. Okay? This is this value over here.
+
+[00:28:30]
+[Lecturer]: I'm looking at this, and I'm saying: this is wrong! Why is it wrong? So it somehow does not abide by this law that I described to you. Okay? So what happens on the right-hand side? The right-hand side, I'm saying: I started from an equilibrium. There was a fluctuation that modified the separation of the energies of the left-hand side and the right-hand side. Okay? This is not an equilibrium; the system, due to the adiabatic constraints, will eventually go backwards to the equilibrium state.
+
+[00:29:10]
+[Student]: [Comment: entropy is bigger.]
+[Lecturer]: Exactly. So if it goes backwards, it means that this entropy is higher than the entropy of this state. Okay? What is the entropy of this state? It is $2S(E)$, right? This is the total entropy.
+[Student]: It's extensive and they have the same entropy.
+[Lecturer]: You are right. What is the entropy over here? It is $S(E + \Delta E) + S(E - \Delta E)$. This is the total entropy.
+
+[00:29:55]
+[Lecturer]: Now, from this plot, what we obtain—see—is $\frac{S(E + \Delta E) + S(E - \Delta E)}{2} \ge S(E)$, or what we obtain is that the entropy of this state is larger than the entropy of that state. But this is equilibrium, so it can't be. Okay? If it was indeed the situation, the system would simply go to this state, right? There was some increase in entropy. Now, what will happen afterwards? Well, maybe I will move a little bit more of the energy from the left-hand side over here, and it will move away from the equilibrium, and away from equilibrium. So if this is the case, we are not at a minimum—we are at a maximum. Fluctuations drive me away from my stable state. Okay? So this property is wrong.
+
+[00:31:10]
+[Lecturer]: What is the name of this function over here? Or what is the property that I plotted?
+[Student]: Concave.
+[Lecturer]: Concave, convex. So if you don't know, I will describe it to you: what are concave and convex functions. So this function, this function looks like this, okay? This is $f(x)$ and this is $x$, okay? Called convex function. Convex function. Okay? In Hebrew, it's called קמורה [kmura]. Okay. If I have the other way around, so this is $f(x)$ and this is $x$, and the growth goes like this, okay? This is a concave function, and it's called קעורה [ke'ura].
+
+[00:32:30]
+[Lecturer]: All right? Now, the property that I described to you is a general property of a growing function, but I assumed that it's convex. In Hebrew, the names are always somehow... well, it's the opposite from what you think, right? So when I'm thinking about קעורה, it always reminds me of קערה [bowl], and I'm thinking, oh, it should be like that. But it's not; it's the other way around. So how do I remember the names? Whatever I think, it's always the opposite.
+
+[00:33:05]
+[Lecturer]: Okay. For our case, what do we understand? We understand that if the entropy is a convex function of energy, it won't work. Right? So this is what we proved. No matter what the energy is, in any position or any value of the energy, the entropy cannot be a convex function of the energy. Now, it is a global statement. It's not a local statement; it's a global statement. Right? So what I do have is the other way around.
+
+[00:33:50]
+[Lecturer]: So what should I have? Instead of having $\frac{S(E + \Delta E) + S(E - \Delta E)}{2}$ greater than $S(E)$, it's smaller than $S(E)$, right? So if I put the function the other way around, like this, okay, like this, okay, we will see that $S(E)$ will be higher than $\frac{S(E + \Delta E) + S(E - \Delta E)}{2}$. Okay? This is what I need.
+
+[00:34:40]
+[Lecturer]: So the concave function property says that $\frac{S(E + \Delta E) + S(E - \Delta E)}{2} < S(E)$. Okay, so let's try and make something out of it. Right? So we have $S(E + \Delta E) - 2S(E) + S(E - \Delta E) < 0$.
+[Student]: Why is it still larger?
+[Lecturer]: It's—ah, smaller. Smaller, right, smaller. My fault. So it's larger in the convex part, and we are talking about concave, this guy. So it's smaller. Thank you. All right. So this is concave function of energy. Entropy is a concave function of energy. Global property.
+
+[00:36:15]
+[Lecturer]: Now, we play the following game. I want to obtain some local property, so we have $[S(E + \Delta E) - S(E)] - [S(E) - S(E - \Delta E)] < 0$. Okay. Now we take these guys, and we divide everything by $(\Delta E)^2$. So what do we obtain? We obtain that we have $\frac{\frac{S(E + \Delta E) - S(E)}{\Delta E} - \frac{S(E) - S(E - \Delta E)}{\Delta E}}{\Delta E}$, and we know that it is smaller than zero. And then I take the limit $\Delta E \to 0$. Okay?
+
+[00:37:40]
+[Lecturer]: So the general property of concavity of the function leads to this expression. It's still general for any $\Delta E$. And taking $\Delta E \to 0$, what do I obtain? What is this?
+[Student]: Derivative.
+[Lecturer]: Derivative, minus another derivative, divided by $\Delta E$. So it is?
+[Student]: A second derivative.
+[Lecturer]: A second derivative, right? So $\frac{d^2 S}{dE^2} < 0$. So this is the maximum property, okay? This is the maximum property. It comes from the fact that no matter what your system is, if you want your system to be able to reach equilibrium, the entropy has to be a concave function of the energy.
+
+[00:38:35]
+[Lecturer]: Great. What will happen if I do it the other way around? So if the entropy is a concave function of the energy, now I take the same plot, and I plot $E$ as a function of $S$. Okay? Remember: entropy, concave function of energy. This is entropy. What it means is that energy is a convex function of entropy. Just flip it around, okay? So if you had this guy, okay, you flip the axes and you're getting that guy. That's it. Okay?
+
+[00:39:25]
+[Lecturer]: So energy as a function of entropy always has to be like that. Right? And you can think about the same argument as I used: I took two systems, I look at the energies, I modify now a little bit of entropy—a little bit of entropy goes from the left-hand side to the right-hand side. What will happen? Because in equilibrium, energy is at its minimum, the energy has to grow. So the same argument applies, right? So any chord, any chord that I draw on top of this function has to be above it. Right? This is the property of convexity: you plot a chord, a straight line, it lies above the function. This is convex, over here. For concave, you plot a chord, it's always going to be below the function. Right? So if entropy is concave, energy is convex.
+
+[00:40:40]
+[Lecturer]: So energy is a convex function of entropy.
+[Student]: Because when entropy is at max, energy is at minimum.
+[Lecturer]: Energy is at its minimum, exactly. Okay? This is the claim. Now, as over here I obtained this guy, okay, if I repeat my steps for energy as a function of entropy, over here, right, what will I get? The opposite sign, right? So if it's convex, I will get that $\frac{d^2 E}{dS^2}$ is...
+[Student]: Larger than zero.
+[Lecturer]: Larger than zero. Thank you, larger than zero. Okay? How do I do it? You repeat those steps; every time you have $S$ you write $E$, every time you have $E$ you write $S$, and you change the sign from smaller to larger. Right?
+
+[00:42:05]
+[Lecturer]: Great. So we obtained two stability criteria. Let's write them down. So what we obtained: we obtained that $\frac{d^2 S}{dE^2} < 0$, and what's more important is $\frac{d^2 E}{dS^2} > 0$. Now, so what have we done? We've used the maximum property of the entropy, and then we used the minimum property of the energy. The only thing that was important is that we used an extensive variable that was going from one system to another, right?
+
+[00:43:10]
+[Lecturer]: So we had $(E, S, V, N)$ and $(E, S, V, N)$, okay? We made a fluctuation, or we assumed that there was a fluctuation, and the system now had $E(S - \Delta S, V, N)$ and here we had $E(S + \Delta S, V, N)$. So it's the minimum property of energy, and some extensive properties of entropy and energy itself.
+
+[00:43:45]
+[Lecturer]: Now, what will happen if instead of modifying the entropy, I will modify the volume? $V + \Delta V$, and here I will have $S$ and $V - \Delta V$. Okay? The whole argument repeats itself, right? I will continue the whole argument and say, well, I'll draw a function, I will plot the chord; the energy is at its minimum, always at its minimum. It's going to be a convex function. The second-order derivative with respect to the same extensive variable that I modified has to be larger than zero. Right? So $\frac{\partial^2 E}{\partial V^2} > 0$.
+
+[00:44:45]
+[Lecturer]: And what if I don't modify the volume? What if I modify the number of particles? If I modify the number of particles, I will get that $\frac{\partial^2 E}{\partial N^2}$ is also larger than zero. This whole argument of minimal energy, convex property, and second-order derivative repeats itself no matter what is the extensive variable that I'm modifying. Providing the generalized variable—it has to be extensive—I will modify it, I will say, oh, there's a fluctuation, the system has to get back, the energy here is at its minimum, means the function is convex, function is convex means the second-order derivative is greater than zero. Okay. Those are the real stability criteria.
+
+[00:45:40]
+[Lecturer]: Now, why are those the real stability criteria? Remember, we already found that at minimum, something happens to the forces: forces at any point, the generalized forces, are homogeneous. Now, this equation tells us how the forces are modified if I'm modifying the extensive variables, right? Because what are those second-order derivatives? It's very, very nice that we have second-order derivatives, but I don't really understand them. I want to describe those stability criteria in terms of forces.
+
+[00:46:20]
+[Lecturer]: I know that $dE = T\,dS - P\,dV + \mu\,dN$. This is the general equation that we obtained from the first law of thermodynamics. In general, $dE = \frac{\partial E}{\partial S}\,dS + \frac{\partial E}{\partial V}\,dV + \frac{\partial E}{\partial N}\,dN$. Right? If I know that my energy is a function of $S, V$, and $N$, this is how the full differential looks like. So $T = \frac{\partial E}{\partial S}$, $-P = \frac{\partial E}{\partial V}$, $\mu = \frac{\partial E}{\partial N}$. We've already seen it several times.
+
+[00:47:20]
+[Lecturer]: So if I have now $\frac{\partial^2 E}{\partial S^2} > 0$, it is $\frac{\partial}{\partial S}\left(\frac{\partial E}{\partial S}\right) > 0$, and I obtain that—instead of $\frac{\partial E}{\partial S}$, I'm substituting $T$—so $\frac{\partial T}{\partial S} > 0$. Okay? So at minimum, or at equilibrium, forces are exactly the same. But we know how temperature is modified if I'm somehow modifying the entropy of the system. I'm going from one equilibrium state to another, okay, or I have fluctuations; the temperature has to grow as a function of entropy.
+
+[00:48:15]
+[Lecturer]: Now, I do exactly the same for $\frac{\partial E}{\partial V}$, because I know that the second-order derivative is positive: $\frac{\partial^2 E}{\partial V^2} > 0$.
+
+[00:48:20]
+[Lecturer]: ...because I know that the second order derivative is positive:
+$\frac{\partial^2 E}{\partial V^2} > 0$,
+I obtain that $-\frac{\partial P}{\partial V} > 0$.
+Right? And I also can do this for the third guy, because my stability criteria, $\frac{\partial^2 E}{\partial N^2} > 0$:
+$\frac{\partial^2 E}{\partial N^2} > 0$
+means that $\frac{\partial \mu}{\partial N} > 0$.
+
+[00:49:05]
+[Lecturer]: These are stability criteria. The uniform way how the—the uniform distribution of the forces inside the system, it's enough to say we're at extremum. How these forces behave as a function of their conjugated variables—notice that $T$ is conjugated to $S$ according to the Legendre transform, right? When we went from one thermodynamical potential to other, we switched. We can switch $T$ and $S$. We can switch $P$ and $V$. We can switch $\mu$ and $N$.
+
+[00:50:00]
+[Lecturer]: The stability criteria tells us: well, yeah, you can switch them in order to work with Gibbs or Helmholtz, doesn't really matter, but in order for your system to be at equilibrium, those conditions have to be always satisfied. Always, for any system that reaches equilibrium, this has to be satisfied. So at this point we reached the verdict, right? The verdict is: if you look on the equilibrium, forces are equal everywhere inside the system, okay, and if the system is growing or we increase the entropy, the temperature is growing. The other way around for the pressure—always the peculiar one because of the minus over here, and the minus over there. But the chemical potential is also growing as a function of $N$. Okay? If it's not satisfied, your system won't reach equilibrium.
+
+[00:51:02]
+[Lecturer]: Any questions about those equations over here? Yes.
+
+[00:51:07]
+[Student]: I wanted to ask if this is equivalent to what we said last week, that the entropy at equilibrium must be maximal, and assuming entropy is constant, then at equilibrium the energy must be minimal?
+
+[00:51:22]
+[Lecturer]: Yeah, this is the outcome of exactly those expressions. Yes.
+
+[00:51:26]
+[Student]: Right, but isn't this like completely equivalent, not just an outcome?
+
+[00:51:30]
+[Lecturer]: No. So those guys and those forms are smaller—it's a smaller or less stronger statement, right? Because the stronger statement is the convex and concave property. Okay? This is an outcome.
+
+[00:51:53]
+[Student]: Yes, but minimality...
+
+[00:51:57]
+[Lecturer]: Minimality with respect to what? Do you remember? To unconstrained values inside the system. This is something different. We modify the generalized variables. Okay? So if you remember what I said is that we have an internal separation, a membrane that's moving from one part to another. So unconstrained internal variables. The volume was kept constant. This is something different. What happens to your system if the volume is modified? Okay? So it's a different statement. It's an outcome of this maximality principle, but it's different. Yes.
+
+[00:52:33]
+[Student]: [Inaudible] ...about volume, but what about ice?
+
+[00:52:40]
+[Lecturer]: What about ice?
+
+[00:52:41]
+[Student]: Yeah, ice and water.
+
+[00:52:43]
+[Lecturer]: Uh-huh. So what happens over there?
+
+[00:52:46]
+[Student]: Well, if you ever froze a bottle of water, the ice expands.
+
+[00:52:53]
+[Lecturer]: The ice—right.
+
+[00:52:55]
+[Student]: More pressure, you got... [inaudible].
+
+[00:52:59]
+[Lecturer]: So you have to go to a different phase. What this says—that, and this is a great question—so what those expressions, they tell us a little bit. They tell us how the system, if I modify it a little bit, how the system behaves. Okay? So if everything is continuous, if everything is continuous, those equations have to be satisfied. But you described for us ice, right? So the water changes something. The whole behavior is completely different when I'm going from one state—I will call it phase—the liquid phase, to a solid phase. So this solidification changes something abruptly to the system.
+
+[00:53:50]
+[Lecturer]: And when the system is modified, okay, it's not a small modification. It's not a continuum transformation from one state to another. Okay? Those guys are satisfied as long as everything is like normal: I push the system to one side, it goes slowly to that side; I push the system slowly to another side, it goes slowly to the other side. So if everything—all those thermodynamical description—is continuous, this is satisfied. Sometimes there are abrupt changes. They're called phase transformations—and this is what we're going to describe now—transitions.
+
+[00:54:30]
+[Lecturer]: And when phase transition occurs, something can happen. Okay? But as long as I'm in one phase and it's in equilibrium, and I am not doing anything funny, okay, the stability criteria have to be exactly as I put them. Okay? So it does not apply to what happened at phase transition. But it applies to water, and then it applies to ice, okay? But it does not apply to the transition from ice to water. Okay? Any other questions?
+
+[00:55:06]
+[Lecturer]: All right. So we're going to phase transitions. And why phase transition, how phase transitions, and what exactly is phase transition. So I forgot to bring my laptop, otherwise I would show you a couple of movies of phase transitions—that would be the Netflix. Uh, so you'll have to watch me describing things.
+
+[00:55:34]
+[Lecturer]: So if I'll take a kettle, and let's assume that this is my kettle, okay? It's a very primitive kettle, uh, but it's out of glass, and it's filled with water. I will start to heat it up by making a fire under it. Okay? So what will happen? So let's assume that the water is at room temperature, okay, so around $20$ degrees Celsius. And little by little, some heat from the fire is transferred into the system, and the heat of the water—or the temperature of the water—starts to rise up, right? I put a thermometer over here and I'm seeing $22$ degrees of Celsius, $27$, $30$, $60$. And at some point something interesting starts to happen that's related to your question.
+
+[00:56:40]
+[Lecturer]: What starts to happen? So as I look at the bottom of my kettle—and it's a glassy kettle so I can look on what happens inside—I will start to see a formation of small bubbles, okay, at the contact between the water and the metallic plate which is the bottom part of my kettle. And not only those bubbles are forming—they're pretty small—not that they're just forming at the bottom of my kettle, they start to rise up everywhere inside my water. Okay?
+
+[00:57:18]
+[Lecturer]: Now, what those bubbles are? Okay? So it's not that something happens to my metallic plate. It's not part of my metallic plate that starts to evaporate up, okay? It's basically the same water that was over here transformed from the liquid state, as it was, to a vapor. Okay? And those bubbles are bubbles of vapor that now, due to the pressure inside the water, are going up. Okay?
+
+[00:57:54]
+[Lecturer]: By the way, uh, this heating procedure etc. won't really work in space, but that's a different issue. So as time goes, what will happen? So anybody seen a kettle at home when you're preparing coffee or tea? So what's the next stage?
+
+[00:58:14]
+[Student]: [Inaudible] ...surface.
+
+[00:58:16]
+[Lecturer]: Ah, the bubbles reach the surface, it's fine. But what happens to the bubbles?
+
+[00:58:20]
+[Student]: The bubbles grow.
+
+[00:58:22]
+[Lecturer]: The bubbles grow. As I heat my temperature, those bubbles are not small enough—they're actually, well, I'm very, very close to the boiling temperature, everything becomes some sort of a bubble, okay? Bubbles are very big, okay, and they're pretty aggressive, so this whole water rumbles and rumbles and rumbles. Now, those are two different phases. So this is vapor, and this vapor is surrounded by water. Okay?
+
+[00:58:58]
+[Lecturer]: The transition that happens, it's pretty much abrupt, right? So if you look microscopically, you can never really see anything microscopically—but when you look macroscopically, some portion of your water suddenly, and almost like that, in contact with this metallic plate, transformed from a flowing material to air, right? That's what happened.
+
+[00:59:26]
+[Lecturer]: And this transformation fascinated physicists, chemists, etc., etc. Why? Because look on all our assumptions in thermodynamics. Okay? In thermodynamics, everything is continuous. We have continuous functions, we shift the energy, we go from one state to another—everything flows continuously from one equilibrium state to another equilibrium state. But here you have a very simple example. The same goes for the transition from water to ice, from metallic ferromagnetic to paramagnetic, superconducting to regular conducting—many, many physical examples where in the transition you had one single behavior, and like that you have another.
+
+[01:00:14]
+[Lecturer]: So water is very different from vapor. It has very different properties, but it happens extremely fast, okay? And you cannot assume: "Well, no, no, no, I just somehow continuously pushed my system from one state to another." Something happened. Something happened across the way.
+
+[01:00:35]
+[Lecturer]: Now, how it's set—so those are phase transitions: we have liquid, we have vapors, we have solids. How the transitions between different phases—we have paramagnets and ferromagnets, we have different other transitions, flows and not flows—how the transitions between different states occur. So you have learned in thermodynamics a bunch of things that I won't repeat about Carnot engines and etc., etc., so what you can do to a system to drive it from one equilibrium to another, right? We have some properties about what happens. But all those transformations were always continuous. What happens over here? Right?
+
+[01:01:21]
+[Lecturer]: So this is what I want to describe to you, or start to describe to you, in the next 25 minutes. We are going to talk about phase transitions and how we describe them in thermodynamics. All right. So first of all, remember that I told you about the assumption. The assumption that everything, everything is modified in a continuous fashion from one place to another.
+
+[01:01:56]
+[Lecturer]: Now, remember that—so basically if I have a differential, a differential describes a continuous function that is, for the mathematicians, usually of $C^2$ type, right? But I have a differential. And if I have a differential, I have the function, and nothing bad happens to it. So we can take an expression that has a bunch of differentials in it, and build a function out of that differential equation.
+
+[01:02:26]
+[Lecturer]: So what we choose to start with is this Gibbs-Duhem equation. Why? Because I want something that connects forces—my generalized forces—and not generalized variables. Because as in this system, I want to look on it without changing its generalized variables. I don't want to increase its volume. I don't want to increase the number of particles. I don't even want to increase maybe the entropy, but it's hard to say because I'm heating it up, okay?
+
+[01:03:09]
+[Lecturer]: So I don't want to operate on the extensive variables; I want to operate with the intensive variables. Because I know that they are pretty homogeneous along the system. Now, the connection between the different intensive variables is provided by the Gibbs-Duhem equation. This is why we derived it. So there were two purposes: one to say to you, well, Gibbs is pretty simple—Gibbs thermodynamic potential is just $\mu$ multiplied by $N$. But there was another purpose. So remember, it was:
+$0 = -S dT + V dP - N d\mu$.
+
+[01:04:01]
+[Lecturer]: This was the Gibbs-Duhem equation. Actually I wrote it down plus, plus, and minus over here—minus, this is plus. Okay. This is the Gibbs-Duhem equation. So I can write it down—let's look on how the chemical potential behaves as a function of temperature and volume [pressure]. Okay, so I have:
+$d\mu = -s dT + v dP$.
+
+[01:04:43]
+[Lecturer]: So those are small $s$ and small $v$.
+
+[01:04:46]
+[Student]: Divided by $N$.
+
+[01:04:47]
+[Lecturer]: So yes. So $S$ divided by $N$ is small $s$, and the volume divided by $N$ is $v$. So you can say it is an entropy per particle, and it's a volume per particle. Okay? So this is my equation.
+
+[01:05:06]
+[Lecturer]: And the assumption that everything is continuous, right? At every point. Now, this means that I can describe my chemical potential as a function of some control parameters, which I call generalized forces, which is the temperature and the pressure. Okay? So I can plot $\mu$ as a function of temperature and as a function of pressure. Okay. And it's going to be some function, right? The only thing that I know is that it's a continuous function, so I can plot here a two-dimensional manifold which describes the behavior of $\mu$ as a function of $T$ and $P$.
+
+[01:06:02]
+[Lecturer]: There is an assumption about continuity—something happens, oh, it's always continuous. But nothing that we have told you so far... So $\mu$ is continuous, right? I push the system from one state to another, $\mu$ shifts a little bit. I push the system from one equilibrium state to another equilibrium state, $\mu$ is modified a little bit. Great. Nowhere, nobody told you anything about the derivatives of $\mu$, right?
+
+[01:06:34]
+[Lecturer]: So there could potentially exist crossing lines, okay, where the behavior somehow changes. So everything is continuous, but there is one function over here, and there's going to be another function over there. Okay? So think about it: I have this manifold, and I have another manifold, right? And there is a crossing line between them.
+
+[01:07:13]
+[Lecturer]: So each point on this manifold is the equilibrium state of my system. And I can continuously drive my system by modifying the temperature—heating it up—or applying pressure on the system, from one state to another. Right? I modify my pressure, something changes. I modify my temperature, something changes. Everything occurs continuously. I heat the water a little bit, the water transforms into water with some different parameters which are my forces.
+
+[01:07:40]
+[Lecturer]: Everything occurs continuously. I heat the water a little bit, the water transforms into water with some different parameters which are my forces, my temperature, my pressure, until at some point I cross a line, okay? There are always lines that you should not cross in life. So if you want to stay water, don't cross this line, right? Don't heat the water too much. If you heat it too much, it's going to be vapor.
+
+[01:08:15]
+[Lecturer]: So in the assumptions of thermodynamics, we can say yes, we can continuously modify everything for our system from one state to another. But it doesn't mean—it doesn't mean—that some properties won't attain a non-analytical form, okay? So $\mu$ is analytically, or I would say continuously, modified from one state to another, okay? But it doesn't say that the derivatives of $\mu$ or some other properties are not expecting jumps, okay?
+
+[01:08:55]
+[Lecturer]: So what we expect? We expect that there is a crossing line. There is a crossing line. Since this is a two-dimensional object, this is a two-dimensional object, this crossing line that separates phase A from phase B, okay, it's a one-dimensional object, right? So you have two-dimensional manifolds, they are crossing each other somehow. So as a function of $P$ and $T$, there is going to be a separatrix, or separation line, that separates one state or one phase from another.
+
+[01:09:50]
+[Student]: This is the non-analytic phase boundary?
+[Lecturer]: Exactly. So if I want to describe this line, if I want to describe this line, okay, if I want to describe it, it's somehow described by $P$ and $T$. I don't really need $\mu$, okay? It depends on the values of $P$ and it depends on the values of $T$. So here I would have phase A, and here I would have phase B, right? And there is a connection between $P$ and $T$, okay? If $P$ and $T$ sit over here, I'm in phase A, I'm in a liquid state. If $P$ and $T$ place me somewhere over here, I'm in a solid state, or vapor state, okay?
+
+[01:10:40]
+[Lecturer]: Now, what happens? What happens over here? So $\mu$ is continuous, right? $\mu$ is continuous, but its derivatives don't have to be continuous. So look at $d\mu$ again. Let's write it down. So $d\mu = -s\,dT + v\,dP$. We control temperature and we control pressure. Temperature, we can add more heat to the system, we can pump out some heat from the system, so we control the temperature. Pressure, we can also control the pressure. We can apply external force, external pressure, okay, to increase it, or we may decrease the external pressure.
+
+[01:11:22]
+[Lecturer]: Now, what happens? So $\mu$ is continuous. Its derivatives, the derivatives are discontinuous. So what are the derivatives? So $\frac{\partial \mu}{\partial T} = -s$, and $\frac{\partial \mu}{\partial P} = v$, the volume per particle, okay? So small $s$ and small $v$: this is volume per particle, and this is entropy per particle.
+
+[01:12:05]
+[Lecturer]: The function is continuous, but the derivatives are discontinuous. What I mean, so in one point I will have entropy $s$, I will cross to another phase, the entropy will jump, right? So there is a discontinuous transition not in intensive variables, but in extensive variables. I have one specific volume per particle. What I mean by particle, if I'm looking on one single molecule, it jiggles around somehow, okay? Now, after it jiggles around—so it's in water, but it cannot jiggle too much because it has many other particles, many other molecules around it, so it constantly bounces in them, so the volume per particle is actually small.
+
+[01:12:50]
+[Lecturer]: Something happens because the system is heated up, I increase the temperature, and suddenly it goes into the vapor state. In vapor state, "Oh, I don't have nearby molecules, I can jiggle much more!" Now this happens not for one single molecule. It happens for many, many number of molecules, and the volume per particle suddenly grows from bouncing around to, "Oh, I have a lot of space. You all left and I'm alone, left in this classroom, and I'm wandering around it." Okay? This is the transition.
+
+[01:13:24]
+[Lecturer]: Entropy—well, we don't really know by now what entropy is. It's related to heat, etc., etc., but what we will learn later is that entropy is the order of the system. The system was maybe a little bit more ordered, and now there are many, many, many other states that I can occupy. You all left, I'm here alone, I can sit over here, and over there, and over there, and over there. And my entropy also jumped. And this happens abruptly and very, very, very fast. So those are the phase transitions, and since I'm using intensive variables, I observe that extensive variables are jumping, okay? And this happens in a fascinating way. Yes.
+
+[01:14:10]
+[Student]: No, I just wanted to say that you have more degrees of freedom.
+[Lecturer]: Not exactly, no. No, no, no. I don't have more degrees of freedom. That's exactly the point. The system, I bound it, nothing really happened, okay? You don't have any—so you're cooling a bottle of water and it becomes ice. There are no more degrees of freedom.
+[Student]: But when you have a lot of molecules, it means you have more interaction, and you cannot move as well as...
+[Lecturer]: You have constraints. And those constraints, they are saying, let's assume that I have two particles, okay? And they can go freely as they like. Suddenly the system freezes. What is "freezes"? So the systems are feeling each other much more. So those particles now, instead of doing something like that, they're doing something like this, okay? So the degree of freedom—I haven't took it out. It's frozen. I have to satisfy, for example, that the distance between those two particles is constant, okay? That's what happens.
+
+[01:15:10]
+[Lecturer]: Okay, so how to determine—question? Yes.
+[Student]: Energy is not an extensive variable?
+[Lecturer]: Energy is—in our class, energy is always extensive. Always.
+[Student]: So if extensive variables can change in phase transition...
+[Lecturer]: Yeah, it will jump. It will jump, okay? You can release energy. So for example, you have frozen—so one degree of freedom is frozen, okay? You release this frozen bond, and it goes usually into kinetic energy. And again, it's in a jump way.
+
+[01:15:54]
+[Lecturer]: Okay, so last 10 minutes. How to define—find—the phase separation line. Okay? And it's called the Clausius–Clapeyron equation, and we will derive it in a second. Very simple, very intuitive.
+
+[01:16:33]
+[Lecturer]: So let's assume that I have a phase space defined by—or a plot defined by—the pressure and the temperature. And I know that there is a phase separation line that lies somehow inside it. Okay. So I know—let's take a specific point, this point. Now according to this plot, the chemical potential is exactly the same, if I'm looking on this line, so this line over here is this line over there, okay? So I know that chemical potential has to shift continuously from one point to another, even on this phase separation line.
+
+[01:17:36]
+[Lecturer]: So if I'm approaching this point from over here, or from over here—so this is phase A, this is phase B—and I'm approaching this point, what do I know? I know that eventually, if here I would have $\mu_A$ as a function of $T$ and $P$, and here I have $\mu_B$ as a function of $T$ and $P$, exactly at this point, $\mu_A(T, P) = \mu_B(T, P)$, right?
+
+[01:18:27]
+[Lecturer]: Great. So this is our assumption that the intensive properties are continuous. Okay. But it's not enough. I would say, all right, now we would move, because we want to find this phase separation line, we would move along this line on the right-hand side of the separation line, and on the left-hand side of the separation line.
+
+[01:19:00]
+[Lecturer]: So what I perform over here: I have $d\mu_B(T, P)$. I shifted my point from this position into this position, and the chemical potential of phase B is modified by $d\mu_B(T, P)$. Okay, but the same I have done in phase A, right? I've shifted my point on the separation line from this point to that point, right? And my chemical potential shifted by $d\mu_A(T, P)$.
+
+[01:19:45]
+[Lecturer]: Okay. Now, because I'm moving along this line, I know that those two differentials have to equal to each other. Why? Because I moved along the line. It doesn't really matter if I'm moving over here or moving over there; the continuity property of the chemical potential has to say, well, they both be modified by exactly the same amount. That's equal to that.
+
+[01:20:09]
+[Lecturer]: All right. Now, what this guy is equal to? What is the Gibbs–Duhem equation? So we know that this is $-s_B\,dT + v_B\,dP$. And this guy is $-s_A\,dT + v_A\,dP$. And they're equal to each other. Okay?
+[Student]: Isn't it $v_A\,dP$?
+[Lecturer]: $v_A$—oh, thanks. $dP$. Two intensive parameters, there it goes.
+
+[01:21:08]
+[Lecturer]: Okay, so what do we have? We have the following equation. Let's make it this way. So we have $-s_A\,dT + s_B\,dT = v_B\,dP - v_A\,dP$. So $(v_B - v_A)\,dP$, and here we have $(s_B - s_A)\,dT$. And out of this, as a very good physicist, we make an ordinary differential equation. We just divide by $v_B - v_A$ and we divide by $dT$, it's not a big deal, right? We obtain that $\frac{dP}{dT}$—and a division of differentials for any physicist is of course a derivative, okay?—and we obtain that this is $\frac{s_B - s_A}{v_B - v_A}$.
+
+[01:22:25]
+[Lecturer]: So this is the differential equation that defines the slope of the phase transition line. It's called Clausius–Clapeyron equation.
+
+[01:22:50]
+[Lecturer]: Now, in order for this to work—in order for this to work, say, well, it's reasonable when there are indeed jumps in entropy and there are indeed jumps in volume. But are there phase transitions where volume does not jump, okay? Or how is this equation generalized, and what actually happens, and how do we find this phase transition? Because say, well, it's great, but you need to know somehow about those values. Somebody has to provide them to you. How do we find them, right? How exactly to obtain $s_B$ and $s_A$ and $v_B$ and $v_A$? I don't really want to operate at all with entropies, okay? So what do I do with this equation? How do I actually apply it?
+
+[01:23:35]
+[Lecturer]: It's very easy if somebody will tell you, "Oh, Stas, this is... the entropy was 3, here the entropy was 2, the volume was 7, and here the volume was 6." Yes, and then I'll apply and obtain a straight line. But how does it actually work? And when does it stop working? Can I have phase transitions when the volume is not jumping? The answer to those questions maybe I will give you next week. Thank you all.
+
+[01:24:05]
+[Student]: תודה.
+[Lecturer]: בבקשה.
+[Student]: שאלה?
+[Lecturer]: כן.
+[Student]: המשתנים האינטנסיביים לא קופצים... לא, אני אומר שהמשתנים האינטנסיביים הם רציפים לגמרי. כשאני מסתכל על המערכת בשיווי משקל, הם צריכים להיות הומוגניים בכל המערכת.
+[Lecturer]: אוקיי, תחשוב על זה בצורה כזאת. נניח לקחתי מערכת, סגרתי אותה, חיממתי אותה, ואני שומר על אותו חום. פה יש מים...

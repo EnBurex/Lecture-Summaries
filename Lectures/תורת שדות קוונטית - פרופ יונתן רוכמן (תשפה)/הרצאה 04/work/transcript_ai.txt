@@ -1,0 +1,542 @@
+[00:00:00]
+[Lecturer]: Today was a crazy day, so you have to be nice to me and help me out. Okay?
+
+[Student]: Okay.
+
+[Lecturer]: So let me start by reminding you what we did last time. We were basically talking about path integrals for field theories. We saw that the way to think about these things is that if we have some Hamiltonian, okay, which is a function of, say, some ladder operators $a^\dagger$ and $a$—and these can be generalized into vectors and so on and so forth—and the only thing that we demand is that this thing is normal ordered, so you might have something like $a^\dagger G^{-1} a$ plus some $U_{ijkl} a_i^\dagger a_j^\dagger a_k a_l$ and so on.
+
+[00:00:45]
+[Lecturer]: Okay, this is like a general Hamiltonian, and I'm assuming internal summations. Then we can define a functional of fields. Okay, so let me denote them generally by $\psi$, $\bar{\psi}$ and $\psi$. And we saw—so this is an operator, and this is a function. And we saw that if $[a_i, a_j^\dagger] = \delta_{ij}$, then $\psi$ is a scalar field, right? And if the algebra is fermionic—so this is like a bosonic field—and if it's fermionic, $\{a_i, a_j^\dagger\} = \delta_{ij}$, then this is a Grassmann field.
+
+[00:02:00]
+[Lecturer]: Then we can define the partition function. At thermal equilibrium, we can compute this as a functional integral over $e^{-S[\bar{\psi}, \psi]}$, and the initial conditions are such that $\psi(0) = \zeta \psi(\beta)$, and same for the bar: $\bar{\psi}(0) = \zeta \bar{\psi}(\beta)$. These are the conditions.
+
+[00:03:00]
+[Lecturer]: And this action $S[\bar{\psi}, \psi]$ is going to be equal to an integral from $0$ to $\beta$, $d\tau$. This $d\tau$ is what we call imaginary time, okay? As I tried to argue last time, this imaginary time should be thought of as a mathematical trick. You can also think about it, if you want to, as some sort of Wick rotation from real time to imaginary time.
+
+[00:04:00]
+[Lecturer]: And also that implies that these specific conditions here give us a thermal equilibrium integral, but you could also generalize this to, I don't know, say you want to compute some expectation value in the vacuum, okay? You're doing some experiment in CERN or something like that; you can use the same formalism exactly, just the conditions here would be different. For example, you might not be calculating it above some sort of thermal state with a Fermi surface; instead of that you might be doing it in vacuum,
+
+[00:05:00]
+[Lecturer]: but the formalism is the same. And then the Wick rotation is useful. And we saw that this term here plays a very important role. It is basically the term in the action that knows about these commutation relations, basically. Okay? The fact that $a$ and $a^\dagger$ do not commute if they belong to the same state is all encapsulated in this term, because remember that this is a functional—there are no longer operators, so the issue with the non-commuting operators is gone, and we need someone to take care of that.
+
+[00:05:50]
+[Lecturer]: And therefore we also understand the spatial dependence of $\psi$ as, you know, the usual spatial dependence of a field that we want to think of, but then there can also be fluctuations in the time, in this imaginary time. And what this dependence in the imaginary time really represents is a quantum effect, and sometimes people like to refer to it as quantum fluctuations. By the way, the use of the term "quantum fluctuations" is very common, but it's kind of like the word "quantum", where every person that uses it has a different meaning or understanding. But this is definitely one of those issues, and they call it quantum fluctuations because, you know, if the field depends on $\tau$, then it's basically doing some sort of fluctuation through time.
+
+[00:06:45]
+[Lecturer]: And this fluctuation is purely a quantum effect, because if we want to reproduce classical statistical mechanics, what we really need to do is to set the fields to, for example, not depend on imaginary time, and then we get classical statistical mechanics. So in that sense, we call it quantum. Okay? So, and this intuition I think is important, because if you derive a field theory—and you might do it later—and you end up finding, you know, that two fields share this kind of derivative...
+
+[00:07:35]
+[Lecturer]: Maybe I'll give you—actually I'll put that in the exercise, I'll comment about it now—but for example, in bosonic theories, you'll find that you can make a transformation where $\psi$ is something like $(\rho_0 + \delta \rho) e^{i \theta}$. You can make a transformation like this, where $\delta \rho$ is the fluctuation in density and $\theta$ is the fluctuation in phase, instead of the fluctuation in the field. And then you'll find that there is a term that goes like $\delta \rho \, \dot{\theta}$, where the dot is $\partial_\tau$. And this tells you that number and phase are conjugate variables of one another, for example. So that's why this intuition is important.
+
+[00:08:25]
+[Lecturer]: Then the last thing we saw is the Matsubara frequencies. So, I don't need to explain to you why it's useful to move to Fourier space, but again, what this system really describes is as if we put our field theory on a cylinder, and the cylinder has circumference $\beta$. And then we either have—oh, I forgot to mention by the way, let me remind you that this $\zeta$ is basically $1$ for bosons and $-1$ for fermions. Okay? So that means that when you have a bosonic field, they have periodic boundary conditions, and therefore we can write the fields as a Fourier series. So we can write something like $\psi(\tau) = \sum_{\omega_n} \psi_n e^{-i \omega_n \tau}$—with a minus.
+
+[00:09:50]
+[Lecturer]: And then if it's a boson, then these frequencies are $2\pi n / \beta$, with $n$ being an integer. But if these are fermions, then they have to be half-integer, and then we have $\omega_n$ is basically equal to $2\pi n / \beta$—that's the circumference—if these are bosons, and $2\pi (n + 1/2) / \beta$ if these are fermions, because then you're going to get anti-periodic boundary conditions.
+
+[00:10:40]
+[Lecturer]: Okay, so that's everything we did last time, and now let's do an example. Yeah, any questions about that? No. Okay, so let's do an example. Let's take a free theory: free fermions or bosons. So in that case, $S[\bar{\psi}, \psi]$ is equal to an integral $d\tau$, an integral $d^d x$—and now I put in this integral explicitly; it was hiding in the fact that these are vectors and the inner product between them could be this integral, for example.
+
+[00:11:30]
+[Lecturer]: Then we have $\bar{\psi}(x)$—$x$ is, let's assume it's a four-vector—and then we have $\left(\partial_\tau - \frac{\nabla^2}{2m} - \mu\right) \psi(x)$. And now we move to Fourier and $k$-space, so this thing is equal to, if I'm not mistaken, $\beta \sum_{\omega_n, \mathbf{k}}$... so let's see, if I put this guy over there, I get $-i\omega_n + \frac{k^2}{2m} - \mu$, or allow me to call this $\epsilon(\mathbf{k})$. And then we have $\bar{\psi}_{n, \mathbf{k}} \psi_{n, \mathbf{k}}$, and $\epsilon(\mathbf{k}) = \frac{k^2}{2m} - \mu$, but this could be anything; this could be Dirac theory if you like. Okay?
+
+[00:13:20]
+[Lecturer]: Now, the integral is very easy to perform, because this is just a Gaussian integral. So we know that $Z$ in this case is just—we can write it as a determinant of $\beta (-i\hat{\omega} + \hat{\epsilon}(\mathbf{k}))$, and then to the power of $\zeta$... ah, sorry, $\zeta$, yes. Now, what these guys mean, actually, maybe I should write—here I should write hat. The idea is that $k$ and $\omega$ I think about them now as matrices.
+
+[00:14:40]
+[Lecturer]: But don't be worried; all this really means is that we have $\prod_{n, \mathbf{k}} \beta (-i\omega_n + \epsilon(\mathbf{k}))$ for fermions, or $\prod_{n, \mathbf{k}} \frac{1}{\beta (-i\omega_n + \epsilon(\mathbf{k}))}$ for bosons. Okay? So to explain the determinant, you can think about the entire space of $\omega$ being like one space: so imagine that you have vectors over all the Matsubara frequencies, and then you have vectors over all $\mathbf{k}$, and each one of them gives you another dimension. And then when we write $\hat{\omega}$ or $\hat{\mathbf{k}}$, we just mean that these are diagonal matrices. So this is the space in which they're diagonal, so it's a very easy determinant to take.
+
+[00:15:45]
+[Student]: That's just—we can view it as the Schrödinger equation, right? Like whenever you hit a solution, you hit a pole, or a zero there, like whenever $\omega$ hits a solution?
+
+[Lecturer]: First of all, it should be noted that this is imaginary time, so it's not exactly the Schrödinger equation, but of course it's not surprising that the poles here are—yeah, the poles here of $\omega$ would be the energies of free particles, yeah, of course. Okay? Good.
+
+[00:16:40]
+[Lecturer]: So now we know what we want to calculate—oh, sorry, I didn't even say what we want to calculate. So now as an example, let's calculate the free energy, although I understood that you also did this with Yifat, right?
+
+[Student]: Yes.
+
+[Lecturer]: Let me maybe run through this quickly. So we want to do $\frac{\ln Z}{\beta}$, which in our case would be $\frac{\zeta}{\beta} \sum_{n, \mathbf{k}} \ln(-i\omega_n + \epsilon(\mathbf{k}))$.
+
+[00:18:00]
+[Lecturer]: Okay, so to do that, we use this technique to do Matsubara sums. So, you know, we can call this thing in general $h(i\omega_n)$. Okay? It's some function $h$, and we want to compute a sum over these Matsubara frequencies $n$, over $h(i\omega_n)$. Okay? And the question is how to compute this. Now the idea is that we can rewrite this as a complex integral: $\frac{1}{2\pi i} \oint g(z) h(z) \, dz$, a closed integral in the imaginary space, over a function $g(z) h(z)$. And what we demand from $g(z)$ is to have poles which occur at the Matsubara frequencies.
+
+[00:19:30]
+[Lecturer]: So $g(z)$ has simple poles at, you know, $2\pi n / \beta$ or $2\pi (n + 1/2) / \beta$—$i$ times that—and we want the weight of these poles to be $1$, with unity weight. Then this equation holds, right? And that function turns out to be $g(z) = \frac{\zeta \beta}{e^{\beta z} - \zeta}$—no, no, sorry, I confused the $\zeta$ and $z$. Okay.
+
+[00:20:40]
+[Lecturer]: Okay, so this guy has the poles at the right place, and we can also draw them. So if this is $i\omega$, or let's call this $\mathrm{Im}(z)$, which is this $i\omega$, and this is $\mathrm{Re}(z)$, then these poles for fermions, for example, will have them like this, right? This will be like $\pi T$, $-\pi T$, $-3\pi T$, $3\pi T$. And for phonons—for bosons, it's going to be exactly shifted; it's going to be at $0$, $2\pi T$, $-2\pi T$, and so on. Okay, so these are the poles.
+
+[00:21:45]
+[Lecturer]: Now what we're doing here is we're—so, now if $h(z)$ doesn't have any poles, okay, then we can just—you could imagine that we're just performing, you know, a loop integral that goes around all these poles. Okay? Now if $h(z)$ has poles, then we have to avoid them, because if we go around them, then we're warping the result. So let's assume that $h(z)$ has, I don't know, like a pole here, a pole here, something like that, I don't care. So what we do is we need to deform the contour to kind of go around these, so something like this. Okay?
+
+[00:22:55]
+[Lecturer]: And assuming—and this, of course, all of these things, you know, it requires to check, no one promises that this works—but if when we take the radius of this thing to infinity it goes to zero, then we can actually concentrate the entire integral around these poles. Okay? So what we can say is that this thing is equal to a different contour. So imagine that I make—I have these two poles, one is here, one is here, so I kind of go around this pole like that, and then I have an infinitely thin—this looks like Bina's experiments, right? Did you see her—do you know what Bina does in the lab?
+
+[Student]: SQUID.
+
+[Lecturer]: She has a SQUID, yeah. Like this.
+
+[00:24:05]
+[Lecturer]: So you may notice that we're going around these poles opposite to the direction that we did this, because basically what we're really doing here is just performing the full circle and just subtracting the contribution. Okay, but that's the idea. And this is helpful because now, you know, using this picture, we can actually continue this line here. Maybe I'll write it here.
+
+[00:24:45]
+[Lecturer]: This thing just becomes equal to... I guess it should be minus, we can check it later, the residues of $h(z) g(z)$ at $z = z_0$. So let's call these points here $z_0$. So this is like where these... maybe residues...
+
+[00:25:40]
+[Lecturer]: Good. So now we have a recipe for how to compute these kind of Matsubara frequencies, and we can use it to do our free energy.
+
+[00:26:30]
+[Lecturer]: So we identify that in our case, $h(z)$ is equal to... Although there might be issues with the sign here—ah no, it's okay. I don't know, I don't want to deviate from my notes. Okay, so this is our function, and then we need to identify what kind of poles does it have. But this function doesn't really have poles, right? It has branch cuts.
+
+[00:27:25]
+[Lecturer]: So this vanishes when $z = \epsilon_k$, so this is again $\mathrm{Re}(z)$, $\mathrm{Im}(z)$, and then there is the point $\epsilon_k$. Okay? And then we can basically choose our branch cut to be this line here. Okay? So that means that our contour integral needs to basically go like this. So we're coming like this, like this, and like this. Okay?
+
+[00:28:15]
+[Lecturer]: And that's basically what I want to do. So this guy... so we can write, sorry. I'm writing $F$ is equal to... so we have two minuses, so it's $\zeta / (2\pi i \beta)$. I took the second minus sign—wait, where is this? Ah, the second minus sign is from this minus. And then the residues in this case are actually—the sum over all residues becomes an integral. It's an integral over this branch cut. So we have—the first integral goes from—so we have a sum over $k$, that's here, and an integral from $-\infty$ up to $\epsilon_k$ $dz$
+
+[00:29:05]
+[Lecturer]: of $\ln(\epsilon_k - z_+) - \ln(\epsilon_k - z_-)$. Okay, and I'll explain now what we did here. So $z_+$ is $z$, you know, slightly above the branch cut, and $z_-$ is slightly below the branch cut. And the reason there's a minus sign here is because here we're going in the opposite direction. Okay? Ah, and this whole thing is of course multiplied by $g(z)$. Okay, this is basically a sum over all the residues.
+
+[00:30:00]
+[Lecturer]: What am I doing here? Okay, now the dirty trick is to identify that, you see, because these are infinitesimally close, I can extend actually the point where this contour crosses and it won't change the result, because if I don't have a branch cut between the two, then they just cancel each other. So we could easily extend this as much as we want, okay? And that means that this upper cutoff here can be taken to be infinity. Okay? Good.
+
+[00:30:50]
+[Lecturer]: Now the last step is to do integration by parts. So we do integration by parts and we get that $F = \frac{\zeta}{2\pi i \beta} \int_{-\infty}^{\infty} \dots$ Ah, there is a sum over $k$, I forgot the sum here, $dz$, and then we have $\ln(1 - \zeta e^{-\beta z})$, and then we have $\frac{1}{\epsilon_k - z_+} - \frac{1}{\epsilon_k - z_-}$. Okay?
+
+[00:31:50]
+[Lecturer]: Now, this guy, right, we can write this—this is basically, so if we take $z_\pm$ to be $z \pm i\delta$, I don't know, something like that, okay? Then this guy is two times the imaginary part of $\frac{1}{\epsilon_k - z - i\delta}$, right?
+
+[00:32:45]
+[Lecturer]: And then this guy is $\delta^2$... sorry, not $\delta^2$. It's $\delta$, it's—what is it? I multiply by plus, so it's $i\delta$... sorry, it's not $i\delta$, it's $\frac{2\delta}{(\epsilon_k - z)^2 + \delta^2}$, which becomes, in the limit where $\delta \to 0$, it just becomes a delta function, right?
+
+[00:33:45]
+[Lecturer]: So we have... is it just a delta function? Oh, it's $2\pi$, sorry, it's $2\pi i \delta$... oh, sorry, it's $\pi$, it's $\pi i \delta(z - \epsilon_k)$. And then we have two of those, like this. Okay. Then we have two of those, so the $2\pi i$ here and the $2\pi i$ here cancel, and we can just perform the integral, and therefore we get the end result which I was looking for, which is $\frac{\zeta}{\beta} \sum_k \ln(1 - \zeta e^{-\beta \epsilon_k})$. And this is a result to remember, because it can be very useful.
+
+[00:34:40]
+[Lecturer]: I'll explain that you might naively think that this result is only for free gases, but it turns out to be extremely useful because in many cases in many-body physics, even if we have strong interactions, we can have what is known as quasiparticles. So it means that at low energy, there are effective particles; they don't have to be the original particles, you know, the microscopic degrees of freedom, but they can still be well-defined quasiparticles like this. And then they will also obey this kind of distribution. That's the point of quasiparticles. Quasiparticles are basically excitations above some field theory which are long-lived. They behave almost like conserved or free particles. And the examples are many.
+
+[00:35:40]
+[Lecturer]: Phonons are an example; they're an emergent particle. We might discuss Fermi liquid theory—I'll see where we go with that—and then, for example, in an interacting gas of fermions, we have these long-lived fermionic excitations. And there are even more crazy situations. So for example, there are strongly correlated phases of matter where the electrons, for example, form what is known as a Mott insulator. So because the interactions are so strong, electrons in a metal become insulating actually; they isolate on sites. And then the most naive thing that happens if we start to correct it is that we get antiferromagnetic order.
+
+[00:36:35]
+[Lecturer]: Okay? So you could imagine, for example, that you have a lattice like, you know, a square lattice like in the high-$T_c$ superconductors, the cuprates, and then, you know, you can create antiferromagnetic order like this—it's called Néel order. And the reason this Néel order is favored is because of kinetic energy, because when these are anti-aligned, then hopping between these sites is enhanced; it's allowed because it's not Pauli-excluded. And this means that this ground state has a lower kinetic energy than, for example, them being aligned. And then naively this is what we expect to get in a Mott insulator. But there are many crystals, for example, without any...
+
+[00:37:35]
+[Lecturer]: This is known as a Kagome crystal. Okay, so you can have these kind of Stars of David and then they connect to each other—this is not Zionist propaganda, okay? And these, they have a property that they are extremely frustrated. In the sense that, you know, if I put a particle here in up, I can try and then put this guy down, but then I don't know what to do with this guy. And in this specific case it's extremely frustrated. And in these kind of situations, what the frustration helps actually do is favor what we call quantum ground states, where the ordered state
+
+[00:38:45]
+[Lecturer]: is influenced by very strong quantum fluctuations, and it turns out that even in these situations, we can have quasiparticles like this. So you could have fractionalization of these spin excitations into emergent particles, and amazingly, these emergent particles also, you know, if they're free—it depends of course on their properties, but if eventually they become well-defined excitations—they could follow this kind of behavior. So this expression is very important, remember it. Of course it's important to know when it breaks down, but it's also important to remember that it's a very powerful formula. Okay?
+
+[00:39:35]
+[Lecturer]: Now the last thing I want to do is to actually answer your question about the Green's function. You were asking why... like, I don't know if you've ever asked yourself this question, but you know, for example, when I teach how to solve differential equations, we associate a Green's function with inhomogeneous differential equations, okay? And when we write a field theory, many times people write something like this: they would write, let's say your action is $\bar{\psi}\psi$, okay, they could write something like... trying to think... okay, let's write it in real space for a moment.
+
+[00:40:35]
+[Lecturer]: Okay? Let's say we have some action, and then we have something like $\bar{\psi}$, and then people will often write something like this: call it $G^{-1}$, and also call this a Green's function. You could ask why, what is the relation? This is basically your question, right? So does anyone know the answer, or have an intuition?
+
+[00:41:05]
+[Student]: This comes from a differential operator, right?
+[Lecturer]: Yeah, but the question is why. Why is this the Green's function that we think about? Like, why do I call this a Green's function? It's just the bilinear form in a field theory. What is the relation between this and the differential equations that we solve?
+
+[00:41:35]
+[Student]: Like, the dimensionality?
+[Lecturer]: The dimensionality... dimensionality, okay. So, okay. Yeah, okay, let me explain better; I didn't ask the question properly. So on one hand, we say that $G$ is the correlator, so we write something like, say I write $\langle \psi(x) \bar{\psi}(y) \rangle$, okay, I'll call this $G(x - y)$, something like this, okay? And on the other hand, I would argue that $G^{-1} G(x - y) = \delta(x - y)$, okay? And this is, I don't know, $d+1$ or whatever.
+
+[00:42:30]
+[Lecturer]: So the first thing I want you to notice is that if we think about this as an action, then the equation of motion can be obtained by minimizing the action with respect to, for example, $\bar{\psi}$. So, the first thing I want you to notice is that the saddle point of this action is the differential equation. So for example, if I would write an action which is—you know, say I'm writing an action for a wave equation, take some wave—I would have here $dt\, dx$, and then I would have something like, I don't know, maybe $\phi$. I would typically have a $\frac{1}{2}$ here for a reason I'll explain later.
+
+[00:43:35]
+[Lecturer]: I would have $(\partial_t^2 - c (\nabla^2)^2) \phi$, something like this. Okay? And then $\frac{\delta S}{\delta \phi} = 0$ would give me the equation, you know, $(\partial_t^2 - c \nabla^2) \phi = 0$. Okay? And this means that the saddle point of this action is the wave equation.
+
+[00:44:25]
+[Lecturer]: Now, the point is we call this $G^{-1}$ because we know that if I call this guy $L$—let's denote it by $L$—then I know that the equation I want to obey is that $L G(x - y) = \delta(x - y)$, right? That's the equation for the Green's function. So, for that reason we just identify this with $G^{-1}$, whatever is, you know, the inversion of this $G$. That's the first thing.
+
+[00:45:00]
+[Lecturer]: But then you could ask—and I think this is the interesting question you want to ask—is why is this $G$ also what controls the correlations between particles? And that's what we'll see right now. Okay? So, first of all you can already see a hint to that. It's because we're talking about a Gaussian theory, right? And we know that in a Gaussian theory, right, what controls the correlations between—oh sorry—what controls the correlations between the fields is, you know, the inverse of the matrix that sits there.
+
+[00:45:45]
+[Lecturer]: But I would still like to show you a way to prove that which is kind of more along the lines of what we learn in this course, and not... okay, maybe beyond... it's a technical method that I think is useful, okay? And the idea is to define two fields, $J$—we call them source fields. Now if these are fermions, then $\bar{J}$ and $J$ are going to be Grassmann fields. Okay? It doesn't mean that they're—actually they're not going to be physical in most cases, at least in the cases where $\psi$ and $\bar{\psi}$ are like particles, when they're conserved quantities of some theory, okay?
+
+[00:46:35]
+[Lecturer]: Then we write something like $e^{-S[\bar{\psi}, \psi] - \int d^{d+1}x\, (\bar{\psi}(x) J(x) + \bar{J}(x) \psi(x))}$. Okay? So it's some local field that we couple. Then we can identify that $\langle \psi(x) \bar{\psi}(y) \rangle$, by definition, is just $\frac{1}{Z[0, 0]} \left. \frac{\delta^2 Z[\bar{J}, J]}{\delta \bar{J}(y) \delta J(x)} \right|_{J, \bar{J} = 0}$. These are functional integrals—a functional derivative. And then we take $J$ and $\bar{J}$ equal to zero. This is a functional derivative.
+
+[00:47:45]
+[Lecturer]: The meaning, the physical meaning of a functional derivative, if you haven't—I'm sure you've seen it, but let me emphasize it again. Remember that this action, okay, for example, it depends on these fields $J$. But these fields $J$, you can think about them like an infinitely dense vector, you know, a value at every point in space. What we mean here is that we're changing only, you know, at the specific point $y$, we're changing a little bit $\bar{J}$, and we're looking at how this action is modified by this small change, okay? So that implies, for example, that it only couples to $\psi$ at that $y$. Okay, and then if I take this derivative and only then take $J$ and $\bar{J}$ to zero, I get exactly the definition for this expectation value.
+
+[00:48:20]
+[Lecturer]: Okay? And this guy is the normalization. But we can compute this in a different way, which is by completing a square. So we can rewrite this action—maybe I'll just continue it here. We can rewrite this action as follows: $\mathcal{D}\bar{\psi}\,\mathcal{D}\psi$... Oh, and this is our $S$, okay? This is the $S$ that we're using.
+
+[00:49:10]
+[Lecturer]: So we can rewrite it as an integral—let's write $\exp$ of integral $d^{d+1}x$, and then we have $(\bar{\psi} + \bar{J} G) G^{-1} (\psi + G J)$, and then we need to only subtract the last term which doesn't appear here, which is $\bar{J} G J$. Okay? And here I'm thinking about $G$ as a matrix I can invert. And if you don't feel comfortable with thinking of $G$ as a matrix, I want to remind you that all these derivatives in $G$, whatever they might be, for example here, you can rewrite them as a matrix by discretizing space.
+
+[00:50:10]
+[Lecturer]: And then this thing—you see, here this is just a shift by a constant. And if we're integrating over all space, this guy just gives me $Z(0, 0)$ times $e^{\int d^{d+1}x \, \bar{J} G J}$—sorry, with a plus sign. Okay? So this means that this $Z[J]$ is basically this. Now if we take the derivative twice and then send the $J$'s to zero, you see that I exactly get this $G$.
+
+[00:51:05]
+[Lecturer]: So that tells us that whatever matrix appears here, the correlation function is going to be its inverse. Okay? And that gives you the complete connection of why you call it the Green's function and so on. So with that, we're finished with functional integrals and we're on to perturbation theory. Questions, or something? No.
+
+[00:51:55]
+[Lecturer]: So the general thing to say here is that Gaussian theories are nice and it's easy to solve them, and maybe even sometimes, even today, people do research and use Gaussian theories for all sorts of stuff, but we need to know how to go beyond that. And there are different methods—meaning we want to know how to deal with interacting theories.
+
+[00:52:45]
+[Lecturer]: And we want to know how to deal with that, and one way is perturbation theory. So for this, as an example, let's look at $\phi^4$ field theory. This is one of the most famous and probably the simplest existing field theory.
+
+[00:53:20]
+[Lecturer]: Sorry, what am I talking about? $+ m^2 \phi^2$—is it typically $m^2$? Yes, $m^2 \phi^2 + \frac{\lambda}{4!} \phi^4$. So this $\lambda$ term here is what makes the physics interesting, right? Without it, it's just a Gaussian theory and we know how to deal with it. And another kind of point that is worth noting is that as far as the behavior goes, okay, we can always absorb some external parameter in the fields $\phi$ if it's only Gaussian.
+
+[00:54:15]
+[Lecturer]: What I mean is that imagine that I write $A \mathcal{L}(\phi) = \mathcal{L}(\sqrt{A}\phi)$, right? So I can basically redefine a field, let's call it $\tilde{\phi}$, if it's a Gaussian theory. Okay? If it's a Gaussian theory, then we have this kind of behavior. Now why is this important? Because I don't know if you remember your mathematical methods course, but if you have a large coefficient in front of your integral, if it's some exponential integral, then you can use methods like steepest descent or stationary phase approximation and so on.
+
+[00:55:15]
+[Lecturer]: Okay? So this means that this $A$ can be used in order to control the calculation. Okay. What this tells us—the fact that we can absorb this—means that if I have a theory $\mathcal{L}$ with a field $\phi$, then the theory $A \mathcal{L}$ with the field $\tilde{\phi}$ behaves exactly the same. And the reason this is so is because it is Gaussian. Now you may notice that if I try to do this for this field theory, the $\phi^4$ term is going to change—it's basically going to modify.
+
+[00:56:10]
+[Lecturer]: And that tells us that once we have $\lambda$, there is really a scale, or a region, or a control around this stationary phase or steepest descent method and so on and so forth. And here we encounter another use of the word "quantum fluctuations," because people often call this term quantum fluctuations. Okay? Now why do they call this quantum fluctuations? Because you could imagine that $A$ is $1/\hbar$, right? You know that when we write the functional integral in real space, there is a $1/\hbar$, right?
+
+[00:57:05]
+[Lecturer]: And $\hbar$ controls the strength of quantum fluctuations. This we know from other intuitions in physics. What this argument is telling you is that if your theory is Gaussian, then nothing can control the strength of quantum fluctuations. It's the same behavior all across the board. And by the way, it's not really quantum in some sense, because the saddle point is exact. So whenever the saddle point—right, the limit in which the saddle point becomes exact is when we take $\hbar \to 0$. We take $\hbar \to 0$, the coefficient in front becomes huge, and then the saddle point becomes exact, and that's like the semi-classical limit and so on.
+
+[00:58:00]
+[Lecturer]: When we have an interacting theory, that's when we cannot do such a transformation. We cannot just take $\hbar \to 0$ and the physics remains the same, because what's going to happen is that this term is going to explode. So even if you start from a weakly interacting theory, if you want to make it completely classical, then you're going to run into trouble because of this term. So in that sense, this term makes the theory quantum in some sense, and that sense is that it doesn't behave like a saddle point or a semi-classical saddle. Okay? So now perturbation theory. So the philosophy behind—yes?
+
+[00:58:55]
+[Student]: It's like in RG that a Gaussian fixed point is always like—the Gaussian is a fixed point, and whenever you move with $\phi^4$, you can move all around the place because of scaling, because...
+
+[Lecturer]: It is of course related. It is of course related to renormalization group, but I think what was most important for me is to teach you that when people talk about quantum effects or quantum fluctuations, they talk about many different situations, and I just wanted you to also be acquainted with this kind of terminology and explain to you why—what's the logic behind it.
+
+[00:59:50]
+[Lecturer]: So, yeah, it is of course related to RG, yeah. Because this rescaling is a part of RG, right? RG is a rescaling of the length scales, time scales, and fields, and this is a rescaling of the field. Okay? So it tells you that at least as far as the fields go, this is invariant under field rescaling. That's a property of the Gaussian fixed point. Okay. So the philosophy behind perturbation theory—okay, sorry, as an example, let's assume we want to compute the Green's function of this theory.
+
+[01:00:50]
+[Lecturer]: So we have this $\phi^4$ field theory and we want to compute its Green's function. Now we cannot do it exactly, okay, because in fact that would be, you know, very, very useful if we could compute this generally exactly. So let me write: we want to write $G$—for example, let's write $G(k)$, let's say this is the Green's function in momentum space. So this thing is the expectation value of $\phi(k)\phi(-k)$, something like that, right? Say we want to compute this thing. We cannot do it exactly.
+
+[01:01:50]
+[Lecturer]: So the philosophy behind perturbation theory would be to say that we can write this as some sort of series, something like $\sum G_n(k) \lambda^n$. Okay? And then we're going to look at these guys order by order. And if $\lambda$ is small, we hope that this series will have some radius of convergence. And if it has a radius of convergence, then we won. Okay? We won because now we have an analytic expression, at least in some region, for this Green's function.
+
+[01:02:50]
+[Lecturer]: And on top of that, as you learned from your mathematical methods course, there are ways to even sum divergent series. So this is kind of the general philosophy behind perturbation theory. Okay, we have a small parameter, we're going to assume that we can write whatever we want to calculate as a power series in that small parameter, and then hope that we will be able to find a way to resum this series. Okay?
+
+[01:03:35]
+[Lecturer]: And then $G_0(k)$, okay, that's just $\frac{1}{Z_0} \int \mathcal{D}\phi \, \phi(k) \phi(-k) e^{-S_0[\phi]}$, and that, my friends, is $\frac{(2\pi)^{d+1}}{k^2 + m^2}$. Okay?
+
+[01:04:20]
+[Lecturer]: And now let's write the $G_n$ guy. So $G_n(k)$ is then $\frac{1}{Z} \int \mathcal{D}\phi \, \phi(k)\phi(-k)$—oh, no sum. So then we have $\frac{(-\lambda)^n}{n!}$—in a moment we'll talk about this—then we have $(4!)^n$, and then we have an integral $\prod_{j=1}^4 \frac{d^{d+1} q_j}{(2\pi)^{d+1}}$, then we have $\phi(q_1)\phi(q_2)\phi(q_3)\phi(q_4)$, this is $j=1$ to $4$, and then we have $(2\pi)^{d+1} \delta(q_1 + q_2 + q_3 + q_4)$.
+
+[01:05:15]
+[Lecturer]: And then—I'll just erase this, it's too hectic. And then what do we have here? $\delta$ of sum over the $q_j$'s, and then this whole thing is brought to the power of $n$, and then we have $e^{-S_0[\phi]}$.
+
+[01:06:10]
+[Lecturer]: Oh, I forgot to mention: let's call this guy $\mathcal{L}_0$ and this guy, let's call it $\mathcal{L}_I$. So $S_0$ is $S$ with only the zero part. Now how did we get this thing? We got it because we expanded the action, right? We can rewrite this guy as $\frac{1}{Z}$... sorry, not this guy, sorry, no, no, no.
+
+[01:07:00]
+[Lecturer]: Because we can write the full $G$ as $\frac{1}{Z} \int \mathcal{D}\phi \, \phi(k)\phi(-k) e^{-S_0 - S_{\text{int}}}$.
+
+[01:07:40]
+[Lecturer]: And then we have $\phi(k)\phi(-k) e^{-S_0 - S_{\text{int}}}$, which is basically equal to $\frac{1}{Z} \int \mathcal{D}\phi \, \phi(k)\phi(-k) \sum_{n=0}^{\infty} \frac{(-S_{\text{int}})^n}{n!} e^{-S_0}$. And this gives us a prescription to actually calculate the Green's function in terms of expectation values with respect to the free theory.
+
+[01:08:35]
+[Lecturer]: Okay? So we can think about this as basically the expectation value $\left\langle \phi(k)\phi(-k) \sum_{n=0}^{\infty} \frac{(-S_{\text{int}})^n}{n!} \right\rangle_0$, where this notation means that we're taking the expectation value not with respect to the fully interacting theory, but with respect to the free theory alone. And the point is that the free theory obeys what we call Wick's theorem.
+
+[01:09:30]
+[Lecturer]: By the way, should we go for a break? Maybe I'll just write Wick's theorem and then we can go for a break. What's the time? No computer today. Okay, and what Wick's theorem tells us is that if $S_0$ is a Gaussian theory, then any $n$-point correlation function can be broken into a sum of products of two-point functions.
+
+[01:10:25]
+[Lecturer]: Okay? And for the bosonic Gaussian theory, it's very simple: it's just a symmetric permutation. So if we have, for example, $n=4$, we have $\langle \phi_1 \phi_2 \phi_3 \phi_4 \rangle$, then this guy is going to be equal to $\langle \phi_1 \phi_2 \rangle \langle \phi_3 \phi_4 \rangle + \langle \phi_1 \phi_3 \rangle \langle \phi_2 \phi_4 \rangle + \langle \phi_1 \phi_4 \rangle \langle \phi_2 \phi_3 \rangle$. Okay? That's the logic behind Wick's theorem.
+
+[01:11:20]
+[Lecturer]: And if you want to prove it, we can actually prove it. The way to prove it would be—so if we want to prove it, you remember that I defined before this guy, which is a source field for these $\phi$'s, okay?
+
+[01:12:15]
+[Lecturer]: Then you can agree with me that $\langle \phi_1 \phi_2 \cdots \phi_n \rangle$ is basically just $\frac{1}{Z(0)} \frac{\delta^n Z[J]}{\delta J_1 \cdots \delta J_n}$.
+
+[01:12:30]
+[Lecturer]: So $\frac{\delta}{\delta J_i}$, $\frac{\delta}{\delta J_1} \frac{\delta}{\delta J_2} \cdots \frac{\delta}{\delta J_n}$ in this case, and then take $J = 0$. And I want to remind you that we found that $Z[J]$ is equal to $Z[0]$ times $e^{-\frac{1}{2} \phi}$—sorry, $J$—times exponent of $\frac{1}{2} J G J$. Okay?
+
+[01:13:10]
+[Lecturer]: So each one of these, we've already acknowledged that this guy is like $G_{12}$ and this guy is $G_{34}$, and so on. And then if we take all these derivatives, you see immediately that you're going to get all possible combinations, right?
+
+[01:13:45]
+[Student]: But how can you see from here that for odd numbers you get zero?
+
+[Lecturer]: For an odd number you will get zero, because if you take an odd derivative, you're going to be left with a $G J$.
+
+[Student]: Ah, and then it goes to zero. Okay.
+
+[01:14:20]
+[Lecturer]: So that's also how you see that you get all these possible combinations, because when you take the first derivative, for example, it's going to take down $G$ with one $J$ times this exponent. And then the next derivative, it can either act on the exponent and bring another $J$ and $G$ into place, or act on the same one, and that gives you all the possible pairings. That's the sum, that's where this sum comes from. And then you can also see that if these fields would be fermionic, then these $J$'s, I want to remind you, are then Grassmann. And then you can also permute them properly to get minus signs.
+
+[01:15:00]
+[Lecturer]: Okay, maybe now it's a good time for a break.
+
+[01:16:00]
+[Lecturer]: Okay. Let's try to survive this. Let's see. Okay. So now the next topic is Feynman diagrams. Okay.
+
+[01:16:40]
+[Lecturer]: So Feynman diagrams are in the end just very compact ways of writing computations. That's what they mean. Okay.
+
+[01:17:15]
+[Student]: Can I ask a question? What's the motivation for this? Is there a main difference between the result we will obtain in this perturbation theory and if we would use the Hubbard-Stratonovich in the path integral, or will we get exactly the same?
+
+[Lecturer]: Well, I don't even know how to exactly answer that question because these are completely different things.
+
+[01:17:50]
+[Student]: Okay, I'll try to compute the Green's function with Hubbard-Stratonovich as well.
+
+[Lecturer]: How would you compute the Green's function... Like, the two things can sometimes coincide, like you can get... First of all, we should probably do Hubbard-Stratonovich later on. Efrat probably also did that. We can do that, but Hubbard-Stratonovich is a technique to also deal with interacting theories. Okay? So generally we have a theory like I just wrote with this $\phi^4$ theory where we have an interaction term we're trying to deal with.
+
+[01:18:35]
+[Lecturer]: The Hubbard-Stratonovich technique is a technique where you decouple the interaction by introducing a boson into the theory—a boson, you introduce another field, okay? Which takes the role, if I compare it to quantum field theory, it takes the role of the bosons that mediate the interaction. And it's kind of like reintroducing these bosons. And then we can expand in terms of these bosons in a way that resembles perturbation theory. But it really, really depends exactly what you're doing. Let me think about this for a moment if it would become exactly the same.
+
+[01:19:20]
+[Lecturer]: Yeah, I guess in this case it would be kind of trivial. But maybe the only comment I want to make is that when we do Hubbard-Stratonovich, we choose which boson to couple to. Because you could obtain the same interaction from many different types of bosons. Okay? So there is no uniqueness, for example, in this bosonic field, this auxiliary bosonic field that you choose.
+
+[01:20:05]
+[Lecturer]: But how the saddle point of the theory in that specific boson looks like depends very strongly on your choice. Okay? So for example, the general philosophy would be that if you chose your Hubbard-Stratonovich decoupling properly, then the saddle point with regard to that boson will be very close to what you actually have. So the fluctuations around the saddle point are going to be weak, if you compute something like a Ginzburg criterion around that saddle.
+
+[01:20:55]
+[Lecturer]: Now, what that means is that perturbation theory works when the Gaussian fixed point is the good fixed point, is the good saddle point. So that means that... yeah. I guess, so if you allow yourself to think about the Hubbard-Stratonovich in that kind of language, like you're just introducing some sort of saddle point and then expanding around it—because again, you know, even if you do Hubbard-Stratonovich transformation, there is no magic, like there is conservation of difficulty or whatever they call it there, right?—then you're doing some fluctuation expansion around that, then perturbation theory is an expansion around the non-interacting saddle point.
+
+[01:21:45]
+[Lecturer]: So in that sense, Hubbard-Stratonovich might be more generic, like Hubbard-Stratonovich might allow you to deal with things that with perturbation theory may be much more difficult.
+
+[01:22:25]
+[Lecturer]: Maybe I can actually give you an exercise... Yeah, I can maybe write a very simple exercise to maybe elucidate that point. Okay. So let's look at $G_1$. Feynman diagrams. Let's look at $G_1$. So what is $G_1(k)$? So $G_1(k)$ is $-\frac{\lambda}{4!} \int D\phi \, \phi(k) \phi(-k) \int \dots$
+
+[01:23:15]
+[Lecturer]: Mhm. So now we can use Wick's theorem. We know that Wick's theorem gives us all the possible ways to connect between these six fields. So if we have six fields, we have what, like $3!$ options? No. Sorry, it's... No, no, yeah, so we have—it's like having six nodes, right? And then the formula would probably be like $\frac{n(n-1)}{2}$? So for example, if we had a four-point function, it was $4 \times 3$, that's $12$ divided by $2$—no, no, wait, wait, wait. That was $3$. Why is it confusing me now?
+
+[01:24:05]
+[Student]: Isn't it with the double factorial?
+
+[Lecturer]: What? Is it with the double factorial? Wait a second. No, no, no. So this should be—like here we have four nodes and we're combining them in all possible ways, isn't it just $15$?
+
+[Student]: Yes.
+
+[Lecturer]: $15$? No, no, no. I think you have something... We're doing it like this, like this, like this. There's all possible combinations, right? So we only have three. So why isn't it... Something is confusing.
+
+[01:24:55]
+[Student]: But this is for four-point function, for four.
+
+[Lecturer]: Four.
+
+[Student]: Right, so you'll have six, right?
+
+[Lecturer]: No, no, but I'm just—no, but I'm trying to make sure that that formula is correct. It's supposed to be—so this would be $4 \times 3 / 2$ gives me $6$, and not $3$. Why does it give me $6$, six pairings? Something I'm missing here.
+
+[01:25:45]
+[Student]: You've got three disconnected and twelve connected, right?
+
+[Lecturer]: No, no, forget about disconnected. In a moment I'll explain to you what disconnected and connected means, but that's not what I mean, I'm just confused. Huh. What am I missing here?
+
+[01:26:35]
+[Lecturer]: For some reason, what I recalled is that if I have a bunch of $n$ nodes and I ask in how many different ways I can make, like, pair them up, it's $\frac{n(n-1)}{2}$. But maybe I'm missing something. It doesn't seem to be the case.
+
+[01:27:20]
+[Student]: You can simply just—you can do it inductively.
+
+[Lecturer]: Yeah?
+
+[Student]: Where you can just—if you pick a pair, let's say, okay, let's go with them, you get four, and then it's just recursively.
+
+[Lecturer]: Yes.
+
+[Student]: And then you just need to pick all the pairs for the first one. That'll just be $5$ times... so it's $(n-1)$ times the choice of the previous one.
+
+[Student]: Yeah, I think you're right, but you have to do it with six, not with four.
+
+[Student]: Yeah, that's what I'm saying.
+
+[01:28:05]
+[Lecturer]: No, no, I understand, but I'm just—I'm taking the example... look, this is just an example of four. Let's say it's four.
+
+[Student]: Yes.
+
+[Lecturer]: In the case of four, we know that the answer is three, it's written up here.
+
+[Student]: Yes.
+
+[Lecturer]: These are the three pairings. Ah, but maybe because each one of them we can switch around... in this case... Okay, never mind, never mind. But there are different combinations. What I wanted to say is that we can do these pairings—there are two types of pairings that we can consider, okay?
+
+[01:28:55]
+[Lecturer]: So there are pairings where, you know, we can pair say these guys internally, okay? For example, this kind of thing. And then this guy and these guys like that. And there are situations where we pair inside. So this guy goes, I don't know, to here, and then these guys go something like this, okay? And these two examples are very different in nature. Because let's call these guys case 1, and these guys case 2. And diagrams of case 1 are what we call disconnected diagrams, in the sense that they're actually a product of, you know, a graph that I can denote like this, and another graph that I can denote like this, where this guy would be, I don't know, $q_1$ and this guy would be $q_2$.
+
+[01:29:45]
+[Lecturer]: And then in case 2, it's kind of more like this, where here I have this single vertex, and then I come with $k$, this is say $-k$ at this point, and then here I have some internal $q$. Okay?
+
+[01:30:35]
+[Student]: I think the reason you did—here is the difference. You have three and not six because it's not—the formula that you wrote is for choosing how many pairs there are inside there. But here the pair $\phi_1 \phi_4$ is equivalent to the pair $\phi_2 \phi_3$, because if you choose $\phi_1 \phi_4$, you choose with it $\phi_2 \phi_3$.
+
+[Lecturer]: Right. So what is the right formula then?
+
+[Student]: Well, the right formula is $\frac{n!}{(n/2)! \cdot 2^{n/2}}$.
+
+[Lecturer]: Oh, right! Two to the what? Yes, yes, yes, yes! Now I remember. You see, that's why I needed your help, because today I'm...
+
+[01:31:25]
+[Student]: Google's help, it's not that I...
+
+[Lecturer]: No, no, no, but it's written in my notes. Now I remember what you say. I already ran into this problem in the past. Crap. Why didn't I write this down? Wait a second.
+
+[01:32:10]
+[Lecturer]: One second. Give me one second. I swear to God that I wrote this formula, and it's super annoying me now. Yeah, you're right, of course. Shit. Super annoying.
+
+[01:33:05]
+[Lecturer]: Oh, wait a second. Yes! Ah, here it is! It's in Wick's theorem. I'm so stupid. So it's $2^{n/2}$, right? Over $2$, over $(n/2)!$. Yeah, here it is! It's in my notes, I have it. Okay. So that's true, that's true, because, okay, it says here, written as a sum of... yeah, I don't even know how I figured it out, but yeah. So this is the formula. You're right. So this is the number of combinations. Okay?
+
+[01:33:55]
+[Lecturer]: So what I wanted to say is that you'll find that you can combine them into two groups, group 1 and group 2. And the point in group 1 is that the pairing here, we choose those two to be, and then these connect internally. And for group 2, they interconnect. Now why are these so important? I'll explain to you why they're important. They're important because—oh, here I forgot something, which is the $1/Z$, yeah, the $1/Z$.
+
+[01:34:40]
+[Lecturer]: $G_1(k)$... Now why is this $1/Z$ important? Because you'll notice that diagrams of type 1, they're basically a product of something—of this zero correlation function basically—times, you know, a term that will actually appear in the calculation of $Z$. Because $Z$, we also don't know how to calculate $Z$, right? $Z$ is an expansion. And the way it turns out to be is that for any, you know, it doesn't have to end here. Like I could even dress $\phi$ partially with some interactions. Like later we're going to have higher orders of $n$, we could add connections internally, but maybe some terms will be disconnected inside.
+
+[01:35:30]
+[Lecturer]: And these kind of diagrams that are disconnected, they actually cancel out with $Z$. Because they all appear in the sum over $Z$, and you can convince yourself that, you know, as you expand to higher and higher orders, these disconnected diagrams will form the entire series that appears exactly in these disconnected ones. So what I'm trying to say is that when we do perturbation theory, we only consider the connected diagrams because of this $1/Z$. $1/Z$ will cancel the disconnected diagrams on the two sides. So we're only interested in these kind of diagrams of type 2. Okay, good. That's good.
+
+[01:36:20]
+[Lecturer]: And then these kind of diagrammatic... maybe I'll write it here. So when we write something like this—here we don't have $q$, $k$, and $k$—what we really mean is, this thing is kind of like $G(k)$—$G_0$, let's call it $G_0(k)$—$\lambda Q$ over $4! (2\pi)^{2d+1}$... $(2\pi)^{2d+1}$ over... ah, sorry, no, no, no, no, no.
+
+[01:37:15]
+[Lecturer]: Sorry, this is $G_0(k) \int \frac{d^d q}{(2\pi)^{d+1}}$—this is $d+1$, $d+1$—$\frac{(2\pi)^{d+1}}{q^2 + m^2}$, and then we have $G_0(k)$. Okay, this is what this expression gives us. The two $G(k)$'s, you know, they come from this line and this line, these pairings. And then this internal one comes from this line here, that you have here.
+
+[01:37:55]
+[Lecturer]: And the idea is that each one of these connections gives us a delta function. This gives like a delta function of $3$ and $4$. This gives a delta function of $1$—sorry, this gives a delta function that $1$ is equal to $-k$ and $2$ is—sorry, the other way around: $1$ is equal to $k$, $2$ is equal to $-k$. And $3$ and $4$ are actually opposite; they're like $3$ is equal to $-4$. And then we have this one last delta function that makes sure that anything that goes into the vertex comes out of the vertex.
+
+[01:38:35]
+[Lecturer]: So the vertex conserves momentum, and therefore we have this kind of situation. So the point is that, you know, if this is like $q$ coming in, then we have $q$ coming out. This is $k$ coming in, then we have $k$ coming out. We can denote it like this, and then this is the most generic thing we have. And then the only thing is that $Q$ is the combinatorial factor. Combinatorial factor. So the only really difficult thing we need to do—so in the end, what we really need to do is we need to divide these kind of expressions into terms like this, which are all the connected—all the ways we can connect the Feynman diagrams such that everything is connected, and nothing can be disconnected into bubbles like this.
+
+[01:39:30]
+[Lecturer]: By the way, you can think about these bubbles in the philosophy of field theory as bubbles in the vacuum, that these are fluctuations of the vacuum.
+[Student]: Also fluctuate?
+[Lecturer]: What?
+[Student]: Also fluctuate.
+[Lecturer]: Also fluctuate. These are like vacuum fluctuations. So it's like, you know, if you want to calculate corrections to your vacuum, you can think about them as like closed diagrams like this. But anyway, the point is that we take only connected ones, and then the only really hard work—so we can draw these diagrams, and then everything except $Q$ is basically just this expression. And $Q$ is the only thing that's really difficult to figure out, because we need to think about what the combinatorial factor is.
+
+[01:40:15]
+[Lecturer]: But before I do that, so then you understand that this kind of closed thing here is actually an integral. It becomes an integral. And then we can write the Feynman rules. So for every theory you're going to have what we call Feynman rules. And the Feynman rules, they guide you—they give you a mapping between a drawing and an integral.
+
+[01:40:55]
+[Lecturer]: Okay? So the Feynman rules for $\phi^4$ field theory is going to be:
+
+[01:41:40]
+[Lecturer]: The first Feynman rule is that each propagator—oh, I forgot to mention that this is like a propagator. And this guy here, this thing is called a vertex. So the only thing we have in this theory is the propagator and the vertex. Each propagator $G_0(k)$ is equal to $\frac{(2\pi)^d}{k^2 + m^2}$—is equal to a line like this, and we can put a $k$ on top of it.
+
+[01:42:35]
+[Lecturer]: Now, because this is a real field $\phi$, there is no directionality; it doesn't even matter. So you'll see later on that we can add arrows to these lines, and that gives a directionality, like a particle or an antiparticle. But here, because it's a real field, it doesn't even matter. So you can write it any way you like, and you can also see that because if you take $k$ to $-k$, it's invariant under this. But that's not the only reason, because there's also complex conjugation, which is going to be important.
+
+[01:43:15]
+[Lecturer]: And then each vertex, which we draw, it's basically $-\frac{\lambda}{(2\pi)^{3d+1}}$—ah, this is $d+1$, sorry—we draw it like this. And then we have $q_1, q_2, q_3$, and then $-q_1 - q_2 - q_3$. Okay? You can combine them any way you like, but that's how they build up.
+
+[01:44:00]
+[Lecturer]: And then three: you impose momentum conservation. Four is: integrate over all undetermined momenta. So what do we mean by undetermined? So this $k$, remember $k$ is a function of the external thing, so $k$ is fixed. But this $q$ that we ended up with in the diagram, it's undetermined. It's not external, and therefore we need to integrate over it.
+
+[01:44:50]
+[Lecturer]: And then the last Feynman rule is—maybe I'll write it here—five, sorry for being [messy], is: figure out what $Q$ is. So that's the last Feynman rule. Okay? So the only thing we don't know how to do is figure out $Q$. So now...
+
+[01:45:45]
+[Lecturer]: Yeah, so let me jump ahead with an example. I just want to... yeah. I just want to make one last comment about this order, and then we'll go to higher-order terms and try to get an intuition how to compute these combinatorial factors $Q$. How am I with time, by the way? So I just want to comment here—let me comment here—that this integral I can write as $G_0(k)^2$. We don't need this $G_0^2$, we can omit it, then assume that we know this $\frac{Q}{4!}$...
+
+[01:46:35]
+[Lecturer]: ...$(2\pi)^{2d+1}$. Wait, wait a second... aha, okay, $2d+1$. And then we have... and then we can rewrite this as $S_d$—$d$, $S_d$—an integral $dq \, \frac{q^d}{q^2 + m^2}$, where $S_d$ is $\frac{2\pi^{(d+1)/2}}{\Gamma(d/2 + 1)}$. This is the area of a sphere in $d+1$ dimensions.
+
+[01:47:30]
+[Lecturer]: So we can make—in this case, because it's so simple—we can just, and then this integral is whatever it gives. You can compute it; it depends on the dimension. You will notice that there are dimensions in which it diverges in the IR, which means small $q$. There are dimensions where it diverges in the UV, which is the large $q$. And there are dimensions where it is logarithmically divergent. And when we talk about renormalization group, you'll remember that, yeah. But actually, this diagram is not very interesting.
+
+[01:48:25]
+[Lecturer]: Okay, so I'm jumping over the disconnected diagrams. Now let's look at higher-order terms. Higher-order terms. So let's look at... oh, wait a second... yeah.
+
+[01:49:10]
+[Lecturer]: So that was $G_1$. $G_1$ we had—okay, great. So now let's look at the third-order term. Okay? So the third-order term. Why third order? Just as an example to try and deal with the combinatorial factors, to see how it works. So in this case, we have an integral $D\phi \, e^{-S_0}$, and then we have $\phi_k \phi_{-k}$, $\frac{1}{3!}$—this is the $\frac{1}{n!}$ that comes from the expansion—then we have $\left(-\frac{\lambda}{4!}\right)^3$, which is just the coupling constant.
+
+[01:50:05]
+[Lecturer]: And then we have an integral over $q$'s, let's call them $q$'s, then we have $\phi \phi \phi \phi$. And then we have an integral over $p$'s, $\phi \phi \phi \phi$. Then we have an integral over $l$'s, let's call them, $\phi \phi \phi \phi$. Okay? And now, within this, now we have many, many ways to connect them within Wick's theorem. This is, you know, insane. We have $1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11$—sorry, we have, okay, this alone is $12$, and then we have $14$, so that's a huge number, and...
+
+[01:50:55]
+[Student]: Around $135,000$.
+[Lecturer]: Yeah, around $100,000$. So you know already. Is it in the book?
+[Student]: No, no, actually not.
+[Lecturer]: Ah, you calculated it already. That's around $100,000$ combinations, and we're not going to do all of them today. So let's choose one and try to get, you know, the whole point of this is that we can divide these into diagrams, and let's try and look at a specific diagram and try to figure out what $Q$ would be for that diagram.
+
+[01:51:40]
+[Lecturer]: So we remember that these guys need to connect, right? We cannot have these disconnected. So I'm going to connect them in this way. So I'm going to take this guy here, this guy here, okay? Oh, sorry, no. This guy is going to connect here. Then I'm going to connect this guy internally. And then this guy is going to connect here. And then here, these guys are going to connect like this, like this, and like this.
+
+[01:52:20]
+[Lecturer]: And now let's draw the Feynman diagram that goes with that. So I'm going to draw the Feynman diagram here below. Okay? So we have $k$ on this side and $k$ on this side. That's what goes in and goes out. So you could imagine that this is like bisecting this. So one of these lines is like the incoming, and the other line is the outgoing. We've opened it.
+
+[01:53:00]
+[Lecturer]: Now we have the $p$'s. So this guy is closing internally, so we have something like this, an integral over $p$. Now what happens here? Here it's connecting, so basically, you see, okay, let me try and explain what I'm doing here. So this line here is this line. I'm now walking along this line, okay? So I'm connecting to this. So then this does a bubble internally; this is this bubble. This is $p$—oh, sorry, I called it $q$. This is an integral over $q$, okay?
+
+[01:53:40]
+[Lecturer]: Now I am continuing. Now this guy continues to connect here, okay? Okay, so that's this vertex. Now you already see that from this vertex I go out of the diagram, so this vertex continues out of the diagram. But there is a pair here that continues to another vertex. So it's like this and like this. And then this guy is going to be like an integral over $p$, and this diagram is going to be an integral over $l$.
+
+[01:54:25]
+[Lecturer]: Okay, so that's the Feynman diagram version of this thing. Okay? And in between, we can now figure out that it must be also $k$. How do I know that it needs to be $k$?
+[Student]: By conservation of momentum.
+[Lecturer]: Yes, I know that here I have an incoming of $k$. A bubble like this is $q$ coming in and $q$ coming out, so nothing added, nothing lost. So it goes back to $k$. And then same thing here. Here I have $p$ and this $l$—it's like $p$ coming out, $p$ coming in, $l$ coming out, $l$ coming in—and therefore it remains $k$. So this is the diagram we have.
+
+[01:55:00]
+[Lecturer]: So now let's calculate $Q$. What is the combinatorial factor of $Q$? So the claim is that this is $3! \times 4 \times 3 \times 4 \times 3 \times 2 \times 4 \times 3 \times \frac{1}{2}$. Okay, that's not very informative, but let's go one by one. So the claim is that this guy is interchange of vertices. Interchange of vertices.
+
+[01:55:50]
+[Lecturer]: What do I mean by that? So here I decided to connect, you know, $\phi(k)$—so I had this vertex, like the $q$ vertex was here, then the $p$ vertex was here, and the $l$ vertex was here. But I could actually interchange, right? I could choose to put the $L$ vertex here and the $Q$ vertex there, or make all the possible—
+
+[Student]: Permutations.
+[Lecturer]: Permutations, and that's $3!$. So that's this factor. Then we have... Okay. Now, what's going on? What's the time? Let me tell him I cannot answer. Okay. Should have left the phone in my office.
+
+[01:57:05]
+[Lecturer]: So what is this $4 \times 3$? $4 \times 3$ is the $Q$ vertex. You see, I could basically choose to connect this line here, here, here, or here, right? Then once I chose that, I have another choice, which is the external leg here. I could choose to put it here, here, or here. Then once I chose that, that's it. That's it for that vertex. These have to connect for this specific diagram. Okay?
+
+[01:57:50]
+[Lecturer]: Now let's go to this... Okay, so this—let me write. So it's $4 \times 3$ different ways to place the $Q$ vertex.
+
+[01:58:25]
+[Lecturer]: Okay, now it's exactly the same story for the $L$ vertex. Why? Because for the $L$ vertex, again, I could have this line come in here, here, here, or here. And then there's the other line, which I could choose anywhere I want, but then the last one where I connect is the same. So this is this $4 \times 3$. So it's different ways to place the $L$ vertex.
+
+[01:59:10]
+[Lecturer]: Now this guy is different because it's the $P$ vertex. See, the interesting fact about the $P$ vertex is that the $P$ vertex has all lines coming into it or going out of it. And therefore we have more choose options, right? Say I take this line, I could put it here, here, here, or here. Then once I chose that, I could have this line here, here, here, or here. And then the last one is I could have an external line, you know, here or here. And then once I chose that, the last line is... So this is actually—this is stupid, I could write this like $4!$ basically. Okay, whatever. But this is ways to place the $P$ vertex.
+
+[02:00:05]
+[Lecturer]: Okay, and then the $1/2$ factor... Okay, this I need to remember. Okay, ah. Now there's a $1/2$ factor which is a bit tricky because we chose $P$ and $L$ in an independent way. But imagine that I permute, like I decide to connect—sorry, I just counted, you know, the outgoing and ingoing here independently, but if I switch both this and this, like I permute these two and I permute these two together, it's actually the same thing. So I need to account for that by dividing by $2$.
+
+[02:00:50]
+[Lecturer]: So anytime I have that—so this is permuting legs in $P$ and $L$ simultaneously. Okay? So that gives us the entire $Q$ factor.
+
+[02:01:25]
+[Lecturer]: Okay, now you could say, okay, this is a disaster. Like I need to draw this, and then I need to figure out the whole thing. But there are a few rules that we can use which help. So I'm just going to read what I have written here. So the first thing is that the factor of $3!$ is actually quite generic, because anytime I have three vertices, I could choose three different ways to place it. Now you might notice that because I took a term of order $3$, I have a $\frac{1}{3!}$. So that means that anytime we choose a certain diagram, then on one hand we're going to have $\frac{1}{3!}$ or $\frac{1}{n!}$ depending on how many vertices, which gives us the order of the diagram, and that's always going to cancel with the combinatorical factor of how to place them. So we don't need to think about that. We can just place them, forget about this factor, and divide it with that one.
+
+[02:02:15]
+[Lecturer]: Okay. This will happen at every order. Additionally, because each vertex has four equivalent lines, there are typically four—because each... Okay, ah. So another issue is that each vertex like this, you can naively permute it. Like let's say this is $1, 2, 3, 4$, you can permute it in $4!$ ways, right? You can do $1, 3, 2, 4$, and so on and so forth. There are many ways, I'm not going to write all of them. So that means that generally this, this, and this should be compared to $4! \cdot 4! \cdot 4!$. Okay? And then what that implies is that actually I can define a parameter which I will call $S$, which is $Q$ over $(4!)^3$ in this case. So that will kind of kill all this, and then we find that this $S$ in our case is $1/8$, right? Because here we're missing a factor of $2$, here we're missing a factor of $2$, and then there is the additional $1/2$. So what we really want to know how to do is to understand this factor of $S$. And there are a few examples here.
+
+[02:03:05]
+[Lecturer]: So what I'm trying to say is that this factor of $S$ here is actually only due to the limitation of—okay, maybe I'm not being very clear, but I'll try to be clearer now. Imagine that I would have a diagram, okay, a general diagram where I just have like three orders, so I'm just drawing them like this. Okay? Then each one of these guys I can rearrange—so I can call this, I don't know, like the $Q$ vertex, the $L$ vertex, and the $P$ vertex just for names, okay? So I can permute them, I get the $3!$. And then each one of them internally I can play around with in $4!$ ways, so I get $(4!)^3$. But then when I start to connect them in different ways, that's when I start to get constraints. And these constraints are taken into account by $S$.
+
+[02:03:50]
+[Lecturer]: Okay? So let's try and gain intuition—I'll draw different diagrams and we can try and gain intuition how to compute this factor of $S$. This factor of $S$ is actually what we want to compute. So $Q$ is going to be $S \times (4!)^3$—
+[Student]: Also $3!$.
+[Lecturer]: What?
+[Student]: Also $3!$, like...
+[Lecturer]: Yeah, it's the reduced $Q$ after we...
+[Student]: Ah.
+[Lecturer]: Oh sorry, sorry, no, no, he's right, he's right. What I wanted to write is that $S$ is $\frac{1}{3!}$ in this case. No, that's right. I want to—you know, the $Q$ that I wrote here, okay, I want to—here I should have written... Oh, sorry, I didn't even write. So I want to write that this—okay, sorry. Okay, I didn't write this, so let me write it explicitly. Okay, let me take down the board. I'll write it, and then we can end.
+
+[02:04:35]
+[Lecturer]: Yeah, what I meant to say, okay, is that in the end—okay, yeah, yeah, this is super important. Because what I really want to say is that in the end, what I want to do is I just want to draw a diagram like that. And what this diagram really tells me is that this is $G_0(k)^3$—you know, here I have $k$, here I have $k$, here I have $k$—and then I have $\lambda$ to the power of... I have $3!$, $(4!)^3$, sorry, $3, 3, 3$. And then I have this integral, in this case $\int \frac{dp}{(2\pi)^{d+1}}$ over $q^2 + m^2$, and this whole thing is to the power of $3$. Right? I hope I'm not missing anything. This is $(-\lambda)^3$ in our case. And then there is this factor of $Q$. That's what I meant. So this factor of $Q$, okay, divided by $3! (4!)^3$ is what we call $S$. That's the point.
+
+[02:05:20]
+[Lecturer]: And now you could ask, okay, why did you even write that to begin with? But that kind of explains to you why when we wrote the theory originally, the $\phi^4$ field theory, we wrote it like $\mathcal{L} = \frac{1}{2}(\partial_\mu \phi)^2 + \frac{m^2}{2}\phi^2 + \frac{\lambda}{4!}\phi^4$. So this $4!$ was exactly for this combinatorical factor. And I'm emphasizing this because many times when you'll write a theory of your own, you won't have this $4!$. Okay? Because whatever, because you're writing some theory. And then you have to remember that what you actually have is $Q$, not this thing. If you figure out what the appropriate comparison is—and it's different for each kind of theory, like if it's a complex $\phi^4$ field theory, this whole thing becomes different, and I'll show you in a moment, and if you have a fermionic theory or Yukawa theory or QED or whatever, for each one of them how to compute these $S$'s is different. So you have to be careful. Yeah, but we'll talk about it.
+
+[02:06:10]
+[Lecturer]: So in our case that's what we call $S$ for this specific diagram, and now let's take a few examples and see that we understand how to compute $S$, and then I'll release you. So let's start from this diagram. In principle you could think that $S = 1$, but notice that if I denote this $1, 2, 3, 4$, then if I interchange between $2$ and $3$, but then also interchange between $1$ and $4$, then that reduces—right? Let's change $2$ and $3$. Let's change $2$ and $3$. Sorry.
+
+[02:06:50]
+[Lecturer]: So that means... Yeah, maybe you know what, maybe we should leave this to next week, but I'll just leave you with the numbers, okay? And then I can maybe explain them better. But in this case $S$ will be $1/2$, in this case $S$ will be $1/8$, and in this case $S$ will be $\frac{1}{3!}$. And the reason is because, you see, we should be careful of situations—here you have these two vertices, but actually, you know, if I choose these three, then I need to be careful of interchanging these three. So that kind of...
+
+[02:07:30]
+[Student]: If you switch between these three?
+[Lecturer]: Yes.
+[Student]: It's the same diagram, yeah, I think that's...
+[Lecturer]: No, if I exchange these three, of course it's the same diagram, but if I interchange any of these three and then make an interchange here, I can reach the same combination. So the actual only freedom I have is only interchanging these three. So I get, instead of the full factor I expect, I only have $3!$. And that gives me this factor here.
+
+[02:08:25]
+[Lecturer]: Okay, and here it's this entire vertex, $1, 2, 3, 4$, I can interchange... yeah, and here it's these two. So that's the $1/2$. But I will... you know, this is not something to explain in the last moment of the class. You can think about this at home and next week we'll figure out like the methodological way of figuring out these $S$ factors. Okay, but that's like a different... Okay? Have a nice weekend.
+[Student]: Thank you.

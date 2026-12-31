@@ -1,0 +1,927 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{9}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=sOGH_tkh2fE}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 9: יחסי קרמרס-קרוניג, הצגה ספקטרלית והמשכה אנליטית ממרחב מצוברה}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+\usetikzlibrary{decorations.markings}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.12cm}
+  {\rule{\textwidth}{1.6pt}}\\[0.50em]
+  {\Large תורת שדות קוונטית}\\[0.32em]
+  {\LARGE\bfseries הרצאה 9: יחסי קרמרס--קרוניג, הצגה ספקטרלית\\[0.14em] והמשכה אנליטית ממרחב מצוברה}\\[0.50em]
+  {\normalsize פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 12.6.2025}\\[0.40em]
+  {\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.16cm}
+
+\begin{glancebox}
+  \begin{itemize}\setlength{\itemsep}{1.6pt}\setlength{\parskip}{0pt}
+    \item \textbf{יחסי קרמרס--קרוניג (\textenglish{Kramers--Kronig}) וזהות סוחוצקי--פלמל:} מן האנליטיות של פונקציית התגובה $\chi(z)$ בחצי המישור העליון ($\operatorname{Im}z>0$) ודעיכתה באינסוף נובעים קשרים אינטגרליים דו-כיווניים בין החלק הראקטיבי $\chi'(\omega)=\operatorname{Re}\chi(\omega)$ לבין החלק הדיסיפטיבי $\chi''(\omega)=\operatorname{Im}\chi(\omega)$:
+    \begin{align*}
+      \chi'(\omega) &= \frac{1}{\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}\frac{\chi''(\omega')}{\omega'-\omega}\,d\omega'\,,
+      \qquad
+      \chi''(\omega) = -\frac{1}{\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}\frac{\chi'(\omega')}{\omega'-\omega}\,d\omega'\,, \\
+      \chi(\omega) &= \int_{-\infty}^{\infty}\frac{d\omega'}{\pi}\,\frac{\chi''(\omega')}{\omega'-\omega-i\varepsilon}\,.
+    \end{align*}
+    באמצעות משפט הקונבולוציה על $\chi(t)=2i\theta(t)\chi''(t)$ נסגר המעגל ומוכח כי החלק הדיסיפטיבי מהקומוטטור הוא אכן $\operatorname{Im}\chi(\omega)$.
+    \item \textbf{ההצגה הספקטרלית (הצגת להמן) וכלל הזהב של פרמי:} בבסיס המצבים העצמיים המדויקים של ההמילטוניאן הרב-חלקיקי $\hat{H}_0|n\rangle=E_n|n\rangle$ עם אלמנטי מטריצה $\phi^\alpha_{nm}=\langle n|\hat{\phi}_\alpha|m\rangle$, הסוספטיביליות הטנזורית מקבלת את הצורה
+    \begin{align*}
+      \chi''_{\alpha\beta}(\omega) &= \frac{\pi}{Z}\sum_{n,m}\bigl(e^{-\beta E_n}-e^{-\beta E_m}\bigr)\phi^\alpha_{nm}\phi^\beta_{mn}\,\delta\bigl(\omega-(E_m-E_n)\bigr)\,, \\
+      \chi_{\alpha\beta}(z) &= \frac{1}{Z}\sum_{n,m}\bigl(e^{-\beta E_n}-e^{-\beta E_m}\bigr)\frac{\phi^\alpha_{nm}\phi^\beta_{mn}}{E_m-E_n-z}\,,
+    \end{align*}
+    החושפת כי $\chi''$ מתארת בליעה ופליטה מאולצת בין רמות רב-חלקיקיות, וכי $\chi_{\alpha\beta}(z)$ מורכבת מקטבים פשוטים על הציר הממשי.
+    \item \textbf{מבנה הסינגולריות, חתך הסתעפות ותגובה מושהית לעומת מוקדמת:} בגבול התרמודינמי קטבי העירורים הבדידים מתלכדים ל\textbf{חתך הסתעפות} לאורך הציר הממשי המפריד בין שני ענפים אנליטיים: התגובה ה\textbf{מושהית} $\chi^R(\omega)=\chi(\omega+i0^+)$ מעל החתך וה\textbf{מוקדמת} $\chi^A(\omega)=\chi(\omega-i0^+)$ מתחתיו, עם קפיצת אי-רציפות $\chi^R(\omega)-\chi^A(\omega)=2i\chi''(\omega)$.
+    \item \textbf{גישור לזמן מדומה והמשכה אנליטית ממרחב מצוברה:} פונקציית התגובה המסודרת בזמן מדומה $\chi_M^{\alpha\beta}(\tau-\tau')=\langle\mathcal{T}_\tau\hat{\phi}_\alpha(\tau)\hat{\phi}_\beta(\tau')\rangle_0$ (המחושבת מנגזרות פונקציונליות של $Z[f]$) היא מחזורית ב-$\beta$, והתמרת מצוברה שלה בתדירויות בוזוניות $\omega_n=2\pi n/\beta$ מזדהה \textbf{זהותית} עם $\chi_{\alpha\beta}(z=i\omega_n)$:
+    \[
+      \chi_M^{\alpha\beta}(i\omega_n) = \chi_{\alpha\beta}(z=i\omega_n)
+      \quad\Longrightarrow\quad
+      \chi^R_{\alpha\beta}(\omega) = \left.\chi_M^{\alpha\beta}(i\omega_n)\right|_{i\omega_n \to \omega + i0^+}\,.
+    \]
+    \item \textbf{יישומים בתורת השדות --- פיזור ראמאן, בועת הקיטוב וריסון מהאנרגיה העצמית:} חישוב תגובת הצפיפות של גז פרמי בפיזור ראמאן (דרך צומת $\frac{e^2 A^2}{2m}\hat{c}^\dagger\hat{c}$) מצטמצם במרחב מצוברה לבועת לינדהרד $\Pi(i\omega_m,\vec{q})$ החלקה ונטולת הקטבים, וממשכה מיידית לריסון לנדאו בזמן ממשי; באופן מקביל, ממשוואת דייסון $G=(G_0^{-1}-\Sigma)^{-1}$ קובע $\operatorname{Im}\Sigma^R$ את קצב הריסון של עירורים קוואזי-חלקיקיים.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה משלים את פרק תורת התגובה הלינארית בהמשך להרצאה~\textenglish{8}, ומבסס את הגשר האנליטי המרכזי של תורת השדות הקוונטית בטמפרטורה סופית: מחישובים דיאגרמטיים נקיים במרחב מצוברה אל מדידות ניסיוניות בזמן ממשי.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\vspace{0.35cm}
+
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{11.4cm} >{\centering\arraybackslash}p{4.4cm}}
+\toprule
+\textbf{משמעות פיזיקלית / מתמטית} & \textbf{סימון} \\
+\midrule
+ההמילטוניאן הכולל בשיווי משקל $\hat{H}_0$ בתוספת הפרעת אילוץ חיצונית $\hat{V}(t)=-\int dx\,\sum_\alpha f_\alpha(x,t)\hat{\phi}_\alpha(x)$ (ביחידות $\hbar=1$, $k_B=1$). & $\hat{H}(t),\, \hat{H}_0,\, \hat{V}(t)$ \\
+פונקציית התגובה הלינארית המושהית (הסוספטיביליות הטנזורית) במרחב הזמן, במרחב התדירות הממשית ובמישור המרוכב $z\in\mathbb{C}$. & $\chi_{\alpha\beta}(t),\, \chi_{\alpha\beta}(\omega),\, \chi_{\alpha\beta}(z)$ \\
+פירוק פונקציית התגובה במרחב התדירות לחלק ראקטיבי ממשי $\chi'(\omega)=\operatorname{Re}\chi(\omega)$ וחלק דיסיפטיבי $\chi''(\omega)=\operatorname{Im}\chi(\omega)$. & $\chi'(\omega),\, \chi''(\omega)$ \\
+פונקציית המדרגה של הביסייד $\theta(t)$ והערך העיקרי של קושי (\textenglish{Cauchy Principal Value}) סביב קוטב פשוט על הציר הממשי. & $\theta(t),\, \mathcal{P}\!\int$ \\
+התגובה המושהית $\chi^R(\omega)=\lim_{\varepsilon\to 0^+}\chi(\omega+i\varepsilon)$ והתגובה המוקדמת $\chi^A(\omega)=\lim_{\varepsilon\to 0^+}\chi(\omega-i\varepsilon)$ משני עברי חתך ההסתעפות. & $\chi^R(\omega),\, \chi^A(\omega)$ \\
+מצבים עצמיים מדויקים של ההמילטוניאן הרב-חלקיקי $\hat{H}_0|n\rangle=E_n|n\rangle$, פונקציית החלוקה $Z=\operatorname{Tr}(e^{-\beta\hat{H}_0})$, ואלמנט המטריצה $\phi^\alpha_{nm}\equiv\langle n|\hat{\phi}_\alpha|m\rangle$. & $|n\rangle,\, E_n,\, Z,\, \phi^\alpha_{nm}$ \\
+פונקציית התגובה המסודרת בזמן מדומה $\chi_M^{\alpha\beta}(\tau-\tau')=\langle\mathcal{T}_\tau\hat{\phi}_\alpha(\tau)\hat{\phi}_\beta(\tau')\rangle_0$ ופונקציונל הפעולה האוקלידית $S[f]=S_0-\int_0^\beta d\tau\,\sum_\alpha f_\alpha\phi_\alpha$. & $\chi_M^{\alpha\beta}(\tau),\, \mathcal{T}_\tau,\, S[f],\, Z[f]$ \\
+תדירויות מצוברה הבוזוניות $\omega_n = \frac{2\pi n}{\beta}$ ($n\in\mathbb{Z}$) והתמרת מצוברה $\chi_M^{\alpha\beta}(i\omega_n)=\int_0^\beta d\tau\,\chi_M^{\alpha\beta}(\tau)e^{i\omega_n\tau}$. & $\omega_n,\, \chi_M^{\alpha\beta}(i\omega_n)$ \\
+פונקציית הצפיפות הספקטרלית החד-חלקיקית $A(\omega)=-2\operatorname{Im}G^R(\omega)$ ופקטור הסטטיסטיקה $\xi=+1$ לבוזונים ו-$\xi=-1$ לפרמיונים. & $A(\omega),\, \xi$ \\
+בועת הקיטוב הפרמיונית (לינדהרד) $\Pi(i\omega_m,\vec{q})$, צפיפות המצבים על משטח פרמי $N(0)=\frac{k_F^2}{2\pi^2 v_F}$, פרופגטור $G$, פרופגטור חשוף $G_0$ ואנרגיה עצמית $\Sigma$. & $\Pi,\, N(0),\, G,\, G_0,\, \Sigma$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+
+\section{חזרה תמציתית, זהות דיראק ויחסי קרמרס--קרוניג}
+
+\subsection[סיכום תורת התגובה הלינארית והוכחת אנליטיות]{סיכום תורת התגובה הלינארית והוכחת אנליטיות\timestamp{00:00:00}{0}}
+
+בהמשך ישיר להרצאה~\textenglish{8}, נתבונן במערכת קוונטית בשיווי משקל המתוארת על ידי המילטוניאן בלתי-תלוי בזמן $\hat{H}_0$ (היכול לכלול אינטראקציות רב-חלקיקיות מלאות) בתוספת הפרעת אילוץ חיצונית חלשה ותלויה בזמן:
+\begin{equation}
+  \hat{H}(t) = \hat{H}_0 + \hat{V}(t)\,,
+  \qquad
+  \hat{V}(t) = -\int_0^L dx\,f(x,t)\,\hat{\phi}(x)\,.
+  \label{eq:ham_review}
+\end{equation}
+בפיתוח תורת ההפרעות בתמונת האינטראקציה עד סדר לינארי ב-$\hat{V}(t)$ מתקבלת נוסחת קובו (\textenglish{Kubo Formula}) עבור השינוי בערך התצפית של השדה $\hat{\phi}(x,t)$ (בהנחת אינווריאנטיות להזזה במרחב ובזמן, $\xi=x-x'$, $\tau=t-t'$):
+\begin{align}
+  \bigl\langle\hat{\phi}(x,t) - \hat{\phi}_I(x,t)\bigr\rangle
+  &= \int_{-\infty}^{\infty} dt'\int_0^L dx'\,\chi(x-x',\,t-t')\,f(x',t')\,, \nonumber\\
+  \chi(\xi,\tau)
+  &= i\theta(\tau)\,\bigl\langle\bigl[\hat{\phi}_I(\xi,\tau),\,\hat{\phi}(0,0)\bigr]\bigr\rangle_0\,.
+  \label{eq:kubo_review}
+\end{align}
+
+קצב השקעת האנרגיה (ההספק הרגעי הנבלע במערכת) מן השדה החיצוני הוא $\frac{dE}{dt} = \frac{d}{dt}\langle\hat{H}(t)\rangle$. שימוש במשוואת שרדינגר מבטיח כי נגזרות המצב מתבטלות במדויק, כך שרק הנגזרת המפורשת בזמן של $\hat{H}(t)$ שורדת:
+\begin{align}
+  \frac{d}{dt}\langle\psi(t)|\hat{H}(t)|\psi(t)\rangle
+  &= \left\langle\psi(t)\middle|\frac{\partial\hat{H}}{\partial t}\middle|\psi(t)\right\rangle
+  + \underbrace{\left\langle\frac{d\psi}{dt}\middle|\hat{H}\middle|\psi\right\rangle}_{+\frac{i}{\hbar}\langle\psi|\hat{H}^2|\psi\rangle}
+  + \underbrace{\left\langle\psi\middle|\hat{H}\middle|\frac{d\psi}{dt}\right\rangle}_{-\frac{i}{\hbar}\langle\psi|\hat{H}^2|\psi\rangle} \nonumber\\
+  &= \left\langle\frac{\partial\hat{H}}{\partial t}\right\rangle
+  = -\int_0^L dx\,\dot{f}(x,t)\,\langle\psi(t)|\hat{\phi}(x)|\psi(t)\rangle\,.
+  \label{eq:hellmann_feynman_power}
+\end{align}
+(מנקודת המבט של תמונת הייזנברג, זוהי תוצאה מיידית מן העובדה ש-$[\hat{H},\hat{H}]=0$, כך שההמילטוניאן אינו מחולל דינמיקה של עצמו.) הצבת~\eqref{eq:kubo_review} בתוך~\eqref{eq:hellmann_feynman_power} עד סדר ריבועי באילוץ, הגדרת החלק הדיסיפטיבי
+\begin{equation}
+  \chi''(x-x',\,t-t') \equiv \frac{1}{2}\bigl\langle\bigl[\hat{\phi}_I(x,t),\,\hat{\phi}_I(x',t')\bigr]\bigr\rangle_0
+  \quad\Longrightarrow\quad
+  \chi(x-x',\,t-t') = 2i\,\theta(t-t')\,\chi''(x-x',\,t-t')\,,
+  \label{eq:chi_chi_pp_review}
+\end{equation}
+ומיצוע על מחזור אילוץ מונוכרומטי מניבים את הספק הדיסיפציה הממוצע $\overline{P} = \overline{\frac{dE}{dt}} = \frac{\omega}{2}|f_\omega|^2\chi''(\omega)$ (שכן האיבר מסדר ראשון $\int dx\,\dot{f}\langle\hat{\phi}_I\rangle_0$ מתנדנד ומתאפס במיצוע). בשיווי משקל תרמי, משפט הפלקטואציה--דיסיפציה (\textenglish{FDT}) קושר את $\chi''$ אל פונקציית הקורלציה של תנודות שיווי המשקל $S(x-x',t-t')=\langle\delta\hat{\phi}(x,t)\delta\hat{\phi}(x',t')\rangle_0$ (כאשר כאן $\delta\hat{\phi}=\hat{\phi}-\langle\hat{\phi}\rangle_0$ ללא כל הפרעה חיצונית):
+\begin{equation}
+  S(x-x',\omega) = e^{\beta\omega}\,S(x'-x,-\omega)
+  \quad\Longrightarrow\quad
+  \chi''(x-x',\omega) = \frac{1}{2}\bigl(1 - e^{-\beta\omega}\bigr)\,S(x-x',\omega)\,.
+  \label{eq:fdt_review}
+\end{equation}
+
+עמוד התווך האנליטי של תורת התגובה הלינארית הוא תנאי ה\textbf{סיבתיות}: $\chi(t) = 0$ לכל $t < 0$. בייצוג פורייה הפוך (המומשך אנליטית ל-$z\in\mathbb{C}$),
+\begin{equation}
+  \chi(t<0) = \int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\,\chi(\omega)\,e^{-i\omega t}
+  = \oint_{\mathcal{C}_+}\frac{dz}{2\pi}\,\chi(z)\,e^{-izt} = 0\,,
+  \label{eq:causality_contour_review}
+\end{equation}
+כאשר סגירת המסלול $\mathcal{C}_+$ בחצי המישור העליון ($\operatorname{Im}z > 0$) אינה מוסיפה תרומה מן הקשת האינסופית בזכות הדעיכה האקספוננציאלית $|e^{-izt}| = e^{-(\operatorname{Im}z)|t|} \to 0$ לכל $t<0$ (בהנחה ש-$\chi(z)$ אינה מתבדרת אקספוננציאלית באינסוף). מכאן נובע כי $\chi(z)$ חייבת להיות \textbf{אנליטית בכל חצי המישור העליון} ($\operatorname{Im}z > 0$).
+
+כדי לוודא ששני קטבים (או יותר) בחצי המישור העליון אינם יכולים לבטל זה את זה בדרך של ביטול שאריות, נבחן אנסאץ בעל שני קטבים פשוטים $z_1 \neq z_2$ ב-$\operatorname{Im}z > 0$ ופונקציה אנליטית $g(z)$:
+\begin{equation}
+  \chi(z) = \frac{g(z)}{(z - z_1)(z - z_2)}\,.
+  \label{eq:two_poles_ansatz}
+\end{equation}
+הדרישה שסכום השאריות של $\chi(z)e^{-izt}$ יתאפס כופה:
+\begin{equation}
+  \frac{g(z_1)\,e^{-iz_1 t}}{z_1 - z_2} + \frac{g(z_2)\,e^{-iz_2 t}}{z_2 - z_1} = 0
+  \quad\Longleftrightarrow\quad
+  \frac{g(z_1)}{g(z_2)} = e^{i(z_1 - z_2)t} \qquad \forall\,t < 0\,.
+  \label{eq:two_poles_contradiction}
+\end{equation}
+אגף שמאל של משוואה~\eqref{eq:two_poles_contradiction} הוא קבוע בלתי-תלוי בזמן, ואילו אגף ימין הוא פונקציה לא-טריוויאלית של $t$ לכל $z_1\neq z_2$. לפיכך ניתן לאפס את הסכום לכל היותר ברגע יחיד, אך לעולם לא לכל $t < 0$ בו-זמנית. נימוק דומה שולל גם חתכי הסתעפות סופיים ב-$\operatorname{Im}z > 0$ (התורמים איברים מתנדנדים ודועכים ב-$t$), וכפי שראינו בהרצאה~\textenglish{8}, ההוכחה המיידית ביותר מן ההתמרה הישירה $\chi(z)=\int_0^\infty dt\,\chi(t)e^{izt}$ מאשרת הן את האנליטיות ב-$\operatorname{Im}z > 0$ והן את הדעיכה $\lim_{|z|\to\infty}\chi(z)=0$ בכל חצי המישור העליון.
+
+\subsection[ערך עיקרי וזהות סוחוצקי--פלמל (דיראק)]{ערך עיקרי וזהות סוחוצקי--פלמל (דיראק)\timestamp{00:23:25}{1405}}
+
+כדי לתרגם את האנליטיות של $\chi(z)$ לקשרים מפורשים בין $\chi'(\omega)$ ל-$\chi''(\omega)$ --- ולהוכיח סופית כי $\chi''(\omega)$ שהוגדרה דרך הקומוטטור~\eqref{eq:chi_chi_pp_review} היא אכן $\operatorname{Im}\chi(\omega)$ --- נפתח בעיקוף מתמטי קצר על פונקציות אנליטיות.
+
+נניח כי $\rho(\omega')$ היא פונקציה חלקה (ואנליטית בסביבת הציר הממשי) הדועכת מהר דיה ב-$|\omega'|\to\infty$, ונגדיר עבור $z\in\mathbb{C}\setminus\mathbb{R}$ את הפונקציה האינטגרלית (התמרת קושי):
+\begin{equation}
+  f(z) \equiv \frac{1}{i\pi}\int_{-\infty}^{\infty}\frac{\rho(\omega')}{\omega' - z}\,d\omega'\,.
+  \label{eq:cauchy_transform_def}
+\end{equation}
+עבור $z=\omega\in\mathbb{R}$ האינטגרל~\eqref{eq:cauchy_transform_def} מתבדר בקוטב $\omega'=\omega$ ולכן אינו מוגדר היטב. הסטה אינפיניטסימלית של הקוטב אל מעל או מתחת לציר הממשי, $z = \omega \pm i\varepsilon$ ($\varepsilon \to 0^+$), הופכת את האינטגרל למתכנס ומובחן היטב. הגבול $\varepsilon \to 0^+$ מנוסח באמצעות \textbf{זהות סוחוצקי--פלמל} (המכונה בפיזיקה גם \emph{זהות דיראק}):
+\begin{align}
+  \lim_{\varepsilon \to 0^+}\frac{1}{x \mp i\varepsilon}
+  &= \mathcal{P}\!\left(\frac{1}{x}\right) \pm i\pi\,\delta(x)\,, \nonumber\\
+  \lim_{\varepsilon \to 0^+}\frac{1}{\omega' - (\omega \pm i\varepsilon)}
+  &= \mathcal{P}\!\left(\frac{1}{\omega' - \omega}\right) \pm i\pi\,\delta(\omega' - \omega)
+  \qquad (x = \omega' - \omega)\,.
+  \label{eq:sokhotski_plemelj}
+\end{align}
+כאן $\mathcal{P}$ מציינת את ה\textbf{ערך העיקרי של קושי} (\textenglish{Cauchy Principal Value}) --- לא אופרטור אלא מוסכמה חלוקתית (המובנת, בדומה לפונקציית דלתא, אך ורק תחת אינטגרל) הלוקחת את שני עברי הקוטב במשקל סימטרי זהה:
+\begin{equation}
+  \mathcal{P}\!\int_{-\infty}^{\infty}\frac{\rho(\omega')}{\omega' - \omega}\,d\omega'
+  \equiv \lim_{\delta \to 0^+}\left(\int_{-\infty}^{\omega-\delta} + \int_{\omega+\delta}^{\infty}\right)\frac{\rho(\omega')}{\omega'-\omega}\,d\omega'
+  = \int_{0}^{\infty}\frac{\rho(\omega + u) - \rho(\omega - u)}{u}\,du\,.
+  \label{eq:principal_value_def}
+\end{equation}
+הגדרת הסימטריה חיונית משום שאינטגרל כגון $\int_{-\infty}^{\infty}\frac{dx}{x}$ מתבדר בראשית וערכו תלוי באופן לקיחת הגבולות; רק הערך העיקרי $\mathcal{P}\!\int_{-\infty}^{\infty}\frac{dx}{x}=0$ מבטיח ביטול סימטרי מדויק.
+
+הצבת~\eqref{eq:sokhotski_plemelj} בתוך~\eqref{eq:cauchy_transform_def} נותנת מיידית
+\begin{equation}
+  f(\omega \pm i\varepsilon)
+  = \frac{1}{i\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}\frac{\rho(\omega')}{\omega' - \omega}\,d\omega'
+  \;\pm\; \rho(\omega)\,,
+  \label{eq:f_pm_expansion}
+\end{equation}
+ומחיבור וחיסור שני הענפים מתקבלות שתי הזהויות המרכזיות (בגבול $\varepsilon\to 0^+$):
+\begin{align}
+  \frac{1}{2}\bigl[f(\omega + i\varepsilon) - f(\omega - i\varepsilon)\bigr] &= \rho(\omega)\,,
+  \label{eq:jump_identity} \\[4pt]
+  \frac{1}{2}\bigl[f(\omega + i\varepsilon) + f(\omega - i\varepsilon)\bigr] &= \frac{1}{i\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}\frac{\rho(\omega')}{\omega' - \omega}\,d\omega'\,.
+  \label{eq:avg_identity}
+\end{align}
+זהות~\eqref{eq:jump_identity} מראה כי $f(z)$ אכן אי-רציפה לאורך הציר הממשי, ושיעור הקפיצה שלה על פני הציר משחזר את $\rho(\omega)$ (כפי שנובע גם ממשפט השאריות של קושי), בעוד שהממוצע~\eqref{eq:avg_identity} משחזר את התמרת הילברט של $\rho$.
+
+\subsection[גזירת יחסי קרמרס--קרוניג וההצגה האינטגרלית של $\chi(\omega)$]{גזירת יחסי קרמרס--קרוניג וההצגה האינטגרלית של $\chi(\omega)$\timestamp{00:30:35}{1835}}
+
+ניישם כעת את התוצאות~\eqref{eq:jump_identity}--\eqref{eq:avg_identity} על פונקציית התגובה $\rho(\omega') = \chi(\omega')$, הידועה כאנליטית בכל חצי המישור העליון ודועכת לאפס באינסוף בו:
+\begin{equation}
+  f(z) = \frac{1}{i\pi}\int_{-\infty}^{\infty}d\omega'\,\frac{\chi(\omega')}{\omega' - z}\,.
+  \label{eq:f_of_chi}
+\end{equation}
+מחיסור משוואה~\eqref{eq:jump_identity} ממשוואה~\eqref{eq:avg_identity} (עם $\rho=\chi$) נקבל:
+\begin{equation}
+  f(\omega - i\varepsilon)
+  = \frac{1}{i\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}d\omega'\,\frac{\chi(\omega')}{\omega' - \omega}
+  - \chi(\omega)\,.
+  \label{eq:f_minus_diff}
+\end{equation}
+מאידך, נחשב את $f(\omega - i\varepsilon)$ ישירות על ידי סגירת מסלול האינטגרציה בחצי המישור העליון של המשתנה המרוכב $z'$ (ראו איור~\ref{fig:kk_contour}):
+\begin{equation}
+  f(\omega - i\varepsilon)
+  = \frac{1}{i\pi}\int_{-\infty}^{\infty}d\omega'\,\frac{\chi(\omega')}{\omega' - (\omega - i\varepsilon)}
+  = \frac{1}{i\pi}\oint_{\mathcal{C}_+}dz'\,\frac{\chi(z')}{z' - z_0}\,,
+  \qquad z_0 \equiv \omega - i\varepsilon\,.
+  \label{eq:f_minus_contour}
+\end{equation}
+הקוטב $z_0 = \omega - i\varepsilon$ נמצא \textbf{מתחת לציר הממשי} (מחוץ למסלול $\mathcal{C}_+$), $\chi(z')$ אנליטית ללא קטבים בתוך $\mathcal{C}_+$, ועל הקשת העליונה $z'=Re^{i\theta}$ הגורם $\frac{dz'}{z'-z_0}=i\,d\theta$ כפול $\chi(Re^{i\theta})\to 0$ מתאפס בגבול $R\to\infty$. לכן, לפי משפט האינטגרל של קושי, $f(\omega - i\varepsilon) = 0$!
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.86]
+  % UHP shading
+  \fill[navybg!65] (-3.5,0) rectangle (3.5,2.75);
+
+  % Axes
+  \draw[-{Stealth[length=5.5pt]}, slate, line width=0.8pt] (-3.6,0) -- (3.8,0)
+    node[right, font=\small, black] {$\operatorname{Re} z' = \omega'$};
+  \draw[-{Stealth[length=5.5pt]}, slate, line width=0.8pt] (0,-1.15) -- (0,2.9)
+    node[above, font=\small, black] {$\operatorname{Im} z'$};
+
+  % Semicircle contour C_+ in UHP
+  \draw[burgundy, line width=1.45pt,
+        postaction={decorate},
+        decoration={markings,
+          mark=at position 0.28 with {\arrow{Stealth[length=6pt]}},
+          mark=at position 0.78 with {\arrow{Stealth[length=6pt]}}}]
+    (-2.85,0.06) -- (2.85,0.06);
+  \draw[navy, line width=1.45pt,
+        postaction={decorate},
+        decoration={markings,
+          mark=at position 0.25 with {\arrow{Stealth[length=6pt]}},
+          mark=at position 0.75 with {\arrow{Stealth[length=6pt]}}}]
+    (2.85,0.06) arc[start angle=0, end angle=180, radius=2.85];
+  \node[navy, font=\footnotesize, fill=white, inner sep=1.2pt] at (2.55,2.35)
+    {$\mathcal{C}_+$ ($z' = R e^{i\theta},\ R\to\infty$)};
+
+  % Pole markers
+  \fill[black] (0.55,0) circle (1.7pt);
+  \node[below right, font=\footnotesize, inner sep=1.5pt] at (0.55,-0.02) {$\omega$};
+
+  % Pole at omega + i*eps (inside)
+  \node[ochre, font=\bfseries\small] at (0.55,0.58) {$\times$};
+  \node[ochre!90!black, font=\footnotesize, right, fill=white, inner sep=1pt] at (0.72,0.62)
+    {$\omega + i\varepsilon$ (inside)};
+
+  % Pole at z_0 = omega - i*eps (outside)
+  \node[burgundy, font=\bfseries\small] at (0.55,-0.62) {$\times$};
+  \node[burgundy, font=\footnotesize, right, fill=white, inner sep=1pt] at (0.72,-0.65)
+    {$z_0 = \omega - i\varepsilon$ (outside $\mathcal{C}_+ \Rightarrow f(\omega-i\varepsilon)=0$)};
+
+  % Analyticity callout
+  \node[navy, font=\footnotesize, align=center, fill=white, draw=navy!45, rounded corners=2pt, inner sep=3pt]
+    at (-1.35,1.45) {$\chi(z')$ analytic in UHP\\[-1pt]$\chi(Re^{i\theta}) \to 0$};
+\end{tikzpicture}
+\end{english}
+\caption{מסלול האינטגרציה $\mathcal{C}_+$ בחצי המישור העליון של המשתנה $z'$ לחישוב $f(\omega-i\varepsilon)$: מכיוון ש-$\chi(z')$ אנליטית ב-$\operatorname{Im}z'>0$ ודועכת על הקשת האינסופית, והקוטב $z_0=\omega-i\varepsilon$ שוכן מחוץ למסלול, מתקבל $f(\omega-i\varepsilon)=0$ לפי משפט קושי.}
+\label{fig:kk_contour}
+\end{figure}
+
+\begin{aibox}{דיוק גבול ההתכנסות: המקרה של תגובה קבועה $\chi_\infty \neq 0$}
+הדרישה שתרומת הקשת העליונה באינטגרל~\eqref{eq:f_minus_contour} תתאפס מחייבת ש-$\chi(z')$ תדעך באינסוף ($\lim_{|z'|\to\infty}\chi(z')=0$). עבור מערכות בעלות גבול תדירות גבוהה קבוע ושונה מאפס, $\lim_{|\omega|\to\infty}\chi(\omega)=\chi_\infty\in\mathbb{R}$ (תרומה מיידית פרופורציונית ל-$\chi_\infty\delta(t)$, כגון קבוע דיאלקטרי של ריק או תרומה דיאמגנטית), האינטגרל על הקשת העליונה תורם $\frac{1}{i\pi}\int_0^\pi \chi_\infty i\,d\theta = \chi_\infty \neq 0$, ולכן $f(\omega-i\varepsilon) = -\chi_\infty$. במקרה זה יש להפעיל את המשפט על ההפרש הדועך $\tilde{\chi}(z) \equiv \chi(z) - \chi_\infty$, ומתקבלים יחסי קרמרס--קרוניג עם חיסור יחיד: $\chi'(\omega) - \chi_\infty = \frac{1}{\pi}\mathcal{P}\!\int_{-\infty}^{\infty}\frac{\chi''(\omega')}{\omega'-\omega}\,d\omega'$.
+\end{aibox}
+
+השוואת $f(\omega-i\varepsilon)=0$ אל משוואה~\eqref{eq:f_minus_diff} מניבה את הזהות העצמית של פונקציית התגובה הסיבתית:
+\begin{equation}
+  \chi(\omega) = \frac{1}{i\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}d\omega'\,\frac{\chi(\omega')}{\omega' - \omega}\,.
+  \label{eq:chi_self_hilbert}
+\end{equation}
+נפרק כעת את $\chi(\omega)$ לחלק ממשי ומדומה, $\chi(\omega) = \chi'(\omega) + i\chi''(\omega)$ (עבור שדה סקלרי הרמיטי, $\chi', \chi'' \in \mathbb{R}$). השוואת החלק הממשי והחלק המדומה בשני אגפי~\eqref{eq:chi_self_hilbert} (תוך שימוש ב-$\frac{1}{i}=-i$) מניבה את \textbf{יחסי קרמרס--קרוניג}:
+
+\begin{defbox}{יחסי קרמרס--קרוניג (\textenglish{Kramers--Kronig Relations}) וההצגה האינטגרלית}
+עבור כל פונקציית תגובה סיבתית $\chi(\omega) = \chi'(\omega) + i\chi''(\omega)$ הדועכת באינסוף בחצי המישור העליון, החלק הראקטיבי והחלק הדיסיפטיבי קובעים זה את זה באופן מלא:
+\begin{equation}
+  \chi'(\omega) = \frac{1}{\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}d\omega'\,\frac{\chi''(\omega')}{\omega' - \omega}\,,
+  \qquad
+  \chi''(\omega) = -\frac{1}{\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}d\omega'\,\frac{\chi'(\omega')}{\omega' - \omega}\,.
+  \label{eq:kramers_kronig}
+\end{equation}
+באופן שקול, כל פונקציית התגובה המרוכבת משוחזרת במלואה מתוך החלק הדיסיפטיבי $\chi''(\omega)$ בלבד:
+\begin{equation}
+  \chi(\omega) = \int_{-\infty}^{\infty}\frac{d\omega'}{\pi}\,\frac{\chi''(\omega')}{\omega' - \omega - i\varepsilon}\,,
+  \qquad
+  \chi(z) = \int_{-\infty}^{\infty}\frac{d\omega'}{\pi}\,\frac{\chi''(\omega')}{\omega' - z}
+  \quad (\operatorname{Im}z > 0)\,.
+  \label{eq:kk_spectral_integral}
+\end{equation}
+\end{defbox}
+
+את הצורה~\eqref{eq:kk_spectral_integral} מקבלים מהגדרת הפונקציה העזרית $g(z)$ וחיבור~\eqref{eq:jump_identity}--\eqref{eq:avg_identity} ($\rho=\chi''$):
+\begin{align}
+  g(z) &\equiv \frac{1}{i\pi}\int_{-\infty}^{\infty}d\omega'\,\frac{\chi''(\omega')}{\omega' - z}\,,
+  \label{eq:g_aux} \\[2pt]
+  g(\omega + i\varepsilon)
+  &= \chi''(\omega) + \frac{1}{i\pi}\,\mathcal{P}\!\int_{-\infty}^{\infty}d\omega'\,\frac{\chi''(\omega')}{\omega' - \omega}
+  = \chi''(\omega) - i\,\chi'(\omega)
+  = -i\bigl[\chi'(\omega) + i\chi''(\omega)\bigr]
+  = \frac{\chi(\omega)}{i}\,,
+  \label{eq:g_to_chi}
+\end{align}
+ומכאן $i\,g(\omega+i\varepsilon) = \chi(\omega)$ משחזר את~\eqref{eq:kk_spectral_integral}. משוואה~\eqref{eq:kk_spectral_integral} אף \textbf{סוגרת את המעגל} עם הגדרת $\chi''$ מן הקומוטטור~\eqref{eq:chi_chi_pp_review}: מ-$\chi(t)=2i\,\theta(t)\,\chi''(t)$, מהתמרת הפורייה של $\theta(t)$ וממשפט הקונבולוציה מתקבל ישירות
+\begin{align}
+  \tilde{\theta}(\omega)
+  &= \int_{-\infty}^{\infty}dt\,\theta(t)\,e^{i(\omega+i\varepsilon)t}
+  = \left[\frac{e^{i(\omega+i\varepsilon)t}}{i(\omega+i\varepsilon)}\right]_0^{\infty}
+  = \frac{i}{\omega + i\varepsilon}\,,
+  \label{eq:theta_fourier} \\[3pt]
+  \chi(\omega)
+  &= 2i\int_{-\infty}^{\infty}\frac{d\omega'}{2\pi}\,\tilde{\theta}(\omega - \omega')\,\chi''(\omega')
+  = \int_{-\infty}^{\infty}\frac{d\omega'}{\pi}\,\frac{-1}{\omega - \omega' + i\varepsilon}\,\chi''(\omega')
+  = \int_{-\infty}^{\infty}\frac{d\omega'}{\pi}\,\frac{\chi''(\omega')}{\omega' - \omega - i\varepsilon}\,.
+  \label{eq:convolution_closure}
+\end{align}
+עבור אופרטור הרמיטי $\hat{\phi}^\dagger=\hat{\phi}$ מתקיים $[\chi''(t)]^*=-\chi''(t)=\chi''(-t)$, ולכן $\chi''(\omega)$ \textbf{ממשית לחלוטין} ואי-זוגית ($\chi''(-\omega)=-\chi''(\omega)$). הפעלת~\eqref{eq:sokhotski_plemelj} על~\eqref{eq:convolution_closure} מוכיחה סופית ש-$\chi''(\omega)$ מהקומוטטור זהה ל-$\operatorname{Im}\chi(\omega)$ (איור~\ref{fig:kk_lorentzian}).
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.90\textwidth]{figures/fig_kk_lorentzian.pdf}
+\end{english}
+\caption{אימות מספרי של יחסי קרמרס--קרוניג עבור מתנד מרוסן $\chi(\omega)=\omega_0^2/(\omega_0^2-\omega^2-i\gamma\omega)$ ($\gamma/\omega_0=0.28$): (סעיף \textenglish{(a)}) החלק הראקטיבי הזוגי $\chi'(\omega)$ (כחול) מתלכד בדיוק $<10^{-5}$ עם האינטגרל~\eqref{eq:kramers_kronig} מ-$\chi''$ (אדום); (סעיף \textenglish{(b)}) החלק הדיסיפטיבי האי-זוגי $\chi''(\omega)$, החיובי לבליעה ($\omega>0$) ושלילי לפליטה ($\omega<0$).}
+\label{fig:kk_lorentzian}
+\end{figure}
+
+\begin{rulebox}{משמעות ניסיונית בספקטרוסקופיה ומגבלת רוחב-הפס}
+יחסי קרמרס--קרוניג~\eqref{eq:kramers_kronig} מאפשרים לניסיונאים בספקטרוסקופיה אופטית, מגנטית וניוטרונית לשחזר את פונקציית התגובה המלאה (למשל מקדם השבירה או ההחזרה $\chi'$) מתוך מדידת הבליעה/הדיסיפציה $\chi''$ בלבד, או להפך. האתגר המעשי העיקרי הוא שהאינטגרל משתרע על כל התחום $(-\infty,\infty)$, ולכן ביישומים ניסיוניים נדרשות אקסטרפולציות אסימפטוטיות מחוץ לחלון התדירויות הנמדד.
+\end{rulebox}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+
+\section{ההצגה הספקטרלית (להמן) ומבנה הסינגולריות במישור המרוכב}
+
+\subsection[גזירת ההצגה הספקטרלית של $\chi''_{\alpha\beta}(\omega)$ והאינטואיציה של כלל הזהב]{גזירת ההצגה הספקטרלית של $\chi''_{\alpha\beta}(\omega)$ והאינטואיציה של כלל הזהב\timestamp{00:57:30}{3450}}
+
+נעבור כעת מניתוח אקסיומטי של סיבתיות אל המבנה המיקרוסקופי המדויק של פונקציית התגובה בשיווי משקל תרמי בטמפרטורה $T=\beta^{-1}$. לשם כלליות, נרחיב את הצימוד לשדה וקטורי או מרובה-רכיבים $\hat{\phi}_\alpha$ (כך שהסוספטיביליות $\chi_{\alpha\beta}$ היא טנזור במקום סקלר). נניח כי באופן עקרוני פתור הספקטרום המדויק של ההמילטוניאן הרב-חלקיקי הבלתי-תלוי בזמן:
+\begin{equation}
+  \hat{H}_0 |n\rangle = E_n |n\rangle\,,
+  \qquad
+  \sum_m |m\rangle\langle m| = \idop\,.
+  \label{eq:exact_eigenbasis}
+\end{equation}
+(גם בתורת שדות, שבה הקואורדינטה הקוונטית היא ערך השדה $\phi(x)$ והמיקום $x$ משמש כאינדקס רציף, קיימים פונקציונלי גל ומצבים עצמיים מוגדרים היטב $|n\rangle$ עם ערכי אנרגיה ממשיים $E_n$, משום ש-$\hat{H}_0$ הרמיטי.)
+
+נתבונן בחלק הדיסיפטיבי של פונקציית התגובה הטנזורית בשיווי משקל תרמי (תוך שימוש באינווריאנטיות להזזה בזמן):
+\begin{equation}
+  \chi''_{\alpha\beta}(t)
+  = \frac{1}{2}\bigl\langle\bigl[\hat{\phi}_\alpha(t),\,\hat{\phi}_\beta(0)\bigr]\bigr\rangle_0
+  = \frac{1}{2Z}\operatorname{Tr}\!\left\{e^{-\beta\hat{H}_0}\left[e^{i\hat{H}_0 t}\hat{\phi}_\alpha e^{-i\hat{H}_0 t}\hat{\phi}_\beta - \hat{\phi}_\beta e^{i\hat{H}_0 t}\hat{\phi}_\alpha e^{-i\hat{H}_0 t}\right]\right\}.
+  \label{eq:chi_pp_trace_start}
+\end{equation}
+נרשום את העקבה בבסיס המצבים העצמיים $|n\rangle$ ונחדיר יחס שלמות $\sum_m |m\rangle\langle m| = \idop$ בין שני אופרטורי השדה בכל אחד משני האיברים:
+\begin{align}
+  \chi''_{\alpha\beta}(t)
+  &= \frac{1}{2Z}\sum_{n,m}\Bigl[
+       \langle n|e^{-\beta\hat{H}_0}e^{i\hat{H}_0 t}\hat{\phi}_\alpha|m\rangle\langle m|e^{-i\hat{H}_0 t}\hat{\phi}_\beta|n\rangle
+     - \langle n|e^{-\beta\hat{H}_0}\hat{\phi}_\beta|m\rangle\langle m|e^{i\hat{H}_0 t}\hat{\phi}_\alpha e^{-i\hat{H}_0 t}|n\rangle
+     \Bigr] \nonumber\\[4pt]
+  &= \frac{1}{2Z}\sum_{n,m} e^{-\beta E_n}\left[
+       e^{i(E_n - E_m)t}\,\phi^\alpha_{nm}\phi^\beta_{mn}
+     - e^{i(E_m - E_n)t}\,\phi^\beta_{nm}\phi^\alpha_{mn}
+     \right],
+  \label{eq:chi_pp_time_lehmann}
+\end{align}
+כאשר הגדרנו את אלמנטי המטריצה של המעבר $\phi^\alpha_{nm} \equiv \langle n|\hat{\phi}_\alpha|m\rangle$. כעת נבצע התמרת פורייה למרחב התדירות, $\chi''_{\alpha\beta}(\omega) = \int_{-\infty}^{\infty}dt\,e^{i\omega t}\chi''_{\alpha\beta}(t)$, תוך שימוש בזהות $\int_{-\infty}^{\infty}dt\,e^{i(\omega + E_n - E_m)t} = 2\pi\delta\bigl(\omega - (E_m - E_n)\bigr)$. הפקטור $2\pi$ מצטמצם עם $\frac{1}{2}$ ל-$\pi$, ומתקבלת ההצגה הספקטרלית של החלק הדיסיפטיבי:
+\begin{equation}
+  \chi''_{\alpha\beta}(\omega)
+  = \frac{\pi}{Z}\sum_{n,m} e^{-\beta E_n}\Bigl[
+      \phi^\alpha_{nm}\phi^\beta_{mn}\,\delta\bigl(\omega - (E_m - E_n)\bigr)
+    - \phi^\beta_{nm}\phi^\alpha_{mn}\,\delta\bigl(\omega - (E_n - E_m)\bigr)
+    \Bigr].
+  \label{eq:chi_pp_lehmann_two}
+\end{equation}
+החלפת שמות האינדקסים $n \leftrightarrow m$ באיבר השני מאחדת את שני המחוברים לצורה קומפקטית אחת:
+\begin{equation}
+  \chi''_{\alpha\beta}(\omega)
+  = \frac{\pi}{Z}\sum_{n,m}\bigl(e^{-\beta E_n} - e^{-\beta E_m}\bigr)\,
+    \phi^\alpha_{nm}\phi^\beta_{mn}\,\delta\bigl(\omega - (E_m - E_n)\bigr)\,.
+  \label{eq:chi_pp_lehmann_compact}
+\end{equation}
+
+למשוואות~\eqref{eq:chi_pp_lehmann_two}--\eqref{eq:chi_pp_lehmann_compact} יש פירוש פיזיקלי שקוף ברוח \textbf{כלל הזהב של פרמי}: החלק הדיסיפטיבי הוא סכום על כל המעברים האפשריים בין מצבים עצמיים רב-חלקיקיים $|n\rangle \leftrightarrow |m\rangle$, משוקלל בהסתברות התרמית $e^{-\beta E_n}/Z$ ובריבוע אמפליטודת המעבר $\phi^\alpha_{nm}\phi^\beta_{mn}$ (עבור רכיב אלכסוני $\alpha=\beta$ ושדה הרמיטי, $|\phi^\alpha_{nm}|^2 \ge 0$). שני האיברים ב-\eqref{eq:chi_pp_lehmann_two} מתארים בהתאמה:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{בליעה} ($\omega = E_m - E_n > 0$): מעבר ממצב נמוך $|n\rangle$ למצב מעורר $|m\rangle$ באנרגיה גבוהה יותר, במשקל $e^{-\beta E_n}$.
+  \item \textbf{פליטה מאולצת} ($\omega = E_n - E_m > 0$): מעבר ממצב מעורר $|n\rangle$ אל מצב נמוך יותר $|m\rangle$, הנכנס בסימן מינוס ובמשקל בולצמן קטן יותר $e^{-\beta E_m}$.
+\end{itemize}
+עבור $\omega > 0$ מתקיים $E_m > E_n \implies e^{-\beta E_n} > e^{-\beta E_m}$, ולכן מתקבל מיידית $\chi''_{\alpha\alpha}(\omega) > 0$, המבטיח דיסיפציה חיובית $\overline{P} > 0$ בהתאמה לחוק השני של התרמודינמיקה.
+
+\subsection[פונקציית התגובה המלאה $\chi_{\alpha\beta}(z)$, קטבים וחתך הסתעפות]{פונקציית התגובה המלאה $\chi_{\alpha\beta}(z)$, קטבים וחתך הסתעפות\timestamp{01:15:00}{4500}}
+
+כעת נציב את ההצגה הספקטרלית~\eqref{eq:chi_pp_lehmann_two}--\eqref{eq:chi_pp_lehmann_compact} בתוך הצורה האינטגרלית של יחסי קרמרס--קרוניג~\eqref{eq:kk_spectral_integral}. פונקציות הדלתא מבצעות את האינטגרציה על $\omega'$ באחת, הפקטור $\pi$ מצטמצם עם $\frac{1}{\pi}$, ומתקבלת \textbf{הצגת להמן} של פונקציית התגובה המושהית:
+\begin{align}
+  \chi_{\alpha\beta}(\omega)
+  &= \frac{1}{Z}\sum_{n,m} e^{-\beta E_n}\left[
+       \frac{\phi^\alpha_{nm}\phi^\beta_{mn}}{E_m - E_n - \omega - i\varepsilon}
+     - \frac{\phi^\beta_{nm}\phi^\alpha_{mn}}{E_n - E_m - \omega - i\varepsilon}
+     \right] \nonumber\\[3pt]
+  &= \frac{1}{Z}\sum_{n,m}\bigl(e^{-\beta E_n} - e^{-\beta E_m}\bigr)\,
+     \frac{\phi^\alpha_{nm}\phi^\beta_{mn}}{E_m - E_n - \omega - i\varepsilon}\,.
+  \label{eq:chi_lehmann_omega}
+\end{align}
+בהמשכה אנליטית $\omega + i\varepsilon \to z \in \mathbb{C}$ מקבלים את הפונקציה האנליטית המלאה במישור התדירות המרוכבת:
+
+\begin{defbox}{הצגת להמן (ההצגה הספקטרלית) של פונקציית התגובה במישור המרוכב}
+\begin{align}
+  \chi_{\alpha\beta}(z)
+  &= \frac{1}{Z}\sum_{n,m} e^{-\beta E_n}\left[
+       \frac{\phi^\alpha_{nm}\phi^\beta_{mn}}{E_m - E_n - z}
+     - \frac{\phi^\beta_{nm}\phi^\alpha_{mn}}{E_n - E_m - z}
+     \right] \nonumber\\[3pt]
+  &= \frac{1}{Z}\sum_{n,m}\bigl(e^{-\beta E_n} - e^{-\beta E_m}\bigr)\,
+     \frac{\phi^\alpha_{nm}\phi^\beta_{mn}}{E_m - E_n - z}\,.
+  \label{eq:chi_lehmann_z}
+\end{align}
+עבור תדירות ממשית, הסוספטיביליות הסטטית האלכסונית היא בהכרח אי-שלילית (יציבות תרמודינמית):
+\[
+  \chi_{\alpha\alpha}(0) = \frac{1}{Z}\sum_{n,m}\frac{e^{-\beta E_n} - e^{-\beta E_m}}{E_m - E_n}\,|\phi^\alpha_{nm}|^2 \ge 0\,.
+\]
+\end{defbox}
+
+משוואה~\eqref{eq:chi_lehmann_z} חושפת את האנטומיה המדויקת של הסינגולריות של $\chi_{\alpha\beta}(z)$ (ראו איורים~\ref{fig:poles_to_branchcut} ו-\ref{fig:spectral_continuum}):
+\begin{enumerate}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{מערכת סופית (ספקטרום בדיד):} מאחר שכל $E_n \in \mathbb{R}$, לפונקציה $\chi_{\alpha\beta}(z)$ יש אוסף של \textbf{קטבים פשוטים על הציר הממשי} בנקודות אנרגיות העירור $z = E_m - E_n$ (ובתגובה המושהית $\chi(\omega)=\chi(\omega+i\varepsilon)$, קטבים אלה מוסטים אינפיניטסימלית אל מתחת לציר הממשי, $\omega = E_m - E_n - i\varepsilon$, כדי לאכוף סיבתיות).
+  \item \textbf{הגבול התרמודינמי (רצף עירורים וחתך הסתעפות):} בגבול הנפח האינסופי המרווחים בין רמות האנרגיה שואפים לאפס, הסכום הופך לאינטגרל על פני ספקטרום רציף של עירורים (למשל רצף חלקיק--חור), ואוסף הקטבים הבדידים מתמזג ל\textbf{חתך הסתעפות} (\textenglish{branch cut}) לאורך קטעים של הציר הממשי (בדומה לאינטגרל על קוטב רציף הנותן פונקציית $\ln$).
+  \item \textbf{תגובה מושהית לעומת תגובה מוקדמת:} מתוך~\eqref{eq:chi_lehmann_z} ניכר כי $\chi_{\alpha\beta}(z)$ אנליטית לא רק בחצי המישור העליון אלא \textbf{בכל המישור המרוכב למעט חתך ההסתעפות שעל הציר הממשי}. עם זאת, חתך ההסתעפות יוצר אי-רציפות בין שני צדי הציר הממשי:
+  \begin{equation}
+    \underbrace{\lim_{\varepsilon \to 0^+}\chi_{\alpha\beta}(\omega + i\varepsilon)}_{\chi^R_{\alpha\beta}(\omega)\ \text{\beginR (תגובה מושהית)\endR}}
+    \;\neq\;
+    \underbrace{\lim_{\varepsilon \to 0^+}\chi_{\alpha\beta}(\omega - i\varepsilon)}_{\chi^A_{\alpha\beta}(\omega)\ \text{\beginR (תגובה מוקדמת)\endR}}\,,
+    \qquad
+    \chi^R_{\alpha\beta}(\omega) - \chi^A_{\alpha\beta}(\omega) = 2i\,\chi''_{\alpha\beta}(\omega)\,.
+    \label{eq:retarded_vs_advanced}
+  \end{equation}
+  התגובה המושהית $\chi^R(\omega)$ מתקבלת בגישה לציר הממשי מלמעלה (חצי המישור העליון, תנאי סיבתיות לעתיד $\tau>0$), ואילו התגובה המוקדמת $\chi^A(\omega)$ מתקבלת בגישה מלמטה (חצי המישור התחתון, תמיכה לעבר $\tau<0$).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.88]
+  % Left panel: finite system discrete poles
+  \begin{scope}[xshift=-4.75cm]
+    \draw[-{Stealth[length=5pt]}, slate, line width=0.8pt] (-2.5,0) -- (2.75,0)
+      node[right, font=\small, black] {$\operatorname{Re} z$};
+    \draw[-{Stealth[length=5pt]}, slate, line width=0.8pt] (0,-1.45) -- (0,1.95)
+      node[above, font=\small, black] {$\operatorname{Im} z$};
+    \foreach \x in {-2.0,-1.45,-0.9,-0.45,0.45,0.9,1.45,2.0} {
+      \node[burgundy, font=\bfseries\small] at (\x,0) {$\times$};
+    }
+    \node[burgundy, font=\footnotesize, align=center, fill=white, inner sep=1.5pt]
+      at (1.25,1.22) {Simple poles at\\[-1pt]discrete $z = E_m - E_n$};
+    \draw[-{Stealth[length=4pt]}, burgundy, line width=0.75pt] (0.95,0.78) -- (0.90,0.16);
+    \draw[-{Stealth[length=4pt]}, burgundy, line width=0.75pt] (1.42,0.78) -- (1.45,0.16);
+    \node[navy, font=\footnotesize\bfseries] at (0,-1.85) {(a) Finite System};
+  \end{scope}
+
+  % Transition arrow
+  \draw[-{Stealth[length=7pt]}, navy, line width=1.4pt] (-1.05,0.12) -- (0.95,0.12);
+  \node[navy, font=\footnotesize, align=center] at (-0.05,0.72)
+    {Thermodynamic\\[-1pt]limit ($V\to\infty$)};
+
+  % Right panel: continuum branch cut + retarded/advanced
+  \begin{scope}[xshift=4.65cm]
+    \fill[navybg!55] (-2.45,0) rectangle (2.55,1.75);
+    \fill[burgundybg!55] (-2.45,-1.35) rectangle (2.55,0);
+    \draw[-{Stealth[length=5pt]}, slate, line width=0.8pt] (-2.5,0) -- (2.75,0)
+      node[right, font=\small, black] {$\operatorname{Re} z$};
+    \draw[-{Stealth[length=5pt]}, slate, line width=0.8pt] (0,-1.45) -- (0,1.95)
+      node[above, font=\small, black] {$\operatorname{Im} z$};
+
+    % Branch cut zigzag on real axis
+    \draw[burgundy, line width=1.45pt, decorate, decoration={zigzag, amplitude=2.0pt, segment length=4.5pt}]
+      (-2.15,0) -- (-0.25,0);
+    \draw[burgundy, line width=1.45pt, decorate, decoration={zigzag, amplitude=2.0pt, segment length=4.5pt}]
+      (0.25,0) -- (2.15,0);
+
+    % Approach arrows from above and below
+    \draw[-{Stealth[length=5pt]}, navy, line width=1.05pt] (1.35,0.85) -- (1.35,0.16);
+    \node[navy, font=\footnotesize, fill=white, inner sep=1.2pt] at (1.62,1.22)
+      {$\chi^R(\omega) = \chi(\omega + i0^+)$};
+
+    \draw[-{Stealth[length=5pt]}, burgundy, line width=1.05pt] (1.35,-0.85) -- (1.35,-0.16);
+    \node[burgundy, font=\footnotesize, fill=white, inner sep=1.2pt] at (1.62,-1.16)
+      {$\chi^A(\omega) = \chi(\omega - i0^+)$};
+
+    \node[ochre!90!black, font=\footnotesize, align=center, fill=white, inner sep=1.2pt] at (-1.28,0.88)
+      {Branch cut\\[-1pt](continuum)};
+    \draw[-{Stealth[length=4pt]}, ochre!90!black, line width=0.75pt] (-1.28,0.46) -- (-1.28,0.14);
+    \node[navy, font=\footnotesize\bfseries] at (0,-1.85) {(b) Thermodynamic Limit};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{המעבר מספקטרום בדיד לחתך הסתעפות במישור התדירות המרוכבת $z$: (סעיף \textenglish{(a)}) במערכת סופית מופיעים קטבים פשוטים באנרגיות המעבר $z=E_m-E_n$ על הציר הממשי; (סעיף \textenglish{(b)}) בגבול התרמודינמי הקטבים מתמזגים לחתך הסתעפות המפריד בין התגובה המושהית $\chi^R$ מעל הציר לתגובה המוקדמת $\chi^A$ מתחתיו.}
+\label{fig:poles_to_branchcut}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.97\textwidth]{figures/fig_spectral_continuum.pdf}
+\end{english}
+\caption{התכנסות סכום קטבי להמן בדידים אל חתך הסתעפות רציף על פני פס עירורים $[E_{\min},E_{\max}]=[1,3]$: (סעיף \textenglish{(a)}) המשקל הספקטרלי $\chi''(\omega)$ עבור $N=8$ רמות בדידות (מקווקו) לעומת הגבול התרמודינמי הרציף (בורדו); (סעיף \textenglish{(b)}) החלק הראקטיבי $\chi'(\omega)$ החושף את הפיכות הסימן על פני הקטבים הבדידים המתלכדות לעקומה חלקה עם נקודות הסתעפות בקצוות הפס.}
+\label{fig:spectral_continuum}
+\end{figure}
+
+\begin{aibox}{גבול הטמפרטורה האפסית ($T \to 0$) ומדוע הסכום אינו מתאפס}
+במבט ראשון בגורם $(e^{-\beta E_n} - e^{-\beta E_m})$ שבמשוואה~\eqref{eq:chi_lehmann_z} עלול להיווצר הרושם שגבול $T\to 0$ ($\beta\to\infty$) מביא לביטול של האיברים. בפועל, עבור מצב יסוד יחיד $|0\rangle$ בעל אנרגיה $E_0$, פונקציית החלוקה מקיימת $Z = \sum_k e^{-\beta E_k} \simeq e^{-\beta E_0}$, ולכן:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item עבור $n=m=0$, אכן $e^{-\beta E_0}-e^{-\beta E_0}=0$ (אין מעבר פנימי ללא שינוי אנרגיה).
+  \item עבור $n=0$ ו-$m>0$ ($E_m > E_0$), מתקיים $\frac{e^{-\beta E_0}-e^{-\beta E_m}}{Z} \xrightarrow{\beta\to\infty} 1$; ועבור $m=0$ ו-$n>0$, מתקיים $\frac{e^{-\beta E_n}-e^{-\beta E_0}}{Z} \xrightarrow{\beta\to\infty} -1$.
+\end{itemize}
+לפיכך מתקבלת תגובת טמפרטורה אפסית סופית ולא-מתאפסת הכוללת מעברים ממצב היסוד לכל המצבים המעוררים (ולכן גם ב-$T>0$ וגם ב-$T=0$ נוצר חתך הסתעפות בגבול התרמודינמי):
+\begin{equation}
+  \chi_{\alpha\beta}(\omega)\Big|_{T\to 0}
+  = \sum_{m>0}\left[
+      \frac{\phi^\alpha_{0m}\phi^\beta_{m0}}{E_m - E_0 - \omega - i\varepsilon}
+    + \frac{\phi^\beta_{0m}\phi^\alpha_{m0}}{E_m - E_0 + \omega + i\varepsilon}
+    \right].
+  \label{eq:chi_zero_T}
+\end{equation}
+\end{aibox}
+
+\begin{aibox}{הרחבה משלימה: כלל הסכום על הצפיפות הספקטרלית החד-חלקיקית}
+כאשר מחליפים את שדות הצימוד $\hat{\phi}$ באופרטורי יצירה והשמדה חד-חלקיקיים $c, c^\dagger$ המקיימים את יחס החילוף/אנטי-חילוף הקנוני $c c^\dagger - \xi c^\dagger c = 1$ ($\xi = +1$ לבוזונים, $\xi = -1$ לפרמיונים), התפקיד של החלק הדיסיפטיבי ממולא על ידי \textbf{פונקציית הצפיפות הספקטרלית} $A(\omega) = -2\operatorname{Im}G^R(\omega)$:
+\begin{equation}
+  A(\omega)
+  = \frac{2\pi}{Z}\sum_{n,m} e^{-\beta E_n}\Bigl[
+      c_{nm}\,c^\dagger_{mn}\,\delta\bigl(\omega - (E_m - E_n)\bigr)
+    - \xi\,c^\dagger_{nm}\,c_{mn}\,\delta\bigl(\omega - (E_n - E_m)\bigr)
+    \Bigr].
+  \label{eq:spectral_density_def}
+\end{equation}
+אינטגרציה על כל התדירויות ושימוש ביחס השלמות $\sum_m |m\rangle\langle m|=\idop$ מניבים חוק שימור אוניברסלי (\textbf{כלל הסכום הספקטרלי}):
+\begin{align}
+  \int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\,A(\omega)
+  &= \frac{1}{Z}\sum_{n,m} e^{-\beta E_n}\Bigl[
+       \langle n|c|m\rangle\langle m|c^\dagger|n\rangle
+     - \xi\,\langle n|c^\dagger|m\rangle\langle m|c|n\rangle
+     \Bigr] \nonumber\\[2pt]
+  &= \frac{1}{Z}\sum_n e^{-\beta E_n}\langle n|\bigl(c c^\dagger - \xi c^\dagger c\bigr)|n\rangle
+  = 1\,.
+  \label{eq:spectral_sum_rule}
+\end{align}
+חוק שימור זה מבטיח כי \textbf{סך המשקל הספקטרלי בכל מוד נשמר ואינו תלוי כלל בעוצמת האינטראקציות}: אינטראקציות יכולות להזיז פסגות, להרחיבן או להעביר משקל לקוואזי-חלקיקים לא-קוהרנטיים, אך השטח הכולל מתחת ל-$A(\omega)/(2\pi)$ נותר תמיד $1$.
+\end{aibox}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+
+\section{פונקציית התגובה בזמן מדומה והמשכה אנליטית ממרחב מצוברה}
+
+\subsection[הגדרת פונקציית התגובה בזמן מדומה $\chi_M(\tau)$ וסידור בזמן]{הגדרת פונקציית התגובה בזמן מדומה $\chi_M(\tau)$ וסידור בזמן\timestamp{01:19:55}{4795}}
+
+היעד המרכזי של תורת התגובה הלינארית בתורת שדות קוונטית הוא לקשר בין פונקציית התגובה הפיזיקלית בזמן ממשי $\chi_{\alpha\beta}(\omega)$ (המתוארת בנוסחת קובו ובהצגת להמן~\eqref{eq:chi_lehmann_z}) לבין פונקציות הקורלציה בזמן מדומה שאנו יודעים לחשב ביעילות באמצעות אינטגרל המסלול ודיאגרמות פיינמן במרחב מצוברה.
+
+נשקול פונקציית חלוקה קוונטית בפורמליזם אינטגרל המסלול בזמן מדומה $\tau \in [0,\beta]$, ונצמד אל השדות $\phi_\alpha(\tau)$ שדה מקור עזרי התלוי בזמן מדומה $f_\alpha(\tau)$ (שדה מתמטי עזרי שאין לו משמעות פיזיקלית ישירה):
+\begin{equation}
+  S[f] = S_0 - \int_0^\beta d\tau\,\sum_\alpha f_\alpha(\tau)\,\phi_\alpha(\tau)\,,
+  \qquad
+  Z[f] = \int \mathcal{D}[\phi]\,e^{-S[f]}\,.
+  \label{eq:euclidean_action_source}
+\end{equation}
+מגזירה פונקציונלית כפולה של פונקציונל היוצר $Z[f]$ (ובהכללה למקרה $\langle\hat{\phi}_\alpha\rangle_0\neq 0$, של $\ln Z[f]$ כדי לקבל את הקורלציה הקשירה של התנודות $\delta\hat{\phi}_\alpha$) מוגדרת \textbf{פונקציית התגובה בזמן מדומה} (פונקציית מצוברה):
+\begin{equation}
+  \chi_M^{\alpha\beta}(\tau - \tau')
+  \equiv \left.\frac{1}{Z[0]}\frac{\delta^2 Z[f]}{\delta f_\alpha(\tau)\,\delta f_\beta(\tau')}\right|_{f=0}
+  = \bigl\langle\mathcal{T}_\tau\,\hat{\phi}_\alpha(\tau)\,\hat{\phi}_\beta(\tau')\bigr\rangle_0\,,
+  \label{eq:chi_M_def}
+\end{equation}
+כאשר $\mathcal{T}_\tau$ הוא אופרטור ה\textbf{סידור בזמן מדומה}, הממקם תמיד את האופרטור בעל הזמן המדומה הגדול יותר משמאל:
+\begin{equation}
+  \mathcal{T}_\tau\,\hat{\phi}_\alpha(\tau)\,\hat{\phi}_\beta(\tau')
+  = \hat{\phi}_\alpha(\tau)\,\hat{\phi}_\beta(\tau')\,\theta(\tau - \tau')
+  + \hat{\phi}_\beta(\tau')\,\hat{\phi}_\alpha(\tau)\,\theta(\tau' - \tau)\,,
+  \label{eq:tau_ordering_def}
+\end{equation}
+והתפתחות האופרטורים בזמן מדומה מתקבלת מסיבוב וויק $t = -i\tau$ מתמונת הייזנברג $e^{i\hat{H}_0 t}\hat{\phi}_\alpha e^{-i\hat{H}_0 t}$:
+\begin{equation}
+  \hat{\phi}_\alpha(\tau) = e^{\hat{H}_0 \tau}\,\hat{\phi}_\alpha\,e^{-\hat{H}_0 \tau}\,.
+  \label{eq:heisenberg_imag_time}
+\end{equation}
+
+\begin{aibox}{מדוע גזירה פונקציונלית של אינטגרל מסלול תמיד מפיקה קורלציה מסודרת בזמן?}
+בבניית אינטגרל המסלול של $Z[f] = \operatorname{Tr}\!\bigl[\mathcal{T}_\tau \exp\!\bigl(-\int_0^\beta d\tau\,(\hat{H}_0 - \sum_\alpha f_\alpha(\tau)\hat{\phi}_\alpha)\bigr)\bigr]$, מחלקים את הקטע $[0,\beta]$ ל-$N$ פרוסות זמן עוקבות $\tau_0=0 < \tau_1 < \dots < \tau_N=\beta$ ומחדירים בסיס של מצבים קוהרנטיים בין כל שתי פרוסות:
+\[
+  e^{-\beta\hat{H}_0} = e^{-\Delta\tau\hat{H}_0}\cdots e^{-\Delta\tau\hat{H}_0}\,.
+\]
+כאשר גוזרים ביחס ל-$f_\alpha(\tau)$ ול-$f_\beta(\tau')$, האופרטור $\hat{\phi}_\alpha$ מוחדר בפרוסת הזמן $\tau$, ואילו $\hat{\phi}_\beta$ מוחדר בפרוסת הזמן $\tau'$. מאחר שפרוסות מאוחרות יותר מופיעות תמיד \textbf{משמאל} לפרוסות מוקדמות יותר במכפלת המטריצות, האופרטור בעל הזמן הגדול יותר ניצב אוטומטית משמאל. תכונה זו כללית לאינטגרלי מסלול ואינה ייחודית לזמן מדומה --- היא מתקיימת גם בזמן ממשי (ולכן פונקציית גרין של פיינמן היא מסודרת בזמן).
+\end{aibox}
+
+\subsection[הצגה ספקטרלית, מחזוריות ב-$\beta$ והתמרת מצוברה]{הצגה ספקטרלית, מחזוריות ב-$\beta$ והתמרת מצוברה\timestamp{01:25:10}{5110}}
+
+בזכות האינווריאנטיות להזזה בזמן מדומה נסמן $\gamma \equiv \tau - \tau' \in (-\beta,\beta)$, כך שמתקיים
+\begin{equation}
+  \chi_M^{\alpha\beta}(\gamma)
+  = \bigl\langle\mathcal{T}_\tau\,\hat{\phi}_\alpha(\gamma)\,\hat{\phi}_\beta(0)\bigr\rangle_0
+  = \bigl\langle\hat{\phi}_\alpha(\gamma)\,\hat{\phi}_\beta(0)\bigr\rangle_0\,\theta(\gamma)
+  + \bigl\langle\hat{\phi}_\beta(0)\,\hat{\phi}_\alpha(\gamma)\bigr\rangle_0\,\theta(-\gamma)\,.
+  \label{eq:chi_M_gamma_split}
+\end{equation}
+נחשב כעת את ההצגה הספקטרלית של~\eqref{eq:chi_M_gamma_split} בבסיס המצבים העצמיים $\hat{H}_0|l\rangle = E_l|l\rangle$, תוך שימוש ב-\eqref{eq:heisenberg_imag_time} ובהחדרת יחס השלמות $\sum_m |m\rangle\langle m| = \idop$:
+\begin{align}
+  \chi_M^{\alpha\beta}(\gamma)
+  &= \frac{1}{Z}\sum_{l,m} e^{-\beta E_l}\Bigl[
+       \langle l|e^{\hat{H}_0 \gamma}\hat{\phi}_\alpha e^{-\hat{H}_0 \gamma}|m\rangle\langle m|\hat{\phi}_\beta|l\rangle\,\theta(\gamma)
+     + \langle l|\hat{\phi}_\beta|m\rangle\langle m|e^{\hat{H}_0 \gamma}\hat{\phi}_\alpha e^{-\hat{H}_0 \gamma}|l\rangle\,\theta(-\gamma)
+     \Bigr] \nonumber\\[4pt]
+  &= \frac{1}{Z}\sum_{l,m}\Bigl[
+       e^{-\beta E_l}\,e^{(E_l - E_m)\gamma}\,\phi^\alpha_{lm}\phi^\beta_{ml}\,\theta(\gamma)
+     + e^{-\beta E_l}\,e^{(E_m - E_l)\gamma}\,\phi^\beta_{lm}\phi^\alpha_{ml}\,\theta(-\gamma)
+     \Bigr].
+  \label{eq:chi_M_spectral_raw}
+\end{align}
+נבחין כי לכל $\gamma \in (0,\beta)$ גורמי האקספוננט באיבר הראשון הם $e^{-(\beta-\gamma)E_l}e^{-\gamma E_m}$, ולכל $\gamma\in(-\beta,0)$ הם $e^{-(\beta+\gamma)E_l}e^{\gamma E_m}$ (לאחר חילוף אינדקסים), כך שכל הסכומים מתכנסים אקספוננציאלית באנרגיות גבוהות! החלפת שמות האינדקסים $l \leftrightarrow m$ באיבר השני מאחדת את אלמנטי המטריצה ואת הגורם התלוי בזמן:
+\begin{equation}
+  \chi_M^{\alpha\beta}(\gamma)
+  = \frac{1}{Z}\sum_{l,m}\Bigl[e^{-\beta E_l}\,\theta(\gamma) + e^{-\beta E_m}\,\theta(-\gamma)\Bigr]\,
+    \phi^\alpha_{lm}\phi^\beta_{ml}\,e^{(E_l - E_m)\gamma}\,.
+  \label{eq:chi_M_spectral_unified}
+\end{equation}
+
+מן הביטוי~\eqref{eq:chi_M_spectral_unified} ניתן לוודא במישרין את \textbf{מחזוריות ה-\textenglish{KMS} בזמן מדומה}: לכל $-\beta < \gamma < 0$ מתקיים $0 < \gamma + \beta < \beta$, ולכן
+\begin{equation}
+  \chi_M^{\alpha\beta}(\gamma + \beta)
+  = \frac{1}{Z}\sum_{l,m} e^{-\beta E_l}\,\phi^\alpha_{lm}\phi^\beta_{ml}\,e^{(E_l - E_m)(\gamma + \beta)}
+  = \frac{1}{Z}\sum_{l,m} e^{-\beta E_m}\,\phi^\alpha_{lm}\phi^\beta_{ml}\,e^{(E_l - E_m)\gamma}
+  = \chi_M^{\alpha\beta}(\gamma)\,.
+  \label{eq:chi_M_periodicity}
+\end{equation}
+מנקודת המבט של אינטגרל המסלול, מחזוריות זו נובעת ישירות מכך שפונקציית החלוקה מוגדרת כ\textbf{עקבה} $\operatorname{Tr}(e^{-\beta\hat{H}_0}) = \sum_n\langle n|e^{-\beta\hat{H}_0}|n\rangle$, הכופה על מסלולי המצבים הקוהרנטיים להתחיל ולהסתיים באותה נקודה כעבור מחזור $\beta$.
+
+נקודה פיזיקלית חשובה נוגעת ל\textbf{מערכות פרמיוניות}: אף שאופרטור פרמיוני יחיד מקיים תנאי שפה אנטי-מחזוריים, כל גשש ניסיוני פיזיקלי (שדה אלקטרומגנטי, פוטנציאל כימי, שדה מגנטי וכדומה) מצומד תמיד ל\textbf{צירוף בילינארי של פרמיונים} (כגון צפיפות $\hat{c}^\dagger\hat{c}$, זרם או ספין) --- שדה אפקטיבי בעל אופי \textbf{בוזוני} (שכן מכפלת שני סימני מינוס נותנת פלוס). לכן פונקציית התגובה הפיזיקלית $\chi_M^{\alpha\beta}(\gamma)$ היא תמיד \textbf{מחזורית ב-$\beta$}, ומיוצגת בטור פורייה בדיד ב\textbf{תדירויות מצוברה הבוזוניות} $\omega_n = \frac{2\pi n}{\beta}$ ($n\in\mathbb{Z}$):
+\begin{equation}
+  \chi_M^{\alpha\beta}(i\omega_n)
+  \equiv \int_0^\beta d\gamma\,\chi_M^{\alpha\beta}(\gamma)\,e^{i\omega_n \gamma}\,,
+  \qquad
+  \omega_n = \frac{2\pi n}{\beta}\,.
+  \label{eq:matsubara_ft_def}
+\end{equation}
+
+נציב כעת את~\eqref{eq:chi_M_spectral_unified} (בתחום $\gamma \in (0,\beta)$ שבו $\theta(\gamma)=1$ ו-$\theta(-\gamma)=0$) לתוך~\eqref{eq:matsubara_ft_def} ונבצע את האינטגרל האלמנטרי:
+\begin{align}
+  \chi_M^{\alpha\beta}(i\omega_n)
+  &= \frac{1}{Z}\sum_{l,m} e^{-\beta E_l}\,\phi^\alpha_{lm}\phi^\beta_{ml}
+     \int_0^\beta d\gamma\,e^{(i\omega_n + E_l - E_m)\gamma} \nonumber\\[4pt]
+  &= \frac{1}{Z}\sum_{l,m} e^{-\beta E_l}\,\phi^\alpha_{lm}\phi^\beta_{ml}\,
+     \frac{e^{(i\omega_n + E_l - E_m)\beta} - 1}{i\omega_n + E_l - E_m}\,.
+  \label{eq:matsubara_ft_step}
+\end{align}
+היות ש-$\omega_n = \frac{2\pi n}{\beta}$ היא תדירות בוזונית, מתקיים $e^{i\omega_n\beta} = e^{2\pi i n} = 1$, ולכן המונה הופך ל-$e^{-\beta E_l}(e^{(E_l - E_m)\beta}-1) = e^{-\beta E_m} - e^{-\beta E_l} = -\bigl(e^{-\beta E_l} - e^{-\beta E_m}\bigr)$. צמצום סימן המינוס בין המונה למכנה מניב את הנוסחה הסגורה המדויקת:
+\begin{equation}
+  \chi_M^{\alpha\beta}(i\omega_n)
+  = \frac{1}{Z}\sum_{l,m}\bigl(e^{-\beta E_l} - e^{-\beta E_m}\bigr)\,
+    \frac{\phi^\alpha_{lm}\phi^\beta_{ml}}{E_m - E_l - i\omega_n}\,.
+  \label{eq:chi_M_matsubara_final}
+\end{equation}
+עבור זוגות מנוונים $E_l = E_m$, האיבר מתאפס לכל $\omega_n \neq 0$; ב-$\omega_n=0$ אינטגרל~\eqref{eq:matsubara_ft_step} מניב ישירות את התרומה $\frac{\beta}{Z}\sum_{E_l=E_m}e^{-\beta E_l}\phi^\alpha_{lm}\phi^\beta_{ml}$, המתלכדת עם גבול לופיטל $\lim_{E_m\to E_l}\frac{e^{-\beta E_l}-e^{-\beta E_m}}{E_m-E_l}=\beta e^{-\beta E_l}$.
+
+\subsection[המשכה אנליטית ממרחב מצוברה לזמן ממשי]{המשכה אנליטית ממרחב מצוברה לזמן ממשי\timestamp{01:43:00}{6180}}
+
+השוואה ישירה בין ההצגה הספקטרלית של פונקציית התגובה המושהית במישור המרוכב~\eqref{eq:chi_lehmann_z} לבין פונקציית מצוברה~\eqref{eq:chi_M_matsubara_final} חושפת זהות מושלמת --- ללא כל הבדל סימן או פקטור נורמליזציה --- בכל נקודות מצוברה על הציר המדומה:
+\begin{equation}
+  \chi_M^{\alpha\beta}(i\omega_n) = \chi_{\alpha\beta}(z = i\omega_n) \qquad \forall\,n \in \mathbb{Z}\,.
+  \label{eq:matsubara_equals_lehmann}
+\end{equation}
+הודות לכך ש-$\chi_{\alpha\beta}(z)$ אנליטית בכל חצי המישור העליון $\operatorname{Im}z > 0$ ודועכת באינסוף (תכונת הסיבתיות), ההמשכה האנליטית מן הנקודות הבדידות בחצי הציר המדומה \textbf{החיובי} ($\omega_n > 0$) אל כל חצי המישור העליון היא \textbf{יחידה} (לפי משפט קרלסון באנליזה מרוכבת). לפיכך, סיבוב וויק במישור התדירות מן הציר המדומה החיובי אל ממש מעל הציר הממשי ($i\omega_n \to \omega + i0^+$, ראו איור~\ref{fig:matsubara_continuation}) משחזר באופן מלא את פונקציית התגובה המושהית הפיזיקלית!
+
+\begin{defbox}{משפט ההמשכה האנליטית ממרחב מצוברה לזמן ממשי (בשיווי משקל תרמי)}
+עבור כל מערכת קוונטית \textbf{בשיווי משקל תרמי}, פונקציית התגובה המושהית במרחב התדירות הממשית מתקבלת מהמשכה אנליטית של פונקציית התגובה במרחב מצוברה (מחצי הציר המדומה החיובי $\omega_n > 0$):
+\begin{equation}
+  \chi_{\alpha\beta}^R(\omega)
+  = \left.\chi_M^{\alpha\beta}(i\omega_n)\right|_{i\omega_n \to \omega + i0^+}
+  = \lim_{\varepsilon \to 0^+}\chi_{\alpha\beta}(\omega + i\varepsilon)\,.
+  \label{eq:analytic_continuation_theorem}
+\end{equation}
+כדי להימנע מאי-בהירות בסימון: $\chi_M^{\alpha\beta}(i\omega_n)$ היא פונקציה של הארגומנט המרוכב $z=i\omega_n$, כך שבהחלפה $i\omega_n \to \omega + i\varepsilon$ מוחלף כל המופע $i\omega_n$ ב-$\omega+i\varepsilon$ (או באופן שקול $\omega_n \to -i\omega + \varepsilon$).
+\end{defbox}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.96]
+  % UHP subtle shading
+  \fill[navybg!55] (-3.5,0) rectangle (3.6,2.85);
+
+  % Axes
+  \draw[-{Stealth[length=5.5pt]}, slate, line width=0.8pt] (-3.6,0) -- (3.85,0)
+    node[right, font=\small, black] {$\operatorname{Re} z = \omega$};
+  \draw[-{Stealth[length=5.5pt]}, slate, line width=0.8pt] (0,-1.05) -- (0,3.0)
+    node[above, font=\small, black] {$\operatorname{Im} z$};
+
+  % Branch cut along real axis
+  \draw[burgundy, line width=1.4pt, decorate, decoration={zigzag, amplitude=1.9pt, segment length=4.8pt}]
+    (-3.1,0) -- (-0.28,0);
+  \draw[burgundy, line width=1.4pt, decorate, decoration={zigzag, amplitude=1.9pt, segment length=4.8pt}]
+    (0.28,0) -- (3.1,0);
+
+  % Positive Matsubara points on imaginary axis (used for UHP continuation)
+  \foreach \y in {0.42,0.84,1.26,1.68,2.10,2.52} {
+    \fill[burgundy] (0,\y) circle (2.2pt);
+  }
+  % Negative Matsubara points (grayed out - not used for retarded UHP continuation)
+  \foreach \y in {-0.42,-0.84} {
+    \fill[slate!60] (0,\y) circle (1.9pt);
+  }
+
+  % Label positive Matsubara points
+  \node[burgundy, font=\footnotesize, align=right, anchor=east, fill=white, inner sep=1.5pt]
+    at (-0.22,1.65) {Positive Matsubara\\[-1pt]frequencies $z = i\omega_n$\\[-1pt]($\omega_n = 2\pi n/\beta > 0$)};
+
+  % Wick rotation curved arrow in first quadrant
+  \draw[-{Stealth[length=6.5pt]}, navy, line width=1.45pt]
+    (0.22,1.92) to[bend left=26] (1.36,0.22);
+  \node[navy, font=\footnotesize, align=left, anchor=west, fill=white, inner sep=1.5pt]
+    at (1.58,1.72) {Unique analytic\\[-1pt]continuation in UHP:\\[-1pt]$i\omega_n \to \omega + i0^+$};
+
+  % Retarded real axis line just above branch cut
+  \draw[ochre, line width=1.2pt, dashed] (-3.1,0.16) -- (3.1,0.16);
+  \node[ochre!90!black, font=\footnotesize, anchor=west, fill=white, inner sep=1.2pt] at (1.56,0.48)
+    {$\chi^R(\omega) = \chi(\omega+i0^+)$};
+
+  % Branch cut note
+  \node[burgundy, font=\footnotesize, fill=white, inner sep=1.2pt] at (-2.05,-0.55)
+    {Branch cut on $\operatorname{Im}z = 0$};
+\end{tikzpicture}
+\end{english}
+\caption{המשכה אנליטית (סיבוב וויק) מן התדירויות הבוזוניות החיוביות של מצוברה $z=i\omega_n$ ($\omega_n>0$) על הציר המדומה אל התגובה המושהית $\chi^R(\omega)=\chi(\omega+i0^+)$ שמעל חתך ההסתעפות. שימוש בתדירויות החיוביות בלבד מבטיח שההמשכה מתבצעת כולה בתוך חצי המישור העליון האנליטי מבלי לחצות את חתך ההסתעפות.}
+\label{fig:matsubara_continuation}
+\end{figure}
+
+ראוי להדגיש שתי מגבלות מהותיות של משפט~\eqref{eq:analytic_continuation_theorem}: ראשית, יש להשתמש \textbf{אך ורק בתדירויות מצוברה החיוביות} ($\omega_n > 0$) כדי להמשיך אל התגובה המושהית $\chi^R$ מעל החתך (ואילו תדירויות שליליות ממשיכות אל התגובה המוקדמת $\chi^A$ מתחת לחתך); שנית, הקשר מבוסס כולו על \textbf{שיווי משקל תרמי} (הנחה המגולמת במשקל הבולצמני $e^{-\beta\hat{H}_0}$), ובמערכות מחוץ לשיווי משקל נדרש פורמליזם אחר (כגון מסלול קלדיש). טבלה~\ref{tab:response_comparison} מסכמת את הקשר בין שלוש ההגדרות של פונקציית התגובה.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{4.3cm} >{\raggedleft\arraybackslash}p{4.3cm} >{\raggedleft\arraybackslash}p{4.3cm} >{\raggedleft\arraybackslash}p{2.3cm}}
+\toprule
+\textbf{מצוברה $\chi_M(i\omega_n)$} & \textbf{מוקדמת $\chi^A(\omega)$} & \textbf{מושהית $\chi^R(\omega)$} & \textbf{מאפיין} \\
+\midrule
+$\langle\mathcal{T}_\tau\hat{\phi}_\alpha(\tau)\hat{\phi}_\beta(0)\rangle_0$ & $-i\theta(-t)\langle[\hat{\phi}_\alpha(t),\hat{\phi}_\beta(0)]\rangle_0$ & $i\theta(t)\langle[\hat{\phi}_\alpha(t),\hat{\phi}_\beta(0)]\rangle_0$ & הגדרה בזמן \\
+$\operatorname{Re}z=0$, $z=i\omega_n$ בדיד & חצי מישור תחתון ($\operatorname{Im}z<0$) & חצי מישור עליון ($\operatorname{Im}z>0$) & תחום אנליטיות \\
+אין קטבים ($\omega_n\neq 0$) & $\omega - i0^+$ (מתחת לחתך) & $\omega + i0^+$ (מעל החתך) & גבול לציר הממשי \\
+אינטגרל מסלול ודיאגרמות פיינמן קלים וחלקים & סיבתיות הפוכה בזמן ($t<0$) & מדידות ניסיוניות פיזיקליות ($t>0$) & שימוש מרכזי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין פונקציית התגובה המושהית $\chi^R$, המוקדמת $\chi^A$ ופונקציית מצוברה $\chi_M$ בשיווי משקל תרמי.}
+\label{tab:response_comparison}
+\end{table}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+
+\section{יישומים בתורת השדות: פיזור ראמאן, בועת הקיטוב וריסון מהאנרגיה העצמית}
+
+\subsection[פיזור ראמאן ותגובת הצפיפות של גז פרמי (בועת לינדהרד)]{פיזור ראמאן ותגובת הצפיפות של גז פרמי (בועת לינדהרד)\timestamp{01:53:50}{6830}}
+
+כדי להמחיש את העוצמה החישובית של משפט ההמשכה האנליטית~\eqref{eq:analytic_continuation_theorem}, נתבונן בדוגמה פיזיקלית קונקרטית: תגובת הצפיפות של מערכת פרמיונים (גז או נוזל פרמי) לשדה אלקטרומגנטי בניסוי \textbf{פיזור ראמאן} (\textenglish{Raman Scattering}). מן הצימוד המינימלי של שדה פרמיוני $\hat{\psi}(x)$ (או $\hat{c}(x)$) לפוטנציאל הווקטורי $\vec{A}(x,t)$ באנרגיה הקינטית,
+\begin{equation}
+  \hat{H}_{\mathrm{kin}} = \int d^d x\,\frac{\bigl|\bigl(-i\nabla - e\vec{A}(x,t)\bigr)\hat{c}(x)\bigr|^2}{2m}\,,
+  \label{eq:minimal_coupling}
+\end{equation}
+עולה האיבר הדיאמגנטי הריבועי ב-$\vec{A}$, המצמד שני פוטונים (פוטון נכנס ופוטון יוצא, ראו איור~\ref{fig:raman_bubble} (סעיף \textenglish{(a)})) ישירות אל אופרטור הצפיפות הפרמיונית $\hat{n}(x) = \hat{c}^\dagger(x)\hat{c}(x)$:
+\begin{equation}
+  \hat{V}_{\mathrm{dia}}(t)
+  = \int d^d x\,\underbrace{\frac{e^2 A^2(x,t)}{2m}}_{-\mu_{\mathrm{eff}}(x,t)}\,\hat{c}^\dagger(x)\hat{c}(x)\,.
+  \label{eq:raman_coupling}
+\end{equation}
+כך מהווה פיזור ראמאן גשש ניסיוני רגיש במיוחד לתנודות הצפיפות של האלקטרונים במתכת.
+
+אילו היינו מנסים לחשב ישירות בזמן ממשי את סוספטיביליות הצפיפות לפי נוסחת קובו,
+\begin{equation}
+  \chi^R_n(x-x',\,t-t')
+  = i\theta(t-t')\,\bigl\langle\bigl[\hat{c}^\dagger(x,t)\hat{c}(x,t),\,\hat{c}^\dagger(x',t')\hat{c}(x',t')\bigr]\bigr\rangle_0\,,
+  \label{eq:density_kubo_real}
+\end{equation}
+היינו נדרשים לטפל בקומוטטורים של ארבעה אופרטורים ובפרופגטורים בזמן ממשי העשירים בקטבים על הציר הממשי (בדומה לסיבה שבגללה בתורת שדות יחסותית עוברים בסיבוב וויק לזמן אוקלידי לצורך חישוב דיאגרמות לולאה).
+
+במרחב מצוברה, לעומת זאת, אין צורך לחשב קומוטטורים וכל האינטגרנדים חלקים ונטולי קטבים על ציר האינטגרציה. פונקציית התגובה המסודרת בזמן מדומה $\chi_M^n(\tau)=\langle\mathcal{T}_\tau\,\delta\hat{n}(\tau)\,\delta\hat{n}(0)\rangle_0$ מתוארת בסדר מוביל (לולאה אחת של גז פרמי חופשי) בדיוק על ידי \textbf{בועת הקיטוב הפרמיונית} (איור~\ref{fig:raman_bubble} (סעיף \textenglish{(b)})) שחושבה בהרצאה~\textenglish{5}:
+\begin{equation}
+  \chi_M^n(i\omega_m, \vec{q})
+  = \Pi(i\omega_m, \vec{q})
+  = -\frac{1}{\beta}\sum_{i\nu_n}\int\frac{d^3k}{(2\pi)^3}\,
+    G_0(i\nu_n, \vec{k})\,G_0(i\nu_n - i\omega_m, \vec{k}-\vec{q})\,.
+  \label{eq:polarization_bubble_def}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.98]
+  % Panel (a): Diamagnetic Raman two-photon vertex
+  \begin{scope}[xshift=-4.1cm, yshift=-0.23cm]
+    % Fermion line with arrows
+    \draw[navy, line width=1.35pt,
+          postaction={decorate},
+          decoration={markings,
+            mark=at position 0.25 with {\arrow{Stealth[length=5.5pt]}},
+            mark=at position 0.78 with {\arrow{Stealth[length=5.5pt]}}}]
+      (-1.9,-0.65) -- (1.9,-0.65);
+    % Vertex dot
+    \fill[burgundy] (0,-0.65) circle (2.6pt);
+    % Incoming and outgoing wavy photons
+    \draw[burgundy, line width=1.15pt, decorate, decoration={snake, amplitude=2.1pt, segment length=6.5pt}]
+      (-1.35,0.85) -- (0,-0.65);
+    \draw[burgundy, line width=1.15pt, decorate, decoration={snake, amplitude=2.1pt, segment length=6.5pt}]
+      (0,-0.65) -- (1.35,0.85);
+    \node[burgundy, font=\footnotesize] at (-1.35,1.12) {$\gamma_{\mathrm{in}}$ ($A$)};
+    \node[burgundy, font=\footnotesize] at (1.35,1.12) {$\gamma_{\mathrm{out}}$ ($A$)};
+    \node[navy, font=\footnotesize] at (-1.55,-0.98) {$c$};
+    \node[navy, font=\footnotesize] at (1.55,-0.98) {$c^\dagger$};
+    \node[ochre!90!black, font=\footnotesize] at (0,-1.18) {$\propto \frac{e^2}{2m} A^2 c^\dagger c$};
+    \node[navy, font=\footnotesize\bfseries] at (0,-1.72) {(a) Diamagnetic Raman Vertex};
+  \end{scope}
+
+  % Panel (b): Fermionic polarization bubble
+  \begin{scope}[xshift=3.4cm]
+    % External wavy legs
+    \draw[burgundy, line width=1.15pt, decorate, decoration={snake, amplitude=2.0pt, segment length=6pt}]
+      (-2.55,0.05) -- (-1.15,0.05);
+    \draw[burgundy, line width=1.15pt, decorate, decoration={snake, amplitude=2.0pt, segment length=6pt}]
+      (1.15,0.05) -- (2.55,0.05);
+    \node[burgundy, font=\footnotesize] at (-1.92,0.45) {$(i\omega_m,\vec{q})$};
+    \node[burgundy, font=\footnotesize] at (1.92,0.45) {$(i\omega_m,\vec{q})$};
+
+    % Upper fermion arc (k, i*nu_n)
+    \draw[navy, line width=1.35pt,
+          postaction={decorate},
+          decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=6pt]}}}]
+      (-1.15,0.05) arc[start angle=180, end angle=0, radius=1.15];
+    \node[navy, font=\footnotesize] at (0,1.52) {$(\vec{k},\,i\nu_n)$};
+
+    % Lower fermion arc (k-q, i*nu_n - i*omega_m)
+    \draw[navy, line width=1.35pt,
+          postaction={decorate},
+          decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=6pt]}}}]
+      (1.15,0.05) arc[start angle=0, end angle=-180, radius=1.15];
+    \node[navy, font=\footnotesize] at (0,-1.40) {$(\vec{k}-\vec{q},\,i\nu_n - i\omega_m)$};
+
+    % Vertices
+    \fill[burgundy] (-1.15,0.05) circle (2.5pt);
+    \fill[burgundy] (1.15,0.05) circle (2.5pt);
+
+    \node[navy, font=\footnotesize\bfseries] at (0,-1.95) {(b) Matsubara Polarization Bubble $\chi_M^n(i\omega_m,\vec{q})$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{דיאגרמות פיינמן לתגובת הצפיפות בפיזור ראמאן: (סעיף \textenglish{(a)}) צומת שני הפוטונים הדיאמגנטי $\frac{e^2 A^2}{2m}\hat{c}^\dagger\hat{c}$ המצמד פוטון נכנס ויוצא לצפיפות הפרמיונים; (סעיף \textenglish{(b)}) בועת הקיטוב הפרמיונית במרחב מצוברה $\chi_M^n(i\omega_m,\vec{q})$ בעלת תדירות חיצונית בוזונית $i\omega_m$ ולולאה פנימית בתדירות פרמיונית $i\nu_n$.}
+\label{fig:raman_bubble}
+\end{figure}
+
+בגבול $T \to 0$ ו-$q \ll k_F$ בתלת-ממד, פונקציית לינדהרד במרחב מצוברה מקבלת את הצורה האנליטית החלקה והממשית (כפי שנגזר בהרצאה~\textenglish{5}, עם צפיפות המצבים על משטח פרמי $N(0)=\frac{k_F^2}{2\pi^2 v_F}$):
+\begin{equation}
+  \chi_M^n(i\omega_m, \vec{q})
+  = N(0)\left[1 - \frac{i\omega_m}{2 v_F q}\ln\!\left(\frac{i\omega_m + v_F q}{i\omega_m - v_F q}\right)\right]
+  = N(0)\left[1 - \frac{\omega_m}{v_F q}\arctan\!\left(\frac{v_F q}{\omega_m}\right)\right].
+  \label{eq:lindhard_matsubara}
+\end{equation}
+כעת, כדי לקבל את התגובה הממשית הניתנת למדידה בניסוי פיזור ראמאן, כל שנדרש הוא לבצע את ההמשכה האנליטית $i\omega_m \to \omega + i0^+$ לפי משפט~\eqref{eq:analytic_continuation_theorem}! עבור $|\omega| < v_F q$ הארגומנט של הלוגריתם שלילי וצובר פאזה $-i\pi$ (מאחר ש-$\omega - v_F q + i0^+$ שוכן בחצי המישור העליון), ולכן מתקבל מיידית:
+\begin{equation}
+  \chi^R_n(\omega, \vec{q})
+  = N(0)\left[
+      1 - \frac{\omega}{2 v_F q}\ln\!\left|\frac{\omega + v_F q}{\omega - v_F q}\right|
+      + i\,\frac{\pi}{2}\,\frac{\omega}{v_F q}\,\theta(v_F q - |\omega|)
+    \right].
+  \label{eq:lindhard_retarded}
+\end{equation}
+החלק הדיסיפטיבי $\chi''_n(\omega,\vec{q}) = N(0)\frac{\pi}{2}\frac{\omega}{v_F q}\theta(v_F q - |\omega|)$ חיובי עבור $0 < \omega < v_F q$ ומתאר במדויק את \textbf{ריסון לנדאו} --- בליעת אנרגיה על ידי יצירת זוגות חלקיק--חור סביב משטח פרמי (ראו איור~\ref{fig:lindhard_continuation}).
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.95\textwidth]{figures/fig_lindhard_continuation.pdf}
+\end{english}
+\caption{המחשת יתרון החישוב במרחב מצוברה עבור בועת לינדהרד התלת-ממדית: (סעיף \textenglish{(a)}) על ציר מצוברה $\chi_M^n(i\omega_m,\vec{q})/N(0)$ היא פונקציה ממשית, חלקה ומונוטונית ללא קטבים או נקודות סינגולריות; (סעיף \textenglish{(b)}) לאחר ההמשכה האנליטית $i\omega_m \to \omega+i0^+$ מתגלים בבת-אחת הסינגולריות הלוגריתמית ב-$\chi'^R$ על שפת הרצף $|\omega|=v_F q$ והחלק הדיסיפטיבי הלינארי $\chi''^R$ (ריסון לנדאו) בתחום $|\omega|<v_F q$.}
+\label{fig:lindhard_continuation}
+\end{figure}
+
+\subsection[משוואת דייסון והאנרגיה העצמית: ריסון עירורים והמשכה אנליטית]{משוואת דייסון והאנרגיה העצמית: ריסון עירורים והמשכה אנליטית\timestamp{02:02:20}{7340}}
+
+עיקרון זהה חל לא רק על סוספטיביליות דו-חלקיקית (כגון בועת הקיטוב), אלא גם על פונקציית גרין החד-חלקיקית $G$ (בוזונית או פרמיונית) המרונרמלת על ידי אינטראקציות, המקיימת את \textbf{משוואת דייסון}:
+\begin{equation}
+  G = G_0 + G_0\,\Sigma\,G
+  \quad\Longleftrightarrow\quad
+  G^{-1} = G_0^{-1} - \Sigma
+  \quad\Longleftrightarrow\quad
+  G = \frac{1}{G_0^{-1} - \Sigma}\,,
+  \label{eq:dyson_self_energy}
+\end{equation}
+כאשר $G_0$ הפרופגטור החשוף ו-$\Sigma$ היא \textbf{האנרגיה העצמית} (\textenglish{self-energy}). עבור עירורים חדים בעלי יחס נפיצה חשוף $\varepsilon_{\vec{k}}$, המשכה אנליטית לתדירות ממשית מניבה את הפרופגטור המושהה
+\begin{equation}
+  G^R(\omega, \vec{k})
+  = \frac{1}{\omega - \varepsilon_{\vec{k}} - \operatorname{Re}\Sigma^R(\omega,\vec{k}) - i\operatorname{Im}\Sigma^R(\omega,\vec{k})}\,.
+  \label{eq:retarded_G_damping}
+\end{equation}
+מן המבנה~\eqref{eq:retarded_G_damping} עולים שני תפקידיה הפיזיקליים של האנרגיה העצמית:
+\begin{itemize}\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}
+  \item \textbf{החלק הממשי $\operatorname{Re}\Sigma^R(\omega,\vec{k})$:} מסיט ומרנרמל את אנרגיית העירור, $\tilde{\varepsilon}_{\vec{k}} = \varepsilon_{\vec{k}} + \operatorname{Re}\Sigma^R(\tilde{\varepsilon}_{\vec{k}},\vec{k})$.
+  \item \textbf{החלק המדומה $\operatorname{Im}\Sigma^R(\omega,\vec{k}) < 0$:} מסיט את הקוטב לעומק חצי המישור התחתון ו\textbf{קובע את קצב הריסון} $\gamma_{\vec{k}} = -\operatorname{Im}\Sigma^R(\tilde{\varepsilon}_{\vec{k}},\vec{k}) = \frac{1}{2\tau_{\vec{k}}}$, כך שפסגת הדלתא מתרחבת ללורנציאן (תוך שמירה על כלל הסכום~\eqref{eq:spectral_sum_rule}).
+\end{itemize}
+
+\begin{rulebox}{שיטת העבודה התקנית בתורת שדות קוונטית בטמפרטורה סופית}
+בתיאוריות רב-חלקיקיות מתקדמות --- כגון \textbf{תורת אליאשברג} (\textenglish{Eliashberg Theory}) למוליכות-על באינטראקציית אלקטרון--פונון או חישובי נוזל פרמי ותגובה אופטית --- חישוב $\Sigma$ או $\chi$ ישירות בתדירות ממשית כרוך בסינגולריות ובאינטגרלים מסובכים. הדרך היעילה בסדרי גודל היא תמיד דו-שלבית:
+\begin{enumerate}\setlength{\itemsep}{1.0pt}\setlength{\parskip}{0pt}
+  \item חישוב דיאגרמטי או מספרי נקי של $\Sigma(i\nu_n,\vec{k})$ או $\chi_M(i\omega_m,\vec{q})$ על ציר מצוברה החיובי (ללא קטבים).
+  \item ביצוע \textbf{המשכה אנליטית} ($i\omega_m \to \omega + i0^+$ או $i\nu_n \to \omega + i0^+$) לחילוץ $\operatorname{Re}\Sigma^R$, $\operatorname{Im}\Sigma^R$ ו-$\chi'(\omega),\chi''(\omega)$ להשוואה ישירה עם הניסוי.
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

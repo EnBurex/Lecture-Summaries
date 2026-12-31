@@ -1,0 +1,266 @@
+% ==================== MERGED NOTATION & CONVENTIONS TABLE ====================
+\frontbackchapter{טבלת סימונים ומוסכמות}{טבלת סימונים ומוסכמות}
+\raggedbottom
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont יחידות, קינמטיקה ומוסכמות יסוד}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{1, 2} & ארבע-מיקום $x^\mu = (t,\vec{x})$ וארבע-נגזרת $\partial_\mu = (\partial_t, \nabla)$ ביחידות טבעיות $\hbar = c = 1$; מטריקה $\eta_{\mu\nu} = \mathrm{diag}(1,-1,-1,-1)$. & $x^\mu,\,\partial_\mu,\,\eta_{\mu\nu}$ \\
+\textenglish{1} & ארבע-תנע על מעטפת המסה $p^\mu = (\omega_{\vec{p}}, \vec{p})$ עם מכפלה פנימית $p\cdot x = p_\mu x^\mu = \omega_{\vec{p}} t - \vec{p}\cdot\vec{x}$. & $p^\mu,\, p\cdot x$ \\
+\textenglish{2} & אנרגיה על מעטפת המסה $E_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$ ווקטור יחידה בכיוון התנע $\hat{p} = \vec{p}/|\vec{p}|$ עם זוויות כדוריות $(\theta_{\vec{p}},\phi_{\vec{p}})$. & $E_{\vec{p}},\, \hat{p}$ \\
+\textenglish{3, 4} & יחידות טבעיות $\hbar = k_B = c = 1$ (פרט למקומות שבהם $\hbar$ מוצג במפורש להדגשה); טמפרטורה הופכית $\beta = 1/T$ ופוטנציאל כימי $\mu$. & $\beta,\, T,\, \mu$ \\
+\textenglish{7} & נפח המערכת בתלת-ממד ($V=L^3$), טמפרטורה $T = \beta^{-1}$ (ביחידות $k_B=1$, $\hbar=1$). & $L^3,\, T,\, \beta$ \\
+\textenglish{3} & זמן מדומה (אוקלידי) $\tau \in [0,\beta]$ וזמן ממשי $t$, הקשורים בסיבוב וויק $t = -i\tau$ ($\tau = it$). & $\tau,\, t$ \\
+\textenglish{4} & ממד המרחב-זמן האוקלידי $D \equiv d+1$ (כאשר $d$ ממד המרחב); שטח פני ספרת היחידה $S_{D-1} = \frac{2\pi^{D/2}}{\Gamma(D/2)}$ וקטעון אולטרה-סגול $\Lambda$. & $D,\, S_{D-1},\, \Lambda$ \\
+\textenglish{5, 7} & ממד המרחב $d$ וממד המרחב-זמן האוקלידי $D = d+1$; ארבע-תנע אוקלידי $q = (\Omega_m,\vec{q})$ לבוזון ו-$k = (\omega_n,\vec{k})$ לפרמיון (בעת אי-הבנה מודגש הגודל המרחבי $|\vec{q}| \equiv q$). & $d,\, D,\, q,\, k$ \\
+\textenglish{6} & ארבע-תנע אוקלידי $k=(\omega_n,\vec{k})$ לפרמיון ו-$q=(\Omega_m,\vec{q})$ לבוזון (בסעיף~\textenglish{6.3}: ארבע-תנע מינקובסקאי $k^\mu, q^\mu$ עם מטריקה $g_{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)$). & $k,\, q,\, g_{\mu\nu}$ \\
+\textenglish{9} & פונקציית המדרגה של הביסייד $\theta(t)$ והערך העיקרי של קושי (\textenglish{Cauchy Principal Value}) סביב קוטב פשוט על הציר הממשי. & $\theta(t),\, \mathcal{P}\!\int$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont שדות קלאסיים, קוונטיזציה קנונית ושדה קליין--גורדון}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{1} & פרופגטור (אמפליטודת מעבר) חד-חלקיקי $\langle\vec{x}|e^{-iH(t-t')/\hbar}|\vec{x}'\rangle$; זמן מדומה (אוקלידי) $\tau = it$ ומקדם דיפוזיה $D = \hbar/(2m)$. & $K(\vec{x},t;\vec{x}',t'),\, \tau,\, D$ \\
+\textenglish{1} & הפעולה $S = \int L(t)\,dt = \int d^4x\,\mathcal{L}$, הלגרנז'יאן $L$ וצפיפות הלגרנז'יאן $\mathcal{L}(\varphi, \partial_\mu\varphi)$. & $S,\, L,\, \mathcal{L}$ \\
+\textenglish{1} & שדה סקלרי (ממשי או מרוכב) וצפיפות התנע הקנוני הצמוד $\pi(\vec{x},t) = \partial\mathcal{L}/\partial\dot{\varphi}$. & $\varphi(x),\, \pi(x)$ \\
+\textenglish{1} & פרמטרי מודל הפונון האופטי / קליין--גורדון: צפיפות מסה $\rho$, מהירות גלים $c$ ותדירות פער $\omega_0$ (או מסה $m$). & $\rho,\, c,\, \omega_0,\, m$ \\
+\textenglish{1} & זרם נתר השמור ($\partial_\mu j^\mu = 0$) ואיבר השפה המתלווה לווריאציית הסימטריה ($\Delta\mathcal{L} = \partial_\mu J^\mu$). & $j^\mu,\, J^\mu$ \\
+\textenglish{1} & טנזור האנרגיה--תנע הקנוני $T^\mu{}_\nu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\partial_\nu\varphi - \delta^\mu{}_\nu\mathcal{L}$; רכיביו $T^{00} = \mathcal{H}$ ו-$T^{0i} = -\pi\partial_i\varphi$. & $T^\mu{}_\nu,\, \mathcal{H}$ \\
+\textenglish{1} & יחס הנפיצה של מוד בעל תנע $\vec{p}$: $\omega_{\vec{p}} = \sqrt{c^2\vec{p}^2 + \omega_0^2}$ (וב-$c=1, \omega_0=m$: $\omega_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$). & $\omega_{\vec{p}},\, E_{\vec{p}}$ \\
+\textenglish{1} & אופרטורי השמדה ויצירה של מוד בעל תנע $\vec{p}$, המקיימים $[a_{\vec{p}}, a^\dagger_{\vec{p}'}] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{p}')$. & $a_{\vec{p}},\, a^\dagger_{\vec{p}}$ \\
+\textenglish{1} & מצב הוואקום ($a_{\vec{p}}|0\rangle = 0$) ומצב חד-חלקיקי מנורמל לורנץ-אינווריאנטית $|\vec{p}\rangle = \sqrt{2\omega_{\vec{p}}}\,a^\dagger_{\vec{p}}|0\rangle$. & $|0\rangle,\, |\vec{p}\rangle$ \\
+\textenglish{1} & האופרטור ההמילטוניאני $H = \int d^3x\,\mathcal{H}$ ואופרטור התנע הכולל $\vec{P} = -\int d^3x\,\pi\nabla\varphi$. & $H,\, \vec{P}$ \\
+\textenglish{1} & מטריצת טרנספורמציית לורנץ והאופרטור האוניטרי המממש אותה במרחב הילברט: $U(\Lambda)|\vec{p}\rangle = |\Lambda\vec{p}\rangle$. & $\Lambda,\, U(\Lambda)$ \\
+\textenglish{1, 2} & פונקציית הקורלציה הדו-נקודתית (פונקציית וייטמן): $D(x-y) = \langle 0|\varphi(x)\varphi(y)|0\rangle$. & $D(x-y)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont משוואת דיראק, ספינורים וקוונטיזציה פרמיונית}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{2} & מטריצות פאולי $2\times 2$ במרחב הספין ($\sigma_j$) ובמרחב חלקיק/אנטי-חלקיק ($\tau_j$); מטריצת היחידה $\idop$ (בממד $2\times 2$ או $4\times 4$ לפי ההקשר). & $\sigma_j,\, \tau_j,\, \idop$ \\
+\textenglish{2} & מטריצות דיראק ההרמיטיות $4\times 4$ בהמילטוניאן $\hat{H}_D = \vec{\alpha}\cdot(-i\nabla) + m\beta$, המקיימות את אלגברת קליפורד. & $\vec{\alpha},\, \beta$ \\
+\textenglish{2} & ספינור דיראק בן ארבעה רכיבים $\psi(x) = (\psi_1,\psi_2,\psi_3,\psi_4)^T$ ופירוקו לשני דו-ספינורים $u, v$. & $\psi(x),\, u,\, v$ \\
+\textenglish{2} & ספינורים עצמיים אורתונורמליים של $\hat{H}_D(\vec{p})$ עם ערכים עצמיים $\pm E_{\vec{p}}$ ומקדמי הערבוב $c_\pm = \sqrt{1 \pm m/E_{\vec{p}}}$. & $\chi_\pm(\vec{p}),\, \eta_\pm(\vec{p}),\, c_\pm$ \\
+\textenglish{2} & מטריצות גאמה $\gamma^0 = \beta$, $\gamma^j = \beta\alpha^j$, המטריצה הכיראלית $\gamma^5 = i\gamma^0\gamma^1\gamma^2\gamma^3$ וסימון פיינמן $\fslash{a} = \gamma^\mu a_\mu$. & $\gamma^\mu,\, \gamma^5,\, \fslash{\partial},\, \fslash{p}$ \\
+\textenglish{2} & ספינור דיראק הצמוד $\bar{\psi} \equiv \psi^\dagger\gamma^0$ (ובדומה $\bar{\chi}_\alpha = \chi_\alpha^\dagger\gamma^0$, $\bar{\eta}_\alpha = \eta_\alpha^\dagger\gamma^0$). & $\bar{\psi},\, \bar{\chi}_\alpha,\, \bar{\eta}_\alpha$ \\
+\textenglish{2} & ארבע-זרם ההסתברות/מטען השמור של דיראק $j^\mu = \bar{\psi}\gamma^\mu\psi = (\psi^\dagger\psi,\, \psi^\dagger\vec{\alpha}\psi)$. & $j^\mu$ \\
+\textenglish{2} & הצגת טרנספורמציית לורנץ $\Lambda$ במרחב הספינורים: $\psi'(x') = S(\Lambda)\psi(x)$, המקיימת $S^{-1}\gamma^\mu S = \Lambda^\mu{}_\nu\gamma^\nu$. & $\Lambda,\, S(\Lambda)$ \\
+\textenglish{2} & בסיס $16$ מטריצות דיראק ההרמיטיות ($\Gamma_\ell^2 = \idop$, $\mathrm{Tr}\,\Gamma_\ell = 4\delta_{\ell 1}$) הפורשות את מרחב המטריצות $4\times 4$. & $\Gamma_\ell\ (\ell=1,\dots,16)$ \\
+\textenglish{2} & לגרנז'יאן דיראק $\mathcal{L} = \bar{\psi}(i\fslash{\partial}-m)\psi$, תנע קנוני צמוד $\pi = i\psi^\dagger$ וצפיפות המילטוניאן $\mathcal{H}$. & $\mathcal{L},\, \pi,\, \mathcal{H}$ \\
+\textenglish{2} & אופרטורי השמדה ויצירה פרמיוניים בענפי האנרגיה $\alpha = \pm$, ואופרטורי אנטי-חלקיקים (חורים) $\tilde{a}^\dagger_{\vec{p}} = a_{\vec{p}-}$, $\tilde{b}^\dagger_{\vec{p}} = b_{\vec{p}-}$. & $a_{\vec{p}\alpha},\, b_{\vec{p}\alpha},\, \tilde{a}^\dagger_{\vec{p}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont אינטגרל המסלול, מצבים קוהרנטיים, גרסמן ותדירויות מצוברה}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{3} & אופרטורי השמדה ויצירה בוזוניים ($[a_i,a^\dagger_j]=\delta_{ij}$) ופרמיוניים ($\{c_i,c^\dagger_j\}=\delta_{ij}$); אופרטור היחידה $\idop$. & $a_i,\, a^\dagger_i,\, c_i,\, c^\dagger_i,\, \idop$ \\
+\textenglish{3} & מצב קוהרנטי בוזוני $|\phi\rangle = e^{\phi a^\dagger}|0\rangle$ עם ערך עצמי מרוכב $\phi\in\mathbb{C}$ והכללתו הרב-אופנית $|\vec{\phi}\rangle$. & $|\phi\rangle,\, \phi,\, \phi^*$ \\
+\textenglish{3} & משתני גרסמן אנטי-חילופיים ($\{\eta_i,\eta_j\}=0$) ובני זוגם הבלתי תלויים $\bar{\eta}_i$; מצב קוהרנטי פרמיוני $|\eta\rangle = e^{-\eta c^\dagger}|0\rangle$. & $\eta_i,\, \bar{\eta}_i,\, |\eta\rangle$ \\
+\textenglish{3, 4} & אינדקס סטטיסטיקה מאוחד: $\zeta = +1$ לבוזונים (מחזורי) ו-$\zeta = -1$ לפרמיונים (אנטי-מחזורי). & $\zeta \in \{+1,-1\}$ \\
+\textenglish{3, 4} & שדות אינטגרל המסלול המאוחדים ($\psi = \phi$ לבוזונים, $\psi = \eta$ לפרמיונים) ומידת האינטגרציה הפונקציונלית $\mathcal{D}[\bar{\psi},\psi]$. & $\psi(\tau),\,\bar{\psi}(\tau),\,\mathcal{D}[\bar{\psi},\psi]$ \\
+\textenglish{3} & המילטוניאן גרנד-קנוני $\hat{K} = \hat{H} - \mu\hat{N}$, אנרגיית מצב בודד $\varepsilon_{\vec{k}} = \epsilon_{\vec{k}} - \mu$, ואמפליטודת אינטראקציה $U(\vec{q})$. & $\hat{K},\, \varepsilon_{\vec{k}},\, U(\vec{q})$ \\
+\textenglish{3} & פונקציית החלוקה הגרנד-קנונית $Z = \mathrm{Tr}\,e^{-\beta\hat{K}}$, פוטנציאל גרנד-קנוני $\Omega = -\frac{1}{\beta}\ln Z$ ופעולה אוקלידית $S[\bar{\psi},\psi]$. & $Z,\, \Omega,\, S[\bar{\psi},\psi]$ \\
+\textenglish{3, 4} & תדירויות מצוברה בדידות: $\omega_n = \frac{2\pi n}{\beta}$ לבוזונים ו-$\omega_n = \frac{2\pi(n+1/2)}{\beta}$ לפרמיונים ($n\in\mathbb{Z}$); תדירות העברה בוזונית $\Omega_\nu = \frac{2\pi\nu}{\beta}$. & $\omega_n,\, \Omega_\nu$ \\
+\textenglish{5} & תדירויות מצוברה פרמיוניות $\omega_n = \frac{(2n+1)\pi}{\beta}$ ובוזוניות $\Omega_m = \frac{2\pi m}{\beta}$ ($n,m\in\mathbb{Z}$); התפלגות פרמי--דיראק $n_F(\varepsilon)=(e^{\beta\varepsilon}+1)^{-1}$. & $\omega_n,\, \Omega_m,\, n_F(\varepsilon)$ \\
+\textenglish{3, 4} & פונקציית המשקל לסיכום מצוברה $g(z) = \frac{\zeta\beta}{e^{\beta z}-\zeta}$, התפלגות אכלוס $n_\zeta(\varepsilon) = (e^{\beta\varepsilon}-\zeta)^{-1}$ ואנרגיה חופשית גרנד-קנונית $F = -\frac{1}{\beta}\ln Z$. & $g(z),\, n_\zeta(\varepsilon),\, F$ \\
+\textenglish{3, 4} & פונקציית גרין החופשית בזמן מדומה $G_0(\vec{p},i\omega_n) = (-i\omega_n + \varepsilon_{\vec{p}})^{-1}$ ופונקציונל יוצר $Z[\bar{J},J]$. & $G_0(\vec{p},i\omega_n),\, Z[\bar{J},J]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont תורת הפרעות, דיאגרמות פיינמן ותורת יוקאווה}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{4} & שדה סקלרי ממשי בתורת $\phi^4$ האוקלידית עם מסה $m$ וקבוע צימוד $\lambda$: $\mathcal{L} = \mathcal{L}_0 + \mathcal{L}_I = \frac{1}{2}[(\partial_\mu\phi)^2 + m^2\phi^2] + \frac{\lambda}{4!}\phi^4$. & $\phi(x),\, m,\, \lambda$ \\
+\textenglish{4} & ערך תצפית בתורה החופשית $\langle\cdots\rangle_0 = \frac{1}{Z_0}\int\mathcal{D}\phi\,(\cdots)\,e^{-S_0[\phi]}$; תרומת סדר $n$ לפיתוח $G(k) = \sum_{n=0}^\infty G_n(k)\lambda^n$. & $\langle\cdots\rangle_0,\, G_n(k)$ \\
+\textenglish{4, 5} & מספר התכווצויות וויק $Q$ המניבות דיאגרמה מסוימת, גורם הסימטריה $S = \frac{Q}{n!(4!)^n}$ (או עם $(2!)^2$ לשדה מרוכב), וסדר חבורת האוטומורפיזמים $|\mathrm{Aut}| = 1/S$. & $Q,\, S,\, |\mathrm{Aut}|$ \\
+\textenglish{5} & שדה סקלרי ממשי (תורת $\phi^4$ או שדה בוזוני מתווך בתורת יוקאווה) ושדה סקלרי מרוכב $\phi,\bar{\phi}$. & $\phi(x),\, \bar{\phi}(x)$ \\
+\textenglish{5} & שדות פרמיוניים גרסמניים אנטי-חילופיים (כגון אלקטרונים בפס הולכה); $F$ הוא מספר הלולאות הפרמיוניות הסגורות בדיאגרמה. & $\psi,\, \bar{\psi},\, F$ \\
+\textenglish{5} & פרופגטור בוזוני חופשי $D_0(q) = \frac{1}{\Omega_m^2 + c^2\vec{q}^2 + m^2}$ ומלא $D(q) = \langle\phi_q\phi_{-q}\rangle$; מהירות הבוזון $c$ ומסתו החשופה $m$. & $D_0(q),\, D(q),\, c,\, m$ \\
+\textenglish{5} & פרופגטור פרמיוני חופשי $G_0(k) = \frac{1}{-i\omega_n + \varepsilon_{\vec{k}}}$ (או $\frac{1}{i\omega_n-\varepsilon_{\vec{k}}}$ עד כדי סימן), יחס נפיצה $\varepsilon_{\vec{k}}$ יחסית ל-$\mu$, תנע פרמי $k_F$ ומהירות פרמי $v_F$. & $G_0(k),\, \varepsilon_{\vec{k}},\, k_F,\, v_F$ \\
+\textenglish{5} & בועת הקיטוב הפרמיונית (רגישות המטען / פונקציית לינדהרד) בזמן מדומה $\Pi(i\Omega_m,\vec{q})$ והמשכתה המושהית לתדירות ממשית $\Pi^R(\omega,\vec{q})$. & $\Pi(i\Omega_m,\vec{q}),\, \Pi^R(\omega,\vec{q})$ \\
+\textenglish{5} & מסת הבוזון המרונרמלת $\tilde{m} = \sqrt{m^2 - \lambda^2 N(0)}$, יחס המהירות חסר-הממדים $x = \frac{\omega}{v_F q}$, ופרופגטור \textenglish{RPA} המסוכם מחדש $D_{\mathrm{RPA}}$. & $\tilde{m},\, x,\, D_{\mathrm{RPA}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont אנרגיה עצמית, אלקטרודינמיקה קוונטית (\textenglish{QED}) ומערכות לא-מסודרות}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{6} & שדות פרמיוניים גרסמניים $\psi,\bar{\psi}$ (וב-\textenglish{QED}: ספינור דיראק בן ארבעה רכיבים עם $\bar{\psi}=\psi^\dagger\gamma^0$) ושדה בוזוני ממשי $\phi$ (או פוטנציאל כיול ארבע-ממדי $A_\mu$). & $\psi,\, \bar{\psi},\, \phi,\, A_\mu$ \\
+\textenglish{6, 9} & פרופגטור פרמיוני חופשי בזמן מדומה $G_0(i\omega_n,\vec{k}) = \frac{1}{i\omega_n - \varepsilon_{\vec{k}}}$ (עם $\varepsilon_{\vec{k}}\simeq v_F(|\vec{k}|-k_F)$), פרופגטור מלא $G$, ואנרגיה עצמית פרמיונית $\Sigma$ (ומושהית $\Sigma^R$). & $G_0,\, G,\, \Sigma,\, \Sigma^R$ \\
+\textenglish{6} & פרופגטור בוזוני חופשי $D_0(i\Omega_m,\vec{q}) = (\Omega_m^2+c^2\vec{q}^2+m^2)^{-1}$, בועת קיטוב $\Pi(i\Omega_m,\vec{q})$, מסה מרונרמלת $\tilde{m}^2 = m^2-\lambda^2 N(0)$ וצימוד חסר-ממדים $g = \frac{\lambda^2 N(0)}{\tilde{m}^2}$. & $D_0,\, \Pi,\, \tilde{m},\, g$ \\
+\textenglish{5, 6} & צפיפות מצבים על משטח פרמי בתלת-ממד (למצב ספין יחיד): $N(0) = \frac{k_F^2}{2\pi^2 v_F}$; חיתוך תנע אולטרה-סגול $\Lambda_q$ וחיתוך רוחב פס אנרגטי $\Lambda$. & $N(0),\, \Lambda_q,\, \Lambda$ \\
+\textenglish{6} & קצב דעיכת קוואזי-חלקיק $\Gamma(\omega) = -\operatorname{Im}\Sigma^R(\omega)$, קבוע הדעיכה של נוזל פרמי $\gamma$, ופונקציה ספקטרלית $A(\omega,\vec{k}) = -\frac{1}{\pi}\operatorname{Im}G^R(\omega,\vec{k})$. & $\Gamma(\omega),\, \gamma,\, A(\omega,\vec{k})$ \\
+\textenglish{6} & מטריצות דיראק $\gamma^\mu$, סימון קו אלכסוני $\fslash{k} = \gamma^\mu k_\mu$, טנזור השדה האלקטרומגנטי $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$, ומטען הצימוד $e$. & $\gamma^\mu,\, \fslash{k},\, F_{\mu\nu},\, e$ \\
+\textenglish{6} & פוטנציאל זיהומים סטטי $V(\vec{r}) = \sum_{j=1}^{N_i} u(\vec{r}-\vec{R}_j)$ בנפח $\Omega$, ריכוז זיהומים $n_i = N_i/\Omega$, גורם מבנה $\rho_{\vec{q}} = \sum_j e^{-i\vec{q}\cdot\vec{R}_j}$ וזמן איבוד פאזה אלסטי $\tau$. & $V(\vec{r}),\, n_i,\, \rho_{\vec{q}},\, \tau$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont טרנספורמציית האברד--סטרטונוביץ', קולון ופלזמונים (\textenglish{RPA})}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{7} & פוטנציאל קולון החשוף במרחב התנע בתלת-ממד בתווך בעל קבוע דיאלקטרי $\varepsilon$: $V_{\vec{q}} = \frac{4\pi e^2}{\varepsilon q^2}$ (התמרת פורייה של $\frac{e^2}{\varepsilon r}$). & $V_{\vec{q}},\, \varepsilon$ \\
+\textenglish{7} & שדות גרסמן פרמיוניים $\bar{\psi}_{k\sigma},\psi_{k\sigma}$ וצפיפות המטען במרחב התנע $\rho_q = \sum_{k,\sigma}\bar{\psi}_{k+q,\sigma}\psi_{k,\sigma}$. & $\bar{\psi}_{k\sigma},\, \psi_{k\sigma},\, \rho_q$ \\
+\textenglish{7} & שדה עזר בוזוני של האברד--סטרטונוביץ' המקיים $\phi_{-q} = \phi_q^*$, ומטריצת הצימוד הלא-אלכסונית $\hat{\Phi}_{pk} = \frac{ie}{L^3}\phi_{k-p}$. & $\phi_q,\, \hat{\Phi}$ \\
+\textenglish{7} & מטריצת פרופגטור פרמיוני חופשי $(\hat{G}_0^{-1})_{pk} = G_0^{-1}(k)\delta_{pk}$ ומטריצת הפרופגטור המלא בנוכחות שדה העזר $\hat{\mathcal{G}}^{-1} = \hat{G}_0^{-1} - \hat{\Phi}$. & $\hat{G}_0,\, \hat{\mathcal{G}}$ \\
+\textenglish{7} & הפעולה הבוזונית המדויקת של האברד--סטרטונוביץ' $S_{\mathrm{HS}}[\phi]$ והרחבתה הגאוסית לסדר שני $S_{\mathrm{HS}}^{(2)}[\phi]$. & $S_{\mathrm{HS}}[\phi],\, S_{\mathrm{HS}}^{(2)}[\phi]$ \\
+\textenglish{7} & בועת הקיטוב הפרמיונית $\Pi(q) = -\frac{T}{L^3}\sum_{k,\sigma} G_0(k)G_0(k+q)$, צפיפות המצבים על משטח פרמי $N(0)$ ומהירות פרמי $v_F$. & $\Pi(q),\, N(0),\, v_F$ \\
+\textenglish{7} & וקטור גל המיסוך של תומאס--פרמי $q_{\mathrm{TF}} = \sqrt{\frac{4\pi e^2}{\varepsilon}N(0)}$ ותדירות הפלזמה $\omega_p = \sqrt{\frac{4\pi e^2 N(0)v_F^2}{3\varepsilon}}$. & $q_{\mathrm{TF}},\, \omega_p$ \\
+\textenglish{7} & אינטראקציית \textenglish{RPA} הממוסכת בזמן מדומה $V_{\mathrm{RPA}}(q)$ והמשכתה האנליטית המושהית לתדירות ממשית $V_{\mathrm{RPA}}^R(\omega,\vec{q})$. & $V_{\mathrm{RPA}}(q),\, V_{\mathrm{RPA}}^R(\omega,\vec{q})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont תורת התגובה הלינארית, תמונת האינטראקציה ונוסחת קובו}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{7} & המילטוניאן בלתי-תלוי בזמן $\hat{H}_0$, הפרעת אילוץ חיצונית $\hat{V}(t) = -\int dx\,f(x,t)\hat{\phi}(x)$ ופונקציית התגובה הלינארית $\chi(t-t';x-x')$. & $\hat{H}_0,\, \hat{V}(t),\, f,\, \chi$ \\
+\textenglish{8, 9} & ההמילטוניאן הכולל בשיווי משקל $\hat{H}_0$ בתוספת הפרעת אילוץ חיצונית $\hat{V}(t)=-\int dx\,\sum_\alpha f_\alpha(x,t)\hat{\phi}_\alpha(x)$ (ביחידות $\hbar=1$, $k_B=1$). & $\hat{H}(t),\, \hat{H}_0,\, \hat{V}(t)$ \\
+\textenglish{8} & שדה האילוץ הקלאסי הממשי, אופרטור השדה הקוונטי המצומד אליו וסטיית התנודה מאפס שיווי המשקל $\delta\hat{\phi}(x,t)=\hat{\phi}(x,t)-\langle\hat{\phi}\rangle_0$. & $f(x,t),\, \hat{\phi}(x),\, \delta\hat{\phi}(x,t)$ \\
+\textenglish{7, 8} & אופרטור ומצב בתמונת האינטראקציה: $\hat{O}_I(t) = e^{i\hat{H}_0 t}\hat{O}e^{-i\hat{H}_0 t}$ ו-$|\psi_I(t)\rangle = e^{i\hat{H}_0 t}\hat{U}_S(t,0)|\psi(0)\rangle$. & $\hat{O}_I(t),\, |\psi_I(t)\rangle$ \\
+\textenglish{8} & אופרטור ההתפתחות בתמונת האינטראקציה $\hat{U}(t) \equiv e^{i\hat{H}_0 t}\hat{U}_S(t,0) = \mathcal{T}\exp\bigl[-i\int_0^t dt'\,\hat{V}_I(t')\bigr]$, ו-$\mathcal{T}$ אופרטור הסידור בזמן. & $\hat{U}(t),\, \hat{U}_S(t,0),\, \mathcal{T}$ \\
+\textenglish{8} & ממוצע במצב שיווי משקל תרמי ללא אילוץ: $\langle\hat{O}\rangle_0 = \frac{1}{Z}\operatorname{Tr}(e^{-\beta\hat{H}_0}\hat{O})$, עם $\beta = T^{-1}$ ו-$Z=\operatorname{Tr}(e^{-\beta\hat{H}_0})$. & $\langle\cdot\rangle_0,\, \beta,\, Z$ \\
+\textenglish{8} & פונקציית התגובה הלינארית המושהית (הסוספטיביליות) במרחב-זמן ובמרחב פורייה (עם קואורדינטות יחסיות $R=x-x'$, $\tau=t-t'$). & $\chi(R,\tau),\, \chi(\omega,\vec{q})$ \\
+\textenglish{8, 9} & החלק הדיסיפטיבי (המדומה במרחב התדירות) $\chi''(R,\tau)=\frac{1}{2}\langle[\hat{\phi}_I(x,t),\hat{\phi}_I(x',t')]\rangle_0$ והחלק הראקטיבי $\chi'(\omega)=\operatorname{Re}\chi(\omega)$. & $\chi''(R,\tau),\, \chi'(\omega),\, \chi''(\omega)$ \\
+\textenglish{8} & ההספק הרגעי המושקע במערכת $P(t)=\frac{dE}{dt}=\frac{d}{dt}\langle\hat{H}\rangle$ והספק הבליעה הממוצע על מחזור אילוץ $\overline{P}=\frac{\omega}{2\pi}\int_0^{2\pi/\omega}dt\,P(t)$. & $P(t),\, \overline{P}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont תנודות, יחסי קרמרס--קרוניג, הצגה ספקטרלית והמשכה אנליטית}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{8} & פונקציית קורלציית התנודות בשיווי משקל (גורם המבנה הדינמי עבור צפיפות): $S(x-x',t-t')=\langle\delta\hat{\phi}(x,t)\delta\hat{\phi}(x',t')\rangle_0$. & $S(R,\tau),\, S(R,\omega)$ \\
+\textenglish{8} & פונקציית התפלגות בוז--איינשטיין $n_B(\omega)=(e^{\beta\omega}-1)^{-1}$ והתדירות המרוכבת להמשכה אנליטית $z=\operatorname{Re}z+i\operatorname{Im}z$. & $n_B(\omega),\, z$ \\
+\textenglish{9} & פונקציית התגובה הלינארית המושהית (הסוספטיביליות הטנזורית) במרחב הזמן, במרחב התדירות הממשית ובמישור המרוכב $z\in\mathbb{C}$. & $\chi_{\alpha\beta}(t),\, \chi_{\alpha\beta}(\omega),\, \chi_{\alpha\beta}(z)$ \\
+\textenglish{9} & התגובה המושהית $\chi^R(\omega)=\lim_{\varepsilon\to 0^+}\chi(\omega+i\varepsilon)$ והתגובה המוקדמת $\chi^A(\omega)=\lim_{\varepsilon\to 0^+}\chi(\omega-i\varepsilon)$ משני עברי חתך ההסתעפות. & $\chi^R(\omega),\, \chi^A(\omega)$ \\
+\textenglish{9} & מצבים עצמיים מדויקים של ההמילטוניאן הרב-חלקיקי $\hat{H}_0|n\rangle=E_n|n\rangle$, פונקציית החלוקה $Z=\operatorname{Tr}(e^{-\beta\hat{H}_0})$, ואלמנט המטריצה $\phi^\alpha_{nm}\equiv\langle n|\hat{\phi}_\alpha|m\rangle$. & $|n\rangle,\, E_n,\, Z,\, \phi^\alpha_{nm}$ \\
+\textenglish{9} & פונקציית התגובה המסודרת בזמן מדומה $\chi_M^{\alpha\beta}(\tau-\tau')=\langle\mathcal{T}_\tau\hat{\phi}_\alpha(\tau)\hat{\phi}_\beta(\tau')\rangle_0$ ופונקציונל הפעולה האוקלידית $S[f]=S_0-\int_0^\beta d\tau\,\sum_\alpha f_\alpha\phi_\alpha$. & $\chi_M^{\alpha\beta}(\tau),\, \mathcal{T}_\tau,\, S[f],\, Z[f]$ \\
+\textenglish{9} & תדירויות מצוברה הבוזוניות $\omega_n = \frac{2\pi n}{\beta}$ ($n\in\mathbb{Z}$) והתמרת מצוברה $\chi_M^{\alpha\beta}(i\omega_n)=\int_0^\beta d\tau\,\chi_M^{\alpha\beta}(\tau)e^{i\omega_n\tau}$. & $\omega_n,\, \chi_M^{\alpha\beta}(i\omega_n)$ \\
+\textenglish{9} & פונקציית הצפיפות הספקטרלית החד-חלקיקית $A(\omega)=-2\operatorname{Im}G^R(\omega)$ ופקטור הסטטיסטיקה $\xi=+1$ לבוזונים ו-$\xi=-1$ לפרמיונים. & $A(\omega),\, \xi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont חבורת הרנורמליזציה (\textenglish{RG}), וילסון--פישר ומעריכים קריטיים}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{10, 11} & צעד גיסוי אינפיניטסימלי $b = e^{dl} > 1$, ופקטור הסקאלינג המצטבר לאחר $N$ צעדים $B = b^N = e^l$ (יחס סקאלת האורך האפקטיבית לסקאלה המיקרוסקופית $a \sim \Lambda^{-1}$). & $b,\; B = e^l,\; l,\; a$ \\
+\textenglish{10} & פעולת התורה $S[J]$, פונקציית הביתא $\beta(J) = \frac{dJ}{dl}$, ונקודת השבת $J_*$ המקיימת $\beta(J_*)=0$. & $S[J],\; \beta(J),\; J_*$ \\
+\textenglish{10} & המילטוניאן ה-\textenglish{TFIM} עם צימוד $J>0$ ושדה רוחבי $h$, מטריצות פאולי מקוריות ואפקטיביות לבלוק, ומצבי הבלוק $|\tilde{\uparrow}\rangle,|\tilde{\downarrow}\rangle$ (אנרגיה $-J$) ו-$|e_1\rangle,|e_2\rangle$ ($+J$). & $J,h,\; \sigma_j^{z,x},\; \tilde{\sigma}_I^{z,x},\; |e_{1,2}\rangle$ \\
+\textenglish{10} & קטיעת התנע האולטרה-סגולה $\Lambda \sim 1/a$, ופירוק השדה והאינטראקציה לאופנים איטיים ($|\vec{k}|<\Lambda/b$) ומהירים ($\Lambda/b<|\vec{k}|<\Lambda$). & $\Lambda,\; \phi_{\vec{k}}^s,\phi_{\vec{k}}^f,\; S_4^{ss,sf,ff}$ \\
+\textenglish{10, 11} & פרמטר המסה $r$ וצימוד האינטראקציה $u$ בפעולה $S = \frac{1}{2}\int\frac{d^d k}{(2\pi)^d}(k^2+r)\phi_{\vec{k}}\phi_{-\vec{k}} + \frac{u}{4}\int d^d x\,\phi^4(\vec{x})$. & $r,\; u,\; S_0,\; S_4$ \\
+\textenglish{10} & קואורדינטת המקום $\vec{x}$ (להבחנה מהמסה $r$), פונקציית הקורלציה $G(\vec{x})=\langle\phi(\vec{x})\phi(0)\rangle$, מימד הסקאלינג $\Delta=d-2+\eta$, והמימד האנומלי $\eta$. & $\vec{x},\; G(\vec{x}),\; \Delta,\; \eta$ \\
+\textenglish{11} & אורך הקורלציה $\xi$, פונקציית הקורלציה $G(\vec{x}) = \langle\phi(\vec{x})\phi(0)\rangle$, והממד האנומלי $\eta$ ($\phi(\vec{x}) = b^{-(d-2+\eta)/2}\phi'(\vec{x}')$, $\phi_{\vec{k}} = b^{(d+2-\eta)/2}\phi'_{\vec{k}'}$). & $\xi,\; G(\vec{x}),\; \eta$ \\
+\textenglish{10} & הממד הקריטי העליון $d_{\mathrm{uc}}=4$, מעריכי השדה הממוצע $\beta=\frac{1}{2}$ ו-$\nu=\frac{1}{2}$ ($\xi\sim r^{-\nu}$), ופרמטר ההרחבה $\varepsilon = 4 - d$. & $d_{\mathrm{uc}},\; \beta,\; \nu,\; \xi,\; \varepsilon$ \\
+\textenglish{10} & שטח ספירת היחידה $S_{d-1} = \frac{2\pi^{d/2}}{\Gamma(d/2)}$, ממוצע גאוסי על אופנים מהירים בלבד $\langle\cdots\rangle_{0,f}$, ופונקציונל הקומולנטים $C$. & $S_{d-1},\; \langle\cdots\rangle_{0,f},\; C$ \\
+\textenglish{11} & פרמטר ההרחבה הממדית $\varepsilon = 4 - d$, שטח ספירת היחידה $S_{d-1} = \frac{2\pi^{d/2}}{\Gamma(d/2)}$, והקבועים הגאומטריים $\tilde{a} = \frac{3 S_{d-1}}{(2\pi)^d}\Lambda^{d-2}$ ו-$\tilde{b} = \frac{\tilde{a}}{\Lambda^2} = \frac{3 S_{d-1}}{(2\pi)^d}\Lambda^{d-4}$. & $\varepsilon,\; S_{d-1},\; \tilde{a},\; \tilde{b}$ \\
+\textenglish{11} & נקודת השבת של וילסון--פישר $(r_{\mathrm{WF}}, u_{\mathrm{WF}})$, סטיות לינאריות $\delta r = r - r_{\mathrm{WF}}$ ו-$\delta u = u - u_{\mathrm{WF}}$, וערכים עצמיים של זרימת ה-\textenglish{RG} המלונארית $\lambda_r, \lambda_u$. & $r_{\mathrm{WF}},\, u_{\mathrm{WF}},\; \lambda_r,\, \lambda_u$ \\
+\textenglish{11} & מעריכים קריטיים: אורך הקורלציה ($\nu$), הממד האנומלי ($\eta$), הסוספטיביליות ($\gamma$), ופרמטר הסדר ($\beta$). & $\nu,\; \eta,\; \gamma,\; \beta$ \\
+\textenglish{11} & האנרגיה העצמית $\Pi(\vec{k})$ ומקדם רנורמליזציית השדה $Z_\phi = 1 + \delta Z_\phi$ הקובע את $\eta = \frac{d\ln Z_\phi}{dl}\big|_{u_{\mathrm{WF}}}$. & $\Pi(\vec{k}),\; Z_\phi,\; \delta Z_\phi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\vspace{0.30cm}
+\noindent\begin{minipage}{\textwidth}
+{\normalsize\bfseries\navyhefont חבורת הרנורמליזציה סביב משטח פרמי, אי-יציבות \textenglish{BCS} ונוזל פרמי}\par\vspace{0.10cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{10.6cm} >{\centering\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{הרצאה} & \textbf{משמעות פיזיקלית והגדרות} & \textbf{סימון} \\
+\midrule
+\textenglish{12} & תדירות מטסוברה $\omega$ על הציר המדומה, משתנה מרוכב $z$ להמשכה אנליטית $i\omega \to z = \omega + i\eta$ ($\eta \to 0^+$), וצפיפות המצבים $\nu$ באנרגיית פרמי. & $\omega,\; z,\; \eta,\; \nu$ \\
+\textenglish{11, 12} & רדיוס משטח פרמי $k_F$, אנרגיית פרמי $\varepsilon_F$, מהירות פרמי $v_F$, ותנע יחסי למשטח פרמי $k = |\vec{p}| - k_F \in [-\Lambda,\Lambda]$ בהיררכיה $|k_j| \ll \Lambda \ll k_F$. & $k_F,\; \varepsilon_F,\; v_F,\; k,\; \Lambda$ \\
+\textenglish{12} & וקטורי תנע בקליפת פרמי $\vec{p}_j = (k_F + k_j)\hat{n}(\theta_j)$ עם וקטור יחידה $\hat{n}_j \equiv \hat{n}(\theta_j)$, ווקטור הכיוונים המוכלל $\vec{\Delta} \equiv \hat{n}_1 + \hat{n}_2 - \hat{n}_3$. & $\vec{p}_j,\; \hat{n}_j,\; \theta_j,\; \vec{\Delta}$ \\
+\textenglish{11} & שדות גרסמן פרמיוניים $\bar{\psi}_\sigma(\omega,k,\theta),\, \psi_\sigma(\omega,k,\theta)$, תדירות מטסוברה $\omega$, פונקציית גרין הפוכה $G_0^{-1} = i\omega - v_F k$, ואילוץ הקליפה $\Theta(\Lambda - |k_4|)$. & $\bar{\psi}_\sigma,\, \psi_\sigma,\; \omega,\; \Theta(\Lambda - |k_4|)$ \\
+\textenglish{12} & שדות גרסמן פרמיוניים $\bar{\psi},\psi$, פונקציית גרין החופשית $G_0(\omega,k) = (i\omega - v_F k)^{-1}$, פקטור המתיחה $b = e^l$, המעריך הדינמי $z=1$ וממד הסקאלינג של השדה $\eta_\psi = 3/2$. & $\bar{\psi},\, \psi,\; G_0,\; b=e^l,\; \eta_\psi$ \\
+\textenglish{11} & אינטראקציית נוזל פרמי הפנומנולוגית של לנדאו $f(\vec{k},\vec{k}')$ ותנודות צפיפות הקוואזי-חלקיקים $\delta n_{\vec{k}} = c^\dagger_{\vec{k}}c_{\vec{k}} - \langle c^\dagger_{\vec{k}}c_{\vec{k}}\rangle$. & $f(\vec{k},\vec{k}'),\; \delta n_{\vec{k}}$ \\
+\textenglish{12} & פונקציית אינטראקציה כללית $u(4,3,2,1)$, אמפליטודת הפיזור הקדמי $F(\theta_{12})$ (ערוצים ישיר וחילוף), ואמפליטודת הצימוד הקוואזי-זוגי $V(\theta_{14})$ (ערוץ \textenglish{BCS}). & $u,\; F(\theta),\; V(\theta)$ \\
+\textenglish{12} & הרמוניות זוויתיות של ערוץ \textenglish{BCS} (אי-זוגיות לפרמיונים חסרי ספין) $V(\theta) = \sum_{m\in\mathrm{odd}} V_m e^{im\theta}$, הצימוד חסר-הממד $\tilde{V}_m = V_m/(4\pi v_F)$, ופרמטרי לנדאו $F_m$. & $V_m,\; \tilde{V}_m,\; F_m$ \\
+\textenglish{12} & סקאלות מוליכות-העל: סקאלת ההתבדרות $l^* = 4\pi v_F/|V_m(0)|$, קטיעת סריג $a \sim \Lambda_0^{-1}$, אורך הקוהרנטיות $\xi$, תדירות דביי $\omega_D$, וטמפרטורת המעבר $T_c$. & $l^*,\; a,\; \xi,\; \omega_D,\; T_c$ \\
+\textenglish{12} & אנרגיה חופשית של נוזל פרמי $\mathcal{F}$, תנודת אכלוס הקוואזי-חלקיקים $\delta n_{\vec{k}} = c^\dagger_{\vec{k}}c_{\vec{k}} - \langle c^\dagger_{\vec{k}}c_{\vec{k}}\rangle$, ושארית הקוואזי-חלקיק $Z$. & $\mathcal{F},\; \delta n_{\vec{k}},\; Z$ \\
+\textenglish{12} & אינטראקציה חשופה דוחה קצרת-טווח $U$ (עם הרמוניות $U_m$) ובועת הקיטוב האלקטרונית $\Pi(\vec{q})$ (עם הרמוניות $\Pi_m$) במנגנון קון--לטינג'ר. & $U,\, U_m,\; \Pi,\, \Pi_m$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+\clearpage\flushbottom

@@ -1,0 +1,753 @@
+[00:00:00]
+[Pre-lecture discussion in Hebrew between the lecturer and a student about fixing a sign in an integral $\int \frac{1}{i\omega - \epsilon_k} d\epsilon$, analytic continuation of $\operatorname{sgn}(\omega)$ to 1, and replacing $i\omega \to \omega + i\eta$.]
+
+[00:01:55]
+[Lecturer]: When we say analytic continuation, we're not talking about, you know, when you tell a mathematician "analytic continuation," it's just taking some analytic function from some region and assuming that it's analytic and continuing it to a larger region.
+[Student]: Yes.
+[Lecturer]: Specifically for us, it's different. We can calculate response functions over these special points along the imaginary axis, which are known as Matsubara frequencies.
+[Student]: Yes.
+[Lecturer]: It's very easy. It's much easier than doing it elsewhere. And the analytic continuation that we're talking about is obtaining a function of these Matsubara frequencies and continuing it specifically to the real axis. That's the point. So when we say analytic continuation, that's what we mean. So you can view this thing like a Wick rotation, but it's a Wick rotation plus a small deviation.
+
+[00:03:00]
+[Student]: Down or up?
+[Lecturer]: Down.
+[Student]: Down?
+[Lecturer]: Down, because we said that any response function, in order to be causal, needs to be analytic in the upper half-plane.
+[Student]: Okay. In the retarded version.
+[Lecturer]: Yes, the physical one.
+
+[00:03:45]
+[Lecturer]: So he was asking me about the analytic continuation. So I actually added a note to our web page about something which is, you know, I didn't encounter anyone ever talk about this, but people always do that. I would say that even in most cases that we want to do analytic continuation in condensed matter, we're analytically continuing non-analytic functions. Which, you know, yeah, there's a limit. Come on, guys.
+
+[00:04:50]
+[Lecturer]: That's not okay. So the question is, how do you analytically continue? Because then it gives these kind of funny things like $\operatorname{sgn}(\omega)$ analytically continues to $1$. Like, what on earth does that mean?
+[Student]: Right.
+[Lecturer]: So what I suggest, and I wrote a note on that, is to remember where did this sign come from. Because any time we get these non-analyticities, they actually come from—okay, so first of all they come from a continuum which gives a branch cut, but then it typically comes from, you know, taking some cutoff to infinity. So what I propose is: don't take this cutoff to infinity. Leave it this way, analytically continue this, and then take the cutoff to infinity.
+[Student]: Right, okay.
+[Lecturer]: That provides you a scheme of making sense of this mess.
+[Student]: Okay.
+[Lecturer]: Okay? And then you're only dealing with analytic functions and everything is nice. Well, they're not analytic everywhere; they can have these branch cuts. But the whole point is that these branch cuts are below the upper half-plane and they don't bother us.
+[Student]: Okay. And why the values, the functions that we're computing are only in Matsubara frequencies, like $i\omega$ and not in $\omega$?
+
+[00:06:15]
+[Lecturer]: Not only. You can do these calculations in real frequency as well.
+[Student]: Yeah.
+[Lecturer]: But it's just easier with Matsubara. I'll give you an example. Okay, let me take you back. I always like to joke and say that you like Peskin. But no, seriously, if you read Peskin, he does all these integrals, right? He's calculating, he's using this Feynman—we didn't learn this, maybe we should—Feynman parameters or whatever. It's called Feynman parametrization. Maybe I should also put that in your exercises.
+[Student]: Fortunately we didn't.
+[Lecturer]: No, I could put that in your exercises. It's actually a neat trick. Maybe I'll write a final exercise which would be some extreme thing. Anyway, the point is that when he does all these tricks, one of them is to switch to Euclidean space.
+[Student]: Yeah.
+[Lecturer]: Why? Why does he do that? Why does he bother? Why doesn't he do it in real frequency?
+[Student]: Because then it's compact.
+[Lecturer]: It's compact? Like—ah, you think just because he can write it as a vector, like...
+[Student]: Yeah, maybe it's easier to do the integral.
+[Lecturer]: It's easier to do the integral. That's the point. So it's easier to compute things in Matsubara space. In particular, you don't have divergences. Actually, this becomes even more important when you're doing things numerically. In Matsubara space, everything is easier. Nothing diverges. There are no resonances. Okay? So that's very convenient. And the only price you have to pay is that then you have the headache of analytically continuing it back. Okay? And that's not always a trivial task.
+
+[00:08:15]
+[Student]: So it's like on the imaginary line, it's not just Matsubara points?
+[Lecturer]: Well, that depends. The lower your temperature is, the more dense these points are going to get, and at temperature zero, you're going to get a continuum. In many practical cases, like solving the Eliashberg equation, like we do sometimes at finite temperature, or when you do Quantum Monte Carlo, DMFT, all these things, you always in the end get a grid. You get a set of points. And then it's even more challenging. And there's a theorem—okay, there are theorems about analytic continuation, and it turns out that if you take an analytic function and you sample it at an infinite number of points, then it's the only analytic function that would, you know, go through all these points.
+[Student]: Because it's an infinite polynomial.
+[Lecturer]: Yes.
+
+[00:09:40]
+[Lecturer]: But if you truncate it, no one ensures you anymore that it's unique.
+[Student]: Okay.
+[Lecturer]: So one of the issues, one of the big issues, is what is the analytic function, because we never have the infinite series; we always have a finite set of points. That's a big challenge. Okay, so today what we want to do is...
+[Student]: Actually, I have another kind of question.
+[Lecturer]: Yes.
+[Student]: It seems like when we calculate $\Sigma$ or the Green's function, we have $i\omega$, but usually when we have a Fourier transform, we don't have this $i$. I understood that you want like this—when you wrote the equation for $\Sigma$, you said $\Sigma(i\omega) = \operatorname{sgn}(\omega)$ or whatever, but you have $\Sigma(i\omega)$, not $\Sigma(\omega)$.
+[Lecturer]: Are you asking about writing it like this?
+[Student]: Yes.
+[Lecturer]: This is just a convention, because this is like writing a function of something. And actually, I guess I was kind of sloppy when I used this, because what people really mean when they write this is—so for example, if I would write $G(i\omega, k) = \frac{1}{i\omega - \epsilon_k}$, then they're actually thinking, if I would write here $z$, then this would be $z$. That's kind of the point. So it's kind of thinking about this already as an analytic function over the entire upper half-plane or something. Just a notation. But I agree with you that it's confusing because sometimes it matters. Because, for example, if you would write something like this, and now let's imagine that this is like a bosonic propagator, so you could have something like $\omega^2 + c k^2$, then it's not exactly a function of $i\omega$, right? So you need to remember that this thing is actually $-(i\omega)^2$, right? And then, if you write something like this and now you want to write it as $z$ to analytically continue it, then this actually becomes $-z^2$. That's something you need to remember. Do you understand what I mean?
+
+[00:12:30]
+[Student]: Not really.
+[Lecturer]: Again, again. Let's assume you have a bosonic propagator. Let's even call it $D$, okay? So let's say you have $D(i\omega, q)$. Typically in Matsubara space, if it's like a Gaussian mode, typical thing, then you'll have here something like $\omega^2 + c q^2$. But if I want to think about this as analytically continued and write here $z$ instead of $i\omega$, then you need to remember that there's a minus. That's the only point.
+[Student]: Okay.
+[Lecturer]: That's why people write it like this. Okay?
+[Student]: Yes.
+
+[00:13:20]
+[Lecturer]: Okay, so now what we want to do is we want to do RG of fermions. And at the end of last class, first of all, for simplicity—okay, so maybe I'll remind you a little bit about the RG. Reminder: Wilsonian RG. So in Wilsonian RG, what we had is we had some momentum space. Let's say this is $k_2$ and this is $k_1$, and this can also include frequency or whatever you want. And then we defined some sort of cutoff, okay? So this is like a shell of radius $\Lambda$. And then we have our action $S = S_0 + S_I$. Then we define a thin infinitesimal shell...
+
+[00:14:30]
+[Lecturer]: ...of width $\Lambda(1 - b^{-1})$ [or $\Lambda(b-1)$], right? That's the size of this tiny shell. We integrate it out. We define these as fast modes and these as slow modes. We integrate out fast modes, and then we get a new theory, right, where we eliminated the thing, and now our cutoff is $\Lambda / b$. So in order to complete the RG transformation, we need to stretch this, okay? This integrating out the fast modes is like coarse-graining, and the stretching helps us bring the action back to its original form. So when we did that, we found this relation—let me write it. So we basically defined $S_{\text{slow}}'$ before the stretching as $S_{0,s} + S_{I,ss}$, so we keep only the interaction part that scatters within the slow modes, and then this gets corrected by this guy: $-\langle S_I \rangle_{0,f}$ [cumulant expansion], where this expectation value $\langle \cdot \rangle_0$ is computed within the fast modes. That was the technique of the Wilsonian RG that we found, and then it's all a question of whether you can compute this, what order you compute this, but whatever, you can get like the expansion of the beta function and so on.
+
+[00:16:40]
+[Lecturer]: Now, if we look at fermions, the problem with fermions is that we have a finite density of them. By the way, this problem would also appear in bosons if we have a finite density of bosons. Same problem, more or less. I don't actually know how you would solve it for bosons. That's another question. It's also difficult.
+[Student]: What do you mean by finite density?
+[Lecturer]: Okay, I'll explain to you. So these kind of theories, like a $\phi^4$ field theory that we did it on, it's like phonons or photons or... the number of particles is not conserved. You can see this because the $\phi$ field, right, goes like $a + a^\dagger$, and its conjugate momentum goes like $a - a^\dagger$. So in the beginning of the course, when we did Noether's theorem, right, and we looked at the current, we saw that these field theories don't have a conservation of number of particles, right? That was actually one of the issues with quantizing it. So we understood that the right way to quantize it is to diagonalize it, and then we wrote the field theory in terms of coherent states, right, with creation and annihilation operators, and then we got, you know, the well-defined, let's call it, quasiparticles. But the point is that they're not—why am I saying that they're not conserved? Well, it depends on what theory you're exactly writing.
+
+[00:19:20]
+[Lecturer]: It depends on what theory you're exactly writing, but in principle, they're not conserved. And this is important because then the self-similarity is not a problem. Because let's say you have a finite density of particles in space and they're conserved, then obviously, you know, if you coarse-grain, like you double the size of your length element, and then you shrink space or stretch momentum to make it self-similar, then the density would change. And that's a problem for us. Okay? So in particular for fermions, what we have—let's assume we have some parabolic dispersion, then we have some Fermi energy, and we have the corresponding Fermi surface of $k_F$. And this is not the same shell like here. First of all, there is a question: we could naively do the same thing. We could maybe say, okay, let's put a cutoff above this Fermi energy, this Fermi surface, and then just do the coarse-graining until we reach the Fermi surface. But that would introduce a number of problems. First of all, it would change the density. That's like the biggest problem. Another problem is that it would not treat the elementary excitations around the Fermi surface on an equal footing. For example, we know that we can introduce holes by exciting particles to high energy, and we're not taking them into account; we're only taking energy states above the Fermi surface.
+
+[00:21:30]
+[Lecturer]: So the question is: how do we do the procedure in this case? And what I was about to say is that the solution is known as Shankar RG. Although I've heard numerous people complaining about the fact that this was known way before him. Doesn't matter, I don't care that much about credit. So the idea would be: imagine that our Fermi surface is this dashed line. Okay? Then I introduce an upper and lower cutoff above and below the Fermi surface, okay? So we have, let's say, this is $2\Lambda$, and then this guy is like $k_F$. So we have two shells: the outer shell is like $k_F + \Lambda$, and the inner shell is a radius of $k_F - \Lambda$. And this will be our theory, basically, okay?
+
+[00:23:00]
+[Lecturer]: And what we're going to see is that in general it's a mess, but asymptotically—you'll understand what I mean in a moment—asymptotically in the limit where $\Lambda \to 0$, which means that I'm really closing in on this Fermi surface, then things start to become universal. Then I get well-defined RG transformations and I can discuss everything in a controllable way. And the reason this is fine is because I want to remind you that in a typical metal, the Fermi energy is like $100,000\text{ Kelvin}$. Okay, so it's not a problem for this cutoff to be much, much smaller than the Fermi energy, but still in a temperature range that we're interested in. So we can look at low-energy, low-temperature,
+
+[00:24:10]
+[Lecturer]: long-wavelength phenomena, which is all occurring around the Fermi surface. It's good for us; it can capture a lot of phenomena that we're interested in, actually most of it, and still be universal and well-behaved. Okay, so now let's write a theory. Okay. So now let's write the free part and the interaction part.
+
+[00:25:00]
+[Lecturer]: So the free part is just an integral from $-\infty$ to $\infty$ of $d\omega / 2\pi$, an integral from $-\Lambda$ to $\Lambda$ of $dk / 2\pi$, and an integral over the angle, $0$ to $2\pi$, $d\theta / 2\pi$. And there is some $k_F$ factor which I'm absorbing into the units of $S$, huh? And then I have here $(\omega - v_F k) \bar{\psi}(\omega, k, \theta) \psi(\omega, k, \theta)$. Okay, so that's the free part. And the interaction part we're going to write like this:
+
+[00:26:10]
+[Lecturer]: We have $\prod_{j=1}^3 \int_{-\infty}^\infty \frac{d\omega_j}{2\pi} \int_{-\Lambda}^\Lambda \frac{dk_j}{2\pi} \int_0^{2\pi} \frac{d\theta_j}{2\pi}$, then I have a theta function $\Theta(\Lambda - |k_4|)$, and then I have $u(4, 3, 2, 1)$—which is almost like the secret code—$\bar{\psi}(4) \bar{\psi}(3) \psi(2) \psi(1)$. Okay, so first of all, you can identify that here we have only three integrations, and that's because we had delta functions coming from conservation of momentum and energy, as usual. But the only funny thing—and this is some generic interaction between these four momenta—the only thing that is... ah, and I must say that we are implicitly assuming, right, that $k_4$ is actually a function of the other $k$'s. So here I need to make a definition. Before I write $k_4$, let me make a definition that we have $\vec{p}_j = (k_F + k_j) \hat{n}(\theta_j)$.
+
+[00:28:15]
+[Lecturer]: So $\hat{n}_j$ gives us the direction, and maybe I can even call it $\hat{n}(\theta_j)$. So $\hat{n}$ is like an arrowhead, a unit vector pointing in the angle $\theta_j$, and the magnitude is exactly $k_F + k_j$. So that gives us $k_j$ relative to this momentum. So that implies that $k_4$, okay, is basically—let me not make any mistakes here—so it is, I can write it as: $k_F |\vec{\Delta}| + \dots$ let's see, $|k_F \vec{\Delta} + k_1 \hat{n}_1 + k_2 \hat{n}_2 - k_3 \hat{n}_3| - k_F$.
+
+[00:30:05]
+[Lecturer]: So what do you have here? Okay, and this $\vec{\Delta}$ here, this guy, $\vec{\Delta}$, something I'll use later, is something I define as $\hat{n}_1 + \hat{n}_2 - \hat{n}_3$. Just a vector, some vector whose maximum value is 3, minimal value is -1... or -3. In any case, this $k_4$ is the small piece of $p_4$. Yeah, now what did I want to say? Okay, now the important thing here is that, okay, these guys are all small, okay? Because I'm integrating over them, and they're between $-\Lambda$ and $\Lambda$, and we're in this limit. So I don't have any fear that these guys are going to make $k_4$ particularly large. But if I want $k_4$ to also be small, I am in danger with this $\vec{\Delta}$. Because like I said, this $\vec{\Delta}$, for example, I could have $\hat{n}_1$ and $\hat{n}_2$ pointing in the same direction, and $\hat{n}_3$ exactly opposite to them, and then I'll get 3. Okay, I'll get a vector with size 3, so it's going to be $k_F \times 3$, it's like $3 k_F$. It's going to be way, way out there. I even have a drawing in my notes. I'll try to give you some intuition.
+
+[00:32:00]
+[Student]: It should have a factor 6, right?
+[Lecturer]: This one? No, no, that's the point. $k_1, k_2$, and $k_3$ are integrated over this small deviation, so they're tiny. They're not going to influence anything. They're not my source of concern. So for example, you could imagine this being our Fermi surface, and then say $\vec{p}_1$ is here, $\vec{p}_2$ is here, and $\vec{p}_3$ is something like this. Then you'll find that $\vec{p}_4$ is like way out here. So, you know, if this is $k_F$, then this size is $k_4$, and that's way bigger than $k_F$. Now how do I compute this? Because I need the sum of these two to be equal to the sum of these two. Did I do this properly? No, maybe not. Wait a second. So the sum of these two is a vector here.
+
+[00:33:50]
+[Lecturer]: Aha, so actually I need to correct this a little bit. So now I need a vector that I go here, and then I need to go... okay, you understand though what I'm saying, right? Because this is like $\vec{p}_1 + \vec{p}_2$, and now I need this guy to give me the same thing, so I need to go from here, so it's like this. Okay? So this is like $\vec{p}_4$. Okay, so then this guy is like $k_4$, and it's even larger than $k_F$. So that's a problem. So what this theta function does here is make sure that $k_4$ doesn't exit that regime. That's the point. So it's kind of confusing.
+
+[00:35:05]
+[Lecturer]: Now, let's think about RG transformation. So let's imagine that we want to change the cutoff. So we integrate out the fast modes, and therefore we have $\Lambda \to \Lambda / b$.
+[Student]: Can I ask a question?
+[Lecturer]: Yes.
+[Student]: If $k_4$ is much larger than $k_F$, even $k_F + \Lambda$, so why do we have this Heaviside function?
+[Lecturer]: Again, I think you inverted the logic. The point was that we want to think of a theory that only lives on this shell here. That's what we're doing. By the way, the philosophy behind this is that everything outside this donut we integrated over. So this is an effective theory that you obtain after you integrated out everything outside it. Now it's very complicated to do that, but we assume we did that, then we start with a bunch of parameters which we will consider to be phenomenological, and then we can say something universal in this regime.
+
+[00:36:40]
+[Lecturer]: So now to answer your question, that means that all four momenta have to lie inside the donut. What I'm saying is that naively, you know, I could just assume that $k_4$ is given by the delta function of conservation of momentum, which is this equation here, and just write the interaction like this, like you usually do. Okay? But the problem is that you see that even if you allow $k_1, k_2$, and $k_3$ to be on their allowed values, you can easily reach a situation where $k_4$ exceeds its allowed value.
+[Student]: Yes, okay.
+[Lecturer]: And that's why we have this theta function. Now this theta function introduces a problem for us because now the RG transformation becomes ambiguous. Because imagine that we integrate out the fast modes, and now we want to move to a different cutoff and re-stretch. Then we have a problem, because we want to say something like $\Theta(\Lambda - |k_4|)$ is equal to $\Theta(\Lambda/b - |k_4|)$...
+
+[00:38:40]
+[Lecturer]: ...sorry, I didn't write this properly. So what I'm imagining is that I'm changing from $\Theta(\Lambda - |k_4|)$ to $\Theta(\Lambda/b - |k_4|)$. And this guy I can write as $\Theta(\Lambda - b|k_4|)$. That's the same thing. And now I'm going to try and absorb this inside the definition of $k_4$. But you see from the expression for $k_4$ here, okay, that there's no problem here if I absorb it in these $k$'s, okay? That's not a problem, because we're going to make $b k = k'$, right? The transformation that we want to do—maybe I'll write it here—is this: $b k = k'$. So when this $b$ multiplies these $k$'s, they just become $k'$. But the problem is that $k_F$ changes its value—again, the same problem we had before. So we get $k_4(k_1', k_2', k_3', b k_F)$. So that's a problem for us.
+
+[00:40:20]
+[Student]: $k_4$ is also prime?
+[Lecturer]: What?
+[Student]: $k_4$ will also change to $k_4'$, right?
+[Lecturer]: Well, it doesn't matter, that's a question of what do you even define. $k_4$ is not a parameter; it's a function of the other $k$'s.
+[Student]: Yes, that's right.
+[Lecturer]: So if you like to call this $k'$ because you've changed everyone inside to $k'$, that's fine, but I don't want to do that because it's actually the exact same function it was here. I can actually call this $k_4$, okay? This is $k_4(k_1, k_2, k_3, k_F)$. Okay, that's what it is. Now I don't want to change anything; I just want to comment that following this re-stretching, I didn't arrive with the same theta function. I have a problem. Okay?
+[Student]: Okay.
+
+[00:41:15]
+[Lecturer]: But we notice that this problem is eliminated under a specific condition. What is this specific condition? Hold on one moment.
+[Student]: Why is it a problem that you have that?
+[Lecturer]: Well, it's a problem because the whole point of the RG is that we want to, you know, integrate out, okay, then re-stretch—this is the stretching part—and then after we stretch, we want to bring everything back to the original form. And then we can identify a mapping between parameters here and parameters there. But this $b$ here is what gives me a problem, because it doesn't allow me to go back to the exact same form.
+[Student]: Can't you just change variables in the integration?
+[Lecturer]: No, but $k_F$ is not a variable of integration.
+[Student]: Okay, yes, I understand. And it can't change.
+[Lecturer]: We... okay, first of all, we don't want it to change.
+[Student]: Okay.
+
+[00:43:30]
+[Lecturer]: But if you want to talk rigorously, you can define an RG transformation any way you like, but basically what you're doing is, if you allow your Fermi surface to change, you're basically flowing in the space of metals of different density. That's not what you want to do. You're looking for something that...
+[Student]: Maybe this density changes in different scales, like the mass or...
+[Lecturer]: Yeah, first of all, it's very confusing to understand what this RG actually means, because it's not coarse-graining like you do for the $\phi^4$ field theory. It's not straightforward, and it's very problematic, to be honest. It raises a lot of questions which I think we still don't completely understand today. But this is a technique that has been developed, it's the leading approach, and therefore I'm teaching it. But I think that from the viewpoint of a mathematician, you want to define a closed circle in which we come back to the exact same form. So I have all the right to complain that this is not good enough; I want to get rid of this.
+
+[00:45:10]
+[Lecturer]: But I want to argue that there is a limit where this happens. There is a specific case where the problem disappears. And that's the limit where $|\vec{\Delta}| \to 1$. So when this vector becomes of order 1, and $\Lambda$ is much, much larger than the $k_j$'s. Okay, so if we think of the upper cutoff as something large, and these $k$'s being some low energy compared to $\Lambda$—so now we have a whole hierarchy of energy scales, right? $\Lambda$ is much smaller than $k_F$, but much larger than these small $k$'s, okay?—then you see that this $k_4$ is of order 0. So we basically want to ask: when is $|\vec{\Delta}| = 1$? And it turns out that there are actually three cases where this works. Okay, so there are three cases.
+
+[00:47:15]
+[Lecturer]: So the first case is when $\theta_1 = \theta_4$ and $\theta_2 = \theta_3$. Second case is when $\theta_1 = \theta_3$ and $\theta_2 = \theta_4$. And the last case is when $\theta_1 = \theta_2 + \pi$ and $\theta_3 = \theta_4 + \pi$.
+
+[00:48:20]
+[Lecturer]: Okay, let me draw, let me make some drawings to explain this point.
+
+[00:48:45]
+[Student]: I think in each case, because of momentum conservation, you get one of them from the other one.
+
+[Lecturer]: Yes. Yes, yes, yes. Totally. Totally. This I'm putting in... in so-called parentheses. In parentheses. Putting it in the parentheses to denote exactly what you were saying. If $\theta_1 = \theta_4$, that immediately implies that $\theta_2 = \theta_3$. So the point is, you can imagine that initially, you know, this is like $\hat{n}_1$, and this is like $\hat{n}_2$. And then you end up with $\hat{n}_4$ here, and $\hat{n}_3$ here. Okay? So basically, you have some very small scattering in the same direction.
+
+[00:49:40]
+[Lecturer]: The other option is where you have $\hat{n}_1$ here, $\hat{n}_2$ here, and then $\hat{n}_3$ is like here, and $\hat{n}_4$ is here. Here we can think about this as some sort of exchange, where this basically scattered to here, and this scattered to here. And the reason I'm calling it exchange is because I'm imagining, you know, when we write a vertex like this: one, two, three, four, okay? We can always interpret this as some sort of bosonic mode that mediated it, like a density-density process. So in this kind of interpretation, you can think about this as a process like this, and this as a process like this. Something like that.
+
+[00:50:40]
+[Student]: So it's kind of a Hartree-Fock... Hartree term?
+
+[Lecturer]: It's... it's related. But it's just, um... these are the channels of the Hartree term and the Fock term. Okay, essentially.
+
+[00:51:10]
+[Lecturer]: And then the last one is the special case where the total momentum incoming to the diagram is basically zero. So it means that these $\hat{n}_1$ and $\hat{n}_2$ cancel, and therefore $\hat{n}_3$ needs to cancel with $\hat{n}_4$. So we have something like $\hat{n}_1$ and $\hat{n}_2$, and here you can basically scatter to any $\hat{n}_3$ and $\hat{n}_4$. So this would be a scattering like this, where this scatters to here, and this scatters to there. Okay?
+
+[00:52:00]
+[Student]: This can also be drawn... What? This can also be drawn like the other one. It connects two-one, then a boson, and then...
+
+[Lecturer]: Yes, yes. This one, we... totally, totally, but the difference is, this one we would typically want to... Okay, so let's, let's draw it like this. This one we would like to draw something like this. It's more convenient to draw it like this. Because we have the two incoming come with zero, and the two outgoing come with zero. But by the way, everything when I'm saying zero, I mean it's very similar... So then this would be like one and four, and this would be two and three. And... but it's not really different, it's the same thing, it's just a...
+
+[00:53:10]
+[Lecturer]: Um, yeah, I don't even know why it matters... Okay, never mind. But the point is that when I say zero, everything is zero up to these $k$'s. Okay, these $k$'s are considered small.
+
+[00:53:40]
+[Lecturer]: And people... so in Shankar's notes, he calls this zero sound, this is zero sound prime, and this is BCS. But like you said, these are like forward scatterings in the direct and exchange channels. So we can also write direct channel, exchange channel, and BCS remains BCS. And he calls it zero sound and zero sound prime because when you calculate in Fermi liquid theory the zero sound mode, then these kind of processes are important.
+
+[00:54:30]
+[Lecturer]: Actually, sorry. No, no, no, I take it back. Erase the zero sound. The zero sound corresponds, I think, to a diagram at one-loop order. Let's just call them direct, exchange, and BCS.
+
+[00:54:50]
+[Lecturer]: Okay. So now, um...
+
+[Student]: There's also an $s$, $t$, $u$ thing, if you want, like we talked about.
+
+[Lecturer]: There's also what?
+
+[Student]: An $s$, $t$, $u$ name for these channels, which is the $u$, $t$, and $s$ channels.
+
+[Lecturer]: $u$, $t$, and $s$. I couldn't care less. Alright.
+
+[00:55:25]
+[Lecturer]: Okay, so, um, let's see. So now what I wanted to do was to give you another...
+
+[00:55:35]
+[Brief pause / silence while the lecturer checks notes]
+
+[00:56:15]
+[Lecturer]: So I wanted to give you some interpretation. Um, so there... okay. So there are a few interpretations. Okay, so in my notes, there are at least two more explanations, okay, about why these three channels are the important ones. The first one gives you a kinematic explanation, where you draw, you kind of draw the allowed momenta visually, and you can show how these angles are kind of constrained to be equal to each other.
+
+[00:57:05]
+[Lecturer]: And the second one, which I think is the most rigorous, like nicest way, is to change this $\Theta$ function to become a soft cutoff, like an exponential cutoff. And then the nice thing about that is that you can really absorb it into the RG transformation. Actually, the last one I think is nice, it kind of explains it the best. So I think I'm going to show that, and then after we explained all this and we're satisfied with the thing... basically the bottom line is going to be that from the original interaction we wrote, there's actually going to be only these channels, and they're the only thing you really need to renormalize. Because everything else—I'm going to show you in a moment—that basically this interaction which was, you know, a lot of momenta, a lot of possibilities, after our RG transformation, all of them disappear very, very rapidly, except these specific cases. They're the only ones that kind of survive the RG transformation.
+
+[00:58:15]
+[Lecturer]: That's basically the argument. And therefore, what we actually want to renormalize in RG are these channels. So we get these three channels and we want to renormalize them. So we basically have three parameters for the interaction, and that's all, instead of an interaction that depends on a lot of momenta. By the way, another comment that should be mentioned is that because we have a finite Fermi surface, we have all these angles, then it's not simple like we had for the bosons where we could say, "Oh, let's expand it in $k$ and then throw away the irrelevant terms." Because the angular dependence is not something you can throw away, it's not something that rescales with RG or something. So that's basically the point.
+
+[00:59:00]
+[Lecturer]: How are we with time? So maybe we go for a break. After the break I'll show you this thing and then we'll do the actual RG and talk about some superconductivity and stuff, and Fermi liquid theory.
+
+[00:59:15]
+[Student]: Yes. In this limit, doesn't it mean that $k_4$ goes to zero?
+
+[Lecturer]: Um, no.
+
+[Student]: Only if you take the lines to actually be zero.
+
+[Lecturer]: To what, what?
+
+[Student]: Only if $k_1$, $k_2$, and $k_3$...
+
+[Lecturer]: Yeah, they're not actually zero, just small.
+
+[Student]: And... but then you have... then you still have $k_F$ in the denominator. No, no. No, no, okay, fine.
+
+[Lecturer]: It's... you get some negligibly small piece. Okay. Again, and yes.
+
+[01:00:00]
+[Student]: So if I would look at the symmetries, and I would start with some symmetry in the interaction, then this would induce to, like, to look only to a small part of that symmetry and to blur out all the things that don't respect this interaction?
+
+[Lecturer]: Can you give an example of what you mean?
+
+[Student]: Uh, I don't know, if we start with an $O(3)$ kind of problem, then all the interactions in $O(3)$ that don't respect, they will blur out during the RG and I would, I don't know...
+
+[Lecturer]: Don't respect what?
+
+[Student]: This symmetry, this condition...
+
+[Lecturer]: These are not symmetries. Yeah, this is not—this is not related to symmetries, it's related to kinematics. It's again, it's related to the fact that we're stuck on a shell, and we want everything to stay in that shell.
+
+[01:01:00]
+[Student]: Because we are inducing some sort of symmetry in the momentum, right?
+
+[Lecturer]: No, symmetries are of course important. I'm not saying that symmetries are not important, they can affect all sorts of stuff. But this specific thing is not related to symmetry. So it is true—you're probably right that, um... we'll see in... okay, we'll see as we continue where symmetry could jump in, show up.
+
+[01:01:45]
+[Lecturer]: So let's get back here at 4:20... 4:20.
+
+[01:02:00]
+[Student]: [Speaking in Hebrew] אבל איך... איך זה רלוונטי ל-high energy אם אף פעם לא חושבים על finite density?
+[How is this relevant to high energy if they never think about finite density?]
+
+[Student]: [Speaking in Hebrew] אני חושב... כאילו פשוט מה שקיבלנו פה זה שלושת הדיאגרמות מסדר ראשון של שני פרמיונים שנכנסים שני פרמיונים ויוצאים שני פרמיונים.
+[I think... like, what we got here is just the three first-order diagrams of two fermions, where two fermions enter and two fermions exit.]
+
+[Lecturer]: [Speaking in Hebrew] לא, הציורים האלה זה בסדר. אוקיי, אבל ההבדל, מה ש...
+[No, these drawings are fine. Okay, but the difference, what's...]
+What's special here is that they all have to be on the Fermi surface. Yeah. And that implies that the difference is that this kinematic constraint won't exist if you have, like if you're thinking about Dirac fermions, for example.
+
+[01:02:50]
+[Student]: Yes, of course, in high energy you don't have these constraints, but you have these channels.
+
+[Lecturer]: Yeah, that's true.
+
+[Student]: Are they the same channels? This is what I'm trying to understand.
+
+[Lecturer]: It depends on how you define... I mean, it makes sense that there are only three channels, that's okay, but the point is that if, like, if you have a small... let's imagine that you have a Dirac point and you have a cutoff $\Lambda$. Okay. Then, you know, you can have like, as long as you conserve momentum, you can have like small $k$'s all over the place inside that thing. Okay? And the angles, for example, can vary completely. Here, this angular constraint is something special to Fermi surfaces. Okay, that's all I'm saying.
+
+[01:03:50]
+[Lecturer]: But you can still try to divide processes into... let me think about it... let's not waste too much time on this, but I think you can still define, you know, like BCS-like scatterings and...
+
+[Student]: The way to do it is just look at your options to contract...
+
+[Lecturer]: To conserve momentum. Yeah, to contract...
+
+[Student]: To contract the fermion fields.
+
+[Lecturer]: Oh, that's a different thing. That's true. That's true. Those three options. Okay, we'll get to that, but you shouldn't confuse between these constraints I described and the diagrams. Like you have these kind of diagrams, you know, like something like this. We'll do that in a moment.
+
+[01:04:45]
+[Lecturer]: Okay, so I just wanted to quickly say that another, more rigorous view is to define a soft cutoff. Okay? So we can move from $\Theta(\Lambda - |k_4|)$, we can move to some exponent $e^{-|k_4| / \Lambda}$. Okay? And if we define this, then you can write the interaction term as $\prod_{j=1}^3$ (you know, all the integrals over say $\omega_j$, $\theta_j$, and $k_j$, I'm writing it right here), and then we have $e^{-k_F |\vec{\Delta}| / \Lambda}$ times $\delta$...
+
+[01:05:50]
+[Lecturer]: So again, we're neglecting the small $k$'s, and then this becomes... this is not surprising, this becomes the cutoff is $|\vec{\Delta}|$ needs to be equal to $1$, as we've seen before. And then we have this $u(k, \theta) \bar{\psi}_4 \bar{\psi}_3 \psi_2 \psi_1$, say 4, 3, 2, 1. And then this goes to $\prod_{j=1}^3$, same integral $\omega'_j, \theta'_j, k'_j$. Imagine that I did this RG transformation, I'm going to get the same issue here: $e^{-b k_F |\vec{\Delta}| / \Lambda}$ (with $|\vec{\Delta}| - 1$ like this), and then I have say $u'(k', \dots)$ divided by $b$, $\omega'/b$—we don't have a problem with this—and $\bar{\psi}_4 \bar{\psi}_3 \psi_2 \psi_1$. Okay?
+
+[01:07:10]
+[Lecturer]: Let's say like this. And the point is that this factor I can now rewrite as $e^{-b k_F (|\vec{\Delta}| - 1) / \Lambda}$ I can write as $e^{-k_F (|\vec{\Delta}| - 1) / \Lambda}$, which has the same structure as before, times $e^{-(b - 1) k_F (|\vec{\Delta}| - 1) / \Lambda}$.
+
+[01:08:00]
+[Lecturer]: So then I can conclude from this that my RG transformation for my interaction would be something like $u'$... oh, this is not $u'$... this is not $u'$, the point is that I would interpret $u'(k', \omega', \dots)$ as being $e^{-(b-1) k_F (|\vec{\Delta}| - 1) / \Lambda} \times u(k', \omega', \dots)$. So I basically absorb this exponential in the RG transformation.
+
+[01:08:50]
+[Lecturer]: And that implies that the only RG transformations that behave the way we want them to, where we can interpret, you know, $u'$ with the corrections connected to $u$ without any funny business from the exponent, is really when $|\vec{\Delta}| = 1$. So all the other ones just very quickly become very small under RG. That's the more rigorous way of thinking about it. Okay? Because you can think about this as a small $dl$, right? So it makes it irrelevant at tree level with a huge, huge parameter $k_F / \Lambda$. So it's basically just dying very, very quickly.
+
+[01:09:40]
+[Student]: Um, yes. It's nothing about the RG, no worries. Just about the calculation.
+
+[Lecturer]: Yes.
+
+[Student]: So you have $u(k' / b)$ right? So you need to change variables?
+
+[Lecturer]: Well, what I did here, in going from here to here I did two things. One of them was integrate out the fast modes and then stretch.
+
+[Student]: Yes.
+
+[Lecturer]: So here I'm only thinking about the stretching part, which is the one that was problematic. And I'm looking at the soft cutoff, how it affects it. And then this helps me—the soft cutoff is a more rigorous way of doing stuff—because now I can easily bring it back to the original form, and think about this piece as something that, you know, is absorbed into the renormalized interaction. And what it shows me is that basically for all the possibilities of scattering, it's fine. You get a well-defined RG transformation; they just go to zero very quickly. So they're very, very irrelevant, these scattering processes.
+
+[01:10:50]
+[Student]: What I ask is that there you have $u(k')$...
+
+[Lecturer]: Ah, that's... it's going back to your question about the $i$ and the... it's functions, I just, you know, if you don't like it... [Speaking in Hebrew] זה יותר מוסבר. [It's better explained.] Okay?
+
+[01:11:10]
+[Student]: No, but on the other side, you didn't have...
+
+[Lecturer]: What is the other side? This is the dark side of the moon.
+
+[Student]: Sorry, I think you need...
+
+[Lecturer]: The other side of what?
+
+[Student]: No, when you compare what you are doing, you are comparing it to... to like the same...
+
+[Lecturer]: First of all, the dependence of $u$ on these momenta is unimportant because that part is exactly going to be less relevant than the zero limit. So if you're concerned about this, you can throw it away. But if $u$ depends on momenta and frequency, let's assume for a moment that it does, okay? Then this dependence—all I'm saying is that, you see, here moving from here to here I need to do two things: integrate out and stretch. Okay?
+
+[01:12:30]
+[Student]: Mhm.
+[Lecturer]: Okay? So when I stretch, I make a change of variables. You see here I have $\omega$, $\theta$, and $k$—by the way, there is no such thing as $\theta'$—$\omega'$ and $k'$, my switched variables. When I did that, that changes here in the dependence.
+[Student]: Yes.
+[Lecturer]: Okay? So this $1/b$ here is just to remind us that we made a transform. So this thing—okay, when I write here prime, like the total transformation includes also this factor. That's all I'm saying.
+[Student]: Yeah. And you absorb like the $b$ constant into the $\psi'$?
+
+[01:13:15]
+[Lecturer]: The $b$ constant I absorb into—these guys.
+[Student]: Yeah.
+[Lecturer]: Yeah, I didn't write that yet. We'll do it now. That's like the tree-level RG. You're right, there are some factors of $b$ here, also from the...
+[Student]: Yeah, that's what I asked.
+[Lecturer]: Okay, okay, we're going to do that now. Okay, all this was just an argument to explain that you can make this more rigorous. Not just say, "Oh, it's small" or, you know, "kinematically it's not allowed." You can actually write an RG, you can think about this $U$ as having an infinite number of channels, and then all of them being very, very irrelevant under RG. And the closer you are to these $\theta$s, the longer they're going to survive this term.
+
+[01:14:00]
+[Student]: Okay.
+[Lecturer]: But as you asymptotically go to zero, eventually all of them become irrelevant except for these very specific conditions. But now let's do what you just asked for, more rigorous.
+[Student]: But maybe before that, like this soft cutoff is basically approximating the Fermi-Dirac statistics in a different way, like with an exponent instead of a theta function. So how can you change the theta function to an exponent? It became... It's just another method, right?
+[Lecturer]: So when you define a cutoff, you absorbed my—we started the lecture on RG last time, where I just told you, "Okay, let's take a bosonic theory, like $\phi^4$ field theory. Now let's define a cutoff."
+[Student]: Yes.
+[Lecturer]: That went, you know, through; you didn't even stop me.
+[Student]: Of course.
+[Lecturer]: But now suddenly you're complaining.
+
+[01:15:00]
+[Student]: Maybe I didn't want to complain. I internally complained.
+[Lecturer]: Ah, you internally complained!
+[Student]: I want to see what happens...
+[Lecturer]: You internally complained. So the point is that when we define a cutoff in a theory, there are different ways of doing that. We hope that whatever result we get doesn't depend on the way we make the cutoff. When it does, we're very concerned.
+[Student]: Yes, yes, okay.
+[Lecturer]: Okay?
+[Student]: Yeah, okay, that I agree with. Also, you approximated $k^4$... right? You did assume that $n_i$ are small, $k_i$ are small.
+[Lecturer]: Yes, I assumed, definitely. No, throughout we're going to assume the following hierarchy: $k_j \ll \Lambda \ll k_F$. Okay?
+[Student]: Mhm.
+
+[01:16:00]
+[Lecturer]: Now let's do the tree-level RG. So, let's start from $S_0$, which is our fixed point. $S_0$ is our fixed point; this is our Gaussian fixed point. So we're doing right now RG around the Gaussian fixed point, which we will soon discover is not the Gaussian fixed point, but the Fermi liquid fixed point. Okay?
+[Student]: Mhm.
+[Lecturer]: You'll see that in a moment. Magic, magic.
+[Student]: What's Fermi liquid?
+[Lecturer]: What? Okay.
+
+[01:17:00]
+[Lecturer]: Okay, so if you won't ask too many questions, I might get to the end and maybe you'll get a slight grasp of what I mean by Fermi liquid. But what we do now is we integrate out the fast modes, right?
+
+[01:17:30]
+[Lecturer]: And we get—and we stretch, okay? So we're going to get something like an integral from $-\infty$ to $\infty$ of $d\omega' / (2\pi)$, and then we get $1/b$ from the $\omega$. We have an integral from $-\Lambda$ to $\Lambda$—we get the same $-\Lambda$ to $\Lambda$ because we stretched—but we have $dk' / (2\pi)$ with a factor of $1/b$. Then we have here a factor from $0$ to $2\pi$ of $d\theta / (2\pi)$, and the point is that $d\theta$ doesn't obtain a factor of $b$. This is crucial; it makes all Fermi liquids the same, it doesn't even matter what their dimensionality is. Two, three, four, five, six...
+[Student]: Don't you miss that $k_F$ from the Jacobian?
+[Lecturer]: Yeah, yeah, that I absorbed into the definition of $k$. It's not that—it's a units issue.
+
+[01:18:25]
+[Lecturer]: Amongst friends, the units of $k_F$ is $1$. Okay? And then this guy gives me another factor of $1/b$, $\psi$. So we get here three factors of $b$.
+[Student]: Right.
+[Lecturer]: Okay? So if we want to maintain this as a fixed point, what do we need the units of $\psi$ to be?
+[Student]: $b^{3/2}$.
+[Lecturer]: Three halves. So I apologize for the misuse of the letter $\eta$, because when we were talking about the bosonic field theory, then $\eta$ was the anomalous dimension. But for fermions, many times people just define—let's call it $\eta_\psi$—it's just the units of the field; it's basically $3/2$. Good. Now let's go to our interaction, tree-level—sorry, tree-level of the interaction.
+
+[01:19:30]
+[Lecturer]: So our interaction—so when we talk about the tree level, we're talking about slow-slow. Only thing that we can call it $S_{\text{int}}^{<<<<}$. Okay? So we have $-\Lambda$ to $\Lambda$, $dk'_j / (2\pi)$, $-\infty$ to $\infty$, $d\omega' / (2\pi)$, and then this guy comes with $1/b^6$, right? Because we have three from here and three from here. Then we have an integral from $0$ to $2\pi$ $d\theta$. Okay, we have just one $\theta$ here, right? And then I open it and I have like $F(\theta) \bar{\psi}_4 \bar{\psi}_3 \psi_2 \psi_1$.
+
+[01:20:40]
+[Lecturer]: So this guy—okay, let me just write—and then I have $+ V(\theta)$. Now, when I write these terms $F(\theta)$ and $V(\theta)$, the $\theta$ is something different for each one of them, corresponding to these cases. And I didn't mention that actually for spinless fermions like we're looking at right now, there is actually only one $F$ because you can reach case 1 and case 2 by exchanging the fermions. Okay? So we actually have in this case only two terms. Okay? So I wrote a very compact notation, but you understand that this $F$ and this $V$, they mean that the $4,3,2,1$, $4,3,2,1$ relate to case 1 and case 3, respectively. Okay?
+[Student]: What? Why do you have just one angle and not two angles?
+
+[01:22:10]
+[Lecturer]: Because you said so yourself that the only thing that is important is the relative angle between the two. The other angle I can just integrate over... Ah, you're saying maybe I need to—yeah, no, you're right, wait a second. Probably there is another angle. Wait a second. Let me think about what you're saying. You're saying basically $\theta_1 = \theta_4$...
+[Student]: Oh, you know what? I think you can do it with the angle between the two...
+[Lecturer]: Yes, no, no, no, okay. For sure this $\theta$ is the relative angle between the two. But you're probably right that these guys... so there is like the relative angle which I'm integrating over, but then there's also the sum of the two.
+[Student]: Maybe it's symmetric.
+[Lecturer]: No, no, it's not—no, the fields, you're right, you're right. So I need—sorry, you're right. So let's do an integral $0$ to $2\pi$ $d\theta$ and then let's call it $d\phi$. And $\phi$ would be—and then $\theta$ would be something like $\theta_1 - \theta_2$, for example in this case, and $\phi$ would be something like $(\theta_1 + \theta_2)/2$. Okay? And then here $\theta$ would be $\theta_1 - \theta_3$, I guess, $\theta_1 - \theta_3$, and then $\phi$ would be $(\theta_1 + \theta_3)/2$. Yeah, thank you, I need two integrals here.
+
+[01:23:30]
+[Lecturer]: But it's not going to change this counting, okay? So then this guy comes with $b^{3/2}$ to the $4$, because I have four fields.
+[Student]: Right.
+[Lecturer]: So $3/2 \times 4$ is exactly canceling with the $1/b^6$, which means that these interactions are marginal at tree level. Okay? And this is a four-fermion interaction for a Fermi liquid in any dimension. This is the beauty of Fermi liquid: that it doesn't matter what the dimension is, it's not going to change the fact that the interactions are marginal. Okay? So now let's do the calculation of the one-loop corrections. So basically what I found...
+[Student]: What do you mean by marginal, like?
+
+[01:24:30]
+[Lecturer]: So when we look at—when we do the RG, we first do—this is called tree-level RG. Tree-level RG just means that I stretch. So I'm looking at $S^{<<<<}$, okay, and only looking how it changes under the RG transformation. Not looking yet at the other piece. So I remind you that the equation that we have is that $S'$ is equal to $S_0^<$, right? Plus $S_{\text{int}}^{<<<<}$, and then we prime them in the sense that we make the transformation. And then we have minus $\ln$ of the expectation value of $\exp(-S_{\text{int}}^{\text{fast}})_0$, right? So we have this part which is all the diagrams and stuff, and this part is just the tree level. So this is like tree level, and it doesn't change. So at tree level, you can have three types of behaviors. One type is where it's relevant. So say I have a coupling $J$, so say $dJ/dl > 0$. This is what we call relevant. So I remind you that $l$—so $b$ is $e^l$.
+
+[01:27:00]
+[Lecturer]: Okay? So that's the connection, okay? So if $dJ/dl < 0$, that's what we call irrelevant. And this distinction is very, very important to us, because what it implies—typically we saw that, for example, in the $\phi^4$ field theory, we want one thing to be like a tuning parameter of a phase transition, for example, so we're fine with it being relevant. But otherwise, if something is relevant, it's telling us that, you know, it's exploding, it's flowing away from this fixed point. This fixed point is no longer a fixed point.
+[Student]: Mhm.
+[Lecturer]: Okay? If it's irrelevant, then we have a justification to neglect it. We can forget about it. And in between these two, there's the limit where $dJ/dl = 0$, and that's what we call marginal. That's the limit where we need to turn to this guy to understand what's going to happen.
+[Student]: Yes.
+[Lecturer]: Okay? And what we find is that this is the case.
+[Student]: And $J$ is like the...
+[Lecturer]: $J$, no, no, no, $J$ is like a generic coupling. This was like a reminder because you asked a question that takes us back to like lecture one.
+
+[01:28:25]
+[Lecturer]: Yeah, it's like, you know, in kindergarten when the teacher wrote "Shalom Kita Aleph," so the next thing she discussed was like marginal and irrelevant, and I needed to like... If we, you know, if—it could be funny if like *Eretz Nehederet* would do a skit about our class, and then we would have a scene where Zvi is taking us back and like, you know, we start from like super like integrals and diagrams and stuff, and at the end I'm like "Shalom Kita Aleph." And then Zvi is like, "Ah, okay, okay, this I agree with, okay, let's continue from there."
+
+[01:29:15]
+[Lecturer]: Okay, this is not that strong. None of them are strong, no? Oh God. Getting worse. Okay. [Speaking briefly in Hebrew: "הבינו מספיק? כן, אראה את זה. אולי זה בסדר."] Let's try with this. Okay, so now we want to do the one-loop RG, and I want to start from $V$. Okay? $V$ is more interesting.
+
+[01:30:35]
+[Lecturer]: Let's throw everything. So I want to point out that $V(\theta_{13}) = V(\theta_{14} + \pi) = -V(\theta_{14})$. What it means is that you could imagine that I switch between two of these guys and then relabel things, then it's exactly—so first of all, okay, let me explain what I mean. So I want to remind you that what we have is an antipodal situation like this, where this is like $1$ and this is $2$, and then this would be like $3$ and this would be $4$. So if this is like $\theta_{13}$, okay, this angle here, then $\theta_{14}$—sorry, this is $\theta_{31}$ actually. Oh, I always make this mistake.
+
+[01:31:50]
+[Lecturer]: Let's put $1$ here, let's put $3$ here, $4$ there, and $2$ here, just because I don't want to draw big angles. Then this is like $\theta_{13}$, and then $\theta_{14}$ is just like adding $\pi$ in this case. So that's this connection.
+[Student]: But this is just when $3$ correlates to $4$, right?
+[Lecturer]: What?
+[Student]: This is just when $3$ correlates to $4$.
+[Lecturer]: Yeah, that's $V$. I'm talking about $V$.
+[Student]: Oh, okay.
+[Lecturer]: This is BCS. Okay? So now this piece is a different piece because... sorry, this connection here is due to Pauli exclusion, because imagine that I relabel things, and I call this $4$ and this $3$. Okay? And then I want to bring it to the same shape, so I just exchange their places. But then the only place—you know, the only place where anyone would notice that I made this change is here in this $V$. So what it implies is that this $V$ basically has two parts to it: a symmetric part and an antisymmetric part. But the antisymmetric part would just fall out, because I could rearrange... maybe let me try and make that concrete. What I'm trying to say is that imagine...
+[Student]: What? Like you multiply a matrix by an antisymmetric...
+
+[01:33:45]
+[Lecturer]: Yeah, you can think about it that these guys provide an antisymmetric structure, and we're integrating over these angles, so the only part of $V$ that survives this integral is the antisymmetric part. Okay, good. So now let's... So what we want to compute is the second order in the cumulant expansion. So we have—we're basically talking about this diagram. Okay? Which is equal to the expectation value of $V(\theta_{14}) V(\theta_{67}) \bar{\psi}_4 \bar{\psi}_3 \psi_2 \psi_1 \bar{\psi}_8 \bar{\psi}_7 \psi_6 \psi_5$ with respect to $0$, where I connect between the vertices. If I connect within the vertices, remember that that gets canceled due to the cumulant because we're—that's like re-exponentiating the first order. Okay? So that's one thing. Now, the point is that this antisymmetrization business—okay, what I wanted—okay, let me first say that. So the point is that we can imagine contracting this in two different ways, right? So I can contract, for example, between them—so okay, so first of all notice that the structure of this $V$ diagram is where I have two incoming, okay? Um, then... so two connecting into the high-energy states—
+
+[01:36:40]
+[Lecturer]: these are like high energy... fast, let's call it fast. These are like fast modes. So the point is that the fast modes need to connect two incoming to two outgoing, like this. So basically, okay, what I'm trying to say, these are like the two incoming and these are like the two outgoing. No, the other way around, sorry. This is—yeah.
+
+[01:37:15]
+[Student]: Can you get 1, 2, 3, 4 to be the upper...
+
+[Lecturer]: Yeah, what I'm trying to say is you can do it like this, or you can do it like this. And what you're saying is that you can actually have the same two contractions also with these guys. Okay? But the point is, yeah, then this is like 4 and 3, and this is like 6 and 5 for this specific combination that I looked at. And you can also switch between them, but that's not what's important for me. What's important for me is that you'll notice that these two have a minus sign relative to them.
+
+[01:37:55]
+[Lecturer]: But all I wanted to say is that this minus sign actually cancels out with this anti-symmetric property. So all this argument with the anti-symmetry and the ways I can contract them is just to say that I can just look at one contraction and then count the symmetry factor, because all the other ones will give exactly the same thing, and even those that seemingly give a minus sign, if you remember that $V$ also has this anti-symmetric property, will give the same thing.
+
+[01:38:30]
+[Lecturer]: So now we can use Zvi's technique to count the symmetry factor. So I have four, you know, I have these four kind of incoming and outgoing, okay? And then I have like two vertices. So the vertices have incoming, outgoing, incoming, outgoing. And then I can kind of connect, say, this here. So notice that I can connect it at two locations and also connect it to two legs, so I get a factor of 4. Okay? Then this guy has to connect to the same thing, so I have no choice here.
+
+[01:39:10]
+[Student]: Why is it 4?
+
+[Lecturer]: Because they have directionality.
+
+[Student]: Oh, okay.
+
+[Lecturer]: Okay? Good. Okay. Now, okay, now I remember that I forgot to remind you about something, but okay, one moment. So, okay, this is fine. Now these guys have to connect here, so here I have a factor of 2, and then this guy has no choice. Then this guy gives me another factor of 2, and then this guy has no choice.
+
+[01:39:50]
+[Lecturer]: So overall, this is what you get. Now I pedagogically made a mistake because I forgot to remind you in the beginning of the class that the way we defined the interaction at the $u$ level comes with—so first of all, we have a factor of 2 from the cumulant expansion, right? But then we also had this $2!$, if you remember, squared in the interaction, and here we have two interaction vertices, so it's to the fourth. So this is actually $2!^4$, so the symmetry factor is $1/2$. That's all, okay? So that's a long story to say that this diagram comes with a factor of $1/2$.
+
+[01:40:40]
+[Lecturer]: And now let's calculate the diagram actually. So as we always do for RG, we're going to assume that we're going to neglect the incoming momentum and the outgoing momentum, okay?
+
+[Student]: I think we have like another diagram. Maybe if you...
+
+[01:41:25]
+[Lecturer]: There is another diagram, but I'm talking about the renormalization of $V$. Okay, so the renormalization of $V$, I remind you that 6 and 5 need to be antipodal, and 4 and 3 need to be antipodal.
+
+[01:41:45]
+[Student]: So they need to be with the same $V$.
+
+[Lecturer]: What?
+
+[Student]: So 3 and 4 must be with the same $V$.
+
+[Lecturer]: So here also these guys are going to be also antipodal. Exactly. That's the point.
+
+[Student]: This is just for the BCS channel.
+
+[Lecturer]: Just for the BCS channel.
+
+[Student]: And the 2 there is from the cumulant expansion? The $2$... this 2.
+
+[Lecturer]: Yes.
+
+[01:42:20]
+[Lecturer]: So then what I find is that $\Delta V(\theta_{53})$—so we have something like, I don't know, $\theta_{53}$, I guess 5, 3, right? Okay, in this case, is minus—by the way, this minus here is also coming from the cumulant expansion, because this is a second order in the cumulant expansion, so when you take the second order you lose the minus sign, okay, but then there's an overall minus sign. Okay, so we get $-1/2$, and then you have an integral from $-\infty$ to $\infty$ $\frac{d\omega}{2\pi}$, an integral over $k$ between $\Lambda/b$ to $\Lambda$, $\frac{dk}{2\pi}$, and then an integral $d\phi$ from $0$ to $2\pi$.
+
+[01:43:15]
+[Lecturer]: And then we have $V(\theta_5 - \phi) V(\phi - \theta_3)$. And then this whole thing is multiplied by $G(\omega, k) G(-\omega, -k)$, which are these contractions here, okay? And I want to remind you that $G(\omega, k)$ is just $\frac{1}{i\omega - v_F k}$. So this we can calculate very easily.
+
+[01:43:55]
+[Student]: Shouldn't we have more Green's functions because we have four contractions?
+
+[Lecturer]: Oh, we have also an integral over $\frac{d\phi}{2\pi}$. No, we actually have only two contractions here because we're looking at the renormalization of the interaction. These are fast, these are slow, so we're not integrating them.
+
+[Student]: They cancel out?
+
+[Lecturer]: They don't cancel out. We're looking at—so I want to remind you what the philosophy behind RG is. We're integrating over $S_{\text{slow-fast}}$, the part that connects between the slow sector and the fast sector. So half of it is going to be slow and half of it is going to be fast. The slow modes are there because we want to reabsorb this correction into our interaction. So this means that these outer legs, 6, 5, and 4, 3, are slow modes in this contraction, and the internal modes are fast, which we're integrating over. Okay?
+
+[01:45:00]
+[Student]: Jonathan?
+
+[Lecturer]: Yes.
+
+[Student]: Don't we—are we missing a mass term here? A mass term... the $\mu$?
+
+[Lecturer]: No, no, no. No $\mu$, no $\mu$. Because $k$ is relative to the Fermi surface.
+
+[Student]: Okay, okay.
+
+[Lecturer]: Right? And, but that's a technical answer. That's not the right answer. The right answer is the physical answer: that you know that on the Fermi surface, when you take $k \to 0$ and $\omega \to 0$, you want the divergence there. If I would just add here a constant, it would shift the location of the divergence.
+
+[Student]: Okay, yeah.
+
+[Lecturer]: And $k = 0$ is exactly on the Fermi surface.
+
+[Student]: Okay.
+
+[Lecturer]: Right? Right, right. Sure.
+
+[01:45:55]
+[Lecturer]: Okay, so now, now you'll see that I have a problem with this $V$ dependence. But I can always write $V(\theta)$ as a sum over $m$ being odd in this case: $V_m e^{im\theta}$, right?
+
+[01:46:35]
+[Lecturer]: And then if I do that, I find that the integral from $0$ to $2\pi$ $\frac{d\phi}{2\pi} V(\theta_5 - \phi) V(\phi - \theta_3)$, this guy is nothing but $\sum_m e^{im\theta_{14}} V_m^2$, right?
+
+[01:47:05]
+[Lecturer]: So then we can say that what we're actually looking for is not a correction to $V$ of this angle, but to the angular decomposition of $V$ into harmonics.
+
+[Student]: So if it was in 3D, you're basically doing the summation of the harmonics of the self-energy...
+
+[Lecturer]: Yeah, yeah. So if this would be 3D, then this would be like a solid angle integral over the sphere, and then the decomposition, yeah, I would have to use spherical harmonics. Okay? Exactly.
+
+[01:47:45]
+[Lecturer]: And then I find that this is $\frac{V_m^2}{4\pi^2} \int_{-\infty}^\infty d\omega \int_{\Lambda/b}^\Lambda dk$—here I used the fact that this expression is symmetric for $k$ and $-k$, so I eliminated this $1/2$ with the integral over the cutoffs above and below the Fermi surface—and then I just have $\frac{1}{\omega^2 + (v_F k)^2}$.
+
+[01:48:25]
+[Lecturer]: And this is a very simple—it gives us a logarithm, this integral. The logarithm of—basically $\ln b$, right? Because it's between, you know, the upper and the lower cutoff. And this integral gives us a factor of $\pi$. So what we overall find is that $\frac{dV_m}{dl}$, which was marginal at tree level, is just $-\frac{V_m^2}{4\pi}$. This is the equation for $V$. So $V$ flows under RG.
+
+[01:49:10]
+[Lecturer]: And what we find is that it has the following flow diagram. So first of all, we find that each channel $V_m$ flows separately. The reason for this is because we have angular momentum as a good quantum number. So the Green's function of the fermions doesn't mix between different angular momentum channels, and each angular momentum scattering channel is separate, and each one of them flows exactly the same way. So here we have $V_m = 0$, and then the flow: if we have a repulsive interaction, then it just goes to zero. And if we have an attractive interaction, right, it flows to $-\infty$.
+
+[01:50:10]
+[Lecturer]: Okay? So what we see here is that if we have a repulsive interaction, then it tends to disappear, and the Gaussian fixed point—which is not Gaussian, as we will see, it's actually Fermi liquid—so the Fermi liquid fixed point... Actually, why not call it for what it is? Let me call it...
+
+[01:50:35]
+[Student]: So that's the instability under attractive interaction?
+
+[Lecturer]: What's the question?
+
+[Student]: That's the instability under attractive interaction?
+
+[Lecturer]: It's called BCS instability.
+
+[Student]: Yeah, yeah.
+
+[Lecturer]: Okay, it's the instability to superconductivity. Okay? So what happens is that if we have even a small infinitesimal interaction, it tends to grow. And we can also solve this RG equation.
+
+[01:51:20]
+[Lecturer]: So if we assume that $l$ is $\ln b$, which is $\ln(\Lambda_0 / \Lambda_{\text{final}})$, okay, then we find that the solution is $V_m(0) / (1 + V_m(0) \ln(\Lambda_0 / \Lambda_{\text{final}}))$, okay? And this is a very, very important expression. By the way, I should mention that this RG equation, exact same RG equation appears in many different problems in physics, including the Kondo problem and asymptotic freedom in the strong force, okay? Strong—not strong... yeah. Strong, yeah, probably strong force.
+
+[01:52:20]
+[Student]: I'm not good at that, so...
+
+[Lecturer]: Okay, no, I'm just kidding, I'm just kidding. But the point is that if you look at this thing, so you see that the interaction is renormalized with a logarithm. And it means that when $V_m(0)$ starts attractive—no, repulsive—this log just grows and grows and grows and goes to zero as you lower this cutoff $\Lambda_f$.
+
+[01:52:55]
+[Lecturer]: But if it's attractive to begin with, then this $V_m$ is negative, and then there's a point where this denominator explodes. There's a cutoff where this denominator explodes, and let's see what that cutoff gives us.
+
+[01:53:20]
+[Student]: Can I ask a question? Just to be sure, in the middle board, on the upper side on the right, it's not $\theta_{14}$, it's $\theta_{53}$, right?
+
+[Lecturer]: It's what?
+
+[Student]: $\theta_{53}$ on the upper... Yeah, I just want to make sure. And why is this integral $\ln$? It's $k^2$, and why...
+
+[Lecturer]: No, because you do the integral over $\omega$, you get $1/k$ with a $\pi$, and then the integral over $k$ gives you a $\ln$.
+
+[Student]: Okay, okay, you do first $\omega$. And I'm not sure I understood what is $\Lambda_0$ and $\Lambda_f$.
+
+[01:54:15]
+[Lecturer]: So when you do RG, the philosophy behind RG is that you start at a specific scale and then you stop at a specific scale. So $\Lambda_0$ is the initial cutoff and $\Lambda_{\text{final}}$ is the final cutoff.
+
+[Student]: Oh, like, do they have physical meanings?
+
+[Lecturer]: Yes, they have very physical meanings. For example, let's assume that you have a finite-size sample. So for example, Hanan was asking me—he wants to do experiments with small, you know, samples. He's asking me how big does the sample need to be for it to become superconducting? So we can use this RG way of thinking to answer Hanan. Let's answer Hanan: how large the sample needs to be in order to see superconductivity?
+
+[01:55:15]
+[Lecturer]: So in order to see superconductivity, we know that this interaction needs to diverge, okay? So let's see when that happens. That happens when $|V_m(0)|$ is equal to... you know, $-\ln(\Lambda_0 / \Lambda_f)$, okay? Where $\Lambda_0$ is the microscopic scale and $\Lambda_f$ is after a lot of coarse-graining. So I can rewrite this thing actually as—because this is a momentum scale, I can rewrite this as $\xi / a$. So $a$ is like the microscopic cutoff, and $\xi$ is the large scale, okay?
+
+[01:56:20]
+[Lecturer]: And then I exponentiate everything, so I get that $e^{V_m}$... wait, did I do this correctly? No, actually, no, what I need to write is this: sorry, it's $1/V_m$. Because, you see, they're multiplying each other. So I claim that when this happens, assuming that $V_m$ is negative, that's where this interaction diverges, okay? Now I exponentiate everything and I get that $\xi$ goes like $a e^{-1/V_m}$—sorry, not minus, like this, okay? So this is what is known as the coherence length of the superconductor.
+
+[01:57:20]
+[Lecturer]: Now you could also ask the same question about temperature. So you could assume that what cuts you off here, $\Lambda_f$, is a low-energy temperature, and that this upper cutoff is where the attractive interaction starts—that's $\omega_{\text{Debye}}$. So then this equation would become $1/V_m(0)$—by the way, this is $V_m(0)$, this is like the original thing—is $\ln(\omega_{\text{Debye}} / T_c)$. So this would be the temperature at which the instability occurs, and this gives us the famous equation for BCS, which is $\omega_{\text{Debye}} e^{-1/V_m}$, which is another thing.
+
+[01:58:20]
+[Student]: What did you seek here, like the...
+
+[Lecturer]: The point where this interaction diverges.
+
+[Student]: Then what happens?
+
+[Lecturer]: Then something happens.
+
+[Student]: And in the second example, what happened? What are we seeking?
+
+[Lecturer]: No, so here we said, let's ask how large the sample needs to be to start seeing superconductivity. And the conclusion is that it needs to be larger than the coherence length of the superconductor. Here, I'm asking at what temperature, and I'm thinking about these cutoffs as energy. Because I can associate momentum with energy because this is... oh, I forgot to mention the dynamical critical exponent.
+
+[01:59:15]
+[Lecturer]: So I wanted to say that this is a bit different than what we did. Remember that when we did the RG for the $\phi^4$ field theory, we had a sphere. Here we're not doing a sphere because frequency is going from $-\infty$ to $\infty$, we're doing something like a strip. It's more like a strip RG. But these are just different techniques; they should give the same result. Presumably, you know, we want our RG method not to depend on how we define these cutoffs. But the point is that once we have frequency and momentum on a different footing, then there is like a scaling when, you know, $\omega$, we can rescale it... well, you'll see that once... okay, you know, I gave you a taste, I can't give you more than that. I'll just give up on this thing.
+
+[02:00:10]
+[Lecturer]: Okay, but no, there was some comment about, you know, what is the dynamical critical exponent, and but here we're thinking about a system where $\omega$ and $k$ scale the same way, so energy and momentum would scale the same way, so I can think of $\omega_0$ as like the high-energy cutoff, which would be $\omega_{\text{Debye}}$ in the case of a superconductor.
+
+[02:00:50]
+[Lecturer]: and $\Lambda_f$, the final, is the temperature where it diverges.
+[Student]: Okay.
+[Lecturer]: So you see that you get the expression for the BCS result, and this is just RG. We're doing... it was very easy.
+
+[02:01:20]
+[Lecturer]: And now, the last thing I want to say, okay, with the 10 minutes I have left for this course, is to talk about the renormalization of $F$.
+
+[02:01:55]
+[Lecturer]: So the point is that in this case, you can convince yourself that the kind of diagram that we have is where these guys are equal, right? So like 1 and 4 are like the same angle, and 5 and 8 are like the same angle, and then these are like low-energy, low-energy, and these will be like high-energy.
+
+[02:02:40]
+[Lecturer]: So we have an integral over $\phi$ of $\theta_{12}$, $\theta_{65}$, $\bar{\psi}\psi\bar{\psi}\psi \bar{\psi}\psi\bar{\psi}\psi$, and then we have 4, 3, 2, 1, 8, 7, 6, 5. And then the kind of connections we're going to make, it's the same story as before, we can just look at one of them, but basically we connect say this to that, and say this to that, something like this.
+
+[02:03:35]
+[Lecturer]: Okay. So then it's related to what I just drew here, and you can do the symmetry factor and discover that the symmetry factor is 1. I won't do that here, because there are more combinations in this case. But basically what you find is that $\delta F(\theta_{51})$—which is what this renormalizes, right? 1 and 5, you see, $1=4$ and $5=8$ in this case, so the only angle we have is between 5 and 1—and this guy is an integral from $-\infty$ to $\infty$ of $\frac{d\omega}{2\pi}$, the integral over $k$, which is between $\Lambda/b$ and $\Lambda$, $\frac{dk}{2\pi}$, and then we have an integral over some angle $d\phi$ of $F(\theta_5 - \phi) F(\phi - \theta_1)$.
+
+[02:04:40]
+[Lecturer]: And then the point is that if we neglect the momenta incoming in this diagram, then we basically have just the square of two Green's functions with the same momentum. Why do they have the same momentum? Well, they have the same momentum because in this case, what is incoming is outgoing, and what is incoming is outgoing, so we have basically zero incoming momentum. Or another way to view this is that now these two Green's functions are not going in the same direction; they're going in opposite directions.
+
+[02:05:25]
+[Lecturer]: So the result of this is that these $G$'s, unlike before, unlike here, we have two $G$'s that have poles on the same side of the complex plane. And you can convince yourself that this gives zero. This contribution gives zero.
+
+[02:05:45]
+[Lecturer]: The reason is because we're integrating over a shell. So you might identify that this actually is very similar to when we calculated the polarization bubble. But the contribution to the polarization bubble comes from low energy. Because we're doing a shell here, in this case this contributes nothing. You get zero.
+
+[02:06:10]
+[Lecturer]: So what it means is that basically $F$ remains marginal also at the one-loop order. And in fact, one can argue generally that because you're always forward scattering, right? The whole point is that in each one of these processes you're kind of forward scattering, so if these are like 2, then these two are equal to each other, these two are equal, and you get all the poles on the same side. So you can make this diagram more and more complicated, but you'll always get stuck with the poles being on the same side. And that implies that $F$ is actually marginal to all orders.
+
+[02:06:50]
+[Lecturer]: So that means, what it means is that basically for each set of $F$ that you get, they remain invariant under the RG. So they're part of our fixed-point action. And that's what we call Fermi liquid.
+[Student]: Saying that superconductivity can only appear in the BCS channel?
+[Lecturer]: Well, it means... what it means, it means that the Fermi liquid theory is basically stable or remains a fixed point.
+
+[02:07:25]
+[Lecturer]: Okay, I didn't write what Fermi liquid is, so let me first write what Fermi liquid is. So I didn't teach you Fermi liquid theory, but there is such a theory which, you know... It turns out that the Fermi golden rule was first derived and understood by Dirac, and Fermi liquid theory is an ingenious idea by Landau. So I don't know why they call everything Fermi, Fermi, Fermi, but...
+
+[02:08:05]
+[Lecturer]: So the idea is that you can think of a free energy $\mathcal{F}$, which is a function of density in momentum space:
+$\mathcal{F} = \sum_k \varepsilon_k \delta n_k + \frac{1}{2} \sum_{k, k'} F(k, k') \delta n_k \delta n_{k'}$.
+So $\delta n_k$ would be a difference with respect to the mean, plus $\frac{1}{2} \sum_{k, k'} F(k, k')$—which are these forward-scattering terms—$\delta n_k \delta n_{k'}$. So the point is that, you see, they come in pairs that have the same momentum.
+
+[02:08:50]
+[Lecturer]: So this thing was laid down by Landau to explain Fermi liquids. How did he know? Now, these $F(k, k')$ you can write as a sum over $m = 0$ to $\infty$ of $F_m e^{i m \theta_{k, k'}}$ (not $V$, sorry, $F$). Now how on earth did Landau know that this is what you need for this fixed point? Only God knows. He is a genius, he is brilliant, okay?
+
+[02:09:30]
+[Lecturer]: So basically Landau almost single-handedly—not single-handedly completely, but almost single-handedly—laid down the two foundations we have to understand fermions and bosons: the Ginzburg-Landau theory for phase transitions and bosonic systems, and the Fermi liquid theory, this. And what this RG calculation shows you is that this is indeed the fixed point.
+
+[02:10:00]
+[Lecturer]: So I didn't teach you Fermi liquid theory, but if you open a book, you'll discover that starting with this theory, you can derive a lot of stuff. And basically the behavior that you're going to get is going to depend on these $F$'s. So there is an infinite number of $F$'s. There is a Fermi surface size defined by $\mu$. There is a Fermi velocity defined by this $\varepsilon$ (or an effective mass, basically). And there is another parameter that doesn't appear here, which is known as the quasiparticle residue $Z$, which is the overlap between these quasiparticles and electrons in the vacuum.
+
+[02:10:40]
+[Lecturer]: And these parameters define completely the Fermi liquid fixed point. So what we've seen and learned today is that the Fermi liquid is stable to all kinds of interactions, except attractive interactions in the BCS channel. Actually, that's not entirely true because that's only true for weak interactions. That's a weak-coupling statement. In a strong-coupling statement, these $F$'s can also cause instabilities like Stoner instability, and Pomeranchuk instability, and all sorts of other instabilities, CDWs and stuff; that can happen. But that's not a weak-coupling instability. So the Fermi surface is stable to weak perturbations except the BCS scattering.
+
+[02:11:30]
+[Lecturer]: And as long as you're not going in that direction, then all the other perturbations, these $F$'s, are marginal to all orders. And then you just—like, this is what you have. (I misused the symbol $F$, let's make it a fancy $\mathcal{F}$, okay, this is the free energy.) So what it means is that... yeah, it means that you have this set of an infinite number of—it's called Landau parameters, these are called Landau parameters—and they define our Fermi liquid.
+
+[02:12:15]
+[Lecturer]: And then, to make things interesting—to end, I think it's a good way to end the course—is to tell you that in the '60s, Kohn and Luttinger wrote a paper where they noticed that the interaction between electrons in a metal is non-analytic. Okay? Why is it non-analytic? Because of the screening. So we learned about the self-energy correction to the interaction. The self-energy of the boson, this $\Pi$, the polarization bubble, is a non-analytic function.
+
+[02:13:00]
+[Lecturer]: And as you've learned—well, Joseph didn't learn Math 3 with me, but you two did—as you've learned in math, a non-analytic function, if you Fourier transform it, it's going to have an algebraic tail, right?
+[Student]: Right.
+[Lecturer]: So if we assume that the regular part of the interaction, the part before the renormalization, is some short-range thing, then typically the original interaction is going to decay exponentially in some sense. But the non-analytic correction is going to have this algebraic tail.
+
+[02:13:40]
+[Lecturer]: And then the last piece of information—and this is the crucial thing for Kohn and Luttinger—is that the Fourier components of this non-analyticity tend to have this alternating sign: $+, -, +, -, +, -$. What that implies is that at a large—now remember that when we're doing Fourier transform... oh, I wrote here $l$, you didn't stop me, this is $m$. So the point is that these components $m$ are now my Fourier space. So the same structure like you have in Fourier space, what you're going to have is as you go to larger and larger $m$, the polarization bubble's Fourier transform is going to decay algebraically with alternating sign, and the bare interaction is going to decay exponentially.
+
+[02:14:35]
+[Lecturer]: And as a consequence of that, what happens is that at a high enough angular momentum, you're always going to have attraction. Okay? And that's crucial because it means that a Fermi liquid is always unstable. Okay? Because even if it's a repulsive interaction and naively you shouldn't have attraction, at a high enough angular momentum channel, because of this non-analyticity of the polarization bubble, it's always going to develop attraction. And then it's always unstable at a low enough temperature.
+
+[02:15:20]
+[Lecturer]: So an open question, which is hovering over condensed matter physics always, is whether a zero-temperature metal is a phase that even exists. Okay? Because you can try and evade it in all sorts of ways, but okay, that's a different question. I won't get into that, but the basic point is that the Fermi liquid is basically always unstable due to this Kohn-Luttinger argument.
+[Student]: This is what people mean when they say superconductivity is the most boring case because it's always the one that wins?
+[Lecturer]: Yeah, so then... yeah, that's what I was—probably you heard that from me, probably. But yes, it's related to this issue. That basically if you look at superconductivity from this viewpoint—like superconductivity when it was discovered was this astonishing phenomenon, you know, surprising—but once you understand this RG point of view, you suddenly understand that actually the only way to destabilize a Fermi surface, a Fermi liquid, from the weak-coupling perspective is through superconductivity. So it's almost inevitable that it will become a superconductor at some temperature. Okay?
+
+[02:16:40]
+[Student]: Provided that the mechanism of attraction exists?
+[Lecturer]: No! No, that's exactly the point. The point is that it always exists.
+[Student]: No, but in this case it's because of the angular momentum.
+[Lecturer]: Yeah, but this angular momentum dependence is generic; it always exists. There's no way to avoid it.
+[Student]: Okay, okay. Very good.
+
+[02:17:05]
+[Student]: And another question: anytime I see... with weak interactions, anytime I see something which is not Fermi liquid, even if it's not in the superconducting phase, it means it's a BCS channel?
+[Lecturer]: No, no, because that's what we said. We said that all this is a weak-coupling argument. You have to remember that the RG assumes that these couplings are weak. Right? First, in a few different places we used that. Here, first of all, when we computed the corrections, we integrated out fast modes and we used only their Gaussian part. Okay? And the second thing is that within Fermi liquid theory, you can also show that it is only stable in the weak-coupling limit.
+
+[02:18:05]
+[Lecturer]: And RG in general—this expansion in loops—well, here we didn't really need that, but in general, the RG method is assuming weak interactions and we're expanding around some fixed point. But yeah, in this case you're right, it's a little bit more delicate because I could stretch much more, because the Fermi liquid can have significantly large $F$'s and still be stable, and I can still do the computation with just correcting, you know... I just need to remember to correct everything, which I didn't, with quasiparticle residues, effective mass, you know, blah, blah, blah, all this business. If I assume to do that, then I'm fine.
+[Student]: Okay.
+
+[02:18:55]
+[Student]: Wait, and what does "high enough angular momentum" mean in this case? Like, at which point?
+[Lecturer]: What do you mean?
+[Student]: Like, angular momentum $m$...
+[Lecturer]: So maybe let me make that a little bit more concrete so it'll be clear. What I mean is—okay, one way you can think about it is that let's look at our interaction. This is like our interaction as a bare interaction plus the bubble. Okay? Then this is like $U + U^2 \Pi$. Okay, it's actually more complicated than that, you can ask Amir, because... okay, you know what, let's make it rigorous.
+
+[02:20:05]
+[Lecturer]: To make it rigorous, let's actually consider an interaction like this in the density channel. Then I can rewrite this as this, plus this, plus... [drawing Feynman diagrams] ...plus... plus... Okay, this one is going to be most difficult for me to draw, I think it's... wait a second... it's typically like this, then I exchange... Okay, maybe I'll just exchange it like this, it'll be easier... something like that.
+
+[02:21:40]
+[Lecturer]: Okay? So, you know, and so on and so forth. So it turns out that if you calculate this, then this, this, and this cancel for a contact interaction, short-range interaction, and you stay only with this. And then it's actually with a minus, if you really want to be—but never mind. Ah, sorry, it's actually with a plus. Sorry, this gave you a minus, yes. Okay, so it comes out with a plus and that's fine.
+
+[02:22:15]
+[Lecturer]: But the point is that now you could imagine that this $U$ is not exactly a delta-function short-range, but it has some finite range, so it has some weak $q$-dependence, which we neglected in this cancellation. And then you can do a Fourier transform like this in angular space.
+[Student]: Right.
+[Lecturer]: What you'll find is that because this is a non-analytic function of the angle between them—and this guy is—you actually find that the components $U_m$ of $U$ and the components $\Pi_m$ of $\Pi$, okay, the $U_m$ ones decay like an exponential, and the $\Pi_m$ ones decay algebraically because of this non-analyticity, and they also always have negative signs. So that means that if you go to a large enough $m$, because one of them decays exponentially and the other one decays like a power law, there's going to be a large enough $m$ where one overcomes the other and you get attraction.
+[Student]: Okay.
+[Lecturer]: And this is inevitable. That's the point.
+
+[02:23:30]
+[Lecturer]: So it's a very profound paper. If you connect all these pieces together—Fermi liquid theory, with this RG picture, and then with the Kohn-Luttinger—all together you get this whole view of what's going on. It's very, very deep. Okay? So it's a philosophical question, if you like, whether or not such a thing even exists, like a metal at zero temperature without breaking time-reversal symmetry, without disorder, I don't know. There are some... yeah. Okay?
+[Student]: Fair enough.
+[Lecturer]: I survived! [chuckles]
+
+[02:24:40]
+[Note: The formal lecture concludes here. The remainder of the recording (02:24:40–02:30:13) is a post-lecture Q&A and casual conversation in Hebrew.]
+[Student]: Thank you very much. By the way, is that $m$ there, or $\delta \mu$, $\delta n$?
+[Lecturer]: $\delta n$, $n$. It's $\delta n_k$, which is like $c^\dagger_k c_k$ minus its mean. The idea behind these terms is that in the $F$ channel, as we said, you need both to be in the same direction (e.g., 1 and 4), so you get $\psi^\dagger \psi$ at the same $k$ and $\psi^\dagger \psi$ at $k'$. Those are the forward-scattering terms.
+[Student]: By the way, there were three conditions, right? What about the exchange condition?
+[Lecturer]: I completely neglected exchange here because we have no spin. Without spin, they map to each other and you can just rename them; the symmetry factor is still accounted for.
+
+[02:26:40]
+[Lecturer & Students]: [Casual conversation in Hebrew about tossing the whiteboard markers to the students like basketball/tennis players, joking about Feynman's legendary lectures and how having fewer students in an advanced QFT course is actually better, and discussing what makes great physicists like Feynman effective at explaining complex ideas simply.]
+
+[02:30:05]
+[Student]: Thank you very much.
+[Lecturer]: You're welcome.

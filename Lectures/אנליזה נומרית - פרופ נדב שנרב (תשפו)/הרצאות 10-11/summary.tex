@@ -1,0 +1,868 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{אנליזה נומרית לפיזיקאים}
+\newcommand{\lecturelabel}{הרצאות \textenglish{10--11}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=CKOx_H4nCI0}
+\newcommand{\pdftitletext}{אנליזה נומרית לפיזיקאים — הרצאות 10–11: משוואות דיפרנציאליות חלקיות (PDE), יציבות CFL ופון נוימן, גלים, דיפוזיה, שרדינגר ופיצול אופרטורים}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlten}{https://www.youtube.com/watch?v=CKOx_H4nCI0}
+\newcommand{\urleleven}{https://www.youtube.com/watch?v=LGvL8QhHpRQ}
+\newcommand{\tsten}[1]{\timestampfor{\urlten}{L10}{#1}}
+\newcommand{\tseleven}[1]{\timestampfor{\urleleven}{L11}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' נדב שנרב \textenglish{|} 4.1.2026, 11.1.2026]{משוואות דיפרנציאליות חלקיות (\textenglish{PDE}): יציבות נומרית, גלים, דיפוזיה, שרדינגר ופיצול אופרטורים}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{פירוק למודי פורייה ויחסי דיספרסיה:} הצבת גל מישורי $y(x,t)=e^{ikx-i\omega t}$ במד"ח ליניאריות קובעת את הדינמיקה הפיזיקלית: במשוואת הגלים $\omega = vk$ (תנועה צפידה ללא עיוות), במשוואת הדיפוזיה $\omega = -iDk^2$ (דעיכה מהירה $e^{-Dk^2 t}$ של אורכי גל קצרים), בפיזור דיספרסיבי $\omega = vk+\alpha k^3$ (מהירויות שונות למודים שונים), ובדיפוזיה שלילית $D<0$ מתקבלת התבדרות אקספוננציאלית $e^{+|D|k^2 t}$.
+  \item \textbf{משוואת הגלים החד-כיוונית ותנאי \textenglish{CFL}:} בדיסקרטיזציית אוילר קדמית (\textenglish{FTFS}) למשוואה $\partial_t y = c\,\partial_x y$, כלל העדכון נשלט על ידי הפרמטר חסר הממדים $r \equiv c\Delta t/\Delta x$: \mbox{$y(x,t+\Delta t)=(1-r)y(x,t)+r\,y(x+\Delta x,t)$}. דרישת ההכלה של תחום התלות הפיזיקלי בתוך תחום התלות הנומרי מניבה את תנאי \textenglish{Courant--Friedrichs--Lewy}: $0 < r \le 1$.
+  \item \textbf{אנליזת פון נוימן, כישלון \textenglish{FTCS} ותיקון \textenglish{Lax--Friedrichs}:} דרישת היציבות לכל מוד פורייה היא $|G(k)|^2 \le 1$. נגזרת מרחבית סימטרית נאיבית (\textenglish{FTCS}) נותנת $|G|^2 = 1 + r^2\sin^2(k\Delta x) \ge 1$ — אי-יציבות מוחלטת הנובעת מאיבר דיפוזיה שלילית $-\frac{1}{2}c^2\Delta t\,y''$ במשוואה המותאמת. החלפת $y(x,t)$ בממוצע השכנים (\textenglish{Lax--Friedrichs}) מניבה $|G|^2=\cos^2(k\Delta x)+r^2\sin^2(k\Delta x)\le 1$ עבור $|r|\le 1$, וממירה את השגיאה המובילה לדיפוזיה נומרית חיובית $D_{\mathrm{eff}}=\frac{(\Delta x)^2}{2\Delta t}(1-r^2)\ge 0$.
+  \item \textbf{משוואת הדיפוזיה, \textenglish{Crank--Nicolson} ואוניטריות במשוואת שרדינגר:} בסכמה מפורשת ל-$\partial_t y = D\partial_x^2 y$, פקטור ההגברה $G=1-4q\sin^2(k\Delta x/2)$ דורש $q \equiv D\Delta t/(\Delta x)^2 \le \frac{1}{2}$, היוצר צוואר בקבוק ריבועי $\Delta t \propto (\Delta x)^2$. שיטת \textenglish{Crank--Nicolson} מממשת ממוצע חצי-אימפליסיטי עם $G=\frac{1-2q\sin^2(k\Delta x/2)}{1+2q\sin^2(k\Delta x/2)}\in(-1,1]$: היא יציבה ללא תנאי, מדויקת מסדר $O((\Delta t)^2)$, מובילה למטריצה תלת-אלכסונית, ובמשוואת שרדינגר $i\hbar\partial_t\psi=\hat{H}\psi$ היא שומרת על אוניטריות מדויקת ($\hat{U}^\dagger\hat{U}=\idop$), בניגוד לאוילר מפורש השובר שימור הסתברות בסדר $O((\Delta t)^2)$.
+  \item \textbf{מד"ח דו-ממדיות ופיצול אופרטורים (\textenglish{Operator Splitting / ADI}):} במעבר למשוואת הדיפוזיה הדו-ממדית $\partial_t y = D(\partial_x^2 y+\partial_z^2 y)$, המטריצות $A, B$ ב-\textenglish{Crank--Nicolson} נותרות דלילות אך מאבדות את המבנה התלת-אלכסוני. פיצול הצעד לשלבי ביניים חד-ממדיים, $\vec{\tilde{y}} = A_x^{-1}B_x\vec{y}(t)$ ולאחר מכן $\vec{y}(t+\Delta t)=A_z^{-1}B_z\vec{\tilde{y}}$, משחזר היפוך תלת-אלכסוני יעיל ומאפשר לשלב איברי הסעה ודיפוזיה יחד.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת היקף, סימונים וקישורים:} סיכום זה מקיף את יחידת המשוואות הדיפרנציאליות החלקיות (\textenglish{PDE}) מתוך הרצאה~10 (במלואה) ומתוך חלק המד"ח של הרצאה~11. במשך כל הפרקים מסמן $y(x,t)$ (או $y(x,z,t)$ בדו-ממד) את השדה הנעלם, $\Delta x, \Delta z, \Delta t$ הם מרווחי הסריג במרחב ובזמן, $r \equiv c\Delta t/\Delta x$ הוא פרמטר קוראנט במשוואת הגלים החד-כיוונית, ו-$q \equiv D\Delta t/(\Delta x)^2$ הוא הפרמטר חסר הממדים במשוואת הדיפוזיה. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהקלטת הרצאה~10 (\textenglish{L10}) או הרצאה~11 (\textenglish{L11}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{3pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{6pt}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{11.7cm} R{4.1cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+הפונקציה הנעלמת (שדה גל או צפיפות דיפוזיה) בממד אחד או בשני ממדי מרחב ($x,z$) & $y(x,t),\; y(x,z,t)$ \\
+מרווחי הדיסקרטיזציה במרחב ובזמן (המפצלים את צעד $h$ מפרקי ה-\textenglish{ODE}) & $\Delta x,\; \Delta z,\; \Delta t$ \\
+נגזרות חלקיות בזמן ($\partial/\partial t$) ובמרחב ($\partial/\partial x$) בכתיב מקוצר & $\dot{y},\;\ddot{y},\; y',\; y''$ \\
+מהירות הגל במשוואת הגלים ($v$) ומהירות ההסעה החד-כיוונית ($c>0$, שמאלה) & $v,\; c$ \\
+מקדם הדיפוזיה הפיזיקלי ומקדם הדיפוזיה הנומרית האפקטיבי במשוואה המותאמת & $D,\; D_{\mathrm{eff}}$ \\
+מספר הגל המרחבי ($k=2\pi/\lambda$), אורך הגל ותדירות זוויתית ביחס הדיספרסיה & $k,\; \lambda,\; \omega(k)$ \\
+פרמטר קוראנט חסר הממדים למשוואת ההסעה ($r \equiv c\Delta t/\Delta x$) & $r$ \\
+הפרמטר חסר הממדים למשוואת הדיפוזיה ($q \equiv D\Delta t/(\Delta x)^2$) & $q$ \\
+אמפליטודת מוד פורייה דיסקרטי $k$ בזמן $t$, ופקטור ההגברה של פון נוימן ($a_k(t+\Delta t)=G\,a_k(t)$) & $a_k(t),\; G(k)$ \\
+פונקציית הגל הקוונטית, ההמילטוניאן ההרמיטי ואופרטור ההתפתחות בזמן האוניטרי & $\psi(x,t),\; \hat{H},\; \hat{U}(\Delta t)$ \\
+מטריצות המערכת האימפליסיטית והמפורשת ב-\textenglish{Crank--Nicolson} ($A\vec{y}(t+\Delta t)=B\vec{y}(t)$) & $A,\; B$ \\
+מטריצות הפיצול החד-ממדיות ומצב הביניים $\vec{\tilde{y}} = A_x^{-1}B_x\vec{y}(t)$ ב-\textenglish{Operator Splitting} & $A_x, B_x,\; A_z, B_z,\; \vec{\tilde{y}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: PDE FUNDAMENTALS, FOURIER MODES & DISPERSION RELATIONS
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+\section{יסודות משוואות דיפרנציאליות חלקיות, מודי פורייה ויחסי דיספרסיה}
+
+במעבר ממשוואות דיפרנציאליות רגילות (\textenglish{ODE}), שבהן הנעלם תלוי במשתנה יחיד ($t$ או $x$), אל משוואות דיפרנציאליות חלקיות (\textenglish{PDE}), הפונקציה הנעלמת $y(x,t)$ תלויה בו-זמנית במרחב ובזמן. אף שגזירה נומרית לפי כל משתנה בנפרד נראית טבעית, שילוב נגזרות חלקיות דיסקרטיות מוליד תופעות יציבות, דיסיפציה ודיספרסיה נומריות שאינן קיימות ברמה של גזירה בודדת.
+
+\subsection[משוואות מופת, סיווג מד"ח ופיצול צעד הסריג]{משוואות מופת, סיווג מד"ח ופיצול צעד הסריג\tsten{00:00:00}}
+
+שתי המשוואות הדיפרנציאליות החלקיות התלויות בזמן המרכזיות בפיזיקה הן \textbf{משוואת הגלים} (מסדר שני בזמן ובמרחב) ו\textbf{משוואת הדיפוזיה} (או משוואת החום, מסדר ראשון בזמן ושני במרחב):
+\begin{align}
+  \frac{\partial^2 y}{\partial t^2} &= v^2 \frac{\partial^2 y}{\partial x^2}, \label{eq:wave} \\
+  \frac{\partial y}{\partial t} &= D \frac{\partial^2 y}{\partial x^2}. \label{eq:diffusion}
+\end{align}
+כאן $v$ היא מהירות התקדמות הגל ו-$D>0$ הוא מקדם הדיפוזיה. מבחינה מתמטית נהוג לסווג משוואות דיפרנציאליות חלקיות ליניאריות מסדר שני לשלוש משפחות עיקריות, כמרוכז בטבלה~\ref{tab:pde_classes}, שלכל אחת מהן מבנה שונה של תנאי התחלה ושפה ואופי שונה של הפתרון הנומרי.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{5.1cm} R{3.9cm} R{3.4cm} R{2.3cm}}
+\toprule
+\textbf{אופי הפיזיקה ותנאי הבעיה} & \textbf{דוגמה מרכזית} & \textbf{משוואה אופיינית} & \textbf{סוג המד"ח} \\
+\midrule
+התקדמות מידע במהירות סופית; בעיית התחלה (\textenglish{IVP}) וגלים & משוואת הגלים וההסעה החד-כיוונית & $\partial_t^2 y = v^2\partial_x^2 y$ \newline $\partial_t y = c\,\partial_x y$ & \textbf{היפרבולית} \\
+החלקת תנודות מהירות בזמן; בעיית התחלה–שפה (\textenglish{IBVP}) & משוואת הדיפוזיה (החום) ושרדינגר & $\partial_t y = D\partial_x^2 y$ \newline $i\hbar\partial_t\psi = -\frac{\hbar^2}{2m}\partial_x^2\psi$ & \textbf{פרבולית} \\
+מצב שיווי משקל ללא זמן; בעיית תנאי שפה סגורה (\textenglish{BVP}) & משוואות לפלס ופואסון & $\nabla^2 \phi = 0$ \newline $\nabla^2 \phi = -\rho/\varepsilon_0$ & \textbf{אליפטית} \\
+\bottomrule
+\end{tabular}
+\caption{הסיווג התקני של משוואות דיפרנציאליות חלקיות ליניאריות מסדר שני בפיזיקה.}
+\label{tab:pde_classes}
+\end{table}
+
+בעוד שבאנליזה של \textenglish{ODE} די היה בפרמטר צעד יחיד $h$, בפתרון נומרי של מד"ח יש לפצל את צעד הדיסקרטיזציה לשני גדלים עצמאיים: מרווח מרחבי $\Delta x$ וצעד זמן $\Delta t$. בהתאם לכללי הגזירה הנומרית, ניתן להחליף את הנגזרות החלקיות בהפרשים קדמיים (אוילר) או בהפרשים ממורכזים (סימטריים) מסדר דיוק גבוה יותר:
+\begin{align}
+  \frac{\partial y}{\partial x} &\approx \frac{y(x+\Delta x,t) - y(x,t)}{\Delta x}, \label{eq:fd_x} \\
+  \frac{\partial y}{\partial t} &\approx \frac{y(x,t+\Delta t) - y(x,t)}{\Delta t} \qquad \hebmath{או (סימטרית):}\; \qquad \frac{\partial y}{\partial t} \approx \frac{y(x,t+\Delta t) - y(x,t-\Delta t)}{2\Delta t}. \label{eq:fd_t}
+\end{align}
+הבחירה בין נגזרת חד-צדדית לסימטרית והיחס שבין $\Delta t$ ל-$\Delta x$ אינם שיקולי דיוק גרידא — כפי שיתברר בפרקים הבאים, הם קובעים אם הפתרון הנומרי יתכנס או יתפוצץ אקספוננציאלית.
+
+\subsection[ניתוח מודי פורייה, דיסיפציה, דיספרסיה ודיפוזיה שלילית]{ניתוח מודי פורייה, דיסיפציה, דיספרסיה ודיפוזיה שלילית\tsten{00:05:30}}
+
+כלי יסודי להבנת מד"ח ליניאריות (ובהמשך לניתוח יציבותן הנומרית) הוא פירוק הפתרון ל\textbf{מודי פורייה} (גלים מישוריים):
+\begin{equation}
+  y(x,t) = e^{ikx - i\omega t}. \label{eq:plane_wave}
+\end{equation}
+תחת הצבה זו כל גזירה חלקית הופכת לכפל אלגברי פשוט: $\partial_x \to ik$ ו-$\partial_t \to -i\omega$, והמד"ח מצטמצמת ל\textbf{יחס דיספרסיה} $\omega(k)$ הקובע את התנהגות כל אורך גל $\lambda = 2\pi/k$ לאורך הזמן:
+
+\begin{enumerate}
+  \item \textbf{משוואת הגלים (לא-דיספרסיבית):} הצבת משוואה~\eqref{eq:plane_wave} במשוואה~\eqref{eq:wave} נותנת $-\omega^2 y = -v^2 k^2 y$, כלומר יחס דיספרסיה ליניארי $\omega = \pm vk$. עבור הגל הנע ימינה ($\omega = vk$) מתקבל $y(x,t) = e^{ik(x-vt)}$: כל המודים שומרים על משרעתם ($|e^{-i\omega t}|=1$) ונעים בדיוק באותה מהירות פאזה $\omega/k = v$. לכן כל פרופיל התחלתי $f(x)$ מתקדם באופן צפיד כ-$f(x-vt)$ מבלי לשנות את צורתו.
+  \item \textbf{משוואת הדיפוזיה (דיסיפציה ומריחה):} הצבת משוואה~\eqref{eq:plane_wave} במשוואה~\eqref{eq:diffusion} מניבה $-i\omega y = -Dk^2 y$, ומכאן יחס הדיספרסיה המדומה
+  \begin{equation}
+    \omega = -i D k^2 \quad \Longrightarrow \quad y(x,t) = e^{ikx - D k^2 t}. \label{eq:diff_disp}
+  \end{equation}
+  עבור $D>0$ המשרעת של כל מוד דועכת אקספוננציאלית בקצב $Dk^2$. מאחר ש-$k = 2\pi/\lambda$, מודים קצרי-גל ($k \to \infty$, המייצגים פינות חדות ותנודות מהירות) דועכים מהר בהרבה ממודים ארוכי-גל ($k \to 0$). התוצאה היא החלקה ומריחה (\textenglish{smearing}) של הפרופיל ההתחלתי לאורך הזמן, תופעה המכונה \textbf{דיסיפציה} (איור~\ref{fig:dispersion_modes}, סעיף \textenglish{(a)}).
+  \item \textbf{דיספרסיה טהורה:} כאשר יחס הדיספרסיה ממשי אך לא ליניארי, כגון
+  \begin{equation}
+    \omega(k) = vk + \alpha k^3 \quad \Longrightarrow \quad y(x,t) = e^{ikx - ivkt - i\alpha k^3 t}, \label{eq:pure_disp}
+  \end{equation}
+  המשרעת של כל מוד נותרת קבועה ($|e^{-i\omega t}|=1$), אך מהירות ההתקדמות תלויה במספר הגל ($v_{\mathrm{p}}(k)=\omega/k = v + \alpha k^2$). כתוצאה מכך רכיבי אורך גל שונים נפרדים זה מזה וחבילת הגל מתעוותת ומייצרת שובל תנודות, בדומה לפיזור אור לבן בתווך אופטי.
+  \item \textbf{דיפוזיה שלילית (התבדרות קטסטרופלית):} אם משוואה אפקטיבית כוללת מקדם דיפוזיה שלילי ($D = -|D| < 0$), יחס הדיספרסיה הופך ל-$\omega = +i|D|k^2$ ומתקבל
+  \begin{equation}
+    y(x,t) = e^{ikx + |D| k^2 t}. \label{eq:neg_diff}
+  \end{equation}
+  במצב זה כל הפרעה זעירה — ובראש ובראשונה שגיאות עיגול באורכי הגל הקצרים ביותר ($k$ גדול) — מתעצמת אקספוננציאלית ללא גבול והפתרון מתפוצץ מידית (איור~\ref{fig:dispersion_modes}, סעיף \textenglish{(b)}). כפי שנראה בפרק~3, בדיוק מנגנון זה עומד מאחורי אי-יציבותן של סכמות נומריות מסוימות.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_dispersion_modes.pdf}
+\end{english}
+\caption{השפעת יחס הדיספרסיה $\omega(k)$ על התפתחות שדה ליניארי. \textenglish{(a)} השוואת התפתחותו של פרופיל התחלתי חד (קו אפור מקווקו) בזמן $t=2.2$: בגל לא-דיספרסיבי (כחול, $\omega=vk$) הצורה נשמרת באופן צפיד; בדיפוזיה חיובית (כתום, $D>0$) הפסגה החדה נמרחת; ובגל דיספרסיבי (אדום, $\omega=vk+\alpha k^3$) מודים קצרי-גל מתקדמים במהירות שונה ומייצרים תנודות. \textenglish{(b)} פקטור המשרעת $|e^{-i\omega t}|$ כפונקציה של $k$: קבוע בגל ודיספרסיה (כחול), דועך בדיפוזיה חיובית (כתום) ומתבדר אקספוננציאלית בדיפוזיה שלילית (אדום).}
+\label{fig:dispersion_modes}
+\end{figure}
+
+\subsection[מודל הבוחן: משוואת הגלים החד-כיוונית ושיטת האפיינים]{מודל הבוחן: משוואת הגלים החד-כיוונית ושיטת האפיינים\tsten{00:15:56}}
+
+כדי לחקור לעומק את עקרונות היציבות הנומרית של משוואות היפרבוליות ללא סרבול אלגברי מיותר, משמשת \textbf{משוואת הגלים החד-כיוונית} (משוואת ההסעה, \textenglish{advection equation}) כמודל הבוחן המרכזי:
+\begin{equation}
+  \frac{\partial y}{\partial t} = c \frac{\partial y}{\partial x}, \qquad c > 0. \label{eq:advection}
+\end{equation}
+כל פונקציה גזירה מהצורה $y(x,t) = f(x + ct)$ פותרת את משוואה~\eqref{eq:advection}. נסמן $z \equiv x + ct$; לפי כלל השרשרת מתקיים
+\begin{equation}
+  \frac{\partial y}{\partial t} = \frac{\mathrm{d}f}{\mathrm{d}z}\,\frac{\partial z}{\partial t} = c\,\frac{\mathrm{d}f}{\mathrm{d}z}, \qquad
+  c\,\frac{\partial y}{\partial x} = c\,\frac{\mathrm{d}f}{\mathrm{d}z}\,\frac{\partial z}{\partial x} = c\,\frac{\mathrm{d}f}{\mathrm{d}z},
+\end{equation}
+כך ששני האגפים זהים. משמעות הפתרון $y(x,t) = f(x+ct)$ היא כי עבור $c>0$, הפרופיל ההתחלתי $y(x,0) = f(x)$ נע באופן צפיד \textbf{שמאלה} במהירות קבועה $c$: הערך שהיה בנקודה $x_0$ בזמן $t=0$ נמצא בזמן $t$ בנקודה $x(t) = x_0 - ct$.
+
+הקווים הישרים $x + ct = x_0$ במישור $(x,t)$, שעליהם ערך הפונקציה $y$ נותר קבוע, נקראים \textbf{קווים אופייניים} (\textenglish{characteristics}). עובדה גאומטרית זו מעניקה תובנה מכרעת: ערך הפתרון בנקודה $(x,t)$ נקבע \textbf{אך ורק} על ידי נקודה בודדת אחת על תנאי ההתחלה $t=0$, היא הנקודה $x_0 = x + ct$ הנמצאת מימין ל-$x$.
+
+\begin{rulebox}[breakable=false]{תובנה פיזיקלית מנחה}
+במשוואה ההיפרבולית $\partial_t y = c\,\partial_x y$ ($c>0$), המידע זורם אך ורק לאורך הקווים האופייניים $x + ct = \mathrm{const}$ (מימין לשמאל במהירות $c$). תכונה סיבתית זו תכתיב מיד את גבולות היציבות של כל סכמה נומרית מפורשת.
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 2: EULER DISCRETIZATION & CFL CONDITION
+% ==============================================================================
+\clearpage
+\section{סכמת אוילר למשוואת הגלים החד-כיוונית ותנאי \textenglish{CFL}}
+
+על פניו נראה שדי להחליף את שתי הנגזרות החלקיות במשוואת ההסעה~\eqref{eq:advection} בנגזרות אוילר כדי לקבל פותר נומרי עובד. בפועל, בדיקה גאומטרית של זרימת המידע על סריג מרחב–זמן חושפת מגבלה יסודית המחייבת קשר הדוק בין $\Delta t$, $\Delta x$ ו-$c$.
+
+\subsection[דיסקרטיזציה בסריג מרחב–זמן וכלל העדכון המפורש]{דיסקרטיזציה בסריג מרחב–זמן וכלל העדכון המפורש\tsten{00:19:22}}
+
+נפרוש על המישור $(x,t)$ סריג אחיד בעל מרווח מרחבי $\Delta x$ וצעד זמן $\Delta t$. תנאי ההתחלה של הבעיה הפיזיקלית הוא מצב המערכת המלא בזמן $t=0$, כלומר ערכי $y(x,0)$ בכל נקודות הסריג לאורך ציר $x$. מטרת האלגוריתם היא לבצע עדכון שורה אחר שורה קדימה בזמן: מ-$t=0$ אל $t=\Delta t$, משם אל $2\Delta t$ וכן הלאה.
+
+החלפת שתי הנגזרות במשוואה~\eqref{eq:advection} בהפרשים קדמיים (\textenglish{FTFS} — \textenglish{Forward Time, Forward Space}) מניבה את משוואת ההפרשים
+\begin{equation}
+  \frac{y(x,t+\Delta t) - y(x,t)}{\Delta t} = c\,\frac{y(x+\Delta x,t) - y(x,t)}{\Delta x}. \label{eq:ftfs_raw}
+\end{equation}
+חילוץ $y(x,t+\Delta t)$ מרכז את כל התלות בפרמטרים הפיזיקליים והנומריים בגודל חסר ממדים יחיד, המכונה \textbf{מספר קוראנט} (\textenglish{Courant number}):
+\begin{equation}
+  r \equiv \frac{c\,\Delta t}{\Delta x}. \label{eq:courant_r}
+\end{equation}
+בעזרת הפרמטר $r$ מקבל כלל העדכון המפורש של סכמת אוילר הקדמית את הצורה הקומפקטית
+\begin{equation}
+  y(x,t+\Delta t) = y(x,t) + r\bigl[y(x+\Delta x,t) - y(x,t)\bigr] = (1-r)\,y(x,t) + r\,y(x+\Delta x,t). \label{eq:ftfs_update}
+\end{equation}
+עבור $0 \le r \le 1$, ביטוי זה הוא ממוצע משוקלל (צירוף קמור) של שתי נקודות מהשורה הקודמת: הנקודה $(x,t)$ ישירות מתחת ליעד והשכנה מימינה $(x+\Delta x,t)$.
+
+\subsection[תחומי התלות ותנאי היציבות של קוראנט–פרידריכס–לוי (CFL)]{תחומי התלות ותנאי היציבות של קוראנט–פרידריכס–לוי (\textenglish{CFL})\tsten{00:26:15}}
+
+נבחן נקודת יעד $(x, 4\Delta t)$ לאחר $m=4$ צעדי זמן. לפי כלל העדכון~\eqref{eq:ftfs_update}, ערך הפונקציה בנקודה זו תלוי בשתי הנקודות $(x,3\Delta t)$ ו-$(x+\Delta x, 3\Delta t)$, אלו תלויות בשלוש נקודות בשורה $2\Delta t$, וכך נוצרת "פירמידה" (קונוס תלות נומרי) שבבסיסה על קו ההתחלה $t=0$ מונחות $m+1$ נקודות בקטע המרחבי $[x,\; x + m\Delta x]$ (עבור $m=4$: המרחקים $0$ עד $4\Delta x$ מימין ל-$x$).
+
+מן העבר השני, מפתרון האפיינים המדויק $y(x,t) = f(x+ct)$ ידוע כי על הנקודה $(x, m\Delta t)$ משפיעה במציאות הפיזיקלית \textbf{נקודה אחת בלבד} על הקו $t=0$, הממוקמת במרחק $m c\Delta t$ מימין ל-$x$ (עבור $m=4$: בנקודה $x + 4c\Delta t$). השוואת שתי התמונות (איור~\ref{fig:cfl_cones}) מובילה ישירות אל \textbf{תנאי \textenglish{Courant--Friedrichs--Lewy} (\textenglish{CFL})}:
+
+\begin{defbox}[breakable=false]{תנאי היציבות הגאומטרי של \textenglish{CFL}}
+כדי שסכמת הפרשים סופיים מפורשת תוכל להתכנס לפתרון הפיזיקלי, \textbf{תחום התלות הנומרי} חייב להכיל את \textbf{תחום התלות הפיזיקלי}. עבור סכמת \textenglish{FTFS} למשוואת ההסעה $\partial_t y = c\partial_x y$ מתקבלת הדרישה $0 < m c\Delta t \le m\Delta x$, כלומר:
+\begin{equation}
+  0 < r \equiv \frac{c\,\Delta t}{\Delta x} \le 1. \label{eq:cfl_cond}
+\end{equation}
+\end{defbox}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % ---- Panel (a): Stable 0 < r <= 1 ----
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries, navy] at (2.1, 3.70) {\texthebrew{(a) יציב: $0 < r \le 1$}};
+    \draw[->, slate, line width=0.8pt] (-0.4,0) -- (4.4,0) node[right, font=\footnotesize, black] {$x$};
+    \draw[->, slate, line width=0.8pt] (0,-0.3) -- (0,3.1) node[above, font=\footnotesize, black] {$t$};
+    % Numerical cone shading
+    \fill[navybg, opacity=0.85] (0.8, 2.4) -- (0.8, 0) -- (3.2, 0) -- cycle;
+    % Lattice points
+    \foreach \ix in {0,1,2,3,4,5} {
+      \foreach \it in {0,1,2,3,4} {
+        \fill[slate!55] (0.2+0.6*\ix, 0.6*\it) circle (1.3pt);
+      }
+    }
+    % Highlight numerical stencil points (for target at ix=1, it=4 -> (0.8, 2.4))
+    \foreach \it in {0,1,2,3,4} {
+      \pgfmathtruncatemacro{\maxj}{4-\it}
+      \foreach \j in {0,...,\maxj} {
+        \draw[navy, line width=0.8pt] (0.8+0.6*\j, 0.6*\it) circle (3.3pt);
+      }
+    }
+    \fill[navy] (0.8, 2.4) circle (2.6pt);
+    % Physical characteristic (r = 0.65 -> dx_phys = 4 * 0.65 * 0.6 = 1.56)
+    \draw[burgundy, line width=1.4pt, dashed] (0.8+1.56, 0) -- (0.8, 2.4);
+    \fill[burgundy] (0.8+1.56, 0) circle (2.6pt);
+    % Brackets
+    \draw[<->, navy, line width=0.7pt] (0.8, -0.35) -- (3.2, -0.35) node[midway, below, font=\scriptsize, navy] {$4\Delta x$};
+    \draw[<->, burgundy, line width=0.7pt] (0.8, -0.82) -- (2.36, -0.82) node[midway, below, font=\scriptsize, burgundy] {$4c\Delta t$};
+    \node[font=\scriptsize, burgundy, lblbg=burgundy] at (2.8, 1.85) {\texthebrew{אופיין פיזיקלי}};
+  \end{scope}
+
+  % ---- Panel (b): Unstable r > 1 ----
+  \begin{scope}[xshift=5.6cm]
+    \node[font=\small\bfseries, burgundy] at (2.1, 3.70) {\texthebrew{(b) לא יציב: $r > 1$}};
+    \draw[->, slate, line width=0.8pt] (-0.4,0) -- (4.4,0) node[right, font=\footnotesize, black] {$x$};
+    \draw[->, slate, line width=0.8pt] (0,-0.3) -- (0,3.1) node[above, font=\footnotesize, black] {$t$};
+    \fill[navybg, opacity=0.85] (0.8, 2.4) -- (0.8, 0) -- (3.2, 0) -- cycle;
+    \foreach \ix in {0,1,2,3,4,5,6} {
+      \foreach \it in {0,1,2,3,4} {
+        \fill[slate!55] (0.2+0.6*\ix, 0.6*\it) circle (1.3pt);
+      }
+    }
+    \foreach \it in {0,1,2,3,4} {
+      \pgfmathtruncatemacro{\maxj}{4-\it}
+      \foreach \j in {0,...,\maxj} {
+        \draw[navy, line width=0.8pt] (0.8+0.6*\j, 0.6*\it) circle (3.3pt);
+      }
+    }
+    \fill[navy] (0.8, 2.4) circle (2.6pt);
+    % Physical characteristic misses cone (r = 1.25 -> 3.0 from 0.8 => 3.8)
+    \draw[burgundy, line width=1.4pt, dashed] (3.8, 0) -- (0.8, 2.4);
+    \fill[burgundy] (3.8, 0) circle (2.6pt);
+    \draw[<->, navy, line width=0.7pt] (0.8, -0.35) -- (3.2, -0.35) node[midway, below, font=\scriptsize, navy] {$4\Delta x$};
+    \draw[<->, burgundy, line width=0.7pt] (0.8, -0.82) -- (3.8, -0.82) node[midway, below, font=\scriptsize, burgundy] {$4c\Delta t > 4\Delta x$};
+    \node[font=\scriptsize, burgundy, lblbg=burgundy] at (3.2, 1.55) {\texthebrew{מחוץ לקונוס!}};
+  \end{scope}
+
+  % ---- Panel (c): Unstable r < 0 (wrong-sided derivative) ----
+  \begin{scope}[xshift=11.2cm]
+    \node[font=\small\bfseries, ochre] at (2.1, 3.70) {\texthebrew{(c) נגזרת שמאלית ($r < 0$)}};
+    \draw[->, slate, line width=0.8pt] (-0.4,0) -- (4.4,0) node[right, font=\footnotesize, black] {$x$};
+    \draw[->, slate, line width=0.8pt] (0,-0.3) -- (0,3.1) node[above, font=\footnotesize, black] {$t$};
+    % Numerical cone points LEFT from x=2.6
+    \fill[ochrebg, opacity=0.9] (2.6, 2.4) -- (2.6, 0) -- (0.2, 0) -- cycle;
+    \foreach \ix in {0,1,2,3,4,5,6} {
+      \foreach \it in {0,1,2,3,4} {
+        \fill[slate!55] (0.2+0.6*\ix, 0.6*\it) circle (1.3pt);
+      }
+    }
+    \foreach \it in {0,1,2,3,4} {
+      \pgfmathtruncatemacro{\maxj}{4-\it}
+      \foreach \j in {0,...,\maxj} {
+        \draw[ochre, line width=0.8pt] (2.6-0.6*\j, 0.6*\it) circle (3.3pt);
+      }
+    }
+    \fill[navy] (2.6, 2.4) circle (2.6pt);
+    % Physical characteristic still comes from the RIGHT (x = 2.6 + 1.2 = 3.8)
+    \draw[burgundy, line width=1.4pt, dashed] (3.8, 0) -- (2.6, 2.4);
+    \fill[burgundy] (3.8, 0) circle (2.6pt);
+    \draw[<->, ochre, line width=0.7pt] (0.2, -0.35) -- (2.6, -0.35) node[midway, below, font=\scriptsize, ochre] {\texthebrew{תחום נומרי}};
+    \node[font=\scriptsize, burgundy] at (3.75, -0.55) {\texthebrew{אופיין}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{השוואה גאומטרית בין קונוס התלות הנומרי (עיגולים) לבין הקו האופייני הפיזיקלי (קו אדום מקווקו) לאחר $4$ צעדי זמן במשוואת ההסעה $\partial_t y = c\,\partial_x y$ ($c>0$). \textenglish{(a)} עבור $0<r\le 1$, הנקודה המשפיעה הפיזיקלית מוכלת בתחום הנומרי. \textenglish{(b)} עבור $r>1$, האופיין הפיזיקלי נמצא מחוץ לסריג המשתתף בחישוב. \textenglish{(c)} שימוש בנגזרת מרחבית אחורית (שמאלית, שקולה ל-$r<0$) פורש את הקונוס לצד הנגדי לזרימת המידע.}
+\label{fig:cfl_cones}
+\end{figure}
+
+מהניתוח הגאומטרי עולות שלוש מסקנות מיידיות:
+\begin{itemize}
+  \item \textbf{הגבול העליון $r \le 1$:} כאשר $r > 1$ (כלומר $c\Delta t > \Delta x$), הנקודה האחת והיחידה הקובעת פיזיקלית את הערך ב-$(x, m\Delta t)$ אינה משתתפת כלל בחישוב הנומרי; הסכמה מנותקת מהפיזיקה ומתבדרת.
+  \item \textbf{המקרה המיוחד $r = 1$:} כאשר $r=1$ במדויק, משוואה~\eqref{eq:ftfs_update} מצטמצמת ל-$y(x,t+\Delta t)=y(x+\Delta x,t)$, כלומר הסטה מדויקת ללא כל שגיאה. אולם מצב זה בר-השגה רק כאשר $c$ קבוע במרחב ובזמן (אז ממילא הפתרון האנליטי $f(x+ct)$ טריוויאלי); בבעיות לא-טריוויאליות שבהן $c = c(x,t)$ משתנה, יש לבחור מרווחי סריג כך ש-$r \le 1$ יתקיים לכל $c_{\max}$ בתחום.
+  \item \textbf{הגבול התחתון $r > 0$ (כיוון הנגזרת — \textenglish{Upwind}):} נגזרת מרחבית אחורית $\frac{y(x,t)-y(x-\Delta x,t)}{\Delta x}$ לגיטימית לכאורה באותה מידה כנגזרת אוילר, ושקולה להחלפת $\Delta x \to -\Delta x$ (כלומר $r < 0$). ואולם במקרה זה הקונוס הנומרי נפרש שמאלה, בעוד הגל מגיע מימין — ולכן תחום התלות הפיזיקלי אינו נכלל בו לעולם והסכמה בלתי-יציבה לכל צעד זמן. כלל ה\textbf{מעלה-זרם (\textenglish{Upwind})} קובע כי בנגזרת חד-צדדית יש "להביט" תמיד לכיוון שממנו מגיע הגל.
+\end{itemize}
+
+% ==============================================================================
+% CHAPTER 3: VON NEUMANN STABILITY, LAX-FRIEDRICHS & MODIFIED EQUATION
+% ==============================================================================
+\clearpage
+\section{אנליזת היציבות של פון נוימן, שיטת \textenglish{Lax--Friedrichs} והמשוואה המותאמת}
+
+תנאי \textenglish{CFL} הוא תנאי \textbf{הכרחי} ליציבות של סכמות מפורשות, אך אינו תמיד מספיק — סכמות מסוימות עלולות להכיל את הקו האופייני בתחום התלות שלהן ועדיין להתפוצץ. ניתוח כמותי מלא של יציבות סכמות ליניאריות מתקבל באמצעות \textbf{אנליזת היציבות של פון נוימן}, שאותה ניתן להשלים באמצעות פיתוח טור טיילור החושף את "המשוואה האפקטיבית" שהמחשב פותר בפועל.
+
+\subsection[פירוק למודים דיסקרטיים ותנאי פון נוימן לסכמת אוילר]{פירוק למודים דיסקרטיים ותנאי פון נוימן לסכמת אוילר\tsten{00:45:00}}
+
+מכיוון שהפונקציה מוגדרת רק בנקודות סריג בדידות $x_n = n\Delta x$, נפרק את הפתרון בכל רגע $t$ למודי פורייה דיסקרטיים:
+\begin{equation}
+  y(n\Delta x, t) = \sum_{k} a_k(t)\,e^{ik n\Delta x}. \label{eq:discrete_fourier}
+\end{equation}
+בשל ליניאריות משוואות ההפרשים, כל מוד $k$ מתפתח באופן עצמאי. הזזה בנקודת סריג אחת במרחב מכפילה את המוד בגורם פאזה טהור:
+\begin{equation}
+  y\bigl((n\pm 1)\Delta x, t\bigr) = a_k(t)\,e^{ikn\Delta x}\,e^{\pm ik\Delta x}.
+\end{equation}
+לאחר הצבת מוד בודד בסכמה הנומרית וצמצום הגורם המשותף $e^{ikn\Delta x}$, מתקבל קשר כפלי בין שורה עוקבת בזמן לקודמתה באמצעות \textbf{פקטור ההגברה} $G(k)$:
+\begin{equation}
+  a_k(t+\Delta t) = G(k)\,a_k(t). \label{eq:amp_factor_def}
+\end{equation}
+
+\begin{defbox}[breakable=false]{קריטריון היציבות של פון נוימן}
+כדי ששום מוד פורייה (ובפרט שום שגיאת עיגול זעירה) לא יתעצם אקספוננציאלית במהלך האיטרציות בזמן, נדרש שפקטור ההגברה יקיים לכל מספר גל $k$:
+\begin{equation}
+  |G(k)|^2 \le 1 \qquad \forall\, k. \label{eq:vn_criterion}
+\end{equation}
+\end{defbox}
+
+בפתרון הפיזיקלי המדויק של משוואת ההסעה ($y = e^{ik(x+ct)}$), כל מוד צובר פאזה בלבד ולכן $|G_{\mathrm{exact}}|=1$. קריטריון פון נוימן מתיר דעיכה נומרית ($|G|<1$), שכן עבור הגלים הפיזיקליים הארוכים שאותם אנו מעוניינים לפתור ($\Delta x \ll \lambda \iff k\Delta x \ll 1$) מתקבל $G \to 1$; לעומת זאת הוא אוסר לחלוטין כל הגברה ($|G|>1$), המוליכה לפיצוץ אקספוננציאלי.
+
+נבדוק תחילה את סכמת אוילר הקדמית~\eqref{eq:ftfs_update}. הצבת המוד הבודד וצמצום $e^{ikn\Delta x}$ נותנים
+\begin{equation}
+  G_{\mathrm{FTFS}}(k) = (1 - r) + r\,e^{ik\Delta x}. \label{eq:G_ftfs}
+\end{equation}
+במישור המרוכב $(\mathrm{Re}\,G, \mathrm{Im}\,G)$, ככל ש-$k\Delta x$ עובר על $[0,2\pi]$, הנקודה $G_{\mathrm{FTFS}}(k)$ מתארת מעגל שמרכזו ב-$(1-r, 0)$ ורדיוסו $|r|$, המשיק למעגל היחידה בנקודה $G=1$ (איור~\ref{fig:von_neumann_G}, סעיף \textenglish{(a)}):
+\begin{itemize}
+  \item עבור $0 < r \le 1$, המרכז נמצא ב-$[0,1)$ והרדיוס הוא $r$, כך שהקצה השמאלי של המעגל הוא $1-2r \ge -1$ — המעגל מוכל כולו בתוך עיגול היחידה ($|G|^2 \le 1$ לכל $k$).
+  \item עבור $r > 1$, הקצה השמאלי חורג אל $1-2r < -1$ (מחוץ למעגל היחידה), ועבור $r < 0$ המרכז נמצא ב-$1+|r| > 1$ וגם כאן המעגל יוצא לחלוטין מעיגול היחידה.
+\end{itemize}
+באופן אלגברי, $|G_{\mathrm{FTFS}}|^2 = (1-r + r\cos(k\Delta x))^2 + r^2\sin^2(k\Delta x) = 1 - 2r(1-r)\bigl(1-\cos(k\Delta x)\bigr)$, שהוא $\le 1$ לכל $k$ אם ורק אם $r(1-r) \ge 0$, כלומר $0 \le r \le 1$. אנליזת פון נוימן משחזרת אפוא במדויק את תנאי \textenglish{CFL}.
+
+\subsection[כישלון הנגזרת הסימטרית (FTCS) והייצוב של Lax--Friedrichs]{כישלון הנגזרת הסימטרית (\textenglish{FTCS}) והייצוב של \textenglish{Lax--Friedrichs}\tsten{00:59:10}}
+
+אינטואיציה נאיבית מגזירה נומרית מציעה לשפר את הדיוק המרחבי של סכמת אוילר על ידי החלפת הנגזרת המרחבית החד-צדדית בנגזרת סימטרית (\textenglish{FTCS} — \textenglish{Forward Time, Centered Space}):
+\begin{equation}
+  \frac{y(x,t+\Delta t) - y(x,t)}{\Delta t} = c\,\frac{y(x+\Delta x,t) - y(x-\Delta x,t)}{2\Delta x}, \label{eq:ftcs_adv}
+\end{equation}
+שכלל העדכון שלה הוא
+\begin{equation}
+  y(x,t+\Delta t) = y(x,t) + \frac{r}{2}\bigl[y(x+\Delta x,t) - y(x-\Delta x,t)\bigr].
+\end{equation}
+הצבת מוד פורייה והשימוש בזהות $e^{ik\Delta x} - e^{-ik\Delta x} = 2i\sin(k\Delta x)$ מניבים מיד את פקטור ההגברה
+\begin{align}
+  G_{\mathrm{FTCS}}(k) &= 1 + \frac{r}{2}\bigl(e^{ik\Delta x} - e^{-ik\Delta x}\bigr) = 1 + ir\sin(k\Delta x), \nonumber \\
+  |G_{\mathrm{FTCS}}(k)|^2 &= 1 + r^2\sin^2(k\Delta x) \ge 1. \label{eq:G_ftcs}
+\end{align}
+תוצאה זו דרמטית: לכל $r \neq 0$ (קטן ככל שיהיה!), קיימים מודים עם $|G|^2 > 1$ (במישור המרוכב מדובר בקטע אנכי המשיק חיצונית למעגל היחידה ב-$G=1$, איור~\ref{fig:von_neumann_G}). לפיכך סכמת \textenglish{FTCS} למשוואת הגלים החד-כיוונית היא \textbf{בלתי-יציבה ללא תנאי} ומתפוצצת בכל בחירה של $\Delta t$ ו-$\Delta x$.
+
+\textbf{שיטת \textenglish{Lax--Friedrichs}} מצליחה לשמר את הנגזרת המרחבית הסימטרית ולייצב את הסכמה בעזרת תיקון אלגנטי אחד: החלפת הערך המקומי $y(x,t)$ בנגזרת הזמן בממוצע שני שכניו המרחביים $\frac{1}{2}\bigl[y(x+\Delta x,t) + y(x-\Delta x,t)\bigr]$:
+\begin{equation}
+  \frac{y(x,t+\Delta t) - \frac{1}{2}\bigl[y(x+\Delta x,t) + y(x-\Delta x,t)\bigr]}{\Delta t}
+  = c\,\frac{y(x+\Delta x,t) - y(x-\Delta x,t)}{2\Delta x}. \label{eq:lf_raw}
+\end{equation}
+חילוץ $y(x,t+\Delta t)$ נותן את כלל העדכון (התלוי רק בשתי הנקודות $(x\pm\Delta x, t)$, ולא בנקודה $(x,t)$ שמתחת ליעד):
+\begin{equation}
+  y(x,t+\Delta t) = \frac{1}{2}\bigl[y(x+\Delta x,t) + y(x-\Delta x,t)\bigr] + \frac{r}{2}\bigl[y(x+\Delta x,t) - y(x-\Delta x,t)\bigr]. \label{eq:lf_update}
+\end{equation}
+נבצע אנליזת פון נוימן: הצבת $y \propto e^{ikn\Delta x}$ ושימוש בזהויות $\frac{1}{2}(e^{i\theta}+e^{-i\theta})=\cos\theta$ ו-$\frac{1}{2}(e^{i\theta}-e^{-i\theta})=i\sin\theta$ נותנים
+\begin{align}
+  G_{\mathrm{LF}}(k) &= \cos(k\Delta x) + i r\sin(k\Delta x), \label{eq:G_lf} \\
+  |G_{\mathrm{LF}}(k)|^2 &= \cos^2(k\Delta x) + r^2\sin^2(k\Delta x). \label{eq:G2_lf}
+\end{align}
+מכיוון ש-$\cos^2(k\Delta x) + \sin^2(k\Delta x) = 1$, מתקיים $|G_{\mathrm{LF}}(k)|^2 \le 1$ לכל $k$ אם ורק אם $r^2 \le 1$, כלומר $|r| \le 1$ (ובפרט עבור $c>0$: $0 < r \le 1$). במישור המרוכב מתאר $G_{\mathrm{LF}}(k)$ אליפסה החסומה בתוך מעגל היחידה (איור~\ref{fig:von_neumann_G}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_von_neumann_G.pdf}
+\end{english}
+\caption{אנליזת היציבות של פון נוימן לסכמות משוואת ההסעה. \textenglish{(a)} מסלולי $G(k)$ במישור המרוכב לעומת מעגל היחידה (אפור מקווקו): אוילר קדמי עם $r=0.6$ (כחול) ולקס–פרידריכס עם $r=0.6$ (כתום) מוכלים כולם בתוך מעגל היחידה; אוילר קדמי עם $r=1.25$ (אדום מנוקד) והנגזרת הסימטרית \textenglish{FTCS} (קו אדום אנכי ב-$\mathrm{Re}\,G=1$) חורגים החוצה. \textenglish{(b)} $|G(k\Delta x)|^2$ עבור $r=0.6$: \textenglish{FTCS} חורגת לאזור האי-יציבות ($|G|^2>1$), בעוד ששתי הסכמות היציבות מדכאות את המודים קצרי-הגל.}
+\label{fig:von_neumann_G}
+\end{figure}
+
+\subsection[המשוואה האפקטיבית (טור טיילור): דיפוזיה שלילית מול דיפוזיה נומרית]{המשוואה האפקטיבית (טור טיילור): דיפוזיה שלילית מול דיפוזיה נומרית\tsten{01:09:50}}
+
+אנליזת פון נוימן מזהה במדויק מתי סכמה מתפוצצת, אך כדי להבין את \textbf{הסיבה הפיזיקלית} לכישלון \textenglish{FTCS} ולהצלחת \textenglish{Lax--Friedrichs}, נפתח כל סכמה לטור טיילור ונאתר את המד"ח האפקטיבית (המשוואה המותאמת, \textenglish{modified PDE}) שהאלגוריתם פותר בפועל עד הסדר המוביל בשגיאת הדיסקרטיזציה.
+
+\paragraph{1. מקור ההתפוצצות ב-\textenglish{FTCS}:}
+נפתח את שני אגפי משוואה~\eqref{eq:ftcs_adv} סביב $(x,t)$:
+\begin{align*}
+  y(x,t+\Delta t) &= y + \Delta t\,\dot{y} + \frac{1}{2}(\Delta t)^2\ddot{y} + O\bigl((\Delta t)^3\bigr), \\
+  y(x\pm\Delta x, t) &= y \pm \Delta x\,y' + \frac{1}{2}(\Delta x)^2 y'' + O\bigl((\Delta x)^3\bigr).
+\end{align*}
+באגף ימין של \textenglish{FTCS} מצטמצמים הן $y$ והן האיבר הריבועי $\frac{1}{2}(\Delta x)^2 y''$, ולכן אגף ימין נותן $c y' + O\bigl((\Delta x)^2\bigr)$. באגף שמאל נותר האיבר $\frac{1}{2}\Delta t\,\ddot{y}$, ומכאן שהסכמה פותרת לסדר מוביל:
+\begin{equation}
+  \dot{y} + \frac{1}{2}\Delta t\,\ddot{y} = c\,y'. \label{eq:ftcs_mod_step1}
+\end{equation}
+כעת נשתמש בהיגיון של תורת הפרעות: לסדר ראשון מתקיים $\dot{y} \approx c\,y'$, וגזירה נוספת לפי הזמן (תוך החלפת סדר הנגזרות החלקיות) מניבה
+\begin{equation}
+  \ddot{y} \approx c\,\dot{y}' = c\,(\dot{y})' \approx c^2 y''. \label{eq:perturb_ydd}
+\end{equation}
+הצבת~\eqref{eq:perturb_ydd} במשוואה~\eqref{eq:ftcs_mod_step1} והעברת אגף חושפות את המשוואה האפקטיבית של \textenglish{FTCS}:
+\begin{equation}
+  \dot{y} = c\,y' - \frac{1}{2}c^2\Delta t\,y''. \label{eq:ftcs_mod_pde}
+\end{equation}
+שגיאת הדיסקרטיזציה הוסיפה למשוואת הגלים איבר \textbf{דיפוזיה שלילית} בעל מקדם $D_{\mathrm{eff}} = -\frac{1}{2}c^2\Delta t < 0$. כפי שראינו במשוואה~\eqref{eq:neg_diff}, דיפוזיה שלילית גורמת להתפוצצות אקספוננציאלית מידית של המודים קצרי-הגל — ללא תלות בגודל $\Delta t$ (איור~\ref{fig:advection_sim}, סעיף \textenglish{(b)}).
+
+\paragraph{2. הדיפוזיה הנומרית המייצבת ב-\textenglish{Lax--Friedrichs}:}
+במשוואת \textenglish{Lax--Friedrichs}~\eqref{eq:lf_raw}, אגף ימין נותר $c\,y'$ לסדר מוביל, אך באגף שמאל אנו מחסירים את הממוצע $\frac{1}{2}\bigl[y(x+\Delta x,t)+y(x-\Delta x,t)\bigr] = y + \frac{1}{2}(\Delta x)^2 y'' + O\bigl((\Delta x)^4\bigr)$:
+\begin{equation}
+  \frac{\bigl(y + \Delta t\,\dot{y} + \frac{1}{2}(\Delta t)^2\ddot{y}\bigr) - \bigl(y + \frac{1}{2}(\Delta x)^2 y''\bigr)}{\Delta t} = c\,y'
+  \;\Longrightarrow\;
+  \dot{y} + \frac{1}{2}\Delta t\,\ddot{y} - \frac{(\Delta x)^2}{2\Delta t}\,y'' = c\,y'.
+\end{equation}
+הצבת $\ddot{y} \approx c^2 y''$ והעברת אגפים נותנות את המשוואה המותאמת של \textenglish{Lax--Friedrichs}:
+\begin{equation}
+  \dot{y} = c\,y' + \underbrace{\frac{1}{2}\left(\frac{(\Delta x)^2}{\Delta t} - c^2\Delta t\right)}_{D_{\mathrm{eff}}} y''
+  = c\,y' + \frac{(\Delta x)^2}{2\Delta t}\bigl(1 - r^2\bigr)\,y''. \label{eq:lf_mod_pde}
+\end{equation}
+מקדם הדיפוזיה האפקטיבי $D_{\mathrm{eff}}$ משנה את סימנו בדיוק ב-$c^2\Delta t = (\Delta x)^2/\Delta t$, כלומר ב-$|r| = 1$! לכל $|r| < 1$ מתקיים $D_{\mathrm{eff}} > 0$: ממוצע השכנים מזריק \textbf{דיפוזיה נומרית חיובית} (דיסיפציה) המכריעה את הדיפוזיה השלילית ומייצבת את הסכמה. תוצאת לוואי בלתי-נמנעת היא שהדיפוזיה הנומרית מורחת בהדרגה את הפרופיל לאורך זמן (איור~\ref{fig:advection_sim}, סעיף \textenglish{(a)}); ככל ש-$r$ קרוב יותר ל-$1$, כך $D_{\mathrm{eff}}$ קטן יותר והמריחה נחלשת.
+
+\begin{aibox}[breakable=false]{השוואה לשיטת \textenglish{Lax--Wendroff} והמחיר של דיספרסיה נומרית}
+שיטת \textenglish{Lax--Wendroff} מתקנת במפורש את האיבר $-\frac{1}{2}c^2\Delta t\,y''$ של \textenglish{FTCS} על ידי הוספת האיבר הדיסקרטי $+\frac{1}{2}c^2\Delta t\,\frac{y(x+\Delta x,t)-2y(x,t)+y(x-\Delta x,t)}{(\Delta x)^2}$ לכלל העדכון. בכך היא מבטלת את הדיפוזיה הנומרית ($D_{\mathrm{eff}} = 0$) ומגיעה לדיוק מסדר שני גם בזמן וגם במרחב. עם זאת, שגיאת הדיסקרטיזציה אינה נעלמת אלא נדחפת לסדר הבא ומופיעה כאיבר נגזרת שלישית $+E\,y'''$ — כלומר \textbf{דיספרסיה נומרית} (משוואה~\eqref{eq:pure_disp}) הגורמת לאורכי גל שונים לנוע במהירויות מעט שונות וליצור תנודות סמוך לחזיתות חדות.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_advection_sim.pdf}
+\end{english}
+\caption{סימולציה נומרית של משוואת ההסעה $\partial_t y = c\,\partial_x y$ ($c=1$, תחום מחזורי $L=10$, $\Delta x=0.05$) מתוך פולס גאוסי התחלתי ב-$x=7$. \textenglish{(a)} בזמן $t=4$: לקס–פרידריכס עם $r=0.95$ (כחול) עוקב קרוב מאוד לפתרון המדויק (שחור מקווקו), בעוד אוילר קדמי (כתום) ולקס–פרידריכס עם $r=0.5$ (אדום מקווקו-נקודתי) סובלים מדיפוזיה נומרית המורחת את שיא הפולס. \textenglish{(b)} בסכמת \textenglish{FTCS} ($r=0.5$), הפרעה התחלתית זעירה ($10^{-3}$) בסקאלת הסריג מתעצמת אקספוננציאלית בשל הדיפוזיה השלילית $D_{\mathrm{eff}}<0$ ומתפוצצת לתנודות חריפות תוך $64$ צעדים ($t=1.6$).}
+\label{fig:advection_sim}
+\end{figure}
+
+טבלה~\ref{tab:advection_schemes} מרכזת את תכונות היציבות והשגיאה המובילה של ארבע הסכמות למשוואת הגלים החד-כיוונית.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{R{4.4cm} R{3.1cm} R{4.0cm} R{3.3cm}}
+\toprule
+\textbf{איבר שגיאה מוביל (משוואה מותאמת)} & \textbf{תנאי יציבות} & \textbf{פקטור הגברה $G(k)$} & \textbf{שיטה} \\
+\midrule
+דיפוזיה נומרית חיובית \newline $D_{\mathrm{eff}} = \frac{c\Delta x}{2}(1-r)\,y''$ & $0 < r \le 1$ & $(1-r)+re^{ik\Delta x}$ & \textbf{אוילר קדמי} \newline \textbf{(\textenglish{FTFS / Upwind})} \\
+דיפוזיה שלילית \newline $D_{\mathrm{eff}} = -\frac{1}{2}c^2\Delta t\,y'' < 0$ & \textbf{לא יציבה לעולם} & $1 + ir\sin(k\Delta x)$ & \textbf{נגזרת סימטרית (\textenglish{FTCS})} \\
+דיפוזיה נומרית חיובית \newline $D_{\mathrm{eff}} = \frac{(\Delta x)^2}{2\Delta t}(1-r^2)\,y''$ & $|r| \le 1$ & $\cos(k\Delta x)+ir\sin(k\Delta x)$ & \textbf{\textenglish{Lax--Friedrichs}} \\
+דיספרסיה נומרית \newline $+E\,y'''$ (ללא דיסיפציה מסדר $y''$) & $|r| \le 1$ & $1 + ir\sin(k\Delta x) - 2r^2\sin^2\frac{k\Delta x}{2}$ & \textbf{\textenglish{Lax--Wendroff}} \\
+\bottomrule
+\end{tabular}
+\caption{השוואת סכמות הפרשים סופיים למשוואת הגלים החד-כיוונית $\partial_t y = c\,\partial_x y$ ($r = c\Delta t/\Delta x$).}
+\label{tab:advection_schemes}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 4: 1D DIFFUSION, CRANK-NICOLSON & SCHRODINGER UNITARITY
+% ==============================================================================
+\clearpage
+\section{משוואת הדיפוזיה החד-ממדית, שיטת \textenglish{Crank--Nicolson} ומשוואת שרדינגר}
+
+המעבר ממשוואה היפרבולית (סדר ראשון במרחב) אל משוואה פרבולית (סדר שני במרחב) — משוואת הדיפוזיה ובת-דודתה הקוונטית, משוואת שרדינגר — חושף מגבלת יציבות חמורה בהרבה בסכמות מפורשות, ומניע את הפיתוח של שיטת \textenglish{Crank--Nicolson} החצי-אימפליסיטית.
+
+\subsection[הסכמה המפורשת למשוואת הדיפוזיה וצוואר הבקבוק הריבועי]{הסכמה המפורשת למשוואת הדיפוזיה וצוואר הבקבוק הריבועי\tseleven{00:00:00}}
+
+נחזור אל משוואת הדיפוזיה החד-ממדית $\partial_t y = D\,\partial_x^2 y$. ההחלפה הישירה ביותר של הנגזרות בנגזרת זמן קדמית ונגזרת שנייה מרחבית ממורכזת (סכמת \textenglish{FTCS} לדיפוזיה) היא
+\begin{equation}
+  \frac{y(x,t+\Delta t) - y(x,t)}{\Delta t} = D\,\frac{y(x+\Delta x,t) - 2y(x,t) + y(x-\Delta x,t)}{(\Delta x)^2}. \label{eq:diff_ftcs_raw}
+\end{equation}
+כל נקודה בשורה $t+\Delta t$ מחושבת משלוש נקודות בשורה $t$: הנקודה מתחתיה ושתי שכנותיה $x\pm\Delta x$. נגדיר את הפרמטר חסר הממדים השולט בדיסקרטיזציה של משוואת הדיפוזיה:
+\begin{equation}
+  q \equiv \frac{D\,\Delta t}{(\Delta x)^2}. \label{eq:diff_q}
+\end{equation}
+בעזרת $q$ נכתב כלל העדכון המפורש כ-
+\begin{equation}
+  y(x,t+\Delta t) = (1 - 2q)\,y(x,t) + q\bigl[y(x+\Delta x,t) + y(x-\Delta x,t)\bigr]. \label{eq:diff_ftcs_update}
+\end{equation}
+
+נבדוק את היציבות באמצעות אנליזת פון נוימן: הצבת מוד בודד $y(x,t) = a_k(t)e^{ikx}$ מניבה את פקטור ההגברה
+\begin{align}
+  G_{\mathrm{diff}}(k) &= 1 - 2q + q\bigl(e^{ik\Delta x} + e^{-ik\Delta x}\bigr)
+  = 1 - 2q\bigl(1 - \cos(k\Delta x)\bigr) \nonumber \\
+  &= 1 - 4q\sin^2\!\left(\frac{k\Delta x}{2}\right), \label{eq:G_diff_ftcs}
+\end{align}
+שם נעזרנו בזהות הטריגונומטרית $1 - \cos\alpha = 2\sin^2(\alpha/2)$. בשל הסימטריה המרחבית, $G_{\mathrm{diff}}(k)$ ממשי לחלוטין וערכו אינו עולה על $1$. כיוון ש-$\sin^2(k\Delta x/2) \in [0,1]$, הערך המזערי של $G$ מתקבל במוד הקצר ביותר ($k\Delta x = \pi$) ושווה ל-$1-4q$. דרישת פון נוימן $|G| \le 1$ לכל $k$ שקולה אפוא ל-$1-4q \ge -1$, כלומר:
+\begin{equation}
+  q \equiv \frac{D\,\Delta t}{(\Delta x)^2} \le \frac{1}{2}
+  \quad \Longleftrightarrow \quad
+  \Delta t \le \frac{(\Delta x)^2}{2D}. \label{eq:diff_stability}
+\end{equation}
+
+\begin{rulebox}[breakable=false]{צוואר הבקבוק הריבועי של סכמות מפורשות בדיפוזיה}
+שלא כמו במשוואת הגלים ($\Delta t \propto \Delta x$), בסכמה המפורשת למשוואת הדיפוזיה צעד הזמן המרבי היציב \textbf{יורד ריבועית} עם שיפור הרזולוציה המרחבית: $\Delta t \le (\Delta x)^2 / (2D)$. לדוגמה, עבור $D \sim 1$ ורזולוציה מרחבית צנועה $\Delta x = 10^{-2}$, היציבות כופה $\Delta t \le \frac{1}{2}\cdot 10^{-4}$ — וכפילת הרזולוציה במרחב פי~$10$ מאלצת הקטנת $\Delta t$ פי~$100$, מה שמשתק סימולציות ארוכות-טווח.
+\end{rulebox}
+
+\subsection[שיטת Crank--Nicolson: יציבות בלתי-מותנית, סדר שני ומבנה תלת-אלכסוני]{שיטת \textenglish{Crank--Nicolson}: יציבות בלתי-מותנית, סדר שני ומבנה תלת-אלכסוני\tseleven{00:13:45}}
+
+כדי לפרוץ את מחסום $q \le \frac{1}{2}$ מבלי לוותר על דיוק, פותחה \textbf{שיטת \textenglish{Crank--Nicolson}} החצי-אימפליסיטית (חצי מפורשת וחצי סתומה). הרעיון הוא להחליף את הנגזרת השנייה המרחבית בזמן $t$ ב\textbf{ממוצע} שווה-משקל בין הנגזרת השנייה בזמן $t$ לבין הנגזרת השנייה בזמן $t+\Delta t$:
+\begin{align}
+  \frac{y(x,t+\Delta t) - y(x,t)}{\Delta t}
+  &= \frac{D}{2}\,\frac{y(x+\Delta x,t) - 2y(x,t) + y(x-\Delta x,t)}{(\Delta x)^2} \nonumber \\
+  &\quad + \frac{D}{2}\,\frac{y(x+\Delta x,t+\Delta t) - 2y(x,t+\Delta t) + y(x-\Delta x,t+\Delta t)}{(\Delta x)^2}.
+  \label{eq:cn_raw}
+\end{align}
+נכפול ב-$\Delta t$, נזהה את $q = D\Delta t/(\Delta x)^2$, ונרכז את כל האיברים הלא-ידועים (בזמן $t+\Delta t$) באגף שמאל ואת כל האיברים הידועים (בזמן $t$) באגף ימין:
+\begin{align}
+  (1+q)\,y(x,t+\Delta t) &- \frac{q}{2}\bigl[y(x+\Delta x,t+\Delta t) + y(x-\Delta x,t+\Delta t)\bigr] \nonumber \\
+  &= (1-q)\,y(x,t) + \frac{q}{2}\bigl[y(x+\Delta x,t) + y(x-\Delta x,t)\bigr].
+  \label{eq:cn_rearranged}
+\end{align}
+
+לשיטת \textenglish{Crank--Nicolson} שלוש מעלות מכריעות:
+
+\paragraph{1. יציבות בלתי-מותנית (לכל $q > 0$):}
+הצבת מוד פורייה $a_k(t)e^{ikx}$ במשוואה~\eqref{eq:cn_rearranged} נותנת
+\begin{equation}
+  \bigl[1 + q - q\cos(k\Delta x)\bigr]\,a_k(t+\Delta t) = \bigl[1 - q + q\cos(k\Delta x)\bigr]\,a_k(t),
+\end{equation}
+ומכאן מתקבל פקטור ההגברה של \textenglish{Crank--Nicolson}:
+\begin{equation}
+  G_{\mathrm{CN}}(k) = \frac{1 - q\bigl(1 - \cos(k\Delta x)\bigr)}{1 + q\bigl(1 - \cos(k\Delta x)\bigr)}
+  = \frac{1 - 2q\sin^2\!\left(\frac{k\Delta x}{2}\right)}{1 + 2q\sin^2\!\left(\frac{k\Delta x}{2}\right)}.
+  \label{eq:G_cn}
+\end{equation}
+נסמן $u \equiv 2q\sin^2(k\Delta x/2) \ge 0$. לכל $u \ge 0$ מתקיים $1 - u \le 1 + u$ וכן $-(1+u) < 1-u$ (שהרי $-1 < 1$), ולכן
+\begin{equation}
+  -1 < G_{\mathrm{CN}}(k) = \frac{1 - u}{1 + u} \le 1 \qquad \forall\, k,\;\forall\, q > 0.
+\end{equation}
+גם אם המונה הופך לשלילי ב-$q$ גדול, המכנה תמיד גדול ממנו בערכו המוחלט — ולכן \textenglish{Crank--Nicolson} \textbf{יציבה ללא תנאי} לכל צעד זמן $\Delta t$ (איור~\ref{fig:diffusion_stability}, סעיף \textenglish{(a)}).
+
+\paragraph{2. דיוק מסדר שני בזמן ($O((\Delta t)^2)$):}
+מכיוון שהמשוואה~\eqref{eq:cn_raw} סימטרית לחלוטין בין $t$ ל-$t+\Delta t$, היא ממורכזת סביב נקודת האמצע $t + \frac{1}{2}\Delta t$ ושגיאת הקטיעה בזמן היא מסדר $O((\Delta t)^2)$ ולא $O(\Delta t)$ כבאוילר.
+
+\begin{aibox}[breakable=false]{הוכחה קצרה לדיוק $O((\Delta t)^2)$ של \textenglish{Crank--Nicolson}}
+נפתח את שני אגפי משוואה~\eqref{eq:cn_raw} בטור טיילור סביב נקודת האמצע $t_{1/2} \equiv t + \frac{1}{2}\Delta t$:
+\begin{align*}
+  \frac{y(t_{1/2}+\tfrac{\Delta t}{2}) - y(t_{1/2}-\tfrac{\Delta t}{2})}{\Delta t} &= \dot{y}(t_{1/2}) + O\bigl((\Delta t)^2\bigr), \\
+  \frac{1}{2}\Bigl[y''(t_{1/2}-\tfrac{\Delta t}{2}) + y''(t_{1/2}+\tfrac{\Delta t}{2})\Bigr] &= y''(t_{1/2}) + O\bigl((\Delta t)^2\bigr).
+\end{align*}
+כל האיברים האי-זוגיים ב-$\Delta t$ מצטמצמים בדיוק מסימטריה, ולכן הסכמה מדויקת מסדר $O\bigl((\Delta t)^2 + (\Delta x)^2\bigr)$.
+\end{aibox}
+
+\paragraph{3. פתרון אלגברי מהיר באמצעות מטריצה תלת-אלכסונית:}
+מכיוון שמשוואה~\eqref{eq:cn_rearranged} קושרת כל נקודת סריג $y_j(t+\Delta t)$ אל שתי שכנותיה $y_{j\pm 1}(t+\Delta t)$, נכתוב את המערכת בצורה מטריציאלית עבור הווקטור $\vec{y} = (y_1, y_2, \dots, y_N)^T$:
+\begin{equation}
+  \underbrace{
+  \begin{pmatrix}
+    1+q & -\frac{q}{2} & 0 & \cdots \\
+    -\frac{q}{2} & 1+q & -\frac{q}{2} & \ddots \\
+    0 & -\frac{q}{2} & 1+q & \ddots \\
+    \vdots & \ddots & \ddots & \ddots
+  \end{pmatrix}
+  }_{A}
+  \begin{pmatrix} y_1 \\ y_2 \\ y_3 \\ \vdots \end{pmatrix}_{t+\Delta t}
+  =
+  \underbrace{
+  \begin{pmatrix}
+    1-q & +\frac{q}{2} & 0 & \cdots \\
+    +\frac{q}{2} & 1-q & +\frac{q}{2} & \ddots \\
+    0 & +\frac{q}{2} & 1-q & \ddots \\
+    \vdots & \ddots & \ddots & \ddots
+  \end{pmatrix}
+  }_{B}
+  \begin{pmatrix} y_1 \\ y_2 \\ y_3 \\ \vdots \end{pmatrix}_{t}. \label{eq:cn_matrix}
+\end{equation}
+לכן כלל ההתפתחות הווקטורי הוא
+\begin{equation}
+  \vec{y}(t+\Delta t) = A^{-1} B\,\vec{y}(t). \label{eq:cn_mat_update}
+\end{equation}
+היתרון המעשי המרכזי הוא כי $A$ ו-$B$ הן \textbf{מטריצות תלת-אלכסוניות} (כל האיברים מחוץ לאלכסון הראשי ושני שכניו הם אפס). פתרון מערכת ליניארית תלת-אלכסונית (באמצעות אלגוריתם תומאס) מתבצע בסיבוכיות $O(N)$ בלבד — כמעט ללא תקורה נוספת ביחס לסכמה מפורשת — וכאשר $D$ קבוע, המטריצות $A,B$ אינן משתנות כלל מצעד לצעד.
+
+\subsection[משוואת שרדינגר, שבירת אוניטריות ושימורה ב-Crank--Nicolson]{משוואת שרדינגר, שבירת אוניטריות ושימורה ב-\textenglish{Crank--Nicolson}\tseleven{00:29:23}}
+
+לשיטת \textenglish{Crank--Nicolson} יתרון קריטי שלישי בפיזיקה קוונטית: היא הסכמה הטבעית לפתרון \textbf{משוואת שרדינגר התלויה בזמן},
+\begin{equation}
+  i\hbar\,\frac{\partial\psi}{\partial t} = \hat{H}\psi = -\frac{\hbar^2}{2m}\,\frac{\partial^2\psi}{\partial x^2} + V(x)\psi, \label{eq:schrodinger}
+\end{equation}
+הדומה במבנה הנגזרות למשוואת הדיפוזיה אך עם מקדם מדומה $i$. דרישה פיזיקלית יסודית של המכניקה הקוונטית היא \textbf{שימור ההסתברות הכוללת בזמן}:
+\begin{equation}
+  \int |\psi(x,t)|^2\,\mathrm{d}x = \int |\psi(x,t+\Delta t)|^2\,\mathrm{d}x = 1. \label{eq:prob_cons}
+\end{equation}
+מאחר שההמילטוניאן הרמיטי ($\hat{H}^\dagger = \hat{H}$), הפתרון הפורמלי של~\eqref{eq:schrodinger} הוא $\psi(t+\Delta t) = \hat{U}(\Delta t)\psi(t)$, כאשר אופרטור ההתפתחות בזמן $\hat{U}(\Delta t) = e^{-i\hat{H}\Delta t/\hbar}$ הוא \textbf{אופרטור אוניטרי}:
+\begin{align}
+  \hat{U}^\dagger(\Delta t) &= e^{+i\hat{H}\Delta t/\hbar} = \hat{U}^{-1}(\Delta t), \nonumber \\
+  \langle\psi(t+\Delta t)|\psi(t+\Delta t)\rangle &= \langle\psi(t)|\hat{U}^\dagger\hat{U}|\psi(t)\rangle = \langle\psi(t)|\psi(t)\rangle.
+\end{align}
+
+נבחן כעת מה מתרחש אם מנסים לפתור את משוואת שרדינגר בשיטת אוילר המפורשת:
+\begin{equation}
+  i\hbar\,\frac{\psi(x,t+\Delta t)-\psi(x,t)}{\Delta t} = \hat{H}\psi(x,t)
+  \;\Longleftrightarrow\;
+  \psi(t+\Delta t) = \left(\idop - \frac{i\hat{H}\Delta t}{\hbar}\right)\psi(t). \label{eq:sch_euler}
+\end{equation}
+אופרטור העדכון המקורב הוא $\hat{U}_{\mathrm{Eu}} = \idop - \frac{i\hat{H}\Delta t}{\hbar}$, והצמוד ההרמיטי שלו הוא $\hat{U}_{\mathrm{Eu}}^\dagger = \idop + \frac{i\hat{H}\Delta t}{\hbar}$. חישוב הנורמה לאחר צעד אחד בלבד מניב
+\begin{align}
+  \langle\psi(t+\Delta t)|\psi(t+\Delta t)\rangle
+  &= \langle\psi(t)|\left(\idop + \frac{i\hat{H}\Delta t}{\hbar}\right)\left(\idop - \frac{i\hat{H}\Delta t}{\hbar}\right)|\psi(t)\rangle \nonumber \\
+  &= \langle\psi(t)|\left(\idop + \frac{\hat{H}^2(\Delta t)^2}{\hbar^2}\right)|\psi(t)\rangle. \label{eq:euler_nonunitary}
+\end{align}
+האיבר הנוסף $+\frac{\hat{H}^2(\Delta t)^2}{\hbar^2}$ הוא אופרטור חיובי לחלוטין! לפיכך אוילר מפורש \textbf{שובר אוניטריות בכל צעד}: ההסתברות הכוללת גדלה מונוטונית בכל איטרציה ומתבדרת, בדיוק כפי שסכמת \textenglish{FTCS} התפוצצה במשוואת הגלים (איור~\ref{fig:diffusion_stability}, סעיף \textenglish{(b)}). מסיבה זו אסור להשתמש בסכמה מפורשת מסוג זה לסימולציית משוואת שרדינגר.
+
+\begin{aibox}[breakable=false]{הוכחת אוניטריות מדויקת של \textenglish{Crank--Nicolson} למשוואת שרדינגר}
+החלת \textenglish{Crank--Nicolson} על משוואה~\eqref{eq:schrodinger} ממקמת ממוצע של $\hat{H}\psi$ בין $t$ ל-$t+\Delta t$:
+\begin{equation*}
+  i\hbar\,\frac{\psi(t+\Delta t) - \psi(t)}{\Delta t} = \frac{1}{2}\hat{H}\bigl[\psi(t) + \psi(t+\Delta t)\bigr]
+  \;\Longrightarrow\;
+  \left(\idop + \frac{i\hat{H}\Delta t}{2\hbar}\right)\psi(t+\Delta t) = \left(\idop - \frac{i\hat{H}\Delta t}{2\hbar}\right)\psi(t).
+\end{equation*}
+אופרטור העדכון המתקבל (צורת קיילי, \textenglish{Cayley form}) הוא
+\begin{equation*}
+  \hat{U}_{\mathrm{CN}}(\Delta t) = \left(\idop + \frac{i\hat{H}\Delta t}{2\hbar}\right)^{-1}\left(\idop - \frac{i\hat{H}\Delta t}{2\hbar}\right).
+\end{equation*}
+מכיוון ש-$\hat{H}^\dagger = \hat{H}$ ושני הגורמים הם פונקציות של אותו אופרטור $\hat{H}$ (ולכן מתחלפים זה עם זה), מתקיים \textbf{במדויק לכל $\Delta t$}:
+\begin{equation*}
+  \hat{U}_{\mathrm{CN}}^\dagger\,\hat{U}_{\mathrm{CN}}
+  = \left(\idop + \frac{i\hat{H}\Delta t}{2\hbar}\right)\left(\idop - \frac{i\hat{H}\Delta t}{2\hbar}\right)^{-1}
+    \left(\idop + \frac{i\hat{H}\Delta t}{2\hbar}\right)^{-1}\left(\idop - \frac{i\hat{H}\Delta t}{2\hbar}\right)
+  = \idop.
+\end{equation*}
+בכך שומרת \textenglish{Crank--Nicolson} על נורמת ההסתברות $\|\psi(t)\|^2 = 1$ בדיוק מכונה לאורך הסימולציה כולה, תוך שמירה על מטריצות תלת-אלכסוניות בממד אחד ודיוק מסדר $O((\Delta t)^2)$.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_diffusion_stability.pdf}
+\end{english}
+\caption{\textenglish{(a)} פקטור ההגברה $G(k\Delta x)$ במשוואת הדיפוזיה: בסכמה המפורשת \textenglish{FTCS} עבור $q=0.7$ (אדום) הפקטור יורד מתחת ל-$-1$ וגורם להתבדרות, בעוד ב-\textenglish{Crank--Nicolson} (כחול מלא ומנוקד) נשמר $-1 < G \le 1$ גם עבור $q=3.0$. \textenglish{(b)} נורמת ההסתברות $\|\psi(t_n)\|^2$ של חבילת גל קוונטית חד-ממדית: אוילר מפורש (אדום) מגדיל מונוטונית את ההסתברות תוך שבירת אוניטריות, ואילו \textenglish{Crank--Nicolson} (כחול) משמר $\|\psi\|^2 = 1$ בדיוק מכונה.}
+\label{fig:diffusion_stability}
+\end{figure}
+
+% ==============================================================================
+% CHAPTER 5: HIGHER DIMENSIONS & OPERATOR SPLITTING (ADI)
+% ==============================================================================
+\clearpage
+\section{מד"ח בממדים גבוהים ופיצול אופרטורים (\textenglish{Operator Splitting / ADI})}
+
+בממד אחד נפתרה בעיית היציבות של משוואות פרבוליות באופן מושלם על ידי \textenglish{Crank--Nicolson}, הודות לכך שהיפוך מטריצה תלת-אלכסונית מהיר ביותר. עם המעבר לשני ממדי מרחב (או יותר), או אל משוואות המשלבות כמה תהליכים פיזיקליים יחד, מתעורר קושי מבני חדש במטריצת המערכת — ופתרונו הכללי הוא טכניקת \textbf{פיצול האופרטורים}.
+
+\subsection[משוואת הדיפוזיה הדו-ממדית ואובדן המבנה התלת-אלכסוני]{משוואת הדיפוזיה הדו-ממדית ואובדן המבנה התלת-אלכסוני\tseleven{00:41:24}}
+
+נתבונן במשוואת הדיפוזיה בשני ממדי מרחב $(x,z)$ (כאשר $y$ נותר סימון הפונקציה הנעלמת), ואף בהכללתה למשוואת הסעה–דיפוזיה:
+\begin{equation}
+  \frac{\partial y}{\partial t} = D\left(\frac{\partial^2 y}{\partial x^2} + \frac{\partial^2 y}{\partial z^2}\right) \qquad \left(+ c\,\frac{\partial y}{\partial x}\right). \label{eq:diff_2d}
+\end{equation}
+נתמקד תחילה במשוואת הדיפוזיה הדו-ממדית הטהורה ($c=0$) על סריג בעל מרווחים $\Delta x, \Delta z$. הדיסקרטיזציה של הלפלסיאן הדו-ממדי מצמידה כל נקודת סריג $(x,z)$ לארבע שכנותיה (שתיים בכיוון $x$ ושתיים בכיוון $z$):
+\begin{equation}
+  \frac{y(x,z,t+\Delta t)-y(x,z,t)}{\Delta t}
+  = \frac{D}{2}\Bigl[\mathcal{D}_x^2 y(t) + \mathcal{D}_z^2 y(t) + \mathcal{D}_x^2 y(t+\Delta t) + \mathcal{D}_z^2 y(t+\Delta t)\Bigr], \label{eq:cn_2d}
+\end{equation}
+כאשר
+\begin{equation*}
+  \mathcal{D}_x^2 y \equiv \frac{y(x+\Delta x,z)-2y(x,z)+y(x-\Delta x,z)}{(\Delta x)^2}, \qquad
+  \mathcal{D}_z^2 y \equiv \frac{y(x,z+\Delta z)-2y(x,z)+y(x,z-\Delta z)}{(\Delta z)^2}.
+\end{equation*}
+כדי לכתוב את~\eqref{eq:cn_2d} כמערכת ליניארית $A\vec{y}(t+\Delta t) = B\vec{y}(t)$, עלינו "לשטח" את מערך הערכים הדו-ממדי לווקטור עמודה חד-ממדי אחד, למשל בסדר שורות:
+\begin{equation}
+  \vec{y} = \bigl(y(1,1),\; y(1,2),\; \dots,\; y(1,N_x),\; y(2,1),\; y(2,2),\; \dots\bigr)^T.
+\end{equation}
+כאן נחשפת הבעיה: אף שהמטריצות $A$ ו-$B$ נותרות \textbf{דלילות} (\textenglish{sparse} — בכל שורה של נקודה פנימית יש לכל היותר חמש כניסות שונות מאפס), \textbf{הן אינן תלת-אלכסוניות עוד!} השכנים בכיוון $x$ מופיעים אמנם בסמוך לאלכסון הראשי (מרחק~$\pm 1$), אך השכנים בכיוון $z$ מחברים בין שורות שונות בסריג ומופיעים על אלכסונים מרוחקים במרחק $\pm N_x$ מהאלכסון הראשי. בסריג גדול (למשל $1000\times 1000$ נקודות), היפוך ישיר של מטריצה שאינה תלת-אלכסונית יקר בהרבה מבחינת זמן חישוב וזיכרון.
+
+\subsection[עקרון פיצול האופרטורים (Operator Splitting) ושיטת ADI]{עקרון פיצול האופרטורים (\textenglish{Operator Splitting}) ושיטת \textenglish{ADI}\tseleven{00:47:57}}
+
+במקום להפוך מטריצה דלילה דו-ממדית מלאה $A$, מאפשרת שיטת \textbf{הכיוונים המתחלפים} (\textenglish{Alternating Direction Implicit — ADI}), שהיא מקרה פרטי של עקרון \textbf{פיצול האופרטורים} (\textenglish{Operator Splitting}), לפרק כל צעד זמן $\Delta t$ לרצף של תת-צעדים חד-ממדיים בלבד:
+\begin{enumerate}
+  \item \textbf{שלב ביניים בכיוון $x$ בלבד:} פותרים צעד \textenglish{Crank--Nicolson} עבור המשוואה החד-ממדית $\partial_t y = D\,\partial_x^2 y$ בלבד, לקבלת מצב ביניים $\vec{\tilde{y}}$:
+  \begin{equation}
+    \vec{\tilde{y}} = A_x^{-1} B_x\,\vec{y}(t). \label{eq:split_x}
+  \end{equation}
+  \item \textbf{שלב השלמה בכיוון $z$ בלבד:} מפעילים על מצב הביניים $\vec{\tilde{y}}$ צעד \textenglish{Crank--Nicolson} עבור המשוואה החד-ממדית $\partial_t y = D\,\partial_z^2 y$ בלבד:
+  \begin{equation}
+    \vec{y}(t+\Delta t) = A_z^{-1} B_z\,\vec{\tilde{y}} = \bigl(A_z^{-1} B_z\bigr)\bigl(A_x^{-1} B_x\bigr)\,\vec{y}(t). \label{eq:split_z}
+  \end{equation}
+\end{enumerate}
+
+כל אחד מהשלבים~\eqref{eq:split_x} ו-\eqref{eq:split_z} דורש היפוך של מטריצות \textbf{תלת-אלכסוניות בלבד} (או בלוקים תלת-אלכסוניים בלתי-תלויים), בעלות של $O(N)$ פעולות לכל שורה או עמודה. יתר על כן, עקרון פיצול האופרטורים כללי בהרבה מדיפוזיה דו-ממדית: כאשר המד"ח מכילה סכום של תהליכים שונים — כגון דיפוזיה בכיוון $x$, דיפוזיה בכיוון $z$, והסעה $+c\,\partial_x y$ — ניתן לקדם כל חלק בתורו בשיטה המיטבית עבורו (למשל \textenglish{Crank--Nicolson} לאיברי הדיפוזיה ו-\textenglish{Lax--Wendroff} או \textenglish{Upwind} לאיבר ההסעה), וחוזר חלילה בכל צעד זמן.
+
+\begin{aibox}[breakable=false]{דיוק פיצול האופרטורים ותפקיד החילופיות}
+למשוואה ליניארית מהצורה $\partial_t y = (\hat{L}_x + \hat{L}_z)y$, אופרטור ההתפתחות המדויק הוא $e^{(\hat{L}_x + \hat{L}_z)\Delta t}$. לפי נוסחת בייקר–קמפבל–האוסדורף (\textenglish{BCH}), הפיצול למכפלה של שני שלבים מקיים
+\begin{equation*}
+  e^{\hat{L}_z\Delta t}\,e^{\hat{L}_x\Delta t} = \exp\!\left((\hat{L}_x + \hat{L}_z)\Delta t + \frac{1}{2}[\hat{L}_z, \hat{L}_x]\,(\Delta t)^2 + \cdots\right).
+\end{equation*}
+במקרה של דיפוזיה דו-ממדית עם מקדם $D$ קבוע על סריג אחיד, אופרטורי הנגזרת השנייה $\hat{L}_x = D\mathcal{D}_x^2$ ו-$\hat{L}_z = D\mathcal{D}_z^2$ \textbf{מתחלפים במדויק} ($[\hat{L}_x, \hat{L}_z] = 0$), כך שפיצול האופרטורים אינו מוסיף כלל שגיאת חילופיות ושומר על דיוק \textenglish{Crank--Nicolson} מסדר $O((\Delta t)^2)$ (הפער בין $A^{-1}B$ לבין $A_z^{-1}B_z A_x^{-1}B_x$ הוא מסדר $O(q^3)$ בלבד). כאשר שני אופרטורים אינם מתחלפים (למשל במרחב לא-אחיד או בנוכחות איברים לא-ליניאריים), סדר הפיצול הפשוט מכניס שגיאה מסדר $O(\Delta t)$ שניתן לשפר ל-$O((\Delta t)^2)$ באמצעות פיצול סימטרי (פיצול \textenglish{Strang}: חצי צעד $x$, צעד מלא $z$, וחצי צעד $x$).
+\end{aibox}
+
+\subsection[דוגמה מפורשת: סריג דו-ממדי 2x2 והשוואת המבנה המטריציאלי]{דוגמה מפורשת: סריג דו-ממדי \textenglish{$2\times 2$} והשוואת המבנה המטריציאלי\tseleven{00:49:45}}
+
+כדי להמחיש במפורש מדוע המטריצה הדו-ממדית שוברת את התלת-אלכסוניות וכיצד הפיצול מתקן זאת, נבחן סריג דו-ממדי מזערי בן ארבע נקודות בלבד: $(1,1),\; (1,2),\; (2,1),\; (2,2)$ עם מרווח סריג אחיד $\Delta x = \Delta z$, שבו חלקיקים מדפזים אך ורק בין שכנים סמוכים (תנאי שפה מחזירים ללא זליגה החוצה, ולכן סכום כל שורה במטריצות $A,B$ חייב להיות $1$ לשמירת המסה הכוללת). לכל אתר פינתי שני שכנים — אחד בכיוון $x$ ואחד בכיוון $z$ — כשלכל קשר משויך ב-\textenglish{Crank--Nicolson} משקל הקפיצה $\frac{q}{2}$ (בנקודה פנימית של סריג גדול עם ארבעה שכנים יהיה האלכסון $1\pm 2q$ וכל שכן $\mp\frac{q}{2}$).
+
+\paragraph{1. סכמת \textenglish{Crank--Nicolson} הדו-ממדית המלאה:}
+בסידור וקטור המצב $\vec{y} = (y_{11}, y_{12}, y_{21}, y_{22})^T$, האתר $(1,1)$ מצומד הן ל-$(1,2)$ (שכן ב-$x$, אינדקס~$2$) והן ל-$(2,1)$ (שכן ב-$z$, אינדקס~$3$), אך לא לאלכסון $(2,2)$:
+\begin{equation}
+  \underbrace{
+  \begin{pmatrix}
+    1+q & -\frac{q}{2} & -\frac{q}{2} & 0 \\
+    -\frac{q}{2} & 1+q & 0 & -\frac{q}{2} \\
+    -\frac{q}{2} & 0 & 1+q & -\frac{q}{2} \\
+    0 & -\frac{q}{2} & -\frac{q}{2} & 1+q
+  \end{pmatrix}
+  }_{A}
+  \begin{pmatrix} y_{11} \\ y_{12} \\ y_{21} \\ y_{22} \end{pmatrix}_{t+\Delta t}
+  =
+  \underbrace{
+  \begin{pmatrix}
+    1-q & \frac{q}{2} & \frac{q}{2} & 0 \\
+    \frac{q}{2} & 1-q & 0 & \frac{q}{2} \\
+    \frac{q}{2} & 0 & 1-q & \frac{q}{2} \\
+    0 & \frac{q}{2} & \frac{q}{2} & 1-q
+  \end{pmatrix}
+  }_{B}
+  \begin{pmatrix} y_{11} \\ y_{12} \\ y_{21} \\ y_{22} \end{pmatrix}_{t}. \label{eq:2x2_full}
+\end{equation}
+הכניסות $(1,3)$, $(2,4)$, $(3,1)$ ו-$(4,2)$ שוברות את המבנה התלת-אלכסוני (בסריג $N_x\times N_z$ כללי הן מתרחקות אל מרחק $\pm N_x$ מהאלכסון).
+
+\paragraph{2. שלב הפיצול בכיוון $x$ בלבד ($A_x, B_x$):}
+כאשר מאפשרים קפיצות אופקיות בלבד ($(1,1)\leftrightarrow(1,2)$ ו-$(2,1)\leftrightarrow(2,2)$), לכל אתר שכן אחד בלבד והמטריצות מתפרקות לבלוקים תלת-אלכסוניים נקיים:
+\begin{equation}
+  \underbrace{
+  \begin{pmatrix}
+    1+\frac{q}{2} & -\frac{q}{2} & 0 & 0 \\
+    -\frac{q}{2} & 1+\frac{q}{2} & 0 & 0 \\
+    0 & 0 & 1+\frac{q}{2} & -\frac{q}{2} \\
+    0 & 0 & -\frac{q}{2} & 1+\frac{q}{2}
+  \end{pmatrix}
+  }_{A_x}
+  \begin{pmatrix} \tilde{y}_{11} \\ \tilde{y}_{12} \\ \tilde{y}_{21} \\ \tilde{y}_{22} \end{pmatrix}
+  =
+  \underbrace{
+  \begin{pmatrix}
+    1-\frac{q}{2} & \frac{q}{2} & 0 & 0 \\
+    \frac{q}{2} & 1-\frac{q}{2} & 0 & 0 \\
+    0 & 0 & 1-\frac{q}{2} & \frac{q}{2} \\
+    0 & 0 & \frac{q}{2} & 1-\frac{q}{2}
+  \end{pmatrix}
+  }_{B_x}
+  \begin{pmatrix} y_{11} \\ y_{12} \\ y_{21} \\ y_{22} \end{pmatrix}_{t}. \label{eq:2x2_split_x}
+\end{equation}
+
+\paragraph{3. שלב הפיצול בכיוון $z$ בלבד ($A_z, B_z$) ושינוי אינדוקס:}
+כאשר מאפשרים קפיצות אנכיות בלבד ($(1,1)\leftrightarrow(2,1)$ ו-$(1,2)\leftrightarrow(2,2)$), בסידור השורות המקורי מופיעות הכניסות המצמדות מחוץ לתלת-אלכסון:
+\begin{equation}
+  \underbrace{
+  \begin{pmatrix}
+    1+\frac{q}{2} & 0 & -\frac{q}{2} & 0 \\
+    0 & 1+\frac{q}{2} & 0 & -\frac{q}{2} \\
+    -\frac{q}{2} & 0 & 1+\frac{q}{2} & 0 \\
+    0 & -\frac{q}{2} & 0 & 1+\frac{q}{2}
+  \end{pmatrix}
+  }_{A_z}
+  \begin{pmatrix} y_{11} \\ y_{12} \\ y_{21} \\ y_{22} \end{pmatrix}_{t+\Delta t}
+  =
+  \underbrace{
+  \begin{pmatrix}
+    1-\frac{q}{2} & 0 & \frac{q}{2} & 0 \\
+    0 & 1-\frac{q}{2} & 0 & \frac{q}{2} \\
+    \frac{q}{2} & 0 & 1-\frac{q}{2} & 0 \\
+    0 & \frac{q}{2} & 0 & 1-\frac{q}{2}
+  \end{pmatrix}
+  }_{B_z}
+  \begin{pmatrix} \tilde{y}_{11} \\ \tilde{y}_{12} \\ \tilde{y}_{21} \\ \tilde{y}_{22} \end{pmatrix}. \label{eq:2x2_split_z}
+\end{equation}
+ואולם, על ידי סידור מחדש של הווקטור לפי עמודות — $\bigl(y_{11}, y_{21}, y_{12}, y_{22}\bigr)^T$ (שקול לשיחלוף המערך הדו-ממדי בזיכרון) — הופכות $A_z$ ו-$B_z$ ל\textbf{זהות לחלוטין} למבנה התלת-אלכסוני הבלוקי של $A_x$ ו-$B_x$! איור~\ref{fig:adi_splitting} ממחיש את הקשר בין הגאומטריה של הסריג לבין תבנית הדלילות של המטריצות.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.84, >=Stealth]
+  % ---- Panel (a): 2x2 Grid Couplings ----
+  \begin{scope}[xshift=0cm, yshift=0.35cm]
+    \node[font=\small\bfseries, navy] at (1.35, 3.15) {\texthebrew{(a) צימודי סריג $2\times 2$}};
+    % Axes
+    \draw[->, slate, line width=0.7pt] (-0.2, 0.2) -- (2.9, 0.2) node[right, font=\footnotesize, black] {$x$};
+    \draw[->, slate, line width=0.7pt] (0.0, 0.0) -- (0.0, 2.55) node[above, font=\footnotesize, black] {$z$};
+    % x-bonds (navy)
+    \draw[navy, line width=1.6pt] (0.7, 0.85) -- (2.1, 0.85);
+    \draw[navy, line width=1.6pt] (0.7, 2.05) -- (2.1, 2.05);
+    % z-bonds (ochre)
+    \draw[ochre, line width=1.6pt, dashed] (0.7, 0.85) -- (0.7, 2.05);
+    \draw[ochre, line width=1.6pt, dashed] (2.1, 0.85) -- (2.1, 2.05);
+    % Nodes
+    \foreach \px/\py/\lbl/\pos in {0.7/0.85/{(1,1)}/below, 2.1/0.85/{(1,2)}/below, 0.7/2.05/{(2,1)}/above, 2.1/2.05/{(2,2)}/above} {
+      \fill[white] (\px,\py) circle (4.5pt);
+      \draw[navy, line width=1.1pt] (\px,\py) circle (4.5pt);
+      \fill[navy] (\px,\py) circle (1.8pt);
+      \node[\pos=4pt, font=\scriptsize] at (\px,\py) {$\lbl$};
+    }
+    % Legend under grid
+    \draw[navy, line width=1.5pt] (0.05, -0.35) -- (0.6, -0.35);
+    \node[right, font=\scriptsize, navy] at (0.65, -0.35) {\texthebrew{דיפוזיה ב-$x$ ($A_x,B_x$)}};
+    \draw[ochre, line width=1.5pt, dashed] (0.05, -0.78) -- (0.6, -0.78);
+    \node[right, font=\scriptsize, ochre] at (0.65, -0.78) {\texthebrew{דיפוזיה ב-$z$ ($A_z,B_z$)}};
+  \end{scope}
+
+  % Panel (b): Full 2D matrix A (non-tridiagonal)
+  \begin{scope}[xshift=4.55cm, yshift=0.55cm]
+    \node[font=\footnotesize\bfseries, burgundy] at (1.1, 2.85) {\texthebrew{(b) מטריצה מלאה $A$}};
+    \draw[slate!50, step=0.55cm] (0,0) grid (2.2,2.2);
+    \draw[black, line width=0.8pt] (0,0) rectangle (2.2,2.2);
+    \foreach \i in {0,1,2,3} {
+      \fill[navy!80] (0.55*\i+0.07, 2.2-0.55*\i-0.48) rectangle ++(0.41,0.41);
+    }
+    \foreach \r/\c in {0/1, 1/0, 2/3, 3/2} {
+      \fill[navy!35] (0.55*\c+0.07, 2.2-0.55*\r-0.48) rectangle ++(0.41,0.41);
+    }
+    \foreach \r/\c in {0/2, 1/3, 2/0, 3/1} {
+      \fill[burgundy!75] (0.55*\c+0.07, 2.2-0.55*\r-0.48) rectangle ++(0.41,0.41);
+    }
+    \node[font=\scriptsize, burgundy, align=center] at (1.1, -0.52) {\texthebrew{לא תלת-אלכסונית}\\\texthebrew{(כניסות $\pm N_x$)}};
+  \end{scope}
+
+  % Arrow from (b) to (c)
+  \draw[->, slate, line width=1.1pt] (7.10, 1.65) -- (8.05, 1.65);
+  \node[above, font=\scriptsize, slate] at (7.57, 1.72) {\texthebrew{פיצול}};
+
+  % Panel (c): Split A_x (row order)
+  \begin{scope}[xshift=8.45cm, yshift=0.55cm]
+    \node[font=\footnotesize\bfseries, navy] at (1.1, 2.85) {\texthebrew{(c) שלב $A_x$ (שורות)}};
+    \draw[slate!50, step=0.55cm] (0,0) grid (2.2,2.2);
+    \draw[black, line width=0.8pt] (0,0) rectangle (2.2,2.2);
+    \foreach \i in {0,1,2,3} {
+      \fill[navy!80] (0.55*\i+0.07, 2.2-0.55*\i-0.48) rectangle ++(0.41,0.41);
+    }
+    \foreach \r/\c in {0/1, 1/0, 2/3, 3/2} {
+      \fill[navy!35] (0.55*\c+0.07, 2.2-0.55*\r-0.48) rectangle ++(0.41,0.41);
+    }
+    \node[font=\scriptsize, navy, align=center] at (1.1, -0.52) {\texthebrew{בלוקים תלת-אלכסוניים}\\\texthebrew{$(11,12,21,22)$}};
+  \end{scope}
+
+  % Composition arrow
+  \node[font=\normalsize\bfseries, slate] at (11.35, 1.65) {$\longrightarrow$};
+
+  % Panel (d): Split A_z (column order -> tridiagonal!)
+  \begin{scope}[xshift=12.05cm, yshift=0.55cm]
+    \node[font=\footnotesize\bfseries, ochre] at (1.1, 2.85) {\texthebrew{(d) שלב $A_z$ (עמודות)}};
+    \draw[slate!50, step=0.55cm] (0,0) grid (2.2,2.2);
+    \draw[black, line width=0.8pt] (0,0) rectangle (2.2,2.2);
+    \foreach \i in {0,1,2,3} {
+      \fill[ochre!85] (0.55*\i+0.07, 2.2-0.55*\i-0.48) rectangle ++(0.41,0.41);
+    }
+    \foreach \r/\c in {0/1, 1/0, 2/3, 3/2} {
+      \fill[ochre!40] (0.55*\c+0.07, 2.2-0.55*\r-0.48) rectangle ++(0.41,0.41);
+    }
+    \node[font=\scriptsize, ochre, align=center] at (1.1, -0.52) {\texthebrew{תלת-אלכסונית בשיחלוף}\\\texthebrew{$(11,21,12,22)$}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מבנה הדלילות והשחזור התלת-אלכסוני בפיצול אופרטורים בסריג $2\times 2$. \textenglish{(a)} קשרי הדיפוזיה האופקיים (כחול) והאנכיים (כתום מקווקו) בין ארבעת האתרים. \textenglish{(b)} במטריצת \textenglish{Crank--Nicolson} הדו-ממדית המלאה $A$, קשרי כיוון $z$ (אדום) מופיעים מחוץ לתלת-אלכסון. \textenglish{(c)}--\textenglish{(d)} פיצול האופרטורים מפריד את הצעד לשתי מטריצות בלוקיות תלת-אלכסוניות: $A_x$ בסדר שורות (כחול) ו-$A_z$ בסדר עמודות (כתום).}
+\label{fig:adi_splitting}
+\end{figure}
+
+\begin{rulebox}[breakable=false]{סיכום מתודולוגי לפתרון נומרי של מד"ח תלויות בזמן}
+\begin{enumerate}
+  \item \textbf{בדיקת יציבות מראש:} בכל מד"ח ליניארית יש לבצע אנליזת פון נוימן ($|G(k)|^2 \le 1$) או בדיקת \textenglish{CFL} לפני הרצת הקוד, כדי למנוע התבדרות הנובעת מדיפוזיה שלילית או מחריגה מקונוס התלות.
+  \item \textbf{התאמת הסכמה לאופי המשוואה:} למשוואות היפרבוליות (גלים/הסעה) נדרשות סכמות מותאמות כיוון (\textenglish{Upwind}), \textenglish{Lax--Friedrichs} או \textenglish{Lax--Wendroff} תחת $|r|\le 1$; למשוואות פרבוליות (דיפוזיה) ולמשוואת שרדינגר עדיפה \textenglish{Crank--Nicolson} בזכות יציבות בלתי-מותנית, דיוק $O((\Delta t)^2)$ ושימור אוניטריות מדויק.
+  \item \textbf{הרחבה לממדים גבוהים ולמשוואות משולבות:} שימוש ב-\textenglish{Operator Splitting / ADI} מפרק את ההתפתחות לתת-צעדים חד-ממדיים, משמר היפוך תלת-אלכסוני מהיר ב-$O(N)$ ומאפשר לשלב איברי דיפוזיה והסעה באותה סימולציה.
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

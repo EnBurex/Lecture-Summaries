@@ -1,0 +1,779 @@
+[00:00:00]
+[Lecturer]: Okay, let's switch to English. We're thinking about some correlation function, and we want to calculate this correlation function in the presence of the interacting theory. Okay? So to do that, we've seen techniques to expand that into some sort of power series, and then we can take into account all sorts of terms. The general idea is that there are terms that it's very easy to compute, like exactly like the ones we've discussed, and there are terms that are very difficult.
+
+[00:00:40]
+[Lecturer]: And as often happens in physics, you find that there are certain limits in which those that you can easily compute become exact. That's typically, you know, a combination of like weak disorder, weak correlations, semiclassical limits, stuff like that. And it's not surprising, because you can see that if you do these approximations, you still have like quasiparticles. So effectively, what happens to your theory is that it remains Gaussian. Okay, you remain with a Gaussian theory.
+
+[00:01:25]
+[Lecturer]: Yeah. But this is not always the case. Definitely not always. Yeah, in particular, you know, in this specific problem, the kind of diagrams that we neglect are these diagrams. Now, what is happening here is that you can think about it as if a particle is scattering off one impurity. So the whole—because we're averaging over disorder, averaging over the locations of disorder, we're basically not allowing...
+
+[00:02:15]
+[silence]
+
+[00:02:55]
+[Lecturer]: Yeah, it's kind of like we're seeking processes in which you scatter to some momentum and then scatter back, which is... Yeah, what would be the intuition? Okay, in certain cases—and I don't remember—there are some intuitive arguments to show, which I can't recollect right now, but maybe we can talk about it later, that actually this kind of diagram is small in $1 / (k_F l)$. Okay, compared to, for example, other higher-order diagrams like this or this.
+
+[00:03:40]
+[Student]: $l$, what's $l$?
+[Lecturer]: What?
+[Student]: The mean free path?
+[Lecturer]: The mean free path.
+[Student]: And the what?
+[Lecturer]: The mean free path, which is connected to the number of... So $v_F \tau$ is equal to $l$.
+[Student]: Mhm. Okay.
+
+[00:04:00]
+[Lecturer]: So, and typically the idea is that this process, it creates some... like, basically, the electron scatters here, and then when it scatters back, it meets basically the exact same factor. And you assume that if in between it doesn't decohere, then it works. But this is some interference effect. So when phases matter—when the impurities are, for example, very close to each other, or the scattering is very strong—then you get this, and it becomes important.
+
+[00:04:50]
+[Lecturer]: But definitely, definitely we didn't take into account everything. Okay, so let's recall what we're doing. So we're talking about...
+
+[00:05:10]
+[silence]
+
+[00:05:30]
+[Lecturer]: And what we discussed is we first started from real-space RG. Real-space RG. And the reason we did that is because it gives us intuition; it's much more intuitive, the real-space RG. So I had a drawing that, you know, if you have a system that's divided into some sort of grid, okay, then effectively what we're thinking about is some sort of coarse-graining. For example, we can take each four of these, and we go into a much coarser grid.
+
+[00:06:15]
+[Lecturer]: This typical scale is $\Delta x$, and this typical scale is $\Delta x'$, and $\Delta x' / \Delta x$ is what we call $b$. And then we basically repeat this again and again and again until something stops: either a coupling constant diverges, or we reach system size, or whatever. And in that way, we can infer something about the theory—the relevant theory at low energy and long wavelengths.
+
+[00:06:55]
+[Lecturer]: In particular, for the Ising model at $h \ll J$, we found that $\frac{dh}{dl} = h \left(\frac{h}{J} - 1\right)$, and $\frac{dJ}{dl} = 0$. That's what we found. And the nice thing about this is that this, although we're doing it far away from one side, it indicates the transition, the existence of a transition at $h / J = 1$.
+
+[00:07:45]
+[Lecturer]: So that was one thing we did. Then we moved to Wilsonian RG. So the idea in Wilsonian RG is saying, you know, if we're coarse-graining in real space, it's kind of like losing high frequency—or yeah, high wave numbers—in our theory, because these are responsible for these fine details. So saying, basically, you know, if we're imagining, for example, a theory with some momenta $k_1$ and $k_2$, then the first and most important thing to define an RG is to have a cutoff.
+
+[00:08:35]
+[Lecturer]: Okay, this is something, for example, in high energy they have a problem with, because they're talking about, you know, elementary particles—there are no cutoffs. It's everything. But in condensed matter and statistical mechanics, there's a very natural cutoff, which, for example, could be the inter—you know, if we're talking about a spin system or a lattice or whatever—like the inter-site distance. Set this cutoff. This guy is some $\Lambda$.
+
+[00:09:10]
+[Lecturer]: And then the idea would be to, you know, define a shell where this is $\Lambda / b$, and this $b$ is associated in the same way with this $b$ over here. And then what we want to do is we want to do basically two steps. The first step is to integrate out this shell, and then stretch the momentum, make a transformation to go back to the original theory. So we basically want, you know, $S[J]$ to have the same structure as some $S'[J']$. So the only thing that changes is the couplings. And if we're able to do that, we have a constructive way or logical way of defining this as a transformation.
+
+[00:10:05]
+[Lecturer]: And Joseph was commenting about the relation between this and continuous, you know, Lie groups as a continuous transformation between theories. I don't—because I'm not an expert on anything, I can't really comment on that, but I know that these kind of definitions exist. From what I recall, there are issues with that. Like it's not exactly a group in the full sense of the word, and there are some—mathematicians are discussing this. But we're physicists, so we don't really care.
+
+[00:10:50]
+[Lecturer]: So the way you do this kind of thing is that you define $\phi(k)$ as what we called $\phi_{\mathrm{slow}}(k)$ and $\phi_{\mathrm{fast}}(k)$, and $\phi_{\mathrm{fast}}(k)$ is where $k$ is actually bigger than this $\Lambda / b$ and smaller than $\Lambda$, and this is where $k$ is smaller than $\Lambda / b$. Okay? And then we saw that, for example, if we look at $S_0$, which is $\frac{1}{2} \int \frac{d^d k}{(2\pi)^d} \phi(k) (k^2 + r) \phi(-k)$, then—and here we assume that $k < \Lambda$—then we can actually divide this into two terms.
+
+[00:11:45]
+[Lecturer]: One is the fast part, where $k$ is in between this $\Lambda / b$ and $\Lambda$, and this is what we call fast. And then we have the same thing for the slow, so let me call it just $S_{0,\mathrm{slow}}$. This would be $S_{0,\mathrm{fast}}$, for example. And then the idea will be to integrate out the fast modes. So if we have just a quadratic theory, for example, we integrate out the fast modes, it has no effect, and the only thing that really has an effect on this part is the stretching, the stretching stage. The way we stretch...
+
+[00:12:40]
+[silence]
+
+[00:13:05]
+[Lecturer]: The way we stretch. So the stretching part... Stretching part is to define $k' = b k$, make a change of variables, and then basically $S_{0,\mathrm{slow}}$ becomes $\frac{1}{2}$ an integral where this $k'$ is smaller than $\Lambda$, so it's like the same cutoff, we're maintaining the same cutoff, $\frac{d^d k'}{(2\pi)^d}$, but then we get from this guy, we get a factor of $1 / b^d$. And then we have inside here, we have $k'^2 / b^2 + r$, this is $\phi(k')$ and this is $\phi(-k')$.
+
+[00:14:20]
+[Lecturer]: And now what we want to do is, okay, here there is a question: what do we define as a fixed point of our theory? And the idea is that typically what we want to consider—first of all, it's completely our choice. We can decide. But the most convenient one is to define this as our fixed point. And the way we do that is we define a transformation for these $\phi$'s. So we define $\phi(k') \cdot \left(\frac{1}{b}\right)^{d+2}$, okay, as equal to $\phi'(k')$. This defines a transformation for how the fields transform. Okay?
+
+[00:15:20]
+[Student]: Shouldn't it be $(d+2)/2$?
+[Lecturer]: Ah, yes, yes, sorry, sorry. So it's $(1/b)^{\frac{1}{2}(d+2)}$, is that true? No...
+[Student]: [speaks in Hebrew: "Just like what you wrote before, only with a square root, so it comes out twice."]
+[Lecturer]: Yeah, that's—that's what we have.
+
+[00:15:55]
+[Lecturer]: No, that doesn't look right.
+[Student]: [speaks in Hebrew: "No, maybe..."]
+[Lecturer]: Sorry, so what we want—okay, let's denote this by $\Delta$ for a moment, okay? So what we want—so from this we get that $\phi(k') = b^\Delta \phi'(k')$. So we want $\phi'(k')^2$—sorry, $\phi(k)^2$—to be equal to $b^{2\Delta} \phi'(k')^2$, and we want $b^{2\Delta} \cdot \left(\frac{1}{b}\right)^{d+2} = 1$. So from here we get that $\Delta = \frac{d+2}{2}$. Right?
+[Student]: Right.
+
+[00:17:05]
+[Lecturer]: Okay. Now, this is actually a Gaussian fixed point. But for a general fixed point, we would have that $\Delta = \frac{d+2}{2} + \eta$. Okay? That can happen. Okay? This is called anomalous dimension. Okay? This happens—sorry, $\eta / 2$. This is called an anomalous dimension, and it happens... In a Gaussian theory, we have $\eta = 0$. Okay?
+[Student]: We're choosing to put the stiffness as the fixed point, right? This is the choice.
+[Lecturer]: Yes, yes, yeah. We're choosing—yeah, this is the common situation.
+[Student]: Right, yeah, yeah. Okay, sure.
+
+[00:18:15]
+[Lecturer]: Then what we find from this, okay, is that $r'$ after the transformation is equal to $\frac{1}{b^d} \cdot b^{d+2} \cdot r$, right? So this is $b^2 \cdot r$. And if we assume that $b = e^{dl}$, where $dl$ is something small, then we get our first RG equation, Wilsonian RG equation, which is this thing: $\frac{dr}{dl} = 2r$. Okay? And this just reflects the fact that if $r$ is positive, then it flows to $+\infty$; if $r$ is negative, it flows to $-\infty$.
+
+[00:19:15]
+[Lecturer]: Okay? And in fact, a nice way of thinking about this equation is that we're thinking of $r$ as a perturbation around our fixed point, this fixed point. So basically what we find is that $r(l) = r(0) e^{2l}$. Okay, that's what we found. So it basically just grows and grows and grows. Right? Where did I write this? Never mind.
+
+[00:20:05]
+[Lecturer]: What this means—what does it mean? It means that there is a certain point where this thing becomes order one. Once it becomes order one, it's no longer justified—or, you know, what we really mean is it becomes the order of the cutoff. I can describe this in a moment, but just let's assume, okay, that $r$ of some certain scale—let me call it $l^*$, okay, or $l_r$, let's call it $l_r$—is order one. Well, that means that $r(0) e^{2 l_r} = 1$, okay? And from this we can infer that $l_r$...
+
+[00:21:15]
+[Lecturer]: Wait, what did I want to say? Sorry, no, this is—sorry, no, no. Okay, let me explain this again. So if we solve this equation, we get again that $r(l) = r(0) e^{2l}$, which is basically like $r(0) \cdot b^2$. Okay, now let's assume that this guy is of order one. And now remember, what is this $b$? $b$ is the size, okay, of these coarse-grained regions. Okay? So we're kind of growing...
+
+[00:24:10]
+[Lecturer]: It's tricky because here when I said $b$ it was an infinitesimal. I can think of $b$ as being some infinitesimal $e^{dl}$, and then I can take $b$ to, like, $N$ would be the number of steps I make, and that would be like $e^{N \, dl}$, which would be $e^l$, like the scale that I've reached. So maybe we can just call this, I don't know, capital $B$. Okay? So this would be like this capital $B$. That's what we really mean. Okay, so it gives us the ratio between the large scale and the small scale.
+
+[00:24:50]
+[Lecturer]: So what we find is that this $B$ at which the divergence occurs goes like $1/r_0^{1/2}$. Okay? And this guy is basically like the large scale divided by the microscopic scale. That's what it is. Okay? So we get that our correlation length, let me be allowed to use that word, scales like $a$ times one over the distance from the quantum critical point to the $1/2$. Okay? So this is another critical exponent known as $\nu$. Okay? It means that the correlation length of the system, which tells us about, you know, the typical size over which, you know, you see kind of the critical behavior. It means that when you're smaller than this size, the system looks critical and it's still controlled by your fixed point. But once you reach this thing, one of the couplings diverges and stops the flow.
+
+[00:25:55]
+[Lecturer]: This coupling is important because it's the one that controls the phase transition. For example, you could think of $r$ as a tuning parameter of an Ising theory. We'll get to that in a moment. So, and this is exactly the kind of exponent you expect to get from Ginzburg-Landau theory. This is like, if you like, people like to call this mean-field theory. So this is the mean-field theory exponent or the Ginzburg-Landau exponent. It tells you that the Gaussian theory, as long as you're controlled by the Gaussian theory, you get these kinds of very simple exponents that you could get from a Ginzburg-Landau analysis.
+
+[00:26:40]
+[Lecturer]: Now, the next step is... [silence] Okay, the next step is to take into account interactions. Let's see if I have anything else. [silence] Okay, what is this setup? Overrated.
+
+[00:27:15]
+[Lecturer]: So again, what we're doing, okay, is you'll see later how this is related, but basically we're coarse-graining and coarse-graining and coarse-graining. Okay? And as long as this $r$ that is flowing now, as long as it is a small parameter, like a perturbation, we can still argue that what we have here is a system that's controlled by the critical theory. So it looks critical. Okay? But then there is a certain regime where you become so large that you suddenly begin to see that you're not controlled by this critical theory, that there is a mass, there's a gap. A good way, okay, let me try and give you... what would be a good intuitive picture?
+
+[00:28:10]
+[Lecturer]: [silence] Let's think of... let me see if I have a good explanation using thermal fluctuations. So if you have thermal fluctuations... [silence] Yeah, okay. I think the best way to think about it is this: if you look at this Green's function, this Green's function... you see, this Green's function, if you only consider this part, it leads to algebraic correlations. For example, in three dimensions it decays like $1/r^2$. We also saw that. In fact, we concluded last time
+
+[00:29:00]
+[Lecturer]: that $G(x)$, okay, $G(x)$ which is $\langle \phi(x) \phi(0) \rangle$, is some correlation. Using this transformation, it's basically like $b^{-(d-2)} G'(x')$. So, and the reason for this is because this guy, okay, is the Fourier transform $\int \frac{d^d k}{(2\pi)^d} \frac{1}{k^2} e^{ikx}$. Okay? So the fact that this thing goes like $k^2$ makes it, gives it the structure that it is up to a rescaling, it looks the same.
+
+[00:29:45]
+[Student]: Shouldn't it be $k^2 + r$?
+[Lecturer]: What?
+[Student]: Shouldn't it be $k^2 + r$ in the denominator?
+[Lecturer]: No, no, no, okay, that's exactly the point. So the question: if $r$ is small...
+[Student]: Okay.
+[Lecturer]: Okay? Then there is only a very large scale where this $r$ becomes important.
+[Student]: Okay.
+[Lecturer]: Right? Because only at very small $k$ it becomes important. So if most of the $k$'s of your theory, like the cutoff is much, much larger, okay, then when you look at these small scales, okay, it's controlled by this kind of behavior. You need to go to a very large size to feel the influence of $r$. Okay? That's actually, that's exactly what this RG is telling you. Like, these are two different viewpoints on the exact same thing.
+
+[00:30:35]
+[Lecturer]: So you can look at the Fourier transform, okay, and in the Fourier transform language, like you said, eventually... so, you know, what happens is that because you have this $r$, then at long distances it will decay exponentially instead of algebraically. And the fact that it decays exponentially means that you have some typical length scale in the system. And that length scale is what I call $\xi$. This is this correlation length. So, it means that if $r = 0$, then your theory actually is... the correlations tell you something about, you know, how configurations of the field would look like. And the point is that they're fractal. They're like scale-invariant. Because at any scale, they look exactly the same up to some, you know, factor which you can absorb. So there is no, you know, there is no typical scale that you can assign, length scale that you can assign for this Green's function.
+
+[00:31:40]
+[Lecturer]: Okay, so that's basically the point. And this $\xi$ here is exactly the length scale where this breaks down.
+[Student]: Okay.
+[Lecturer]: And yeah, and this appears in any, like, I don't know if you've studied the Ising model or whatever and discussed correlations, probably studied in statistical mechanics something. You never talked about critical exponents?
+[Student]: No, we talked about it.
+[Lecturer]: But you don't remember.
+[Student]: It was a few years ago.
+[Lecturer]: Yeah.
+[Student]: So near criticality, any small fluctuation will impact the system as a whole, right? That's what this means?
+[Lecturer]: Well, you know, the fact that the correlations decay algebraically means that it also means that a perturbation has an effect that decays algebraically into the system. Yeah. That's also true.
+[Student]: And $a$ is like the distance between the atoms?
+[Lecturer]: Yeah, yeah, that's the initial scale. So the point, this thing tells you that at each step of coarse-graining, we're increasing the length scale. We're starting from the microscopic scale, and then doing another one, another one, another one, another one. And then the meaning of solving this RG equation like this would be, you know, performing all the coarse-graining from the small scale all the way up to this $\xi$ scale where, you know, criticality breaks down.
+
+[00:33:05]
+[Student]: Okay. And why is it when $r$ is equal to 1, like?
+[Lecturer]: Because, okay, because from the viewpoint of RG, it's just like saying that, you know, your RG is no longer valid because your coupling constant is not a perturbation anymore.
+[Student]: Okay.
+[Lecturer]: Okay, but there is another way to view this. You could imagine, let's really look at our dispersion. So, you know, if I draw the dispersion as a function of $k$, and let's assume that initially $r$ is very small, it's like here. And then our cutoff is like, you know, this is $-\Lambda$ and this is $\Lambda$. Then our theory is kind of linear and it curves down here. Okay?
+[Student]: Okay.
+[Lecturer]: Now let's imagine that I have a small, here this is $\Lambda/b$ and $-\Lambda/b$, and I integrate over this window. Okay? And now I want to restretch. Okay? So I'm left, after I integrate it out, I'm left with this dispersion, but I want to stretch it.
+
+[00:34:15]
+[Lecturer]: So when I do that stretching, you can imagine that it's like stretching this to here, stretching that to there. So we'll have something like this. And as we stretch more and more and more, eventually this guy will start to increase, sorry, not start to increase, but increase until it reaches, you know, this cutoff. So for us, in our case, you know, there is no difference between dispersion and, like, we put all of the dimensions together, but yeah. But this is the kind of physics. And then you stop when this $r$ reaches the magnitude of the cutoff. And that's exactly what we described here.
+
+[00:35:05]
+[Student]: I can ask some more questions, but I'm...
+[Lecturer]: You can ask, you can ask.
+[Student]: Yeah, it's fine.
+[Lecturer]: Yeah.
+[Student]: But like how $r$, I understood that when $r$ is equal to 1, so if you do a perturbation series in $r$, then obviously it's not valid anymore, I guess. But I'm not sure how it's connected to, like, this point in the middle when $k$ is equal to zero, this is the height of it is $r$, right?
+[Lecturer]: Yes.
+[Student]: But so $r$ goes to 1, not to...
+[Lecturer]: Oh, good! So that depends on how you write your units.
+[Student]: Okay.
+[Lecturer]: So this equation is invariant under rescaling of $r$. But when we say that $r$ reaches order 1, okay, that's just a statement. Typically what we do is we rescale our... you're right, you're right, I didn't explain that properly. Typically we rescale our couplings such that they are dimensionless. And when they're dimensionless, you stop when they're order 1. When they're not dimensionless, and here $r$ does have dimensions, then you need to state what you mean. So actually, we shouldn't have written here 1. Where is the... ah, here. What we should have written here is $\Lambda^2$. And this $\Lambda^2$ is exactly $1/a^2$. So that's where this $a$ comes from.
+[Student]: Yes.
+[Lecturer]: Okay?
+[Student]: Okay.
+
+[00:36:40]
+[Lecturer]: And that makes sense, because once it reaches this limit, then this... but again, you have to understand that when you're doing RG, it's all kind of very back-of-the-envelope-ish, where you're not—this is not an exact calculation. This is kind of a scaling argument, like how does this length scale scale with the distance from the quantum critical point? And if you look at this thing, it's completely trivial, because you see that this guy, you know, if this has units of whatever units it has, this has to have some units of length, and they scale with length like the square root, because this is squared. It's completely trivial; it's a property of a Gaussian theory. Okay? And as long as the theory is indeed controlled by the Gaussian fixed point, you're going to have these kinds of critical exponents. Like this $\eta$ here is going to be 0, this $\nu$ is going to be $1/2$. There are other exponents like $\beta$, which you might also know, is also $1/2$; that's how the order parameter goes to zero, and so on and so forth. All the Greek letters you want.
+[Student]: Yeah.
+[Lecturer]: Critical exponents.
+
+[00:38:00]
+[Lecturer]: Okay, so now let's take into account interactions, as we...
+[Student]: Yeah, we did the calculation.
+[Lecturer]: What?
+[Student]: We did this calculation.
+[Lecturer]: Yeah, we did it last time. So the idea—yeah, this is all just a reminder. Maybe I'm wasting too much time. I won't be able to get to fermions. So now we take into account $S_4$, which is $\frac{u}{4} \int d^d r \, \phi^4$, which is equal to $\frac{u}{4} \int \phi_1 \phi_2 \phi_3 \phi_4 \, \delta^{(d)}(\sum k)$. Okay? And then we saw that naturally this guy divides into $S_{4,SS} + S_{4,SF} + S_{4,FF}$. And then our claim was that what we want to do is integrate out these fast modes, and we wrote, and therefore after integrating out the fast modes,
+
+[00:39:20]
+[Lecturer]: we get that $S'_S$ becomes $S_{0,S}$—okay, I haven't stretched yet, okay? I didn't stretch yet, I'll stretch in a moment—plus $S_{\mathrm{int}, SS} - \ln \langle e^{-S_{I,SF}} \rangle_0$. And this is averaged using the Gaussian fast theory. Now because it's Gaussian, we said that the expectation value $\langle e^{-S_{I,SF}} \rangle$ is equal to $e^C$, where this $C$ is equal to $-\langle S_{I,SF} \rangle + \frac{1}{2} \left( \langle S_{I,SF}^2 \rangle - \langle S_{I,SF} \rangle^2 \right) + \text{other terms}$. And we're only going to focus on the first two terms now.
+
+[00:40:25]
+[Lecturer]: So, for example, we saw the first term is basically this is one order of the interaction, so the only way we can contract it is if this is fast and these guys are slow. And then this guy becomes $3 \cdot \frac{S_{d-1}}{(2\pi)^d} \int_{\Lambda/b}^{\Lambda} dq \, \frac{q^{d-1}}{q^2 + r}$, where $S_{d-1}$ is the area of the sphere in $d$ dimensions. And we saw that if $b$, you know, I remind you that $b = e^{dl}$ is very, very small, then this becomes $3 \cdot \frac{S_{d-1}}{(2\pi)^d} \frac{\Lambda^d}{\Lambda^2 + r} dl$. So that's one thing we did.
+
+[00:41:25]
+[Lecturer]: And then this guy, let me call it $\Delta S_{\mathrm{eff}, I}^{(2)}$, so this $\Delta S_{\mathrm{eff}, I}^{(2)}$ was basically equivalent to this diagram. Now why only this diagram? Again, this is fast because we're integrating over it, this is fast, but the outgoing legs are slow. And why do we have only this diagram and, for example, not this squared?
+[Student]: Because of the squared term.
+[Lecturer]: Exactly, because of this. So this guy is exactly just this guy squared, but then this guy we can contract in different ways as we've learned when we studied Feynman diagrams, but the one where we contract them internally cancels out with this. So we're only left—so this cumulant structure basically tells us that the only corrections that come in are these fully connected diagrams.
+
+[00:48:20]
+[Student]: So this is how RG works with disconnected diagrams, like deals with disconnected diagrams? Like in general in perturbation theory we have vacuum fluctuations and the partition function annihilates those, and here is this...
+
+[Lecturer]: Right. Yes.
+
+[Student]: ...the one that...
+
+[Lecturer]: Right.
+
+[Student]: ...like this mechanism.
+
+[Lecturer]: Mhm. Somehow magically they always disappear. But you do have to... Like there are two different things. There are vacuum fluctuations, which is one thing. That's basically, you know, contracting completely internally. That's not what we're talking about here. Here it's still connecting, but we can... you know, we can just choose the fast modes in such a way that we get a contraction like this.
+
+[Student]: Okay.
+
+[Lecturer]: And that cancels out.
+
+[00:49:20]
+[Lecturer]: And this thing we saw is equal to:
+$$9 \frac{S_{d-1}}{(2\pi)^d} \frac{\Lambda^d}{(\Lambda^2 + r)^2} u^2 dl$$
+Now the point is that you see that these contributions, they come with opposite signs. And that's important, because this minus sign means that when I add this guy here, it actually adds up positively to this $S$ term. But this guy comes with a plus sign, with a minus sign actually adds up with a negative sign. Okay?
+
+[Student]: By the way, there's something interesting about when you calculate this correlation function is that you had a diagram that had two inserted particles and two outgoing, but you also had a diagram with one and one, right?
+
+[Lecturer]: Okay.
+
+[Student]: So...
+
+[Lecturer]: This? You mean this one and this one?
+
+[Student]: Yeah, it feels like they contribute to the same correlation.
+
+[Lecturer]: Why do you say that they contribute to the same correlation?
+
+[00:50:20]
+[Student]: I think the second one you said it's this without... with the first one twice.
+
+[Lecturer]: So this term here, if you write it down... Okay, sorry, if you write this term down. Okay? I kind of skipped a lot of stuff because we already did it when we studied RG. But this guy is actually writing the interaction term twice, this term, and then deciding how to contract it within a Gaussian theory. Okay, it's kind of like the story with perturbation theory. This is taken with the zero. So when we do that, all I'm saying is that, you know, how you decide to take the... you know, it's a Wick theorem.
+
+[Student]: Yeah.
+
+[Lecturer]: So, you know, you don't... So if I write $\phi_1 \phi_2 \phi_3 \phi_4$, $\phi_5 \phi_6 \phi_7 \phi_8$, okay? And this is like coming from one vertex, this is coming from the other vertex. Then I don't have to connect them like this. Right? I can also connect them internally. You know, say I chose that 3 and 4 and 5 and 6 are fast.
+
+[00:51:25]
+[Lecturer]: Then you also have the combinatorics of choosing, you know, how to choose them, and this leads to this factor of 9. But I'm not getting into that. But let's say I chose that this is slow and this is fast, in such a way that I'm contracting over these things. Then I actually have... I can also contract them in this way. It's allowed. But if you do that, you'll find that it's exactly like this term just squared. And that's exactly what's written here.
+
+[Student]: Yeah.
+
+[Lecturer]: So they cancel.
+
+[Student]: Okay.
+
+[00:52:20]
+[pause]
+
+[00:53:10]
+[Lecturer]: So now we can write RG equations, which I think is where we ended the last class, right? So we have $\frac{dr}{dl} = 2r$... Let me write... Okay, for now let me write it like this, later on I'll correct it:
+$$3 \frac{S_{d-1}}{(2\pi)^d} \frac{\Lambda^d}{\Lambda^2 + r}$$
+and...
+
+[00:54:00]
+[Lecturer]: ...this is $u$. And $\frac{du}{dl} = (4 - d) u$... Oh, this I forgot to mention, but okay, let me just quickly remind you also this. So when we rescale these guys, okay, then this guy gives us a factor of $b^d$. These guys give me $b^{\frac{d+2}{2}}$ to the 4. And then these guys give me $\frac{1}{b^{4d}}$. Okay? So if we sum all of these up, you find that the whole thing together, okay, this whole thing goes like $b^{d-4}$, right?
+
+[Student]: Right.
+
+[Lecturer]: Okay? So this is this $4 - d$ that you see here. Okay? So that's... this is what we call the tree-level scaling.
+
+[00:55:00]
+[Lecturer]: And then the next term is now negative because of this issue of the signs I just told you. We have:
+$$- 9 \frac{S_{d-1}}{(2\pi)^d} \frac{\Lambda^d}{(\Lambda^2 + r)^2} u^2$$
+And now let's see what these RG equations really give us around the Gaussian fixed point. So first of all, we find that the Gaussian fixed point is still a fixed point. So we can make an expansion—I did it last time, but let's not waste too much time on it. Using that expansion, we can basically find that if $d > 4$, then we have our separatrix here. Okay? And the flow around this separatrix is basically like that.
+
+[00:56:05]
+[Lecturer]: Okay? What it means is that if you—and this is $u$, and this is $r$—what it means is that if you start anywhere above the separatrix, you flow to positive $r$, which is one phase. Okay? And if you're below the separatrix, you flow to negative $r$, which is the other phase. Why do I say that? Because remember that we have a connection to a Ginzburg-Landau theory, right? We can write a Ginzburg-Landau theory, which is something like, you know, $\frac{r}{2} \phi^2 + \frac{u}{4} \phi^4$. So, you know, we have some average $\phi$ within Ginzburg-Landau theory, or maybe we can write $\phi_{\min} = \sqrt{-r/u}$. So that implies that, you know, if $r$ goes to negative values, you have... like this is ordered, ordered, and this is like disordered.
+
+[00:57:10]
+[Lecturer]: Okay? And this... so this gives us, you know, you start, you place yourself where you have your microscopic values, and then they flow away, and, you know, if they flow to positive $r$, you know you're going to the disordered state, and if not, to the other one.
+
+[Student]: What do you mean by disordered and ordered?
+
+[Lecturer]: So this is this connection to the Ginzburg-Landau theory. I'll get to that later on more, but the $\phi^4$ field theory is essentially, you know, for real fields, it's basically the Ising transition. Okay? Because you have like two minima, and they're equivalent.
+
+[Student]: And it seems like when you flow up, you don't have a minimum, right? Because this is the imaginary...
+
+[Lecturer]: Yes, yes, exactly, exactly. So when $r$ is positive, it's like the disordered phase, where $\phi_{\min}$ doesn't have a...
+
+[Student]: Is zero.
+
+[Lecturer]: Is zero.
+
+[00:58:05]
+[Student]: And how is it connected to order? Order of what?
+
+[Lecturer]: So I don't know what this describes, it's a generic thing, but let's assume it's like Ising model, so it's like spins.
+
+[Student]: Okay.
+
+[Lecturer]: So it means that the average spin is zero.
+
+[Student]: Okay, so disordered.
+
+[Lecturer]: Okay. And here we have something else. Here it looks kind of like... Sorry, not like that. Okay? So it basically looks like this. This is $u$, this is $r$. And this is for $d < 4$.
+
+[00:59:05]
+[Lecturer]: So what we find is that when... So here we have a description that we can very easily associate with a phase transition. Okay? So there's a separatrix that separates between the ordered state and the disordered state, where, you know, you have one direction in which the fixed point—this is like the fixed point—and there's one direction in which the fixed point is stable, and another direction that tunes the instability. So the critical theory will be controlled by this... by this separatrix, and all the correlations, for example, all the properties of the theory will be controlled by the fixed point. Here we don't have that. We're lost.
+
+[Student]: But you still can draw a line which on the upper side you have positive $r$ and positive $u$, so it's disordered.
+
+[01:00:05]
+[Lecturer]: No, but the problem is that what we're looking... In order to describe like a critical theory... So, okay. So the point is, let's say I'm very, very close to the separatrix. Then I can say something about—like I can flow along the line, see? Until $r$ diverges, and then I stop, and I can say, like, I reach very, very large scales, and I can say something about critical properties, about correlations, about these critical exponents. I'll talk about that in the end. And they're going to be controlled by this... by the behavior around this fixed point. That's what's going to control it. Here we can't do that. So what's going to happen is that if you start here, you're going to flow to like huge $u$, okay? You can stop, but it won't be useful in any way. Like you won't be able to... you know, you have an extremely strongly interacting theory, you can't say anything.
+
+[01:01:05]
+[Student]: Still, $\phi_{\min}$ is finite, no? Finite positive.
+
+[Lecturer]: I don't know. You know, it's like anything can happen because it's a theory that we can't solve. So what... what would be a good way to explain this? Yeah, that's a good point. So why...
+
+[01:02:05]
+[Lecturer]: What you want to say is that there is some sort of... Okay, maybe I would argue this. I would argue this: that it's not exactly true what you're saying, because it's... you see, these points here, you know, if you allow yourself to reach very large $u$, then maybe you can draw a line here where, you know, everything above it goes in one direction and everything below goes in the other direction. But I would actually argue that there's going to be a whole intermediate region where $u$ becomes too large before $r$ becomes too large. And then I don't know what to say about that region. Of course you're right that, you know, if I'm very, very close here and I just flow there, or I just flow here, when I'm far away enough from this critical point to begin with, then you're right. Then it's, you know, it's clearly, you know, if you tune $r$ to be very large or very small, you're going to go from like order to disorder. But if you want to say something about the universal properties close to the critical point, this doesn't help you in any way. Like you can't say anything intelligent.
+
+[01:03:05]
+[Student]: Okay, I think I need to understand what you mean by universal properties.
+
+[Lecturer]: Okay, so maybe a good example—the best example, the most important critical exponent most commonly used—is $\nu$, the one we just talked about. So I want to know something about, you know... and $\nu$ is the easiest one, it's the most direct one, because what you do is you rescale and rescale and rescale until, you know, $r$ cuts you off, for the reason we just explained. Okay? So there's going to be an intermediate regime in this phase diagram. So, you know, maybe here, you know, you're right, you have like one thing, and here you have another, but in between you're going to have a whole region where $u$ explodes before $r$. $u$ cuts you off instead of $r$ cutting you off.
+
+[01:04:05]
+[Lecturer]: And that scale I can't associate with a correlation length anymore. Because that's a different behavior. That means that my theory becomes strongly interacting before it becomes massive. Because that's what we're really describing here: we're describing the point where the theory becomes massive with some typical mass.
+
+[Student]: Okay. Okay, okay. But still, if we return to this simple equation, you have this solution. So if $u$ explodes more than $r$, so you have the zero solution. So it's a disordered system.
+
+[01:05:05]
+[Lecturer]: Yeah, but again, what... Okay. No, that's actually not what happens. There is... Okay, what I will argue—okay, we'll talk about it in a moment—is that there still is a phase transition. Okay? The transition is... maybe like a way of interpreting what you're saying is like a first-order transition, which can happen. But it turns out that there still is a continuous transition. Okay? For example, in 2D we know we have the Onsager solution, it's a continuous transition, for example. The flow would still look like this for 2D. So that's not true. So there is a... Yeah, I don't know exact... Like...
+
+[01:06:00]
+[Lecturer]: Okay, you know, let me put it this way: you're not being completely fair with me, because if I would just tell you, "Okay, let's just associate the explosion of $u$ with a disordered phase," then your immediate question would be "Why?" And then I wouldn't have any reasonable argument for that. Because the argument I just made about the fact that, you know, as long as $u$ and $r$ are small, it means that the critical theory is controlling everything. But if the first thing that explodes is $u$ and not $r$, then I can't associate that explosion with, you know, a correlation length. It's something else that is happening.
+
+[Student]: Okay.
+
+[Lecturer]: And the fact is that then our theory becomes strongly interacting, fluctuations become important, and I don't have a way to deal with it.
+
+[Student]: Yes.
+
+[Lecturer]: Okay? But that's exactly what I'm getting to now. So maybe this was like a reminder of what we had last time. So let's take a break, and after the break we'll see how Wilson and Fisher approached this problem.
+
+[01:07:05]
+[Student]: And also an interesting thing happens between 2 and 3, right, dimensions? Because above 4 we can easily do mean-field...
+
+[Lecturer]: Yeah, what you're saying is that 3 is the interesting dimension.
+
+[Student]: Yeah, yeah, exactly.
+
+[Lecturer]: In fact, that's exactly the point. So the point is—what I'm going to argue later on—is that, for example, the liquid-gas transition can be considered... and any kind of critical point where you have like a first-order transition terminating is generically this Ising universality. So it's very general. And yes, they happen a lot in three dimensions, so that's actually the dimension that we're interested in, and it's something we cannot solve. We don't have Onsager's solution for 3D. And on the other hand, RG seems to fail. And that's where Wilson and Fisher comes in. Okay, so that's what we're going to see: how they actually approach this three-dimensional limit. So yeah.
+
+[01:08:05]
+[Lecturer]: So maybe we come back at 4:30.
+
+[silence]
+
+[01:12:30]
+[break] [silence]
+
+[01:15:35]
+[Lecturer]: (speaking quietly in Hebrew during the break about throwing away milk / leftover food)
+
+[01:16:30]
+[break]
+
+[01:17:20]
+[Lecturer]: Okay. So when we talked about the Dirac theory, we mentioned that, you know, in one stroke of genius, he changed physics. Well, this is of course not to the same extent, but Wilson and Fisher, in this brilliant idea, did change physics—maybe not to the same extent, but pretty seriously.
+
+[01:18:00]
+[Lecturer]: So what they decided to do, they said: okay, we have a problem because the dimension is something discrete. So for 4 and above, everything looks good. For 1, 2, and 3, everything goes completely wrong. But what would happen if we would try to think of the dimension as a continuous variable? So they say: let's write $d = 4 - \epsilon$, and $\epsilon$ is much, much smaller than 1. Okay? Then we can expand these RG equations in a controllable way.
+
+[01:18:45]
+[Lecturer]: So the above equations become:
+$2r + A u - B u r$,
+and $\frac{du}{d\ell}$ becomes $\epsilon u - 3 B u^2$,
+where $A$ is defined to $3 \frac{S_{d-1}}{(2\pi)^d} \Lambda^2$.
+
+[01:19:30]
+[Lecturer]: And we can absorb this $\Lambda^2$ into the definition of $r$ like we did before. And $B = \frac{3 A}{\Lambda^2}$, so $B$ is dimensionless, because $A$ has units of $\Lambda^2$. So $u$ is a dimensionless coupling constant close to 4, and $r$ we can make it into a dimensionless coupling constant. Okay? Very easily.
+
+[01:20:30]
+[Lecturer]: Now, when we did this expansion, you might ask yourself what did we actually expand. So here this is obviously $\epsilon u$. But here when we make the expansion, then you need to ask yourself what is the typical scale of $u$. And we will see that $u$ scales as $\epsilon$. So if we're making an expansion, then this thing actually already scales like $\epsilon^2$, and to be consistent we need to expand everything else up to order $\epsilon^2$.
+
+[01:21:30]
+[Lecturer]: So when we do that, it turns out that these guys—this dependence on $d$—can be neglected and just taken to be 4.
+
+[01:22:10]
+[Lecturer]: And now if we look at these equations, the situation is different. So the Gaussian fixed point is still a fixed point, but it's an unstable fixed point. But then we have a stable fixed point, which is the Wilson-Fisher fixed point. So a second fixed point emerges. And this is $u$... So it's easiest to start from this equation. So how do you find the fixed point? Oh, it's not $dr$, it's $d\ell$. You just equate this to zero.
+
+[01:23:00]
+[Lecturer]: And then you can see very easily that this guy is $u_{WF} = \frac{\epsilon}{3B}$. So as promised, this is order $\epsilon$. And $r_{WF} = -\frac{A u_{WF}}{2}$. So we just plug this in here, so we put $u_{WF}$ over there, $u_{WF}$ here.
+
+[01:23:35]
+[Student]: You also did an expansion here that's not related to our continuous dimension, right?
+
+[Lecturer]: Yeah, you mean that... Okay. So the point is, previously I didn't—because $u$ at the fixed point was really zero, then I didn't need this correction here. But once this correction becomes relevant, I need to ask myself up to what order am I expanding.
+
+[01:24:20]
+[Lecturer]: And because here I have order $u$, and this is order $u^2$, so we're going to see that $u$ and $r$ at this fixed point are of the same order—I'll show you in a moment. So if we expand this to $u^2$ order, we need to also expand this to... like there's $r$, there's $u$, and there's also $u \times r$, so I need to expand in... But here I don't need to do that because it's already $u^2$.
+
+[01:25:00]
+[Student]: But you also assumed that $r$ is smaller than $\Lambda^2$, right?
+
+[Lecturer]: $\Lambda^2$, yeah. Of course, because that's exactly the point where it cuts off the flow and I no longer need to. Right? That's what we were discussing before.
+
+[Student]: Yes, when it does not behave this way...
+
+[Lecturer]: No, no, no. When $r$ reaches the scale of $\Lambda^2$, that scale is exactly $\xi$. That's what we discussed before.
+
+[Student]: Yeah, but when it does not...
+
+[Lecturer]: It has no meaning to assume that it does, because if I do, it means that I'm already in the ordered or disordered state far away from the critical point, and I don't care about this. So I'm exactly—what I exactly want to be is close enough to the critical point to see the critical scaling.
+
+[01:26:10]
+[Lecturer]: And this is something I can... it's not just doing that, because people can measure stuff. So for example, we'll talk about this in a moment, but you can... [silence]
+
+[01:27:00]
+[Lecturer]: So, you can do an experiment where you really measure these kind of things. Yes. Okay, we'll talk about this in a moment, but you can—in a liquid-gas transition... Okay, maybe I'll talk about it now. If you have a liquid-gas transition, and it ends at a critical point. So this is pressure and this is temperature.
+
+[01:27:55]
+[Lecturer]: Then, this is like liquid, this is gas. Okay? So on this side, you know, your liquid minimum is lower than your gas minimum, and on this side it's the other way around. Yes, okay? And that means that on this line here, they are actually equal. That's what defines this line.
+
+[01:28:55]
+[Lecturer]: So if you move along this line here—and here, what happens at this point, you have just a single minimum. And as you go from this to this, it's basically, you know, this thing is smooshing into that and then this re-emerges. Okay. And at this point here, it's really like that. So what it's telling you is that if you move along this line, it's really like an Ising theory.
+
+[01:36:40]
+[Lecturer]: So, for example, you can do an experiment where you, if you know, if you measure this trajectory, this contour very carefully, then you can perform experiments. So you can, for example, take, you know, you can measure—okay, you can measure correlations, for example, between gas and liquid in the system along this line. And initially you're going to see fluctuations and they're going to decay, you know, like some power law until they reach a typical scale where one of them will take over, either the liquid or the gas. And you can do that and you can measure very carefully these exponents, and you can see that they deviate from, you know, mean-field theory. So $\nu$, for example, is not $1/2$ in this measurement. So why did I say this? Why did I say this? What was your question?
+
+[01:37:55]
+[Student]: I asked about expanding in $r$.
+
+[Lecturer]: I don't remember.
+
+[Student]: You said that you did the expansion in $r$, $r$ smaller than...
+
+[Lecturer]: Oh, I know what I wanted to say. What I wanted to say is that, okay, then the universal behavior is close to this critical point. So if you're far away, if you're here, okay, and you're deep in your ordered state, then you know, you start to look at larger and larger distances, it's very, very quickly like these inclusions, these bubbles of water in an otherwise gaseous system, they're very small. You have very small droplets. As you move towards this point, let's say you initially, you deliberately start from an initial condition where you have gas. As you grow to this, you know, you move along this line, you're going to have larger and larger droplets. Okay?
+
+[01:39:10]
+[Student]: What do you mean by droplets?
+
+[Lecturer]: Droplets of water. You know droplets of water.
+
+[Student]: Yes, yes, I'm not sure how it's connected. Okay, but what do you mean? You're saying you started with gas, then you're along this line between this gas and liquid, and although you started with gas, although you're on this line you're having more and more liquid, right?
+
+[Lecturer]: Yeah, because you have more... what's happening, okay. So what's happening is that you have a system: this is gas, this is liquid.
+
+[Student]: Yes, yes.
+
+[Lecturer]: Okay? And you're starting deliberately from this side.
+
+[Student]: Okay, and you're lowering the...
+
+[Lecturer]: But now you're moving along this line, so these are becoming more and more shallow. So fluctuations become stronger and you see these liquid bubbles.
+
+[Student]: Okay, good.
+
+[01:40:00]
+[Lecturer]: So these liquid bubbles, you see they have a typical scale to them.
+
+[Student]: Okay, okay. Yeah.
+
+[Lecturer]: This scale is $\xi$.
+
+[Student]: Okay, nice.
+
+[Lecturer]: Okay? And as you come closer to the critical point, they're going to grow.
+
+[Student]: Yes.
+
+[Lecturer]: Okay? And their shape is actually fractal. It means that when you look at them at a scale smaller than $\xi$, you see, you know, all sorts of bubbles within bubbles and structures and stuff, like as if you don't know, as if there is no scale. Because if you look at correlations inside, you know, smaller than this bubble, it's actually not a bubble like that, it's more like a complicated structure. But if you look at correlations that are small compared to the bubble size, this typical scale size, then you can't tell if you're in this phase or that phase. Okay? But when you reach a large enough size, you suddenly understand that you're gas. Okay? But as you come closer, this length scale becomes larger and larger and larger. So what does that mean? It means that when $r$ is large, the physics is kind of boring. What you're going to find is that...
+
+[01:41:50]
+[Student]: Well, it's relatively well up around this curve, right?
+
+[Lecturer]: The Ginzburg-Landau theory is going to be very good, because these are going to be very deep, and the fluctuations are going to be very small around this minimum, and the expectation value is going to be just, you know... For example, $\langle \phi \rangle$, if you can assign something like that. To do that, you need to do some analysis, because it's not like measuring, you know, magnetization. You need to make a picture and you need to say everywhere I see water it's like up, everywhere I see gas it's down, and then you kind of measure an order parameter. If you do that, it's going to be this $-r/u$, whatever is the parameter. So it's going to be very simple. And if you measure, you know, how this $\xi$ changes as you go along this line, it's going to be completely controlled by the mean-field exponent $1/2$.
+
+[01:42:55]
+[Lecturer]: But as you come closer to this critical point here at the end, something is going to start to deviate. And that only happens very close to the critical point. And that's the whole point of this analysis. The whole point of this analysis is to say that we're going to be very, very close to the critical point. And what you're talking about, this thing, that's like very, very far away. Okay? So, but the whole point of this coarse-graining business is that we're lowering the cutoff. Okay? So initially, if you start—if from the very starting point this and this are of the same order, go away. You don't need RG. You know, we don't need to talk. We're talking about the situation where $r$ is very, very small and we're looking at how it coarse-grains, and we want to see how it reaches this eventual running scale.
+
+[01:43:55]
+[Student]: Why don't we need RG?
+
+[Lecturer]: Because, you know, we've already—if these are of the same scale when you just started, that's like saying that these droplets of water, their typical size is already at the microscopic cutoff, which would be, I don't know... I don't know what, so maybe in your experiment you have some cutoff for the inter-particle distance. It's basically like being deep, deep in either... Like when you're very deep here, it's very sharp: it's either you're gas or liquid. It's true that if you're a little bit above, you know, you're going to be exactly liquid, and a little bit below it's going to be exactly gas. But on the line, it's going to choose this or that in a very sharp manner, which is what Ginzburg-Landau theory tells you; it's like symmetry breaking: this or that.
+
+[01:44:50]
+[Lecturer]: If you're very deep, you know, if these are very deep, it's like all spins are up or all spins are down. It's very hard to find, you know, fluctuations, bubbles, where inside an up system you suddenly have a bubble of down. That only happens when you come closer and closer to the critical point. And that's what we're talking about. So when you're far away, these fluctuations, they're going to look like mean-field fluctuations, nothing interesting. Okay? But we definitely want $r$ to be much, much smaller than the initial cutoff. Otherwise there's no need to use RG. You can just use Ginzburg-Landau; you know what you're going to get. That's what I mean. Okay?
+
+[01:45:40]
+[Lecturer]: So now let's go back to our thingy. So... [cough] Sorry. We plug in this result here, everything becomes proportional to $A$, okay, and we get that this thing is $-A \epsilon / 6B$.
+
+[01:46:35]
+[Student]: Basically, from a mathematical point of view, what you're trying to do now is singular perturbation theory?
+
+[Lecturer]: Yes. Oh, you're taking it one step ahead. What you're saying is that I'm going to get the first couple of steps as a function of $\epsilon$, and then if I cleverly resum it, I can take $\epsilon \to 1$, assuming I have some analytic form, and then I'm going to get the results for... Yeah, but first of all, we're not going to do that.
+
+[Student]: Okay.
+
+[Lecturer]: But that's, you know, years of study following Wilson-Fisher's development. People found, you know, ways to improve and improve. Like the stupidest thing you can do is just take $\epsilon$ to $1$ using this, and then get some critical exponents, and that gives you an okay result. But then, as you know, scientists are very, you know, looking for stuff to do, and anybody who does these kind of, you know, Padé approximations and all sorts of techniques to resum it better, take higher-order diagrams and, you know, do higher order in $\epsilon$ and stuff like that—people work, work, work, work, and indeed the amazing thing is that they were capable of getting the exponents. So the agreement with experiment is amazing.
+
+[01:48:00]
+[Lecturer]: Okay, so basically now we can expand to linear order around the new fixed point. We get the following equations: we get
+$$\frac{d}{dl} \begin{pmatrix} \delta r \\ \delta u \end{pmatrix}$$
+So $\delta r$ and $\delta u$: $\delta r$ is like $r - r_{\text{WF}}$, okay? And this thing is equal to
+$$\begin{pmatrix} 2 - B u_{\text{WF}} & A - B r_{\text{WF}} \\ 0 & \epsilon - 6 B u_{\text{WF}} \end{pmatrix} \begin{pmatrix} \delta r \\ \delta u \end{pmatrix}$$
+Wait, zero is here: $\epsilon - 6 B u_{\text{WF}}$ and $0$.
+
+[01:49:10]
+[Lecturer]: So lo and behold, we have restored peace in the universe, because now we have two eigenvalues for this matrix. One of them is $2 - \epsilon/3$, and $\lambda_2$—this is like, let's call this $\lambda_r$ and this $\lambda_u$—and this guy is $-\epsilon$, meaning that it is a stable fixed point.
+
+[01:49:50]
+[Lecturer]: So let me make a drawing—what? Let me make a plot. So we have $r$, we have $u$, then we have our Gaussian fixed point, and then we have here our Wilson-Fisher fixed point. So this here is $u_{\text{WF}}$, and this here is $r_{\text{WF}}$. So along this line, we have stability. Okay? And anywhere away from this line, we see flow like this. Sorry, this is not true. If I'm very close, I flow like this. So this is the unstable direction. This is how it looks. So this, what is this?
+
+[01:51:05]
+[Student]: The separatrix.
+
+[Lecturer]: Yes, this is our separatrix. It means that if I start below, I flow to the ordered side; if I'm above, I flow to the disordered side. But I'm now controlled by a different fixed point. That's the point. For example...
+
+[01:51:30]
+[Student]: What's $\lambda$?
+
+[Lecturer]: What is $\lambda$? Ah, $\lambda$ is the eigenvalues of this matrix. So for example, if I compute $d \delta r / dl$, I get $\lambda_r \delta r$. Wait, $\delta \tilde{r}$, and from here I get that $\delta \tilde{r}$ around this fixed point—actually it's the same $r$, so I don't need to call it $\delta \tilde{r}$, in this case that's very convenient—so I get that $\delta r(l) = \delta r(0) e^{\lambda_r l}$ [spoken: $e^{-\lambda_r l}$]. And what that implies is that our critical exponent now is $\nu = 1/\lambda_r$. Instead of $1/2$, we get, for example... what do we get? We get $\frac{1}{2} + \frac{\epsilon}{12}$.
+
+[01:52:55]
+[Lecturer]: So according to this, in $d = 3$, what do we get? We get $\frac{1}{2} + \frac{1}{12}$, right? Because if we want to reach three dimensions, $\epsilon$ is $1$. So this guy gives me $7/12$. What is $7/12$? Maybe you guys can tell me.
+
+[Student]: $0.583...$
+
+[Lecturer]: What? No, but what does it give? $0.5$ something.
+
+[Student]: $0.583...$
+
+[Lecturer]: Yeah, because $1/12$ is $0.083...$ So it's $0.58$, right? $7/12$. So this, yeah, the real critical exponent measured, for example, in numerics or in experiment, is... where did I write it? Ah, here it is. It's $\nu_{\text{exp}} \approx 0.63$.
+
+[01:54:20]
+[Lecturer]: So it's, you know, we have an error. But it turns out that, you know, what Oz was mentioning before, by using clever resummations, they're capable of getting this exact exponent. So if you do it more carefully, you know, you expand higher orders in $\epsilon$, and you do some resummations... So the idea would be that $\nu(\epsilon)$, you think about $\nu(\epsilon)$ as some $\nu(0) + \epsilon \nu'(0) + \dots$ and you try to resum it. And here we obtained like the first order, but they do better.
+
+[01:55:25]
+[Lecturer]: And the whole liquid-gas phase diagram I explained to you... maybe I can also comment about... yeah. So in my notes I explain about other critical exponents, but I think $\nu$ is the most important, simplest, and easiest to understand critical exponent, and I think it exemplifies the idea.
+
+[01:56:00]
+[Lecturer]: So the idea is that they understood that basically what's happening is that when you jump from $3$ to $4$, it's like, you know, you jump from... like this fixed point just, you know, jumps to very, very high values and you're in trouble. But if you expand in a small $\epsilon$, then you still have these values occurring at controllable points where your theory is still controlled, and you can use this $\epsilon$ to control the calculation. And this result is really, really important. Let's start from the fact that it's one of the—if not the most—important paper, it's one of the crucial papers that awarded Kenneth Wilson the Nobel Prize for RG. It's also one of the most successful demonstrations of the RG procedure. Okay? And it's also a tool. So now many people use this idea to calculate all sorts of stuff.
+
+[01:57:10]
+[Lecturer]: And if you think about it, it's really an astonishing result, because think about the fact that, you know, the whole point of the breakdown of mean-field theory is telling you that, you know, this quartic term becomes important. Fluctuations are important and it's very, very difficult to take them into account. And what Wilson and Fisher show is that they have a very elegant way, very simple, okay, to take into account the effect of fluctuations in a meaningful and useful way. So it's really a groundbreaking result.
+
+[01:58:00]
+[Lecturer]: Okay, so with that we're done with RG for the $\phi^4$ field theory, and now we start probably the last topic we're going to cover, which is RG for fermions. So before I do that, do you have any questions?
+
+[Student]: This is nice. It's very, very nice. It's like a maggot in an apple.
+
+[Lecturer]: Like a maggot in an apple?
+
+[Student]: Yeah, like... [Hebrew joke about finding half a worm in an apple vs. the Holocaust].
+
+[Lecturer]: I know all sorts of versions of that joke which I cannot tell. I might be fired if I tell you. Yeah. I should invite the Mossad to interfere with the... obviously showed that they can. Great. Yeah. Okay. So... now you understand why she talks about... okay. It can actually be important for something. But the point is that like, the people who actually do these resummations to actually get the result, they really should be admired. That's like really tough.
+
+[02:00:50]
+[Lecturer]: Okay, so fermions. So...
+[Student]: But why do you call it resummation? What do you mean by this?
+[Lecturer]: So, the philosophy behind this perturbation theory... So first of all, why do I call this a groundbreaking result? Because the most straightforward thing to do is to think about our couplings as small and try to do perturbation theory in our couplings.
+[Student]: Yeah.
+[Lecturer]: They thought outside the box and did the same kind of perturbative approach, but in the dimension.
+[Student]: Yeah.
+[Lecturer]: Okay? And when you do perturbation theory—we already talked about this—so if I look at my, you know, we talked in the beginning of this class, we talked about the Green's function.
+[Student]: Yes.
+[Lecturer]: Okay? So let's say I have my interacting Green's function. Again, I'm thinking about it as a function of some coupling $\lambda$.
+
+[02:01:40]
+[Student]: Yeah.
+[Lecturer]: Then, you know, I don't know how to compute that. That's difficult because the theory with $\lambda$ is an interacting theory and I don't know how to calculate this. But what I can do is I can, as you know, we showed a rigorous way—that's perturbation theory—to describe or calculate this $G$ as a function of a power series in $\lambda$. And if this power series converges, then I can obtain the result, right? So let's say $\lambda^n G_n$. Okay? So I can try and approach it from this point of view, and sometimes this series converges and then I'm happy, and sometimes it diverges. And naively, you know, I would say nine people out of—or maybe I should say 999,999 people out of a million—would probably just give up at this point.
+
+[02:02:35]
+[Lecturer]: But then you have brilliant people who actually say, "Maybe I can actually read off something from the way this series diverges." Okay? And I can actually resum it, although it's a diverging series, okay, and read off the analytic structure from this. And that's what they're talking about. That's called resummation. So there are all sorts of families of ways of doing that. Okay? There are many, many ways that people have developed to resum diverging series. And that's the kind of techniques they use. So what you have here is the... where is this? What you have here is the lowest-order corrections of this expansion. But you can, first of all, do better. That's one thing. And by going to higher loops, basically.
+
+[02:03:40]
+[Lecturer]: Yeah, and also you can find, you know, you can... It's always a question of... So you assume—basically what we're assuming in this relationship is that this is an analytic function of $\lambda$.
+[Student]: Mhm.
+[Lecturer]: And then the question is how do you analytically continue it? You can choose different methods. The simplest method, which is what you would naively guess, right, is you can try and write this, you know, as some... For example, you could... The most naive guess would be to guess something like $G_0 / (1 + \lambda G_0)$ or something like that. Yeah, and then $G_n$ would be some $G_0$ to the $n$, something like that.
+[Student]: Yes.
+[Lecturer]: So you can try and do, like, that's the most naive thing to do.
+
+[02:04:40]
+[Lecturer]: But you can do more sophisticated structures like that, which—and that's called Padé. Like you can take a bunch of these $G_n$'s, like you can... So this would be like the simplest thing where you just take $G_0$. But you can take like maybe $G_1, G_2, G_3$ and then expand it, you know, $\lambda$ to the, you know, this can be like a power, so you can have like $G_1 \lambda^2 + G_2 \lambda^3$, then here you can also have some powers, and all these structures are analytic, so it's nice. And this is called Padé. Padé is like the simplest thing. And that's all I know how to do.
+[Student]: [chuckles]
+[Lecturer]: No, but there are some—there's like Borel resummation, which is more sophisticated, and, you know, this is an art, and the people who do it should be praised. It's really a thing. But those people who know how to do it can try and do it.
+
+[02:05:45]
+[Lecturer]: And the beautiful thing is that, just like we did here, they just try and then you can stick in the values and see what you get. They are capable of reaching a situation where they agree with experiment, like, exactly. To, you know, I don't know, third digit or something. Which is pretty amazing, I think. Right?
+[Student]: Yes.
+[Lecturer]: So that's that point. Okay, so let's start with fermions. So what we want to do now is we want to take our... So now we have this new toolbox, and now we want to apply it to fermions. So, the RG approach to interacting fermions. So once we apply it to fermions, we immediately see that we have a problem. And the problem is, right, if I draw the dispersion relation—let's assume that these are parabolic fermions—then I have a Fermi surface, right?
+
+[02:06:50]
+[Student]: Mhm.
+[Lecturer]: And this is like $-k_F$, this is like $k_F$. And if I draw it in momentum space, I have a Fermi sea. And we know that the volume of this inside... is related to density via... So I didn't teach you this Luttinger's theorem, but Luttinger used—so Luttinger and Ward developed this functional, which is a method of describing the corrections due to interaction to the Green's function.
+
+[02:07:50]
+[Lecturer]: And using this functional in a very clever manner, Luttinger was able to show that the, you know, the area—sorry, the volume—enclosed by the Fermi surface is, as long as you have such a Fermi surface, is still given by the particle number. So that means that... And we know—we know for non-interacting fermions that that's the case. The beautiful result is that it doesn't matter—like, as long as the Fermi surface is left intact, no symmetry breaking or no non-Fermi liquid behavior or something like that—we know that the volume enclosed by this Fermi surface, regardless of interaction, is still going to be related to density. Now, why is that a problem for us? Because we wanted to make a transformation, you know...
+[Student]: Is this the same as Luttinger-Tomonaga... Tomonaga?
+[Lecturer]: No, no. He taught you the Luttinger liquid theory in 1D.
+[Student]: Yes, yes.
+[Lecturer]: That's something completely different.
+[Student]: Ah, okay, so it's the same guy.
+[Lecturer]: Luttinger did many things.
+[Student]: Okay, okay.
+
+[02:09:05]
+[Lecturer]: He's actually... It's surprising he never got like a Nobel Prize or something, but he has many important contributions.
+[Student]: Okay.
+[Lecturer]: Okay? This is... He is actually an extremely non-trivial physicist. He did many mind-blowing contributions, and on completely different topics.
+[Student]: Okay.
+[Lecturer]: So this one is one of them. But this is completely different. This is... Okay, so the Luttinger liquid theory is about obtaining the low-energy effective theory of interacting one-dimensional systems. And what they were able to show is that you always have these kind of emergent quasiparticles—what we would call quasiparticles—which are just density modes.
+[Student]: Mhm.
+[Lecturer]: And so that's Luttinger liquid theory. And, you know, there is a beautiful relation between these modes and the fermion operators. So despite the fact that the fermionic operators are not quasiparticles at all, you still have these quasiparticles, density modes, and you can calculate—using this, you can calculate many things. That's Luttinger liquid theory.
+
+[02:10:05]
+[Student]: Okay.
+[Lecturer]: Okay? And the Luttinger liquid can be a fixed point of one-dimensional systems. And if you add perturbations—maybe I'll add that in the exercise—you can add perturbations and you can see how, like, these perturbations can take you away from this fixed point. So you can use RG actually to study this. It's very... There are many problems you can attack using RG.
+[Student]: Okay.
+[Lecturer]: This Luttinger theory is something completely different, and the statement is that the... Like when we studied condensed matter physics, we studied that the area inside a Fermi surface is related to density.
+[Student]: Yes.
+[Lecturer]: Okay? That's for non-interacting.
+[Student]: Right.
+[Lecturer]: What he showed is that this relation is not modified by interactions. That's basically...
+[Student]: Ah, okay, okay.
+[Lecturer]: If you want the gist of the proof, it is the fact that the chemical potential, right—that if you write a... Imagine that you write some functional of the full Green's function.
+
+[02:11:05]
+[Lecturer]: Imagine that you... And this is this Luttinger-Ward—actually it's this and this, $F$-energy. So this is the Luttinger-Ward functional, which is like a free energy if you like. And the statement is that this with regard to $\mu$ is equal to—or maybe with a minus—is the particle number. But the point is that this $\mu$, it actually appears in the non-interacting Green's function. And that's the essential thing. That's where it shows up. But that's... I'm not showing it. But all I'm trying to say is that if we would do a resummation like this—sorry, a stretch—if we would do our stretching, right, then we would actually change, right? So we might try to integrate out some high-energy states and then... But then what we would have is that our new, you know, our new theory would have like a larger, inflated Fermi surface and a larger density. So we have a problem. It means that if we just apply the RG transformation we just studied to a Fermi sea, then we would go from one system, one density, to a different density.
+
+[02:12:15]
+[Student]: Yeah.
+[Lecturer]: Okay? So the theory is not invariant under this. So here what we're going to use is what is known as this Shankar RG. So what Shankar proposes, he says, you know, let's... Actually, maybe I'll use this. Finally, I think I understand after reading that paper 20 times why he did from the beginning the linearization. So let's imagine that we have our parabolic dispersion like this, okay, and we have a Fermi surface, $\epsilon_F$. So what he's saying, he's saying the excitations of a Fermi liquid, you know, if you have a low-energy Fermi liquid—a Fermi liquid at low energy—then all these states here are basically frozen.
+
+[02:13:20]
+[Lecturer]: Okay? So the real excitations are like particle-holes around the Fermi surface. So let's define our cutoff around this. What do I mean by that? So imagine that I take, you know, these points here and this... Then I get basically two shells, like that and like that, and in between them, right, I have my Fermi surface. So this is my cutoff. So I have this kind of Fermi surface. And then the idea would be that this is what we would call $k_F$, and then the width of this window is like $2 \times \Lambda$.
+
+[02:14:20]
+[Lecturer]: That's our cutoff. So we're creating a cutoff in momentum space, which is the momenta away from the Fermi surface. Now, what we will see shortly—well, probably next week—is that when $\Lambda$ is of order $k_F$, then it's a mess. The whole thing is a mess. And there is no kind of universal behavior that we can assign. For example, one of the things that was crucial to us in the previous expansion is that we were able to neglect the momentum dependence of the quartic term. Like under RG, even if we start from a momentum-independent quartic term, the RG generates momentum dependence. But then, as Yosef explained to us last time, these momentum-dependent terms are irrelevant under RG, and we have a general, you know, scheme to neglect them. Here, what's going to happen, in fact, is that when we do the RG from here to here—when we start with a cutoff of the order of $k_F$—we're going to generate this momentum dependence, and there's going to be no rigorous way to neglect it.
+
+[02:15:35]
+[Student]: Mhm.
+[Lecturer]: Okay. Only when we reach the limit where $\Lambda \ll k_F$, that's the limit where we will have, you know, rigorous momentum-independent couplings. Actually, we're going to have—even if we start with a single interaction, we're going to have several of these couplings. And only then we can kind of generally neglect this momentum dependence that we develop and have universal, you know, momentum-independent coupling constants where we can solve their—we can discuss their flow. And this is very similar to kind of Fermi liquid theory. I don't know, you've probably never studied in a rigorous way Fermi liquid theory, but Fermi liquid theory is exactly about renormalizing—so you kind of, it's a phenomenological theory, but the philosophy behind it is that we're looking at low-energy effective theory. And indeed, Fermi—Fermi!—Landau in his brilliance just, you know, guesses this form of the interaction with this momentum dependence, right?
+
+[02:16:50]
+[Lecturer]: You know, if you look at this interaction, you would even identify that it's not even translationally invariant, right? Because a translationally invariant interaction has a constraint on the interaction. So his Fermi liquid theory is based on an interaction Hamiltonian that has like $k$ and $k'$, and then you have some $f(k, k') \delta n(k) \delta n(k')$, where these are fluctuations of density, but with, you know, without some $q$.
+
+[02:20:10]
+[Lecturer]: So $\Delta n_k$ is like $c^\dagger_k c_k - \langle c^\dagger_k c_k \rangle$, which is like the density. Okay? So this thing, because it has both $k$ and $k'$, and it's not like the difference between them, it's obvious that it doesn't conserve—it's not translationally invariant.
+[Student]: Right.
+
+[02:20:40]
+[Lecturer]: And this whole momentum dependence comes from this renormalization. The way I like to think about it is that when you renormalize the interaction, then each quasiparticle actually has a cloud around it, and this cloud of quasiparticles can actually depend on the direction of momentum, and then you can kind of have this kind of directional dependence which doesn't really look naively translationally invariant.
+
+[02:21:20]
+[Lecturer]: So somehow we guessed all this, and all this mess is kind of something we're avoiding. So what we're going to do is we start from this limit. We assume that whatever happens when we go from the really microscopic scale to the scale where we want to do the RG is what it is. I don't know what to say about it; RG can't deal with it. But what I can say is eventually, if I go to really low energy scales, then the RG can take over and really give me something informative.
+
+[02:21:55]
+[Lecturer]: And the point is that it's not such a bad situation, because as you know, the Fermi energy, for example, is $10\text{ eV}$ in a metal. So we have a lot of energy scale, for example, and $k_F$ is proportional to the microscopic interparticle distance.
+[Student]: Mhm.
+[Lecturer]: So if we want to study response or phenomena on the scale of microns or millimeters, then that's not a problem. We have a lot of orders of magnitude to flow between them.
+
+[02:22:30]
+[Lecturer]: So $\Lambda$ can still be microscopic; it can be like, I don't know, $10\text{ nanometers}$, like $1 / 10\text{ nanometers}$ or $1 / 100\text{ nanometers}$, and we still have a lot of room to breathe until we really reach the Fermi surface. Maybe $100\text{ nanometers}$ is a bit big, but something like that. Okay, so that's the philosophy of what we're going to do.
+
+[02:23:00]
+[Student]: This cutoff is like here for practical reasons? Like it's like $\omega_D$ or it's different? $\omega_D$ in this spirit.
+[Lecturer]: No, no, no, it has nothing to do with $\omega_D$.
+[Student]: I mean, we put $\omega_D$ just right for practical cutoff?
+[Lecturer]: Why do we put $\omega_D$? Where did you bring this $\omega_D$ from?
+[Student]: No, just sometimes we use it. Like a cutoff. We use $\omega_D$.
+[Lecturer]: When did we use $\omega_D$?
+[Student]: Statistical mechanics, last semester, generally in physics we use $\omega_D$, right? Just a cutoff.
+
+[02:23:30]
+[Lecturer]: Oh, I know what you're talking about. You're talking about when you compute the specific heat of a crystal.
+[Student]: Yes, for example.
+[Lecturer]: The phonon contribution.
+[Student]: Yes, yes, yes.
+[Lecturer]: No, no, no. That's something completely different. That comes from a—for a different reason.
+[Student]: Okay.
+[Lecturer]: That has nothing to do with this. Because there what you have—okay. Okay, what you do is you assume that $\omega(k)$ is some velocity times $k$.
+[Student]: Yes.
+
+[02:24:00]
+[Lecturer]: Now, this is of course, you know, this is some linear expansion. Now you know that the actual dispersion, $\omega(k)$ versus $k$, kind of looks like this,
+[Student]: Mhm.
+[Lecturer]: as you derived in our—you know. Now what you're doing is you're assuming, right? You know, so you can do two things: you can either take this initial velocity and continue it all the way to the zone boundary, or you could try to make a linear dispersion. But overall, the scale is of order, you know, the bandwidth, maybe twice the bandwidth, but not more than that.
+[Student]: For sure.
+[Lecturer]: So that's why we set a cutoff.
+[Student]: Okay.
+
+[02:24:40]
+[Lecturer]: Here, we're doing a cutoff for a different reason.
+[Student]: Okay.
+[Lecturer]: We're doing a cutoff because, you know, you can—let's imagine that, you know, you're God. Like you can do the RG at any scale, you can sum up all diagrams, you know, that's fine. That's what happens. [laughter]
+
+[02:25:05]
+[Lecturer]: Tzvi can reassure us...
+[Student]: The Cohen-Tannoudji... [laughter]
+[Lecturer]: He's going to complain that I am—how do you say *le'anish*? I am making God...
+[Student]: Personal. Humanizing.
+[Lecturer]: And humanizing Him, which is of course... Why, how can I even dare think of God wanting to do RG? This looks like some pathetic attempt of human beings to understand something way more complicated, that He doesn't even need to understand because He invented it.
+
+[02:25:50]
+[Lecturer]: But the point is that let's imagine I could do all this RG to all scales with everything.
+[Student]: Okay.
+[Lecturer]: Then the philosophy would be that when I do it here, it's just completely messy and develops a lot of terms. But eventually when I approach the low-energy behavior, suddenly some universal structure emerges. And that's what RG really is about; it's about universality.
+
+[02:26:25]
+[Lecturer]: I want to be able—so I didn't mention this, I think I mentioned it last time. But one of the achievements of this result by Wilson and Fisher, especially when we extend it to, you know, three dimensions, is that even when the mean-field theory breaks down, universality still exists. And what does universality mean? Universality means that, you see, even if I start here, or here, or, you know, here, I am always controlled by the same fixed point. I see the same behavior.
+
+[02:27:00]
+[Lecturer]: And it can be many different microscopic starting points: it can be a spin system, and we saw like liquid-gas, and it can be like cold atoms, and it can be, I don't know, germs that have like two configurations or something. It can be many, many, many different systems, all having the same universal property.
+[Student]: Mhm.
+[Lecturer]: And that's what we're looking for here. We want universality. So the philosophy would be: okay, I have a problem because I don't know what the starting point is. But what if I don't care what the starting point is? What if I could tell you the answer for any starting point, and you choose the starting point? I don't know what it is; I'm just going to show you what happens in general.
+[Student]: Okay.
+[Lecturer]: And that's kind of the philosophy.
+
+[02:27:45]
+[Student]: Okay. It's like the Green's function, right? That they're sort of a family of problems.
+[Lecturer]: Yeah, okay. Ah, yeah, yeah, yeah, that's—yeah, in general, that's what we always want to do. That's like my son, I remember that when he was like, I don't know, like three years ago, they started doing variables. And he's like, "What is this story about variables? What is $x$? Why do I need this $x$?" And so that's what you explain: you explain, you know, when you solve problem by problem. Same story. Yeah. So let me just write the theory, and then next time we can discuss it.
+
+[02:28:30]
+[Lecturer]: So, okay, so let's write this universal, presumably universal theory that we want.
+[Student]: And this freedom only emerges above one dimension, right?
+[Lecturer]: What?
+[Student]: This freedom only emerges above one dimension.
+[Lecturer]: Freedom? What's the freedom?
+[Student]: Like this circle.
+[Lecturer]: Well, in 1D there is no circle. There are two points. But 1D, the problem with 1D is that the...
+
+[02:29:05]
+[Lecturer]: It's actually very interesting because the Fermi surface basically makes the problem effectively 1D, but the higher dimensionality gives a phase-space argument that stabilizes this approach. In 1D you don't have enough phase-space constraints, and it actually breaks down, and Fermi liquid is not a stable fixed point.
+[Student]: Okay.
+[Lecturer]: Okay? Yeah, I don't know if I'm—I'm probably not going to have time to show that, but... So we're going to start immediately in 2D.
+
+[02:29:40]
+[Lecturer]: So then we have an integral $\frac{d\omega}{2\pi}$—this is like $S_0$—an integral from $-\Lambda$ to $\Lambda$, an integral $dk$, sorry $dk$, from $0$ to $2\pi$ $d\theta$ times, say, $k_F$ or something. And maybe we have spin also, so we have $\bar{\psi}_\sigma(\omega, k, \theta)$,
+
+[02:30:05]
+[Lecturer]: and then we have $(i\omega - v_F k) \psi_\sigma(\omega, k, \theta)$. And our interaction term is going to be equal to $\frac{1}{(2!)^2}$, which is just a choice, times—oh, sorry—an integral $k, \omega, \theta$, $\mathcal{P}$, $\bar{\psi}_4 \bar{\psi}_3 \psi_2 \psi_1 u(4, 3, 2, 1)$.
+
+[02:30:45]
+[Lecturer]: And then this integral here, $\mathcal{P}(\omega, \theta)$, is actually $\prod_{j=1}^3 \int_0^{2\pi} d\theta_j \int_{-\Lambda}^\Lambda dk_j \int_{-\infty}^\infty \frac{d\omega_j}{2\pi}$.
+
+[02:31:20]
+[Lecturer]: And then we have something very weird: a $\Theta$-function of $\Lambda - |k_4|$. And then we have—okay, and so this is what we call the measure, this is this integral. And then the second thing is that $\psi_j$, for example, is $\psi(k_j, \theta_j, \omega_j)$. That's all we mean.
+
+[02:31:55]
+[Lecturer]: And next time we're going to see—so the fact that there are three integrals here of every sort tells you that I basically have taken $4$ to obey momentum and energy conservation. I did the $\delta$-function integral. But then you could ask, "Wait a second, what is this thing? Like why on earth do you have this $\Theta$-function?" And what this $\Theta$-function is, is just a cutoff coming from the fact that we want to demand all four momenta to lie inside this thing.
+
+[02:32:30]
+[Lecturer]: Now the point is that you can—and I'll show you this graphically next time—even when $3, 2,$ and $1$, you know, lie within this shell, it doesn't mean that $4$ has to lie in that shell. And we'll see how, because this $k$ here, notice that this $k$ is not a vector. It's not a vector; it's just—it's in the same direction of, you know, the momentum. So we have something like—you can think about it that we have something like $p_j$, that's the momentum, is like $(k_F + k_j)$ as a magnitude times some direction $\hat{n}(\theta_j)$, which is like the direction. Okay, that's kind of the point. And we'll see next time how to work with this. But yeah.
+
+[02:33:25]
+[Lecturer]: Question, what?
+[Student]: This is written in 2D, right?
+[Lecturer]: 2D, yeah.
+[Student]: Okay.
+[Lecturer]: Yeah, yeah, we're not going to do more than 2D. But actually 2D and 3D, they're not that different, except for some...
+[Student]: And the $k_F$ comes from the Jacobian and just approximated on the Fermi surface, right? You have $d\theta k_F$, so...
+[Lecturer]: Yeah, yeah, right.
+[Student]: Okay, okay, okay.
+[Lecturer]: Yes. Just...
+
+[02:33:55]
+[Student]: Shouldn't the Green's function in the middle be like, should be inverse, $i\omega - v_F k$?
+[Lecturer]: You mean one over?
+[Student]: Yes, yes.
+[Lecturer]: No, no, no, but this is the inverse Green's function, right? The correlation is one over.
+[Student]: Yes, yes, of course.
+[Lecturer]: This is what we call $G_0^{-1}$. The way to see it is to couple $\psi$ to a field and then complete the square, right? You remember that trick?
+[Student]: Okay, yes.
+
+[02:35:00]
+[Lecturer]: So that's *Shabbat Shalom*. [laughter]
+[Student]: I have another question.
+[Lecturer]: What's the other question?
+[Student]: No, in Hebrew, it's *Shabbat Shalom*. [laughter]
+[Lecturer]: Yes. *Siyamnu*, we're done. Nirit, you can cut.
+
+[02:35:25]
+[Post-lecture discussion in Hebrew between the lecturer and students about notation ($\psi_j$, $\theta_j$, $\sigma$, $\epsilon$), the upcoming IPS conference at the Technion, and camping.]

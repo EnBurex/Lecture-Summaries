@@ -1,0 +1,629 @@
+[00:00:00]
+[Lecturer]: Okay. So as promised, today we are doing renormalization group. Okay, this is a technique. We're going to see that some of the techniques that we have learned, for example Feynman diagrams, are very useful when doing this renormalization group. As far as I understand, people understood the need for such a method already when QED was developed, which is pretty early. But the modern and full understanding of this was only developed by people like Kadanoff, Migdal, Wilson, and Fisher in the 70s, and became very, very popular. I think the first problem that it was applied to successfully is known as the Kondo problem, and it immediately became useful in many different techniques.
+
+[00:00:55]
+[Lecturer]: So the basic idea behind RG is... Okay, let me write: Renormalization Group (RG). Okay? So the basic idea is that we have a theory, let's call it $S$, with some couplings, let's call them $J$, $S[J]$. Okay. And this theory lives in, I don't know, some domain, some system. Okay. And then the basic idea is that there is some sort of short-range cutoff. For example, you could imagine that the system is on a lattice. Okay? Or there is some high-energy scale which defines a short time scale or high momentum scale. Okay, and this is our theory. And then we want to perform something known as coarse graining.
+
+[00:02:00]
+[Lecturer]: Okay. So the idea behind coarse graining would be that we somehow basically eliminate... For example, you could imagine that we take four chunks of the system and somehow find a way to cluster them together. Maybe I should mention before I say that, that these couplings, okay, $J$ tells us how neighboring... it can be local, it can be a local coupling inside each one of these grains, but it can also tell us something about how different grains interact with each other. Okay? And then imagine that we take this kind of block—people call it a block—you take a block which is a larger system, okay, and you clump it together.
+
+[00:03:05]
+[Lecturer]: And if you're capable of, after clumping, basically rewriting the theory effectively such that these larger clumps now have some coupling which I will denote by $J'$, $S'[J']$, okay, and in this procedure you come back to the original structure of the theory just coarse grained, then you could imagine performing this iteratively or successively again and again and again until you reach the system size. And the idea is that we want to look at how these couplings flow. So you could imagine that here you have some scale, let's call it $\Delta x$, and then here we have some scale which I will denote by $\Delta x'$.
+
+[00:04:55]
+[Lecturer]: And the idea is that $\Delta x' / \Delta x = e^{l}$, or $b$, let's call it $b$ for now: $b = \Delta x' / \Delta x$. Okay, where $b$ is some number greater than $1$, such that we're basically growing. Okay? And the philosophy behind this is that if we follow how this coupling $J$ evolves under these successive coarse-graining procedures, then we can say something about which couplings are important, which couplings are not important, what tendency the phases there are, and sometimes we can even find new fixed points, which we will discuss, which can even give us more. It can give us, for example, properties of how correlation functions scale, and what's the scaling of order parameters, all these critical exponents that you may or may not have learned about in other courses can be obtained in such cases.
+
+[00:06:00]
+[Lecturer]: So this is the kind of basic idea, and then if you imagine that we perform an infinitesimal coarse graining, such that $b = e^{dl}$, where $dl$ is a very tiny number, then we can write an equation $\frac{dJ}{dl} = \beta(J)$. This is known as the beta function. And it tells us how these couplings evolve as we do this coarse graining. Okay, so this is basically what we're after in RG. This gives us the intuition, and we'll see how it works. Any questions up to now?
+
+[00:07:05]
+[Student]: So you're basically differentiating $J$ with respect to this expanding parameter? I'm not really sure.
+
+[00:07:15]
+[Lecturer]: Yes, I want to understand how $J$... Okay, so the philosophy is that we have a system, okay? And we imagine a system—imagine that the initial size of each one of these blocks is something microscopic, like the inter-particle distance, you know, the inter-ionic distance or something like that. And then we're performing this rescaling again and again and again until we reach a macroscopic size. Okay? So the philosophy behind it would be that at very long wavelengths—you know, the low-energy and long-wavelength phenomena that you observe—will be effectively controlled by these $J'$s and not by these $J$s. The reason it works is because the theory is self-similar. Okay, everything we did, we do it exactly. You'll see that what we actually do is integrate out the short wavelengths out of our theory. So when we say integrate out, what we actually mean is that we're taking the scattering amplitudes in our theory and we are dressing them with corrections, and these corrections are high-energy corrections.
+
+[00:08:40]
+[Lecturer]: Okay, and then we get new couplings due to these corrections. And these new couplings are actually only relevant for a theory that's truncated. What do I mean by truncated? It means that it's really only accurate up to some short distance. So as I coarse grain more and more and more, phenomena that will be waves—you know, if you try to excite the system at a very short wavelength—then these $J$s won't be relevant for that. They're only relevant for very long-wavelength behavior. And that's fine, because many of the physics that we're interested in, like what's the ground state, what's the order parameter, what's the low-energy fluctuations of an order parameter, stuff like that, all that is actually controlled by the very long-wavelength behavior. So that's good for us. Okay?
+
+[00:09:40]
+[Student]: So we're kind of looking for an effective theory that works at our size, right? Our macroscopic size.
+
+[00:09:50]
+[Lecturer]: So here you're touching upon a different issue, which is when do you stop the RG? Because there are different things that can stop an RG. So maybe let me explain. Imagine that we have... here I have this $l$, and here I have $J$. Okay? You can have different kinds of behaviors. For example, you could have a behavior where this $J$ flows towards weak values. Okay, so it diminishes under this RG procedure. Okay? And in that case, you can continue maybe the RG forever, and then the only thing that stops you is, for example, the system size, or the temperature, or a mass, if there's a mass—we'll talk about that later.
+
+[00:10:50]
+[Lecturer]: But then there are other situations. For example, you could even have a situation where this $J$ kind of grows in this regime, but then there is something which we call a separatrix, where on this side of the separatrix actually $J$ tends to grow, grow in magnitude. And then there is another question, which is when it becomes too large, then the methods that we use are not valid and you need to stop the RG. So this is called a runaway flow, and it happens many times. So that's another issue. 
+
+[00:12:20]
+[Lecturer]: And then finally, I also wanted to mention that you can sometimes have kind of fixed points. So what we see here is like a separatrix that separates flowing to weak coupling and strong coupling, but you can also have these kind of fixed points, where actually the flow is towards a specific value of this $J$. This is called a fixed point.
+
+[00:13:45]
+[Lecturer]: Okay? And here is something very, very deep, something that is very important to us in condensed matter theory, because as you know, most of the theories that we study are very simple models. Okay, they have, you know, a Gaussian theory, $\phi^4$ field theory, fermions with four-fermion interaction, and stuff like that. And you could ask, like a natural question to ask—and I don't know if you've ever asked yourself—like, why don't I take like six-body terms? Or I mean like three-body terms, four-body terms, five-body terms? Why don't I take all sorts of weird interactions that you could imagine? Like why do I stop with quartic terms? You know, why do we write these theories all the time? How is it generic?
+
+[00:14:55]
+[Lecturer]: And this RG is actually something that gives us a tool to argue rigorously for when such theories are rigorous. And they're rigorous in the sense that it might be that you have many different microscopic theories, okay, that are different in their microscopic behavior, but eventually they all flow to the same universal fixed point. And this is something very deep, and then that gives merit to study the properties of such a fixed point. Such a fixed point suddenly becomes much more important than just another theory. It's actually a theory of many, many different problems. Okay? And another thing that is kind of generic is that we can find many times that completely different systems that have completely different physics—for example, spin degrees of freedom, you know, that are with spin-orbit coupling so you get some symmetry breaking and they behave like an Ising model, but then you can also have, I don't know, a nematic transition that looks like Ising where you break symmetry, and you could have ions in a trap that create a structure that is staggered and is also Ising-like.
+
+[00:16:35]
+[Lecturer]: And all of these different models, they can have very different physics in the microscopic scale—they're completely different, completely different particles, completely different degrees of freedom—but in their low-energy and long-wavelength behavior, they all are universal, they flow to the same fixed point. So this is kind of maybe one of the most important reasons, or most important contributions of RG. It gives us a rigorous method to analyze what kind of models would have what kind of behavior, and it also helps us narrow down significantly the number of theories we need to solve, right? Because instead of solving every different point in phase space, you just choose the fixed points, because any other place will flow away as you do the RG and finally arrive at some fixed point. So this is kind of the general idea. Okay, any other questions?
+
+[00:18:10]
+[Student]: Just a more technical question: you do not mean, when you wrote $\beta$, you do not mean the beta function, right? You just notate this as $\beta$, right?
+
+[00:18:25]
+[Lecturer]: What do you mean, "the beta"? Ah, you mean that in math there's a...
+
+[00:18:30]
+[Student]: Yeah, like gamma function. It is not this, right?
+
+[00:18:35]
+[Lecturer]: No, no. It's for every model or theory, you're going to have a different beta function. And typically we don't obtain the full beta function. It's very rare that one can obtain the full beta function. Typically what we have is something like an expansion, a power series of this function. Okay?
+
+[00:18:55]
+[Student]: Okay.
+
+[00:19:05]
+[Lecturer]: Okay, so let's see a simple example, which is the transverse-field Ising model (TFIM). Okay? So has anyone encountered the transverse-field Ising model?
+
+[00:19:25]
+[Student]: Yes.
+
+[00:19:30]
+[Lecturer]: So Joseph, you've seen the transverse-field Ising model. Anyone else?
+
+[00:19:38]
+[Student]: No.
+
+[00:19:45]
+[Lecturer]: So this is maybe the simplest possible model of a quantum phase transition. Okay? It looks like this:
+$$H = -\sum_j J \sigma_j^z \sigma_{j+1}^z - h \sum_j \sigma_j^x$$
+So I'm taking the interactions to be ferromagnetic, and then there is a magnetic field $h$. Now, the point is, because this term and this term do not commute with each other, this model becomes essentially quantum. Okay? It means that even in the ground state, you can have what we call quantum fluctuations. So in the limit, you know, if I look at the phase diagram, I draw $h/J$, and say here I have $1$. Then, okay, here I don't know what's going to happen, but you know, if I go to very, very large $h$, then all the spins are kind of pointing in the $x$ direction. And in the other regime, where $h$ is much smaller than $J$, we have all the spins, say, pointing up or all the spins pointing down. Okay? This is a...
+
+[00:21:15]
+[Lecturer]: And it turns out that one can use something known as a Jordan-Wigner transformation to map... Okay, so I might even give you an exercise on that. Jordan-Wigner transformation. The Jordan-Wigner transformation maps these two terms to each other, and therefore we can conclude that if there's a phase transition, it must happen here, at $1$, a quantum critical point (QCP) at $h/J = 1$. Okay?
+
+[00:22:00]
+[Student]: What is the $1$ again?
+
+[00:22:05]
+[Lecturer]: $h = J$. Clear? Okay? So now let's see how we perform such an RG. Let's assume that we're in this regime here. So to see how the RG works, let's assume we're in the limit of $J \gg h$. Okay? 
+
+[00:23:05]
+[Lecturer]: Now what we imagine is, imagine that we have our spins sitting there, okay, in different sites. And now we basically block them. Like I said before, each pair we put in a block. Okay? And so initially, right, we had $J$ here and also $J$ here, and in each one of them we had a magnetic field $h$, $h$..
+
+[00:24:10]
+[Lecturer]: And in each one of them we had a magnetic field $h$. Right? So let me write the block Hamiltonian, the Hamiltonian of the block. Okay? And let me define four states. Define a block made of two neighboring spins and write with the following states.
+
+[00:25:00]
+[Lecturer]: So I'm going to deliberately write the terms in terms of high-energy and low-energy terms. So the low-energy terms, I denote them, it's this ($|\tilde{\uparrow}\rangle = |\uparrow\uparrow\rangle$) and this ($|\tilde{\downarrow}\rangle = |\downarrow\downarrow\rangle$). The high-energy states, $|e_1\rangle$ is up-down ($|\uparrow\downarrow\rangle$), and $|e_2\rangle$ is down-up ($|\downarrow\uparrow\rangle$). Okay? And then I can write the Schrödinger equation. The block Schrödinger equation is given by...
+
+[00:25:55]
+[Lecturer]: ...so we have this $4\times 4$ Hamiltonian matrix:
+$-J$, $0$, $-h$, $-h$;
+$0$, $-J$, $-h$, $-h$;
+$-h$, $-h$, $J$, $0$;
+$-h$, $-h$, $0$, $J$;
+multiplying $(|\tilde{\uparrow}\rangle, |\tilde{\downarrow}\rangle, |e_1\rangle, |e_2\rangle)^T$.
+Let me make this a bit more efficient.
+
+[00:27:15]
+[Lecturer]: Now the idea is that if you look at this spectrum, then you see that there's a huge gap, right? There are two low-energy states that are at energy $-J$, and two high-energy states that are at energy $J$. So if we're looking for the low-energy, okay, physics, then we can basically eliminate these high-energy states from the theory. Then you see that each one of these blocks here retains the same number of degrees of freedom, or the same Hilbert space if you like, right? Just two states, because we eliminated two of the four states.
+
+[00:28:05]
+[Lecturer]: And therefore I'm ensured that I'm going to still have an effective spin degree of freedom. Okay? And the only question is, what kind of effective theory do I get when I think about these block spins? Like how are they coupled? What is their model? Okay, so to do that, I'm going to eliminate from the Schrödinger equation—I want to eliminate the high-energy states. So it's very straightforward to obtain, you know, if I solve the last two rows in this matrix equation, I can isolate these excited states, and I find that they're equal to:
+$|e_1\rangle = \frac{-h}{E-J}(|\tilde{\uparrow}\rangle + |\tilde{\downarrow}\rangle)$, and same thing for the excited state $|e_2\rangle$.
+
+[00:29:45]
+[Lecturer]: Okay? Now the next step would be to plug these equations into the remaining two equations. So what we get—is that clear? Any questions up to now? No questions. Okay, good.
+
+[00:30:10]
+[Student]: $|e_1\rangle$ is equal to $|e_2\rangle$ in this representation?
+[Lecturer]: You see, this is kind of like, yeah, first of all, yes. Basically what it's telling us is that the virtual occupation at $|e_1\rangle$ and $|e_2\rangle$ is equal, and there's a symmetry between them, so there is no reason why they should be occupied at a different level. You see, this kind of factor of $\frac{h}{E-J}$ is kind of like a perturbative term, where you live in this low-energy effective manifold and you can hop to the high-energy manifold and back down. That's basically the physics. You'll see it more clearly in a second, but the fact that they're equal is just telling you that it's really the same. Like there isn't even a difference in the phase when you jump to these high-energy states. Okay?
+
+[00:31:15]
+[Lecturer]: Now I plug these equations into the two first rows, and I get:
+$(-J - \frac{h^2}{E-J})|\tilde{\uparrow}\rangle + \frac{h^2}{E-J}|\tilde{\downarrow}\rangle = E|\tilde{\uparrow}\rangle$, and we get exactly the same equation for the $|\tilde{\downarrow}\rangle$ guys. Okay? So now, first of all, I want to argue that this is negligible, but that's less important. But if I look at this equation, you see that... okay, you know what, let's forget about that comment, that's not important.
+
+[00:32:10]
+[Student]: Yeah? I'm sorry, I'm not that concentrated at home, but I'm not sure how did you get to these equations from the matrix? Is it just simple algebra?
+[Lecturer]: It is simple algebra, because each one of these rows represents an equation, right? A linear equation.
+[Student]: Yes, yes.
+[Lecturer]: Okay. So imagine that I take these two rows multiplying this equals that, and I isolate $|e_1\rangle$ and $|e_2\rangle$. Then I get these two equations.
+[Student]: Okay.
+[Lecturer]: Right? Then I take these and I plug them in these two equations. Okay?
+[Student]: Okay, good, and then you...
+[Lecturer]: And then I get this. Okay, good.
+
+[00:33:55]
+[Lecturer]: Now what you see here basically is a new local Hamiltonian, okay? You get a new local Hamiltonian which is something like this. So let me first go back to this theory for a moment. You see this theory? This theory has two types of terms. There are terms that connect neighboring sites, and there is the local Hamiltonian term. Because this term and this term are degenerate, they actually only shift the energy. So you can rewrite this thing as something like:
+$\frac{h^2}{E-J}|\tilde{\downarrow}\rangle = \tilde{E}|\tilde{\uparrow}\rangle$ and $\frac{h^2}{E-J}|\tilde{\uparrow}\rangle = \tilde{E}|\tilde{\downarrow}\rangle$, where $\tilde{E} = E + J - \frac{h^2}{E-J}$. Okay?
+
+[00:35:05]
+[Lecturer]: And the structure of this Hamiltonian is basically something like—we get $-h' |\tilde{\uparrow}\rangle \leftrightarrow |\tilde{\downarrow}\rangle$, let's call it $h'$, $-h' |\tilde{\downarrow}\rangle = \tilde{E} |\tilde{\uparrow}\rangle$. So what this implies is that we found that the local part of our effective Hamiltonian is this $h'$ guy, which is exactly minus this thing. Okay? Now if we think about what is the coupling between these spins, okay, if I want to write the effective $J$ between these blocks, okay, then you can convince yourself that each block like this still has an energy $J$.
+
+[00:36:10]
+[Lecturer]: So for example, if this spin here is $|\tilde{\uparrow}\rangle$ and this is $|\tilde{\downarrow}\rangle$, then you're going to pay a price $J$. And if they're in the same direction, you're going to gain an energy $-J$. So all this is coming to say that I want to argue that $H'$, the renormalized Hamiltonian, is going to be:
+$H' = -\sum_j J' \tilde{\sigma}_j^z \tilde{\sigma}_{j+1}^z - h' \sum_j \tilde{\sigma}_j^x$,
+let's imagine that these spins were renormalized, they're like effective spins, where $J' = J$ and $h' = \frac{h^2}{J-E}$.
+
+[00:37:25]
+[Lecturer]: Okay? Now in principle I want to remind you that we're looking at the low-energy effective theory, so $E$ is basically negligible compared to $J$ ($E \ll J$). So what I want to argue is that we can think about this as $h' \approx \frac{h^2}{J}$. Okay? So that's what we found. We now found how the couplings change under this RG transformation. Okay? And we can even make this into an RG equation, right?
+
+[00:39:15]
+[Student]: Wouldn't $h'$ be minus $\frac{h^2}{J}$?
+[Lecturer]: Why minus?
+[Student]: This is how we defined it, there is a minus in the...
+[Lecturer]: No, no, no, I absorbed the minus into this denominator.
+[Student]: Ah, okay.
+[Lecturer]: The denominator is switched.
+[Student]: Mhm.
+[Lecturer]: It would be very problematic if it would flip sign, because at each step of the RG it flips sign and I cannot write an RG equation. Mhm. Okay, but this is not the case, luckily for us. Okay?
+
+[00:39:45]
+[Lecturer]: So we can write RG equations by defining, let $\ell$ denote the RG step. Then we can write something like:
+$h_{\ell+1} - h_\ell = \frac{h_\ell^2}{J} - h_\ell = (\frac{h_\ell}{J} - 1)h_\ell$.
+Okay? And now, without loss of generality, let $d\ell = 1$. Okay? So basically I'm thinking about each one of these steps. So imagine, for example, we're in the limit where $J$ is much, much larger than $h$, and let's assume you start at some value... well, you're going to get some sort of—so this is $\ell = 1, 2, 3$—then you decay very, very quickly, right? Basically a decay like this.
+
+[00:40:55]
+[Lecturer]: And now what I want to do is I want to define a slope. So this basically is my $d\ell = 1$. So all this is to say that this reminds us of an RG equation:
+$\frac{dh}{d\ell} = (\frac{h}{J} - 1)h$, and $\frac{dJ}{d\ell} = 0$, because nothing happens to $J$ under this RG transformation. Okay?
+
+[00:41:35]
+[Lecturer]: Now let's plot what we have. So here we have $h/J$, here we have the point $1$, and the regime of validity that we're in is this regime ($h/J < 1$), and we find that in this regime the flow is towards even smaller $h$. Right? Now if you believe this RG equation beyond the limits of its validity, then there is a putative quantum critical point here, right? Because basically the flow that we get is towards this direction, because you see this thing is negative as long as $h < J$, but once it becomes larger than $J$, we have flow towards the other direction.
+
+[00:42:40]
+[Lecturer]: And in fact, despite the fact that we derived these equations perturbatively at large $J$, they turn out to be correct—like they capture the right position of the critical point, but they're actually only valid here in this regime. And they basically show us that as you coarse-grain more and more and more, these quantum fluctuations of the blocks of the spins become less and less important.
+
+[00:43:50]
+[Lecturer]: And this actually also has a lot of physics in it, because when you have microscopic degrees of freedom, they tend to tunnel quite often and you get these superpositions. But as you block more and more spins, they basically become these kind of heavier classical objects. And therefore these huge block spins, their chance to basically flip becomes very small. So what we typically have is you could imagine that if in the original model we had this or that locally and you could hop between them, now what we have is something like a block spin, and to really hop between these, what you have a lot is kind of hopping to one of these high-energy states and then hopping back down, or hopping like that.
+
+[00:44:55]
+[Lecturer]: But to do that, you actually need to go through two steps like that. And you can imagine that as the block is becoming larger and larger and larger, these quantum fluctuations are becoming weaker and weaker and weaker. And that's really what this RG transformation is telling us: it's telling us that at low energy and long wavelengths, this theory is essentially becoming a classical Ising model, and the quantum fluctuations induced by the transverse field go to zero. Okay?
+
+[00:45:40]
+[Lecturer]: So that was an example, now let's do the real deal. Ah, maybe I'll make a comment. So first of all, just to make a connection, what we found here is that $\beta_h(h) = (\frac{h}{J} - 1)h$. Okay, just to make a connection, and I divided this behavior: so here in this regime you have $\beta_h(h) < 0$, and this is what we call irrelevant. And if $\beta_h(h) > 0$, it's relevant. And here, at this point ($h/J = 1$), $\beta_h(h) = 0$, and this is what we call a marginal perturbation. Okay?
+
+[00:47:15]
+[Lecturer]: Questions about that?
+[Student]: This is everything happening at zero temperature, right? It's only quantum fluctuations?
+[Lecturer]: Well, temperature... let's see. You could—there are ways to argue that you can continue this same method for finite temperature, just temperature sets a cutoff. But that requires some argumentation, exactly what you mean. But again, what we're discussing here is the properties of a Hamiltonian.
+
+[00:48:20]
+[Lecturer]: And a Hamiltonian just describes the energy spectrum of a system. So it might be connected to a bath or whatever. Okay?
+
+[Student]: Sure.
+
+[Lecturer]: Okay, now let's take a 15-minute break. And after the break, what we're going to do is what is known as Wilsonian RG. That means—okay, let me just complete the sentence—that means that we're going to do this coarse-graining in momentum space. Yes, what's the question?
+
+[00:49:10]
+[Student]: I'm not sure where in our analysis in the example we assumed that we are doing RG in the region $J \gg h$, like when exactly did we do it? We assumed this?
+
+[Lecturer]: So what you can see here is that basically the spectrum of this block Hamiltonian is split into two states that are low in energy and two states that are high in energy. Right? So you have like two states, and then two states that are high in energy. And the distance between them is $2J$. Okay? And the physics that's going to affect locally here between them is of order $h$. Right?
+
+[Student]: Okay.
+
+[00:50:15]
+[Lecturer]: So for this procedure to be accurate, and, you know, for example, when I neglected this $E$ here—here, I neglected this $E$—I actually cheated. Because this elimination procedure that I did here is not something that you can generally do, right? Because you're trying to solve a Schrödinger equation. Schrödinger equation has $E$ here and has $E$ here. What I did was effectively throw away the $E$ on this side, because I said $E \ll J$. That was the justification, because we're looking at energies, we're looking at physics here, at this scale here, which is much smaller than $J$. And that was our justification, but you can't do that generally. Okay, and it only becomes justified if you have this large scale.
+
+[00:51:20]
+[Lecturer]: Basically, you know, if you look at this term for a moment—see this term? It's basically second-order perturbation theory, right? It describes, it describes basically the matrix element to go from here to here is $h$. The energy denominator is basically $J$. So what we're describing is, you see, there are two types of processes you can do. You can either go up here and then go down there, and that gives you a coupling between them, which is order $h^2 / J$, and that's this term. But you can also go up here and go back down to the same state, which is also $h^2 / J$, and that's this term here.
+
+[00:52:20]
+[Lecturer]: And overall, what this implies is that what this implies is that this method of neglecting the energy in this elimination of states that I've done is valid only in the same regime where second-order perturbation theory is valid. Because this is—you look at it, it's basically second-order perturbation theory.
+
+[00:53:20]
+[Lecturer]: And you can ask, perturbation theory in what? Perturbation theory in $h$, $h/J$. Okay?
+
+[Student]: Could we have done it like the other way around, like assuming that $h$ is much bigger than $J$, and then the block will be $\tilde{E}_1$ and $\tilde{E}_2$, up and down?
+
+[Lecturer]: You can, and you will.
+
+[Student]: Okay.
+
+[Lecturer]: That will be your exercise. Okay? Okay, so let's go on a 15-minute break, come back at 4:15. Go get something to refresh yourselves.
+
+[Student]: Sababa.
+
+[00:54:00]
+[Lecturer]: Okay, let me pause the... [Break / recording paused and resumed] Let's continue the recording. Okay.
+
+[00:54:30]
+[Lecturer]: Okay, so the idea behind the Wilsonian RG approach is—this is the much more common, I would say, and powerful technique for translationally invariant systems. So you'll find that the real-space RG we just described, for example, is a powerful method in disordered—for example, in disordered spin chains, spin glasses, stuff like that. But if we're talking about some translationally invariant system like quantum electrodynamics, you know, Fermi liquids, all sorts of stuff like that—they don't have to be really translationally invariant, but to some extent translationally invariant approximately—then we want to do the RG process in momentum space, and not in real space.
+
+[00:55:25]
+[Lecturer]: And then the idea is that, you know, when we did the procedure before—you know, if I look at this thing—there are these kind of RG steps. Okay, sorry, this is the $l$. This is $l$, it's like the RG step, and we're jumping from like one to the other. And here, you know, if you like, this is kind of the microscopic scale. And this, you know, and over there it's the thermodynamic limit, macro. Okay, we're growing. So it means that this essentially, the fact that there is a first step here, actually implies that there is like a cutoff. That's where we start the method.
+
+[00:56:25]
+[Lecturer]: So the same kind of thing happens in momentum space. You can imagine that we have some theory, okay? And we have some momenta, kind of like $k_2$ and $k_1$. And then we define—the simplest possible scenario is we define something like a sphere, and the radius of this sphere is something which we denote by $\Lambda$, and $\Lambda$ can, for example, be, you know, $1/a$, you know, this microscopic scale. Okay?
+
+[00:57:10]
+[Lecturer]: And then what we're going to do is we want to do something that's similar to this coarse-graining. Okay? So how do we do the coarse-graining in this case? We define—we define our moral grounds here. Okay, we define, you know, a small ring. Okay, let's call it a ring. So we define a second radius, let's call this $\Lambda / b$, right? Remember $b$ was like our stretching parameter. Right? So $x$, remember that we went from like $\Delta x$ to $b \cdot \Delta x$, being, you know,
+
+[00:58:10]
+[Lecturer]: the scale. Now it's kind of like $\Delta k$ goes to $\Delta k / b$. And that makes perfect sense, right? Because if I'm shrinking the momenta, it's like stretching in real space, because the momentum and position have this kind of conjugate relationship, that, you know, smaller momenta means larger length scales. Okay? And then we have this kind of ring here. Okay? This ring of states is like what we're going to call fast modes. So everything in here we call fast, and everything in here we call slow.
+
+[00:59:10]
+[Lecturer]: And then the way you do the same procedure of the RG is that you, you know, this elimination that we did of the high-energy states, we're going to do the same thing here. We're going to eliminate these fast modes and obtain a renormalized theory for the slow modes. So let's see how that works. First thing I want to mention is that if I have a field $\phi_k$, then I can basically divide it into two regimes: so I have $\phi_k^s$ (slow) if $|k| < \Lambda / b$, and $\phi_k^f$ (fast) if $\Lambda / b < |k| < \Lambda$. And $\Lambda$ is like our high-energy cutoff, nothing exists above it. And again, $b > 1$ is some number larger than 1. Okay? Any questions up to now?
+
+[01:00:25]
+[Student]: Didn't you say that you will eliminate the fast ones?
+
+[Lecturer]: Yes, we will, we will. No, no, right now I'm just dividing it.
+
+[Student]: Okay.
+
+[Lecturer]: I didn't teach you yet how to eliminate. I'm just saying that in the same philosophy of what we had in the real-space RG, where we eliminated these high-energy states and obtained an effective low-energy theory for these new block spins, we're going to do the same thing here. I just want to, you know, kind of make a connection that integrating out the very highest momenta is exactly like the coarse-graining procedure. Because the highest momenta are like the most rapidly varying features in the—you know, these are like contributions to fluctuations or spatial fluctuations that are very rapidly changing. And if I integrate them out, I get an effective theory that is actually describing only collective, you know, motion of many degrees of freedom.
+
+[01:01:40]
+[Lecturer]: Okay. So then if I look at a Gaussian theory—so let's do the RG of the Gaussian theory, it's kind of trivial. So if we have a Gaussian theory, $S$ is equal to an integral $|k| < \Lambda$, $d^d k$, and we have $\frac{1}{2} \phi_k (k^2 + r) \phi_{-k}$, okay? $\phi_{-k}$, actually. I might forget that minus, remind me if I do.
+
+[01:03:00]
+[Lecturer]: Yeah. And now the point—what's nice about the Gaussian theory is that you can see that because the Gaussian theory only couples $k$ to another $k$, it basically splits naturally into two disconnected sectors: $S_0$—let's call this $S_0$, it's the Gaussian theory, okay—$S_0^s + S_0^f$, right? Where this guy is kind of the integral where $|k| < \Lambda / b$, $d^d k \, \frac{1}{2} \phi_k^s (k^2 + r) \phi_{-k}^s$, and this guy is the integral where $|k|$ is between $\Lambda / b$ and $\Lambda$. Okay?
+
+[01:03:55]
+[Lecturer]: So the first step of the RG—first step—is to integrate out the fast modes. So we write something like, you know, $Z = \int D[\phi^s] D[\phi^f] e^{-S_0^s - S_0^f}$—oh, sorry, I forgot to mention, this is $\phi^s$, this is $\phi^f$. But when we do the integration, we basically get two completely decoupled theories, which is $Z_f \int D[\phi^s] e^{-S_0^s}$. And $Z_f$ is nothing but the expectation value—well, you know, just the Gaussian integral.
+
+[01:05:10]
+[Lecturer]: Okay. Now the point is that because in this case $f$ and $s$ are completely decoupled sectors, this step of the RG is trivial. It doesn't modify the slow part. We will see in a moment that once we don't have a Gaussian theory, that's when they start affecting each other, okay? And that's going to be interesting. But for now, this step of the RG was completely trivial. Okay?
+
+[01:05:45]
+[Lecturer]: The second step of the RG is stretch. Okay? What do you mean, stretch? So, exactly like I redefined the space with this $b$ parameter, now I'm going to define a new momentum $k' = b k$. Okay? And that means that if I have a theory which is $\int_{|k| < \Lambda/b} d^d k \, \frac{1}{2} \phi_k (k^2 + r) \phi_{-k}$, then this thing is actually equal to $\int_{|k'| < \Lambda}$... okay? So now I've stretched—I've basically taken this, you know, this slow region here, okay, and I've stretched it out to the boundary. I've redefined the coordinates such that it goes back to the same value outwards. I'm stretching it. And as a function of this stretching, I'm going to have some...
+
+[01:07:50]
+[Lecturer]: ...to the same value outwards, kind of stretching it. And as a function of this stretching, I'm going to have some tree-level renormalization of parameters, and in particular, what I'm going to have is $\phi_{k'}$, and then I have here $\frac{k'^2}{b^{d+2}} + \frac{r}{b^d}$, $\phi_{-k'}$. Sorry, $b^d$, not $d$, $b^d$. Yes, and $d^d k'$. Now where did I get these powers of $b$? Well, I got them because I changed variables, and this $k'^2$ contributed this extra factor of $b^{-2}$. Okay?
+
+[01:09:15]
+[Lecturer]: Now I'm almost done, so now the last step—and this step depends on the fixed point you chose, in this case we're doing it around a Gaussian fixed point—so what you do is you redefine the fields like this: $\phi'_{k'} = b^{-(d+2)/2} \phi_{k'}$. Okay? So basically we are also shrinking, if you like, the fields appropriately to absorb this factor here.
+
+[01:10:15]
+[Lecturer]: Now what it implies, first of all let me write what you get: a theory that is again defined on the same cutoff, $\int_{|k'| < \Lambda} d^d k'\,\frac{1}{2} \phi'_{k'} (k'^2 + b^2 r) \phi'_{-k'}$.
+[Student]: $b^2$ times $r$.
+[Lecturer]: Oh, yeah, $b^2$ times $r$. Thank you. Good. And we can call this thing $r'$.
+
+[01:11:30]
+[Lecturer]: So what you see here is that I've now completed the RG process, because I came back to a theory that looks exactly the same, and I've made sure that the fixed-point part of the action, which in this case is this $k^2$ term, maintained the same structure. The only thing that changed is this mass term. So what we have here for this mass term is that $r' = b^2 r$. That's the equation that we got. Because this is a Gaussian theory, the only perturbation I have is $r$, that's the only thing I can consider.
+
+[01:12:30]
+[Lecturer]: Now I want to make a few comments about that. The first comment is that we can write an RG equation, right? Because we can say that $b$ is something like $e^{dl}$, it's like an infinitesimally small change, which is something like $1 + dl$. And that implies that $r(l + dl) = (1 + 2\,dl)\, r(l)$. And if I move things around, I get that $\frac{dr}{dl} = 2r$. And this is our equation. Okay?
+
+[01:13:20]
+[Lecturer]: So what you can see basically is that $r$ is always relevant. So if I plot—here I have $r$, here I have $r = 0$, and then I have runaway flows in both directions. Okay? And I can actually solve for $r(l) = e^{2l} r(0)$. So it's growing exponentially with this kind of rescaling. Okay, so that's one comment.
+
+[01:14:15]
+[Lecturer]: The second comment is I want to talk about something about correlations and exponents: we can also deduce what is the scaling in real space by looking at the Fourier transform, right? Because $\phi(r) = \int d^d k\, e^{i k r} \phi(k)$. Now we can use the RG transformation, so this is like $\int \frac{d^d k'}{b^d}\, e^{i k' r'} b^{(d+2)/2} \phi'_{k'}$—so I rescale both $r$ and $k$ together, and because I'm stretching one and shrinking the other, they compensate for each other—and then I get $b^{(d+2)/2}$ from the field $\phi'_{k'}$, okay? And then this thing is exactly $b^{-(d-2)/2} \phi'(r')$. So what we find overall is that there's a relationship $\phi(r) = b^{-(d-2)/2} \phi'(r')$. So what that implies is that if I look at correlation functions—
+
+[01:15:35]
+[Student]: Can you explain why $r'$ is rescaled like $k'$, because previously we saw it rescaled quadratically with $b$?
+[Lecturer]: Oh, oh, oh, this is bad, this is bad. No, no, that's not the same $r$. Let's call it $x$. Okay, it's a coordinate, it's like space. It's a Fourier transform. $r$ here is a perturbation in the theory, something else, it's a mass term.
+[Student]: Okay, okay, okay.
+[Lecturer]: Sorry.
+
+[01:16:25]
+[Lecturer]: But what I wanted to say is that $G(r)$, which is something like $\langle \phi(r) \phi(0) \rangle$, this thing will now be equal to $b^{-(d-2)} G'(r')$. Okay? So we can use this because we know how the fields kind of rescale. And generally we can denote this exponent $\Delta = d - 2$ in our case,
+
+[01:17:20]
+[Lecturer]: ...but generally what we denote is that $\Delta = d - 2 + \eta$. This is known as the anomalous dimension.
+
+[01:17:50]
+[Lecturer]: And the point is that because we're at the Gaussian fixed point, then $\eta = 0$. There is no anomalous dimension, and the scaling of the Green's function is exactly $1/b^{d-2}$ in real space. But just to point out, for a general fixed point you can have deviations. That's like just one critical exponent where RG can give you how correlations depend on space. It can also give you other things, but I'm not getting into that. Okay. Good. So that's the Gaussian theory. Now let's move to the $\phi^4$ field theory.
+
+[01:18:35]
+[Student]: Where did we assume in our calculation that we are in a fixed point?
+
+[Lecturer]: Good question. So the fixed point around which we're flowing is this fixed point. Where did we assume that? Well, we assumed that here. You see, this redefinition of the fields is our choice. How did we choose it? We chose it such that this term is invariant. Okay? And what we mean is that that part of the action, if we define the RG transformation the way I just did, that part of the action is actually invariant under the transformation. And that's by the way why they call it the renormalization group, because they look at it as if it's a transformation that leaves the action invariant. Okay?
+
+[01:19:40]
+[Student]: What's the...
+
+[Lecturer]: What's the what?
+
+[Student]: Transformation?
+
+[Lecturer]: So we redefined our fields, you see?
+
+[Student]: Yes, yes.
+
+[Lecturer]: Okay? This redefinition was not chosen arbitrarily. It was chosen exactly to make this term in the action, okay, invariant under the transformation.
+
+[Student]: Okay, that I see.
+
+[01:20:05]
+[Lecturer]: And that means that this part is our fixed point. That's why this is the fixed point, because if you park here, you're fixed, right? I defined the RG transformation in a way that if you start from $r = 0$, you'll stay there. You won't flow anywhere. Is that clear? You also see it from the RG equation. Look at the RG equation, see? If $r = 0$, nothing happens. Is that clear or not?
+
+[01:20:50]
+[Student]: Yeah.
+
+[Lecturer]: If it's not, then don't be shy.
+
+[Student]: It's kind of subtle, like what you said is that you wanted that when we're in the fixed point, then the Lagrangian is invariant. That's what we want.
+
+[01:21:15]
+[Lecturer]: Well, wait a second. We define the fixed point that we choose—it's our choice. Okay? Basically, you can think about it this way: you divide your action into like a fixed-point part, which is typically just the Gaussian part, okay? And a bunch of perturbations, or couplings, we call them. And then when you nullify... okay, and now all these couplings, they flow under the RG. So when you do the RG transformation, they change.
+
+[01:22:10]
+[Lecturer]: But the whole point of the fixed-point part of your action is that you define it in such a way that it doesn't change. For example, in this case I could have chosen the fixed point differently. See, I could have not had this $k^2$ here and only absorbed this, and then I could make this part of the action fixed. And then what I would find is that this guy is actually irrelevant. I'd find that I'd have to define, you know, a coupling, let's call it $c^2$ or something, and I'd find that $\frac{dc^2}{dl} = -2c^2$. That's what I would find, for example. I would find that around the massive fixed point, the velocity or the coefficient in front of the $k^2$ term is irrelevant. You see? So it's basically my choice what is a fixed point or what is not. But once I chose that fixed point, then this redefinition—so I could choose this to be my fixed point or this part to be my fixed point—but once I chose one of them, I redefine the fields in such a way that that part of the action stays invariant under the RG, and hence the term "fixed point," right? Because it means that if that part is the only thing you have in your theory—that's the fixed point basically—then it's fixed. It doesn't flow. Is that clear?
+
+[01:23:55]
+[Student]: Yeah, that's better.
+
+[Lecturer]: It's not clear, but it's better.
+
+[Student]: Yeah, it's kind of a hard subject, but eventually I will understand it maybe.
+
+[Lecturer]: No, no, don't be shy to ask. I agree, it's confusing.
+
+[Student]: Yeah, I think now I'm to the point that I'm not sure what to ask, so...
+
+[01:24:25]
+[Lecturer]: Well, you know, imagine... okay, let's get back to that point in a second. Let me add another term, another perturbation. And then it's going to be a little bit easier for us.
+
+[Student]: Can I ask a question before?
+
+[Lecturer]: Yes.
+
+[Student]: Is there a general way to maybe know if the fixed point is a stable fixed point or an unstable fixed point? I mean if there is a small perturbation, it will easily flow to another direction or it will go back to the fixed point?
+
+[Lecturer]: That's the whole point of—that's it. You just described basically... that's the work we have to do. To like maybe the lowest order. So in the end what we do is we derive RG equations, and then what you're describing is linearization of the RG equations around the fixed point. So you can linearize them around a fixed point, and then you just have directions. So if the eigenvalue of this linearized matrix thing is a positive eigenvalue, it means that you're flowing away. It's what we call a relevant direction. And if the eigenvalue is negative, that implies that that's an irrelevant direction, so you're basically flowing in that regime towards the fixed point. Now if you're flowing everywhere towards the fixed point, then it's a stable fixed point. Okay? If you're flowing away from the fixed point everywhere, it's an unstable fixed point. But if there are relevant and irrelevant directions, then it's, you know, more complicated.
+
+[01:26:15]
+[Lecturer]: And in this specific case, like in a $\phi^4$ field theory kind of thing, it's kind of general. Like this $r$ is what we typically call the tuning parameter because it tunes us between positive and negative mass. And as you know, negative mass is like an instability in the Ginzburg-Landau theory, and positive mass is like stable. So you can think of $r$ as like a tuning parameter between two phases, and then the tuning parameter in phase transitions is kind of generically always just relevant. It's a relevant perturbation.
+
+[01:27:10]
+[Lecturer]: So typically we don't consider this direction as an instability. What you'll often do is you'll look in the manifold of $r = 0$, which is like the critical manifold, or the separatrix if you like, between order and disorder. And then if you find fixed points on this manifold, then you can really get this kind of behavior where you have stable and unstable fixed points. But with $r$ it's kind of difficult to have a really stable fixed point because it doesn't really have a meaning.
+
+[Student]: Yeah. Okay, thank you.
+
+[Lecturer]: Okay. So the $\phi^4$ field theory. So what we're adding, we're adding this term to the action, and I'm writing it in real space first. Notice that I'm using a slightly different notation than what we used when we studied Feynman diagrams. So instead of $4!$, I'm writing $4$: $S_4 = \frac{u}{4}\int d^d x\,\phi^4(x)$. Why? Because I want to make your life hard. Let's call this $x$ because you said that it confused you. Okay?
+
+[01:28:35]
+[Lecturer]: And now we can also write this in momentum space: $S_4 = \frac{u}{4}\int \prod_{j=1}^4 d^d k_j\,\delta^{(d)}(\sum_j k_j)\phi_{k_1}\phi_{k_2}\phi_{k_3}\phi_{k_4}$. By the way, each $d^d k$ like that has a $1/(2\pi)^d$, but I think that at this stage of the course you can allow me to use units where $\pi = 1/2$, right? Thanks. Wait a second. Hold on. Let's take a short break because I need to arrange for electricity here. Hold on, one moment.
+
+[Break / silence]
+
+[01:29:45]
+[Lecturer]: Zoom, I'm... okay. Okay, so yeah, I was... so we have these four guys here, then we have a delta function $\delta^{(d)}(\sum_{j=1}^4 k_j)$, so conservation of momenta coming from the fact that interaction is local, then we have $\phi_{k_1}\phi_{k_2}\phi_{k_3}\phi_{k_4}$. Good.
+
+[01:30:20]
+[Lecturer]: Now let's see how we continue. The first thing we need to know about this is how does it stretch? So let's say I stretch the momenta. This is called the tree-level RG process. Then let's see how I stretch it. So I write $\frac{u}{4}$, the integral $\prod_{j=1}^4 \int d^d k'_j \frac{1}{b^{4d}}$, because I have $d$ dimensions and four momenta. And then I have $b^d \delta^{(d)}(\sum_j k'_j)$. So the delta function has units, unfortunately, so that gave us this guy here. And then finally the fields also have powers of $b$ because I changed the fields, so I get $b^{4(d+2)/2}$—that was the dimension of the fields—and then I have $\phi'_{k'_1} \phi'_{k'_2}$...
+
+[01:31:50]
+[Lecturer]: ...you know what, let me—I'm tired of all these $k$'s, let's just call them $1, 2, 3,$ and $4$. Okay? And...
+
+[Student]: You already integrated out the fast modes, right?
+
+[Lecturer]: No, no, I haven't integrated out the fast modes. Let's assume I integrated out the fast modes, but I didn't really take that into account yet. That will be more complicated because if you remember last time when we integrated out the fast modes, they were completely decoupled from the slow modes, so they didn't affect the slow part of the theory. But this time they obviously have couplings through this kind of four-field interaction.
+
+[01:32:45]
+[Lecturer]: But I know that even if they wouldn't be coupled, just the stretching has an effect. And what I'm doing right now is I want to understand what that effect is. Okay, so I'm just stretching. You'll see in a moment what I mean by that or why it's important. But bear with me a second. Basically what I want to argue is that this thing is equal to $b$... so if I add $4d$ to $2d$... let me count powers of $b$, okay? So I have $-4d$ because it's $1/b$, $+ d + 2d + 4$, right? And then this whole thing gives me $4 - d$.
+
+[01:33:45]
+[Lecturer]: So overall what I want to argue is that $S'_4$ becomes $\frac{u'}{4} \prod \int d^d k'_j\,\delta^{(d)}(\sum_j k'_j)\phi'_1 \phi'_2 \phi'_3 \phi'_4$, and I get—thank you very much—I get that $u' = b^{4-d} u$. And if I make this $b = e^{dl}$, make it like a small infinitesimal change, then I get that $\frac{du}{dl}$ at this level is $(4 - d)u$. Okay? So what we have here is a tree-level... Why is it called tree-level? It's called tree-level because diagrammatically... okay, let's put it aside why; in a moment you'll see why we call it tree-level. But the point is that this is like the lowest-order term. It comes only from the stretching part.
+
+[01:35:05]
+[Lecturer]: And here we really see this special behavior. We see that depending on the dimension, this perturbation can be either relevant, irrelevant, or marginal. And we find that there is what we call the upper critical dimension $d_{uc} = 4$. So above the upper critical dimension, these interactions are irrelevant, and one can argue—I might do that later, might do that in your exercise actually—that for $d$ larger than the upper critical dimension, mean-field theory exponents are the critical exponents.
+
+[01:36:00]
+[Lecturer]: So if we think about this as a Ginzburg-Landau theory now with the $\phi^4$ and $\phi^2$ term, and we analyze the critical exponents, like for example you know that $\langle\phi\rangle = \sqrt{-r/u}$ in this case, then this implies that we have this $\beta$ exponent equal to $1/2$, you know, the exponent $\beta$. Or if we look at the correlation function $G = \frac{1}{k^2 + r}$, which means that we have a correlation length $\xi \sim 1/\sqrt{r}$, and that for example implies that the critical exponent $\nu = 1/2$. Okay? These are all exponents of the mean-field theory.
+
+[01:36:50]
+[Lecturer]: And they're basically accurate—they become accurate when the interaction term is irrelevant, and the entire vicinity of the critical point is controlled just by this $r$. And I'm putting aside here some issue related to dangerously irrelevant terms, but besides that—which really doesn't change this conclusion—when you're above the upper critical dimension, then basically mean-field theory gives the accurate critical exponents. But what we want to do is we want to argue that basically there is some $O(u^2)$ here, and that's exactly what we're after. We want to obtain the $O(u^2)$: $\frac{du}{dl} = (4-d)u + O(u^2)$. We also have this $\frac{dr}{dl}$, which we just found is $2r + O(u^2)$. Okay? And we want to compute that.
+
+[01:37:55]
+[Student]: I also know that above dimension $4$, $\phi^4$ is not renormalizable.
+
+[Lecturer]: It's not renormalizable. Maybe that's this issue with... renormalizable. Why is that? I don't... okay, I'll check that. I'll check that, but it might be exactly this issue that above the upper critical dimension there are these what is known as dangerously irrelevant terms. So if you kind of naively interpret the critical exponents from the scaling of the fields, you won't get the right critical exponents. You have to be more careful than that. I don't know if that's what they call not renormalizable.
+
+[01:38:55]
+[Lecturer]: But if I remember from my high-energy courses, I think that in high energy when they say that a theory is not renormalizable, it's actually when it flows to strong coupling, isn't it? And it might be related to the fact that you know that there's a fundamental difference between high-energy and low-energy physics. 
+
+[01:40:10]
+[Lecturer]: Like condensed-matter physicists, they tend to look at low energy and long wavelength, because we're after the collective, emergent phenomena of many-body systems, while in high energy they say, okay, we live in some energy scale, you know, like $300\text{ K}$ here and do our experiments, but we want to know the laws of the universe, say in the Big Bang or at the Planck scale or something. So they do the opposite: they flow to like short wavelengths and huge energy scales. And you can do that. It just means that $l$, instead of making $l$ larger, you're making it smaller.
+
+[01:41:30]
+[Lecturer]: And instead of coarse-graining, you're actually dissecting. You know, you're taking these squares and making them smaller and smaller and smaller until you reach the microscopic, you know, Planck scale or whatever. And that is completely consistent with what you just said because indeed, if you would flow $l$ in the opposite direction, then you see that actually a negative beta function is actually relevant, right? And a positive beta function would be irrelevant. And then indeed, at dimensions larger than four, you know, the $\phi^4$ field theory, if you go to higher and higher energy scales, flows to strong coupling and is not renormalizable. I think that's what they mean by that. But, of course, you've been contaminated with these ridiculous high-energy ideas because you read too much of, you know, Peskin, and that's not the way we like to think about it. Okay?
+
+[01:42:35]
+[Student]: Yes, when the Iranian attack started and they told us not to come to the base, and I knew that I'm going to have a renormalization course today, so all the week I learned from Peskin about renormalization.
+[Lecturer]: Oh, I see. What race?
+[Student]: What?
+[Lecturer]: Ah, you mean in the army where you didn't have to go.
+[Student]: Yes, yes, they told us not to come because of the...
+[Lecturer]: Because no one needs... no one needs you guys actually.
+[Student]: Yeah, exactly. All guys...
+[Lecturer]: Or any other time, for that purpose. So I see, very interesting. Yeah, yeah, exactly. So yeah, so it's really—so it's one of these things that condensed matter and high-energy physicists like to joke around about, that, you know, we do RG in the opposite directions. It's kind of a joke. But, yeah. Okay. So, okay, good. I'm happy we settled that.
+
+[01:43:35]
+[Lecturer]: And tree-level... Okay, that's not so interesting.
+[Student]: At tree-level there are no fast modes, right? That's exactly...
+[Lecturer]: What?
+[Student]: At tree-level there are not—there are no fast modes. Everything is slow, right?
+[Lecturer]: I don't know. We'll see in a moment. Now let's do the next step of RG, which is actually the first step of RG. Okay? So, like you said: however, when we integrate out the fast modes in step one, we generate additional terms.
+
+[01:44:25]
+[Lecturer]: So the way to think about it is that if $S_0$ divides into $S_0^f$ and $S_0^s$, then $S_{\text{int}}$—oh, by the way, did I call this $S_4$? Oh, I called it $S_4$. Okay, let's stick to that notation. Then $S_4$ splits into $S_4^{ss}$, and it's antisymmetric, $S_4^{sf}$, and $S_4^{ff}$. Okay? So, basically, this part is going to create a coupling between these two, and they're going to affect each other. And let's see how that thing works.
+
+[01:45:25]
+[Lecturer]: So, imagine that we, you know, we want to compute, for example, the partition function, but only integrate over the fast modes. So we want to compute something like $\int D[\phi^f] e^{-S_0^f - S_4^{sf}}$, and then in principle we also have $-S_4^{ff}$. But because our fixed point is the Gaussian fixed point, we're not going to take into account the effects of this $S_4^{ff}$ here. We're treating it as a perturbation. It may appear at higher orders, okay? But at this order we can safely neglect this. Okay, if you like, this term is already proportional to $u$, and, yeah. So right now we're going to neglect this term.
+
+[01:46:40]
+[Lecturer]: Okay, good. So basically this expression is equal to $\langle e^{-S_4^{sf}} \rangle_0$, taken with the Gaussian theory. So this $0$ here denotes the fact that we're computing this with respect to the Gaussian fixed-point theory. Okay? Now how do we compute that? Well, okay, so that implies that our new action, $S'_s$, after the integration out, okay, is $S_0^s + S_4^{ss} - \ln \langle e^{-S_4^{sf}} \rangle_0$ like this. Okay? So this is the guy we want to compute. Okay? And we're computing it—the expectation value within the fast modes. Okay?
+
+[01:47:45]
+[Lecturer]: So how do we make such a—how do we do such a computation? Well, $\langle e^{-S_4^{sf}} \rangle_0$, because we're computing it within a Gaussian theory, we can use the cumulant expansion. So the cumulant expansion means that we basically write this as $\exp(C)$, where $C$ is this sum of the cumulants: $C = -\langle S_4^{sf} \rangle_0 + \frac{1}{2}(\langle (S_4^{sf})^2 \rangle_0 - \langle S_4^{sf} \rangle_0^2) - \frac{1}{3!}(\langle (S_4^{sf})^3 \rangle_0 - 3\langle (S_4^{sf})^2 \rangle_0 \langle S_4^{sf} \rangle_0 + 2\langle S_4^{sf} \rangle_0^3) - \dots$ and so on and so forth. This is the cumulant expansion. And the nice thing about this cumulant expansion—we'll see it in a moment—is that all these additional cumulants, like this—sorry, all these cumulants in the end, they become like a fluctuation such that the terms you subtract are exactly the disconnected diagrams.
+
+[01:49:20]
+[Lecturer]: We'll see it in a moment. But let's take term by term. So basically, all we really need to do is compute these cumulants. And now you might notice that these cumulants are exactly identical in structure to the things that we calculated when we learned Feynman diagrams in perturbation theory using Feynman diagrams, right? Because it's exactly powers of this quartic term. So we kind of have experience with that. Let's see how that works. So let's start from the first term, this... So what we're going to do now is we're going to calculate this cumulant and this cumulant. Okay? And that's where we're going to stop. Not going to do any more. Okay?
+
+[01:50:10]
+[Student]: Can I have a question?
+[Lecturer]: Yes.
+[Student]: Why do we have the $\ln$ above? I'm not sure.
+[Lecturer]: Oh, that's trivial, because the full theory, okay? Let me write the full theory. The full theory is an integral $\int D[\phi^f] D[\phi^s] e^{-S_0^f - S_0^s - S_4^{ff} - S_4^{sf} - S_4^{ss}}$, right? Now I'm integrating—so first thing, I'm neglecting this thing because I'm thinking about energy scales that are, say, very large, where this perturbation is still not important, and then I'm left with these other terms, and I integrate over... So I'm going to get something like an integral over $D[\phi^s]$—I'm integrating over the fast modes—and then I get $e^{-S_0^s - S_4^{ss}}$, okay, times this $\langle e^{-S_4^{sf}} \rangle_0$, and then I'm just re-exponentiating this into the—and then I get the effective action. This is this guy.
+[Student]: Okay, thanks.
+[Lecturer]: Okay. And by the way, I should add that here I also need to kind of restretch this and restretch that. So, if I'm already calling it prime... So basically this term, you see, is going to be restretched and is going to give us exactly this part of the equation. And this guy is going to give us like higher orders.
+
+[01:51:45]
+[Student]: Like what?
+[Lecturer]: Higher orders. It's going to give us higher orders.
+[Student]: Also, by the way, like, if you have—you said that you neglect $S_4^{ff}$ because you are looking at high energy, but fast modes shouldn't have high energy?
+[Lecturer]: No, no, but that's exactly the point. Exactly the point is that... Think about, for example, the propagator. Okay, so the propagator has this $\frac{1}{k^2 + r}$, okay? And let's imagine that, you know, we're doing $k$ is kind of of the order of $\Lambda$. So I'm assuming that $r$ is much smaller than $\Lambda$ and that $u$ is much smaller than $\Lambda$, in the right units. They don't have the right units, but you kind of understand what I mean. You make them dimensionless, then they're much smaller than the relevant scale at the cutoff. So I'm looking at very large $k$, where these terms are still considered to be small. See? I'm integrating out very, very high energy states. I'm just doing like a small step, so I'm treating all these perturbations as like small perturbations, and I'm seeing how they evolve under a small rescaling, an infinitesimal rescaling. I'm just looking at a tendency, like a flow towards a direction. And then I want to infer from it something. Okay? So that's kind of the philosophy.
+
+[01:53:25]
+[Lecturer]: So imagine that $u$ and $r$ are small, and I'm integrating out the shell at very, very high energy basically. Is that clear? You know what, maybe forget about the Green's function. Maybe a better way to think about it is just the action. Right? The action has, you know, you have something like $\phi_k (k^2 + r) \phi_{-k}$, and then you have the, you know, the interaction, $\phi_1 \phi_2 \phi_3 \phi_4$. What I'm trying to say is that when this $k$ is very large, it's the most important thing. So it means that, you know, at very, very high momenta, the effects of $r$ and $u$ are negligible.
+[Student]: Okay.
+[Lecturer]: They're like a free wave.
+[Student]: Okay.
+[Lecturer]: And all I'm doing is I'm integrating a small shell there, and I want to see how this $r$ and how this $u$ kind of change infinitesimally when I integrate this small shell. Now, I'm assuming that every time I'm doing this RG transformation, they're still small. But then I see that they start to pick up, you know, maybe one of them is flowing. And that gives me this kind of—if I have a runaway flow, that kind of justifies this idea that, you know, if $u$ or $r$ become too big, there is no longer a justification to perform RG, right? You need to stop the flow. The flow is no longer valid.
+
+[01:54:55]
+[Student]: And the formula for $C$ is like standard...
+[Lecturer]: Yeah, cumulant expansion, it's totally. By the way, it's kind of related to Wick's theorem, in a way. But, yeah, it's a standard expression, that if you have—if you're looking at $e$ to the minus, you know, some function of a Gaussian variable, and you're taking expectation value over that Gaussian variable, you'll get this. Okay?
+[Student]: Okay, good.
+[Lecturer]: Okay, so now let's see one of these guys. Let's start from this guy.
+
+[01:55:35]
+[Lecturer]: So diagrammatically, you can understand exactly what this diagram is, right? So let's assume that like blue lines are low-energy states, or like slow modes, and red are high-energy states, right? Then this is the diagram we need to compute, right? So this thing is equal to—okay, we have $\frac{u}{4}$ from the coupling, there is one coupling here, $\frac{u}{4}$. And then we have the symmetry factor. So thanks to Tzvi, we know how to do symmetry factors. So if we have, you know, we have the vertex and this, then this connection gives us a factor $4$, this connection gives us a factor $3$, and this doesn't give us anything. So we have $4 \cdot 3$, okay, for the symmetry factor. And then we have an integral $\int_{\Lambda/b < |k| < \Lambda} \frac{d^d k}{(2\pi)^d} \frac{1}{k^2 + r}$, okay?
+
+[01:56:55]
+[Lecturer]: Now I can—I'm assuming that the theory is—hold on one moment. Okay. I'm assuming that the theory is rotationally invariant, so I do the angular integral, and I get $S^{d-1}$, which is the—I'll write in a moment what $S^{d-1}$ is, but it's basically the unit sphere area in $d$ dimensions, okay? And then this is divided by $(2\pi)^d$, an integral from $\Lambda/b$ to $\Lambda$, $dk \, \frac{k^{d-1}}{k^2 + r}$. 
+
+[01:59:00]
+[Lecturer]: Okay, and this $S^{d-1} \equiv \frac{2\pi^{d/2}}{\Gamma(d/2)}$. Okay? Good. So now we have all this stuff.
+
+[02:00:50]
+[Student]: Can I ask a question? The line is red and the bubble is blue?
+[Lecturer]: This is slow, this is fast.
+[Student]: Yes, but you can change them and it will be exactly the same diagram, but...
+[Lecturer]: No, no, no. First of all, let's start from the fact that we're not integrating over the slow modes. So I don't even know what that would mean, because this loop that you have is an integral; it's an integral I'm performing, and I remind you that I perform only the integrals over the fast modes. So no.
+[Student]: Okay.
+[Lecturer]: And second, I'm looking for the renormalization of the slow theory due to integration out of the fast modes, so...
+[Student]: Okay.
+[Lecturer]: Good.
+[Student]: But then you don't really have symmetry if you can't switch between them, right?
+[Lecturer]: Symmetry?
+[Student]: The symmetry factor, the symmetry factor.
+[Lecturer]: Oh, no, no, that's not true, because I want to remind you that—okay, now you have to be careful, because, you see, when I write this interaction term—or here, let's look at this guy—each one of these $k$'s can either be slow or fast, or slow or fast. In fact, you can think about, you know, opening each one of these guys into, you know, $\phi^f + \phi^s$. And then the symmetry factor is just the different combinations of, you know, who you take to be slow and who you take to be fast.
+
+[02:02:20]
+[Student]: And then we care really only on the integral on the fast ones?
+[Lecturer]: Yeah, we're performing the integral over the fast modes. But you see that here it's like—if you want to have two fast and two slow terms, then you have like $\binom{4}{2}$, right, different terms. And, you know, when I calculated that symmetry factor, I basically counted all these different terms. Okay?
+
+[02:03:20]
+[Student]: I'm still not sure why the integral is only on the fast ones if...
+[Lecturer]: Oh, okay, let's—first of all, the whole point is that we're integrating out only the fast modes. So that's first of all a statement, right? So this is this whole business I wrote—where was it? Here, see? This is like $Z$. My original $Z$ is this. But I want to obtain an effective action for the slow modes after I integrate out the fast modes, see? So I'm integrating over only the fast modes. I don't want—look, you need to think about it this way: if I could do the integral over the slow modes as well, then I might as well not do RG; it means that I know how to do this integral. But the whole point is that I don't know how to do this integral because it's an interacting theory and it's complicated. So instead what I'm doing is I'm integrating a small shell of fast modes and seeing how it renormalizes the slow theory. This is the philosophy.
+[Student]: So this $0$ is like $Z_0^f$?
+[Lecturer]: Ah, yes, yes, $Z_0^f$.
+[Student]: Okay, good.
+[Lecturer]: Yeah, yeah, I'm sorry my notations are not so good, but yeah, totally. Like, that's what I meant, you know, also here. Integrating only over the—I never integrate over the slow modes, never. Okay?
+
+[02:04:55]
+[Lecturer]: Okay, wait a second. I forgot here some coefficients, so this thing becomes $3u$. Okay? Good. Now I just want to comment that if you have an integral—okay, so first of all, let's assume again that $b$ is an infinitesimal thing. Then this integral has the structure of like $\Lambda(1 - dl)$
+
+[02:05:40]
+[Lecturer]: ...up to $\Lambda$, okay? $dk$ over some function of $k$. Now what does this integral give us? This integral is like the inverse derivative of $f(k)$, right? The integral between $\Lambda$ and $f(\Lambda(1 - dl))$, which is more or less like $f(\Lambda) \cdot \Lambda \, dl$. So it means that we don't really need to do this integral at all. Like, the integrand gives us everything we need to know, right? So this whole thing was like a comment, and then we have that this thing is more or less, let's write it like this: $3u \frac{S^{d-1}}{(2\pi)^d}$, and then we have $\frac{\Lambda^d}{\Lambda^2 + r} dl$.
+
+[02:06:35]
+[Lecturer]: Okay? So this implies that, and you see that this term basically has two slow modes, so it renormalizes the mass term. So what I want to argue is that now $\frac{dr}{dl}$, which was $2r$ up to tree level, now we get plus—now why do I get plus? Okay, here it's important, the plus thing, because you see in this cumulant expansion, this guy comes with a minus. And then there's another minus here. So when I take the logarithm, I get $3u \frac{S^{d-1}}{(2\pi)^d}$, then I have this $\frac{\Lambda^d}{\Lambda^2 + r}$. Yeah. That's it.
+
+[02:07:35]
+[Lecturer]: Okay, now let's do the other cumulant. Actually, I'm kind of running out of time. Let me just quickly write this. So I'm going to do this cumulant. Copy. Okay, and this diagram—maybe you guys want to tell me what kind... So first of all, you know, here we have like two vertices. Let's not make them blue, sorry, that's a bit confusing. Here I have two vertices, and then I can connect them in two different ways. Like I can connect them like this, or I can connect them like this.
+
+[02:08:25]
+[Lecturer]: But the whole point is that you see this guy here? He exactly cancels these. So I stay only with the connected diagrams. So basically, the only thing I really have is like four slow modes, like this, connected with a loop of fast modes. A fast loop. So this is the diagram I need to compute. Easy peasy Japanese-y. Okay.
+
+[02:09:05]
+[Lecturer]: And now let's do the symmetry factor. So we have four external lines, we have two internal thingy-majiggers, and then, you know, I have a factor of 2 initially with which one I start, and then this gives me $2 \times 4$, this guy gives me 3, this guy gives me 4, this guy gives me 3, and then in principle I get here 2, but it's canceled by the fact that I can flip. So overall, if I did this correctly, I get $4 \times 4 \times 3 \times 3 \times 2$, and that whole thing is multiplied by $u^2$ divided by 2, this coming from this $\frac{1}{2}$, and then times 16 because I have $4^2$. And this gives me $9u^2$. That's the coefficient in front of the thing.
+
+[02:10:40]
+[Lecturer]: And therefore this diagram gives me $9u^2 \int \frac{d^d k}{(2\pi)^d} \frac{1}{(k^2 + r)^2}$. Now, now is the time you should be complaining about something. Does anybody want to complain? No one wants to complain? Come on, I'm disappointed in you guys.
+
+[02:11:20]
+[Student]: What, the divergence or...?
+[Lecturer]: No.
+[Student]: That it's big, uh...?
+[Lecturer]: No, no, no. What I wanted to say is that in principle this is like...
+[Student]: Ah, the zero sound and BCS and...
+[Lecturer]: What?
+[Student]: The way the momenta are arranged, like the zero sound and the BCS and these things?
+
+[02:11:50]
+[Lecturer]: What does it mean the way that the momenta are arranged? What do you mean by that?
+[Student]: Like you can have two incoming momentum and two outgoing...
+[Lecturer]: First of all, this is a scalar field, so there are no incoming or outgoing, there are just momenta. Everything is like incoming, but then you could have what?
+[Student]: Like in the same leg, let's say, both are entering the diagram and the other side they are both...
+[Lecturer]: No, no, but there is no entering or exiting. This is...
+[Student]: Yeah, whatever.
+
+[02:12:20]
+[Lecturer]: So what I wanted to say is that if this is $k_2, k_3, k_4$, for example, let's call it that way, then in principle here we have a mess, right? Because, you know, we have—well, we don't really have directions, but you could imagine that if I want to conserve momentum, then I could call this, for example, $k$, but then this guy needs to be something like $-k_1 - k_2 - k$, right? And then that implies that I should have a product of two Green's functions here, which is like $\frac{1}{k^2 + r} \times \frac{1}{(k_1 + k_2 + k)^2 + r}$. And that's a much more complicated diagram to calculate, right? Because there are angles and it's a mess. But somehow I wrote this much simpler isotropic diagram. So what's going on? Why can I do that?
+
+[02:13:25]
+[Student]: Because we are only interested in the modifications of the couplings, not in the full modification to the interaction.
+[Lecturer]: Okay, that's also true. But in the spirit of this RG procedure, I want to remind you that we're doing very high energy—we're integrating out high energy and looking at low energy. That means that this $k_1$ and $k_2$, they're like slow modes. I want to think of them essentially—okay, actually what Joseph said is more accurate. But let me first make my argument, that this $k$, I want to think about it as being big, and these $k$'s being small. Now this is of course not an accurate statement because as you see, this fast shell really reaches the slow modes. So if I'm thinking about momentum here and momentum here, they're actually pretty close.
+
+[02:14:25]
+[Lecturer]: But then comes Joseph's argument. What Joseph is saying is that in principle these couplings $u$ and $r$, indeed they can develop a $k$ dependence. So you perform the RG transformation and they develop a $k$ dependence. I didn't show this, but if you look at this expression here—where's this? Here. You see that any factor of $k$ makes a term less relevant, right? This term went like $k^2$ and was less relevant than $r$. And that means that these higher-order terms, they're basically irrelevant under the RG. So that justifies neglecting the $k$ dependence and actually only looking at the part of the vertex that doesn't depend on momenta at all. That's why I neglect these guys. Okay. Good.
+
+[02:15:30]
+[Lecturer]: And then let me just write the expression. So what we get in this case is $\frac{9 S^{d-1}}{(2\pi)^d} u^2 \frac{\Lambda^d}{(\Lambda^2 + r)^2} dl$, and this implies that our equation for $\frac{du}{dl}$ is now $(4 - d)u$ minus this mess here. Okay.
+
+[02:16:15]
+[Lecturer]: So now we can do an analysis. Basically you see that the structure of these equations is something like $\frac{dr}{dl} = 2r + \alpha u$, and $\frac{du}{dl} = (4 - d)u - \beta u^2$. And if I plot this kind of flow in terms of $r$ and $u$, then we get that for $d > d_{uc}$, which in this case is 4, we basically have a direction like this and a direction like that, and therefore the flow lines look like this, the streamlines. And for $d < d_{uc}$, basically this fixed—this, by the way, is the Gaussian fixed point. And here what happens is that the Gaussian fixed point is unstable in all directions. Okay? And yeah.
+
+[02:18:10]
+[Lecturer]: So what I'm going to show you next week is what Kenneth Wilson and Michael Fisher thought of, which is a beautiful idea: is that actually if you—so, you know, when you go from say 4 dimensions, say this is 4 dimensions, and you go to 3 dimensions, this thing is abrupt, because it's an integer jump, and you go immediately from a Gaussian fixed point to suddenly to a runaway flow in all directions. But what they thought, they thought of—and we've written all the equations in such a way that we can easily do this—what they considered is the fact that you could actually change the dimension as a continuous parameter. So they actually made a much smaller step, which is they went from $4$ to $4 - \varepsilon$. And then what they revealed is the emergence of a new non-Gaussian fixed point.
+
+[02:19:30]
+[Lecturer]: So basically you'll have like a fixed point like this, then you have some flow... we'll do it next week, but the point is that using this—this is called an $\varepsilon$-expansion—they were able to at least reveal some properties about the interacting case, and then there are some things you can learn from that, which is very interesting, that you can have access using RG to some non-trivial fixed point. It's called the $\varepsilon$-expansion. So what we still want to do is we want to do this $4 - \varepsilon$ expansion, and also do fermions. So we want to do RG of fermions, which is a much more delicate issue, but we also want to do that. And how many more weeks do we have? Two? Or just next?
+
+[02:20:30]
+[Student]: Yeah, two weeks. Two more Thursdays, right?
+[Lecturer]: Right. So, you know, if we'll finish the fermions next week, then we might do some topological field theories in the end, but if not we'll probably end with RG, and that'll be the end of our course. Okay?
+[Student]: Right.
+[Lecturer]: Okay.
+[Student]: What? I have two questions.
+[Lecturer]: Yes. Shame on you. Yes.
+[Student]: Why? But it's just—the first one is just a technical one. I'm not sure like how you jump—we did this expansion for $S$, and then you jumped back to $\frac{du}{dl}$, but I'm not sure, or $\frac{dr}{dl}$, I'm not sure how did you do this jump?
+
+[02:21:20]
+[Lecturer]: Okay, okay, so I'll explain it, I'll explain it. We're basically talking about—the key equation is this equation. Sorry, this equation. Okay? So imagine that I compute now only this and this term. So I take the exponent, so I have $-\ln(e^{-c})$ is just $-c$. So that means that these terms I've computed, this and this, they just add up to these terms. Okay? Now how do I know which one is renormalized? Well, from the diagrams, you see from the diagrams I can see that this is a four-field thing and this is a two-field thing. So this renormalizes $r$, and this guy renormalizes $u$. But I can do it more rigorously than that, because in the end remember that you see this guy here has—let me write it in full glory. I didn't write it in full glory, but just to write like—you could imagine that $(S_4^{sf})^2$ is something like $\int d^d k_j \, \phi_j \dots$ times $\phi_j \int d^d q_j$, right? And then we have like, let's call them $\phi_1 \phi_2 \phi_3 \phi_4$, and then let me denote the other guy with $\psi$'s, okay, just so I can distinguish them: $\psi_1 \psi_2 \psi_3 \psi_4$, okay?
+
+[02:23:00]
+[Lecturer]: And now let's assume, you know, I'm computing this diagram where I have two Green's functions that are fast, and outer legs which are slow. So let me assume that, I don't know, this guy is fast and these guys are fast, so these are like the contractions I'm computing. You see that I'm left over with these guys here. So I'm left over with a four-fermion [four-field] interaction, which is exactly these four legs, and they're slow, slow, slow, slow, okay? So that means that this term, after I compute the expectation value over the—it's basically like computing this: $\langle \phi_3 \phi_4 \psi_1 \psi_2 \rangle_0$. Then basically what we're going to get is an effective interaction. So that's why this term, if I plug it back in here, in this expression—maybe it'll be easier if I do the following thing, I can move this, move this, I can write here this thing is $S_0' + S_4^{ss} - c$. So basically I computed the few couple of terms in this cumulant expansion, and for example I just showed you that this guy renormalizes the interaction.
+
+[02:24:40]
+[Student]: Okay. Actually, in the expression of $c$, it's kind of interesting that you have an infinite series, because you still have $\exp(c)$ and not just—like the mean of the exponent is $\exp(c)$ and $c$ is an infinite series, I would...
+[Lecturer]: Why is that interesting?
+[Student]: Because $e$ is—like $e$ is an infinite series, but what you exponentiate, like the exponent is not—$S$ is not an infinite series of $S$.
+[Lecturer]: Right, but we're computing the expectation value over the exponent of $-S$. That's why you get an infinite series.
+[Student]: Because like if you expand $\exp(c)$ in power series, then you have an infinite series in which each term you have infinite series.
+[Lecturer]: Right. Okay.
+
+[02:25:30]
+[Student]: But the second question, a more deep one—or Joseph, do you have something related to this or...?
+[Student]: No, like this is the thing that RG always gives you other terms, right? It generates always something else. Like many times it will vanish, but it always creates new terms to the Hamiltonian, right?
+[Lecturer]: To the action.
+[Student]: Yeah, so you must have infinite terms, this is what you're...
+[Lecturer]: Yeah.
+[Student]: Yes. But actually they are less powerful. Yeah.
+[Lecturer]: Okay.
+[Student]: And the second question is like, really why—I guess one of the reasons that we do renormalization is to treat like the infinities we get during Feynman diagrams expansion, right? This is somehow connected to this, but here we are kind of, like from what I saw, this is a method for calculating stuff in certain areas of energy, like low energy if we know the results in high energy.
+
+[02:28:15]
+[Lecturer]: Wait. So the point is that these—okay, good. So there is a divergence here lurking in the darkness. And that's exactly the—let's look at this diagram for a moment. This is what you call dimensional analysis. So if you look at this diagram at $d = 4$, okay? So at $d = 4$, this guy goes like $\int \frac{dk \, k^3}{(k^2 + r)^2}$, right? 
+
+[02:29:50]
+[Lecturer]: So this thing in the end goes like $\int \frac{dk}{k}$, which means that it diverges also in the IR limit. So it doesn't matter if you're doing a high-energy RG and you're flowing to—like you're increasing $l$, sorry, you're decreasing $l$—or you're doing a condensed-matter-type RG and you're flowing to low energies. In both cases, these contributions are actually divergent in perturbation theory.
+
+[02:30:35]
+[Lecturer]: So this RG—that's indeed something I didn't emphasize—gives us a method to incorporate the effect of these perturbations despite the fact that perturbation theory diverges. That emphasizes the fact that it's a non-perturbative approach which helps us deal with divergences, and that's actually where it connects to QED, because one of the problems with quantum electrodynamics is that people noticed that, you know, if you try to do perturbation theory, it's divergent. The question is how do you deal with that? And RG is the method. That's the way to go. Okay?
+[Student]: Okay.
+[Lecturer]: So the same kind of divergences that you have in high energy, you have also here.
+[Student]: Good.
+[Lecturer]: Okay? They're not special, those high-energy physicists. They really aren't.
+
+[02:31:50]
+[Student]: Yeah, I think we can continue this discussion maybe, but another time.
+[Lecturer]: Okay. Okay. Good. So let's call it in a week, and, you know, stay safe, have a quiet weekend. I hope everything will be resolved soon. And yeah. Bye.
+[Student]: Bye.
+[Student]: Bye.
+[Lecturer]: [laughter]

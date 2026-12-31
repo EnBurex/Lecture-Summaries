@@ -1,0 +1,946 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{פיזיקת המצב המוצק}
+\newcommand{\lecturelabel}{הרצאות \textenglish{3--4}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=lwbOD9HkSug}
+\newcommand{\pdftitletext}{פיזיקת המצב המוצק — הרצאות 3–4: תאוריית זומרפלד לאלקטרונים חופשיים ופאראמגנטיות פאולי}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlthree}{https://www.youtube.com/watch?v=lwbOD9HkSug}
+\newcommand{\urlfour}{https://www.youtube.com/watch?v=dtrhIvu4IjU}
+\newcommand{\tsthree}[1]{\timestampfor{\urlthree}{L3}{#1}}
+\newcommand{\tsfour}[1]{\timestampfor{\urlfour}{L4}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' יונתן רוכמן \textenglish{|} 22.3.2026, 23.3.2026]{תאוריית זומרפלד לאלקטרונים חופשיים\\ ופאראמגנטיות פאולי}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{מן הגז הקלאסי של דרודה אל התפלגות פרמי--דיראק:} הצלחתו החלקית של מודל דרודה בטמפרטורת החדר — הן בהערכת זמן הפיזור $\tau = \ell/v \sim 2\;\mathrm{fs}$ (קיזוז בין $\ell$ ו-$v$ קטנים מדי) והן בהולכת החום $\kappa$ — קורסת בטמפרטורות נמוכות. מעבר לסטטיסטיקה קוונטית של פרמיונים בצבר הגרנד-קנוני מניב את התפלגות פרמי--דיראק $n_{\mathrm{FD}}(\varepsilon) = \bigl(e^{\beta(\varepsilon-\mu)}+1\bigr)^{-1}$, ההופכת ב-$T=0$ לפונקציית מדרגה $\Theta(\mu-\varepsilon)$ ומתרחבת ב-$T>0$ על פני שכבה דקה ברוחב $\sim k_B T$.
+  \item \textbf{ים פרמי, קני מידה אופייניים וצפיפות המצבים:} עבור גז אלקטרונים חופשיים בתלת-ממד ($\varepsilon_{\vec{k}} = \frac{\hbar^2 k^2}{2m}$, ניוון ספין $2$), מילוי המצבים ב-$T=0$ יוצר את כדור פרמי ברדיוס $k_F = (3\pi^2 n)^{1/3} \sim 10^{10}\;\mathrm{m}^{-1}$, אנרגיית פרמי $\varepsilon_F = \frac{\hbar^2}{2m}(3\pi^2 n)^{2/3} \sim 5\text{--}10\;\mathrm{eV}$ ($T_F = \varepsilon_F/k_B \sim 10^5\;\mathrm{K}$), ומהירות חבורה $v_F = \frac{\hbar k_F}{m} \sim 10^6\;\mathrm{m/s}$ השורדת עד $T\to 0$. צפיפות המצבים ליחידת נפח היא $g(\varepsilon) = C_0\sqrt{\varepsilon}\,\Theta(\varepsilon)$ עם $C_0 = \frac{\sqrt{2}\,m^{3/2}}{\pi^2\hbar^3}$ והזהות השימושית $g(\varepsilon_F) = \frac{3n}{2\varepsilon_F}$.
+  \item \textbf{פיתוח זומרפלד והתלות של $\mu(T)$ בטמפרטורה:} בגבול הניוון העמוק ($k_B T \ll \varepsilon_F$), אינטגרלי פרמי--דיראק מקורבים באמצעות פיתוח זומרפלד $\int_{-\infty}^\infty \frac{H(\varepsilon)\,d\varepsilon}{e^{\beta(\varepsilon-\mu)}+1} = \int_{-\infty}^\mu H(\varepsilon)\,d\varepsilon + \frac{\pi^2}{6}(k_B T)^2 H'(\mu) + O(T^4)$. דרישת שימור צפיפות האלקטרונים $n$ מניבה ירידה ריבועית של הפוטנציאל הכימי, $\mu(T) = \varepsilon_F\!\left[1 - \frac{\pi^2}{12}\!\left(\frac{k_B T}{\varepsilon_F}\right)^2\right] + O(T^4)$, הנובעת מן האסימטריה של $g(\varepsilon)\propto\sqrt{\varepsilon}$ סביב $\varepsilon_F$.
+  \item \textbf{קיבול חום אלקטרוני, מוליכות תרמית וחוק וידמן--פרנץ:} שילוב פיתוח זומרפלד עם ההסטה $\delta\mu(T)$ מניב צפיפות אנרגיה $u(T) = \frac{2}{5}g(\varepsilon_F)\varepsilon_F^2 + \frac{\pi^2}{6}g(\varepsilon_F)(k_B T)^2$ וקיבול חום ליניארי בטמפרטורה: $C_V = \frac{\pi^2}{3}g(\varepsilon_F)k_B^2 T = \frac{\pi^2}{2}n k_B\frac{k_B T}{\varepsilon_F}$ (ו-$c_v = \frac{\pi^2}{2}k_B\frac{k_B T}{\varepsilon_F}$). הצבה בנוסחת הדיפוזיה עם $v_F$ נותנת $\kappa_S = \frac{\pi^2}{6}k_B n v_F^2 \tau \frac{k_B T}{\varepsilon_F}$ ואת מספר לורנץ האוניברסלי $L_S = \frac{\kappa_S}{T\sigma_D} = \frac{\pi^2}{3}\!\left(\frac{k_B}{e}\right)^2 \approx 2.44\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$.
+  \item \textbf{פאראמגנטיות פאולי:} בנוכחות שדה מגנטי $\vec{H}$, צימוד זימן מפצל את ענפי הספין ל-$\varepsilon_{\vec{k},\sigma} = \frac{\hbar^2 k^2}{2m} - \sigma\frac{g_s}{2}\mu_B H$. בשיווי משקל עם פוטנציאל כימי משותף $\varepsilon_F$ (שאינו מוזז לסדר ראשון ב-$H$), נוצר עודף אלקטרונים עם ספין מקביל לשדה בקליפה דקה סביב $\varepsilon_F$, המניב מגנטיזציה $M = \frac{g_s}{2}\mu_B(n_\uparrow - n_\downarrow)$ ונאות מגנטית בלתי תלויה בטמפרטורה ב-$T\to 0$: $\chi_P = \left(\frac{g_s}{2}\right)^2\mu_B^2 g(\varepsilon_F) \xrightarrow{g_s=2} \mu_B^2 g(\varepsilon_F)$.
+  \item \textbf{הצלחת דרודה ומגבלות מודל הגז החופשי:} משוואת התנועה $\frac{d\langle\vec{p}\rangle}{dt} = \vec{F} - \frac{\langle\vec{p}\rangle}{\tau}$ תקפה עבור התנע הממוצע של ים פרמי כולו (המוזז בשדה חשמלי), ומסבירה מדוע $\sigma_D$ שורדת. מנגד, שלוש תעלומות — אורך מהלך חופשי עצום ($\ell = v_F\tau \sim 10\;\mathrm{nm}$, פיזור אחד לכ-$\sim 30{,}000$ אטומים בנפח), סימן הול הפוך במתכות מסוימות, והזנחת אינטראקציות קולון החזקות — מחייבות מעבר לתיאור הסריג הגבישי, תורת הפסים והאינטראקציות.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת מוסכמות וסימונים:} לאורך הסיכום נשמרת הפרדה מפורשת בין קיבול חום לחלקיק ($c_v$) לבין קיבול חום ליחידת נפח ($C_V = n c_v = \partial u/\partial T$), וצפיפות המצבים $g(\varepsilon)$ כוללת את ניוון הספין ($2$) ומוגדרת ליחידת נפח ואנרגיה. לציון פקטור-$g$ של הספין משמש הסימון $g_s \approx 2$ להבחנה מצפיפות המצבים $g(\varepsilon)$, ובניתוח פאראמגנטיות פאולי נשמרת מוסכמת הקורס (מערכת \textenglish{CGS} / אשקרופט--מרמין) שבה $U_Z = -\sigma\frac{g_s}{2}\mu_B H$ ו-$M=\chi_P H$. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~3 (\textenglish{L3}) או בהרצאה~4 (\textenglish{L4}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{1.2pt}\setlength{\cftbeforesubsecskip}{-1pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.35em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{R{11.5cm} R{4.3cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+מספר האלקטרונים הכולל, נפח הדוגמה ($V=L^3$), אורך הצלע וצפיפות האלקטרונים $n=N/V$ & $N,\; V,\; L,\; n$ \\
+טמפרטורה מוחלטת, קבוע בולצמן וטמפרטורה הופכית $\beta = (k_B T)^{-1}$ & $T,\; k_B,\; \beta$ \\
+התפלגות פרמי--דיראק $n_{\mathrm{FD}}(\varepsilon) = \bigl(e^{\beta(\varepsilon-\mu)}+1\bigr)^{-1}$ ופונקציית מדרגה & $n_{\mathrm{FD}}(\varepsilon),\; \Theta(x)$ \\
+פוטנציאל כימי $\mu(T)$, אנרגיית פרמי $\varepsilon_F \equiv \mu(0)$, תיקון $\delta\mu = \mu - \varepsilon_F$ וטמפ' פרמי $T_F = \varepsilon_F/k_B$ & $\mu(T),\; \varepsilon_F,\; \delta\mu,\; T_F$ \\
+וקטור גל, יחס דיספרסיה חופשי $\varepsilon_{\vec{k}} = \frac{\hbar^2 k^2}{2m}$, וקטור גל פרמי $k_F$, אורך גל $\lambda_F$ ומהירות פרמי $v_F$ & $\vec{k},\; \varepsilon_{\vec{k}},\; k_F,\; \lambda_F,\; v_F$ \\
+צפיפות המצבים ליחידת נפח ואנרגיה (כולל ספין), ומקדם $C_0 = \frac{\sqrt{2}\,m^{3/2}}{\pi^2\hbar^3}$ בתלת-ממד & $g(\varepsilon),\; C_0$ \\
+פונקציית עזר כללית בפיתוח זומרפלד ומשתנה אינטגרציה חסר ממדים $x = \beta(\varepsilon-\mu)$ & $H(\varepsilon),\; x$ \\
+אנרגיה פנימית כוללת, צפיפות אנרגיה $u = U/V$, קיבול חום ליחידת נפח $C_V$ ולחלקיק $c_v = C_V/n$ & $U,\; u,\; C_V,\; c_v$ \\
+מוליכות דרודה $\sigma_D = \frac{e^2 n\tau}{m}$, זמן פיזור, מהלך חופשי ממוצע $\ell$, טנזורי התנגדות והתנגדות סגולית & $\sigma_D,\; \tau,\; \ell,\; \hat{R},\; \hat{\rho}$ \\
+מוליכות תרמית (דרודה $\kappa_D$, זומרפלד $\kappa_S$), מספר לורנץ ($L_0 = \frac{3k_B^2}{2e^2}$, $L_S = \frac{\pi^2 k_B^2}{3e^2}$) & $\kappa_D,\; \kappa_S,\; L_0,\; L_S$ \\
+אינדקס ספין ($\sigma = \uparrow,\downarrow$ או $\pm 1$), מגנטון בוהר $\mu_B = \frac{e\hbar}{2m}$ ופקטור-$g$ של האלקטרון ($g_s \approx 2$) & $\sigma,\; \mu_B,\; g_s$ \\
+שדה מגנטי חיצוני, אינדוקציה מגנטית, פרמיאביליות יחסית $\mu_r$, מגנטיזציה ונאות פאולי $\chi_P$ & $H,\; B,\; \mu_r,\; M,\; \chi_P$ \\
+צפיפות אלקטרונים ווקטור גל פרמי לענף ספין $\sigma$, וצפיפות מצבים לענף בודד $g_\sigma(\varepsilon)$ & $n_\sigma,\; k_{F\sigma},\; g_\sigma(\varepsilon)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: DRUDE REVIEW, FAILURES & FERMI-DIRAC DISTRIBUTION
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{ממודל דרודה הקלאסי אל התפלגות פרמי--דיראק}
+
+בהרצאות הקודמות פותח מודל דרודה הקלאסי לתיאור הולכת מטען וחום במתכות, והתגלה כי אף על פי שהוא מפיק כמה קשרים פנומנולוגיים מוצלחים, הנחותיו המיקרוסקופיות כושלות מול הניסוי. בשנות ה-20 של המאה ה-20, עם גילוי עקרון האיסור של פאולי וניסוח הסטטיסטיקה של פרמי ודיראק, נסללה הדרך לניסוחה של \textbf{תאוריית זומרפלד} (\textenglish{Sommerfeld theory}, 1928) — הגרסה הקוונטית של מודל האלקטרונים החופשיים. פרק זה מסכם בקצרה את גבולות מודל דרודה ומניח את היסודות הקוונטיים-סטטיסטיים של התורה החדשה.
+
+\subsection[חזרה על מודל דרודה: זמן הפיזור, גשר הול וקיבול החום]{חזרה על מודל דרודה: זמן הפיזור, גשר הול וקיבול החום\tsthree{00:00:46}}
+
+התוצאה המרכזית של מודל דרודה להולכה חשמלית היא נוסחת המוליכות הסגולית $\sigma_D = \frac{e^2 n \tau}{m}$. כדי להעריך את זמן הפיזור האופייני $\tau$, הניח דרודה את הקשר הקינטי
+\begin{equation}
+\label{eq:drude_tau_est}
+\tau = \frac{\ell}{v},
+\end{equation}
+כאשר לשיטתו המהלך החופשי הממוצע $\ell$ הוא המרחק הבין-אטומי ($\ell \sim 2\;\mathring{\mathrm{A}} = 2\times 10^{-10}\;\mathrm{m}$), ואילו $v$ היא המהירות התרמית של גז אידיאלי קלאסי בהתפלגות מקסוול--בולצמן:
+\begin{equation}
+\label{eq:drude_vth_num}
+v_{\mathrm{th}} = \sqrt{\frac{3k_B T}{m}} \;\xrightarrow{T=300\;\mathrm{K}}\; 1.17\times 10^5\;\mathrm{m/s} \;\sim\; 10^5\;\mathrm{m/s}.
+\end{equation}
+הצבת שני ערכים אלה בנוסחה~\eqref{eq:drude_tau_est} נותנת בטמפרטורת החדר
+\begin{equation}
+\label{eq:drude_tau_num}
+\tau \sim \frac{2\times 10^{-10}\;\mathrm{m}}{1.17\times 10^5\;\mathrm{m/s}} \approx 1.7\times 10^{-15}\;\mathrm{s} \;\sim\; 2\;\mathrm{fs},
+\end{equation}
+ערך שהוא אכן קרוב יחסית לזמני פיזור אופייניים במתכות בטמפרטורת החדר (סדר גודל של פמטו-שניות עד עשרות פמטו-שניות). ואולם גם הצלחה זו אינה אלא \textbf{קיזוז מקרי של שתי שגיאות הפוכות}: המהירות האמיתית של אלקטרוני ההולכה ($v_F \sim 10^6\;\mathrm{m/s}$) גדולה לפחות בסדר גודל מ-$v_{\mathrm{th}}$, ואילו המהלך החופשי הממוצע $\ell$ במתכות גבישיות גדול בהרבה מן המרחק הבין-אטומי (לעיתים עשרות או מאות מרחקים בין-אטומיים, ובמתכות נקיות בטמפרטורות נמוכות אף הרבה יותר). כאשר מקררים את המתכת ב-2–3 סדרי גודל, המהירות התרמית $v_{\mathrm{th}}\propto\sqrt{T}$ קורסת, והתחזית הקלאסית ל-$\tau$ סוטה לחלוטין מן המדידות.
+
+בנוכחות שדה מגנטי אחיד $\vec{B} \parallel \hat{z}$, מודל דרודה מנבא קשר טנזורי $\vec{E} = \hat{\rho}\,\vec{j}$, שבו הרכיבים האופקיים של טנזור ההתנגדות הסגולית הם $\rho_{xx}=\rho_{yy}=\rho_{zz}=\sigma_D^{-1}$, ואילו הרכיבים שמחוץ לאלכסון הם $\rho_{xy} = -\rho_{yx} = \frac{B}{en} \equiv R_H B$, ואינם תלויים ב-$\tau$. בגיאומטריה של \textbf{גשר הול} (\textenglish{Hall bar}) סימטרי שבו השדה החשמלי אחיד לאורך דוגמה ריבועית בעלת אורך ורוחב $L$ ושטח חתך $A$ (כך ש-$V_x = E_x L$ ו-$V_y = E_y L$), ניתן להגדיר את מטריצת ההתנגדות $\hat{R} = \frac{L}{A}\hat{\rho}$ המקיימת $\vec{V} = \hat{R}\vec{I}$ (בדוגמה שאינה ריבועית יש לשקלל בנפרד את יחס הרוחב והאורך $W$ ו-$L$ עבור $V_y = E_y W$ ו-$V_x = E_x L$). הכשל החריף כאן הוא שהמודל חוזה תמיד מקדם הול חיובי ($R_H = \frac{1}{en} > 0$), בעוד שבמתכות כגון מגנזיום ובריליום נמדד מקדם הול שלילי — תופעה שתחייב תורת פסים גבישית ומושג של חורים.
+
+לבסוף, בהולכת חום קיבלנו מתוך תנועה דיפוזיבית (חוק פיק) את הביטוי הכללי
+\begin{equation}
+\label{eq:kappa_recap}
+\kappa = \frac{1}{3}\,v^2 \tau\, c_v n = \frac{1}{3}\,v^2 \tau\, C_V,
+\end{equation}
+תוך הבחנה חדה בין שתי הגדרות לקיבול חום שנשמור עליה בעקביות להלן:
+\begin{equation}
+\label{eq:cv_vs_CV}
+c_v \equiv \;\hebmath{קיבול חום לחלקיק}, \qquad C_V \equiv n\,c_v = \frac{\partial u}{\partial T} \equiv \;\hebmath{קיבול חום ליחידת נפח}.
+\end{equation}
+הצבת ערכי הגז האידיאלי הקלאסי ($v^2 = \frac{3k_B T}{m}$, $c_v = \frac{3}{2}k_B$) הניבה $\kappa_D = \frac{3n\tau k_B^2}{2m}T$ — שוב תוך ביטול מקרי של $c_v$ גדול מדי ב-$v^2$ קטן מדי. כדי לתקן את בסיס המודל מן השורש, יש להחליף את סטטיסטיקת מקסוול--בולצמן בסטטיסטיקת פרמי--דיראק.
+
+\subsection[גזירת התפלגות פרמי--דיראק בצבר הגרנד-קנוני]{גזירת התפלגות פרמי--דיראק בצבר הגרנד-קנוני\tsthree{00:15:44}}
+
+נבחן תחילה \textbf{מצב קוונטי פרמיוני בודד} בעל אנרגיה $\varepsilon$. על פי \textbf{עקרון האיסור של פאולי}, לכל היותר פרמיון אחד יכול לאכלס מצב קוונטי נתון (לכל כיוון ספין נתון). לפיכך מרחב הילברט של מצב זה הוא דו-ממדי בלבד: המצב יכול להיות \textbf{ריק} (אכלוס $0$, אנרגיה $0$) או \textbf{מאוכלס} (אכלוס $1$, אנרגיה $\varepsilon$).
+
+נניח שהמצב נמצא בשיווי משקל תרמודינמי בטמפרטורה $T$ (טמפרטורה הופכית $\beta = \frac{1}{k_B T}$) עם \textbf{אמבט חום וחלקיקים} — למשל גוש מתכת מוארק המחליף אלקטרונים באופן חופשי עם האדמה. על פי התפלגות בולצמן, היחס בין ההסתברות למצוא את המצב מאוכלס ($P_{\mathrm{occ}}$) להסתברות למצאו ריק ($P_{\mathrm{emp}}$) הוא
+\begin{equation}
+\label{eq:boltzmann_ratio_single}
+\frac{P_{\mathrm{occ}}}{P_{\mathrm{emp}}} = e^{-\beta\varepsilon}.
+\end{equation}
+מדרישת הנרמול $P_{\mathrm{occ}} + P_{\mathrm{emp}} = 1$ מתקבלות מיד שתי ההסתברויות:
+\begin{equation}
+\label{eq:p_occ_emp_zero_mu}
+P_{\mathrm{occ}} = \frac{1}{e^{\beta\varepsilon}+1}, \qquad P_{\mathrm{emp}} = \frac{e^{\beta\varepsilon}}{e^{\beta\varepsilon}+1}.
+\end{equation}
+
+בגז מרובה חלקיקים איננו מעוניינים שמספר החלקיקים הכולל $N$ יהיה שרירותי, אלא לקבע את \textbf{מספר החלקיקים הממוצע} $\langle N \rangle = N$ בהתאם לצפיפות החומר. לשם כך עוברים אל \textbf{הצבר הגרנד-קנוני}, שבו מכניסים את \textbf{הפוטנציאל הכימי} $\mu$ ככופל לגראנז' המסיט את אנרגיית כל מצב ב-$\varepsilon \to \varepsilon - \mu$ (כך שמשקל בולצמן הגרנד-קנוני של המצב המאוכלס הוא $e^{-\beta(\varepsilon-\mu)}$). בגבול התרמודינמי ($N \sim 10^{23}$), התנודות היחסיות במספר החלקיקים זניחות והצבר הגרנד-קנוני שקול לשימור מדויק של מספר החלקיקים.
+
+\begin{defbox}[breakable=false]{התפלגות פרמי--דיראק (\textenglish{Fermi--Dirac Distribution})}
+האכלוס הממוצע (שהוא גם ההסתברות שהמצב מאוכלס) של מצב פרמיוני בודד בעל אנרגיה $\varepsilon$ בטמפרטורה $T = (k_B\beta)^{-1}$ ובפוטנציאל כימי $\mu$ נתון על ידי
+\begin{equation}
+\label{eq:fermi_dirac}
+n_{\mathrm{FD}}(\varepsilon) = \frac{1}{e^{\beta(\varepsilon - \mu)} + 1}.
+\end{equation}
+בגבול הטמפרטורה האפסית ($T \to 0$, כלומר $\beta \to \infty$), הפונקציה מתכנסת ל\textbf{פונקציית מדרגה} חדה:
+\begin{equation}
+\label{eq:fd_zero_T}
+\lim_{T\to 0} n_{\mathrm{FD}}(\varepsilon) = \Theta(\mu - \varepsilon) = \begin{cases} 1, & \varepsilon < \mu, \\ 0, & \varepsilon > \mu. \end{cases}
+\end{equation}
+\end{defbox}
+
+בכל טמפרטורה $T > 0$ מתקיים $n_{\mathrm{FD}}(\mu) = \frac{1}{2}$, והמעבר החד מ-$1$ ל-$0$ "נמרח" על פני שכבה תרמית צרה ברוחב אופייני $\Delta\varepsilon \sim k_B T$ סביב $\mu$ (איור~\ref{fig:fermi_dirac_dos}, סעיף \textenglish{(a)}): פרמיונים מאוכלסים ממצבים קרובים מתחת ל-$\mu$ מעוררים תרמית אל מצבים פנויים קרובים מעל ל-$\mu$, ומותירים מאחוריהם מצבים פנויים ("חורים") בתוך האזור המאוכלס. רק כאשר $k_B T$ משתווה לסדר הגודל של $\mu$ (במתכות: $T \sim 10^5\;\mathrm{K}$, הרחק מעל טמפרטורת ההתכה והאידוי) נעלם אופי המדרגה והגז מתנהג כגז קלאסי. לכן, אלקטרונים במתכות מהווים \textbf{גז פרמיונים מנוון} (\textenglish{degenerate Fermi gas}) בעל אופי קוונטי מובהק גם בטמפרטורת החדר.
+
+\subsection[המילטוניאן הגז החופשי, תנאי שפה וגלים מישוריים]{המילטוניאן הגז החופשי, תנאי שפה וגלים מישוריים\tsthree{00:26:31}}
+
+כדי לבנות את מודל זומרפלד, מחליפים את תיאור החלקיקים הקלאסי של דרודה ב\textbf{גז אלקטרונים חופשיים קוונטיים} הכלואים בקובייה תלת-ממדית בעלת צלע $L$ ונפח $V = L^3$, ללא פוטנציאל סריגי וללא אינטראקציות אלקטרון--אלקטרון. המילטוניאן החלקיק הבודד הוא אופרטור האנרגיה הקינטית בלבד:
+\begin{equation}
+\label{eq:free_hamiltonian}
+\hat{H} = -\frac{\hbar^2}{2m}\nabla^2.
+\end{equation}
+כאשר מטילים \textbf{תנאי שפה מחזוריים} (\textenglish{periodic boundary conditions}, תנאי בורן--פון קרמן) $\psi(x+L,y,z) = \psi(x,y+L,z) = \psi(x,y,z+L) = \psi(x,y,z)$, המצבים העצמיים המנורמלים הם גלים מישוריים בעלי וקטור גל מקוונטט:
+\begin{equation}
+\label{eq:plane_waves}
+\psi_{\vec{k}}(\vec{r}) = \frac{1}{\sqrt{V}}\,e^{i\vec{k}\cdot\vec{r}}, \qquad \vec{k} = \frac{2\pi}{L}(n_x, n_y, n_z), \qquad n_x, n_y, n_z \in \mathbb{Z},
+\end{equation}
+והערכים העצמיים יוצרים יחס דיספרסיה פרבולי ואיזוטרופי:
+\begin{equation}
+\label{eq:free_dispersion}
+\varepsilon(\vec{k}) = \frac{\hbar^2 k^2}{2m}, \qquad k \equiv |\vec{k}| = \sqrt{k_x^2 + k_y^2 + k_z^2}.
+\end{equation}
+למרות שקוונטוט $\vec{k}$ מגדיר סריג נקודות במרחב התנע, במרחב המיקום כל גל מישורי מקיים $|\psi_{\vec{k}}(\vec{r})|^2 = \frac{1}{V} = \mathrm{const}$, כך שצפיפות האלקטרונים בשיווי משקל אחידה לחלוטין על פני הדוגמה.
+
+\begin{aibox}[breakable=false]{אי-תלות בסוג תנאי השפה: תנאי שפה מחזוריים מול קופסה אטומה}
+בחירה בתנאי שפה של קופסה אטומה ($\psi = 0$ על הדפנות) במקום תנאי שפה מחזוריים מניבה פונקציות גל עומדות $\sin(k_x x)\sin(k_y y)\sin(k_z z)$ עם קוונטוט צפוף פי שניים בכל ציר, $k_\alpha = \frac{\pi}{L} n_\alpha$, אך מוגבלת ל\textbf{שמינית החיובית} בלבד ($n_x, n_y, n_z \ge 1$). נפח התא במרחב $\vec{k}$ קטן בפקטור $8$ ($(\pi/L)^3$ במקום $(2\pi/L)^3$), ואילו התחום שעליו סוכמים קטן בדיוק באותו פקטור $8$ (אוקטנט אחד במקום כדור שלם):
+\[
+\frac{1}{8}\cdot\frac{V}{\pi^3}\int d^3k = \frac{V}{(2\pi)^3}\int d^3k.
+\]
+מכאן שצפיפות המצבים במרחב $\vec{k}$ זהה לחלוטין, וכל הגדלים התרמודינמיים בנפח המקרוסקופי אינם תלויים בבחירת תנאי השפה. גם בקופסה אטומה, תנודות צפיפות ליד הדפנות מוגבלות למרחקים מסדר אורך הגל $\lambda_F \sim \mathring{\mathrm{A}}$ מן השפה, בעוד שעומק הדוגמה (בממדי מיקרונים עד מילימטרים) נותר אחיד לחלוטין.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 2: FERMI SEA, FERMI ENERGY, FERMI VELOCITY & DENSITY OF STATES
+% ==============================================================================
+\clearpage
+
+\section{ים פרמי, אנרגיית פרמי, מהירות פרמי וצפיפות המצבים}
+
+כעת נפעיל את התפלגות פרמי--דיראק על גז האלקטרונים החופשיים כדי לגזור את הגדלים המאפיינים את מצב היסוד ($T=0$) של מתכת — רדיוס פרמי $k_F$, אנרגיית פרמי $\varepsilon_F$, מהירות פרמי $v_F$ וצפיפות המצבים $g(\varepsilon)$ — ולהעריך את סדרי הגודל הפיזיקליים שלהם.
+
+\subsection[כדור פרמי, וקטור הגל ואנרגיית פרמי בטמפרטורה אפס]{כדור פרמי, וקטור הגל $k_F$ ואנרגיית פרמי $\varepsilon_F$ בטמפרטורה $T=0$\tsthree{00:29:00}}
+
+נגדיר את \textbf{אנרגיית פרמי} $\varepsilon_F$ כערך הפוטנציאל הכימי בטמפרטורת האפס המוחלט:
+\begin{equation}
+\label{eq:ef_def}
+\varepsilon_F \equiv \mu(T = 0).
+\end{equation}
+כדי לקבוע את $\varepsilon_F$ באופן עקבי-עצמית מתוך מספר האלקטרונים הכולל $N$ בנפח $V$, סוכמים את האכלוס הממוצע על פני כל וקטורי הגל $\vec{k}$. לאלקטרונים קיימת דרגת חופש פנימית של ספין-$\frac{1}{2}$ ($\uparrow$ ו-$\downarrow$); בהיעדר שדה מגנטי וצימוד ספין--מסילה קיימת סימטריית ספין $SU(2)$ מלאה, כך שכל מצב $\vec{k}$ מנוון בפקטור $2$:
+\begin{equation}
+\label{eq:N_sum_to_int}
+N = 2\sum_{\vec{k}} n_{\mathrm{FD}}(\varepsilon_{\vec{k}}) = 2\,\frac{V}{(2\pi)^3}\int d^3k\; n_{\mathrm{FD}}(\varepsilon_{\vec{k}}),
+\end{equation}
+שכן לפי משוואה~\eqref{eq:plane_waves} כל מצב $\vec{k}$ תופס נפח יסודי $\Delta^3 k = \left(\frac{2\pi}{L}\right)^3 = \frac{(2\pi)^3}{V}$ במרחב התנע (בהערה ממדית: מאחר ש-$\vec{k}$ נמדד ביחידות אורך הופכי $[\mathrm{m}^{-1}]$, המכפלה $V d^3k/(2\pi)^3$ היא מספר טהור ללא צורך בחלוקה ב-$h^3$, הנדרשת רק כאשר עוברים למשתנה התנע $\vec{p} = \hbar\vec{k}$).
+
+בטמפרטורה $T = 0$, התפלגות פרמי--דיראק היא פונקציית מדרגה $\Theta(\varepsilon_F - \varepsilon_{\vec{k}})$. התנאי $\varepsilon_{\vec{k}} = \frac{\hbar^2 k^2}{2m} \le \varepsilon_F$ מגדיר כדור מלא במרחב $\vec{k}$ — \textbf{ים פרמי} (\textenglish{Fermi sea}) — שהמעטפת החיצונית שלו היא \textbf{משטח פרמי} (\textenglish{Fermi surface}) בעל רדיוס שנקרא \textbf{וקטור גל פרמי} (או תנע פרמי):
+\begin{equation}
+\label{eq:kF_from_eF}
+k \le k_F \equiv \sqrt{\frac{2m\varepsilon_F}{\hbar^2}}.
+\end{equation}
+בגיאומטריה כדורית ($d^3k = 4\pi k^2\,dk$) מתבצע האינטגרל במשוואה~\eqref{eq:N_sum_to_int} במדויק:
+\begin{equation}
+\label{eq:N_integral_3D}
+N = 2\,\frac{V}{(2\pi)^3}\int_{k \le k_F} d^3k = 2\,\frac{V}{(2\pi)^3}\cdot 4\pi\int_0^{k_F} k^2\,dk = \frac{V}{\pi^2}\,\frac{k_F^3}{3}.
+\end{equation}
+בחלוקה בנפח $V$ להגדרת צפיפות האלקטרונים $n \equiv N/V$ ובחילוץ $k_F$ ו-$\varepsilon_F$, מתקבלים שני קשרי היסוד של גז פרמי תלת-ממדי:
+
+\begin{defbox}[breakable=false]{וקטור גל פרמי ואנרגיית פרמי בגז אלקטרונים תלת-ממדי ($T=0$)}
+עבור גז אלקטרונים חופשיים בצפיפות $n = N/V$ בתלת-ממד:
+\begin{equation}
+\label{eq:kF_eF_3D}
+n = \frac{k_F^3}{3\pi^2} \;\Longrightarrow\; k_F = (3\pi^2 n)^{1/3}, \qquad \varepsilon_F = \frac{\hbar^2 k_F^2}{2m} = \frac{\hbar^2}{2m}(3\pi^2 n)^{2/3}.
+\end{equation}
+נפח ים פרמי במרחב $\vec{k}$ ($\mathcal{V}_F = \frac{4\pi}{3}k_F^3$) קובע ישירות את צפיפות החלקיקים: $n = \frac{2\mathcal{V}_F}{(2\pi)^3}$.
+\end{defbox}
+
+במוצק מקרוסקופי המכיל $N \sim 10^{23}$ אלקטרונים, המרחק בין נקודות סמוכות בסריג $\vec{k}$ ($\Delta k = 2\pi/L$) זעיר לאין שיעור ביחס ל-$k_F$, כך שים פרמי הוא כדור המרוצף במספר אבוגדרו של "פיקסלים" במרחב התנע (איור~\ref{fig:fermi_sphere_grid}). זאת ועוד, מכיוון שנפח הקליפה הכדורית בעובי $dk$ גדל כמו $4\pi k^2\,dk$, רוב האלקטרונים מרוכזים בקרבת הקליפה החיצונית; ואכן, חישוב ישיר מראה שערך התצפית של גודל וקטור הגל הוא
+\begin{equation}
+\label{eq:k_avg}
+\langle k \rangle = \frac{\int_0^{k_F} k \cdot 4\pi k^2\,dk}{\int_0^{k_F} 4\pi k^2\,dk} = \frac{\frac{1}{4}k_F^4}{\frac{1}{3}k_F^3} = \frac{3}{4}\,k_F,
+\end{equation}
+כלומר מסדר גודל של $k_F$ עצמו.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % --- Left panel: 1D dispersion filling ---
+  \begin{scope}[xshift=-4.3cm]
+    % Shaded occupied Fermi sea inside parabola (wider parabola for clean interior labels)
+    \fill[navy!18] plot[domain=-1.60:1.60, samples=60] (\x, {0.58*(\x)^2}) -- (1.60, 1.4848) -- (-1.60, 1.4848) -- cycle;
+    % Axes
+    \draw[-{Stealth[length=4.5pt]}, thick, black] (-2.25, 0) -- (2.25, 0) node[right] {$k_x$};
+    \draw[-{Stealth[length=4.5pt]}, thick, black] (0, -0.25) -- (0, 2.55) node[above] {$\varepsilon(\vec{k})$};
+    % Parabola
+    \draw[navy, very thick] plot[domain=-1.92:1.92, samples=80] (\x, {0.58*(\x)^2});
+    % Fermi level line
+    \draw[burgundy, thick, dashed] (-2.00, 1.4848) -- (2.00, 1.4848) node[right, burgundy] {$\varepsilon_F$};
+    % Projections to +-k_F
+    \draw[slate, dotted, thick] (-1.60, 0) -- (-1.60, 1.4848);
+    \draw[slate, dotted, thick] (1.60, 0) -- (1.60, 1.4848);
+    \fill[burgundy] (-1.60, 1.4848) circle (2pt) (1.60, 1.4848) circle (2pt);
+    \node[below, font=\small] at (-1.60, -0.02) {$-k_F$};
+    \node[below, font=\small] at (1.60, -0.02) {$+k_F$};
+    % Labels cleanly placed with translucent background
+    \node[lblbg=navy, font=\footnotesize] at (0, 1.04) {\texthebrew{ים פרמי (מאוכלס)}};
+    \node[lblbg=slate, font=\footnotesize] at (0, 1.96) {\texthebrew{מצבים ריקים}};
+    % Spin arrows inside
+    \draw[-{Stealth[length=2.8pt]}, ochre, semithick] (-0.78, 0.42) -- (-0.78, 0.72);
+    \draw[-{Stealth[length=2.8pt]}, ochre, semithick] (-0.64, 0.72) -- (-0.64, 0.42);
+    \node[lblbg=ochre, font=\scriptsize, right] at (-0.54, 0.57) {\texthebrew{ניוון ספין $2$}};
+    \node[below, font=\small] at (0, -0.58) {\texthebrew{(a) מילוי יחס הדיספרסיה ב-$T=0$}};
+  \end{scope}
+
+  % --- Right panel: k-space grid & Fermi sphere cross-section ---
+  \begin{scope}[xshift=2.7cm, yshift=1.12cm]
+    % Fermi disk
+    \fill[navy!15] (0,0) circle (1.36);
+    % Quantized k-grid points inside and around
+    \foreach \ix in {-6,...,6} {
+      \foreach \iy in {-6,...,6} {
+        \pgfmathsetmacro{\kx}{\ix * 0.28}
+        \pgfmathsetmacro{\ky}{\iy * 0.28}
+        \pgfmathsetmacro{\rr}{sqrt((\kx)^2 + (\ky)^2)}
+        \ifdim \rr pt < 1.35pt
+          \fill[navy!80] (\kx, \ky) circle (1.05pt);
+        \else
+          \ifdim \rr pt < 1.84pt
+            \fill[slate!45] (\kx, \ky) circle (0.85pt);
+          \fi
+        \fi
+      }
+    }
+    % Axes
+    \draw[-{Stealth[length=4.5pt]}, thick, black] (-2.05, 0) -- (2.15, 0) node[right] {$k_x$};
+    \draw[-{Stealth[length=4.5pt]}, thick, black] (0, -1.92) -- (0, 1.92) node[above] {$k_y$};
+    % Fermi surface boundary
+    \draw[burgundy, very thick] (0,0) circle (1.36);
+    % Radius arrow
+    \draw[-{Stealth[length=4pt]}, burgundy, thick] (0,0) -- (135:1.36) node[midway, lblbg=burgundy, font=\small, below left=-1pt] {$k_F$};
+    % Grid spacing annotation cleanly below two grid columns
+    \draw[ochre, thin, dashed] (0.56, -1.12) -- (0.56, -1.56);
+    \draw[ochre, thin, dashed] (0.84, -1.12) -- (0.84, -1.56);
+    \draw[{Stealth[length=2.4pt]}-{Stealth[length=2.4pt]}, ochre, semithick] (0.56, -1.56) -- (0.84, -1.56);
+    \node[lblbg=ochre, font=\scriptsize, anchor=west] at (0.90, -1.56) {$\Delta k = \frac{2\pi}{L}$};
+    % Surface label
+    \node[burgundy, font=\footnotesize, anchor=west] at (1.36, 1.28) {\texthebrew{משטח פרמי}};
+    \draw[-{Stealth[length=3.5pt]}, burgundy, semithick] (1.34, 1.24) -- (45:1.40);
+    \node[below, font=\small] at (0, -2.02) {\texthebrew{(b) חתך כדור פרמי וסריג הקוונטוט במרחב $\vec{k}$}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{מבנה ים פרמי בטמפרטורה $T=0$:} (a)~מילוי מצבי יחס הדיספרסיה הפרבולי $\varepsilon(\vec{k})=\hbar^2 k^2/(2m)$ עד לאנרגיית פרמי $\varepsilon_F$ (כחול), כאשר כל מצב $\vec{k}$ מאוכלס בשני אלקטרונים בעלי ספינים הפוכים (חיצים כתומים). (b)~חתך במישור $(k_x, k_y)$ של כדור פרמי ברדיוס $k_F$ (שפה אדומה) המכיל נקודות סריג מקוונטטות במרווח $\Delta k = 2\pi/L$ (כחול — מצבים מאוכלסים; אפור — ריקים).}
+\label{fig:fermi_sphere_grid}
+\end{figure}
+
+\subsection[הערכות מספריות: מדוע מתכות הן מערכות קוונטיות בטמפרטורת החדר]{הערכות מספריות: מדוע מתכות הן מערכות קוונטיות בטמפרטורת החדר\tsthree{00:46:09}}
+
+נציב כעת גדלים טיפוסיים למתכת רגילה (כגון נחושת, זהב או כסף) שבה כל אטום תורם אלקטרון ערכיות אחד בקירוב. מכיוון שמרחק בין-אטומי אופייני הוא $a \sim 2\text{--}3\;\mathring{\mathrm{A}}$, צפיפות האלקטרונים היא בסדר גודל של מספר אבוגדרו בסנטימטר מעוקב, כלומר $n \sim (1\text{--}8)\times 10^{28}\;\mathrm{m}^{-3}$. נבצע הערכת סדר גודל עבור $n \sim 10^{28}\text{--}8\times 10^{28}\;\mathrm{m}^{-3}$:
+
+\begin{enumerate}
+  \item \textbf{וקטור גל ואורך גל פרמי:} עבור $n \sim 3\times 10^{28}\;\mathrm{m}^{-3}$ (קרוב ל-$a \approx 3\;\mathring{\mathrm{A}}$, כלומר $n \sim \frac{1}{27}\times 10^{30}\;\mathrm{m}^{-3}$), מתקבל
+  \begin{equation}
+  \label{eq:kF_num}
+  k_F = (3\pi^2 n)^{1/3} \sim (30 \times 3\times 10^{28})^{1/3}\;\mathrm{m}^{-1} \approx 1.0\times 10^{10}\;\mathrm{m}^{-1} = 1\;\mathring{\mathrm{A}}^{-1},
+  \end{equation}
+  (ול-$n = 10^{28}\;\mathrm{m}^{-3}$ מתקבל $k_F \approx 6.7\times 10^9\;\mathrm{m}^{-1}$; בנחושת, $n = 8.47\times 10^{28}\;\mathrm{m}^{-3}$, מתקבל $k_F \approx 1.36\times 10^{10}\;\mathrm{m}^{-1}$). בהתאם לכך, \textbf{אורך גל פרמי} של האלקטרונים על שפת הים הוא
+  \begin{equation}
+  \label{eq:lambdaF_num}
+  \lambda_F = \frac{2\pi}{k_F} \sim 4\text{--}9\;\mathring{\mathrm{A}},
+  \end{equation}
+  כלומר בסדר גודל של המרחק הבין-אטומי — ממצא טבעי ועקבי לאלקטרונים בצפיפות של כחלקיק אחד לתא אטומי.
+
+  \item \textbf{אנרגיית פרמי וטמפרטורת פרמי:} בהצבת $\hbar \approx 1.055\times 10^{-34}\;\mathrm{J\cdot s}$, $m \approx 9.11\times 10^{-31}\;\mathrm{kg}$ ו-$k_F \sim 10^{10}\;\mathrm{m}^{-1}$, מקבלים
+  \begin{equation}
+  \label{eq:eF_num}
+  \varepsilon_F = \frac{\hbar^2 k_F^2}{2m} \sim \frac{10^{-68}\cdot 10^{20}}{2\times 10^{-30}}\;\mathrm{J} \sim 5\times 10^{-19}\text{--}10^{-18}\;\mathrm{J} \;\approx\; 4\text{--}10\;\mathrm{eV}
+  \end{equation}
+  (בזהב $\varepsilon_F \approx 5.5\;\mathrm{eV}$, בנחושת $\varepsilon_F \approx 7.0\;\mathrm{eV}$). מאחר ש-$k_B \cdot 1\;\mathrm{K} \approx 0.086\;\mathrm{meV} \approx 0.1\;\mathrm{meV}$ (כלומר $1\;\mathrm{eV}/k_B \approx 11{,}600\;\mathrm{K}$), \textbf{טמפרטורת פרמי} האופיינית במתכות היא עצומה:
+  \begin{equation}
+  \label{eq:TF_num}
+  T_F \equiv \frac{\varepsilon_F}{k_B} \;\sim\; 5\times 10^4\text{--}10^5\;\mathrm{K}.
+  \end{equation}
+\end{enumerate}
+
+המסקנה הפיזיקלית דרמטית: בטמפרטורת החדר ($T \approx 300\;\mathrm{K}$, $k_B T \approx 26\;\mathrm{meV}$) היחס $\frac{k_B T}{\varepsilon_F}$ הוא מסדר גודל של $\sim 3\times 10^{-3}$, ובטמפרטורות קריאוגניות ($T \sim 1\;\mathrm{K}$ או מילי-קלווינים) הוא צונח ל-$10^{-5}$ ואף פחות. כמעט כל מצבי ים פרמי קפואים לחלוטין, וההתרחבות התרמית של $n_{\mathrm{FD}}(\varepsilon)$ זניחה ביחס ל-$\varepsilon_F$. בניגוד לאינטואיציה שלפיה טמפרטורת החדר "מוחקת" אפקטים קוונטיים, כל מתכת יומיומית היא מערכת קוונטית מנוונת עמוקות.
+
+\subsection[מהירות פרמי ומהירות החבורה]{מהירות פרמי $v_F$ ומהירות החבורה\tsfour{00:07:35}}
+
+מאחר שרק האלקטרונים השוכנים בקליפה הדקה סביב משטח פרמי יכולים לעבור עירורים תרמיים או להשתתף בתהליכי הולכה, המהירות האופיינית שלהם נקבעת על ידי \textbf{מהירות החבורה} של חבילת גלים ב-$k = k_F$:
+\begin{equation}
+\label{eq:vF_def}
+v_F \equiv \frac{1}{\hbar}\left.\frac{\partial \varepsilon_{\vec{k}}}{\partial k}\right|_{k=k_F} = \frac{\hbar k_F}{m}.
+\end{equation}
+בהצבת $k_F \sim 10^{10}\;\mathrm{m}^{-1}$ מתקבל סדר הגודל האופייני במתכות:
+\begin{equation}
+\label{eq:vF_num}
+v_F \sim \frac{10^{-34}\cdot 10^{10}}{10^{-30}}\;\mathrm{m/s} \;\sim\; 10^6\;\mathrm{m/s} \;\approx\; 0.003c\text{--}0.01c
+\end{equation}
+(במתכות קלות וצפופות כאלומיניום $v_F$ מגיעה לכ-$2\times 10^6\;\mathrm{m/s}$, ובנחושת $v_F \approx 1.57\times 10^6\;\mathrm{m/s}$; במתכות כבדות מסוימות יורדת ל-$\sim 5\times 10^5\;\mathrm{m/s}$). שתי תכונות מבדילות מהותית את $v_F$ מן המהירות התרמית של דרודה: ראשית, $v_F$ גדולה לפחות בסדר גודל מ-$v_{\mathrm{th}}(300\;\mathrm{K}) \sim 10^5\;\mathrm{m/s}$; ושנית, \textbf{$v_F$ שורדת גם ב-$T\to 0$}, בעוד ש-$v_{\mathrm{th}} \propto \sqrt{T}$ נעלמת (וכבר ב-$10\;\mathrm{K}$ קטנה מ-$v_F$ בכשני סדרי גודל).
+
+\subsection[צפיפות המצבים האלקטרונית בתלת-ממד]{צפיפות המצבים האלקטרונית $g(\varepsilon)$ בתלת-ממד\tsthree{01:02:32}}
+
+כדי לחשב גדלים תרמודינמיים בטמפרטורה סופית $T \neq 0$ (כגון צפיפות החלקיקים, הפוטנציאל הכימי והאנרגיה הפנימית), נוח להמיר אינטגרלים תלת-ממדיים על מרחב $\vec{k}$ לאינטגרלים חד-ממדיים על האנרגיה $\varepsilon$. נתחיל בביטוי לצפיפות האלקטרונים הכוללת (כולל פקטור $2$ לספין):
+\begin{equation}
+\label{eq:n_k_to_e_start}
+n = \frac{N}{V} = \frac{2}{(2\pi)^3}\int d^3k\; \frac{1}{e^{\beta(\varepsilon_{\vec{k}}-\mu)}+1} = \frac{1}{\pi^2}\int_0^\infty dk\,k^2\;\frac{1}{e^{\beta(\varepsilon_k-\mu)}+1},
+\end{equation}
+שכן האינטגרל הזוויתי תורם $4\pi$ ו-$\frac{2\cdot 4\pi}{8\pi^3} = \frac{1}{\pi^2}$. נבצע החלפת משתנים מ-$k$ לאנרגיה $\varepsilon = \frac{\hbar^2 k^2}{2m} \ge 0$:
+\begin{equation}
+\label{eq:k_e_jacobian}
+k^2 = \frac{2m\varepsilon}{\hbar^2}, \qquad d\varepsilon = \frac{\hbar^2 k}{m}\,dk \;\Longrightarrow\; dk = \frac{m}{\hbar^2 k}\,d\varepsilon = \sqrt{\frac{m}{2\hbar^2 \varepsilon}}\,d\varepsilon.
+\end{equation}
+הצבת~\eqref{eq:k_e_jacobian} בתוך~\eqref{eq:n_k_to_e_start} הופכת את האינטגרל לצורה
+\begin{equation}
+\label{eq:n_dos_integral}
+n = \int_0^\infty d\varepsilon\;\frac{g(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1} = \int_{-\infty}^\infty d\varepsilon\;\frac{g(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1},
+\end{equation}
+כאשר בגבול התחתון $-\infty$ נבלע תנאי ההיעדרות של מצבים באנרגיות שליליות באמצעות פונקציית המדרגה $\Theta(\varepsilon)$.
+
+\begin{defbox}[breakable=false]{צפיפות המצבים (\textenglish{Density of States}) בתלת-ממד}
+\textbf{צפיפות המצבים ליחידת נפח ואנרגיה} (כולל ניוון ספין $2$), המוגדרת כך ש-$\frac{2}{V}\sum_{\vec{k}} F(\varepsilon_{\vec{k}}) = \int_{-\infty}^\infty d\varepsilon\,g(\varepsilon) F(\varepsilon)$, נתונה עבור גז אלקטרונים חופשיים בתלת-ממד על ידי
+\begin{equation}
+\label{eq:dos_3D}
+g(\varepsilon) = \frac{1}{\pi^2}\cdot\frac{2m\varepsilon}{\hbar^2}\cdot\sqrt{\frac{m}{2\hbar^2\varepsilon}}\,\Theta(\varepsilon) = C_0\sqrt{\varepsilon}\,\Theta(\varepsilon), \qquad C_0 \equiv \frac{\sqrt{2}\,m^{3/2}}{\pi^2\hbar^3} = \frac{(2m)^{3/2}}{2\pi^2\hbar^3}.
+\end{equation}
+מתוך $n = \int_0^{\varepsilon_F} C_0\sqrt{\varepsilon}\,d\varepsilon = \frac{2}{3} C_0 \varepsilon_F^{3/2} = \frac{2}{3}\varepsilon_F\, g(\varepsilon_F)$ נובע הקשר השימושי ביותר בחישובי גז פרמי תלת-ממדי:
+\begin{equation}
+\label{eq:dos_ef_identity}
+g(\varepsilon_F) = \frac{3n}{2\varepsilon_F}.
+\end{equation}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_fermi_dirac_dos.pdf}
+\end{english}
+\caption{\textbf{התפלגות פרמי--דיראק וצפיפות המצבים בתלת-ממד:} (a)~התפלגות האכלוס $n_{\mathrm{FD}}(\varepsilon)$ בטמפרטורה $T=0$ (מדרגה כחולה) ובטמפרטורות סופיות (אדום, כתום ואפור), תוך חישוב מדויק של $\mu(T)$; רוחב אזור המעבר הוא $\sim k_B T$. (b)~צפיפות המצבים $g(\varepsilon)\propto\sqrt{\varepsilon}$ (אפור מקווקו) וצפיפות המצבים המאוכלסים ב-$T=0$ (כחול בהיר) לעומת $k_B T/\varepsilon_F = 0.12$ (עקומה אדומה). השטחים המוצללים ממחישים את החורים שנוצרו מתחת ל-$\varepsilon_F$ (כתום) ואת האלקטרונים המעוררים מעל $\varepsilon_F$ (אדום).}
+\label{fig:fermi_dirac_dos}
+\end{figure}
+
+צורת השורש $g(\varepsilon) \propto \sqrt{\varepsilon}$ ייחודית לתלת-ממד ($d=3$): בממד כללי $d$ נובע מאותה החלפת משתנים כי $g_d(\varepsilon) \propto \varepsilon^{d/2 - 1}$ (בפרט, בדו-ממד $g_{2D}(\varepsilon) = \frac{m}{\pi\hbar^2}\Theta(\varepsilon)$ היא \textbf{קבועה} ואינה תלויה באנרגיה, ואילו בחד-ממד $g_{1D}(\varepsilon) \propto \varepsilon^{-1/2}$ מתבדרת בתחתית הפס). איור~\ref{fig:fermi_dirac_dos} מציג בצורה מדויקת את התפלגות פרמי--דיראק ואת המכפלה $g(\varepsilon)n_{\mathrm{FD}}(\varepsilon)$ בתלת-ממד, וממחיש כיצד העלייה המונוטונית של $g(\varepsilon)$ מעבר ל-$\varepsilon_F$ יוצרת אסימטריה קריטית בהפעלת הטמפרטורה.
+
+% ==============================================================================
+% CHAPTER 3: SOMMERFELD EXPANSION & CHEMICAL POTENTIAL mu(T)
+% ==============================================================================
+\clearpage
+
+\section{פיתוח זומרפלד והתלות בטמפרטורה של הפוטנציאל הכימי}
+
+כדי לחשב את הפוטנציאל הכימי $\mu(T)$, את האנרגיה הפנימית $u(T)$ ואת קיבול החום $C_V(T)$ בטמפרטורות סופיות, עלינו להעריך אינטגרלים מן הצורה $\int_{-\infty}^\infty d\varepsilon\,H(\varepsilon)\,n_{\mathrm{FD}}(\varepsilon)$. אינטגרלים אלה אינם פתירים אנליטית בצורה סגורה, אך העובדה שבמתכות מתקיים $\frac{k_B T}{\varepsilon_F} \ll 1$ מאפשרת פיתוח אסימפטוטי שיטתי ומדויק ביותר: \textbf{פיתוח זומרפלד}.
+
+\subsection[גזירת פיתוח זומרפלד לאינטגרלי פרמי--דיראק]{גזירת פיתוח זומרפלד לאינטגרלי פרמי--דיראק\tsthree{01:12:28}}
+
+תהי $H(\varepsilon)$ פונקציה חלקה בסביבת $\varepsilon = \mu$ (כגון $H(\varepsilon) = g(\varepsilon)$ לחישוב הצפיפות $n$, או $H(\varepsilon) = \varepsilon\, g(\varepsilon)$ לחישוב צפיפות האנרגיה $u$) המתאפסת באנרגיות שליליות רחוקות. נבקש להעריך בגבול $\beta\mu \gg 1$ את האינטגרל הקנוני
+\begin{equation}
+\label{eq:somm_target}
+I \equiv \int_{-\infty}^\infty d\varepsilon\;\frac{H(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1}.
+\end{equation}
+תחילה נבצע החלפת משתנים למשתנה חסר ממדים המרוכז סביב הפוטנציאל הכימי:
+\begin{equation}
+\label{eq:somm_sub_x}
+x = \beta(\varepsilon - \mu) \;\Longleftrightarrow\; \varepsilon = \mu + \frac{x}{\beta}, \qquad d\varepsilon = \frac{dx}{\beta}.
+\end{equation}
+האינטגרל~\eqref{eq:somm_target} הופך ל-$\int_{-\infty}^\infty \frac{dx}{\beta}\,\frac{H(\mu + x/\beta)}{e^x + 1}$. נפצל את תחום האינטגרציה לשני חצאי ישר, $(-\infty, 0)$ ו-$(0,\infty)$, ונחליף בחלק הראשון $x \to -x$:
+\begin{equation}
+\label{eq:somm_split}
+I = \int_0^\infty \frac{dx}{\beta}\;\frac{H(\mu - x/\beta)}{e^{-x}+1} + \int_0^\infty \frac{dx}{\beta}\;\frac{H(\mu + x/\beta)}{e^x + 1}.
+\end{equation}
+כעת נשתמש בזהות האלגברית הפשוטה (שמשמעותה הפיזיקלית היא סימטריית אלקטרון--חור של התפלגות פרמי--דיראק: הסתברות האכלוס באנרגיה $\mu - \Delta$ שווה ל-$1$ פחות הסתברות האכלוס ב-$\mu + \Delta$):
+\begin{equation}
+\label{eq:fd_symmetry_id}
+\frac{1}{e^{-x}+1} = \frac{e^x}{1+e^x} = 1 - \frac{1}{e^x + 1}.
+\end{equation}
+הצבת~\eqref{eq:fd_symmetry_id} במשוואה~\eqref{eq:somm_split} מפרידה את האינטגרל לחלק המדרגתי (עד $\mu$) ועוד תיקון תרמי טהור:
+\begin{equation}
+\label{eq:somm_exact_identity}
+I = \int_0^\infty \frac{dx}{\beta}\,H\!\left(\mu - \frac{x}{\beta}\right) + \int_0^\infty \frac{dx}{\beta}\;\frac{H(\mu + x/\beta) - H(\mu - x/\beta)}{e^x + 1}.
+\end{equation}
+באיבר הראשון חוזרים למשתנה המקורי $\varepsilon = \mu - x/\beta$ ($d\varepsilon = -dx/\beta$; כאשר $x=0$ אז $\varepsilon=\mu$ וכאשר $x\to\infty$ אז $\varepsilon\to-\infty$), ומקבלים בדיוק את האינטגרל $\int_{-\infty}^\mu d\varepsilon\,H(\varepsilon)$.
+
+באיבר השני, המכנה $(e^x+1)^{-1}$ דועך אקספוננציאלית עבור $x \gg 1$, ולכן עיקר התרומה לאינטגרל מגיע מאזור $x \sim O(1)$, כלומר $\frac{x}{\beta} = x k_B T \ll \mu$. לפיכך ניתן לפתח את המונה בטור טיילור סביב $\varepsilon = \mu$; כל החזקות הזוגיות מצטמצמות ונותרות החזקות האי-זוגיות בלבד:
+\begin{equation}
+\label{eq:H_odd_taylor}
+H\!\left(\mu + \frac{x}{\beta}\right) - H\!\left(\mu - \frac{x}{\beta}\right) = 2 H'(\mu)\frac{x}{\beta} + \frac{1}{3}H'''(\mu)\!\left(\frac{x}{\beta}\right)^{\!3} + \cdots
+\end{equation}
+שמירת האיבר המוביל (סדר $(k_B T)^2$) מניבה את האינטגרל המספרי
+\begin{equation}
+\label{eq:somm_pi2_12}
+\int_0^\infty dx\;\frac{x}{e^x+1} = \frac{\pi^2}{12}.
+\end{equation}
+
+\begin{aibox}[breakable=false]{חישוב האינטגרל $\int_0^\infty \frac{x\,dx}{e^x+1} = \frac{\pi^2}{12}$ וטיב ההתכנסות של פיתוח זומרפלד}
+כופלים מונה ומכנה ב-$e^{-x}$ ומפתחים לטור גיאומטרי מתכנס עבור כל $x>0$:
+\[
+\int_0^\infty \frac{x\,e^{-x}}{1+e^{-x}}\,dx = \sum_{n=0}^\infty (-1)^n \int_0^\infty x\,e^{-(n+1)x}\,dx = \sum_{n=0}^\infty \frac{(-1)^n}{(n+1)^2}\underbrace{\int_0^\infty y\,e^{-y}\,dy}_{\Gamma(2)=1} = \eta(2).
+\]
+מן הטור המפורסם $\zeta(2) = \sum_{k=1}^\infty \frac{1}{k^2} = \frac{\pi^2}{6}$ נובע כי הטור המתחלף של דיריכלה מקיים $\eta(2) = \bigl(1 - 2\cdot 2^{-2}\bigr)\zeta(2) = \frac{1}{2}\zeta(2) = \frac{\pi^2}{12}$ (ניתן להוכיח גם מסיכום טור פורייה של הפונקציה $x(1-x)$).
+
+\textbf{הערה על רדיוס ההתכנסות:} לפונקציה $H(\varepsilon) = C_0\sqrt{\varepsilon}\,\Theta(\varepsilon)$ קיימת סינגולריות שורש ב-$\varepsilon=0$, כך שרדיוס ההתכנסות של טור טיילור שלה סביב $\mu$ הוא $\mu$ בלבד, ואילו האינטגרל~\eqref{eq:somm_exact_identity} נמשך עד $x\to\infty$. למרות זאת, פיתוח זומרפלד תקף כ\textbf{פיתוח אסימפטוטי}: הזנב $x > \beta\mu$ (האזור שבו $\mu - x/\beta < 0$) מדוכא בגורם אקספוננציאלי זעיר $e^{-\beta\mu} = e^{-\mu/(k_B T)} \sim e^{-100}$ ב-$300\;\mathrm{K}$, הקטן לאין שיעור מכל חזקה סופית של $k_B T/\mu$.
+\end{aibox}
+
+הצבת~\eqref{eq:H_odd_taylor} ו-\eqref{eq:somm_pi2_12} בתוך~\eqref{eq:somm_exact_identity} מובילה לנוסחת העבודה המרכזית של התורה:
+
+\begin{defbox}[breakable=false]{נוסחת פיתוח זומרפלד (\textenglish{Sommerfeld Expansion})}
+בגבול הטמפרטורות הנמוכות ($k_B T \ll \mu$), לכל פונקציה חלקה $H(\varepsilon)$ בסביבת $\mu$:
+\begin{equation}
+\label{eq:sommerfeld_master}
+\int_{-\infty}^\infty d\varepsilon\;\frac{H(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1} = \int_{-\infty}^\mu d\varepsilon\;H(\varepsilon) + \frac{\pi^2}{6}\,(k_B T)^2 H'(\mu) + \frac{7\pi^4}{360}\,(k_B T)^4 H'''(\mu) + \cdots
+\end{equation}
+עד לסדר $O\bigl((k_B T)^2\bigr)$ די בשני האיברים הראשונים: איבר המדרגה עד $\mu$ ותיקון ריבועי פרופורציוני לנגזרת $H'(\mu)$ (עם $\frac{\pi^2}{12}\cdot 2 = \frac{\pi^2}{6}$).
+\end{defbox}
+
+\subsection[חישוב הפוטנציאל הכימי בתלות בטמפרטורה]{חישוב הפוטנציאל הכימי $\mu(T)$ בתלות בטמפרטורה\tsthree{01:27:25}}
+
+כעת ניישם את נוסחה~\eqref{eq:sommerfeld_master} למשוואת שימור צפיפות החלקיקים~\eqref{eq:n_dos_integral}, כלומר לבחירה $H(\varepsilon) = g(\varepsilon) = C_0\sqrt{\varepsilon}\,\Theta(\varepsilon)$. מחשבים את שני האיברים:
+\begin{align}
+\label{eq:n_somm_terms}
+\int_{-\infty}^\mu d\varepsilon\,g(\varepsilon) &= \int_0^\mu C_0\sqrt{\varepsilon}\,d\varepsilon = \frac{2}{3}C_0\mu^{3/2}, \nonumber\\
+\frac{\pi^2}{6}g'(\mu)(k_B T)^2 &= \frac{\pi^2}{6}\cdot\frac{C_0}{2\sqrt{\mu}}(k_B T)^2 = \frac{\pi^2}{12}\frac{C_0}{\sqrt{\mu}}(k_B T)^2.
+\end{align}
+חיבורם נותן את משוואת הקשר בין הצפיפות הקבועה $n$ לבין הפוטנציאל הכימי $\mu(T)$:
+\begin{equation}
+\label{eq:n_somm_eq}
+n \approx \frac{2}{3}C_0\mu^{3/2} + \frac{\pi^2}{12}\frac{C_0}{\sqrt{\mu}}(k_B T)^2.
+\end{equation}
+מאחר שמשוואה~\eqref{eq:n_somm_eq} תקפה עד לסדר $(k_B T)^2$, עלינו לחלץ את $\mu(T)$ באופן עקבי לאותו סדר. נציב את הפיתוח העקבי-עצמית
+\begin{equation}
+\label{eq:mu_ansatz}
+\mu(T) = \varepsilon_F + \delta\mu, \qquad \delta\mu = O\!\left((k_B T)^2\right).
+\end{equation}
+מכיוון שהאיבר השני ב-\eqref{eq:n_somm_eq} כבר כולל את הגורם $(k_B T)^2$, החלפת $\mu \to \varepsilon_F$ בתוכו משמיטה רק איברים מסדר $O(T^4)$. באיבר הראשון מפתחים לפי הבינום לסדר ראשון ב-$\delta\mu/\varepsilon_F$:
+\begin{equation}
+\label{eq:mu_32_expand}
+(\varepsilon_F + \delta\mu)^{3/2} = \varepsilon_F^{3/2}\!\left(1 + \frac{\delta\mu}{\varepsilon_F}\right)^{\!3/2} \approx \varepsilon_F^{3/2}\!\left(1 + \frac{3}{2}\frac{\delta\mu}{\varepsilon_F}\right).
+\end{equation}
+בהצבה חזרה ל-\eqref{eq:n_somm_eq} מתקבל
+\begin{equation}
+\label{eq:n_cancel_step}
+n \approx \underbrace{\frac{2}{3}C_0\varepsilon_F^{3/2}}_{=\,n} + C_0\sqrt{\varepsilon_F}\,\delta\mu + \frac{\pi^2}{12}\frac{C_0}{\sqrt{\varepsilon_F}}(k_B T)^2.
+\end{equation}
+האיבר המוביל $\frac{2}{3}C_0\varepsilon_F^{3/2}$ מצטמצם במדויק עם $n$ שבאגף שמאל (לפי הגדרת $\varepsilon_F$ ב-$T=0$). צמצום $C_0$ וחילוץ $\delta\mu$ מניבים את תוצאת זומרפלד המפורסמת לפוטנציאל הכימי בתלת-ממד:
+
+\begin{defbox}[breakable=false]{התלות בטמפרטורה של הפוטנציאל הכימי בגז פרמי תלת-ממדי}
+\begin{equation}
+\label{eq:mu_of_T}
+\mu(T) = \varepsilon_F - \frac{\pi^2}{12}\frac{(k_B T)^2}{\varepsilon_F} + O(T^4) = \varepsilon_F\!\left[1 - \frac{\pi^2}{12}\!\left(\frac{k_B T}{\varepsilon_F}\right)^{\!2}\right] + O(T^4).
+\end{equation}
+\end{defbox}
+
+במילים אחרות, הפוטנציאל הכימי מתחיל מ-$\varepsilon_F$ ב-$T=0$ ו\textbf{יורד בצורה פרבולית} עם העלייה בטמפרטורה. עבור מתכת אופיינית בטמפרטורת החדר ($k_B T/\varepsilon_F \sim 3\times 10^{-3}$), השינוי היחסי זעיר ביותר: $|\delta\mu|/\varepsilon_F \sim 10^{-5}$. ואף על פי כן, כפי שנראה בפרק~4, התחשבות בהסטה זעירה זו הכרחית כדי לקבל את המקדם הנכון של קיבול החום!
+
+\subsection[אינטואיציה פיזיקלית לירידת הפוטנציאל הכימי והגבול הקלאסי]{אינטואיציה פיזיקלית לסימן השלילי של $\delta\mu(T)$ והמעבר לגבול הקלאסי\tsfour{00:12:38}}
+
+מדוע התיקון $\delta\mu(T)$ הוא דווקא \textbf{שלילי}, כך שהפוטנציאל הכימי יורד עם החימום? קיימות שתי דרכים משלימות ומאירות עיניים להבין זאת:
+
+\begin{enumerate}
+  \item \textbf{אסימטריית צפיפות המצבים $g'(\varepsilon_F) > 0$:} ב-$T > 0$ התפלגות פרמי--דיראק מרוחה באופן סימטרי סביב $\mu$. אילו נותר $\mu$ מקובע ב-$\varepsilon_F$, הרי מכיוון שבתלת-ממד $g(\varepsilon) \propto \sqrt{\varepsilon}$ היא פונקציה \textbf{עולה}, קיימים \emph{יותר} מצבים זמינים ברצועה $[\varepsilon_F, \varepsilon_F + k_B T]$ מאשר ברצועה $[\varepsilon_F - k_B T, \varepsilon_F]$ (ראו איור~\ref{fig:fermi_dirac_dos}, סעיף \textenglish{(b)}). כתוצאה מכך, האינטגרל $\int_0^\infty g(\varepsilon) n_{\mathrm{FD}}(\varepsilon)\,d\varepsilon$ היה גדל מעבר לצפיפות הנתונה $n$. כדי לשמר מספר חלקיקים קבוע, חייב הפוטנציאל הכימי \textbf{לסגת כלפי מטה} ($\delta\mu < 0$). (מאותה סיבה ממש, בגז דו-ממדי שבו $g(\varepsilon) = \mathrm{const}$ מקיים $g'(\varepsilon_F)=0$, מתאפס התיקון מסדר $T^2$, והשינוי ב-$\mu(T)$ הוא קטן אקספוננציאלית ב-$e^{-\varepsilon_F/(k_B T)}$.)
+  \item \textbf{הגבול הקלאסי בטמפרטורות גבוהות ($k_B T \gg \varepsilon_F$):} אילו היה $\mu$ נשאר חיובי ומסדר גודל של $\varepsilon_F$ כאשר $T \to \infty$, הרי לכל אנרגיה סופית היה מתקבל $n_{\mathrm{FD}}(\varepsilon) = (e^{\beta(\varepsilon-\mu)}+1)^{-1} \to \frac{1}{2}$ — מצב בלתי אפשרי עבור אינטגרל מתכנס על מרחב פאזה אינסופי! לפיכך, עם העלייה בטמפרטורה $\mu(T)$ חוצה את האפס (חישוב נומרי מדויק מראה שהחצייה מתרחשת ב-$k_B T/\varepsilon_F \approx 0.989$, לעומת $\sqrt{12}/\pi \approx 1.10$ מפיתוח זומרפלד) והופך ל\textbf{שלילי וגדול בערכו המוחלט}, כך ש-$e^{\beta(\varepsilon-\mu)} \gg 1$ והתפלגות פרמי--דיראק מתמזגת עם התפלגות בולצמן הקלאסית $n_{\mathrm{FD}}(\varepsilon) \approx e^{\beta\mu} e^{-\beta\varepsilon}$, בדיוק כמו בגז בוזונים או בגז אידיאלי קלאסי בטמפרטורות גבוהות (איור~\ref{fig:mu_sommerfeld}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_mu_sommerfeld.pdf}
+\end{english}
+\caption{\textbf{הפוטנציאל הכימי $\mu(T)$ וגרעין פיתוח זומרפלד:} (a)~השוואה בין החישוב הנומרי המדויק של $\mu(T)/\varepsilon_F$ בתלת-ממד (כחול), פיתוח זומרפלד מסדר שני $1 - \frac{\pi^2}{12}t^2$ (אדום מקווקו) והגבול הקלאסי של בולצמן (אפור מנוקד); $\mu(T)$ חוצה את האפס ב-$k_B T/\varepsilon_F \approx 0.99$ (נקודה כתומה). (b)~גרעין האינטגרל $w(x) = \frac{x}{e^x+1}$ (כחול) שהשטח מתחתיו (כתום) הוא בדיוק $\frac{\pi^2}{12}$; הדעיכה האקספוננציאלית המהירה מצדיקה את הטיפול בפיתוח זומרפלד כפיתוח אסימפטוטי סביב $\varepsilon = \mu$.}
+\label{fig:mu_sommerfeld}
+\end{figure}
+
+% ==============================================================================
+% CHAPTER 4: ELECTRONIC HEAT CAPACITY, THERMAL CONDUCTIVITY & WIEDEMANN-FRANZ
+% ==============================================================================
+\clearpage
+
+\section{קיבול חום אלקטרוני, מוליכות תרמית וחוק וידמן--פרנץ}
+
+כעת ניתן להשתמש בתוצאות פיתוח זומרפלד כדי לפתור את תעלומת "המזל הכפול" של דרודה שנותרה פתוחה בסוף הרצאה~2: נחשב בצורה מדויקת את קיבול החום של גז האלקטרונים המנוון, נציב אותו ואת מהירות פרמי בנוסחת המוליכות התרמית, ונגזור את ערכו המדויק של מספר לורנץ בחוק וידמן--פרנץ.
+
+\subsection[צפיפות האנרגיה וקיבול החום האלקטרוני]{צפיפות האנרגיה הפנימית $u(T)$ וקיבול החום האלקטרוני $C_V, c_v$\tsfour{00:18:45}}
+
+צפיפות האנרגיה הפנימית $u \equiv U/V$ של גז האלקטרונים החופשיים מתקבלת מהכפלת כל מצב באנרגיה שלו $\varepsilon_{\vec{k}}$ וסיכום על כל המצבים והספינים:
+\begin{equation}
+\label{eq:u_integral}
+u = \frac{U}{V} = 2\int \frac{d^3k}{(2\pi)^3}\;\varepsilon_{\vec{k}}\,n_{\mathrm{FD}}(\varepsilon_{\vec{k}}) = \int_{-\infty}^\infty d\varepsilon\;\frac{\varepsilon\,g(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1}.
+\end{equation}
+זהו בדיוק אינטגרל זומרפלד~\eqref{eq:somm_target} עבור הבחירה $H(\varepsilon) = \varepsilon\,g(\varepsilon) = C_0\varepsilon^{3/2}\Theta(\varepsilon)$. נגזרתה של $H(\varepsilon)$ היא $H'(\varepsilon) = \frac{3}{2}C_0\varepsilon^{1/2} = \frac{3}{2}g(\varepsilon)$. לפיכך, יישום נוסחת זומרפלד~\eqref{eq:sommerfeld_master} מניב
+\begin{equation}
+\label{eq:u_somm_mu}
+u(T) \approx \int_0^\mu C_0\varepsilon^{3/2}\,d\varepsilon + \frac{\pi^2}{6}(k_B T)^2\cdot\frac{3}{2}g(\mu) = \frac{2}{5}C_0\mu^{5/2} + \frac{\pi^2}{4}g(\mu)(k_B T)^2.
+\end{equation}
+כעת נציב את תלות הטמפרטורה של הפוטנציאל הכימי $\mu(T) = \varepsilon_F + \delta\mu$ ממשוואה~\eqref{eq:mu_of_T} בעקביות עד לסדר $(k_B T)^2$: באיבר השני מחליפים $g(\mu) \approx g(\varepsilon_F)$, ואילו באיבר הראשון מפתחים את $\mu^{5/2}$ לסדר ראשון ב-$\delta\mu/\varepsilon_F$:
+\begin{equation}
+\label{eq:mu_52_expand}
+\frac{2}{5}C_0(\varepsilon_F + \delta\mu)^{5/2} \approx \frac{2}{5}C_0\varepsilon_F^{5/2}\!\left(1 + \frac{5}{2}\frac{\delta\mu}{\varepsilon_F}\right) = \frac{2}{5}g(\varepsilon_F)\varepsilon_F^2 + g(\varepsilon_F)\varepsilon_F\,\delta\mu.
+\end{equation}
+הצבת $\delta\mu = -\frac{\pi^2}{12}\frac{(k_B T)^2}{\varepsilon_F}$ נותנת תרומה שלילית $-\frac{\pi^2}{12}g(\varepsilon_F)(k_B T)^2$ המצטרפת ל-$+\frac{\pi^2}{4}g(\varepsilon_F)(k_B T)^2$ מן האיבר השני במשוואה~\eqref{eq:u_somm_mu}:
+\begin{equation}
+\label{eq:u_final}
+u(T) = \underbrace{\frac{2}{5}g(\varepsilon_F)\varepsilon_F^2}_{u(0)\,=\,\frac{3}{5}n\varepsilon_F} + \left(\frac{\pi^2}{4} - \frac{\pi^2}{12}\right)g(\varepsilon_F)(k_B T)^2 + O(T^4) = u(0) + \frac{\pi^2}{6}g(\varepsilon_F)(k_B T)^2 + O(T^4).
+\end{equation}
+
+\begin{aibox}[breakable=false]{מדוע אסור להציב $\mu = \varepsilon_F$ לפני הגזירה לפי הטמפרטורה?}
+טעות נפוצה בחישוב $C_V$ היא להניח מראש שהפוטנציאל הכימי קבוע ($\mu = \varepsilon_F$) בתוך משוואה~\eqref{eq:u_somm_mu}. הנחה שגויה כזו משמיטה את האיבר $g(\varepsilon_F)\varepsilon_F\,\delta\mu = -\frac{\pi^2}{12}g(\varepsilon_F)(k_B T)^2$ שמקורו בשינוי גבול האינטגרציה העליון $\mu(T)$, ומותירה רק את האיבר $+\frac{\pi^2}{4}g(\varepsilon_F)(k_B T)^2$ — שגיאה של $50\%$ (פקטור $\frac{3}{2}$) בקיבול החום!
+
+באופן כללי יותר, לכל פונקציית צפיפות מצבים $g(\varepsilon)$ (ולא רק ב-3D), זהות הגזירה מבטלת בדיוק את התרומה התלויה ב-$g'(\varepsilon_F)$:
+\[
+\frac{\partial}{\partial T}\int_0^\mu \varepsilon g(\varepsilon)\,d\varepsilon = \mu g(\mu)\frac{\partial\mu}{\partial T}, \qquad \frac{\partial n}{\partial T} = 0 \implies g(\mu)\frac{\partial\mu}{\partial T} + \frac{\pi^2}{3}g'(\mu)k_B^2 T = 0.
+\]
+מכפלת $\mu$ בשוויון השני מראה ש-$g'(\varepsilon_F)$ מצטמצם לחלוטין מתוך $C_V = \frac{\partial u}{\partial T}$, כך שהתוצאה $C_V = \frac{\pi^2}{3}g(\varepsilon_F)k_B^2 T$ נכונה \textbf{באופן אוניברסלי} בכל ממד ולכל יחס דיספרסיה חלק!
+\end{aibox}
+
+גזירת משוואה~\eqref{eq:u_final} לפי $T$ (תוך שימוש בזהות~\eqref{eq:dos_ef_identity}, $g(\varepsilon_F) = \frac{3n}{2\varepsilon_F}$) נותנת את קיבול החום האלקטרוני במודל זומרפלד:
+
+\begin{defbox}[breakable=false]{קיבול החום האלקטרוני במודל זומרפלד ($k_B T \ll \varepsilon_F$)}
+קיבול החום האלקטרוני ליחידת נפח ($C_V$) וקיבול החום האלקטרוני לחלקיק ($c_v = C_V/n$) ליניאריים בטמפרטורה:
+\begin{equation}
+\label{eq:CV_sommerfeld}
+C_V = \frac{\partial u}{\partial T} = \frac{\pi^2}{3}\,g(\varepsilon_F)\,k_B^2 T = \frac{\pi^2}{2}\,n k_B\,\frac{k_B T}{\varepsilon_F}, \qquad c_v = \frac{C_V}{n} = \frac{\pi^2}{2}\,k_B\,\frac{k_B T}{\varepsilon_F}.
+\end{equation}
+\end{defbox}
+
+ההבדל מול תחזית דרודה הקלאסית ($c_v^{\mathrm{Drude}} = \frac{3}{2}k_B$) דרמטי (איור~\ref{fig:heat_capacity_sommerfeld}, סעיף \textenglish{(a)}): קיבול החום האלקטרוני מדוכא בפקטור $\frac{\pi^2}{3}\frac{k_B T}{\varepsilon_F}$, המגיע בטמפרטורת החדר לסדר גודל של $\sim 10^{-2}$ ובטמפרטורות נמוכות ל-$10^{-5}$ ופחות! פקטור זה מסביר אחת ולתמיד מדוע במתכות בטמפרטורת החדר האלקטרונים כמעט אינם תורמים לקיבול החום וחוק דולונג--פטי ($3Nk_B$ מן הפונונים בלבד) מתקיים בדיוק גבוה.
+
+לעומת זאת, ב\textbf{טמפרטורות נמוכות מאוד} ($T \ll \Theta_D \ll T_F$), התרומה הפונונית של דבאי דועכת מהר כמו $T^3$ (כפי שנגזר בהרצאה~1), בעוד שהתרומה האלקטרונית דועכת לאט יותר — ליניארית ב-$T$. לפיכך, קיבול החום הכולל של מתכת בטמפרטורות נמוכות מקיים
+\begin{equation}
+\label{eq:CV_metal_lowT}
+C_V^{\mathrm{tot}}(T) = \gamma T + \beta_D T^3 \;\Longrightarrow\; \frac{C_V^{\mathrm{tot}}(T)}{T} = \gamma + \beta_D T^2,
+\end{equation}
+כאשר $\gamma = \frac{\pi^2}{3}g(\varepsilon_F)k_B^2$. הצגת מדידות $\frac{C_V}{T}$ כפונקציה של $T^2$ (איור~\ref{fig:heat_capacity_sommerfeld}, סעיף \textenglish{(b)}) היא ישר שהחותך שלו בציר האנכי מאפשר למדוד ניסיונית ובאופן ישיר את צפיפות המצבים על משטח פרמי $g(\varepsilon_F)$, ואילו שיפועו נותן את קבוע דבאי $\beta_D$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.91\textwidth]{figures/fig_heat_capacity_sommerfeld.pdf}
+\end{english}
+\caption{\textbf{קיבול החום האלקטרוני והפרדתו מפונונים בטמפרטורות נמוכות:} (a)~חישוב נומרי מדויק של קיבול החום האלקטרוני לחלקיק $c_v(T)/k_B$ (כחול) לעומת הקירוב הליניארי של זומרפלד (אדום מקווקו) והגבול הקלאסי $\frac{3}{2}k_B$ של דרודה (כתום מנוקד); מתכות בטמפרטורת החדר מצויות ברצועה הכחולה הצרה $k_B T/\varepsilon_F \ll 1$. (b)~הפרדת קיבול החום הכולל של נחושת ב-$T \le 10\;\mathrm{K}$ באמצעות גרף $C_V/T$ מול $T^2$: החותך $\gamma$ (אדום) חושף את האלקטרונים ($\propto g(\varepsilon_F)$) והשיפוע $\beta_D$ את הפונונים (כתום).}
+\label{fig:heat_capacity_sommerfeld}
+\end{figure}
+
+\subsection[מוליכות החום הקוונטית והשוואה למודל דרודה]{מוליכות החום הקוונטית והשוואה למודל דרודה\tsfour{00:33:45}}
+
+כעת נשוב אל נוסחת הדיפוזיה למוליכות החום~\eqref{eq:kappa_recap}, $\kappa = \frac{1}{3}v^2 \tau\, C_V = \frac{1}{3}v^2 \tau\, n c_v$. בהצבת שני הגדלים הקוונטיים שחישבנו — מהירות פרמי $v = v_F$ וקיבול החום ליחידת נפח $C_V = \frac{\pi^2}{2}n k_B \frac{k_B T}{\varepsilon_F}$ — מתקבלת המוליכות התרמית במודל זומרפלד:
+\begin{equation}
+\label{eq:kappa_sommerfeld}
+\kappa_S = \frac{1}{3}\,v_F^2 \tau \cdot \frac{\pi^2}{2} n k_B \frac{k_B T}{\varepsilon_F} = \frac{\pi^2}{6}\,k_B n v_F^2 \tau\,\frac{k_B T}{\varepsilon_F}.
+\end{equation}
+
+ראוי להבהיר נקודה עדינה בנוגע להצבת $v_F$ ו-$C_V = n c_v$ יחדיו בנוסחת הדיפוזיה: לכאורה, חלוקת קיבול החום הכולל באופן אחיד על פני כל $n$ האלקטרונים (דרך $c_v = C_V/n$) נראית מלאכותית, שהרי רוב האלקטרונים בעומק ים פרמי קפואים ואינם משתתפים בהסעת חום. ואולם במכפלה $n c_v = C_V$, הצפיפות $n$ היא רק דרך לכתוב את קיבול החום \textbf{ליחידת נפח} של הגז כולו — וכל התרומה ל-$C_V$ נובעת \textbf{אך ורק} מאותה קליפה תרמית דקה סביב $\varepsilon_F$, שכל האלקטרונים שבה אכן נעים בדיוק במהירות $v_F$! לפיכך, המכפלה $\frac{1}{3}v_F^2 \tau C_V$ עקבית לחלוטין מן הבחינה התרמודינמית; הפישוט שנותר פנומנולוגי הוא זמן הפיזור $\tau$, שערכו ותלותו בטמפרטורה דורשים תורה קינטית מלאה (משוואת בולצמן ומנגנוני פיזור מיקרוסקופיים).
+
+כדי להשוות ישירות בין $\kappa_S$ לבין התוצאה הקלאסית $\kappa_D = \frac{3n\tau k_B^2 T}{2m}$, נביע את המסה $m$ באמצעות $v_F$ ו-$\varepsilon_F$ לפי הקשר המדויק $\varepsilon_F = \frac{1}{2}m v_F^2 \implies m = \frac{2\varepsilon_F}{v_F^2}$:
+\begin{equation}
+\label{eq:kappa_drude_rewrite}
+\kappa_D = \frac{3n\tau k_B^2 T}{2\,(2\varepsilon_F / v_F^2)} = \frac{3}{4}\,k_B n v_F^2 \tau\,\frac{k_B T}{\varepsilon_F}.
+\end{equation}
+השוואת~\eqref{eq:kappa_sommerfeld} ו-\eqref{eq:kappa_drude_rewrite} חושפת מתמטית את מלוא ההיקף של "המזל הכפול" של דרודה: שתי הנוסחאות בעלות \textbf{אותה תלות פרמטרית מדויקת} ($n, v_F^2, \tau, T/\varepsilon_F$), ונבדלות אך ורק במקדם מספרי חסר ממדים הקרוב ל-$2$:
+\begin{equation}
+\label{eq:kappa_ratio}
+\frac{\kappa_S}{\kappa_D} = \frac{\pi^2 / 6}{3 / 4} = \frac{2\pi^2}{9} \approx 2.193.
+\end{equation}
+לקח מתודולוגי חשוב עולה מן ההשוואה: התאמה מספרית סבירה בין תיאוריה לניסוי (כדוגמת $\kappa_D$) אינה מבטיחה את נכונות מנגנון היסוד שלה, כאשר שתי שגיאות בסדרי גודל (קיבול חום גדול פי $\sim 100$ ומהירות ריבועית קטנה פי $\sim 100$) מבטלות זו את זו.
+
+\subsection[חוק וידמן--פרנץ המתוקן ומספר לורנץ האוניברסלי]{חוק וידמן--פרנץ המתוקן ומספר לורנץ האוניברסלי\tsfour{00:38:25}}
+
+נחשב כעת את יחס לורנץ $L_S \equiv \frac{\kappa_S}{T\sigma_D}$ על ידי חלוקת המוליכות התרמית~\eqref{eq:kappa_sommerfeld} במכפלת הטמפרטורה ומוליכות דרודה $\sigma_D = \frac{e^2 n\tau}{m}$:
+\begin{equation}
+\label{eq:wf_derivation}
+L_S = \frac{\kappa_S}{T\sigma_D} = \frac{\frac{\pi^2}{6}\,k_B n v_F^2 \tau\,\frac{k_B T}{\varepsilon_F}}{T\,\frac{e^2 n \tau}{m}} = \frac{\pi^2}{6}\left(\frac{k_B}{e}\right)^{\!2}\frac{m v_F^2}{\varepsilon_F}.
+\end{equation}
+כל פרמטרי החומר — הצפיפות $n$, זמן הפיזור $\tau$ והטמפרטורה $T$ — מצטמצמים. מן הקשר $v_F = \frac{\hbar k_F}{m}$ ו-$\varepsilon_F = \frac{\hbar^2 k_F^2}{2m}$ נובע מיד
+\begin{equation}
+\label{eq:mvf2_2ef}
+m v_F^2 = \frac{\hbar^2 k_F^2}{m} = 2\varepsilon_F \;\Longrightarrow\; \frac{m v_F^2}{\varepsilon_F} = 2.
+\end{equation}
+הצבת~\eqref{eq:mvf2_2ef} במשוואה~\eqref{eq:wf_derivation} מפיקה את ערכו המדויק של מספר לורנץ בתאוריית זומרפלד:
+
+\begin{defbox}[breakable=false]{חוק וידמן--פרנץ ומספר לורנץ בתאוריית זומרפלד}
+\begin{equation}
+\label{eq:lorenz_sommerfeld}
+L_S \equiv \frac{\kappa_S}{T\sigma_D} = \frac{\pi^2}{3}\left(\frac{k_B}{e}\right)^{\!2} \approx 2.443 \times 10^{-8}\;\frac{\mathrm{W\cdot\Omega}}{\mathrm{K}^2}.
+\end{equation}
+ערך זה גדול ממספר לורנץ הקלאסי של דרודה ($L_0 = \frac{3}{2}(k_B/e)^2 \approx 1.114\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$) בדיוק בפקטור $\frac{2\pi^2}{9} \approx 2.19$, ומתיישב בדיוק מרשים עם המדידות במתכות פשוטות (כגון $\mathrm{Li}, \mathrm{Na}, \mathrm{Cu}, \mathrm{Mg}, \mathrm{Fe}$, הנעות סביב $(2.1\text{--}2.6)\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$).
+\end{defbox}
+
+טבלה~\ref{tab:drude_vs_sommerfeld} מרכזת את ההשוואה השיטתית בין תחזיות דרודה לבין תחזיות זומרפלד בתלת-ממד.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{C{4.6cm} C{4.6cm} R{4.8cm}}
+\toprule
+\textbf{תאוריית זומרפלד (קוונטית)} & \textbf{מודל דרודה (קלאסי)} & \textbf{גודל פיזיקלי ($d=3$)} \\
+\midrule
+$n_{\mathrm{FD}}(\varepsilon) = \bigl(e^{\beta(\varepsilon-\mu)}+1\bigr)^{-1}$ & התפלגות מקסוול--בולצמן & סטטיסטיקת האכלוס \\
+$v_F = \frac{\hbar k_F}{m} \sim 10^6\;\mathrm{m/s}$ (קבועה ב-$T$) & $v_{\mathrm{th}} = \sqrt{\frac{3k_B T}{m}} \sim 10^5\;\mathrm{m/s}$ (ב-$300\;\mathrm{K}$) & מהירות אופיינית של נשאי מטען \\
+$c_v = \frac{\pi^2}{2}\,k_B\frac{k_B T}{\varepsilon_F} \propto T$ & $c_v = \frac{3}{2}\,k_B$ (קבוע) & קיבול חום אלקטרוני לחלקיק \\
+$\kappa_S = \frac{\pi^2}{6}\,k_B n v_F^2 \tau\,\frac{k_B T}{\varepsilon_F}$ & $\kappa_D = \frac{3n\tau k_B^2 T}{2m} = \frac{3}{4}\,k_B n v_F^2 \tau\,\frac{k_B T}{\varepsilon_F}$ & מוליכות תרמית $\kappa$ \\
+$L_S = \frac{\pi^2}{3}\!\left(\frac{k_B}{e}\right)^{\!2} \approx 2.44\times 10^{-8}$ & $L_0 = \frac{3}{2}\!\left(\frac{k_B}{e}\right)^{\!2} \approx 1.11\times 10^{-8}$ & מספר לורנץ $L\;[\mathrm{W\cdot\Omega/K^2}]$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{השוואה בין מודל דרודה הקלאסי לתאוריית זומרפלד הקוונטית בתלת-ממד:} החלפת המהירות התרמית ב-$v_F$ וקיבול החום הקלאסי ב-$c_v \propto T/T_F$ מתקנת בו-זמנית את התמונה המיקרוסקופית ומביאה את מספר לורנץ להתאמה מלאה עם הניסוי.}
+\label{tab:drude_vs_sommerfeld}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 5: PAULI PARAMAGNETISM
+% ==============================================================================
+\clearpage
+
+\section{פאראמגנטיות פאולי: התגובה הספינית לשדה מגנטי}
+
+עד כה שימש ספין האלקטרון אך ורק כפקטור ניוון טריוויאלי של $2$ בספירת המצבים. אולם בנוכחות שדה מגנטי חיצוני, לדרגת חופש זו תפקיד פיזיקלי מובהק: היא מניבה מגנטיזציה מושרית המכונה \textbf{פאראמגנטיות פאולי} (\textenglish{Pauli paramagnetism}). בפרק זה נגזור את נאות פאולי $\chi_P$ של גז אלקטרונים מנוון בטמפרטורה $T=0$ ונבחן את סדרי הגודל והמשמעות הפיזיקלית שלה.
+
+\subsection[פיצול זימן של ענפי הספין ומיון תגובות מגנטיות בחומרים]{פיצול זימן של ענפי הספין ומיון תגובות מגנטיות בחומרים\tsfour{00:51:15}}
+
+שדה מגנטי חיצוני $H$ מצטמד לאלקטרונים בחומר בשני מנגנונים שונים:
+\begin{enumerate}
+  \item \textbf{הצימוד האורביטלי:} הסטת אופרטור התנע באמצעות הפוטנציאל הווקטורי ($\vec{p} \to \vec{p} + e\vec{A}$), המולידה תנועה ציקלוטרונית, רמות לנדאו ודיאמגנטיות לנדאו.
+  \item \textbf{צימוד זימן (\textenglish{Zeeman coupling}) של הספין:} צימוד ישיר בין המומנט המגנטי הפנימי של ספין האלקטרון לבין השדה המגנטי החיצוני.
+\end{enumerate}
+בפרק זה נתמקד ב\textbf{תגובה הספינית הטהורה} (אפקט זימן). במגנטוסטטיקה, תגובת החומר לשדה מגנטי חיצוני מתוארת בקירוב ליניארי על ידי ה\textbf{מגנטיזציה} (המומנט המגנטי ליחידת נפח) $M$ וה\textbf{נאות המגנטית} (\textenglish{magnetic susceptibility}) $\chi$:
+\begin{equation}
+\label{eq:M_chi_H}
+M = \chi H \;\Longleftrightarrow\; \chi = \left.\frac{\partial M}{\partial H}\right|_{H=0}.
+\end{equation}
+במונחי הפרמיאביליות המגנטית היחסית $\mu_r$ בקשר $B = \mu_r H$ (במוסכמת יחידות \textenglish{CGS} הנהוגה בקורס, שבה $B = H + 4\pi M$ ו-$M\cdot H$ הוא בעל יחידות צפיפות אנרגיה), נהוג למיין חומרים בטבע לארבע מחלקות עיקריות המרוכזות בטבלה~\ref{tab:magnetic_classes}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{7.0cm} C{3.0cm} R{4.2cm}}
+\toprule
+\textbf{אופי פיזיקלי ודוגמאות} & \textbf{פרמיאביליות $\mu_r$} & \textbf{סוג חומר} \\
+\midrule
+החלשה חלשה של השדה החיצוני ($\mu_r \approx 1 - \epsilon$); לדוגמה נחושת, מים, ביסמוט & $\mu_r < 1$ & דיאמגנט (\textenglish{Diamagnet}) \\
+דחייה מוחלטת של השדה המגנטי (אפקט מייסנר); פאזה קוונטית מתואמת & $\mu_r = 0$ & מוליך-על (\textenglish{Superconductor}) \\
+הגברה חלשה של השדה החיצוני ($\mu_r \approx 1 + \epsilon$); לדוגמה מתכות אלקליות, אלומיניום & $\mu_r > 1$ & פאראמגנט (\textenglish{Paramagnet}) \\
+הגברה דרמטית (עד אלפים) ומגנטיזציה ספונטנית עקב אינטראקציות חזקות; ברזל, ניקל & $\mu_r \gg 1$ & פרומגנט (\textenglish{Ferromagnet}) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{מיון פנומנולוגי של חומרים לפי תגובתם המגנטית:} בחומרים פאראמגנטיים ודיאמגנטיים רגילים $|\mu_r - 1| \ll 1$, בעוד שתגובות דרמטיות (מוליכי-על ופרומגנטים) מחייבות אינטראקציות בין אלקטרונים.}
+\label{tab:magnetic_classes}
+\end{table}
+
+מאחר שבהיעדר צימוד ספין--מסילה אין לגז האלקטרונים החופשיים ציר קוונטיזציה מועדף, הפעלת שדה מגנטי $H$ בכיוון כלשהו קובעת מיד את ציר הקוונטיזציה הטבעי של הספינים לאורכו. יחס הדיספרסיה הפרבולי מתפצל לשני ענפי ספין $\sigma \in \{+1,-1\}$ ($\uparrow$ מקביל לכיוון השדה ו-$\downarrow$ מנוגד לו):
+\begin{equation}
+\label{eq:zeeman_dispersion}
+\varepsilon_{\vec{k},\sigma} = \frac{\hbar^2 k^2}{2m} - \sigma\,\frac{g_s}{2}\,\mu_B H,
+\end{equation}
+כאשר $\mu_B = \frac{e\hbar}{2m} \approx 9.274\times 10^{-24}\;\mathrm{J/T}$ הוא \textbf{מגנטון בוהר} ו-$g_s \approx 2$ הוא \textbf{פקטור-$g$ של הספין} (הנובע מאפקטים יחסותיים בתורת דיראק). הפיצול הכולל באנרגיה בין שני הענפים הוא $g_s \mu_B H$ (ובעבור $g_s = 2$: $2\mu_B H$).
+
+מהו סדר הגודל של פיצול זימן זה במעבדה? בחישוב מדויק מתקבל
+\begin{equation}
+\label{eq:muB_tesla_num}
+\mu_B \cdot 1\;\mathrm{T} \approx 5.79\times 10^{-5}\;\mathrm{eV} \approx 0.058\;\mathrm{meV} \;\Longrightarrow\; g_s\mu_B \cdot 1\;\mathrm{T} \approx 0.116\;\mathrm{meV}.
+\end{equation}
+גם בשדות המעבדה החזקים ביותר המיוצרים בסלילים מוליכי-על ($H \sim 20\;\mathrm{T}$), פיצול זימן כולו הוא $\sim 2.3\;\mathrm{meV}$ בלבד — זעיר בשלושה עד ארבעה סדרי גודל לעומת אנרגיית פרמי במתכות ($\varepsilon_F \sim 5\text{--}10\;\mathrm{eV}$)! לעובדה זו שתי השלכות חשובות: ראשית, ההנחה $g_s\mu_B H \ll \varepsilon_F$ מתקיימת בדיוק מעולה בכל שדה מעבדתי (פיתוח טיילור לסדר ליניארי ב-$H$ מדויק ביותר); ושנית, בחומר פאראמגנטי המגנטיזציה המושרית כה זעירה עד שהשדה המגנטי הפנימי שמייצרים הספינים עצמם זניח לחלוטין ביחס לשדה החיצוני $H$, כך שניתן להתייחס ל-$H$ כגודל נתון ללא צורך בפתרון עקבי-עצמית של השדה הפנימי (בניגוד לפרומגנטים, שם אינטראקציית ההחלפה מייצרת שדה פנימי אפקטיבי אדיר ופולריזציה מאקרוסקופית).
+
+\subsection[חישוב המגנטיזציה ונאות פאולי בטמפרטורה אפס]{חישוב המגנטיזציה ונאות פאולי $\chi_P$ בטמפרטורה $T=0$\tsfour{00:59:00}}
+
+בשיווי משקל תרמודינמי קיים למערכת \textbf{פוטנציאל כימי אחד משותף} לשני ענפי הספין (שב-$T=0$ נסמנו $\varepsilon_F$, ומיד נוודא שהוא אינו זז לסדר ראשון ב-$H$). מאחר שענף ספין $\uparrow$ מורד באנרגיה ב-$\frac{g_s}{2}\mu_B H$ וענף ספין $\downarrow$ מועלה באותה כמות, מילוי המצבים עד לאותו מפלס $\varepsilon_F$ יוצר שני כדורי פרמי בעלי רדיוסים שונים (איור~\ref{fig:pauli_splitting}, סעיף \textenglish{(a)}):
+\begin{equation}
+\label{eq:kF_sigma}
+\frac{\hbar^2 k_{F\sigma}^2}{2m} - \sigma\,\frac{g_s}{2}\,\mu_B H = \varepsilon_F \;\Longrightarrow\; k_{F\sigma} = \sqrt{\frac{2m}{\hbar^2}\!\left(\varepsilon_F + \sigma\,\frac{g_s}{2}\,\mu_B H\right)}.
+\end{equation}
+צפיפות האלקטרונים בענף ספין יחיד $\sigma$ בטמפרטורה $T=0$ (ללא פקטור הניוון $2$, שכן אנו סוכמים על ספין בודד) היא
+\begin{equation}
+\label{eq:n_sigma_exact}
+n_\sigma = \frac{1}{(2\pi)^3}\int_0^{k_{F\sigma}} 4\pi k^2\,dk = \frac{1}{2\pi^2}\cdot\frac{k_{F\sigma}^3}{3} = \frac{1}{6\pi^2\hbar^3}\!\left[2m\!\left(\varepsilon_F + \sigma\,\frac{g_s\mu_B H}{2}\right)\right]^{\!3/2}.
+\end{equation}
+מכיוון ש-$\frac{g_s\mu_B H}{\varepsilon_F} \ll 1$, נפתח את החזקה $\frac{3}{2}$ לסדר ליניארי ב-$H$:
+\begin{equation}
+\label{eq:n_sigma_linear}
+n_\sigma \approx \frac{(2m\varepsilon_F)^{3/2}}{6\pi^2\hbar^3}\!\left(1 + \frac{3\sigma}{4}\,\frac{g_s\mu_B H}{\varepsilon_F}\right).
+\end{equation}
+
+כעת נחשב מן הביטוי~\eqref{eq:n_sigma_linear} הן את \textbf{הצפיפות הכוללת} $n = n_\uparrow + n_\downarrow$ והן את \textbf{עודף הספין} $n_\uparrow - n_\downarrow$:
+\begin{enumerate}
+  \item \textbf{שימור צפיפות החלקיקים (אי-תזוזת $\varepsilon_F$ לסדר ראשון):} בסכום $n_\uparrow + n_\downarrow$ האיברים הליניאריים ב-$\sigma = \pm 1$ מתבטלים בדיוק, ומתקבל
+  \begin{equation}
+  \label{eq:n_total_H}
+  n = n_\uparrow + n_\downarrow = \frac{(2m\varepsilon_F)^{3/2}}{3\pi^2\hbar^3} + O(H^2) = \frac{k_F^3}{3\pi^2} + O(H^2).
+  \end{equation}
+  מכאן שעד לסדר ליניארי בשדה המגנטי, אנרגיית פרמי $\varepsilon_F$ \textbf{אינה מוזזת} (הזזתה מופיעה רק בסדר $O(H^2)$).
+  \item \textbf{עודף הספין והמגנטיזציה:} בהפרש $n_\uparrow - n_\downarrow$ האיבר הקבוע מתבטל והאיברים הליניאריים מצטרפים:
+  \begin{equation}
+  \label{eq:spin_imbalance}
+  n_\uparrow - n_\downarrow \approx \frac{(2m\varepsilon_F)^{3/2}}{6\pi^2\hbar^3}\cdot\frac{3}{2}\,\frac{g_s\mu_B H}{\varepsilon_F} = \underbrace{\frac{(2m)^{3/2}\sqrt{\varepsilon_F}}{4\pi^2\hbar^3}}_{=\,\frac{1}{2}\,g(\varepsilon_F)}\,g_s\mu_B H = \frac{1}{2}\,g_s\mu_B\,g(\varepsilon_F)\,H,
+  \end{equation}
+  כאשר זיהינו על פי~\eqref{eq:dos_3D} ש-$g(\varepsilon_F) = \frac{(2m)^{3/2}\sqrt{\varepsilon_F}}{2\pi^2\hbar^3}$ (צפיפות המצבים הכוללת לשני הספינים, ולכן צפיפות המצבים לספין בודד היא $g_\sigma(\varepsilon_F) = \frac{1}{2}g(\varepsilon_F)$).
+\end{enumerate}
+
+כל אלקטרון בענף ספין $\sigma$ נושא מומנט מגנטי $\mu_z = \sigma\frac{g_s}{2}\mu_B$ (השווה ל-$\sigma\mu_B$ עבור $g_s = 2$). לפיכך המגנטיזציה היא
+\begin{equation}
+\label{eq:M_pauli}
+M = \frac{g_s}{2}\,\mu_B(n_\uparrow - n_\downarrow) \approx \left(\frac{g_s}{2}\right)^{\!2}\mu_B^2\,g(\varepsilon_F)\,H.
+\end{equation}
+גזירה לפי $H$ נותנת את \textbf{נאות פאולי}:
+
+\begin{defbox}[breakable=false]{נאות פאולי (\textenglish{Pauli Spin Susceptibility}) בטמפרטורה $T=0$}
+עבור גז אלקטרונים חופשיים מנוונים בטמפרטורה $T = 0$:
+\begin{equation}
+\label{eq:chi_pauli}
+\chi_P = \frac{\partial M}{\partial H} = \left(\frac{g_s}{2}\right)^{\!2}\mu_B^2\,g(\varepsilon_F) \;\xrightarrow{g_s = 2}\; \mu_B^2\,g(\varepsilon_F).
+\end{equation}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_pauli_splitting.pdf}
+\end{english}
+\caption{\textbf{מנגנון פאראמגנטיות פאולי בשדה מגנטי $H$:} (a)~פיצול זימן של ענפי הספין $\varepsilon_{\vec{k},\uparrow}$ (כחול, יורד) ו-$\varepsilon_{\vec{k},\downarrow}$ (אדום, עולה) ביחס לפרבולה הלא-מופרעת ($H=0$, אפור מקווקו); במפלס פרמי אחיד $\varepsilon_F$ (קו כתום) נוצרים רדיוסי פרמי שונים $k_{F\uparrow} > k_{F\downarrow}$ (הפיצול מוגזם לצורך המחשה). (b)~צפיפויות המצבים $g_\uparrow(\varepsilon)$ (ימין) ו-$g_\downarrow(\varepsilon)$ (שמאל) מלאות עד $\varepsilon_F$: האלקטרונים בעומק הים מזווגים וקפואים, ורק עודף הספין בשכבה הדקה סביב $\varepsilon_F$ (רצועה כתומה) יוצר מגנטיזציה נטו.}
+\label{fig:pauli_splitting}
+\end{figure}
+
+\subsection[גזירה תרמודינמית, משמעות פיזיקלית והשוואה לחוק קירי]{גזירה תרמודינמית, משמעות פיזיקלית והשוואה לחוק קירי\tsfour{01:16:42}}
+
+איור~\ref{fig:pauli_splitting} (סעיף \textenglish{(b)}) מבהיר את התובנה הפיזיקלית המרכזית שמאחורי נוסחה~\eqref{eq:chi_pauli}: רוב האלקטרונים בעומק ים פרמי "קפואים" ואינם יכולים להפוך את ספינם לעבר כיוון השדה המגנטי, משום שכל המצבים המקבילים בעלי ספין $\uparrow$ באותה אנרגיה כבר מאוכלסים. היחידים המסוגלים להפוך את ספינם הם אלקטרונים בשכבה הדקה ברוחב $\sim \mu_B H$ סביב $\varepsilon_F$, שמספרם ליחידת נפח הוא $g_\sigma(\varepsilon_F)\cdot\mu_B H = \frac{1}{2}g(\varepsilon_F)\mu_B H$ (וכל היפוך ספין משנה את המומנט המגנטי ב-$2\mu_B$, המניב שוב $M = \mu_B^2 g(\varepsilon_F) H$). ככל שצפיפות המצבים על משטח פרמי $g(\varepsilon_F)$ גדולה יותר, כך קל יותר לגז להיענות לשדה המגנטי.
+
+\begin{aibox}[breakable=false]{גזירה תרמודינמית חלופית מן האנרגיה הפנימית והערת יחידות (\textenglish{CGS} מול \textenglish{SI})}
+ניתן להפיק את $\chi_P$ גם מתוך השינוי באנרגיה הפנימית הכוללת $u(H) = U(H)/V$ ב-$T=0$ דרך היחס התרמודינמי $M = -\frac{\partial u}{\partial H}$ ו-$\chi_P = -\frac{\partial^2 u}{\partial H^2}$. כאשר מעבירים צפיפות $\delta n = \frac{1}{2}g_\sigma(\varepsilon_F)\,g_s\mu_B H$ של אלקטרונים מענף $\downarrow$ אל ענף $\uparrow$ בסביבת $\varepsilon_F$:
+\begin{itemize}
+  \item ההפסד באנרגיה הקינטית (העלאת חלקיקים מעל $\varepsilon_F$ במדרגה ממוצעת $\frac{1}{2}\delta\varepsilon$) הוא $\Delta u_{\mathrm{kin}} = +\frac{1}{2}\frac{(\delta n)^2}{g_\sigma(\varepsilon_F)}$ (לכל אחד משני הענפים, וביחד $\frac{(\delta n)^2}{g_\sigma(\varepsilon_F)}$).
+  \item הרווח באנרגיית זימן הוא $\Delta u_Z = -g_s\mu_B H\,\delta n$.
+\end{itemize}
+מינימיזציה של $\Delta u(\delta n) = \frac{(\delta n)^2}{g_\sigma(\varepsilon_F)} - g_s\mu_B H\,\delta n$ לפי $\delta n$ נותנת $\delta n = \frac{1}{2}g_s\mu_B g_\sigma(\varepsilon_F)H$ ואת צפיפות האנרגיה המינימלית
+\[
+u(H) = u(0) - \frac{1}{4}\,g_s^2\mu_B^2 g_\sigma(\varepsilon_F)\,H^2 = u(0) - \frac{1}{2}\left(\frac{g_s}{2}\right)^{\!2}\mu_B^2 g(\varepsilon_F)\,H^2,
+\]
+שגזירתה לפי $H$ משחזרת מיד $M = -\frac{\partial u}{\partial H} = \left(\frac{g_s}{2}\right)^2\mu_B^2 g(\varepsilon_F) H$ ו-$\chi_P = \left(\frac{g_s}{2}\right)^2\mu_B^2 g(\varepsilon_F)$.
+
+\textbf{המרה למערכת \textenglish{SI}:} במוסכמת \textenglish{SI}, שבה השדה המצומד לספין הוא $B = \mu_0 H$ (כך ש-$U_Z = -\sigma\frac{g_s}{2}\mu_B\mu_0 H$), מוגדרת הנאות חסרת הממדים $M = \chi_P^{\mathrm{SI}} H$ ומתקבלת $\chi_P^{\mathrm{SI}} = \mu_0 \mu_B^2 g(\varepsilon_F)$ (לעומת $\chi_P = \mu_B^2 g(\varepsilon_F)$ במוסכמת \textenglish{CGS} של הקורס).
+\end{aibox}
+
+לבסוף, ראוי להשוות בין פאראמגנטיות פאולי לבין \textbf{חוק קירי} הקלאסי של ספינים חופשיים בלתי מנוונים ($\chi_{\mathrm{Curie}} = n\mu_B^2/(k_B T) \propto 1/T$): בהצבת $g(\varepsilon_F) = \frac{3n}{2\varepsilon_F}$ בנוסחה~\eqref{eq:chi_pauli} מקבלים
+\begin{equation}
+\label{eq:pauli_vs_curie}
+\chi_P = \frac{3}{2}\,\frac{n\mu_B^2}{\varepsilon_F} = \frac{3}{2}\,\frac{T}{T_F}\,\chi_{\mathrm{Curie}}(T).
+\end{equation}
+בדומה לקיבול החום, עקרון האיסור של פאולי מדכא את התגובה המגנטית של גז האלקטרונים בפקטור הניוון $\sim T/T_F$ והופך את $\chi_P$ לקבוע \textbf{בלתי תלוי בטמפרטורה} בגבול $T \ll T_F$ (בטמפרטורות סופיות מופיע תיקון זומרפלד מסדר $O(T^2/\varepsilon_F^2)$ בלבד). כפי שנראה בהמשך הקורס, כאשר מוסיפים אינטראקציות אלקטרון--אלקטרון (אינטראקציית החלפה), נאות פאולי עוברת הגברה משמעותית (מנגנון סטונר), היכולה אף להתבדר ולהוביל להופעת \textbf{פרומגנטיות} ספונטנית.
+
+\begin{rulebox}[breakable=false]{תמצית תוצאות המפתח של תאוריית זומרפלד בתלת-ממד}
+\begin{itemize}
+  \item \textbf{סדרי גודל ב-$T=0$:} $k_F = (3\pi^2 n)^{1/3} \sim 10^{10}\;\mathrm{m}^{-1}$, $\varepsilon_F = \frac{\hbar^2 k_F^2}{2m} \sim 5\text{--}10\;\mathrm{eV}$ ($T_F \sim 10^5\;\mathrm{K}$), $v_F = \frac{\hbar k_F}{m} \sim 10^6\;\mathrm{m/s}$, ו-$g(\varepsilon_F) = \frac{3n}{2\varepsilon_F}$.
+  \item \textbf{תלות בטמפרטורה ($k_B T \ll \varepsilon_F$):} $\mu(T) = \varepsilon_F\!\left[1 - \frac{\pi^2}{12}\!\left(\frac{k_B T}{\varepsilon_F}\right)^2\right]$, $C_V = \frac{\pi^2}{3}g(\varepsilon_F)k_B^2 T = \frac{\pi^2}{2}nk_B\frac{k_B T}{\varepsilon_F}$, ו-$L_S = \frac{\kappa_S}{T\sigma_D} = \frac{\pi^2}{3}(k_B/e)^2 \approx 2.44\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$.
+  \item \textbf{תגובה ספינית ($T=0$, $g_s=2$):} $\chi_P = \mu_B^2 g(\varepsilon_F) = \frac{3n\mu_B^2}{2\varepsilon_F}$ — פרופורציונית ישירות לצפיפות המצבים על משטח פרמי ואינה תלויה בטמפרטורה.
+\end{itemize}
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 6: WHY DRUDE WORKS & LIMITATIONS OF THE FREE-ELECTRON MODEL
+% ==============================================================================
+\clearpage
+
+\section{מדוע תאוריית דרודה עובדת — ומה חסר במודל הגז החופשי?}
+
+תאוריית זומרפלד תיקנה את הכשלים התרמודינמיים החריפים של מודל דרודה (קיבול החום, מהירות האלקטרונים, מספר לורנץ ונאות פאולי), אך מותירה שתי שאלות עקרוניות החותמות את הדיון בגז האלקטרונים החופשיים: ראשית, מדוע הצליחה תורת דרודה הקלאסית לחזות כה יפה את \textbf{הולכת המטען} ($\sigma_D = \frac{e^2 n\tau}{m}$)? ושנית, היכן כושל גם מודל הגז החופשי הקוונטי ומחייב מעבר לפיזיקה של גבישים ואינטראקציות?
+
+\subsection{הזזת ים פרמי: מדוע משוואת התנועה של דרודה שורדת}
+
+בפרק~4 ראינו כיצד תאוריית דרודה הניבה הערכה סבירה למוליכות החום $\kappa$ רק משום ששתי שגיאות ענק (הפרזה בקיבול החום והמעטה במהירות) ביטלו זו את זו. אולם באשר ל\textbf{הולכת מטען חשמלי}, המצב שונה: מהירות פרמי $v_F$ וקיבול החום $c_v$ כלל אינם מופיעים בנוסחת המוליכות $\sigma_D = \frac{e^2 n\tau}{m}$. עם זאת, עולה תהייה יסודית לגבי \textbf{הנחה~\textenglish{(II)} של דרודה} — ההנחה כי לאחר כל התנגשות מתאפס התנע של האלקטרון הבודד ($\vec{p} = 0$). בגז פרמיונים מנוון הנחה זו \emph{שגויה בעליל} עבור אלקטרון בודד, משום שכל המצבים בקרבת $\vec{p} = 0$ מאוכלסים וחסומים לחלוטין על ידי עקרון האיסור של פאולי.
+
+הסיבה לכך שנוסחת דרודה אינה נפגמת היא שמשוואת התנועה
+\begin{equation}
+\label{eq:drude_avg_momentum}
+\frac{d\langle\vec{p}\rangle}{dt} = \vec{F} - \frac{\langle\vec{p}\rangle}{\tau}
+\end{equation}
+נותרת תקפה במדויק עבור \textbf{התנע הממוצע $\langle\vec{p}\rangle = \hbar\langle\vec{k}\rangle$ על פני ים פרמי כולו}. בשיווי משקל ($\vec{E} = 0$), אף על פי שמהירותו האופיינית של כל אלקטרון על שפת פרמי עצומה ($v_F \sim 10^6\;\mathrm{m/s}$), כדור פרמי ממורכז סביב ראשית הצירים במרחב $\vec{k}$ ולכן ממוצע המהירויות מתאפס במדויק: $\langle\vec{k}\rangle = 0$ (איור~\ref{fig:shifted_fermi_sphere}, סעיף \textenglish{(a)}).
+
+בהפעלת שדה חשמלי קבוע $\vec{E}$, כל מצב קוונטי בים פרמי מואץ בקצב אחיד $\hbar\frac{d\vec{k}}{dt} = -e\vec{E}$, כך ש\textbf{ים פרמי כולו מוזז כגוף קשיח} במרחב התנע בהסטה $\delta\vec{k} = -\frac{e\vec{E}\tau}{\hbar}$ הנבלמת על ידי פיזורים אקראיים בקצב $1/\tau$ (איור~\ref{fig:shifted_fermi_sphere}, סעיפים \textenglish{(b)} ו-\textenglish{(c)}). אף שפיזיקלית רק אלקטרונים על שפת משטח פרמי עוברים פיזור מן הצד הקדמי אל מצבים פנויים בצד האחורי, הסטה קשיחה זו מניבה תנע ממוצע $\langle\vec{p}\rangle = \hbar\langle\vec{k}\rangle = -e\vec{E}\tau$ וצפיפות זרם זהה לחלוטין לזו של דרודה: $\vec{j} = -en\frac{\langle\vec{p}\rangle}{m} = \frac{e^2 n\tau}{m}\vec{E}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92]
+  % --- Panel (a): Equilibrium <k> = 0 ---
+  \begin{scope}[xshift=-5.1cm]
+    \fill[navy!24] (0,0) circle (1.05);
+    \draw[black, densely dashed, thick] (0,0) circle (1.05);
+    \draw[-{Stealth[length=4pt]}, thick] (-1.65,0) -- (1.75,0) node[right] {$k_x$};
+    \draw[-{Stealth[length=4pt]}, thick] (0,-1.60) -- (0,1.65) node[above] {$k_y$};
+    \node[burgundy, font=\footnotesize] at (0.88, 1.28) {$\langle\vec{k}\rangle = \vec{0}$};
+    \node[below, font=\footnotesize] at (0, -1.78) {\texthebrew{(a) שיווי משקל ($\vec{E}=\vec{0}$)}};
+  \end{scope}
+
+  % --- Panel (b): Shifted right <k> > 0 ---
+  \begin{scope}[xshift=0cm]
+    \fill[navy!24] (0.28,0) circle (1.05);
+    \draw[navy, thick] (0.28,0) circle (1.05);
+    \draw[black, densely dashed, thick] (0,0) circle (1.05);
+    \draw[-{Stealth[length=4pt]}, thick] (-1.65,0) -- (1.75,0) node[right] {$k_x$};
+    \draw[-{Stealth[length=4pt]}, thick] (0,-1.60) -- (0,1.65) node[above] {$k_y$};
+    \draw[-{Stealth[length=3.5pt]}, burgundy, very thick] (0,0) -- (0.34,0);
+    \node[lblbg=burgundy, font=\footnotesize] at (0.58, 0.34) {$\langle\vec{k}\rangle$};
+    \node[below, font=\footnotesize] at (0, -1.78) {\texthebrew{(b) הסטה ימינה ($\vec{E}\parallel -\hat{x}$)}};
+  \end{scope}
+
+  % --- Panel (c): Shifted left <k> < 0 ---
+  \begin{scope}[xshift=5.1cm]
+    \fill[navy!24] (-0.28,0) circle (1.05);
+    \draw[navy, thick] (-0.28,0) circle (1.05);
+    \draw[black, densely dashed, thick] (0,0) circle (1.05);
+    \draw[-{Stealth[length=4pt]}, thick] (-1.65,0) -- (1.75,0) node[right] {$k_x$};
+    \draw[-{Stealth[length=4pt]}, thick] (0,-1.60) -- (0,1.65) node[above] {$k_y$};
+    \draw[-{Stealth[length=3.5pt]}, burgundy, very thick] (0,0) -- (-0.34,0);
+    \node[lblbg=burgundy, font=\footnotesize] at (-0.58, 0.34) {$\langle\vec{k}\rangle$};
+    \node[below, font=\footnotesize] at (0, -1.78) {\texthebrew{(c) הסטה שמאלה ($\vec{E}\parallel +\hat{x}$)}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{הזזה קשיחה של כדור פרמי במרחב $\vec{k}$ בשדה חשמלי:} (a)~בשיווי משקל כדור פרמי המאוכלס (כחול) מתלכד עם המעגל הלא-מופרע (מקווקו) ולכן $\langle\vec{k}\rangle = \vec{0}$. (b)–(c)~הפעלת שדה חשמלי מזיזה את כדור פרמי כולו ב-$\delta\vec{k} = -e\vec{E}\tau/\hbar$ (חץ אדום) ומניבה תנע ממוצע $\langle\vec{p}\rangle = \hbar\langle\vec{k}\rangle$ המציית בדיוק למשוואת דרודה~\eqref{eq:drude_avg_momentum}.}
+\label{fig:shifted_fermi_sphere}
+\end{figure}
+
+\begin{aibox}[breakable=false]{שקילות מתמטית: זרם מקליפת פרמי הדקה מול הזזת כל $n$ האלקטרונים}
+ניתן להיווכח ישירות מדוע רק האלקטרונים על שפת פרמי תורמים לזרם, ועם זאת התוצאה שווה ל-$n e^2\tau/m$: עבור הסטה קטנה $\delta k_x = -\frac{e E_x \tau}{\hbar}$ של כדור פרמי ברדיוס $k_F$, עובי הקליפה הבלתי-מקוזזת בזווית פולרית $\theta$ הוא $\delta k_x \cos\theta$, ומהירות כל מצב בה בכיוון $x$ היא $v_F \cos\theta$. אינטגרציה על פני שטח המעטפת של כדור פרמי נותנת
+\begin{align*}
+j_x &= -e \cdot \frac{2}{(2\pi)^3}\int_0^\pi (2\pi k_F^2 \sin\theta\,d\theta)\,(\delta k_x \cos\theta)(v_F \cos\theta) \\
+    &= -e\,\frac{k_F^2 v_F\,\delta k_x}{2\pi^2}\underbrace{\int_0^\pi \cos^2\theta\sin\theta\,d\theta}_{=\,2/3} = \frac{e^2\tau}{m}\underbrace{\frac{k_F^3}{3\pi^2}}_{=\,n} E_x.
+\end{align*}
+כך, למרות שרק שכבה זעירה של אלקטרונים בעלי מהירות אדירה $v_F$ מעבירה זרם נטו, המכפלה של צפיפות השכבה ($\propto k_F^2\delta k_x$) במהירותה ($v_F = \hbar k_F/m$) משחזרת במדויק את הצפיפות הכוללת $n = k_F^3/(3\pi^2)$ שבנוסחת דרודה!
+\end{aibox}
+
+\subsection{שלוש מגבלות יסודיות של מודל האלקטרונים החופשיים}
+
+על אף הצלחותיה המרשימות של תאוריית זומרפלד בתיאור התרמודינמיקה של מתכות פשוטות, שלוש תופעות ניסיוניות ועקרוניות חושפות כי מודל הגז החופשי רחוק מלהספיק ומחייב את המשך פיתוח התורה של המצב המוצק:
+
+\begin{enumerate}
+  \item \textbf{תעלומת המהלך החופשי הממוצע העצום ($\ell = v_F\tau \sim 10\;\mathrm{nm}$):} נוכל להשתמש במהירות פרמי $v_F \sim 10^6\;\mathrm{m/s}$ ובמוליכות חשמלית טיפוסית הנמדדת במתכות בטמפרטורת החדר, $\sigma \sim 10^7\;(\Omega\cdot\mathrm{m})^{-1}$ (למשל בנחושת $\sigma \approx 6\times 10^7\;(\Omega\cdot\mathrm{m})^{-1}$), כדי לחלץ מנוסחת דרודה את זמן הפיזור ואת המרחק האופייני בין פיזורים:
+  \begin{equation}
+  \label{eq:tau_ell_mystery}
+  \sigma \sim 10^7\;\frac{1}{\Omega\cdot\mathrm{m}} \;\Longrightarrow\; \tau = \frac{m\sigma}{e^2 n} \sim 10^{-14}\;\mathrm{s} \;\Longrightarrow\; \ell = v_F \tau \sim 10\;\mathrm{nm} = 100\;\mathring{\mathrm{A}}.
+  \end{equation}
+  תוצאה זו מדהימה: אורך המהלך החופשי הממוצע בטמפרטורת החדר גדול פי $\sim 30$ מן המרחק הבין-אטומי $a \sim 3\;\mathring{\mathrm{A}}$ (ובנחושת אף $\ell \approx 39\;\mathrm{nm}$, למעלה מ-$170$ מרווחי סריג!). בנפח תלת-ממדי אופייני $\ell^3$, משמעות הדבר היא שמתרחש \textbf{פיזור אחד לכ-$\mathbf{30{,}000}$ אטומים} ($(\ell/a)^3 \sim 30^3 \approx 3\times 10^4$, איור~\ref{fig:lattice_impurity_scattering}). מדוע גלי האלקטרונים חולפים ללא הפרעה על פני עשרות אלפי יונים צפופים בסריג ומתפזרים רק לעיתים נדירות (מפגמים, זיהומים או תנודות תרמיות של הסריג)? תמונה של כדורי ביליארד או גז חופשי אינה מסבירה כלל מדוע הגביש ה"דחוס" שקוף כמעט לחלוטין לאלקטרונים — התשובה תגיע מ\textbf{משפט בלוך} (גלים מתאבכים באופן קוהרנטי בסריג מחזורי מושלם ונעים ללא פיזור).
+
+  \begin{figure}[htbp]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[scale=0.86]
+    % 1. Draw all regular 2D triangular lattice ions first (background layer)
+    \foreach \row in {0,...,5} {
+      \foreach \col in {0,...,11} {
+        \pgfmathsetmacro{\x}{\col * 0.95 + mod(\row, 2) * 0.475}
+        \pgfmathsetmacro{\y}{\row * 0.78}
+        \ifnum\row=3
+          \ifnum\col=6
+            % Defect site left blank for red X drawn on top
+          \else
+            \draw[ochre!85, thick, fill=ochre!14] (\x, \y) circle (0.19);
+          \fi
+        \else
+          \draw[ochre!85, thick, fill=ochre!14] (\x, \y) circle (0.19);
+        \fi
+      }
+    }
+    % 2. Draw red X defect/impurity (row=3, col=6 -> x=6.175, y=2.34)
+    \draw[burgundy, line width=2.4pt, line cap=round] (5.935, 2.10) -- (6.415, 2.58);
+    \draw[burgundy, line width=2.4pt, line cap=round] (5.935, 2.58) -- (6.415, 2.10);
+    % 3. Draw electron wave gliding undisturbed through lattice, scattering ONLY at defect
+    \draw[navy, very thick, decorate, decoration={snake, amplitude=2.2pt, segment length=9pt, post length=5pt}, -{Stealth[length=5pt]}]
+      (0.95, 0.35) -- (5.84, 2.14);
+    \draw[navy, very thick, decorate, decoration={snake, amplitude=2.2pt, segment length=9pt, post length=5pt}, -{Stealth[length=5pt]}]
+      (5.86, 2.54) -- (2.10, 3.84);
+    % 4. Draw all text callouts LAST with clean opaque white backing
+    \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=1.8pt, rounded corners=2pt, text=navy, font=\small\bfseries]
+      at (0.52, 0.38) {$e^-$};
+    \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=2pt, rounded corners=2pt, text=burgundy, font=\footnotesize, anchor=west]
+      at (6.62, 2.34) {\texthebrew{פגם / זיהום}};
+    \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=2pt, rounded corners=2pt, text=navy, font=\footnotesize]
+      at (4.55, 0.78) {\texthebrew{תנועה חופשית דרך הסריג ($\ell \sim 10\;\mathrm{nm}$)}};
+    \node[fill=white, fill opacity=0.92, text opacity=1, inner sep=2pt, rounded corners=2pt, text=ochre, font=\footnotesize]
+      at (9.35, 0.78) {\texthebrew{יוני סריג מחזוריים}};
+  \end{tikzpicture}
+  \end{english}
+  \caption{\textbf{תעלומת אורך המהלך החופשי הארוך בגביש:} אף שהאלקטרון (גל כחול) נע בתוך סריג צפוף של יונים (עיגולים כתומים), אורך המהלך החופשי שלו הוא $\ell = v_F\tau \sim 10\;\mathrm{nm}$ (פיזור אחד לכ-$\sim 30{,}000$ אטומים בנפח). פיזור מתרחש בעיקר מהפרות של המחזוריות הגבישית כגון פגמים, זיהומים (צלב אדום) ופונונים.}
+  \label{fig:lattice_impurity_scattering}
+  \end{figure}
+
+  \item \textbf{אפקט הול בעל סימן הפוך (נושאי מטען חיוביים):} במתכות מסוימות (כגון מגנזיום ובריליום) נמדד מקדם הול בעל סימן הפוך לזה של אלקטרונים — כלומר התנהגות כשל נושאי מטען חיוביים (\textbf{חורים}). מודל האלקטרונים החופשיים, שבו יחס הדיספרסיה הוא תמיד פרבולה פשוטה $\varepsilon(\vec{k}) = \frac{\hbar^2 k^2}{2m}$ בעלת עקמומיות חיובית קבועה, אינו מסוגל לעולם להפיק סימן הול שלילי; תופעה זו דורשת את מבנה הפסים האנרגטיים של הגביש המחזורי.
+
+  \item \textbf{הזנחת אינטראקציות קולון החזקות:} מודל הגז החופשי מתעלם משתי אינטראקציות אלקטרוסטטיות אדירות הפועלות במתכת:
+  \begin{itemize}
+    \item \textbf{דחיית קולון בין אלקטרונים:} במרחק בין-אלקטרוני אופייני $a \sim 3\;\mathring{\mathrm{A}}$, אנרגיית הדחייה החשמלית $\frac{e^2}{4\pi\varepsilon_0 a} \approx 4.8\;\mathrm{eV}$ היא מאותו סדר גודל ממש כמו אנרגיית פרמי $\varepsilon_F$!
+    \item \textbf{משיכת קולון בין האלקטרונים ליוני הסריג:} האלקטרונים אינם נעים בריק אלא בשדה חשמלי חזק ומחזורי שמייצרים גרעיני הגביש.
+  \end{itemize}
+  ההבנה מדוע אלקטרונים באינטראקציה חזקה עדיין מתנהגים בחומרים רבים כ"אלקטרונים חופשיים" בעלי מסה אפקטיבית $m^*$ (קוואזי-חלקיקים ב\textbf{תורת נוזל פרמי של לנדאו}) ומדוע הפוטנציאל המחזורי יוצר פסי אנרגיה, מתכות ומבודדים (תורת בלוך), מהווה את ליבת המשך הקורס.
+\end{enumerate}
+
+\begin{rulebox}[breakable=false]{מאזן תאוריית זומרפלד: הצלחות והגשר אל תורת הגבישים}
+\begin{itemize}
+  \item \textbf{הצלחות:} הסבר מיקרוסקופי מלא לקיבול החום האלקטרוני $C_V \propto T$, מהירות פרמי $v_F$ השורדת ב-$T\to 0$, מספר לורנץ המדויק $L_S = \frac{\pi^2}{3}(k_B/e)^2$, פאראמגנטיות פאולי $\chi_P = \mu_B^2 g(\varepsilon_F)$, ותקפות משוואת דרודה לתנע הממוצע של ים פרמי.
+  \item \textbf{גבולות המודל:} היעדר הבחנה בין מתכות למבודדים, אי-היכולת להסביר סימן הול הפוך (חורים), תעלומת המהלך החופשי הארוך $\ell \sim 10\;\mathrm{nm}$, והזנחת פוטנציאל הסריג המחזורי ואינטראקציות קולון.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

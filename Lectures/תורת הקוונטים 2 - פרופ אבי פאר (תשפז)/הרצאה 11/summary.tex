@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{11}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=FGAmMoZdrMc}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 11: כלל הזהב של פרמי והאינטראקציה הסמי-קלאסית הליניארית בין אור לחומר}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+\usetikzlibrary{decorations.pathreplacing}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{23.12.2026}]{כלל הזהב של פרמי והאינטראקציה הסמי-קלאסית הליניארית בין אור לחומר}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{הבסיס הקוונטי לאינטראקציה סמי-קלאסית ליניארית:} כלל הזהב של פרמי מתאר מערכת חומר \emph{קוונטית} (מצבים עצמיים $|i\rangle, |f\rangle$ של $H_0$) המצומדת לשדה אלקטרומגנטי \emph{קלאסי} מונוכרומטי $\hat{V}(t) = \vec{d}\cdot\vec{E}(t) = \hat{d}\,E_0\cos(\omega_L t)$ בתורת הפרעות מסדר ראשון — ומספק את הבסיס המיקרוסקופי ל\textbf{אופטיקה ליניארית} ($c_f \propto E_0$, $P \propto |E_0|^2 \propto I$).
+  \item \textbf{איבר המטריצה הדיפולי ואמפליטודת המעבר:} בתמונת האינטראקציה, השדה הקלאסי יוצא מחוץ לאיבר המטריצה ומבודד את אלמנט הדיפול האטומי $d_{fi} = \langle f|e\hat{x}|i\rangle$. בקירוב הגל המסתובב ($t \gg \omega_L^{-1}, \omega_a^{-1}$), האיבר האנטי-תהודתי $e^{i(\omega_a+\omega_L)t'}$ מתמצע לאפס, ומתקבל $c_f(t) = \frac{V_{fi}t}{2i\hbar}\,e^{i\frac{\omega_a-\omega_L}{2}t}\,\mathrm{sinc}\!\bigl(\frac{\omega_a-\omega_L}{2}t\bigr)$ עם $V_{fi} = d_{fi} E_0$ ו-$\omega_a = (\varepsilon_f - \varepsilon_i)/\hbar$.
+  \item \textbf{התכנסות $\mathrm{sinc}^2$ לדלתא ותלות ליניארית בזמן:} אף ששיא ההסתברות $P_{i\to f}(t) = \frac{|V_{fi}|^2 t^2}{4\hbar^2}\mathrm{sinc}^2\!\bigl(\frac{\Delta\omega\,t}{2}\bigr)$ גדל כ-$t^2$, רוחבו הספקטרלי מתכווץ כ-$\Delta\omega \sim 2\pi/t$ (למשל $10\,\mathrm{ns} \leftrightarrow 100\,\mathrm{MHz}$), כך שהשטח המשוקלל גדל \emph{ליניארית} בזמן: $\frac{t^2}{4}\mathrm{sinc}^2\!\bigl(\frac{\Delta\omega\,t}{2}\bigr) \to \frac{\pi}{2}\,t\,\delta(\omega_a - \omega_L)$.
+  \item \textbf{כלל הזהב של פרמי ברצף:} אינטגרציה על כלל מצבי הרצף הסופיים בעלי צפיפות מצבים $\rho_\omega(\omega_a) = \hbar\rho(\varepsilon_f)$ מניבה הסתברות יינון כוללת ליניארית בזמן $P_{i\to\mathrm{all}}(t) = \Gamma\,t$ וקצב קבוע $\Gamma = \frac{\pi}{2\hbar^2}|V_{fi}|^2\rho_\omega(\omega_L) = \frac{\pi}{2\hbar}|V_{fi}|^2\rho(\varepsilon_i + \hbar\omega_L) = \frac{2\pi}{\hbar}|\tilde{V}_{fi}|^2\rho(\varepsilon_i + \hbar\omega_L)$ (עבור $\tilde{V}_{fi} = \frac{1}{2}V_{fi}$).
+  \item \textbf{האפקט הפוטואלקטרי ללא פוטונים והרחבות:} שלוש המסקנות של כלל הזהב — פרופורציונליות לעוצמת האור $|E_0|^2$, קצב יינון קבוע בזמן, ותנאי הסף $\rho(\varepsilon_i + \hbar\omega_L) \neq 0$ — משחזרות במלואן את הסבר איינשטיין לאפקט הפוטואלקטרי \emph{מבלי לקוונטט את שדה האור}. מעבר לסדר ראשון מתקבלת אופטיקה לא-ליניארית, ומעבר לקירוב הדיפול החשמלי ($E1$) מצטרפים מעברי דיפול מגנטי ($M1$, $\vec{\mu}\cdot\vec{B}$) ומולטיפולים גבוהים יותר ($E2, M2$).
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.5cm} R{4.2cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+המילטוניאן אטומי בלתי מופרע ומצביו העצמיים ההתחלתי והסופי & $H_0,\; |i\rangle,\; |f\rangle$ \\
+אנרגיות המצבים ההתחלתי והסופי, והפרש האנרגיות $\Delta\varepsilon \equiv \varepsilon_f - \varepsilon_i$ & $\varepsilon_i,\; \varepsilon_f,\; \Delta\varepsilon$ \\
+תדר המעבר האטומי $\omega_a \equiv (\varepsilon_f - \varepsilon_i)/\hbar$ ותדר השדה (הלייזר) & $\omega_a,\; \omega_L$ \\
+סטיית התדר (אי-התאמה לתהודה): $\Delta\omega \equiv \omega_a - \omega_L$ & $\Delta\omega$ \\
+אופרטור מומנט הדיפול החשמלי $\hat{d} = e\hat{x}$ ואיבר המטריצה $d_{fi} = \langle f|\hat{d}|i\rangle$ & $\hat{d},\; d_{fi}$ \\
+שדה חשמלי קלאסי מונוכרומטי $\vec{E}(t) = \vec{E}_0\cos(\omega_L t)$ ועוצמת האור $I \propto |E_0|^2$ & $\vec{E}(t),\; E_0,\; I$ \\
+הפרעת הדיפול $\hat{V}(t) = \hat{d}\,E_0\cos(\omega_L t)$, איבר המטריצה $V_{fi} = d_{fi}E_0$ ו-$\tilde{V}_{fi} = \frac{1}{2}V_{fi}$ & $\hat{V}(t),\; V_{fi},\; \tilde{V}_{fi}$ \\
+הפרעה בתמונת האינטראקציה: $V_I(t) = e^{\frac{i}{\hbar}H_0 t}\hat{V}(t)e^{-\frac{i}{\hbar}H_0 t}$ & $V_I(t)$ \\
+אמפליטודת המעבר למצב $|f\rangle$ (וצפיפות האמפליטודה ברצף $\sigma(\varepsilon_f, t)$) & $c_f(t),\; \sigma(\varepsilon_f,t)$ \\
+פונקציית $\mathrm{sinc}$ הבלתי-מנורמלת: $\mathrm{sinc}(x) \equiv \frac{\sin x}{x}$ & $\mathrm{sinc}(x)$ \\
+צפיפות המצבים לפי אנרגיה $\rho(\varepsilon_f)$ ולפי תדר זוויתי $\rho_\omega(\omega_a) = \hbar\rho(\varepsilon_f)$ & $\rho(\varepsilon_f),\; \rho_\omega(\omega_a)$ \\
+הסתברות מעבר למצב יחיד, הסתברות יינון כוללת וקצב היינון הקבוע $\Gamma$ & $P_{i\to f}(t),\; P_{i\to\mathrm{all}}(t),\; \Gamma$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: Semi-Classical Formulation and Continuum Limit
+% ==============================================================================
+\section{ניסוח בעיית האינטראקציה הסמי-קלאסית והמעבר לרצף מצבים}
+
+בהמשך לפיתוח תורת ההפרעות התלויה בזמן ולמבוא לכלל הזהב של פרמי מן ההרצאה הקודמת, ננסח כעת באופן שיטתי ומדויק את המסגרת הפיזיקלית של כלל הזהב של פרמי, נבהיר את הקשר בין תלות ריבועית לתלות ליניארית בזמן, ונבחן את משמעותו העקרונית כבסיס הקוונטי לאינטראקציה סמי-קלאסית ליניארית בין אור לחומר.
+
+\subsection[המסגרת הפיזיקלית: אינטראקציה קוונטית, סמי-קלאסית וליניארית]{המסגרת הפיזיקלית: אינטראקציה קוונטית, סמי-קלאסית וליניארית\timestamp{00:00:50}}
+
+כלל הזהב של פרמי איננו רק תרגיל טכני בתורת ההפרעות התלויה בזמן; הוא מהווה את \textbf{הבסיס הקוונטי לאינטראקציה סמי-קלאסית ליניארית בין אור לחומר}. לכל אחד משלושת התארים בתיאור זה יש משמעות פיזיקלית חדה ומדויקת:
+\begin{enumerate}
+  \item \textbf{בסיס קוונטי:} החומר (למשל אטום, מולקולה או אוסילטור הרמוני) מתואר במלואו באמצעות מכניקת הקוונטים — על ידי המילטוניאן $H_0$, מצבים עצמיים $|i\rangle, |f\rangle$ ומשוואת שרדינגר התלויה בזמן.
+  \item \textbf{תיאור סמי-קלאסי:} אף שהחומר מטופל קוונטית, השדה האלקטרומגנטי המפעיל את ההפרעה מתואר כפונקציה \emph{קלאסית} מוגדרת היטב של הזמן, $\vec{E}(t) = \vec{E}_0\cos(\omega_L t)$, ללא קוונטיזציה של השדה וללא הנחת פוטונים. שילוב זה — חומר קוונטי ושדה קלאסי — הוא הגדרתה של התיאוריה הסמי-קלאסית.
+  \item \textbf{תגובה ליניארית (אופטיקה ליניארית):} כלל הזהב של פרמי נגזר מתורת הפרעות \emph{מסדר ראשון} בהפרעה $V$. בסדר זה אמפליטודת העירור פרופורציונית לשדה החשמלי ($c_f \propto V \propto E_0$), ובהתאמה הסתברות המעבר (וקצב הבליעה או היינון) פרופורציונית לריבוע ההפרעה ($P \propto |V|^2 \propto |E_0|^2 \propto I$), כלומר \textbf{ליניארית בעוצמת האור} $I$. משטר זה, התקף בשדות חלשים יחסית שבהם קירוב סדר ראשון מוצדק, שקול לתחום ה\textbf{אופטיקה הליניארית}.
+\end{enumerate}
+
+חשוב להבחין בין פעולתו של שדה חשמלי \emph{סטטי} לבין פעולתו של שדה \emph{משתנה בזמן}:
+\begin{itemize}
+  \item \textbf{שדה חשמלי קבוע (אפקט שטארק / פיצול שדה):} הפרעה מהצורה $\hat{V} = \vec{d}\cdot\vec{E}$ שאינה תלויה בזמן (במקביל לאפקט זימן $\vec{\mu}\cdot\vec{B}$ בשדה מגנטי קבוע) משנה את ההמילטוניאן העצמי, מסיטה את אנרגיות הרמות ומפצלת מצבים מנוונים, אך אינה מסוגלת לחולל דינמיקה של מעברים בין מצבים עצמיים של $H_0$ המוגדרים באנרגיות שונות.
+  \item \textbf{שדה אלקטרומגנטי מתנדנד:} כאשר ההפרעה תלויה בזמן, $\hat{V}(t) = \vec{d}\cdot\vec{E}_0\cos(\omega_L t)$, היא מסוגלת לחולל דינמיקה ולהעביר אוכלוסייה ממצב עצמי אחד למשנהו (וכן לגרום להסטות רמות דינמיות — \textenglish{light shift}). במכניקת הקוונטים, ההפרעה התלויה בזמן היא המחוללת את המעברים הדינמיים.
+\end{itemize}
+
+\subsection[המודל האטומי, תנאי ההתחלה והגבול הרציף]{המודל האטומי, תנאי ההתחלה והגבול הרציף\timestamp{00:16:50}}
+
+ננסח כעת באופן מדויק את מערכת הייחוס שבאמצעותה נגזור את כלל הזהב. נתונה מערכת קוונטית (לצורך ההמחשה — אטום, אך הניתוח תקף לכל מערכת קוונטית בעלת ספקטרום מתאים) בעלת מצב התחלתי עצמי $|i\rangle$ (האינדקס $i$ מציין \textenglish{initial}, למשל מצב היסוד) באנרגיה $\varepsilon_i$, וקבוצה צפופה של מצבים סופיים $\{|f\rangle\}$ (האינדקס $f$ מציין \textenglish{final} — ולא "פרמי") באנרגיות $\varepsilon_f$, כגון רצף מצבי היינון של האטום (איור~\ref{fig:setup_continuum}).
+
+תנאי ההתחלה וההפרעה ההרמונית הם:
+\begin{equation}
+|\psi(t=0)\rangle = |i\rangle, \qquad \hat{V}(t) = \vec{d}\cdot\vec{E}(t) = \hat{d}\,E_0\cos(\omega_L t),
+\label{eq:setup_perturbation}
+\end{equation}
+כאשר עבור שדה מקוטב ליניארית לאורך ציר אחד (כגון ציר $z$) המכפלה הסקלרית מצטמצמת ל-$\hat{d}_z E_0\cos(\omega_L t)$, שאותה נסמן בקיצור $\hat{d}\,E_0\cos(\omega_L t)$, ונגדיר את משרעת אופרטור ההפרעה כ-$\hat{V}_0 \equiv \hat{d}\,E_0$. השאלה המרכזית היא: \emph{מהו קצב המעבר הכולל מן המצב ההתחלתי $|i\rangle$ אל מצבי הרצף $\{|f\rangle\}$, וכיצד הוא תלוי בתדר השדה $\omega_L$ ובעוצמתו?}
+
+המצב הכללי ביותר של המערכת בזמן $t$ (כאשר כלל האוכלוסייה נמצאת ב-$t=0$ ב-$|i\rangle$) נפרש בבסיס המצבים העצמיים של $H_0$:
+\begin{equation}
+|\psi(t)\rangle = c_i(t)|i\rangle + \sum_{f} c_f(t)|f\rangle, \qquad c_i(0) = 1,\quad c_f(0) = 0 \;\;\forall\, f.
+\label{eq:state_discrete}
+\end{equation}
+כאשר המצבים הסופיים צפופים מאוד כך שלא ניתן להפריד ביניהם באופן בדיד, מחליפים את הסכום באינטגרל על אנרגיית המצב הסופי $\varepsilon_f$ — קירוב מתמטי של סכום צפוף מאוד:
+\begin{equation}
+|\psi(t)\rangle = c_i(t)|i\rangle + \int d\varepsilon_f\,\rho(\varepsilon_f)\,\sigma(\varepsilon_f, t)\,|\varepsilon_f\rangle.
+\label{eq:state_continuum}
+\end{equation}
+כאן $\sigma(\varepsilon_f, t)$ ממלאת את תפקיד מקדם ההתפתחות $c_f(t)$ באנרגיה $\varepsilon_f$, ו\textbf{צפיפות המצבים} $\rho(\varepsilon_f)$ משמשת כיעקוביאן (משקל ספירת המצבים ליחידת אנרגיה) הנדרש בכל מעבר מסכימה בדידה לאינטגרציה על משתנה רציף: $\rho(\varepsilon_f)\,d\varepsilon_f$ הוא מספר המצבים הקוונטיים הקיימים בתחום האנרגיה $[\varepsilon_f, \varepsilon_f + d\varepsilon_f]$. בפרט, באזורי אנרגיה שאין בהם מצבים זמינים מתקיים $\rho(\varepsilon_f) = 0$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.02]
+  % Continuum band background
+  \fill[navybg] (1.2,2.45) rectangle (6.2,4.35);
+  \foreach \y in {2.60, 2.80, 3.00, 3.20, 3.40, 3.60, 3.80, 4.00, 4.20} {
+    \draw[navy, opacity=0.45, line width=0.55pt] (1.2,\y) -- (6.2,\y);
+  }
+  % Threshold line
+  \draw[slate, dashed, line width=0.95pt] (0.9,2.45) -- (6.5,2.45);
+  \node[left=4pt, font=\footnotesize, text=slate] at (0.9,2.45) {\texthebrew{סף הרצף}};
+
+  % Highlighted narrow resonant band around y = 3.40
+  \fill[ochrebg, opacity=0.85] (1.2,3.18) rectangle (6.2,3.62);
+  \draw[ochre, line width=1.1pt] (1.2,3.40) -- (6.2,3.40);
+
+  % Initial bound state |i>
+  \draw[navy, line width=1.4pt] (1.4,0.55) -- (6.0,0.55);
+  \node[left=5pt, font=\small, text=navy] at (1.4,0.55) {\texthebrew{מצב התחלתי}};
+  \node[right=5pt, font=\small, text=navy] at (6.0,0.55) {$|i\rangle,\; \varepsilon_i$};
+
+  % Transition arrow hbar * omega_L
+  \draw[->, burgundy, line width=1.45pt, >=Stealth] (3.7,0.60) -- (3.7,3.34);
+  \node[right=4pt, font=\small, text=burgundy, fill=white, inner sep=1.5pt] at (3.7,1.65) {$\hbar\omega_L$};
+
+  % Curly brace on left for continuum
+  \draw[decorate, decoration={brace, amplitude=5pt, raise=2pt}, navy, line width=0.85pt]
+    (1.15,2.48) -- (1.15,4.32)
+    node[midway, left=8pt, align=right, font=\footnotesize, text=navy]
+      {\texthebrew{רצף מצבים}\\\texthebrew{(כגון יינון)}};
+
+  % Right side: vertical sinc^2 envelope showing selected spectral window of width ~ hbar/t
+  \draw[->, slate, line width=0.85pt, >=Stealth] (7.45,0.45) -- (7.45,4.45)
+    node[above=2pt, font=\footnotesize, text=slate] {$\varepsilon_f$};
+  \draw[->, slate, line width=0.85pt, >=Stealth] (7.45,2.45) -- (10.35,2.45)
+    node[right=2pt, font=\footnotesize, text=slate] {$P_{i\to f}(t)$};
+
+  % Plot horizontal sinc^2 centered at y = 3.40
+  \draw[ochre, line width=1.4pt, smooth, domain=-1.05:1.05, samples=160]
+    plot ({7.45 + 2.35 * (abs(\x) < 0.005 ? 1 : (sin(deg(7.5*\x))/(7.5*\x))^2)}, {3.40 + \x});
+  \fill[ochre, opacity=0.16, smooth, domain=-0.42:0.42, samples=80]
+    (7.45,2.98) -- plot ({7.45 + 2.35 * (abs(\x) < 0.005 ? 1 : (sin(deg(7.5*\x))/(7.5*\x))^2)}, {3.40 + \x}) -- (7.45,3.82) -- cycle;
+
+  % Connect resonance line from level diagram to peak
+  \draw[ochre, dotted, line width=0.9pt] (6.2,3.40) -- (7.45,3.40);
+  \node[above right=1pt, font=\scriptsize, text=navy] at (6.2,3.95) {$\rho(\varepsilon_f)$};
+  \node[right=4pt, font=\scriptsize, text=ochre, align=left] at (9.82,3.40)
+    {$\varepsilon_f = \varepsilon_i + \hbar\omega_L$};
+
+  % Spectral width bracket on right
+  \draw[<->, burgundy, line width=0.9pt, >=Stealth] (8.65,3.02) -- (8.65,3.78);
+  \node[right=3pt, font=\scriptsize, text=burgundy] at (8.68,3.92) {\texthebrew{רוחב $\sim \hbar/t$}};
+\end{tikzpicture}
+\end{english}
+\caption{מבנה הרמות והמעבר לרצף בכלל הזהב של פרמי: משמאל, שדה קלאסי בתדר $\omega_L$ מצמד את המצב ההתחלתי $|i\rangle$ אל רצף מצבים סופיים $\{|f\rangle\}$ בעל צפיפות מצבים $\rho(\varepsilon_f)$; מימין, פרופיל ההסתברות הספקטרלית $\mathrm{sinc}^2$ (כתום) דוגם אך ורק רצועת אנרגיה צרה ברוחב $\sim\hbar/t$ סביב $\varepsilon_f = \varepsilon_i + \hbar\omega_L$.}
+\label{fig:setup_continuum}
+\end{figure}
+
+האסטרטגיה השיטתית לפתרון הבעיה מתחלקת לשלושה שלבים ברורים, המונעים טעויות בחישוב התלות בזמן:
+
+\begin{rulebox}[breakable=false]{אסטרטגיית הפתרון בשלושה שלבים}
+\begin{enumerate}
+  \item \textbf{חישוב אמפליטודה למצב סופי יחיד:} בוחרים מצב $|f\rangle$ ספציפי מתוך הסט ומחשבים את אמפליטודת המעבר שלו $c_f(t)$ בתורת הפרעות מסדר ראשון.
+  \item \textbf{חישוב הסתברות המעבר והתלות בתדר:} מחשבים את $P_{i\to f}(t) = |c_f(t)|^2$ ובוחנים את תלותה בהפרש האנרגיה $\varepsilon_f - \varepsilon_i$ ובתדר השדה $\omega_L$, וכן את התנהגותה בגבול הזמנים הארוכים.
+  \item \textbf{מעבר לגבול הרצף:} עוברים מסכימה על מצבים בדידים לאינטגרציה משוקללת עם צפיפות המצבים $\rho(\varepsilon_f)$, ומקבלים את הסתברות היינון הכוללת $P_{i\to\mathrm{all}}(t)$ ואת קצב המעבר הקבוע $\Gamma$.
+\end{enumerate}
+\end{rulebox}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 2: First-Order Amplitude, sinc^2 Profile, and Delta Limit
+% ==============================================================================
+\section{פיתוח אמפליטודת המעבר, התפלגות \textenglish{$\mathrm{sinc}^2$} וגבול הדלתא}
+
+נבצע כעת את שני השלבים הראשונים של התוכנית במלוא הדיוק: פירוק איבר המטריצה הדיפולי, ביצוע אינטגרל הזמן בקירוב הגל המסתובב, והוכחת התכנסותה של פונקציית $\mathrm{sinc}^2$ לפונקציית דלתא ההופכת תלות שיא ריבועית ($t^2$) להסתברות כוללת ליניארית בזמן ($t$).
+
+\subsection[אמפליטודת המעבר מסדר ראשון ואיבר המטריצה הדיפולי]{אמפליטודת המעבר מסדר ראשון ואיבר המטריצה הדיפולי\timestamp{00:35:06}}
+
+מתורת ההפרעות התלויה בזמן בתמונת האינטראקציה, מצב המערכת בסדר ראשון בהפרעה עבור מצב התחלתי $|\psi_I(0)\rangle = |i\rangle$ נתון על ידי:
+\begin{equation}
+|\psi_I(t)\rangle = |i\rangle + \frac{1}{i\hbar}\int_0^t dt'\,V_I(t')\,|i\rangle,
+\label{eq:first_order_state}
+\end{equation}
+כאשר ההפרעה בתמונת האינטראקציה מוגדרת באמצעות $V_I(t') = e^{\frac{i}{\hbar}H_0 t'}\hat{V}(t')e^{-\frac{i}{\hbar}H_0 t'}$. כדי למצוא את אמפליטודת המעבר $c_f(t) = \langle f|\psi_I(t)\rangle$ למצב סופי $|f\rangle \neq |i\rangle$, נטיל משמאל על $\langle f|$. מאורתוגונליות המצבים העצמיים של $H_0$ מתקיים $\langle f|i\rangle = 0$, ונותר:
+\begin{equation}
+c_f(t) = \frac{1}{i\hbar}\int_0^t dt'\,\langle f|e^{\frac{i}{\hbar}H_0 t'}\hat{V}(t')e^{-\frac{i}{\hbar}H_0 t'}|i\rangle.
+\label{eq:cf_raw}
+\end{equation}
+הפעלת $e^{\frac{i}{\hbar}H_0 t'}$ שמאלה על $\langle f|$ מוציאה את הגורם $e^{i\frac{\varepsilon_f}{\hbar}t'}$, והפעלת $e^{-\frac{i}{\hbar}H_0 t'}$ ימינה על $|i\rangle$ מוציאה את הגורם $e^{-i\frac{\varepsilon_i}{\hbar}t'}$. נגדיר את תדר המעבר האטומי
+\begin{equation}
+\omega_a \equiv \frac{\varepsilon_f - \varepsilon_i}{\hbar} = \frac{\Delta\varepsilon}{\hbar},
+\label{eq:omega_a_def}
+\end{equation}
+ונקבל את הביטוי הכללי מסדר ראשון:
+\begin{equation}
+c_f(t) = \frac{1}{i\hbar}\int_0^t dt'\,e^{i\omega_a t'}\,\langle f|\hat{V}(t')|i\rangle.
+\label{eq:cf_general}
+\end{equation}
+
+כעת נפרק במפורש את איבר המטריצה $\langle f|\hat{V}(t')|i\rangle$ עבור אינטראקציית הדיפול החשמלי $\hat{V}(t') = \hat{d}\,E(t')$. בתיאור הסמי-קלאסי, אופרטור הדיפול החשמלי $\hat{d} = e\hat{x}$ (המכליל את מומנט הדיפול של מטען המוסט במרחק $x$, במקביל למומנט הדיפול המגנטי $\vec{\mu}\propto\vec{L}$ באפקט זימן) הוא \textbf{אופרטור קוונטי} הפועל על מצבי האטום, ואילו השדה החשמלי $E(t') = E_0\cos(\omega_L t')$ הוא \textbf{פונקציה קלאסית} (סקלר מספרִי התלוי בזמן בלבד) ולכן יוצא מחוץ לסוגרי דיראק:
+\begin{equation}
+\langle f|\hat{V}(t')|i\rangle = \langle f|\hat{d}|i\rangle\,E(t') = \langle f|e\hat{x}|i\rangle\,E_0\cos(\omega_L t') = d_{fi}\,E_0\cos(\omega_L t').
+\label{eq:dipole_factorization}
+\end{equation}
+לפירוק זה משמעות פיזיקלית חשובה: איבר המטריצה $d_{fi} \equiv \langle f|e\hat{x}|i\rangle$ תלוי אך ורק במבנה הקוונטי הפנימי של האטום (זהו המקור הפיזיקלי לחישובי איברי המטריצה של אופרטור המיקום $\hat{x}$ בין מצבי אטום המימן). מאחר שאופרטור הדיפול $\hat{d}$ הוא גודל מדיד ולכן הרמיטי, איברי המטריצה שלו מקיימים $d_{fi} = d_{if}^*$, כך שגודלם המוחלט זהה ($|d_{fi}|^2 = |d_{if}|^2$), ובבחירת פאזה ממשית מתקיים $d_{fi} = d_{if}$.
+
+נסמן את משרעת איבר המטריצה ההרמונית כ-$V_{fi} \equiv d_{fi} E_0$ (ונניח כי על פני התחום הספקטרלי הצר הנדגם ברצף, $V_{fi}$ משתנה באיטיות וניתן להוציאו מן האינטגרל). נרשום את הקוסינוס בעזרת נוסחת אוילר:
+\begin{equation}
+\langle f|\hat{V}(t')|i\rangle = V_{fi}\cos(\omega_L t') = \frac{V_{fi}}{2}\Bigl(e^{i\omega_L t'} + e^{-i\omega_L t'}\Bigr) = \tilde{V}_{fi}\Bigl(e^{i\omega_L t'} + e^{-i\omega_L t'}\Bigr),
+\label{eq:cosine_euler}
+\end{equation}
+כאשר הגדרנו גם את משרעת כל רכיב מסתובב $\tilde{V}_{fi} \equiv \frac{1}{2}V_{fi} = \frac{1}{2}d_{fi} E_0$ לצורך התאמה ישירה לניסוחים שונים בספרות. יצוין כי החלפת $\cos(\omega_L t')$ ב-$\sin(\omega_L t')$ או בהסטת פאזה כללית $\cos(\omega_L t' + \phi)$ משנה רק פאזה קבועה של כל רכיב, ולכן אינה משנה כלל את הסתברות המעבר $|c_f(t)|^2$.
+
+\subsection[ביצוע האינטגרל, קירוב הגל המסתובב והסתברות המעבר]{ביצוע האינטגרל, קירוב הגל המסתובב והסתברות המעבר\timestamp{00:51:30}}
+
+הצבת~\eqref{eq:cosine_euler} בתוך~\eqref{eq:cf_general} מניבה אינטגרל יסודי של שני אקספוננטים:
+\begin{align}
+c_f(t) &= \frac{V_{fi}}{2i\hbar}\int_0^t dt'\,\Bigl[e^{i(\omega_a - \omega_L)t'} + e^{i(\omega_a + \omega_L)t'}\Bigr] \nonumber \\
+       &= \frac{V_{fi}}{2i\hbar}\left[\frac{e^{i(\omega_a - \omega_L)t} - 1}{i(\omega_a - \omega_L)} + \frac{e^{i(\omega_a + \omega_L)t} - 1}{i(\omega_a + \omega_L)}\right].
+\label{eq:cf_two_terms}
+\end{align}
+נשווה את שני האיברים בסוגריים המרובעים כאשר זמן האינטראקציה גדול ממחזורי התנודה האופטיים, כלומר $t \gg \omega_L^{-1}, \omega_a^{-1}$ (ובעבור בליעה, $\omega_a > 0$ ו-$\omega_L > 0$):
+\begin{itemize}
+  \item \textbf{האיבר האנטי-תהודתי ($\omega_a + \omega_L$):} סכום התדרים הוא מספר גדול וחיובי, ולכן $(\omega_a + \omega_L)t \gg 1$. אקספוננט זה מתנדנד במהירות רבה ומתמצע לאפס, כך שתרומתו (הפרופורציונית ל-$\mathrm{sinc}\!\bigl(\frac{\omega_a+\omega_L}{2}t\bigr)$) זניחה.
+  \item \textbf{האיבר התהודתי ($\Delta\omega \equiv \omega_a - \omega_L$):} אף שכל אחד מן התדרים $\omega_a$ ו-$\omega_L$ גדול בפני עצמו, הפרשם $\Delta\omega = \omega_a - \omega_L$ יכול להיות קטן מאוד (ואף להתאפס) בקרבת התהודה $\omega_a \approx \omega_L$, כך ש-$\Delta\omega\,t$ הוא מסדר גודל $O(1)$ והאיבר תורם תרומה משמעותית.
+\end{itemize}
+
+השמטת האיבר המהיר (קירוב הגל המסתובב, \textenglish{RWA}) מותירה את האיבר התהודתי בלבד. להשלמת המעבר לצורת $\mathrm{sinc}$ באופן מדויק, נרשום את הפירוק האלגברי במלואו.
+
+\begin{aibox}[breakable=false]{אלגברת המעבר מן האינטגרל האקספוננציאלי לפונקציית \textenglish{$\mathrm{sinc}$}}
+נוציא את חצי הפאזה $e^{i\frac{\Delta\omega}{2}t}$ כגורם משותף מן האיבר התהודתי ב-\eqref{eq:cf_two_terms}:
+\[
+\frac{e^{i\Delta\omega\,t} - 1}{i\Delta\omega}
+= e^{i\frac{\Delta\omega}{2}t}\,\frac{e^{i\frac{\Delta\omega}{2}t} - e^{-i\frac{\Delta\omega}{2}t}}{i\Delta\omega}
+= e^{i\frac{\Delta\omega}{2}t}\,\frac{2i\sin\!\bigl(\frac{\Delta\omega\,t}{2}\bigr)}{i\Delta\omega}
+= t\,e^{i\frac{\Delta\omega}{2}t}\,\frac{\sin\!\bigl(\frac{\Delta\omega\,t}{2}\bigr)}{\frac{\Delta\omega\,t}{2}}
+= t\,e^{i\frac{\Delta\omega}{2}t}\,\mathrm{sinc}\!\left(\frac{\Delta\omega\,t}{2}\right).
+\]
+גורם הפאזה הטהורה $e^{i\frac{\Delta\omega}{2}t}$ מקיים $\bigl|e^{i\frac{\Delta\omega}{2}t}\bigr|^2 = 1$, ולכן נעלם לחלוטין בחישוב ההסתברות $|c_f(t)|^2$.
+\end{aibox}
+
+לפיכך, אמפליטודת המעבר מסדר ראשון והסתברות המעבר למצב הסופי $|f\rangle$ הן:
+\begin{equation}
+c_f(t) = \frac{V_{fi}\,t}{2i\hbar}\,e^{i\frac{\omega_a - \omega_L}{2}t}\,\mathrm{sinc}\!\left(\frac{\omega_a - \omega_L}{2}t\right)
+= \frac{\tilde{V}_{fi}\,t}{i\hbar}\,e^{i\frac{\omega_a - \omega_L}{2}t}\,\mathrm{sinc}\!\left(\frac{\omega_a - \omega_L}{2}t\right),
+\label{eq:cf_sinc}
+\end{equation}
+\begin{equation}
+P_{i\to f}(t) = |c_f(t)|^2
+= \frac{|V_{fi}|^2 t^2}{4\hbar^2}\,\mathrm{sinc}^2\!\left(\frac{\omega_a - \omega_L}{2}t\right)
+= \frac{|V_{fi}|^2}{4\hbar^2}\,\frac{\sin^2\!\bigl(\frac{\omega_a - \omega_L}{2}t\bigr)}{\bigl(\frac{\omega_a - \omega_L}{2}\bigr)^2}.
+\label{eq:prob_sinc2}
+\end{equation}
+
+\subsection[גבול הזמנים הארוכים: מ-$\mathrm{sinc}^2$ לפונקציית דלתא]{גבול הזמנים הארוכים: מ-\textenglish{$\mathrm{sinc}^2$} לפונקציית דלתא\timestamp{01:02:05}}
+
+מבט ראשון במשוואה~\eqref{eq:prob_sinc2} עלול להטעות: בתהודה מדויקת ($\omega_a = \omega_L$), כיוון ש-$\mathrm{sinc}(0) = 1$, ההסתברות למצב \emph{בדיד} יחיד גדלה ריבועית בזמן, $P_{i\to f}(t) = \frac{|V_{fi}|^2}{4\hbar^2}t^2$. מדוע, אם כן, הסתברות המעבר הכוללת לרצף גדלה \emph{ליניארית} בזמן ($P_{i\to\mathrm{all}} \propto t$) ולא כ-$t^2$?
+
+המפתח נעוץ בשתי השפעות מתחרות כאשר $t$ גדל (איור~\ref{fig:sinc_to_delta}):
+\begin{itemize}
+  \item \textbf{גובה השיא} בתהודה גדל כ-$t^2/4$.
+  \item \textbf{הרוחב הספקטרלי} של האונה המרכזית מתכווץ ביחס הפוך לזמן, $\Delta\omega \sim 2\pi/t$ (ובתדר ליניארי $\Delta\nu \sim 1/t$).
+\end{itemize}
+מכפלת הגובה ברוחב — כלומר השטח הכולל מתחת לגרעין $F_t(\Delta\omega) \equiv \frac{t^2}{4}\mathrm{sinc}^2\!\bigl(\frac{\Delta\omega\,t}{2}\bigr)$ — גדלה אפוא \textbf{ליניארית בזמן} ($\propto t^2 \cdot (1/t) = t$). במובן של התפלגויות, בגבול הזמנים הארוכים מתכנס הגרעין לפונקציית דלתא של דיראק המוכפלת ב-$t$.
+
+\begin{aibox}[breakable=false, top=4pt, bottom=4pt]{הוכחת גבול הדלתא והנרמול המדויק של \textenglish{$\mathrm{sinc}^2$}}
+נחשב את האינטגרל הכולל של הגרעין הספקטרלי $F_t(\Delta\omega) \equiv \frac{t^2}{4}\mathrm{sinc}^2\!\bigl(\frac{\Delta\omega\,t}{2}\bigr) = \frac{\sin^2(\Delta\omega\,t/2)}{(\Delta\omega)^2}$ על פני כל $\Delta\omega \in (-\infty,\infty)$. נבצע החלפת משתנה $u = \frac{\Delta\omega\,t}{2}$, כך ש-$d(\Delta\omega) = \frac{2}{t}\,du$ ו-$(\Delta\omega)^2 = \frac{4u^2}{t^2}$:
+\[
+\int_{-\infty}^{\infty} \frac{\sin^2\!\bigl(\frac{\Delta\omega\,t}{2}\bigr)}{(\Delta\omega)^2}\,d(\Delta\omega)
+= \int_{-\infty}^{\infty} \frac{\sin^2 u}{4u^2/t^2}\,\frac{2}{t}\,du
+= \frac{t}{2}\int_{-\infty}^{\infty}\frac{\sin^2 u}{u^2}\,du
+= \frac{\pi}{2}\,t,
+\]
+שכן $\int_{-\infty}^{\infty}\frac{\sin^2 u}{u^2}\,du = \pi$. כיוון שבנוסף לכל $\Delta\omega \neq 0$ מתקיים $F_t(\Delta\omega) \le \frac{1}{(\Delta\omega)^2}$ כך שהחלק היחסי מחוץ לכל סביבה של $\Delta\omega = 0$ שואף לאפס כאשר $t\to\infty$, מתקבלת ההתכנסות המדויקת (במובן של התפלגויות):
+\begin{gather*}
+\frac{t^2}{4}\,\mathrm{sinc}^2\!\left(\frac{\Delta\omega\,t}{2}\right)
+\xrightarrow[\;t\to\infty\;]{} \frac{\pi}{2}\,t\,\delta(\Delta\omega), \\[4pt]
+t^2\,\mathrm{sinc}^2\!\left(\frac{\Delta\omega\,t}{2}\right)
+= \frac{\sin^2\!\bigl(\frac{\Delta\omega\,t}{2}\bigr)}{\bigl(\frac{\Delta\omega}{2}\bigr)^2}
+\xrightarrow[\;t\to\infty\;]{} 2\pi\,t\,\delta(\Delta\omega) = \pi\,t\,\delta\!\left(\frac{\Delta\omega}{2}\right),
+\end{gather*}
+תוך שימוש בתכונת הסקאלה של פונקציית דלתא, $\delta(\Delta\omega/2) = 2\delta(\Delta\omega)$.
+\end{aibox}
+
+הצבת גבול הדלתא במשוואה~\eqref{eq:prob_sinc2} מניבה את הביטוי האסימפטוטי להסתברות המעבר למצב יחיד $|f\rangle$ (הפועלת כצפיפות הסתברות במרחב התדרים):
+\begin{equation}
+P_{i\to f}(t)
+\;\xrightarrow[\;t\gg\omega_L^{-1}\;]{}\;
+\frac{\pi |V_{fi}|^2}{2\hbar^2}\,t\,\delta(\omega_a - \omega_L)
+= \frac{2\pi |\tilde{V}_{fi}|^2}{\hbar^2}\,t\,\delta(\omega_a - \omega_L).
+\label{eq:prob_delta}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.93\textwidth]{figures/fig_sinc_to_delta.pdf}
+\end{english}
+\caption{התכנסות גרעין המעבר הספקטרלי לגבול הדלתא: בסעיף \textenglish{(a)}, הפרופיל $F_t(\Delta\omega) = \frac{t^2}{4}\mathrm{sinc}^2(\Delta\omega\,t/2)$ עבור $t = 1$ (אפור מקווקו), $t = 2$ (כתום) ו-$t = 4$ (כחול) נעשה גבוה יותר כ-$t^2/4$ אך צר יותר כ-$\Delta\omega \sim 2\pi/t$; בסעיף \textenglish{(b)}, גובה השיא (אדום מקווקו) גדל ריבועית בזמן, בעוד השטח הכולל המשוקלל (כחול) — הקובע את הסתברות היינון לרצף — גדל ליניארית בדיוק כ-$\frac{\pi}{2}t$.}
+\label{fig:sinc_to_delta}
+\end{figure}
+
+משמעות התוצאה~\eqref{eq:prob_delta} ברורה ופיזיקלית: אף ניסוי ממשי אינו נמשך זמן אינסופי ($t \to \infty$), ולכן ההתאמה התדרית $\omega_a = \omega_L$ מתקיימת תמיד \emph{עד כדי רוחב ספקטרלי סופי} $\Delta\nu \sim 1/t$ הנובע מזמן האינטראקציה הסופי. לדוגמה, הארת אטום בפולס אור בן $t = 10\,\mathrm{ns}$ היא זמן ארוך מאוד ביחס למחזור התנודה האופטי ($\omega_L^{-1} \sim 10^{-15}\,\mathrm{s}$), אך מגדירה חלון ספקטרלי ברוחב
+\begin{equation}
+\Delta\nu \approx \frac{1}{t} = \frac{1}{10\,\mathrm{ns}} = 100\,\mathrm{MHz}.
+\label{eq:bandwidth_example}
+\end{equation}
+כאשר המרווח בין המצבים הסופיים קטן בהרבה מרוחב החלון $\Delta\nu$, האינטראקציה אינה מסוגלת להפריד ביניהם באופן בדיד, והם נדגמים כ\textbf{רצף} של מצבים. מספר המצבים הנדגמים בתוך החלון הוא מכפלת צפיפות המצבים ברוחב הספקטרלי, $\rho_\omega(\omega_L)\,\Delta\omega \propto \rho_\omega(\omega_L)/t$, והכפלתו בהסתברות השיא ($\propto t^2$) מחזירה בדיוק את התלות הליניארית בזמן ($\propto t$).
+
+\clearpage
+
+% ==============================================================================
+% Chapter 3: Fermi's Golden Rule, Photoelectric Effect, and Extensions
+% ==============================================================================
+\section{כלל הזהב של פרמי, האפקט הפוטואלקטרי והרחבות מעבר לסדר ראשון}
+
+נשלים כעת את השלב השלישי — המעבר לגבול הרצף — ונגזור ממנו את כלל הזהב של פרמי בצורתו הסופית, את שלוש מסקנותיו הניסיוניות המרכזיות (לרבות השלכתן על האפקט הפוטואלקטרי), ואת ההרחבות אל מחוץ לגבולות האופטיקה הליניארית וקירוב הדיפול החשמלי.
+
+\subsection[אינטגרציה על הרצף: קצב היינון הקבוע וכלל הזהב של פרמי]{אינטגרציה על הרצף: קצב היינון הקבוע וכלל הזהב של פרמי\timestamp{01:12:30}}
+
+כאשר שואלים מהי \textbf{הסתברות היינון הכוללת} $P_{i\to\mathrm{all}}(t)$ — כלומר ההסתברות שהמערכת תעבור מן המצב ההתחלתי $|i\rangle$ אל \emph{איזשהו} מצב ברצף, ללא הבחנה באיזה מצב סופי ספציפי מדובר — יש לסכום את~\eqref{eq:prob_delta} על כל המצבים הסופיים $|f\rangle$, ובגבול הרצף להחליף את הסכום באינטגרל משוקלל בצפיפות המצבים:
+\begin{equation}
+P_{i\to\mathrm{all}}(t)
+= \int P_{i\to f}(t)\,\rho_\omega(\omega_a)\,d\omega_a
+= \frac{\pi |V_{fi}|^2}{2\hbar^2}\,t\int \rho_\omega(\omega_a)\,\delta(\omega_a - \omega_L)\,d\omega_a
+= \frac{\pi |V_{fi}|^2}{2\hbar^2}\,t\,\rho_\omega(\omega_L).
+\label{eq:p_all_omega}
+\end{equation}
+כאן $\rho_\omega(\omega_a)$ היא צפיפות המצבים לפי תדר זוויתי (מספר מצבים ליחידת תדר זוויתי, בממדים של זמן $\mathrm{s}$). כדי לבטא את התוצאה במונחי \textbf{צפיפות המצבים לפי אנרגיה} $\rho(\varepsilon_f)$ (בממדים של אנרגיה הפוכה $\mathrm{J}^{-1}$), משתמשים בקשר שימור מספר המצבים תחת החלפת המשתנה $\varepsilon_f = \varepsilon_i + \hbar\omega_a$:
+\begin{equation}
+dN = \rho_\omega(\omega_a)\,d\omega_a = \rho(\varepsilon_f)\,d\varepsilon_f, \qquad d\varepsilon_f = \hbar\,d\omega_a
+\quad\Longrightarrow\quad \rho_\omega(\omega_a) = \hbar\,\rho(\varepsilon_f),
+\label{eq:dos_conversion}
+\end{equation}
+(או באופן שקול, מן הזהות $\delta(\omega_a - \omega_L) = \hbar\,\delta(\varepsilon_f - \varepsilon_i - \hbar\omega_L)$). הצבת~\eqref{eq:dos_conversion} ב-\eqref{eq:p_all_omega} מצמצמת פקטור אחד של $\hbar$ ומניבה את הנוסחה הקנונית של כלל הזהב של פרמי.
+
+\begin{defbox}[breakable=false]{כלל הזהב של פרמי (\textenglish{Fermi's Golden Rule}) להפרעה הרמונית}
+עבור מערכת הנמצאת ב-$t=0$ במצב העצמי $|i\rangle$ וחשופה להפרעה הרמונית $\hat{V}(t) = \hat{V}_0\cos(\omega_L t) = \hat{d}\,E_0\cos(\omega_L t)$ המצמדת אותו לרצף מצבים סופיים, הסתברות המעבר הכוללת גדלה ליניארית בזמן:
+\begin{equation}
+P_{i\to\mathrm{all}}(t) = \Gamma\,t,
+\label{eq:p_linear_t}
+\end{equation}
+עם \textbf{קצב מעבר קבוע בזמן} $\Gamma$:
+\begin{equation}
+\Gamma = \frac{\pi}{2\hbar^2}|V_{fi}|^2\,\rho_\omega(\omega_L)
+= \frac{\pi}{2\hbar}|V_{fi}|^2\,\rho(\varepsilon_f)\Big|_{\varepsilon_f = \varepsilon_i + \hbar\omega_L}
+= \frac{2\pi}{\hbar}|\tilde{V}_{fi}|^2\,\rho(\varepsilon_f)\Big|_{\varepsilon_f = \varepsilon_i + \hbar\omega_L},
+\label{eq:fgr_box}
+\end{equation}
+כאשר $V_{fi} = \langle f|\hat{V}_0|i\rangle = d_{fi} E_0$ היא משרעת ההפרעה ההרמונית ו-$\tilde{V}_{fi} = \frac{1}{2}V_{fi}$ היא משרעת הרכיב המסתובב. הקצב נדגם אך ורק באנרגיה התהודתית $\varepsilon_f = \varepsilon_i + \hbar\omega_L$.
+\end{defbox}
+
+בדיקה ממדית מאשרת את עקביות שתי הצורות ב-\eqref{eq:fgr_box}: ממדי היחס $|V_{fi}|^2/\hbar$ הם $\mathrm{J\cdot s^{-1}}$ וממדי $\rho(\varepsilon_f)$ הם $\mathrm{J^{-1}}$, כך ש-$[\Gamma] = \mathrm{s^{-1}}$ ו-$[\Gamma t] = 1$ (חסר-ממדים); ובאופן זהה ממדי $|V_{fi}|^2/\hbar^2$ הם $\mathrm{s^{-2}}$ וממדי $\rho_\omega$ הם $\mathrm{s}$, כך שמתקבל שוב $[\Gamma] = \mathrm{s^{-1}}$.
+
+\subsection[שלוש המסקנות והאפקט הפוטואלקטרי ללא פוטונים]{שלוש המסקנות והאפקט הפוטואלקטרי ללא פוטונים\timestamp{01:18:20}}
+
+מנוסחת כלל הזהב של פרמי~\eqref{eq:p_linear_t}--\eqref{eq:fgr_box} נובעות שלוש מסקנות פיזיקליות יסודיות, המומחשות באיור~\ref{fig:photoelectric_rate}:
+\begin{enumerate}
+  \item \textbf{ליניאריות בעוצמת האור:} ההסתברות ליינון וקצב היינון פרופורציוניים ל-$|V_{fi}|^2 = |d_{fi}|^2|E_0|^2 \propto I$, כלומר ליניאריים בעוצמת (אינטנסיביות) השדה האלקטרומגנטי (אופטיקה ליניארית).
+  \item \textbf{ליניאריות בזמן — קצב יינון קבוע:} מרגע הדלקת השדה, הסתברות היינון גדלה באופן ליניארי בזמן ($P_{i\to\mathrm{all}}(t) = \Gamma t$), שמשמעו ש\textbf{קצב היינון} (מספר האטומים המיוננים ליחידת זמן) הוא קבוע כל עוד ההסתברות קטנה מאחד ($\Gamma t \ll 1$) ואוכלוסיית המצב $|i\rangle$ טרם התרוקנה.
+  \item \textbf{תנאי סף אנרגטי ופרופורציונליות לצפיפות המצבים:} יינון ייתכן \emph{אך ורק אם} קיימים מצבים סופיים נגישים באנרגיה $\varepsilon_f = \varepsilon_i + \hbar\omega_L$, כלומר $\rho(\varepsilon_i + \hbar\omega_L) \neq 0$, והקצב פרופורציוני ישירות לצפיפות המצבים הנגישים באותה אנרגיה. אם $\hbar\omega_L$ קטן מאנרגיית הסף (פונקציית העבודה במתכת או אנרגיית היינון באטום), מתקיים $\rho(\varepsilon_i + \hbar\omega_L) = 0$ ולכן $\Gamma = 0$ ללא תלות בעוצמת השדה $|E_0|^2$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_photoelectric_rate.pdf}
+\end{english}
+\caption{השלכות כלל הזהב של פרמי על האפקט הפוטואלקטרי: בסעיף \textenglish{(a)}, קצב היינון $\Gamma(\omega_L)$ מתאפס מתחת לתדר הסף $\omega_{\mathrm{th}}$ (שבו $\rho(\varepsilon_i + \hbar\omega_L)=0$), ועולה מעל הסף ביחס ישר לעוצמת האור (עוצמה $2I_0$ בכחול לעומת $I_0$ בכתום מקווקו); בסעיף \textenglish{(b)}, הסתברות היינון הכוללת גדלה ליניארית כ-$\Gamma t$ (כחול) בחלון התקפות של סדר ראשון ($\Gamma t \ll 1$, מוצלל בכתום), ומתקרבת לרוויה בזמנים ארוכים עקב התרוקנות המצב ההתחלתי (אדום מקווקו).}
+\label{fig:photoelectric_rate}
+\end{figure}
+
+שלוש התכונות הללו הן בדיוק מאפייניו של \textbf{האפקט הפוטואלקטרי}, שאותם הסביר איינשטיין בשנת \textenglish{1905} באמצעות ההנחה שהאור מורכב ממנות אנרגיה בדידות (\textenglish{Lichtquanta}, פוטונים). ואולם הפיתוח שהוצג כאן חושף תובנה עמוקה: \textbf{כל תוצאות האפקט הפוטואלקטרי מתקבלות במלואן מתיאוריה סמי-קלאסית שבה השדה האלקטרומגנטי קלאסי לחלוטין}, ללא קוונטיזציה של שדה האור וללא שימוש במושג הפוטון! הסיבה שהאטום בולע מנת אנרגיה מדויקת של $\hbar\omega_L$ נובעת מקוונטיזציית \emph{האטום} עצמו ומן התהודה עם תדר ההפרעה ההרמונית הקלאסית — ולא בהכרח ממבנה קוונטי של שדה האור. מכאן שהאפקט הפוטואלקטרי כשלעצמו אינו מהווה הוכחה הכרחית לקיומם של פוטונים; הוכחה חד-משמעית לקוונטיזציית השדה האלקטרומגנטי מתקבלת מתופעות קוונטיות-אופטיות שמעבר לתיאור הסמי-קלאסי (כגון פליטה ספונטנית ואנטי-התקבצות פוטונים).
+
+\subsection[הרחבות: אופטיקה לא-ליניארית ומעברים מולטיפולים ומגנטיים]{הרחבות: אופטיקה לא-ליניארית ומעברים מולטיפולים ומגנטיים\timestamp{01:25:25}}
+
+הנחות המודל שבהן השתמשנו מגדירות באופן טבעי שני כיווני הרחבה מרכזיים של אינטראקציית אור–חומר:
+
+\begin{itemize}
+  \item \textbf{סדרים גבוהים יותר בתורת ההפרעות (אופטיקה לא-ליניארית):} כאשר השדה חזק יותר ונדרשים איברים מסדר שני ומעלה בטור דייסון ($n \ge 2$), תנאי התהודה החד-תדרי $\varepsilon_f - \varepsilon_i = \hbar\omega_L$ כבר אינו האפשרות היחידה. מופיעים תהליכים רב-תדריים ולא-ליניאריים (כגון בליעה דו-פוטונית $\varepsilon_f - \varepsilon_i = 2\hbar\omega_L$ עם הסתברות $P \propto I^2$, ערבוב תדרים ותופעות אופטיקה לא-ליניארית אחרות).
+  \item \textbf{דיפול מגנטי והיררכיית המולטיפולים האלקטרומגנטיים:} לפי משוואות מקסוול, שדה חשמלי מתנדנד $\vec{E}(t)$ מלווה בהכרח בשדה מגנטי מתנדנד $\vec{B}(t)$, התורם להפרעה את איבר הדיפול המגנטי $\vec{\mu}\cdot\vec{B}(t)$ (המצמד את המומנט המגנטי המסלולי והספיני של האלקטרון):
+  \begin{equation}
+  \hat{V}(t) = \vec{d}\cdot\vec{E}(t) + \vec{\mu}\cdot\vec{B}(t) + \hat{V}_{E2}(t) + \hat{V}_{M2}(t) + \cdots
+  \label{eq:multipole_expansion}
+  \end{equation}
+  הפיתוח~\eqref{eq:multipole_expansion} הוא פיתוח מולטיפולי מסודר שבו כל סדר עוקב חלש משמעותית מן הקודם לו בתחום האופטי (שבו אורך הגל גדול בהרבה מממדי האטום). לכן, כאשר איבר הדיפול החשמלי ($E1$) אינו מתאפס ($d_{fi} \neq 0$), הוא שולט כמעט באופן בלעדי והאיברים האחרים זניחים. אולם כאשר כללי ברירה מאפסים את מעבר הדיפול החשמלי ($d_{fi} = 0$), מעבר הדיפול המגנטי ($M1$) הופך למנגנון המוביל; אם גם $E1$ וגם $M1$ מתאפסים, נבחן מעבר הקוודרופול החשמלי ($E2$), ולאחריו הקוודרופול המגנטי ($M2$), וכך הלאה.
+\end{itemize}
+
+טבלה~\ref{tab:multipole_hierarchy} מסכמת את ההיררכיה של איברי האינטראקציה וההרחבות שמעבר לכלל הזהב הבסיסי בקירוב הדיפול החשמלי.
+
+\begin{table}[htbp]
+\centering
+\caption{היררכיית איברי האינטראקציה בין אור לחומר והרחבות מעבר לסדר ראשון בקירוב הדיפול החשמלי.}
+\label{tab:multipole_hierarchy}
+\begin{tabular}{R{4.8cm} R{4.6cm} R{3.3cm} R{2.7cm}}
+\toprule
+\textbf{מתי האיבר משמעותי ודגשים} & \textbf{תנאי תהודה ותלות בעוצמה} & \textbf{איבר ההפרעה} & \textbf{סוג האינטראקציה} \\
+\midrule
+האיבר המוביל והחזק ביותר בתחום האופטי בכל מעבר מותר ($d_{fi} \neq 0$) & $\Delta\varepsilon = \hbar\omega_L$\newline $\Gamma \propto I$ & $\vec{d}\cdot\vec{E}(t)$ & \textbf{דיפול חשמלי ($E1$)} \\
+\addlinespace[4pt]
+חלש משמעותית מ-$E1$; דומיננטי כאשר מעבר הדיפול החשמלי אסור ($d_{fi} = 0$) & $\Delta\varepsilon = \hbar\omega_L$\newline $\Gamma \propto I$ & $\vec{\mu}\cdot\vec{B}(t)$ & \textbf{דיפול מגנטי ($M1$)} \\
+\addlinespace[4pt]
+נכנסים לתוקף בהדרגה רק כאשר כל המולטיפולים הנמוכים מהם מתאפסים & $\Delta\varepsilon = \hbar\omega_L$\newline $\Gamma \propto I$ & $\hat{V}_{E2}(t),\; \hat{V}_{M2}(t)$ & \textbf{קוודרופולים ($E2, M2$)} \\
+\addlinespace[4pt]
+שדות חזקים וסדרים גבוהים בטור דייסון ($n \ge 2$); אופטיקה לא-ליניארית & $\Delta\varepsilon = n\hbar\omega_L$ (או צירופי תדרים)\newline $P \propto I^n$ & סדר $n$ ב-$\hat{V}(t)$ & \textbf{תהליכים לא-ליניאריים} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rulebox}[breakable=false]{סיכום תנאי התקפות של כלל הזהב של פרמי}
+הביטוי הקבוע לקצב המעבר $\Gamma = \frac{\pi}{2\hbar}|d_{fi}E_0|^2\rho(\varepsilon_i + \hbar\omega_L)$ תקף בחלון הזמנים הביניים $\omega_L^{-1} \ll t \ll \Gamma^{-1}$: הזמן $t$ ארוך מספיק להשמטת האיבר האנטי-תהודתי ולהתכנסות $\mathrm{sinc}^2$ לגרעין צר ביחס לשינוי $\rho(\varepsilon_f)$, אך קצר מספיק כדי ש-$P_{i\to\mathrm{all}}(t) = \Gamma t \ll 1$ וההפרעה תישאר בסדר ראשון. כמו כן נדרש שמרווח המצבים ברצף יהיה קטן בהרבה מן הרוחב הספקטרלי $\sim \hbar/t$.
+\end{rulebox}
+
+\end{document}

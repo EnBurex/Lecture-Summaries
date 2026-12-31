@@ -1,0 +1,227 @@
+[00:00:00]
+[Lecturer]: Great. Everybody, we're starting. Hope you have a wonderful morning. We're starting with a recap of what we have done last week, and it's Legendre transformation. In general, if you remember, we did it for energy, right? And the energy was a function of entropy, and it was a function of volume, and it was a function of the number of particles that we have inside. And the idea was: I don't really want to look on the entropy; I want to change my generalized variable, for example, to temperature. And how it's achieved? So, the appropriate function is the Helmholtz free energy, which is a function of temperature, volume, and the number of particles. And what we have done, we performed the following transformation:
+
+$$F = E - TS$$
+
+[00:01:10]
+[Lecturer]: So if you remember, instead of describing the behavior of the system in terms of, for example, $y$ and $x$ coordinates of a specific curve, we look on the derivative of the curve—of the function—at a specific point, and another point where the function, or this derivative, tangential line to be more precise, crosses the $y$-axis. Okay, so this was the transformation. And when we perform this transformation, $F$ indeed becomes a function of temperature, volume, and the number of particles.
+
+[00:01:50]
+[Lecturer]: Now, if we look on the energy, and we know that:
+
+$$dE = T\,dS - P\,dV + \mu\,dN$$
+
+where $\mu$ is our chemical potential—this is a generalized force; $-P$ or $P$ is the pressure, which is also a generalized force; and $T$ is a temperature. They are all generalized forces. They are not the variables of $E$. The variables of $E$ are extensive variables, and those generalized forces are intensive variables. When we perform the transformation, the Legendre transformation, we obtain that:
+
+$$dF = -S\,dT - P\,dV + \mu\,dN$$
+
+[00:02:45]
+[Lecturer]: Okay. So from here, what we see? We see that $\frac{\partial F}{\partial T} = -S$. The pressure stays still the same: $\frac{\partial F}{\partial V} = -P$, and $\frac{\partial F}{\partial N} = \mu$, the chemical potential.
+
+[00:03:15]
+[Lecturer]: Now we can do this for any variable that we have in our energy, or in general for any function, right? So if we have function $A$, which is a function of $x_1$, and $x_2$, and $x_3$, okay, and I don't really like coordinates $x_2$ and $x_3$, Legendre transformation tells us: well, you can use instead coordinates $x_2$ and $x_3$ some conjugated variables. And how do you find those variables? So first of all, you write down $dA$ as:
+
+$$dA = y_1\,dx_1 + y_2\,dx_2 + y_3\,dx_3$$
+
+In front of those guys, you have $y_1$, $y_2$, and $y_3$. Okay, so write down your differential. The Legendre transformation tells us the following: you don't really like $x_2$ and $x_3$, okay? So you define a function $B$, which is going to be $A$, and—for example, you want to swipe $x_2$ and $x_3$? Great.
+
+[00:04:50]
+[Lecturer]: So you write it down: $A$ minus the conjugated variable that is associated with $x_2$ is $y_2$, okay? So you write down $- y_2 x_2$. And the conjugated variable that is associated with $x_3$ is $y_3$, so writing down $- y_3 x_3$.
+
+[00:05:18]
+[Lecturer]: Now $B$, your new function, is a function of: $x_1$ you left, so it stays the same; $x_2$ you modified, and it's going to be $y_2$; and $x_3$ you also modified, so it's going to be $y_3$. So this is your new function, and instead of $x_2$ and $x_3$, you got the conjugated variables.
+
+[00:05:45]
+[Lecturer]: Now, in the original part, $y_1$ was $\frac{\partial A}{\partial x_1}$, and $y_2$ was $\frac{\partial A}{\partial x_2}$, and $y_3$ was $\frac{\partial A}{\partial x_3}$. When you perform this modification, what you have for the derivatives? So write down $dB$, all right? So what is $dB$? It is $d(A - y_2 x_2 - y_3 x_3)$, which is $dA - d(y_2 x_2) - d(y_3 x_3)$.
+
+[00:06:30]
+[Lecturer]: We'll open up everything that we have, all the differentials. So first of all, $dA$, we know what $dA$ is: it is this differential that depends on $dx_1, dx_2,$ and $dx_3$. So it is:
+
+$$y_1\,dx_1 + y_2\,dx_2 + y_3\,dx_3$$
+
+We go to the next differential, so we have minus, and here is the differential of a multiplication of two functions, so we have:
+
+$$-(y_2\,dx_2 + x_2\,dy_2)$$
+
+Now we go to the third differential, which is again a differential of a multiplication of two functions, so we have:
+
+$$-(y_3\,dx_3 + x_3\,dy_3)$$
+
+[00:07:20]
+[Lecturer]: Now we cancel everything that we can. So $y_1\,dx_1$ still stays. $y_2\,dx_2$: here is a plus sign over here, here is a minus sign over here, so we'll cancel this out. Okay, now we have $y_3\,dx_3$; here we have $-y_3\,dx_3$, so we also cancel this out. Eventually we're left with the following three terms:
+
+$$dB = y_1\,dx_1 - x_2\,dy_2 - x_3\,dy_3$$
+
+This is $dB$. Which means, exactly as I wanted, $B$ is a function of $x_1$, and $y_2$, and $y_3$.
+
+[00:08:20]
+[Lecturer]: But there is a little bit more to it. A little bit more to it. So since $y_1$ stands in front of $dx_1$ [said $dy_1$], I know that $y_1$ equals to what? To $\frac{\partial B}{\partial x_1}$. Okay. I haven't modified it; it stays the same as over here. So $y_1$ is $\frac{\partial A}{\partial x_1}$; $x_1$ wasn't modified to anything, to the conjugated variable, so the derivative stays the same.
+
+[00:08:55]
+[Lecturer]: But, but look on the second derivative. So what we know? $-x_2$ equals to what? Since $-x_2$ stands in front of the differential of $y_2$, it is $\frac{\partial B}{\partial y_2}$. Okay. So notice: $\frac{\partial A}{\partial x_2} = +y_2$, and $\frac{\partial B}{\partial y_2} = -x_2$. So the sign of the derivative is interchanged. If it was plus before, it's going to be minus after the Legendre transformation. The same goes for $-x_3$: so $-x_3 = \frac{\partial B}{\partial y_3}$.
+
+[00:09:40]
+[Lecturer]: Now you can extend this to as many variables as you want, okay? So the Legendre transformation is a way to take a general function of many variables—it doesn't have to be one variable, two variables, three variables—as much as you like, okay? You perform—you basically take out the variables that you don't want to use, for example $x_2, x_3$, and you obtain a new function, a function of your new conjugated variables. Why should you do that? Well, mainly because you don't want to use $x_2$ and $x_3$ and you want to use $y_2$ and $y_3$. Very, very, very convenient.
+
+[00:10:25]
+[Lecturer]: Now, the moment that you do it, right, you obtain all these thermodynamical potentials that we have written before. So what kind of thermodynamical potentials we have written? Let me recap this too. So what we have is the following thermodynamical potentials. So we have $F$: it is $E - TS$, which is Helmholtz free energy. And since I take $E - TS$, $F$ is going to be a function of $T$, and a function of $V$, and a function of $N$ [corrected from $\mu$].
+
+[00:11:20]
+[Lecturer]: I have written several other thermodynamical potentials. So for example, Gibbs free energy $G$, and $G$ is:
+
+$$G = E - TS - (-P)V$$
+
+So it will look as I am adding $+PV$, but it's just because the intensive variable or intensive force is $-P$ and not $+P$. And this is Gibbs free energy. And look, I modified $S$ to $T$ and I modified $V$ to $P$, so it's going to be a function of $T$, $P$, and $N$.
+
+[00:12:15]
+[Lecturer]: Also, another interesting thermodynamical potential is the grand canonical potential, which is:
+
+$$\Omega = E - TS - \mu N$$
+
+This is grand canonical potential. We'll see later why it's called like that. And we see that what we modified: $S$ gone to $T$, $N$ gone to $\mu$, so it is a function of $T$, it's a function of $V$, and it's a function of $\mu$.
+
+[00:12:55]
+[Lecturer]: Now I haven't proved that, I haven't proved that, but as I have proved that the energy—the energy at equilibrium is at its minimum, okay—the same goes for all the other thermodynamical potentials, okay? It's a general statement: any potential that is obtained by Legendre transformation from the energy, since energy at equilibrium is at its minimum (it's an extremum point), the same holds for any other thermodynamical potential. Great.
+
+[00:13:30]
+[Lecturer]: Now, there sometimes raises a question of: what all those potentials actually mean? Why should I use them at all? So the first thing is: well, because it's convenient. Sometimes it's much more convenient to operate with other variables. The second answer is: well, sometimes I have more feeling, or I want to modify or quantify some specific variable that is not extremely clear what it means when I'm operating with energy, but when I'm dealing with other potentials, it tells me exactly the thing that I want to measure. And the first example, let's look on the Gibbs free energy, okay? I want to describe to you what Gibbs free energy actually means.
+
+[00:14:30]
+[Lecturer]: Now for this, we will use some additional information about what happens to functions like energy and other thermodynamical potentials. Now I want you to remember that the usual perspective of thermodynamics, okay, is that everything is described by some continuous functions, right? So we have a matter, we have some axioms about entropy, that from this it followed that there are properties of energies, etc., etc., and eventually everything is continuous. We will see what I mean by continuous, okay?
+
+[00:15:10]
+[Lecturer]: Now, so all the calculus of functions of many variables is applicable, everything. So you modify one variable, you go from one state to another, okay, and those values of those variables define exactly in which equilibrium state you are. Great. So everything that you know about functions of many variables is applicable over here. This is why when you study thermodynamics, it sometimes looks a little bit awkward: so you do this and then you do that, you operate with some derivatives, you have those Maxwell relations if you remember from the class of [Bina?], etc., etc., and then you get another equation. And you do this transformation or that transformation, and then you get another equation. But what exactly all of this means? Right? So I will try to describe it to you a little bit on the part of the Gibbs energy.
+
+[00:16:00]
+[Lecturer]: So first of all, we are going to use just the tools of calculus, okay, to see a little bit of what different potentials mean, focusing on the Gibbs free energy. So first of all, if you don't remember, I will remind you: there is something that is called homogeneous functions. So this is physics, or mathematics for physicists, or calculus 101. So if:
+
+$$g(\lambda x) = \lambda^n g(x)$$
+
+$g(x)$ is homogeneous of order $n$. So if you remember different methods in ordinary differential equations, the moment that you have homogeneous functions, there's a lot that you can do in order to solve your ordinary differential equation.
+
+[00:17:10]
+[Lecturer]: Now this holds not only for one specific coordinate. If you have:
+
+$$g(x_1, \lambda x_2, \lambda x_3, \dots, \lambda x_n) = \lambda^n g(x_1, x_2, \dots, x_n)$$
+
+$g$ is a homogeneous function of order $n$. Great.
+
+[00:17:50]
+[Lecturer]: Now there was this guy, Euler, and he proved the following theorem. So what Euler proved? Euler stated the following thing: Euler theorem for homogeneous functions. So let's assume that $g(x_1, \dots, x_n)$ is homogeneous of order $1$. What it means is that:
+
+$$g(\lambda x_1, \lambda x_2, \dots, \lambda x_n) = \lambda g(x_1, \dots, x_n)$$
+
+Then $g(x_1, \dots, x_n)$ can be written in the following form:
+
+$$g(x_1, \dots, x_n) = \sum_{i=1}^n \frac{\partial g}{\partial x_i} x_i$$
+
+[00:19:20]
+[Lecturer]: This is the Euler theorem. I won't prove it to you; hopefully you've seen a proof of this, or a sketch of proof of this, once in your lifetime. But it's actually very useful in thermodynamics. Why it's useful in thermodynamics? It's useful in thermodynamics because energy is an extensive function, and it depends on extensive variables.
+
+[00:19:50]
+[Lecturer]: Right, so what do we know? We know that $E$ is a function of what? Of $S$, of $V$, and of $N$. Let's assume that I increase my system by a factor of $\lambda$. Now since I increase my system by a factor of $\lambda$, the entropy is extensive, so it's also increased by a factor of $\lambda$, right? So what happens to $E(\lambda S, \lambda V, \lambda N)$? That's the question: is it homogeneous, is it not homogeneous, etc., etc.
+
+[00:20:35]
+[Lecturer]: Now look on the differential. So the differential $dE$ equals to what? So now my variables are $\lambda S, \lambda V, \lambda N$. So I have:
+
+$$dE = T\,d(\lambda S) - P\,d(\lambda V) + \mu\,d(\lambda N)$$
+
+So there is a transition that allowed me to go from this part—okay, writing the energy in such a form—to this part. And what is this assumption? The question is: if I increase my system by $\lambda$, why all this affected only whatever stands in the differentials? Why it hasn't affected whatever stands in front of the differentials, right? And the answer is: well, it's my assumption of how exactly the differential of energy looks like. I know that those [$S, V, N$] are extensive variables; those [$T, P, \mu$] are intensive quantities. They are not affected by the size of the system. Okay? This is why by increasing everything by $\lambda$, $T$ stays the same, $P$ stays the same, $\mu$ stays the same. It is a strong assumption about equilibrium and what is exactly the energy. Great.
+
+[00:22:00]
+[Lecturer]: So $dE'$, when I modified everything by $\lambda$, it is:
+
+$$dE' = \lambda T\,dS - \lambda P\,dV + \lambda \mu\,dN$$
+
+Because $E$ is where I haven't increased it by $\lambda$, and $E'$ is when I increased it by $\lambda$. So I just take $\lambda$ out, and I have here:
+
+$$dE' = \lambda (T\,dS - P\,dV + \mu\,dN) = \lambda\,dE$$
+
+I obtained that $dE' = \lambda\,dE$, meaning $E' = \lambda E$.
+
+[00:22:55]
+[Lecturer]: All right, so I have a homogeneous function—the energy is a homogeneous function of order $1$. I increased everything by $\lambda$, and the function also increased by $\lambda$. And Euler's theorem says that if I have a homogeneous function of order $1$, okay, I can represent it in this form. So let's write it down.
+
+[00:23:25]
+[Lecturer]: Now this is actually the part of thermodynamics that I don't really like. Why? Because you work with functions, you work with functions, and then you obtain something. So there is no—how should I call it—ideology. It's not that I can see in the first place what I am going to get. So it's a lot of games with calculus, and eventually you get something and say "Oh, I understand, I like this result." Why? Well, because I like it.
+
+[00:23:55]
+[Lecturer]: So let's see. So according to Euler, what we obtain? We obtain the energy equals to:
+
+[00:24:10]
+[Lecturer]: Equals to: $dE$ to $d$, the first derivative is with respect to entropy. So we have $\frac{\partial E}{\partial S}$ multiplied by $S$. Right? This is our first variable. The second variable is plus $\frac{\partial E}{\partial V}$ multiplied by $V$. The third variable, it is plus $\frac{\partial E}{\partial N}$ multiplied by $N$. This is Euler theorem. What is $\frac{\partial E}{\partial S}$? What is $\frac{\partial E}{\partial S}$? Let's write it down over here.
+
+[00:24:55]
+[Lecturer]: We know $dE = T\,dS - P\,dV + \mu\,dN$. Right. The only thing that you always have to remember is: what is the differential of the energy, okay, and how to perform a Legendre transformation. That's basically all. So I write down the differential of the energy, I know exactly: okay, so those are my variables, and those are the partial derivatives. So whatever stands in front of $dS$ is the partial derivative of $E$ with respect to $S$. So instead of $\frac{\partial E}{\partial S}$, I write down $T$. So I have $TS$. Instead of $\frac{\partial E}{\partial V}$, it is $-P$: minus $P$ multiplied by $V$. And instead of $\frac{\partial E}{\partial N}$, I have $\mu$: plus $\mu$ multiplied by $N$. So this is the expression for energy that I have.
+
+[00:25:52]
+[Lecturer]: Great. Well, how it's useful, why it's useful, why stop here? This is what I've told you: a lot of expressions, because you can apply a lot of different calculus rules and theorems, and sometimes some of them are useful, some of them are not really. So we have this guy. Great. Now, in general, so this is the expression for energy. You remember I wanted to explain to you a little bit about Gibbs, and what the properties of the different thermodynamic potentials.
+
+[00:26:35]
+[Lecturer]: Okay. So if this is the expression for $E$, then let's write down what is $dE$. Right? So what is $dE$? It's the differential of $TS - PV + \mu N$. Right? Now, from one side, I know what is $dE$. Right? This is $dE$. So I write it down like this. On the left-hand side, it is $T\,dS - P\,dV + \mu\,dN$. Where from? Well, this is the regular expression for the differential of the energy; this is the first law of thermodynamics. The right-hand side is whatever I obtained from the second law of thermodynamics and assumptions about continuous representation of my functions, right, and the Legendre transformation, so a bunch of calculus. So what we have here? It is $d(TS) - d(PV) + d(\mu N)$. Okay.
+
+[00:27:49]
+[Lecturer]: So let's open up all the parentheses. So $d(TS)$, it's again this game, the multiplication of two functions: $S\,dT + T\,dS$. What is here? Minus $V\,dP$, minus $P\,dV$. And the last one is plus $N\,d\mu$, plus $\mu\,dN$. Okay? So we have an expression of the left-hand side—a bunch of differentials and some variables or let's call them forces, generalized forces—and another expression with differentials on the right-hand side. Now we can cancel out a bunch of things. So $T\,dS$ goes with $T\,dS$. Okay? Minus $P\,dV$ goes with minus $P\,dV$. $\mu\,dN$ goes with $\mu\,dN$.
+
+[00:28:47]
+[Lecturer]: Great. So on the left-hand side we canceled a lot of stuff, and on the right-hand side we are left with that $S\,dT - V\,dP + N\,d\mu = 0$.
+
+[00:29:10]
+[Lecturer]: Okay, so you arrive to some equation, and if you were the first one to do it, it gets your name. Now there are two guys who derived it, so it's Gibbs-Duhem equation. Now you look at this and say, "Well, it's not really interesting, this Gibbs-Duhem equation. Why is it interesting?" So it's an expression, fine. We'll actually see why exactly it's an interesting equation and why it should have this name, a specific name. But for being, we say, "Well, okay, we apply these calculus theorems, we arrive to something that doesn't seem really useful." Right?
+
+[00:29:55]
+[Lecturer]: Remember, my idea is to explain to you a little bit about thermodynamic equations or potentials. So let's say, well, Gibbs. Gibbs, he also had this function, this thermodynamic potential. Remember what is Gibbs? $G$. So $G$ is $E - TS - (-PV)$. This is the Legendre transformation when instead of working with $S$ we work with $T$, and instead of working with $V$ we work with $P$. Okay.
+
+[00:30:40]
+[Lecturer]: Now you look at this, you say: $G$, it is $E$. And $E$, well where is $E$? It is $TS - PV + \mu N$. Let's substitute it inside. So we have $TS - PV + \mu N$. Okay. And here we have $-TS + PV$, and that's it. So what we obtain for Gibbs, and that's related to this equation over here, that this thermodynamic potential $G$ is simply $\mu$ multiplied by $N$. So remember what is energy? Energy is something: I described there is heat, there is external work, etc., etc. Now we can work with some other thermodynamic potentials. Why? Well, there is a mathematical theory, this Legendre transformation; it's useful. But it's not only useful. It depends on what you want to look at.
+
+[00:31:48]
+[Lecturer]: So from this equation, what I understand, that this thermodynamic potential $G$ is basically saying to me that if I'll take this $G$ and I'll divide it by the number of particles inside the system, I will get the chemical potential. So $G$ describes to me by how much the energy of the system is increased when I add particles. That's it. Right. So this is the meaning. And all the other different thermodynamic potentials have some meaning when you look at them. So it depends on what you want to look at and with what quantities you want to work. You want to work with chemical potential, with adding particles? You work with Gibbs. You want to work with something else? You work with the appropriate Legendre transformation of your energy. So it's not just a mathematical trick. It's not just, "Well, it's convenient to work with this coordinate or with that coordinate." There is also some sort of intuition behind every potential. It's not that somebody just described it and that's it, "Oh, I have this name, I need to put my name on intuition." No, there is an intuition. Yes?
+
+[00:32:57]
+[Student]: For every potential you can find an expression like this?
+
+[00:33:04]
+[Lecturer]: No, it does not always look so nice. Right? It does not always look so nice, but it describes something. It describes to you what is the actual change of energy you want to work with. Okay? Any other questions? No other questions. Great.
+
+[00:33:22]
+[Lecturer]: So what I want to do now is two things. I don't have a lot of time, so let's do just the first. And the thing is, well, we'll step away a little bit from calculus, etc., etc., and we ask the following question. Question: What are the properties of generalized forces in equilibrium?
+
+[00:34:14]
+[Lecturer]: Okay. Now, we will use a trick that I already described to you, but first I will describe to you the question. So let's assume that my system, I can subdivide it to many other systems. So let's assume that this is my whole space, my system, my world. That it actually composed out of system A, system B, and system C. Okay.
+
+[00:34:54]
+[Lecturer]: Now, and I want to ask the following question: I have generalized forces. What are my generalized forces? Temperature is a generalized force, pressure is a generalized force, chemical potential is a generalized force. Okay, some specific other magnetic momentum can be a generalized force, or average magnetic momentum. Now, my question is: for example, here I have $T_1$, and I have $T_2$, and I have $T_3$. Okay. I have different temperatures, or I have temperature $T_1$ for system A, temperature $T_2$ for system B, and temperature $T_3$ for system C.
+
+[00:35:36]
+[Lecturer]: Now, the moment that I say to you the magic word "equilibrium", there are very harsh constraints on $T_1$, $T_2$, and $T_3$. Right? We saw already if we take two systems, we make a contact between those two systems, we look for a while, we leave the system for a while, it equilibrates, then we know that the temperatures of the two systems have to be exactly the same. Right? Now, so if we extend this argument that we used already before, I would say the moment that I say that three systems, four systems, five systems are in equilibrium, the temperatures $T_1$ and $T_2$ and $T_3$ are at equilibrium.
+
+[00:36:26]
+[Lecturer]: Okay. Now, but actually the same argument can be extended to any other, to any other intensive variable. So if I have here $P_1$, and have here $P_2$, and have here $P_3$, and I also have $\mu_1$, and here $\mu_3$, and here I have $\mu_2$. So those are my intensive variables, my generalized forces. The moment that I say to you "equilibrium", okay, it's the same as saying, well, $\mu_1$ is exactly as $\mu_2$ and exactly as $\mu_3$. And $P_1$ is exactly as $P_2$ and exactly as $P_3$. So any intensive variable or intensive force, it has to be the same across all the system. Okay.
+
+[00:37:24]
+[Lecturer]: I don't have the time to describe it to you, but we will do it tomorrow, to prove it. But what I'm saying is the following. Just I will make the statement and I'll prove it tomorrow. At equilibrium, at equilibrium, the generalized forces are constant across the system.
+
+[00:38:15]
+[Lecturer]: It doesn't matter what is my generalized force. You can invent some other variable, and there is going to be an associated generalized force with this your variable. At equilibrium, it will always be exactly the same everywhere across your system. It doesn't mean there are not going to be some small fluctuations, but it's going to be constant. This is something that is a very harsh condition that always applies to equilibrium.
+
+[00:38:44]
+[Lecturer]: What it means that it's constant? So if there is a temperature $T_1$ equals to $T_2$, so this is the generalized force that is equal, what it means? When the temperatures are exactly the same, there is no flow of heat. Right? Great. If the pressures $P_1$ and $P_2$ are exactly the same, the volume is going to be exactly the same, because there is no modification of volume, not of system A and not of system B. If the chemical potential is exactly the same at system A and system B, okay, there is not going to be what? Flow of particles from system A to system B. From time to time maybe some particle will go from here to here, but also some particle will go from system B to system A.
+
+[00:39:31]
+[Lecturer]: So the moment that you have constant forces across, or homogeneous forces across your whole system, the consequence is that: no currents inside the system. At equilibrium, there is absolutely no current from any part of the system to any other part. What I mean by current, I mean systematic current. Right? There can be fluctuations; one particle from time to time can escape; there is some heat that can go from one part to another, but in general, no systematic currents inside the system.
+
+[00:40:17]
+[Lecturer]: And we will show this. Right? The other thing which we will show is that it's actually not enough to establish equilibrium, because this is an outcome of the extremum of entropy. Okay? But there is something else that we have to consider. There was a question about this last week: is this extremum actually stable or not? Okay, so we will prove this concept tomorrow, and we will also go into the concept of why the systems are stable. We know that they are stable because we leave the system in equilibrium, it stays in equilibrium. So what it means to the generalized forces, the stability criteria. So see you all tomorrow. Thank you.
+
+[00:40:55]
+[Student]: Thank you very much.
+
+[00:40:58]
+[Student]: תודה רבה.
+
+[00:41:00]
+[Lecturer]: בבקשה.
+
+[00:41:02]
+[No speech — classroom packing up / background chatter]

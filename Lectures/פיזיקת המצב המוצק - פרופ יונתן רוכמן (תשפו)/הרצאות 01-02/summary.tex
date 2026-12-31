@@ -1,0 +1,910 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{פיזיקת המצב המוצק}
+\newcommand{\lecturelabel}{הרצאות \textenglish{1--2}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=m9G6X-KPEaI}
+\newcommand{\pdftitletext}{פיזיקת המצב המוצק — הרצאות 1–2: מיון חומרים, קיבול חום של מוצקים ומודל דרודה}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlone}{https://www.youtube.com/watch?v=m9G6X-KPEaI}
+\newcommand{\urltwo}{https://www.youtube.com/watch?v=WLLAx5mrW2E}
+\newcommand{\tsone}[1]{\timestampfor{\urlone}{L1}{#1}}
+\newcommand{\tstwo}[1]{\timestampfor{\urltwo}{L2}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' יונתן רוכמן \textenglish{|} 15.3.2026, 16.3.2026]{מיון חומרים, קיבול חום של מוצקים ומודל דרודה}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{הפרדת דרגות החופש ומיון חומרים:} מוצק הוא אוסף אטומים הקשורים בקשרים יוניים, קוולנטיים, מימניים או ואן דר ואלס, ונחלק לשתי מערכות של דרגות חופש: \textbf{תנודות הגרעינים והסריג} (פונונים) ו\textbf{אלקטרוני הערכיות}. חומרים מסווגים לאורך ציר \textbf{המבנה והסדר} (נוזלים, זכוכיות וחומרים אמורפיים, פולימרים, קוואזי-גבישים וגבישים) ולאורך ציר \textbf{התכונות האלקטרוניות} (מבודדים, מוליכים למחצה, \textenglish{semimetals} ומתכות), לצד צירי הממדיות, האינטראקציות, הסימטריה (לנדאו--גינזבורג) והטופולוגיה.
+  \item \textbf{קיבול חום של מוצקים — מדולונג--פטי אל איינשטיין ודבאי:} החוק האמפירי $C_V = 3R = 3Nk_B$ מוסבר במודל בולצמן כאוסף של $3N$ אוסצילטורים הרמוניים קלאסיים ($Z_1 = 2\pi k_B T/\omega_0 \Rightarrow C_V = k_B$ לדרגת חופש), אך כושל בטמפרטורות נמוכות וביהלום ($C_V/(3R) \approx 0.25$). קוונטיזציה במודל איינשטיין מניבה $C_V = 3Nk_B\,(\beta\hbar\omega_0/2)^2/\sinh^2(\beta\hbar\omega_0/2)$ ומסבירה את חריגת היהלום (קשיחות גבוהה ואטומי פחמן קלים), אך חוזה דעיכה אקספוננציאלית מהירה מדי. תיאור התנודות כגלים קולקטיביים (פונונים) עם יחס דיספרסיה $\omega_k = vk$ וקיטוע $k_D \sim 2\pi/a$ במודל דבאי משחזר את החוק האלגברי $C_V(T) = \frac{2\pi^2 V k_B^4}{5(\hbar v)^3} T^3 = \frac{12\pi^4}{5} N k_B (T/\Theta_D)^3$.
+  \item \textbf{מודל דרודה ומשוואת התנועה להולכה חשמלית:} מודל קינטי קלאסי המתאר את אלקטרוני הערכיות כגז חלקיקים עם הסתברות פיזור $dP = dt/\tau$, איפוס תנע $\vec{p}=0$ בפיזור ותאוצה ניוטונית ביניהם, מוביל למשוואת התנועה $\frac{d\vec{p}}{dt} = -e(\vec{E}+\vec{v}\times\vec{B}) - \frac{\vec{p}}{\tau}$. במצב עמיד בשדה $\vec{B}=0$ מתקבל חוק אוהם המיקרוסקופי $\vec{j} = \sigma_D \vec{E}$ עם מוליכות דרודה $\sigma_D = \frac{e^2 n \tau}{m}$.
+  \item \textbf{טנזור ההתנגדות, אפקט הול ומוליכות \textenglish{AC}:} בנוכחות שדה מגנטי מתקבל טנזור ההתנגדות $\rho_{\alpha\beta} = \frac{1}{\sigma_D}\delta_{\alpha\beta} - \frac{B_\gamma}{en}\epsilon_{\gamma\beta\alpha}$ (ו-$\hat{\sigma} = \hat{\rho}^{-1}$). עבור $\vec{B}\parallel\hat{z}$ מקדם הול הוא $R_H = \rho_{xy}/B = \frac{1}{en}$ ואינו תלוי ב-$\tau$, אך מדידת סימן שלילי בבריליום ובמגנזיום חושפת את קריסת המודל (רמז לקיום חורים). בשדה מתחלף בתדירות $\omega$ מתקבלת המוליכות הדינמית $\sigma(\omega) = \frac{\sigma_D}{1 - i\omega\tau}$, המגשרת בין משטר דיסיפטיבי ($\omega\tau\ll 1$) למשטר אינרציאלי ($\omega\tau\gg 1$, $\sigma \approx \frac{ie^2 n}{m\omega}$).
+  \item \textbf{הולכה תרמית, חוק וידמן--פרנץ ו"המזל הכפול" של דרודה:} מדיפוזיית חום ($D = v^2\tau/d$) מתקבלת הנוסחה הגנרית $\kappa = \frac{v^2 \tau c n}{d}$. הצבת הערכות קלאסיות ($\langle v^2\rangle = dk_B T/m$, $c = \frac{d}{2}k_B$) מניבה $\kappa = \frac{d k_B^2 T \tau n}{2m}$ ויחס לורנץ אוניברסלי $L_0 = \frac{\kappa}{T\sigma_D} = \frac{d k_B^2}{2e^2} \approx d\times 3.71\times 10^{-9}\;\mathrm{W\cdot\Omega/K^2}$ — קרוב כדי פקטור $\sim 2.2$ לערכים הנמדדים. ההתאמה נובעת מביטול מקרי של שתי שגיאות ענק: החלפת מהירות פרמי $v_F$ במהירות תרמית קטנה בהרבה, וקיבול חום קוונטי זעיר $c_{\mathrm{el}}\propto k_B (T/T_F)$ בקיבול החום הקלאסי הגדול.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת מוסכמות וסימונים:} לאורך הסיכום נשמרות מוסכמות הקורס במערכת יחידות \textenglish{SI}: כוח לורנץ $\vec{F} = -e(\vec{E}+\vec{v}\times\vec{B})$ (עם $e>0$), התמרת פורייה לפי $e^{-i\omega t}$ (המניבה $\sigma(\omega) = \sigma_D/(1-i\omega\tau)$), והגדרת מקדם הול $R_H \equiv \rho_{xy}/B = +1/(en)$ (חיובי לאלקטרונים ושלילי לחורים). הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~1 (\textenglish{L1}) או בהרצאה~2 (\textenglish{L2}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{1.2pt}\setlength{\cftbeforesubsecskip}{-1pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.35em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{R{11.6cm} R{4.2cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+מספר האטומים במוצק, נפח הגביש, קבוע הסריג האופייני ומספר הממדים המרחביים & $N,\; V,\; a,\; d$ \\
+טמפרטורה מוחלטת, קבוע בולצמן, טמפרטורה הופכית $\beta = (k_B T)^{-1}$ וקבוע הגזים $R = N k_B$ & $T,\; k_B,\; \beta,\; R$ \\
+פונקציית החלוקה, אנרגיה חופשית $F = -\beta^{-1}\ln Z$, אנרגיה פנימית $U$ וקיבול חום $C_V$ & $Z,\; F,\; U,\; C_V$ \\
+תדירות אוסצילטור איינשטיין, יחס דיספרסיה ליניארי $\omega_k = vk$, מהירות הקול וטמפ' דבאי/איינשטיין & $\omega_0,\; \omega_k,\; v,\; \Theta_E,\; \Theta_D$ \\
+וקטור גל, מספר גל קיטוע דבאי ($k_D \sim 2\pi/a$) ואופרטורי יצירה וחיסול של פונונים & $\vec{k},\; k_D,\; a^\dagger,\; a$ \\
+מטען האלקטרון ($e>0$), מסת האלקטרון (או המסה האפקטיבית $m^*$) וצפיפות האלקטרונים & $e,\; m,\; m^*,\; n$ \\
+זמן הפיזור האופייני (זמן רלקסציה) והמהלך החופשי הממוצע $\ell = v\tau$ & $\tau,\; \ell$ \\
+וקטור התנע הממוצע, המהירות, צפיפות הזרם החשמלי $\vec{j} = -en\vec{v}$ והזרם $I$ & $\vec{p},\; \vec{v},\; \vec{j},\; I$ \\
+שדה חשמלי, שדה מגנטי, מוליכות דרודה $\sigma_D = e^2 n\tau/m$ ומוליכות דינמית $\sigma(\omega)$ & $\vec{E},\; \vec{B},\; \sigma_D,\; \sigma(\omega)$ \\
+טנזור ההתנגדות הסגולית $\rho_{\alpha\beta}$, טנזור המוליכות $\sigma_{\alpha\beta} = (\rho^{-1})_{\alpha\beta}$ וטנזור לוי-צ'יוויטה & $\hat{\rho},\; \hat{\sigma},\; \epsilon_{\gamma\beta\alpha}$ \\
+מקדם הול ($R_H = \rho_{xy}/B = \frac{1}{en}$ במוסכמת הקורס), אורך ושטח חתך של גשר הול & $R_H,\; L,\; A$ \\
+קיבול חום לחלקיק, צפיפות חום $q = cTn$, זרם חום $\vec{j}_q$, מקדם דיפוזיה ומוליכות תרמית & $c,\; q,\; \vec{j}_q,\; D,\; \kappa$ \\
+מספר לורנץ $L = \kappa/(T\sigma_D)$, ערך דרודה $L_0 = \frac{d k_B^2}{2e^2}$, אנרגיית פרמי ומהירות פרמי & $L,\; L_0,\; \varepsilon_F,\; k_F,\; v_F$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: WHAT IS SOLID STATE PHYSICS? BONDS, DOFS & CLASSIFICATION
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מהו מצב מוצק? קשרים כימיים, דרגות חופש ומיון חומרים}
+
+פיזיקת המצב המוצק (או בשמה המודרני הרחב יותר, פיזיקת החומר המעובה הקוונטי — \textenglish{quantum condensed matter}) עוסקת בהבנת התכונות המקרוסקופיות של מערכות רבות-חלקיקים המתארגנות בחומר דחוס. מורכבותן של מערכות אלה, המכילות מספר עצום של דרגות חופש מצומדות ($\sim 10^{23}$), מולידה עושר יוצא דופן של פאזות ותופעות קולקטיביות. פרק פתיחה זה מניח את התשתית המושגית של הקורס: מהם הקשרים המלכדים אטומים למוצק, כיצד מתפצלות דרגות החופש שבו, וכיצד ממפים את עולם החומרים בטבע.
+
+\subsection[קשרים כימיים והפרדת דרגות החופש במוצק]{קשרים כימיים והפרדת דרגות החופש במוצק\tsone{00:12:39}}
+
+\textbf{מצב מוצק} נוצר כאשר אוסף של אטומים מתקרב זה לזה ויוצר \textbf{קשרים כימיים} המייצבים מבנה קשיח. נהוג לסדר את הקשרים העיקריים במוצקים מן החזק אל החלש:
+\begin{equation}
+\label{eq:bonds_hierarchy}
+\hebmath{קשרי ואן דר ואלס} \;\longleftarrow\; \hebmath{קשרי מימן} \;\longleftarrow\; \hebmath{קשרים קוולנטיים} \;\longleftarrow\; \hebmath{קשרים יוניים}.
+\end{equation}
+בקשרים החזקים — בעיקר קשרים קוולנטיים ויוניים (וכן בקשר המתכתי הקרוב אליהם) — מתרחש \textbf{שיתוף של אלקטרונים} מן הקליפה האלקטרונית החיצונית ביותר (\textbf{קליפת הערכיות}). כתוצאה מכך, כל מוצק מתפצל באופן טבעי לשתי תת-מערכות שונות מהותית של דרגות חופש:
+
+\begin{enumerate}
+  \item \textbf{הגרעינים (יוני הליבה) והמבנה הסריגי:} כל אתר אטומי מורכב מן הגרעין הטעון חיובית יחד עם קליפות האלקטרונים הפנימיות הקשורות אליו בחוזקה. אוסף הגרעינים קובע את \textbf{המבנה המרחבי} של החומר, והתנודות המכניות שלהם סביב שיווי המשקל הן גלים קולקטיביים בסריג הנקראים \textbf{פונונים} (\textenglish{phonons}).
+  \item \textbf{ענן אלקטרוני הערכיות:} האלקטרונים החיצוניים האחראים לקשירה בין האטומים. בחומרים מסוימים הם נשארים לכודים בסביבת האטומים (\textbf{מבודדים}), ובחומרים אחרים הם משתחררים מן האטום הבודד ויכולים לנוע ולקפוץ מאתר לאתר על פני החומר כולו (\textbf{מתכות}).
+\end{enumerate}
+
+הפיזיקה של המצב המוצק נעה בעקביות הלוך ושוב בין שתי תת-מערכות אלה — דרגות החופש המבניות-פונוניות ודרגות החופש האלקטרוניות — ולבסוף בוחנת גם את צימודן ההדדי. אף על פי שהשלד האטומי הוא מוצק, האלקטרונים הנעים בתוכו מתוארים לרוב כ\textbf{גז} או כ\textbf{נוזל קוונטי} (\textenglish{quantum liquid}). עובדה זו היא שהניעה את פיל אנדרסון (\textenglish{Phil Anderson}) להרחיב את שם התחום מ-\textenglish{Solid State Physics} ל-\textenglish{Condensed Matter Physics}, הכולל הן פאזות מוצקות והן נוזלים קוונטיים.
+
+\subsection[מפת מיון החומרים: מבנה מול תכונות אלקטרוניות]{מפת מיון החומרים: מבנה מול תכונות אלקטרוניות\tsone{00:17:25}}
+
+דרך מארגנת למפות את רוב החומרים בטבע היא הצגתם במישור דו-ממדי המפריד בדיוק בין שני סוגי דרגות החופש: \textbf{ציר המבנה}, המודד את דרגת הסדר המרחבי והמחזוריות של האטומים, ו\textbf{ציר התכונות האלקטרוניות}, המודד את חופש התנועה של אלקטרוני הערכיות.
+
+לאורך ציר המבנה עולה דרגת הסדר בהדרגה מ\textbf{נוזלים} חסרי סדר ארוך-טווח, דרך \textbf{זכוכיות וחומרים אמורפיים} ו\textbf{פולימרים} (שרשראות אורגניות ארוכות המתגבשות לחומרים פלסטיים), אל \textbf{קוואזי-גבישים} (\textenglish{quasicrystals}, שתגליתם זיכתה את דן שכטמן בפרס נובל — חומרים מסודרים מאוד שאינם מחזוריים במשמעות הרגילה, וניתן לחשוב עליהם כהרכבה של שני רכיבים מחזוריים שיחס אורכי המחזור שלהם אינו רציונלי), ועד \textbf{גבישים} בעלי סדר מחזורי מושלם.
+
+לאורך ציר התכונות האלקטרוניות נפרש הרצף מ\textbf{מבודדים} (\textenglish{insulators}), דרך \textbf{מוליכים למחצה} (\textenglish{semiconductors}) ו\textbf{חצי-מתכות} (\textenglish{semimetals} / \textenglish{half-metals}), ועד \textbf{מתכות} (\textenglish{metals}). אבחנה אופרטיבית חדה בין מבודד למתכת מוגדרת באמצעות התלות של ההתנגדות הסגולית $\rho(T)$ בטמפרטורה בגבול הקירור $T \to 0$:
+\begin{itemize}
+  \item ב\textbf{מבודד} (כגון $\mathrm{NaCl}$ או נוזלים טהורים דוגמת שמן או מים מזוקקים ללא יונים מומסים), ההתנגדות הסגולית עולה ומתבדרת ($\rho(T) \to \infty$) עם הירידה בטמפרטורה.
+  \item ב\textbf{מתכת} (כגון $\mathrm{Cu}, \mathrm{Au}, \mathrm{Ag}, \mathrm{Al}$), ההתנגדות הסגולית דווקא יורדת עם הקירור ושואפת לערך סופי נמוך (או אפס במוליך-על).
+\end{itemize}
+
+טבלה~\ref{tab:material_map} מרכזת את מפת החומרים הדו-ממדית. בשל המורכבות הגוברת ככל שדרגת הסדר יורדת (הפיזיקה של כספית נוזלית או של זכוכיות סבוכה לאין שיעור מזו של נחושת גבישית, מה גם שבטמפרטורות נמוכות רוב החומרים מתגבשים ממילא), ליבת המודלים הבסיסיים מתמקדת ב\textbf{גבישים} — ובראש ובראשונה בשני מקרי הקיצון: גבישים מבודדים וגבישים מתכתיים — תוך הרחבה למוליכים למחצה גבישיים, לגרפן ולפוליאצטילן.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{C{2.7cm} C{2.75cm} C{2.95cm} C{2.7cm} R{3.2cm}}
+\toprule
+\textbf{מתכות (\textenglish{Metals})} & \textbf{\textenglish{Semimetal / Half-metal}} & \textbf{מוליכים למחצה (\textenglish{Semiconductors})} & \textbf{מבודדים (\textenglish{Insulators})} & \textbf{מבנה / סדר ($\uparrow$)} \\
+\midrule
+$\mathrm{Au},\,\mathrm{Ag},\,\mathrm{Cu},\,\mathrm{Al},\,\mathrm{Pb}$ \newline \footnotesize(מיקוד עיקרי) & גרפיט, גרפן, $\mathrm{Bi}$ & $\mathrm{Si}$ (סיליקון), $\mathrm{GaAs}$ & $\mathrm{NaCl}$ (מלחים) \newline \footnotesize(מיקוד עיקרי) & \textbf{גבישים} \\
+$\mathrm{HoMgZn}$, $\mathrm{AlCuFe}$ & --- & --- & נדיר / שאלה פתוחה & \textbf{קוואזי-גבישים} \\
+\textenglish{PEDOT} & --- & פוליאצטילן \newline (\textenglish{Polyacetylene}) & פלסטיק & \textbf{פולימרים} \\
+$\mathrm{InO}_x$, $\mathrm{FeB}$, $\mathrm{ZrCuAl}$ & --- & \textenglish{$a$-Si}, $\mathrm{SiO}_2$ & $\mathrm{InO}_x$, זכוכית $\mathrm{B}_2\mathrm{O}_3$ & \textbf{זכוכיות וחומרים אמורפיים} \\
+כספית ($\mathrm{Hg}$) & --- & --- & שמן (ומים טהורים) & \textbf{נוזלים} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{מפת מיון החומרים הדו-ממדית:} חלוקת חומרים לפי ציר המבנה (עלייה בדרגת הסדר מלמטה למעלה) וציר התכונות האלקטרוניות (ממבודדים מימין למתכות משמאל). תחמוצת אינדיום אמורפית ($\mathrm{InO}_x$) עשויה לתפקד כמבודד או כמתכת כתלות בתנאים; מימוש \textenglish{semimetal} ללא סדר גבישי הוא קשה ביותר.}
+\label{tab:material_map}
+\end{table}
+
+\subsection[צירים נוספים למיון חומרים ומפת הדרכים של הקורס]{צירים נוספים למיון חומרים ומפת הדרכים של הקורס\tsone{00:28:25}}
+
+המיון הדו-ממדי שבטבלה~\ref{tab:material_map} הוא רק היטל חלקי של מרחב רב-ממדי של תכונות חומר. שלושה צירים נוספים ממלאים תפקיד מכריע בקביעת הפיזיקה של מוצקים מודרניים:
+
+\begin{enumerate}
+  \item \textbf{ממדיות (\textenglish{Dimensionality}):} קיימים חומרים \textbf{דו-ממדיים}, כגון \textbf{גרפן} (שכבה אטומית יחידה המרכיבה את דפי הגרפיט), וכן מערכות \textbf{חד-ממדיות} כגון ננו-צינוריות פחמן (\textenglish{carbon nanotubes} — גלילי גרפן מקופלים), שרשראות פולימר מצומדות כגון \textbf{פוליאצטילן} (שהתנהגותן האלקטרונית היא בעיקרה חד-ממדית בעוד התכונות המבניות מושפעות מהצימוד הבין-שרשרתי), וכן מוליכי השפה החד-ממדיים באפקט הול הקוונטי.
+  \item \textbf{אינטראקציות בין אלקטרונים:} בחומרים רבים די בתיאור אלקטרונים כמעט-חופשיים, אך כאשר האינטראקציות הקולומביות חזקות נוצרות תופעות קולקטיביות עשירות — פרומגנטיות, מוליכות-על, מסות אפקטיביות עצומות ומתכות חריגות.
+  \item \textbf{סימטריה וטופולוגיה:} תורת לנדאו--גינזבורג (\textenglish{Landau--Ginzburg}) העבירה את הפיזיקה מסיווג גס (מוצק, נוזל, גז) לסיווג עשיר המבוסס על \textbf{שבירת סימטריה}: פרומגנטים (כגון ברזל וכרום) שוברים סימטריה להיפוך זמן; גבישים נוזליים נמטיים (במסכי \textenglish{LCD}) שוברים סימטריה לסיבוב; וגבישים שוברים סימטריה להזזה מרחבית (עם סימטריות סיבוב בדידות כגון $90^\circ$ או $60^\circ$). מאז שנות ה-80 (ופרס נובל בפיזיקה 2016) התברר כי קיימת רמת סיווג עמוקה אף יותר — \textbf{פאזות טופולוגיות} — שהיא קוונטית במהותה ונובעת מתכונות גלובליות של פונקציית הגל האלקטרונית. דוגמה מובהקת היא \textbf{אפקט הול הקוונטי}, שבו נפח החומר מבודד אך שפותיו מוליכות באופן חד-ממדי מוגן טופולוגית, תוך מעברי פאזה ללא כל שינוי בסימטריה.
+\end{enumerate}
+
+על בסיס תמונה זו, בניית הכלים התיאורטיים בקורס מתקדמת בארבעה נדבכים מדורגים:
+\begin{itemize}
+  \item \textbf{מודלים פנומנולוגיים וראשיתיים (הקדמה היסטורית):} קיבול חום של מוצקים (דולונג--פטי, איינשטיין ודבאי), מודל דרודה להולכה במתכות, וקירוב זומרפלד לנוזל פרמי. אלו "מודלי צעצוע" רבי עוצמה התופסים חלק נכבד מהפיזיקה הרלוונטית עד היום, אך מגבלותיהם חושפות את הצורך במבנה הגבישי.
+  \item \textbf{גבישים ופונונים:} סריגי ברווה (\textenglish{Bravais}), סריג הופכי (\textenglish{reciprocal lattice}), תנודות גבישיות (פונונים), ופיזור קרני \textenglish{X-ray} וניוטרונים.
+  \item \textbf{אלקטרונים בגביש:} משוואת שרדינגר בפוטנציאל מחזורי ומשפט בלוך (\textenglish{Bloch}), נוזלי פרמי, קירוב \textenglish{tight-binding} לחישוב מבנה פסים, והמודל הסמי-קלאסי של בולצמן להולכה.
+  \item \textbf{אינטראקציות:} קירוב הארטרי--פוק (\textenglish{Hartree--Fock}), מיסוך תומס--פרמי (\textenglish{Thomas--Fermi}), מודל סטונר (\textenglish{Stoner}) לפרומגנטיות, מתכות כושלות ומוליכי-על.
+\end{itemize}
+ספרות היסוד המלווה נושאים אלה כוללת את \textenglish{The Oxford Solid State Basics} (סטיבן סיימון), \textenglish{Solid State Physics} (אשקרופט ומרמין), ו-\textenglish{Electrons and Phonons} (זימן).
+
+% ==============================================================================
+% CHAPTER 2: HEAT CAPACITY OF SOLIDS
+% ==============================================================================
+\clearpage
+
+\section{קיבול חום של מוצקים: מדולונג--פטי אל איינשטיין ודבאי}
+
+הבעיה המדעית הראשונה שהולידה את פיזיקת המצב המוצק הייתה הבנת \textbf{קיבול החום} של מוצקים — כלומר, כמה אנרגיה תרמית נדרשת כדי להעלות את טמפרטורת החומר במעלה אחת. כפי שנראה בפרק זה, המעבר מן החוק האמפירי של דולונג--פטי אל המודל הקלאסי של בולצמן, משם אל הקוונטיזציה של איינשטיין, ולבסוף אל הגלים הקולקטיביים של דבאי, ממחיש כיצד תנודות הגביש (הפונונים) קובעות את התכונות התרמודינמיות של המוצק.
+
+\subsection[חוק דולונג--פטי ומודל האוסצילטור ההרמוני הקלאסי של בולצמן]{חוק דולונג--פטי ומודל האוסצילטור ההרמוני הקלאסי של בולצמן\tsone{01:05:35}}
+
+מדידות ניסיוניות בטמפרטורת החדר במגוון רחב של יסודות מוצקים הובילו לחוק האמפירי-פנומנולוגי הידוע כ\textbf{חוק דולונג--פטי} (\textenglish{Dulong--Petit}), הקובע כי קיבול החום המולרי (או הכולל עבור $N$ אטומים) הוא קבוע אוניברסלי שאינו תלוי בסוג החומר:
+\begin{equation}
+\label{eq:dulong_petit}
+C_V = 3R = 3 N k_B, \qquad R \equiv N k_B,
+\end{equation}
+כאשר $N$ הוא מספר האטומים בדוגמה (או מספר אבוגדרו עבור מול אחד, אז $3R \approx 24.94\;\mathrm{J/(mol\cdot K)}$). בטבלה~\ref{tab:dulong_petit} מוצג היחס הנמדד $C_V / (3R)$ בטמפרטורת החדר בכמה מתכות אופייניות לעומת יהלום: בעוד שבמתכות כגון אלומיניום, נחושת, זהב וכסף החוק מתקיים בדיוק מרשים, ב\textbf{יהלום} נמדדת סטייה חריפה במיוחד — קיבול החום הוא כרבע בלבד מהערך הצפוי.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{C{3.6cm} R{4.6cm}}
+\toprule
+\textbf{יחס נמדד $C_V / (3R)$} & \textbf{חומר} \\
+\midrule
+$0.97$ & אלומיניום ($\mathrm{Al}$) \\
+$1.01$ & נחושת ($\mathrm{Cu}$) \\
+$1.02$ & זהב ($\mathrm{Au}$) \\
+$0.99$ & כסף ($\mathrm{Ag}$) \\
+$0.25$ & יהלום ($\mathrm{C}$, \textenglish{diamond}) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{מדידות קיבול חום בטמפרטורת החדר ביחס לחוק דולונג--פטי:} במתכות נפוצות היחס $C_V/(3R)$ קרוב מאוד ל-$1$, ואילו ביהלום נמדד ערך נמוך פי ארבעה.}
+\label{tab:dulong_petit}
+\end{table}
+
+כדי להסביר מיקרוסקופית את המקור לפקטור $3 N k_B$, נשווה לשתי מערכות קלאסיות מוכרות מפיזיקה סטטיסטית:
+\begin{itemize}
+  \item \textbf{גז חלקיקים חופשיים:} לכל חלקיק יש שלוש דרגות חופש קינטיות בלבד, ולפי חוק החלוקה השווה $C_V = \frac{3}{2} N k_B$ — קטן פי שניים מחוק דולונג--פטי, ולכן מודל גז חופשי אינו מתאים לאטומי המוצק.
+  \item \textbf{אוסצילטור הרמוני קלאסי:} לאוסצילטור חד-ממדי אחד יש גם איבר קינטי ריבועי וגם איבר פוטנציאלי ריבועי, ולכן קיבול החום שלו הוא $C_V = k_B$ לכל דרגת חופש.
+\end{itemize}
+
+לשם חישוב מדויק של דרגת חופש הרמונית אחת בעלת מסה $m$ ותדירות זוויתית $\omega_0$, פונקציית החלוקה הקלאסית במרחב הפאזה (עד כדי קבוע נרמול $h^{-1}$) היא מכפלה של שני אינטגרלים גאוסיאניים:
+\begin{equation}
+\label{eq:Z_classical_ho}
+Z_1 = \int_{-\infty}^{\infty} dp \int_{-\infty}^{\infty} dq \,\exp\!\left[-\frac{\frac{p^2}{2m} + \frac{m\omega_0^2}{2} q^2}{k_B T}\right] = \frac{2\pi k_B T}{\omega_0} = \frac{2\pi}{\omega_0 \beta},
+\end{equation}
+כאשר $\beta \equiv (k_B T)^{-1}$. מהאנרגיה החופשית $F = -\frac{1}{\beta}\ln Z_1$ מתקבלת האנרגיה הפנימית הממוצעת $U_1$:
+\begin{equation}
+\label{eq:U_classical_ho}
+U_1 = -\frac{\partial}{\partial\beta}\ln Z_1 = -\frac{\partial}{\partial\beta}\ln\!\left(\frac{2\pi}{\omega_0\beta}\right) = \frac{1}{\beta} = k_B T \implies C_{V,1} = \frac{\partial U_1}{\partial T} = k_B.
+\end{equation}
+
+\begin{aibox}[breakable=false]{השלמת פיתוח: האינטגרל הגאוסיאני ונרמול מרחב הפאזה}
+נציב את הזהות הגאוסיאנית $\int_{-\infty}^{\infty} e^{-\alpha x^2}\,dx = \sqrt{\pi/\alpha}$ בנפרד לאינטגרל על התנע ($\alpha_p = \frac{\beta}{2m}$) ולאינטגרל על המקום ($\alpha_q = \frac{\beta m \omega_0^2}{2}$):
+\[
+Z_1 = \sqrt{\frac{2\pi m}{\beta}} \cdot \sqrt{\frac{2\pi}{\beta m \omega_0^2}} = \frac{2\pi}{\omega_0 \beta}.
+\]
+המסה $m$ מצטמצמת במדויק. בפיזיקה סטטיסטית קלאסית נהוג לחלק את אלמנט הנפח $dp\,dq$ בקבוע פלנק $h = 2\pi\hbar$ כך ש-$Z_1 = (\beta\hbar\omega_0)^{-1}$ תהיה חסרת ממד; מאחר שקבוע כפלי מתאפס בנגזרת $\frac{\partial}{\partial\beta}\ln Z_1$, השמטת $h^{-1}$ אינה משנה את $U_1$ או את $C_{V,1}$.
+\end{aibox}
+
+\textbf{מודל בולצמן למוצק} אימץ תוצאה זו ותיאר את המוצק כאוסף של $N$ אטומים בלתי תלויים, שכל אחד מהם כלוא בבור פוטנציאל פרבולי תלת-ממדי ויכול להתנודד בשלושת הכיוונים $x, y, z$ (ראו איור~\ref{fig:boltzmann_vs_debye}, סעיף \textenglish{(a)}). מאחר שיש $3N$ דרגות חופש הרמוניות בלתי תלויות, מתקבל מיד $C_V = 3 N k_B = 3R$, ובכך הוסבר חוק דולונג--פטי. ואולם, למודל בולצמן שני כישלונות יסודיים: הוא אינו מסביר את הערך הנמוך ביהלום בטמפרטורת החדר, וגרוע מכך — מדידות בטמפרטורות נמוכות חשפו כי בכל מוצק שהוא, קיבול החום דועך לאפס כאשר $T \to 0$, בניגוד לקבוע הבלתי תלוי בטמפרטורה שחוזה המכניקה הקלאסית.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % Left panel: (a) Independent parabolic wells (Boltzmann / Einstein)
+  \begin{scope}[xshift=-4.0cm]
+    \node[font=\bfseries\small, text=navy] at (0, 2.35) {\texthebrew{(a) בורות עצמאיים (בולצמן / איינשטיין)}};
+    \foreach \cx in {-1.25, 1.25} {
+      \foreach \cy in {-0.55, 0.95} {
+        \draw[navy, thick, domain=-0.62:0.62, samples=30]
+          plot (\cx + \x, {\cy + 1.55*(\x)^2});
+        \draw[slate!55, dashed] (\cx, \cy+0.60) ellipse (0.62 and 0.14);
+        \fill[burgundy] (\cx + 0.18, \cy + 0.12) circle (3.0pt);
+        \draw[ochre, thick, shortarrow] (\cx + 0.18, \cy + 0.12) -- (\cx - 0.28, \cy + 0.18);
+      }
+    }
+    \node[font=\footnotesize, text=slate, align=center] at (0, -1.25)
+      {\texthebrew{כל אטום מתנודד בנפרד}\\\texthebrew{בתדירות אחידה $\omega_0$}};
+  \end{scope}
+
+  % Divider
+  \draw[slate!40, dashed] (0.0, -1.55) -- (0.0, 2.55);
+
+  % Right panel: (b) Coupled springs lattice (Debye)
+  \begin{scope}[xshift=4.0cm]
+    \node[font=\bfseries\small, text=navy] at (0, 2.35) {\texthebrew{(b) סריג אטומים מצומדים בקפיצים (דבאי)}};
+    % Horizontal springs
+    \foreach \ry in {0.0, 1.35} {
+      \draw[slate, thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.6pt}]
+        (-2.35, \ry) -- (-1.45, \ry);
+      \draw[navy, thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.6pt}]
+        (-1.45, \ry) -- (0.0, \ry);
+      \draw[navy, thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.6pt}]
+        (0.0, \ry) -- (1.45, \ry);
+      \draw[slate, thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.6pt}]
+        (1.45, \ry) -- (2.35, \ry);
+    }
+    % Vertical springs
+    \foreach \rx in {-1.45, 0.0, 1.45} {
+      \draw[slate, thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.6pt}]
+        (\rx, -0.65) -- (\rx, 0.0);
+      \draw[navy, thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.6pt}]
+        (\rx, 0.0) -- (\rx, 1.35);
+      \draw[slate, thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.6pt}]
+        (\rx, 1.35) -- (\rx, 1.92);
+    }
+    % Lattice atoms
+    \foreach \rx in {-1.45, 0.0, 1.45} {
+      \foreach \ry in {0.0, 1.35} {
+        \fill[burgundy] (\rx, \ry) circle (4.0pt);
+        \draw[white, thin] (\rx, \ry) circle (4.0pt);
+      }
+    }
+    % Lattice spacing arrow a
+    \draw[ochre, thick, <->] (0.06, 0.68) -- (1.39, 0.68)
+      node[midway, above=1pt, font=\small, text=ochre] {$a$};
+    \node[font=\footnotesize, text=slate, align=center] at (0, -1.25)
+      {\texthebrew{תנודות קולקטיביות (גלים / פונונים)}\\\texthebrew{עם $\omega_k = v k$ וקיטוע $k_D \sim 2\pi/a$}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{שדרוג התמונה המיקרוסקופית של תנודות המוצק:} (a)~במודלי בולצמן ואיינשטיין, האטומים (אדום) מתנודדים בבורות פוטנציאל פרבוליים עצמאיים בתדירות יחידה $\omega_0$. (b)~במודל דבאי, האטומים מצומדים זה לזה באמצעות קשרים אלסטיים (קפיצים כחולים) במרחק סריג $a$, ולכן אופני התנודה העצמיים הם גלים קולקטיביים (פונונים) המתפשטים בגביש כולו.}
+\label{fig:boltzmann_vs_debye}
+\end{figure}
+
+\subsection[מודל איינשטיין הקוונטי והסבר חריגת היהלום]{מודל איינשטיין הקוונטי והסבר חריגת היהלום\tsone{01:36:40}}
+
+פריצת הדרך הראשונה (1907) הייתה שדרוג מודל בולצמן על ידי איינשטיין באמצעות \textbf{מכניקת הקוונטים}: ההנחה שהאטומים הם אוסצילטורים עצמאיים בתדירות אחידה $\omega_0$ נשמרת, אך כל אוסצילטור מטופל כאוסצילטור הרמוני \textbf{קוונטי}. ההמילטוניאן הכולל של $N$ אטומים בשלושה כיוונים $\alpha \in \{x,y,z\}$ הוא
+\begin{equation}
+\label{eq:H_einstein}
+H = \sum_{j=1}^{N} \left(\frac{\vec{p}_j^{\,2}}{2m} + \frac{m\omega_0^2}{2}\,\vec{q}_j^{\,2}\right) = \sum_{j=1}^{N} \sum_{\alpha=x,y,z} \hbar\omega_0 \left(a_{j\alpha}^\dagger a_{j\alpha} + \frac{1}{2}\right),
+\end{equation}
+כאשר ספקטרום האנרגיות של כל דרגת חופש יחידה הוא בדיד, $\varepsilon_n = \hbar\omega_0 \bigl(n + \tfrac{1}{2}\bigr)$ ($n=0,1,2,\dots$). פונקציית החלוקה של אוסצילטור קוונטי יחיד היא טור הנדסי מתכנס:
+\begin{equation}
+\label{eq:Z_einstein}
+Z_1 = \sum_{n=0}^{\infty} e^{-\beta \varepsilon_n} = \frac{e^{-\beta\hbar\omega_0/2}}{1 - e^{-\beta\hbar\omega_0}} = \frac{1}{2\sinh\!\left(\frac{\beta\hbar\omega_0}{2}\right)}.
+\end{equation}
+
+מפונקציית החלוקה מתקבלת האנרגיה הפנימית הממוצעת של אוסצילטור יחיד, וממנה (על ידי הכפלה ב-$3N$ אוסצילטורים וגזירה לפי הטמפרטורה) קיבול החום של מודל איינשטיין. להלן סיכום התוצאות המרכזיות:
+
+\begin{defbox}[breakable=false]{מודל איינשטיין לקיבול החום של מוצק}
+עבור מוצק של $N$ אטומים המתוארים כ-$3N$ אוסצילטורים הרמוניים קוונטיים בלתי תלויים בתדירות $\omega_0$ (וטמפרטורת איינשטיין $\Theta_E \equiv \hbar\omega_0/k_B$):
+\begin{align}
+\label{eq:U_einstein}
+U &= 3N\!\left(-\frac{1}{Z_1}\frac{\partial Z_1}{\partial\beta}\right) = 3N\,\frac{\hbar\omega_0}{2}\coth\!\left(\frac{\beta\hbar\omega_0}{2}\right) = 3N\,\hbar\omega_0\!\left(n_{\mathrm{BE}}(\beta\hbar\omega_0) + \frac{1}{2}\right), \\
+\label{eq:CV_einstein}
+C_V &= \frac{\partial U}{\partial T} = 3 N k_B \,\frac{(\beta\hbar\omega_0 / 2)^2}{\sinh^2(\beta\hbar\omega_0 / 2)},
+\end{align}
+כאשר $n_{\mathrm{BE}}(x) \equiv (e^x - 1)^{-1}$ היא התפלגות בוז--איינשטיין לאיכלוס הפונונים התרמיים.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{גזירת $C_V$ והתנהגות אסימפטוטית בשני הגבולות}
+נחשב את $U_1$ ואת $C_{V,1}$ באמצעות כלל השרשרת $\frac{\partial}{\partial T} = -k_B \beta^2 \frac{\partial}{\partial\beta}$:
+\begin{align*}
+U_1 &= -\frac{\partial}{\partial\beta}\ln\!\left[\frac{1}{2\sinh(\beta\hbar\omega_0/2)}\right] = \frac{\partial}{\partial\beta}\ln\sinh\!\left(\frac{\beta\hbar\omega_0}{2}\right) = \frac{\hbar\omega_0}{2}\coth\!\left(\frac{\beta\hbar\omega_0}{2}\right), \\
+C_{V,1} &= -k_B \beta^2 \frac{\partial U_1}{\partial\beta} = -k_B \beta^2 \cdot \frac{\hbar\omega_0}{2}\left[-\frac{1}{\sinh^2(\beta\hbar\omega_0/2)}\cdot\frac{\hbar\omega_0}{2}\right] = k_B\,\frac{(\beta\hbar\omega_0/2)^2}{\sinh^2(\beta\hbar\omega_0/2)}.
+\end{align*}
+נסמן $x \equiv \beta\hbar\omega_0 = \Theta_E/T$ ונבחן את שני הגבולות הקיצוניים:
+\begin{itemize}
+  \item \textbf{גבול טמפרטורות גבוהות ($T \gg \Theta_E$, כלומר $x \ll 1$):} $\sinh(x/2) \approx x/2$, ולכן $C_V \to 3 N k_B = 3R$ — שחזור מדויק של חוק דולונג--פטי (רוויה מלאה של דרגות החופש).
+  \item \textbf{גבול טמפרטורות נמוכות ($T \ll \Theta_E$, כלומר $x \gg 1$):} $\sinh(x/2) \approx \frac{1}{2}e^{x/2}$, ולכן
+  \[
+  C_V(T) \approx 3 N k_B \, x^2 e^{-x} = 3 N k_B \left(\frac{\hbar\omega_0}{k_B T}\right)^{\!2} e^{-\hbar\omega_0/(k_B T)} \xrightarrow{T\to 0} 0.
+  \]
+\end{itemize}
+\end{aibox}
+
+מודל איינשטיין פותר באלגנטיות את תעלומת היהלום: תדירות התנודה של אטום בסריג היא מסדר גודל של $\omega_0 \sim \sqrt{K_{\mathrm{spring}}/m}$. ביהלום, הקשרים הקוולנטיים קשיחים ביותר ($K_{\mathrm{spring}}$ גדול מאוד) ואילו אטומי הפחמן קלים ($m$ קטן), ולכן תדירות התנודה $\omega_0$ וטמפרטורת איינשטיין $\Theta_E = \hbar\omega_0/k_B$ גבוהות במיוחד. כתוצאה מכך, טמפרטורת החדר ($T \approx 300\;\mathrm{K}$) נמצאת עדיין עמוק מתחת ל-$\Theta_E$ ביהלום (דרגות החופש התנודתיות "קפואות" בחלקן), בעוד שבמתכות כבדות ורכות יותר כגון נחושת, כסף וזהב, $\Theta_E$ נמוכה מטמפרטורת החדר והן כבר נמצאות באזור הרוויה של דולונג--פטי.
+
+עם זאת, מדידות מדויקות בטמפרטורות נמוכות חשפו ליקוי מהותי במודל איינשטיין: משוואה~\eqref{eq:CV_einstein} חוזה דעיכה \textbf{אקספוננציאלית} לאפס ($\propto \beta^2 e^{-\beta\hbar\omega_0}$), כיוון שלעירור כל אוסצילטור נדרש פער אנרגיה סופי $\hbar\omega_0$. בניסוי, לעומת זאת, קיבול החום של מבודדים דועך לאפס באופן \textbf{אלגברי} חלש בהרבה — פרופורציונלית ל-$T^3$.
+
+\subsection[מודל דבאי: פונונים וחוק החזקה השלישית]{מודל דבאי: תנודות גבישיות קולקטיביות (פונונים) וחוק $T^3$\tsone{01:43:55}}
+
+פטר דבאי (\textenglish{Peter Debye}) זיהה את ההנחה הלא-ריאליסטית שבשורש מודלי בולצמן ואיינשטיין: האטומים אינם יושבים בבורות פוטנציאל חיצוניים ועצמאיים, אלא מוחזקים במקומם באמצעות כוחות אלסטיים המחברים אותם זה לזה (איור~\ref{fig:boltzmann_vs_debye}, סעיף \textenglish{(b)}). במערכת של מסות המצומדות בקפיצים, האופנים העצמיים של התנודה אינם תנודות מקומיות של אטום בודד אלא \textbf{גלים קולקטיביים} — \textbf{פונונים} — המתאפיינים בווקטור גל $\vec{k}$ ובקיטוב $\alpha \in \{1,2,3\}$ (שני קיטובים רוחביים ואחד אורכי בתלת-ממד).
+
+המילטוניאן דבאי מתאר אוסף של אופנים הרמוניים מצומדים (גלים) במרחב התנע:
+\begin{equation}
+\label{eq:H_debye}
+H = \sum_{\vec{k},\,\alpha} \hbar\omega_{\vec{k}} \left(a_{\vec{k}\alpha}^\dagger a_{\vec{k}\alpha} + \frac{1}{2}\right),
+\end{equation}
+תחת שתי הנחות פשוטות אך פורצות דרך:
+\begin{enumerate}
+  \item \textbf{יחס דיספרסיה ליניארי (אקוסטי):} $\omega_{\vec{k}} = v k$, כאשר $v$ היא מהירות הקול האופיינית בחומר ו-$k = |\vec{k}|$. כיוון שאורך הגל יכול להיות גדול כרצוננו ($k \to 0$), קיימים עירורים באנרגיות נמוכות כרצוננו ($\hbar\omega_k \to 0$) ללא פער אנרגיה!
+  \item \textbf{קיטוע אולטרה-סגול ($0 < k < k_D$):} הגל הקצר ביותר שסריג בדיד בעל קבוע סריג $a$ מסוגל לתאר הוא מסדר גודל של המרחק הבין-אטומי $a$ (אין משמעות לתנודות אטומיות בקנה מידה הקטן מהמרחק בין שני אטומים שכנים). לכן קיים מספר גל מרבי, \textbf{מספר גל דבאי},
+  \begin{equation}
+  \label{eq:k_debye}
+  k_D \sim \frac{2\pi}{a}, \qquad \Theta_D \equiv \frac{\hbar\omega_D}{k_B} = \frac{\hbar v k_D}{k_B},
+  \end{equation}
+  כאשר \textbf{טמפרטורת דבאי} $\Theta_D$ קובעת את רוחב הפס הפונוני ומפרידה בין המשטר הקוונטי ($T \ll \Theta_D$, שבו רק חלק מן הפונונים מאוכלסים תרמית) לבין משטר הרוויה הקלאסי ($T \gg \Theta_D$, שבו כלל $3N$ האופנים מאוכלסים ומתקבל $C_V \to 3Nk_B$).
+\end{enumerate}
+
+מאחר שאופני הגל ארוכי-הגל זמינים לעירור גם בטמפרטורות נמוכות מאוד, קיבול החום בגבול $T \ll \Theta_D$ נשלט על ידי פונונים בתחום $k \lesssim k_B T/(\hbar v)$ ומציית ל\textbf{חוק $T^3$ של דבאי}:
+\begin{equation}
+\label{eq:CV_debye_lowT}
+C_V(T) = \frac{2\pi^2 V k_B^4}{5(\hbar v)^3}\,T^3 = \frac{12\pi^4}{5}\,N k_B \left(\frac{T}{\Theta_D}\right)^{\!3} \qquad (T \ll \Theta_D).
+\end{equation}
+
+\begin{aibox}[breakable=false]{גזירה מלאה של חוק $T^3$ במודל דבאי התלת-ממדי}
+מספר המצבים הכולל בענף קיטוב אחד חייב להשתוות למספר האטומים $N$, מה שקובע במדויק את $k_D$ בכדור דבאי:
+\[
+N = V \int_{k \leq k_D} \frac{d^3k}{(2\pi)^3} = \frac{V k_D^3}{6\pi^2} \implies k_D = \left(6\pi^2 \frac{N}{V}\right)^{\!1/3} \sim \frac{2\pi}{a}.
+\]
+החלק התלוי בטמפרטורה של האנרגיה הפנימית עבור שלושת הקיטובים האקוסטיים ($\omega_k = vk$) הוא
+\[
+U_{\mathrm{th}}(T) = 3 V \int_{0}^{k_D} \frac{4\pi k^2\,dk}{(2\pi)^3}\,\frac{\hbar v k}{e^{\beta\hbar v k}-1} = \frac{3 V}{2\pi^2}\,\frac{(k_B T)^4}{(\hbar v)^3} \int_{0}^{\Theta_D/T} \frac{x^3\,dx}{e^x - 1},
+\]
+לאחר הצבת $x = \beta\hbar v k$. בגבול $T \ll \Theta_D$ ניתן להחליף את הגבול העליון ב-$\infty$ ולהשתמש בערך המדויק $\int_0^\infty \frac{x^3\,dx}{e^x-1} = \frac{\pi^4}{15}$:
+\[
+U_{\mathrm{th}}(T) \approx \frac{3 V}{2\pi^2}\cdot\frac{\pi^4}{15}\cdot\frac{(k_B T)^4}{(\hbar v)^3} = \frac{\pi^2 V k_B^4}{10(\hbar v)^3}\,T^4 \implies C_V(T) = \frac{\partial U_{\mathrm{th}}}{\partial T} = \frac{2\pi^2 V k_B^4}{5(\hbar v)^3}\,T^3.
+\]
+הצבת $V = 6\pi^2 N / k_D^3$ ו-$\Theta_D = \hbar v k_D / k_B$ נותנת מיד את הצורה חסרת הממד $C_V = \frac{12\pi^4}{5}Nk_B(T/\Theta_D)^3$.
+\end{aibox}
+
+איור~\ref{fig:heat_capacity_models} משווה כמותית בין שלושת המודלים: בסעיף~\textenglish{(a)} ניכרת ההתכנסות המשותפת של איינשטיין ודבאי אל חוק דולונג--פטי בטמפרטורות גבוהות ומיקומו של היהלום בטמפרטורת החדר ($T/\Theta_D \approx 0.165$), ובסעיף~\textenglish{(b)} בולט הפער הדרמטי בטמפרטורות נמוכות בין העלייה האלגברית $T^3$ של דבאי לבין ההקפאה האקספוננציאלית השטוחה של איינשטיין. אף שמודל דבאי מניח ספקטרום ליניארי איזוטרופי — ולכן מהווה קירוב גס יחסית (מדויק מעט יותר בגבישים קוביים מטעמי סימטריה, אך סוטה מן הפיזור האמיתי של פונונים גם בהם) — הוא תופס נאמנה את התנהגות ה-$T^3$ האוניברסלית במבודדים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.95\textwidth]{figures/fig_heat_capacity_models.pdf}
+\end{english}
+\caption{\textbf{השוואה כמותית בין מודלי קיבול החום של מוצקים:} (a)~קיבול החום המנורמל $C_V/(3Nk_B)$ כפונקציה של $T/\Theta$ עבור דולונג--פטי (קו אפור מרוסק), מודל דבאי (כחול) ומודל איינשטיין (אדום מנוקד-מקווקו); הנקודה הכתומה מציינת את ערך היהלום בטמפרטורת החדר ($C_V/(3R) \approx 0.25$). (b)~תקריב לגבול הטמפרטורות הנמוכות, הממחיש את העלייה האלגברית $\propto (T/\Theta_D)^3$ במודל דבאי (כחול, והגבול האסימפטוטי בכתום מנוקד) לעומת ההקפאה האקספוננציאלית $\propto e^{-\Theta_E/T}$ במודל איינשטיין (אדום).}
+\label{fig:heat_capacity_models}
+\end{figure}
+
+טבלה~\ref{tab:heat_capacity_comparison} מסכמת את ההתפתחות המושגית בין שלושת מודלי קיבול החום של תנודות הגביש. חשוב להדגיש כי תיאור זה מתעלם לחלוטין מ\textbf{דרגות החופש האלקטרוניות}: במתכות מופיעה בטמפרטורות נמוכות תרומה אלקטרונית ליניארית בטמפרטורה ($C_{V,\mathrm{el}} \propto T$) הגוברת על $T^3$ הפונוני, ומודל פונונים לבדו אינו יכול כלל להסביר את ההולכה החשמלית של מתכות — נושא הפרקים הבאים.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{3.15cm} C{3.45cm} C{2.1cm} R{3.05cm} R{2.25cm}}
+\toprule
+\textbf{מגבלה מרכזית} & \textbf{גבול $T \ll \Theta$} & \textbf{גבול $T \gg \Theta$} & \textbf{תמונה מיקרוסקופית} & \textbf{מודל} \\
+\midrule
+כושל ביהלום וב-$T$ נמוכות & $3Nk_B$ (קבוע) & $3Nk_B$ & $3N$ אוסצילטורים קלאסיים בלתי תלויים & \textbf{בולצמן} \newline (דולונג--פטי) \\
+דעיכה אקספוננציאלית מהירה מדי ב-$T\to 0$ & $3Nk_B(\Theta_E/T)^2 e^{-\Theta_E/T}$ & $3Nk_B$ & $3N$ אוסצילטורים קוונטיים בלתי תלויים ($\omega_0$) & \textbf{איינשטיין} \newline \textenglish{(1907)} \\
+מתעלם מאלקטרונים וממבנה פסים פונוני מדויק & $\frac{12\pi^4}{5}Nk_B(T/\Theta_D)^3$ & $3Nk_B$ & גלים קולקטיביים (פונונים) $\omega_k = vk$, $k<k_D$ & \textbf{דבאי} \newline \textenglish{(1912)} \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{השוואת מודלי קיבול החום הפונוני במוצקים:} המעבר מאוסצילטורים קלאסיים לקוונטיים ולאחר מכן לאופנים קולקטיביים חסרי פער אנרגיה.}
+\label{tab:heat_capacity_comparison}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 3: DRUDE MODEL OF ELECTRICAL CONDUCTION
+% ==============================================================================
+\clearpage
+
+\section{מודל דרודה להולכה חשמלית במתכות}
+
+בעוד שהפרק הקודם עסק בדרגות החופש המבניות של הגביש (פונונים), כעת עוברים לדרגות החופש \textbf{האלקטרוניות} החופשיות לנוע בתוך מתכת. בשנת 1900 — שלוש שנים בלבד לאחר גילוי האלקטרון ולפני היוולדה של מכניקת הקוונטים — הציע פאול דרודה (\textenglish{Paul Drude}) מודל קינטי קלאסי בהשראת התורה הקינטית של הגזים של בולצמן. אף על פי שהנחות המיקרוסקופיות של דרודה היו גסות ואף שגויות בחלקן, הביטויים שהפיק להולכה החשמלית ולתגובה הדינמית נותרו אבן יסוד בפיזיקת המצב המוצק עד היום.
+
+\subsection[הנחות מודל דרודה ומשמעותן הפיזיקלית]{הנחות מודל דרודה ומשמעותן הפיזיקלית\tstwo{00:04:22}}
+
+מודל דרודה מתייחס לאלקטרוני הערכיות במתכת כאל \textbf{גז חלקיקים קלאסי} המצוי בתוך גוש החומר ונע באופן בליסטי בין אירועי פיזור (איור~\ref{fig:drude_scattering}). המודל מושתת על שלוש הנחות יסוד:
+
+\begin{defbox}[breakable=false]{שלוש הנחות היסוד של מודל דרודה}
+\begin{enumerate}
+  \item \textbf{קצב פיזור קבוע:} בכל פרק זמן אינפיניטסימלי $dt$, ההסתברות של אלקטרון לעבור אירוע פיזור היא
+  \begin{equation}
+  \label{eq:drude_prob}
+  dP = \frac{dt}{\tau},
+  \end{equation}
+  כאשר $\tau$ הוא \textbf{זמן הפיזור האופייני} (\textenglish{scattering time} / \textenglish{mean free time}) של גז האלקטרונים.
+  \item \textbf{איפוס התנע בפיזור:} ברגע הפיזור מאבד האלקטרון את כל זיכרון תנעו המכוון, כך שמיד לאחר ההתנגשות מתקיים $\vec{p} = 0$ (כלומר תוחלת התנע מיד לאחר הפיזור מתאפסת).
+  \item \textbf{תאוצה ניוטונית בין פיזורים:} בין אירוע פיזור אחד למשנהו נע האלקטרון בחופשיות ומאיץ בהתאם לחוקי ניוטון תחת הכוחות החיצוניים (ובעיקר כוח לורנץ האלקטרומגנטי).
+\end{enumerate}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.98]
+  % 3D metallic block
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.4,0);
+  \coordinate (C) at (3.4,2.1);
+  \coordinate (D) at (0,2.1);
+  \coordinate (E) at (0.85,2.75);
+  \coordinate (F) at (4.25,2.75);
+  \coordinate (G) at (4.25,0.65);
+
+  \fill[navybg] (A) rectangle (C);
+  \fill[navybg!65!white] (D) -- (E) -- (F) -- (C) -- cycle;
+  \fill[navybg!80!slate!20] (B) -- (G) -- (F) -- (C) -- cycle;
+
+  \draw[navy, thick] (A) rectangle (C);
+  \draw[navy, thick] (D) -- (E) -- (F) -- (C);
+  \draw[navy, thick] (B) -- (G) -- (F);
+
+  % Current arrow entering left face
+  \draw[burgundy, very thick, -{Stealth[length=6pt]}] (-1.15, 1.05) -- (-0.10, 1.05)
+    node[midway, above=2pt, font=\small\bfseries, text=burgundy] {$I$};
+
+  % Impurities / defects (crosses)
+  \foreach \x/\y in {0.85/1.45, 1.55/0.62, 2.15/1.62, 2.75/0.82, 1.15/0.38, 2.88/1.75} {
+    \draw[slate, thick] (\x-0.07,\y-0.07) -- (\x+0.07,\y+0.07);
+    \draw[slate, thick] (\x-0.07,\y+0.07) -- (\x+0.07,\y-0.07);
+  }
+
+  % Ballistic zigzag trajectory
+  \draw[ochre, very thick, -{Stealth[length=4.5pt]}] (0.25, 1.05) -- (0.85, 1.45);
+  \draw[ochre, very thick, -{Stealth[length=4.5pt]}] (0.85, 1.45) -- (1.55, 0.62);
+  \draw[ochre, very thick, -{Stealth[length=4.5pt]}] (1.55, 0.62) -- (2.15, 1.62);
+  \draw[ochre, very thick, -{Stealth[length=4.5pt]}] (2.15, 1.62) -- (2.75, 0.82);
+  \draw[ochre, very thick, -{Stealth[length=4.5pt]}] (2.75, 0.82) -- (3.25, 1.12);
+
+  % Mean free path annotation
+  \node[font=\small\bfseries, text=ochre, lblbg=ochre] at (1.88, 1.08) {$\ell = v\tau$};
+
+  % Explanatory callouts on right
+  \node[font=\footnotesize, text=navy, align=right, anchor=west] at (4.75, 2.05)
+    {\texthebrew{תנועה בליסטית בין פגמים}\\\texthebrew{בזמן אופייני $\tau$ ומהלך חופשי $\ell$}};
+  \node[font=\footnotesize, text=slate, align=right, anchor=west] at (4.75, 0.85)
+    {\texthebrew{פגמים בגביש ($\times$): מקור הפיזור}\\\texthebrew{בגביש מושלם אין פיזור כלל}};
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{תמונת הפיזור הבליסטי במודל דרודה:} אלקטרונים נעים באופן חופשי בין אירועי פיזור (פגמים המסומנים ב-$\times$), המאופיינים בזמן פיזור ממוצע $\tau$ ובמהלך חופשי ממוצע $\ell = v\tau$.}
+\label{fig:drude_scattering}
+\end{figure}
+
+מזמן הפיזור $\tau$ נגזר גם סקאלת אורך אופיינית — \textbf{המהלך החופשי הממוצע} (\textenglish{mean free path}):
+\begin{equation}
+\label{eq:mean_free_path}
+\ell = v \tau,
+\end{equation}
+כאשר $v$ היא המהירות הבליסטית האופיינית של האלקטרונים (שורש השונות של התפלגות המהירויות — גודל הגדול בסדרי גודל מ\textbf{מהירות הסחף} הממוצעת בכיוון הזרם). יש להבחין בבירור בין תפיסתו ההיסטורית של דרודה לבין ההבנה הקוונטית המודרנית של מנגנון הפיזור:
+\begin{itemize}
+  \item \textbf{ממה מתפזר האלקטרון?} דרודה שיער כי האלקטרונים מתנגשים בכל אטום ואטום בסריג, כך ש-$\ell \sim a$. תמונה זו התבררה כ\textbf{שגויה}: אלקטרונים בגביש הם גלים קוונטיים (גלי בלוך), וחבילת גלים הנעה בגביש \textbf{מושלם} מתפשטת ללא כל פיזור. פיזורים נוצרים אך ורק עקב \textbf{הפרעות למחזוריות} — פגמים, זיהומים, גבולות גרעין בחומר רב-גבישי (\textenglish{polycrystalline}), או תנודות תרמיות של האטומים (פונונים). בטמפרטורות קריאוגניות (כגון $300\;\mathrm{mK}$), שבהן הפונונים קפואים ואינטראקציות מונחתות עקב עקרון פאולי, רוב הפיזורים הם \textbf{פיזורים אלסטיים} מפגמים סטטיים: האלקטרון משמר את גודל תנעו (אנרגיה) ומשנה את כיוונו בלבד.
+  \item \textbf{תוקף הנחת $\vec{p} = 0$:} בפיזור אלסטי אלקטרון אינו נעצר במציאות; ואולם, מאחר שכיוונו לאחר הפיזור אקראי ואינו תלוי בכיוונו הקודם, הממוצע האנסמבלי של התנע המכוון אכן מתאפס — והשפעת הפרטים המיקרוסקופיים נספגת כולה בערך האפקטיבי של $\tau$.
+\end{itemize}
+
+\begin{aibox}[breakable=false]{התפלגות פואסון להישרדות בין פיזורים וגבול $dt \to 0$}
+הנחה~\eqref{eq:drude_prob} מנוסחת אך ורק עבור אלמנט זמן אינפיניטסימלי $dt \ll \tau$ (ולא עבור זמנים סופיים, שבהם $t/\tau$ עלול לעלות על $1$). אם נסמן ב-$S(t)$ את ההסתברות שאלקטרון \emph{לא} עבר פיזור עד הזמן $t$, אזי ההסתברות לשרוד גם את הפרק $dt$ הבא היא
+\[
+S(t+dt) = S(t)\left(1 - \frac{dt}{\tau}\right) \implies \frac{dS}{dt} = -\frac{S}{\tau} \implies S(t) = e^{-t/\tau}.
+\]
+מכאן שצפיפות ההסתברות שהפיזור יתרחש בזמן $t$ היא $\frac{1}{\tau}e^{-t/\tau}$, ותוחלת הזמן בין פיזורים היא בדיוק $\langle t \rangle = \int_0^\infty t\,\frac{1}{\tau}e^{-t/\tau}\,dt = \tau$. בנוסף, גם אם נביא בחשבון שאלקטרון שהתפזר במהלך $[t, t+dt]$ הספיק להאיץ בממוצע פרק זמן $dt/2$ לאחר הפיזור, תרומתו לתנע הממוצע תהיה $\frac{dt}{\tau}\cdot\left(\frac{1}{2}\vec{F}\,dt\right) = O\bigl((dt)^2\bigr)$, והיא מתאפסת בדיוק בגבול $dt \to 0$.
+\end{aibox}
+
+\subsection[משוואת התנועה של דרודה ומוליכות הזרם הישר]{משוואת התנועה של דרודה ומוליכות הזרם הישר\tstwo{00:21:17}}
+
+כדי לתרגם את שלוש ההנחות למשוואה דיפרנציאלית עבור התנע הממוצע $\vec{p}(t)$ של אלקטרון, נחשב את התנע בזמן $t + dt$ כממוצע משוקלל של שני המאורעות האפשריים: בהסתברות $1 - dt/\tau$ לא אירע פיזור והתנע גדל ל-$\vec{p}(t) + \vec{F}\,dt$, ובהסתברות $dt/\tau$ אירע פיזור והתנע התאפס:
+\begin{equation}
+\label{eq:drude_dt}
+\vec{p}(t + dt) = \left(1 - \frac{dt}{\tau}\right)\bigl(\vec{p}(t) + \vec{F}\,dt\bigr) + \frac{dt}{\tau}\cdot 0 = \vec{p}(t) + \vec{F}\,dt - \frac{\vec{p}(t)}{\tau}\,dt + O\bigl((dt)^2\bigr).
+\end{equation}
+העברת $\vec{p}(t)$ אגף, חלוקה ב-$dt$ ולקיחת הגבול $dt \to 0$ מניבות את \textbf{משוואת התנועה של דרודה}, בצירוף כוח לורנץ האלקטרומגנטי:
+\begin{equation}
+\label{eq:drude_eom}
+\frac{d\vec{p}}{dt} = \vec{F} - \frac{\vec{p}}{\tau}, \qquad \vec{F} = -e\bigl(\vec{E} + \vec{v}\times\vec{B}\bigr).
+\end{equation}
+איבר הפיזור $-\vec{p}/\tau$ מתפקד כ\textbf{כוח חיכוך צמיגי} הפרופורציונלי למהירות — בדומה לתנועת צנחן באוויר, המאיץ עד שהוא מגיע ל\textbf{מהירות טרמינלית} קבועה שבה הכוח החיצוני מאזן את הגרר.
+
+נבחן תחילה את המקרה הפשוט ביותר: שדה חשמלי קבוע $\vec{E} \neq 0$ ושדה מגנטי מתאפס $\vec{B} = 0$, ב\textbf{מצב עמיד} ($\frac{d\vec{p}}{dt} = 0$). ממשוואה~\eqref{eq:drude_eom} מתקבל התנע העמיד
+\begin{equation}
+\label{eq:drude_p_steady}
+\vec{p} = -e\tau\vec{E}.
+\end{equation}
+צפיפות הזרם החשמלי $\vec{j}$ (הקשורה לזרם הכולל דרך שטח חתך $S$ ביחס $I = \int d\vec{S}\cdot\vec{j}$) נתונה עבור אלקטרונים בעלי מטען $-e$ וצפיפות מספרית $n$ על ידי
+\begin{equation}
+\label{eq:current_density}
+\vec{j} = -e n \vec{v}, \qquad \vec{p} = m\vec{v}.
+\end{equation}
+הצבת $\vec{v} = \vec{p}/m = -\frac{e\tau}{m}\vec{E}$ בתוך $\vec{j} = -en\vec{v}$ מניבה את \textbf{חוק אוהם המיקרוסקופי} ואת \textbf{מוליכות דרודה} $\sigma_D$:
+
+\begin{defbox}[breakable=false]{מוליכות דרודה בזרם ישר (\textenglish{DC})}
+\begin{equation}
+\label{eq:drude_sigma}
+\vec{j} = \sigma_D \vec{E}, \qquad \sigma_D = \frac{e^2 n \tau}{m}.
+\end{equation}
+\end{defbox}
+
+תוצאה מרכזית זו קושרת גודל מקרוסקופי מדיד ($\sigma_D$) לפרמטרים מיקרוסקופיים של החומר ($n$, $\tau$, $m$). יש להדגיש שתי נקודות פיזיקליות חשובות לגבי המסה $m$ המופיעה במשוואה~\eqref{eq:drude_sigma}:
+\begin{itemize}
+  \item \textbf{משטר לא-יחסותי לחלוטין:} אף במתכות המהירות ביותר (כגון אלומיניום), מהירות האלקטרונים אינה עולה על $\sim 10^7\;\mathrm{m/s}$ — פחות ממאית ממהירות האור — ולכן אפקטים יחסותיים זניחים לחלוטין.
+  \item \textbf{מסה אפקטיבית $m^*$ מול מסת האלקטרון החופשי $m_e$:} דרודה הציב את מסת האלקטרון בריק ($m_e$), אך בגביש אמיתי האינטראקציה עם הפוטנציאל המחזורי ועם אלקטרונים אחרים מבצעת רנורמליזציה של התגובה האינרציאלית ומגדירה \textbf{מסה אפקטיבית} $m^*$ (הניתנת למדידה בלתי תלויה מ-$\tau$, הקשור לאי-סדר ולניקיון הדוגמה). בעוד שבמתכות מעבר ואצילות כגון נחושת וזהב $m^*$ קרובה כדי פקטור $\sim 1\text{--}3$ ל-$m_e$, במוליכים למחצה כגון סיליקון $m^*$ יכולה להיות קטנה כדי מאית $m_e$ (וב-\textenglish{semimetals} אף לשאוף לאפס), ואילו בחומרים בעלי אינטראקציות חזקות (\textenglish{heavy fermions}) היא מגיעה עד פי $10^3\text{--}10^4$ ממסת האלקטרון החופשי.
+\end{itemize}
+
+% ==============================================================================
+% CHAPTER 4: MAGNETOTRANSPORT (HALL EFFECT) AND AC CONDUCTIVITY
+% ==============================================================================
+\clearpage
+
+\section{הולכה בשדה מגנטי (אפקט הול) ומוליכות דינמית}
+
+כוחו של מודל דרודה מתגלה ביתר שאת כאשר מרחיבים אותו מעבר לשדה חשמלי קבוע: הוספת שדה מגנטי $\vec{B} \neq 0$ חושפת מבנה טנזורי ומולידה את \textbf{אפקט הול}, המשמש גם כאבן הבוחן הראשונה שבה המודל הקלאסי קורס כליל; ושמירה על האיבר האינרציאלי $\frac{d\vec{p}}{dt}$ מולידה את \textbf{המוליכות הדינמית} $\sigma(\omega)$ בתדר סופי.
+
+\subsection[טנזור ההתנגדות הסגולית ופונקציית התגובה הכללית]{טנזור ההתנגדות הסגולית ופונקציית התגובה הכללית\tstwo{00:38:10}}
+
+בנוכחות שדה חשמלי קבוע $\vec{E}$ ושדה מגנטי קבוע $\vec{B} \neq 0$, מצב עמיד ($\frac{d\vec{p}}{dt} = 0$) במשוואת דרודה~\eqref{eq:drude_eom} נותן
+\begin{equation}
+\label{eq:drude_B_p}
+\vec{p} = -e\tau\bigl(\vec{E} + \vec{v}\times\vec{B}\bigr).
+\end{equation}
+ממשוואה~\eqref{eq:current_density} נובע $\vec{v} = -\frac{\vec{j}}{en}$ ו-$\vec{p} = -\frac{m\vec{j}}{en}$. נציב קשרים אלה במשוואה~\eqref{eq:drude_B_p}, נחלק ב-$e\tau$ ונכנס את כל האיברים התלויים ב-$\vec{j}$ באגף שמאל:
+\begin{equation}
+\label{eq:drude_B_j_raw}
+-\frac{m}{e^2 n \tau}\,\vec{j} - \frac{1}{en}\,\vec{j}\times\vec{B} = -\vec{E}.
+\end{equation}
+נחליף את סדר המכפלה הווקטורית ($-\vec{j}\times\vec{B} = +\vec{B}\times\vec{j}$) ונכפול את שני האגפים ב-$-1$, תוך זיהוי $\frac{m}{e^2 n\tau} = \frac{1}{\sigma_D}$:
+\begin{equation}
+\label{eq:drude_B_E_vec}
+\vec{E} = \frac{1}{\sigma_D}\,\vec{j} - \frac{1}{en}\,\vec{B}\times\vec{j}.
+\end{equation}
+
+כיוון שכוח לורנץ מסיט את האלקטרונים בניצב לשדה החשמלי, הווקטורים $\vec{E}$ ו-$\vec{j}$ אינם מקבילים עוד, ולכן הקשר הליניארי ביניהם אינו סקלר אלא \textbf{טנזור}. נכתוב את הרכיב ה-$\alpha$ ($\alpha \in \{x,y,z\}$) של המכפלה הווקטורית במוסכמת הסכימה של איינשטיין באמצעות \textbf{טנזור לוי-צ'יוויטה} האנטי-סימטרי $\epsilon_{\gamma\beta\alpha}$:
+\begin{equation}
+\label{eq:levi_civita_cross}
+(\vec{B}\times\vec{j})_\alpha = B_\gamma j_\beta \,\epsilon_{\gamma\beta\alpha}, \qquad
+\epsilon_{\gamma\beta\alpha} = \begin{cases}
++1, & (\gamma,\beta,\alpha)\;\hebmath{פרמוטציה ציקלית של}\;(x,y,z), \\
+-1, & (\gamma,\beta,\alpha)\;\hebmath{פרמוטציה אנטי-ציקלית של}\;(x,y,z), \\
+0, & \hebmath{אם שני אינדקסים שווים}.
+\end{cases}
+\end{equation}
+הצבת~\eqref{eq:levi_civita_cross} במשוואה~\eqref{eq:drude_B_E_vec} נותנת את הצורה הטנזורית המלאה של \textbf{טנזור ההתנגדות הסגולית} $\hat{\rho}$ ו\textbf{טנזור המוליכות} $\hat{\sigma}$:
+
+\begin{defbox}[breakable=false]{טנזור ההתנגדות הסגולית וטנזור המוליכות במודל דרודה}
+\begin{equation}
+\label{eq:rho_tensor}
+E_\alpha = \rho_{\alpha\beta}\, j_\beta, \qquad \sigma_{\alpha\beta} = \bigl(\hat{\rho}^{-1}\bigr)_{\alpha\beta},
+\end{equation}
+כאשר רכיבי טנזור ההתנגדות הסגולית הם
+\begin{equation}
+\label{eq:rho_components}
+\rho_{\alpha\beta} = \frac{1}{\sigma_D}\,\delta_{\alpha\beta} - \frac{B_\gamma}{en}\,\epsilon_{\gamma\beta\alpha}.
+\end{equation}
+\end{defbox}
+
+מנקודת מבט רחבה יותר, טנזור המוליכות הוא מקרה פרטי של \textbf{פונקציית תגובה ליניארית} (או \textbf{פונקציית גרין}): עבור שדות חשמליים כלליים המשתנים במרחב ובזמן בחומר הומוגני, התגובה הגנרית ביותר היא קונבולוציה מרחבית-זמנית
+\begin{equation}
+\label{eq:general_response}
+j_\alpha(\vec{r}, t) = \int d^3r' \int dt' \,\sigma_{\alpha\beta}(\vec{r}-\vec{r}', t-t')\, E_\beta(\vec{r}', t'),
+\end{equation}
+המתנוונת לקשר האלגברי המקומי $j_\alpha = \sigma_{\alpha\beta} E_\beta$ בגבול של שדות אחידים וקבועים בזמן.
+
+\subsection[אפקט הול, גאומטריית גשר הול וקריסת מודל דרודה]{אפקט הול, גאומטריית גשר הול וקריסת מודל דרודה\tstwo{00:50:45}}
+
+נבחר את כיוון השדה המגנטי לאורך ציר $z$, כלומר $\vec{B} = B\hat{z}$ ($\gamma = z$). מהצבה ישירה במשוואה~\eqref{eq:rho_components} (תוך שימוש ב-$\epsilon_{zyx} = -1$ ו-$\epsilon_{zxy} = +1$) מתקבלת המטריצה
+\begin{equation}
+\label{eq:rho_matrix}
+\hat{\rho} = \begin{pmatrix}
+\frac{1}{\sigma_D} & \frac{B}{en} & 0 \\[4pt]
+-\frac{B}{en} & \frac{1}{\sigma_D} & 0 \\[4pt]
+0 & 0 & \frac{1}{\sigma_D}
+\end{pmatrix}.
+\end{equation}
+ממבנה המטריצה~\eqref{eq:rho_matrix} עולות שלוש תובנות מרכזיות:
+\begin{enumerate}
+  \item \textbf{מקדם הול ($R_H$):} הרכיב הלא-אלכסוני (ההתנגדות הסגולית הרוחבית) הוא ליניארי ב-$B$ ומגדיר את \textbf{מקדם הול}:
+  \begin{equation}
+  \label{eq:hall_coeff}
+  \rho_{xy} = \frac{B}{en} \equiv R_H B \implies R_H = \frac{1}{en}.
+  \end{equation}
+  \item \textbf{אי-תלות בזמן הפיזור $\tau$:} בניגוד לרכיבים האלכסוניים $\rho_{xx} = \rho_{yy} = \rho_{zz} = 1/\sigma_D \propto \tau^{-1}$, הרכיבים הלא-אלכסוניים $\pm B/(en)$ \textbf{אינם תלויים כלל ב-$\tau$}. הסיבה הפיזיקלית עמוקה: הכוח המגנטי ניצב תמיד למהירות ולכן אינו מבצע עבודה ואינו גורם לדיסיפציה (איבוד אנרגיה). יתרה מזו, לפי מודל דרודה, $\rho_{xx}$ אינו תלוי כלל בשדה המגנטי (אין מגנטו-התנגדות).
+  \item \textbf{גאומטריית גשר הול (\textenglish{Hall bar}):} בניסוי מעבדתי (איור~\ref{fig:hall_bar}) לוקחים דוגמה מלבנית בעלת אורך $L$ ושטח חתך $A$, מפעילים שדה מגנטי ניצב $\vec{B}\parallel\hat{z}$, מזרימים זרם אורכי $I_x$ (כאשר $I_y = 0$ במעגל פתוח לרוחב), ומודדים את המתח האורכי $V_x$ ואת \textbf{מתח הול הרוחבי} $V_y$. הכפלת $\vec{E} = \hat{\rho}\vec{j}$ באורך $L$ והצבת $\vec{j} = \vec{I}/A$ נותנות את קשר ההתנגדות הטנזורי $\vec{V} = \hat{R}\vec{I}$ עם $\hat{R} = \frac{L}{A}\hat{\rho}$ (ועבור לוח בעובי $t_{\mathrm{th}}$ מתקבלת התנגדות הול $R_{xy} = \frac{V_y}{I_x} \propto \frac{\rho_{xy}}{t_{\mathrm{th}}} = \frac{B}{en\,t_{\mathrm{th}}}$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.85]
+  % Hall bar 3D prism
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.6,0);
+  \coordinate (C) at (4.6,0.55);
+  \coordinate (D) at (0,0.55);
+  \coordinate (E) at (1.1,1.35);
+  \coordinate (F) at (5.7,1.35);
+  \coordinate (G) at (5.7,0.80);
+
+  \fill[navybg] (A) rectangle (C);
+  \fill[navybg!55!white] (D) -- (E) -- (F) -- (C) -- cycle;
+  \fill[navybg!80!slate!25] (B) -- (G) -- (F) -- (C) -- cycle;
+
+  \draw[navy, thick] (A) rectangle (C);
+  \draw[navy, thick] (D) -- (E) -- (F) -- (C);
+  \draw[navy, thick] (B) -- (G) -- (F);
+
+  % Magnetic field B upward
+  \draw[ochre, very thick, -{Stealth[length=6pt]}] (2.85, 0.95) -- (2.85, 2.30)
+    node[right=2pt, font=\small\bfseries, text=ochre] {$\vec{B} \parallel \hat{z}$};
+
+  % Current I_x in and out
+  \draw[burgundy, very thick, -{Stealth[length=5.5pt]}] (-1.05, 0.45) -- (0.35, 0.45)
+    node[pos=0.35, above=2pt, font=\small\bfseries, text=burgundy] {$I_x$};
+  \draw[burgundy, very thick, -{Stealth[length=5.5pt]}] (5.15, 0.95) -- (6.35, 0.95)
+    node[pos=0.65, above=2pt, font=\small\bfseries, text=burgundy] {$I_x$};
+
+  % Length L dimension cleanly above probe
+  \draw[slate, <->] (0.05, 1.88) -- (4.65, 1.88)
+    node[pos=0.32, above=1pt, font=\small, text=slate] {$L$};
+
+  % Cross-section A label
+  \draw[slate, shortarrow] (-0.35, -0.45) -- (0.25, 0.15);
+  \node[font=\small, text=slate] at (-0.52, -0.55) {$A$};
+
+  % Transverse Hall voltage V_y probe (shifted cleanly right)
+  \draw[navy, thick] (2.45, 0.0) -- (2.45, -0.78) -- (3.12, -0.78);
+  \draw[navy, thick] (3.65, 1.35) -- (3.65, 1.62) -- (5.05, 1.62) -- (5.05, -0.78) -- (3.80, -0.78);
+  \draw[navy, thick, fill=white] (3.46, -0.78) circle (0.33);
+  \node[font=\small\bfseries, text=navy] at (3.46, -0.78) {$V_y$};
+
+  % Hall field & charge accumulation cues (clear of probe wires)
+  \node[font=\scriptsize\bfseries, text=burgundy] at (1.30, 0.25) {$- - -$};
+  \node[font=\scriptsize\bfseries, text=navy] at (2.20, 1.15) {$+ + +$};
+  \draw[burgundy, thick, shortarrow] (1.95, 1.04) -- (1.58, 0.50)
+    node[midway, left=1pt, font=\footnotesize, text=burgundy] {$\vec{E}_y$};
+
+  % Axis triad on far right
+  \begin{scope}[xshift=6.85cm, yshift=-0.15cm]
+    \draw[slate, thick, shortarrow] (0,0) -- (0.65,0) node[right, font=\scriptsize] {$x$};
+    \draw[slate, thick, shortarrow] (0,0) -- (0.38,0.34) node[above right=-2pt, font=\scriptsize] {$y$};
+    \draw[slate, thick, shortarrow] (0,0) -- (0,0.68) node[above, font=\scriptsize] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{מדידת אפקט הול בגאומטריית גשר הול (\textenglish{Hall bar}):} הזרמת זרם אורכי $I_x$ בדוגמה בעלת אורך $L$ ושטח חתך $A$ תחת שדה מגנטי ניצב $\vec{B}\parallel\hat{z}$ מסיטה אלקטרונים אל הדופן הקדמית ($-y$), ויוצרת שדה הול רוחבי $\vec{E}_y$ ומתח מדוד $V_y$.}
+\label{fig:hall_bar}
+\end{figure}
+
+\begin{aibox}[breakable=false, top=3pt, bottom=3pt]{היפוך טנזור ההתנגדות $\hat{\sigma} = \hat{\rho}^{-1}$ והערת מוסכמת סימן}
+עבור הבלוק הדו-ממדי במישור $xy$ של משוואה~\eqref{eq:rho_matrix}, נגדיר את \textbf{תדירות הציקלוטרון} $\omega_c \equiv \frac{eB}{m}$, כך ש-$\frac{B}{en} = \frac{\omega_c \tau}{\sigma_D}$. היפוך המטריצה $2\times 2$ מניב את טנזור המוליכות המפורש:
+\[
+\hat{\sigma}_{xy\text{-block}} = \frac{\sigma_D}{1 + (\omega_c \tau)^2}\begin{pmatrix}
+1 & -\omega_c\tau \\
+\omega_c\tau & 1
+\end{pmatrix}, \qquad \sigma_{zz} = \sigma_D.
+\]
+בגבול שדות חלשים ($\omega_c\tau \ll 1$) מתקבל $\sigma_{xx} \approx \sigma_D$; בגבול שדות חזקים ($\omega_c\tau \gg 1$) מתקבל $\sigma_{xx} \approx \sigma_D/(\omega_c\tau)^2 \to 0$ בעוד $\sigma_{yx} \approx en/B$.
+
+\textbf{הערת סימן:} בספרי לימוד מסוימים (כגון אשקרופט ומרמין) מוגדר מקדם הול לפי $R_H^{\mathrm{std}} \equiv E_y/(j_x B) = \rho_{yx}/B = -1/(en)$ (שלילי לאלקטרונים וחיובי לחורים), ואילו במוסכמת הקורס כאן $R_H \equiv \rho_{xy}/B = +1/(en)$ (חיובי לאלקטרונים ושלילי לחורים). שתי ההגדרות שקולות לחלוטין עד כדי סימן גלובלי.
+\end{aibox}
+
+אפקט הול מאפשר בדיקה ניסיונית ישירה של מודל דרודה: ממדידת $R_H$ ניתן לחלץ את צפיפות נושאי המטען האפקטיבית $n_{\mathrm{eff}} = (R_H e)^{-1}$, ולחלקה בצפיפות האטומים הידועה $n_{\mathrm{atom}}$ כדי לקבל את מספר נושאי המטען האפקטיבי לאטום, $(R_H e n_{\mathrm{atom}})^{-1}$. במודל דרודה, גודל זה אמור להשתוות בקירוב למספר אלקטרוני הערכיות $Z$ של האטום. טבלה~\ref{tab:hall_data} משווה בין ערכי המדידה לערכיות האטומית בכמה מתכות:
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{C{3.6cm} C{4.2cm} R{3.4cm}}
+\toprule
+\textbf{מס' אלקטרוני ערכיות ($Z$)} & \textbf{$(R_H e n_{\mathrm{atom}})^{-1} = n_{\mathrm{eff}}/n_{\mathrm{atom}}$} & \textbf{חומר} \\
+\midrule
+$1$ & $0.8$ & ליתיום ($\mathrm{Li}$) \\
+$1$ & $1.2$ & נתרן ($\mathrm{Na}$) \\
+$1$ & $1.1$ & אשלגן ($\mathrm{K}$) \\
+$1\ (?)$ & $1.5$ & נחושת ($\mathrm{Cu}$) \\
+$2$ & $-0.2$ & בריליום ($\mathrm{Be}$) \\
+$2$ & $-0.4$ & מגנזיום ($\mathrm{Mg}$) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{מבחן אפקט הול במתכות:} במתכות אלקליות חד-ערכיות ($\mathrm{Li}, \mathrm{Na}, \mathrm{K}$) ההתאמה למודל דרודה סבירה ($n_{\mathrm{eff}}/n_{\mathrm{atom}} \approx 1$), אך במתכות דו-ערכיות כגון $\mathrm{Be}$ ו-$\mathrm{Mg}$ מתקבל \textbf{סימן שלילי} — קריסה מוחלטת של מודל האלקטרונים החופשיים הקלאסי.}
+\label{tab:hall_data}
+\end{table}
+
+בעוד שבמתכות אלקליות ($\mathrm{Li}, \mathrm{Na}, \mathrm{K}$) המודל מניב ערכים קרובים ל-$1$, התוצאות ב\textbf{בריליום} ($-0.2$) וב\textbf{מגנזיום} ($-0.4$) חושפות \textbf{קריסה טוטאלית של מודל דרודה}: הסימן ההפוך של מקדם הול נראה כאילו נושאי המטען במתכות אלה הם חלקיקים בעלי \textbf{מטען חיובי} (מעין "פוזיטרונים" בגביש). תופעה זו — הנובעת מקיומם של \textbf{חורים} (\textenglish{holes}) הקשורים למבנה הפסים הקוונטי של אלקטרונים בגביש מחזורי — אינה ניתנת להסבר בשום אופן במסגרת מודל קלאסי של חלקיקים חופשיים, ודורשת את תורת בלוך שנפתח בהמשך הקורס.
+
+בפרקטיקה הניסיונית קיימות שתי קונפיגורציות עיקריות למדידת טנזור ההתנגדות $\hat{\rho}$ בדוגמאות שטוחות — \textbf{פס הול} (\textenglish{Hall bar}) ו\textbf{שיטת ואן דר פאו} (\textenglish{Van der Pauw}) — כמסוכם בטבלה~\ref{tab:hall_vs_vdp}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{R{3.9cm} R{4.2cm} C{4.4cm} R{2.4cm}}
+\toprule
+\textbf{חסרונות} & \textbf{יתרונות} & \textbf{נוסחאות המדידה} & \textbf{שיטה} \\
+\midrule
+מצריך ליטוגרפיה מדויקת להגדרת הגאומטריה & מדידה ישירה ורגישה לכיוון; חילוץ מדויק ונקי של $R_{xy}$ & $R_{xx} = \frac{V_{12}}{I_{12}}$, \newline $R_{xy} = \frac{V_{34}}{I_{12}}$ & \textbf{פס הול} \newline (\textenglish{Hall bar}) \\
+אינה רגישה לכיווניות (מניחה איזוטרופיות); מחייבת מגעים נקודתיים & דורשת רק $4$ מגעים נקודתיים על דוגמה בצורה שרירותית (ללא ליטוגרפיה) & $R_A = \frac{V_{43}}{I_{12}},\; R_B = \frac{V_{23}}{I_{14}}$ \newline $e^{-\pi R_A/R_s} + e^{-\pi R_B/R_s} = 1$ & \textbf{ואן דר פאו} \newline (\textenglish{Van der Pauw}) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{השוואת שתי הקונפיגורציות הניסיוניות העיקריות למדידת טנזור ההתנגדות:} פס הול (מדידה כיוונית ישירה של $R_{xx}$ ו-$R_{xy}$) מול שיטת ואן דר פאו לחילוץ התנגדות המשטח $R_s$ ללא צורך בליטוגרפיה.}
+\label{tab:hall_vs_vdp}
+\end{table}
+
+\subsection[תגובה דינמית לשדה מתחלף — מוליכות AC של דרודה]{תגובה דינמית לשדה מתחלף — מוליכות \textenglish{AC} של דרודה\tstwo{01:02:50}}
+
+אם לא מזניחים את האיבר האינרציאלי $\frac{d\vec{p}}{dt}$ במשוואת דרודה~\eqref{eq:drude_eom} (עבור $\vec{B}=0$), ניתן לחשב את תגובת המתכת לשדה חשמלי המשתנה בזמן, $\vec{E}(t)$:
+\begin{equation}
+\label{eq:drude_ac_time}
+\frac{d\vec{p}}{dt} = -e\vec{E}(t) - \frac{\vec{p}}{\tau}.
+\end{equation}
+נעבור למרחב התדירות באמצעות התמרת פורייה לפי המוסכמה $\vec{f}(t) = \int \frac{d\omega}{2\pi}\,e^{-i\omega t}\vec{f}_\omega$, כך ש-$\frac{d}{dt} \to -i\omega$, ונציב $\vec{p}_\omega = -\frac{m}{en}\vec{j}_\omega$:
+\begin{equation}
+\label{eq:drude_ac_fourier}
+-i\omega\!\left(-\frac{m}{en}\,\vec{j}_\omega\right) = -e\vec{E}_\omega - \frac{1}{\tau}\!\left(-\frac{m}{en}\,\vec{j}_\omega\right) \implies \frac{m}{e^2 n\tau}\bigl(1 - i\omega\tau\bigr)\vec{j}_\omega = \vec{E}_\omega.
+\end{equation}
+חילוץ היחס $\vec{j}_\omega = \sigma(\omega)\vec{E}_\omega$ מניב את \textbf{נוסחת המוליכות הדינמית (\textenglish{AC}) של דרודה}:
+\begin{equation}
+\label{eq:drude_sigma_omega}
+\sigma(\omega) = \frac{\sigma_D}{1 - i\omega\tau} = \frac{\sigma_D}{1 + (\omega\tau)^2} + i\,\frac{\sigma_D\,\omega\tau}{1 + (\omega\tau)^2}.
+\end{equation}
+
+נוסחה מפורסמת זו — המשמשת עד היום כמודל הבסיסי לתיאור הספקטרום האופטי של מתכות — מגשרת ברציפות בין שני משטרים פיזיקליים מובחנים, המוצגים בגרף המדויק שבאיור~\ref{fig:drude_ac_conductivity}:
+\begin{itemize}
+  \item \textbf{גבול התדירויות הנמוכות ($\omega \ll 1/\tau$):} השדה משתנה לאט ביחס לזמן בין פיזורים, ולכן האלקטרונים מגיעים בכל רגע למהירות הסחף העמידה ומתקבלת מוליכות ממשית ודיסיפטיבית, $\sigma(\omega) \approx \sigma_D$.
+  \item \textbf{גבול התדירויות הגבוהות ($\omega \gg 1/\tau$):} השדה מתהפך פעמים רבות לפני שהאלקטרון מספיק להתפזר, ולכן איבר הפיזור זניח ו-$\tau$ מצטמצם לחלוטין:
+  $\sigma(\omega) \approx \frac{\sigma_D}{-i\omega\tau} = \frac{i e^2 n}{m\omega}$, כלומר $-i\omega\vec{j}_\omega = \frac{e^2 n}{m}\vec{E}_\omega$ — השקול ישירות לחוק השני של ניוטון ללא חיכוך, $\frac{d\vec{p}}{dt} = -e\vec{E}$.
+  המוליכות היא מדומה טהורה (הפרש פאזה של $90^\circ$ בין הזרם לשדה) ומתארת \textbf{תגובה אינרציאלית} ללא איבוד אנרגיה (הנמדדת בניסוי ממגברי \textenglish{Lock-in} בתדירויות נמוכות ועד גלי מיקרו ואופטיקה בתחום ה-\textenglish{THz}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.84\textwidth]{figures/fig_drude_ac_conductivity.pdf}
+\end{english}
+\caption{\textbf{התגובה הדינמית $\sigma(\omega)/\sigma_D$ במודל דרודה:} החלק הממשי (כחול, דיסיפציה) דועך כלורנציאן סביב $\omega=0$ מהערך $\sigma_D$ לאפס, בעוד החלק המדומה (אדום מנוקד-מקווקו, תגובה אינרציאלית) מגיע לשיא $\frac{1}{2}\sigma_D$ בנקודת המעבר $\omega\tau = 1$ ודועך אסימפטוטית כמו $1/(\omega\tau)$ (קו כתום מנוקד).}
+\label{fig:drude_ac_conductivity}
+\end{figure}
+
+% ==============================================================================
+% CHAPTER 5: THERMAL CONDUCTIVITY, WIEDEMANN-FRANZ & DRUDE'S DOUBLE LUCK
+% ==============================================================================
+\clearpage
+
+\section{הולכה תרמית, חוק וידמן--פרנץ ו"המזל הכפול" של דרודה}
+
+הצלחתו ההיסטורית המרשימה ביותר של מודל דרודה הייתה בהסבר הקשר האמפירי בין הולכת חשמל להולכת חום במתכות — \textbf{חוק וידמן--פרנץ}. ואולם, כפי שנראה בפרק זה, הצלחה זו מסתירה צירוף מקרים יוצא דופן של שתי שגיאות אדירות שמבטלות זו את זו, וחושפת את ההכרח במעבר מן הגז הקלאסי אל \textbf{נוזל פרמי הקוונטי}.
+
+\subsection[גזירת המוליכות התרמית ממשוואת הדיפוזיה]{גזירת המוליכות התרמית ממשוואת הדיפוזיה\tstwo{01:07:20}}
+
+נניח כי כל אלקטרון נושא תכולת חום ממוצעת $\delta Q_e = c T$, כאשר $c$ הוא קיבול החום \textbf{לאלקטרון בודד} (בהנחה מקרבת ש-$c$ אינו תלוי בטמפרטורה). מכאן שצפיפות החום המקומית ליחידת נפח בחומר בעל צפיפות אלקטרונים $n$ היא
+\begin{equation}
+\label{eq:heat_density}
+q(\vec{r}) = c\,T(\vec{r})\,n(\vec{r}).
+\end{equation}
+כאשר מחממים קצה אחד של דוגמה לטמפרטורה $T_h$ ומקררים את הקצה השני לטמפרטורה $T_c$, זורם חום מן הקצה החם אל הקר. מאחר שהאנרגיה התרמית היא גודל שמור המתפשט בתנועה דיפוזיבית, צפיפות \textbf{זרם החום} $\vec{j}_q$ מקיימת את חוק פיק לדיפוזיה עם מקדם דיפוזיה $D$:
+\begin{equation}
+\label{eq:heat_current_full}
+\vec{j}_q = -D\,\nabla q = -D c\bigl(T\,\nabla n + n\,\nabla T\bigr).
+\end{equation}
+בהנחת \textbf{נוזל בלתי דחיס} (צפיפות אחידה בקירוב, $\nabla n \approx 0$), מתקבל חוק פורייה להולכת חום:
+\begin{equation}
+\label{eq:fourier_law}
+\vec{j}_q = -\kappa\,\nabla T, \qquad \kappa = D c n,
+\end{equation}
+כאשר גרדיאנט הטמפרטורה $-\nabla T$ ממלא תפקיד מקביל לשדה החשמלי $\vec{E}$, ו-$\kappa$ הוא \textbf{מקדם המוליכות התרמית}.
+
+מן התורה הקינטית של תנועה דיפוזיבית ב-$d$ ממדים (הילוך אקראי בעל מהירות אופיינית $v$ וזמן בין צעדים $\tau$) ידוע הקשר
+\begin{equation}
+\label{eq:diffusion_coeff}
+D = \frac{v^2 \tau}{d},
+\end{equation}
+כאשר $v^2 \equiv \langle \vec{v}^{\,2}\rangle$ היא שונות המהירות האופיינית. הצבת~\eqref{eq:diffusion_coeff} במשוואה~\eqref{eq:fourier_law} נותנת ביטוי \textbf{גנרי} למוליכות התרמית של גז חלקיקים בעלי זמן פיזור $\tau$:
+\begin{equation}
+\label{eq:kappa_generic}
+\kappa = \frac{v^2 \tau c n}{d}.
+\end{equation}
+עד לנקודה זו המשוואה~\eqref{eq:kappa_generic} מדויקת וכללית (כאשר מודל דרודה נכנס דרכה רק באמצעות ההנחה על קיום זמן פיזור יחיד $\tau$). השלב שבו דרודה הזין את ההנחות הקלאסיות הוא ההערכה של $v^2$ ושל $c$.
+
+\subsection[הצבת הנחות דרודה, מספר לורנץ וחוק וידמן--פרנץ]{הצבת הנחות דרודה, מספר לורנץ וחוק וידמן--פרנץ\tstwo{01:14:00}}
+
+כדי להעריך את $\langle v^2\rangle$ ואת $c$, התייחס דרודה לאלקטרונים כאל \textbf{גז אידיאלי קלאסי} המקיים את התפלגות מקסוול--בולצמן ב-$d$ ממדים:
+\begin{equation}
+\label{eq:drude_classical_v_c}
+\langle v^2 \rangle = \frac{d\,k_B T}{m}, \qquad c = \frac{d}{2}\,k_B.
+\end{equation}
+
+\begin{aibox}[breakable=false]{אימות הערכים הקלאסיים $\langle v^2 \rangle$ ו-$c$ מחוק החלוקה השווה}
+עבור חלקיק חופשי ב-$d$ ממדים, האנרגיה הקינטית היא $E_{\mathrm{kin}} = \frac{1}{2}m\sum_{\alpha=1}^d v_\alpha^2$. מאחר שכל רכיב מהירות תורם איבר ריבועי אחד להמילטוניאן, חוק החלוקה השווה (או ביצוע האינטגרל הגאוסיאני $\langle v_\alpha^2 \rangle = \frac{\int v_\alpha^2 e^{-\beta m v_\alpha^2/2}\,dv_\alpha}{\int e^{-\beta m v_\alpha^2/2}\,dv_\alpha} = \frac{k_B T}{m}$) קובע:
+\[
+\langle E_{\mathrm{kin}} \rangle = \frac{1}{2} m \langle v^2 \rangle = \frac{d}{2}\,k_B T \implies \langle v^2 \rangle = \frac{d\,k_B T}{m}, \qquad c = \frac{\partial \langle E_{\mathrm{kin}}\rangle}{\partial T} = \frac{d}{2}\,k_B.
+\]
+בפרט, בתלת-ממד ($d=3$) מתקבלים הערכים המוכרים $\langle v^2\rangle = \frac{3k_B T}{m}$ ו-$c = \frac{3}{2}k_B$.
+\end{aibox}
+
+הצבת משוואה~\eqref{eq:drude_classical_v_c} בתוך הנוסחה הגנרית~\eqref{eq:kappa_generic} מניבה את \textbf{המוליכות התרמית במודל דרודה}:
+\begin{equation}
+\label{eq:kappa_drude}
+\kappa = \frac{1}{d}\!\left(\frac{d\,k_B T}{m}\right)\tau\!\left(\frac{d}{2}\,k_B\right) n = \frac{d\,k_B^2 T \tau n}{2m}.
+\end{equation}
+התלות הליניארית $\kappa \propto T$ (כאשר $\tau$ קבוע) תואמת את הנמדד במתכות בטמפרטורות נמוכות. מרשים אף יותר הוא \textbf{יחס לורנץ} (\textenglish{Lorenz ratio}) $L \equiv \frac{\kappa}{T\sigma_D}$, שבו כל הפרמטרים התלויים בחומר הספציפי ($n$, $\tau$, $m$) \textbf{מצטמצמים לחלוטין}:
+
+\begin{defbox}[breakable=false]{חוק וידמן--פרנץ ומספר לורנץ במודל דרודה}
+חלוקת $\kappa$ ממשוואה~\eqref{eq:kappa_drude} במכפלה $T\sigma_D = T\frac{e^2 n\tau}{m}$ מניבה קבוע אוניברסלי התלוי בקבועי טבע ובממד $d$ בלבד:
+\begin{equation}
+\label{eq:lorenz_drude}
+L \equiv \frac{\kappa}{T\sigma_D} = \frac{d\,k_B^2}{2 e^2} \equiv L_0 \approx d \times 3.71 \times 10^{-9}\;\frac{\mathrm{W\cdot\Omega}}{\mathrm{K}^2}.
+\end{equation}
+בתלת-ממד ($d=3$) מתקבל $L_0 = \frac{3}{2}\!\left(\frac{k_B}{e}\right)^{\!2} \approx 1.11 \times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$. \textbf{חוק וידמן--פרנץ} (\textenglish{Wiedemann--Franz law}) קובע כי במתכות רבות היחס $\frac{\kappa}{T\sigma}$ הוא קבוע אוניברסלי מסדר גודל של $L_0$.
+\end{defbox}
+
+במבט ראשון, השוואת מספר לורנץ $L$ הנמדד במתכות שונות (טבלה~\ref{tab:wiedemann_franz} ואיור~\ref{fig:wiedemann_franz_fermi}, סעיף \textenglish{(b)}) נראית כהישג מדהים של מודל דרודה: במתכות פשוטות כגון $\mathrm{Li}$, $\mathrm{Na}$, $\mathrm{Cu}$, $\mathrm{Mg}$ ו-$\mathrm{Fe}$ הערך הנמדד קרוב מאוד לקבוע אוניברסלי בסביבות $(2.1\text{--}2.6)\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$, כלומר סטייה של פקטור $\sim 2$ בלבד מתחזית דרודה ($L_0 \approx 1.11\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$). בביסמוט ($\mathrm{Bi}$, שהוא \textenglish{semimetal} בעל תרומה פונונית משמעותית להולכת חום) הערך גבוה יותר ($3.53\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$).
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{C{4.3cm} R{4.4cm}}
+\toprule
+\textbf{מספר לורנץ $L \times 10^8\;[\mathrm{W\cdot\Omega/K^2}]$} & \textbf{חומר / מודל} \\
+\midrule
+$2.22$ & ליתיום ($\mathrm{Li}$) \\
+$2.12$ & נתרן ($\mathrm{Na}$) \\
+$2.20$ & נחושת ($\mathrm{Cu}$) \\
+$2.53$ & מגנזיום ($\mathrm{Mg}$) \\
+$2.60$ & ברזל ($\mathrm{Fe}$) \\
+$3.53$ & ביסמוט ($\mathrm{Bi}$, חריג יחסית) \\
+\midrule
+$1.11$ & \textbf{תחזית דרודה} ($L_0 = \frac{3}{2}k_B^2/e^2$) \\
+$2.44$ & \textbf{תחזית זומרפלד} ($L_S = \frac{\pi^2}{3}k_B^2/e^2$) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{בדיקה ניסיונית של חוק וידמן--פרנץ:} מספר לורנץ הנמדד במתכות שונות (ביחידות $10^{-8}\;\mathrm{W\cdot\Omega/K^2}$) לעומת תחזית דרודה הקלאסית ($1.11$) ותחזית גז פרמי של זומרפלד ($2.44$), המתלכדת בדיוק מרשים עם המדידות במתכות הפשוטות.}
+\label{tab:wiedemann_franz}
+\end{table}
+
+\subsection[המזל הכפול של דרודה: ים פרמי ושבירת החוק במתכות מוזרות]{"המזל הכפול" של דרודה: ים פרמי ושבירת החוק במתכות מוזרות\tstwo{01:23:00}}
+
+מדוע מודל קלאסי לחלוטין כגון מודל דרודה קולע עד כדי פקטור $\sim 2$ לערך הניסיוני של מספר לורנץ? ההסבר הוא אחד הצירופים המקריים המפורסמים בתולדות הפיזיקה — \textbf{שתי שגיאות ענקיות (בסדר גודל של $\sim 100$ כל אחת בטמפרטורת החדר) שביטלו זו את זו במכפלה $v^2 c$}:
+
+\begin{enumerate}
+  \item \textbf{שגיאת המהירות ($v^2$ קטן מדי בפקטור $\sim T/T_F$):} אלקטרונים הם \textbf{פרמיונים} המצייתים ל\textbf{עקרון האיסור של פאולי} — לא ניתן לאכלס יותר מפרמיון אחד (לכל כיוון ספין) באותו מצב קוונטי. לכן, כאשר $k_B T \ll \varepsilon_F$, האלקטרונים ממלאים את יחס הדיספרסיה $\varepsilon(p) = p^2/(2m)$ מהתחתית ומעלה, כמו מים הממלאים דלי, עד ל\textbf{אנרגיית פרמי} $\varepsilon_F$ ותנע פרמי $p_F = \hbar k_F$ (איור~\ref{fig:wiedemann_franz_fermi}, סעיף \textenglish{(a)}). האלקטרונים המשתתפים בהולכה נמצאים בקרבת משטח פרמי ונעים ב\textbf{מהירות פרמי}
+  \begin{equation}
+  \label{eq:fermi_velocity}
+  v_F = \left.\frac{\partial\varepsilon}{\partial p}\right|_{k=k_F} = \frac{\hbar k_F}{m},
+  \end{equation}
+  שהיא \textbf{בלתי תלויה בטמפרטורה} וגדולה בסדרי גודל מהמהירות התרמית $v_{\mathrm{th}} \sim \sqrt{k_B T/m}$ שהניח דרודה (היורדת לאפס ב-$T\to 0$, וכבר מתחת ל-$1\;\mathrm{K}$ קטנה מ-$v_F$ בכשלושה סדרי גודל).
+  \item \textbf{שגיאת קיבול החום ($c$ גדול מדי בפקטור $\sim T_F/T$):} דרודה הניח כי כל אלקטרון בגז חופשי לספוג חום ותורם $c = \frac{3}{2}k_B$. במציאות הקוונטית, רובם המכריע של האלקטרונים בעומק \textbf{ים פרמי} קפוא לחלוטין כי כל המצבים הסמוכים מעליהם תפוסים. רק חלק זעיר של אלקטרונים ב\textbf{חגורה התרמית} ברוחב $\sim k_B T$ סביב $\varepsilon_F$ יכולים להתרגש תרמית ולשאת אנטרופיה. לכן קיבול החום האלקטרוני האמיתי קטן בפקטור $\sim T/T_F$ ועולה \textbf{ליניארית בטמפרטורה}:
+  \begin{equation}
+  \label{eq:c_el_scaling}
+  c_{\mathrm{el}} \sim k_B\,\frac{k_B T}{\varepsilon_F} = k_B\,\frac{T}{T_F} \ll \frac{3}{2}k_B.
+  \end{equation}
+\end{enumerate}
+
+כאשר מציבים את שני הערכים הקוונטיים בנוסחה הגנרית~\eqref{eq:kappa_generic}, מתקיים ביטול דרמטי:
+\begin{equation}
+\label{eq:drude_cancellation}
+v^2 c \;\sim\; \underbrace{v_F^2}_{\propto\, \varepsilon_F/m} \cdot \underbrace{k_B\,\frac{k_B T}{\varepsilon_F}}_{c_{\mathrm{el}}} \;=\; \frac{k_B^2 T}{m},
+\end{equation}
+שהוא בעל \textbf{אותו קנה מידה ואותה תלות ליניארית בטמפרטורה} בדיוק כמו במכפלה הקלאסית של דרודה! יתרה מזו, התלות הליניארית $\kappa \propto T$ שהתקבלה אצל דרודה הייתה נכונה מסיבה הפוכה לחלוטין: במתכת אמיתית לא המהירות היא שגדלה עם הטמפרטורה ($v_F$ קבועה), אלא דווקא קיבול החום האלקטרוני $c_{\mathrm{el}} \propto T$ (והוא גם המקור לתרומה הליניארית לקיבול החום במתכות בטמפרטורות נמוכות). החישוב הקוונטי המדויק במודל זומרפלד (המפותח בהרצאה הבאה) מניב את מספר לורנץ האוניברסלי $L_S = \frac{\pi^2}{3}\!\left(\frac{k_B}{e}\right)^2 \approx 2.44\times 10^{-8}\;\mathrm{W\cdot\Omega/K^2}$ — ערך הגדול מ-$L_0$ בפקטור $\frac{2\pi^2}{9} \approx 2.19$ ומתלכד בדיוק מרשים עם המדידות במתכות הפשוטות (איור~\ref{fig:wiedemann_franz_fermi}, סעיף \textenglish{(b)}).
+
+\begin{figure}[htb!]
+\centering
+\begin{english}
+\includegraphics[width=0.83\textwidth]{figures/fig_wiedemann_franz_fermi.pdf}
+\end{english}
+\caption{\textbf{הסבר "המזל הכפול" של דרודה והתאמת חוק וידמן--פרנץ:} (a)~יחס הדיספרסיה הפרבולי $\varepsilon(p)=p^2/(2m)$ ואיכלוס ים פרמי (כחול בהיר — מצבים קפואים) עד $\varepsilon_F$; רק האלקטרונים בחגורה התרמית ברוחב $\sim k_B T$ (כתום) תורמים לקיבול החום, אך מהירותם נקבעת על ידי השיפוע $v_F$ ב-$p_F$ (חץ אדום). (b)~מספר לורנץ $L\times 10^8\;[\mathrm{W\cdot\Omega/K^2}]$ הנמדד במתכות (כחול; ביסמוט באדום) לעומת תחזית דרודה (כתום מרוסק, $1.11$) ותחזית זומרפלד (אפור מנוקד-מקווקו, $2.44$).}
+\label{fig:wiedemann_franz_fermi}
+\end{figure}
+
+מעבר לערכו ההיסטורי, חוק וידמן--פרנץ הוא כיום \textbf{כלי אבחון מרכזי} בחזית המחקר של פיזיקת החומר המעובה: קיום החוק מהווה חתימה מובהקת לכך שהאלקטרונים במתכת מתנהגים כ\textbf{נוזל פרמי} (\textenglish{Fermi liquid}) של קוואזי-חלקיקים ארוכי חיים הנושאים יחד הן מטען והן חום. לעומת זאת, בחומרים בעלי אינטראקציות חזקות — ובפרט ב\textbf{מתכות המוזרות} (\textenglish{strange metals}) שמהן צומחים \textbf{מוליכי-על בטמפרטורה גבוהה} (שהתגלו בשנות ה-80 עם טמפרטורות מעבר עד $\sim 150\;\mathrm{K}$, לעומת $\lesssim 20\;\mathrm{K}$ במוליכי-על מתכתיים רגילים — מעבר לטמפרטורת האוויר הנוזלי) — תמונת הקוואזי-חלקיקים קורסת ו\textbf{חוק וידמן--פרנץ נשבר}.
+
+\begin{rulebox}[breakable=false, top=4pt, bottom=4pt]{מאזן מודל דרודה: מה עובד ומה מחייב תורה קוונטית}
+\begin{itemize}
+  \item \textbf{הצלחות מתמשכות:} צורת חוק אוהם המיקרוסקופית $\sigma_D = \frac{e^2 n \tau}{m}$ (עם $m^*$ ו-$\tau$ נכונים), המבנה הטנזורי $\hat{\rho}(\vec{B})$, המוליכות הדינמית $\sigma(\omega) = \frac{\sigma_D}{1-i\omega\tau}$, סדר הגודל של יחס לורנץ, והתלות הליניארית $\kappa \propto T$.
+  \item \textbf{כישלונות מובהקים:} אי-יכולת להסביר מקדם הול שלילי (חורים ב-$\mathrm{Be}$ ו-$\mathrm{Mg}$), פער של סדרי גודל בקיבול החום האלקטרוני $c_{\mathrm{el}}$ (הנפתר בים פרמי של זומרפלד), הערכה שגויה של המהלך החופשי הממוצע $\ell \gg a$ (הנפתרת בתורת גלי בלוך), ואי-התייחסות למסה האפקטיבית $m^*$.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

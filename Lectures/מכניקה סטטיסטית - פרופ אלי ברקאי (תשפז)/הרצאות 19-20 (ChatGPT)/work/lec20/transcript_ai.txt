@@ -1,0 +1,535 @@
+[00:00:00]
+[Student]: יש בעיה באפליקציה. הוא מגיע מחר... ההרצאה בעשר בבוקר.
+[Student]: לא, הגשתי את תרגיל ארבע. זה הגיש לי אותו בשש.
+[Student]: למה אני אומר, היום גיליתי... היום יובל אומר לי עלה תרגיל שש בקוואנטי. אמרתי לו לא, אתמול בדקתי באפליקציה של בן, לא עלה. מה מסתבר? אני נכנס כאילו בלמדא, אני רואה שעלה תרגיל שש, אבל אני הגשתי לו. מה הגשתי לו? את תרגיל ארבע. כאילו כשהגשתי...
+[Student]: טוב, אני כותב באנגלית.
+[Student]: כולם יש איש... חורף.
+[Student]: צריך לכתוב ממש קטן ככה...
+
+[00:01:05]
+[Lecturer]: Okay, um, what is the time, huh? Okay, so today we are going to discuss the Bose-Einstein condensation. It's really a beautiful phenomenon where we will see a phase transition. It's a very special phase transition because it's driven by the statistics, by the fact that we are dealing with bosons. It's a very special phase transition because it's not due to interactions—most phase transitions are related to interactions, and in the remaining part of the course we will discuss those types of transitions. However, phase transitions are very exciting in the sense that we have very rich physics. We go from one type of material to another, or in our case we go from one state which has a condensate to another state which does not have a condensate. So you have some macroscopical phenomena driven by statistical physics which has a very strong signature.
+
+[00:02:05]
+[Lecturer]: So the signature is essentially: if you go below some critical temperature—and we want to know what is this critical temperature—if you have a boson gas, all the atoms, which are bosons, will go to some ground state, and a lot of them. So you will have a macroscopic crowding in the ground state. But this doesn't always happen; it sometimes happens, and there is a special temperature above which things are kind of boring and more classical—not really boring, but the gas behaves like an ideal gas with some corrections. While below this temperature it behaves very differently, like a real quantum gas. So we say it's a transition from a real quantum gas to a classical gas by varying the temperature. And when we say classical gas, it's not exactly ideal gas because there are some small corrections, but we can distinguish between these two phases.
+
+[00:03:05]
+[Lecturer]: And the theory of phase transition is very, very well developed today, and it's very exciting because, for example, today on cond-mat there was an announcement that someone solved the model called the Ising model. Did you hear about this model? The Ising model is kind of a prototype model of phase transitions, and Onsager solved it in two dimensions, finding what is the temperature you go from—it's a magnetic system, so you go from an ordered system to a disordered system, ferromagnet to paramagnet. And it was not solved in three dimensions for many, many years, and at least today there was a claim that it was solved.
+
+[00:03:52]
+[Student]: With an external field?
+[Lecturer]: What?
+[Student]: With an external field?
+[Lecturer]: He solved it with and without, but it was not solved not with and without in three dimensions. Onsager solved it in two dimensions, but it was not solved in three dimensions, and it was solved I guess with AI and then this Lean, Lean 4 if you know what it is, checked the proof or something like that. So, yeah, I mean statistical physics now is very interesting. As I mentioned, Claude is... Claude Shannon, and this is the Shannon entropy which is the Gibbs entropy, and so yeah, it's very exciting times for sure.
+
+[00:04:31]
+[Lecturer]: Okay, so the first thing we want to do—this is a reminder of the grand canonical ensemble, which will be our working horse. I'm going to kind of brush through the first part simply because these are standard manipulations with the formula that we had in last [class], and then I hope very quickly I'll get to the point, which is the Bose-Einstein condensation.
+
+[00:05:00]
+[Lecturer]: So what I'm saying now is something very general. I'm not specifically about Bose-Einstein condensation. So we have some quantum systems with some energy levels $E_k$ and some occupancy $n_k$. So I'm thinking about a non-interacting gas and you have energy levels, so eventually this will be particles in a box. And you have $N$ particles, has a temperature, and it will have a volume. And inside this box we have energy levels, so the simplest thing would be particle in a three-dimensional box, like we had before for the fermions. And here we have the bosons eventually, and we have these energy levels, but now they can be anything, and we have this energy level with some quantum number $k$—usually it's more than one quantum number, but never mind—and we have the occupancy, the number of bosons let's say occupying this specific energy state, $n_k$.
+
+[00:06:06]
+[Lecturer]: And this number is of course random, because depending on temperature, what do you expect? More higher levels will be occupied, low temperatures ground states will be occupied. So each level there is a number, and then of course we can also talk about the average of this quantity, which we had already for photons for example and fermions, we know this, and now we want to talk about bosons which are bosons with a mass—I mean they have a finite mass, meaning they are atoms and not photons.
+
+[00:06:37]
+[Lecturer]: So the tool that we are going to use is this grand canonical partition function. This symbol is by the way the Greek letter $\Xi$ (xi) in capital, meaning that we already lost—we have too many symbols. So in the grand canonical ensemble, we are thinking about a small system inside a larger system, and this $N$, which is the number of particles in your system, can actually fluctuate. So $N$ goes from $0$ to $\infty$, so $N$ is a random variable. Like in the canonical ensemble the energy is a random variable, now both $N$ and energy are random variables. So we need to sum over all the options that this number is going to take; in principle it can go from $0$ to $\infty$.
+
+[00:07:32]
+[Lecturer]: By the way, here when I close the box, $N$ is fixed. So I think about a box and I say okay, $N$ is fixed, there are some number of bosons inside. These two descriptions we are kind of jumping between them. So you can think about this as the experimental situation where you have a box, you have a number of particles inside, that's it, you have $N$ particles, let's say Avogadro number of particles. This is the grand canonical ensemble; what we will do later is we will calculate average $\langle N \rangle$, and this average $\langle N \rangle$ will correspond to the $N$ in the closed box. So there is a kind of jumping between these two descriptions that you need to think about.
+
+[00:08:12]
+[Lecturer]: But let's say it fluctuates. Here we have the chemical potential of the bath and we have the temperature of the bath, and the volume is fixed. So this ensemble corresponds to temperature, chemical potential determined by the bath, and the volume determined by how big your system is. So this is given by—this was shown yesterday I mean—by this, maybe written slightly differently:
+$$\Xi = \sum_{N=0}^\infty \lambda^N \sum_{\{n_k\}}^* \exp\left(-\beta \sum_k n_k E_k\right)$$
+Yeah, it was written slightly differently, um, but let me try to explain: $\sum_k n_k E_k$.
+
+[00:09:05]
+[Lecturer]: So, what do I have here? I sum here over the quantum numbers. What is this? This is the energy which depends on $N$. What is this energy? It says $n_k$—how many particles are in this $E_k$. So $n_k \cdot E_k$, let's say the ground state has some number, excited state etc. So this is the total energy of this gas. What did I use here already? I used the fact that actually I'm talking now about a non-interacting system. So I say, here I have 20 particles times $E_k$, that's the energy.
+
+[00:09:40]
+[Lecturer]: So all this lesson—and this is actually pretty amazing—is non-interacting particles, but still we have a phase transition because of the statistics. In general we need to just write the energy which is the energy of all the particles here inside. So this is a small modification compared to what we had before. What is this $\beta$? You know already, I told you many times. $\lambda$, I remind you, is $e^{\beta \mu}$. I think I used this symbol, but I'm going to use this symbol. So $\mu$ is the chemical potential determined by the bath, or as I mentioned already, we will determine later what is $\mu$ as a function let's say of $N, T$ and $V$. So you can think about it as a variable that changes, or you can think about it: we will later determine what it is.
+
+[00:10:37]
+[Lecturer]: So here we have $\lambda$ to the power $N$, and here I have this kind of asterisk. What is this? What does it mean? It means that this sum over $n_k$, I need to have the sum over $n_k$ equal what? Equal $N$: $\sum_k n_k = N$. So if $N = 0$, what are these $n_k$'s? They're all zero, because if there's no particles in the system, then there's no occupancy. If $N = 1$, you can have many, many configurations.
+
+[00:11:20]
+[Lecturer]: So for example, if $N = 0$, then you have all the guys zero: $(0, 0, \dots)$. And if $N = 1$, then you have all kinds of realizations—these are the occupancies, this is the $n$ of the ground state etc., this is $n_k$—then you have $(1, 0, 0, \dots), (0, 1, \dots)$, etc. What will happen if they are fermions? I have to stop here. Why? Because fermions can occupy states only $0$ and $1$.
+
+[00:12:00]
+[Lecturer]: If they're not fermions, for example bosons, I can also have $n = 2$. So $N = 2$, you have $(2, 0, 0, 0)$, that's one possibility—that is the ground state is occupied by two. Then you have $(0, 2, 0, \dots)$, then you have all these options which are two particles in each level, all the others empty. And then you get another headache: you get $(1, 1)$, that's okay, all the rest are zero—that is one in the ground state, one in the excited state; $(1, 0, 1)$, you have many, many options. But you see the sum here is $2, 2, 2$, and then you go on and on and on.
+
+[00:12:40]
+[Lecturer]: So what is the difference between fermions and bosons? It's very simple. Fermions you actually stop here. Where do you stop with bosons? In principle at $\infty$. That's the difference between the statistics of the fermions and the bosons. It would be nice if you found in nature, let's say, some system that could occupy at most five particles in a level, but that is not found in nature. It is found in all kinds of questions that we can give you in homework or things like that, but we know about fermions that is cut down here, or bosons that is cut down at $\infty$, and that's it.
+
+[00:13:23]
+[Lecturer]: Now, if you think about this—and I'm not proving this till the bitter end, but it's just a thought based on this—I can instead, let's say you have some maximum number. So again for fermions the maximum would be $1$. I can rewrite this slightly differently. But before doing that, you see I have this $\lambda^N$. So let us write it here: what is $\lambda^N$? It is $\lambda^{\sum_k n_k}$. This is important. I just use this condition that $N$ is the sum over $n_k$. So this guy is $\sum_k n_k$. And you see here it's $n_k$ multiplied by $E_k$, and here it's just $\sum_k n_k$. So I can unite this together, this thing and this thing, by putting this outside and a little bit rearranging, and then I can rewrite this as:
+$$\Xi = \sum_{n_1=0}^{n_{\max}} \sum_{n_2=0}^{n_{\max}} \cdots \prod_k \left(\lambda e^{-\beta E_k}\right)^{n_k}$$
+
+[00:14:30]
+[Lecturer]: So here these are the levels—I now define the level, so this is level $1$, this is actually the ground state. This is the first excited state. This is the occupancy of this one, etc. $\Pi$ is multiplication, as I think you know: $\lambda e^{-\beta E_k}$ to the power $n_k$. Why? Because if it's $n_k$ to the power, then I have—this is really a multiplication of this $e^{-\beta E_k}$, this is like this one. And this $\lambda$, one of the terms is $\lambda^{n_k}$. And then I have multiplication, so because I have multiplication I have $\lambda^{n_1 + n_2 + n_3 + n_4 \dots}$.
+
+[00:15:30]
+[Lecturer]: So you see immediately that this is the same. The thing that you need to take care of is: what is this maximum? And then you go into these two branches of physics, fermions or bosons, and you cut off this infinite sum. So we can then kind of massage it a bit. Why can I massage it? Because I can switch this order of multiplication with the summation if you think about it a little bit. And then what I have here—this is what we are going to work on, the bosons—is going to be multiplication over all the quantum numbers $k$, sum... because the point here is very simple: we assume that these maximums are all the same for all the states. If you had a crazy situation where these maximums would be different, we could not do this. But this is some number for all of them, so $n_{\max}$, this is $n_k = 0$ (zero again means nothing inside the state) and $n_{\max}$ is the maximum number of particles in each state, and here I have $\lambda e^{-\beta E_k}$ to the $n_k$:
+$$\Xi = \prod_k \sum_{n_k=0}^{n_{\max}} \left(\lambda e^{-\beta E_k}\right)^{n_k}$$
+
+[00:17:00]
+[Lecturer]: Now, this $\lambda$, I forgot to say, $\lambda$ is again $\exp(\beta \mu)$. First of all, it's bigger than zero, right? $\mu$ can be negative, you remember, so it's bigger than zero. Secondly, this is called fugacity. That's the name, fugacity, and sometimes you'll see $z$, small $z$. I like $\lambda$, but also $\lambda$ is problematic. Why do I not like $z$? Because of the partition function $Z$. But $\lambda$ is also not good because it's a wavelength. So, but I choose here $\lambda$. It's dimensionless, there's no units, so remember this thing.
+
+[00:17:50]
+[Lecturer]: And the thing is that this is a geometric series. It's a geometric series when $n_{\max}$ is $\infty$. So now let us consider bosons. So $n_{\max} = \infty$. So this is the grand canonical partition function for non-interacting bosons in some energy levels $E_k$. This is our working horse essentially. So we have this series, this is $\infty$, so this is a very simple series. So this is simply:
+$$\Xi_B = \prod_k \frac{1}{1 - \lambda e^{-\beta E_k}}$$
+
+[00:18:45]
+[Lecturer]: And what is it for fermions? That is for Fermi-Dirac, $n_{\max} = 1$: you can be either occupied or not. Then you have here something very simple because you have here just two terms, right? So then this is simply multiplication of $k$, $1$ (because if this is $0$, this is $1$) plus $\lambda e^{-\beta E_k}$:
+$$\Xi_F = \prod_k \left(1 + \lambda e^{-\beta E_k}\right)$$
+
+[00:19:20]
+[Lecturer]: This is for fermions, and you can play with this if you want, because if you know these grand canonical partition functions, then you know everything in principle. You know the average $\langle N \rangle$, you know the average energy, you know the fluctuation of energy, etc.—whatever you want you can calculate with these formulas in principle at least, but they are very general. And you see the difference is: here it's in the downstairs and you have the minus, here you have the famous plus. And with this you can reach many conclusions, and we already in some sense did not use this formalism, because we used the canonical formalism, but all what I told you previously on the Fermi electron gas you can derive in principle from there, not with the canonical ensemble.
+
+[00:20:20]
+[Lecturer]: But now we want to use this guy. This is going to be our friend, and we will use it in order to study a specific but general problem. Okay? So okay, so we are experts now on this grand canonical formalism, more or less experts. Now remember that this object is essentially the normalization of the probability to be in a state $N$ with energy $E_i$; this was in last class, yesterday. So you should remember all this, this is just the partition function, and as I explained yesterday, this partition function is related to a thermodynamic potential, and with it we can calculate things. Again, this was yesterday.
+
+[00:21:14]
+[Lecturer]: So we know for example that $PV = k_B T \ln \Xi$. Which this is the beginning of ideal gas, right? This has the right units at least: $PV$ is $k_B T$ multiplied by log of this grand canonical partition function. This is true for fermions and it's true for bosons; each time you'll put in a different expression and get different results. And then the average $\langle N \rangle$—again I mentioned before, the average $\langle N \rangle$, which is eventually the number of particles in your box. Here there is an assumption that the grand canonical ensemble and the canonical ensemble and the microcanonical ensemble all of them give the same result in the thermodynamic limit. It's not a trivial statement; maybe you should ask Claude if this is correct.
+
+[00:22:07]
+[Lecturer]: But this is what we are doing here, so this average $\langle N \rangle$ is going to be the number of particles in your box eventually. This is given by the derivative with respect to the chemical potential:
+$$\langle N \rangle = k_B T \frac{\partial \ln \Xi}{\partial \mu}$$
+The log comes from the fact that when I take the derivative of this log of this partition function, the partition function will go downstairs and then they'll have all kinds of derivatives inside that will give you the average $\langle N \rangle$. And the units are correct: $k_B T$ divided by $\mu$ is unitless.
+
+[00:22:44]
+[Lecturer]: And all I need to do is plug this in. So I need to use this equation—let's call it equation zero. So we are done, right? I can go home. Find the solution. This is of course very formal. I can plug this in: if you give me the energy levels, you give me $\beta$, you give me the chemical potential, I get here the equation of state. What is this equation actually? This will give you a relation between the average $\langle N \rangle$ and let's say $\mu$, also of temperature etc. But once you have that, you know what is the connection between chemical potential and $N$. So these are closed equations. So for example here I have the chemical potential; if you don't like the chemical potential, what you do: you solve the second equation also, then you express $N$ in terms of $\mu$, then you invert it, and then you plug it in in terms of $N$. That's why we need two equations.
+
+[00:23:45]
+[Lecturer]: Now, I wrote here two equations, but I could write more, because I could write the average energy, the fluctuation of the—whatever I want I can do like this, but we will focus on these two, simply because we don't have enough time.
+
+[00:24:10]
+[Lecturer]: So, what is average $N$ if I plug this in? So you see what happens, I need to take the log of this thing, right? And then I need to take the derivative with respect to $\mu$, but what will happen when I take the log of this multiplication, it will be a sum. Then I need to take the derivative, so again, this is very easy to do, I'm not going to do this, but again, a log of multiplication gives you a sum, take the derivative—I need to take the derivative of this guy—then I get this expression, after some tidying up:
+$\sum_{s} \frac{1}{\lambda^{-1} e^{\beta E_s} - 1}$.
+
+[00:24:58]
+[Lecturer]: I tidied this a bit. So here it's a plus, here it's a minus; I prefer to write it now like this. So, but then we think: what is this thing? What is this one expression in the sum, what is it? Sorry, this is the total number of particles. What is one?
+[Student]: It's also a geometric—
+[Lecturer]: The physical meaning. No, it's not a geometrical series because I didn't say what is the $E_s$. We cannot solve this in general. This thing is $\langle n_s \rangle$, sum over $s$.
+
+[00:25:38]
+[Lecturer]: So each individual one is the average number of particles in the energy state $E_s$. So this is what is the meaning of this infinite sum. If you want, this is a constraint, because if this is the number of particles, the sum over average $n_s$ will give you the number of particles. What is $PV$? So this object is $\langle n_s \rangle$, yes? This is clear. This object here is this one. And you saw similar things for photons, right, but there was no $\lambda$.
+
+[00:26:17]
+[Lecturer]: So $PV$, I just take the log, and then I need to take—just take the log, it's much easier. So you see this is one over, then you'll have a minus sign. You have this $-k_B T \sum_k \log(1 - \lambda e^{-\beta E_k})$. Again, the multiplication turned into a sum when I take the log, and I just sum these logs. Okay, so these are essentially what you need to put into your computer in order to solve the problem exactly. But this is not good enough because it doesn't teach you too much.
+
+[00:27:06]
+[Lecturer]: But it teaches you something. Let us look—what is the easiest thing to look at? Let's look at the ground state, just to get some insights. So let us look at the average of the ground state. So the ground state, we have some energies, and this is the ground state. And now this energy I'm also going to call it, in principle this is $E_0$, zero for the ground state, so sometimes I call it zero. I will define this energy as zero. I always can do that; I'm shifting the energy. This is the lowest energy in my system and now I'm defining a scale of energies counting from here.
+
+[00:27:58]
+[Lecturer]: And then from here, what do I see? That $\langle n \rangle$ at the ground state, the average number, is $\frac{1}{\lambda^{-1} - 1}$, because this energy is zero, right? So this I can rewrite as $\frac{\lambda}{1 - \lambda}$. Okay, this is this result. Again, what is $\lambda$? Remember, you remember it's $\exp(\beta \mu)$, exponential of $\beta$ times the chemical potential.
+
+[00:28:32]
+[Lecturer]: So now I can say something about $\lambda$, right? Because this number cannot be negative. This is a non-negative quantity, obviously. So what can I say about $\lambda$?
+[Student]: It must be smaller than one and positive.
+[Lecturer]: It must be smaller than one, and we said before, because of the definition, it's exponential of something, it must be between $0$ and $1$.
+
+[00:29:00]
+[Lecturer]: So this is this $\lambda$, and now we also need to start thinking a little bit about physics. We don't have to, because we can do the math. But we have to ask ourselves: what is the meaning—these are two limits where $\lambda$ can be. What is the physical limit? So again, this is $\exp(\beta \mu)$. So what is this limit from the point of view of physics, and what is this limit from the point of view of physics? So what are these extremes?
+[Student]: We can guess that when $\lambda$ is equal to $1$, we're talking about photons, because this is the result we got for photons.
+[Lecturer]: Okay, so first of all, now maybe I didn't say, but now I'm talking about bosons with a mass. But you are right, if it would be photons then it would be always equal to $1$. But my point of view: this is the quantum regime, and this is the classical regime.
+
+[00:29:54]
+[Lecturer]: What do I mean by classical? I mean classical gas, like $PV = N k_B T$, and this is the quantum regime. Why? Because we know from yesterday, and we explained, what is the chemical potential of a classical gas, and we said it's negative and it can be very large at high temperature, $k_B T$. So this is the classical regime and this is the quantum regime. Now, again, you don't need this to derive what I'm saying, but if you don't know it then you will get totally lost. If you don't have some light to guide you in the math, you'll get kind of lost in my opinion.
+
+[00:30:32]
+[Lecturer]: So now we are also physicists, so what is going on here? I mean, this is something I don't know if mathematicians can do, but now I'm talking about Bose-Einstein gas. By the way, it was more Bose than Einstein. Bose was just a guy in Calcutta, and he, I guess, wasn't so sure of himself, so he wrote a letter to Einstein, the great guy: "I think this is what is happening." And then Einstein said, "Yeah, you are right." Then it's Bose-Einstein. But still, I mean, he's a great Indian scientist. There were several very good Indian scientists, I think even before India became a state, so it was very impressive.
+
+[00:31:15]
+[Lecturer]: So okay, so we have this intuition, so what will happen in the ground state, let's say at temperature equals zero? Well, you want to lower your energy, so all the atoms have to be in the ground state, right? I mean, this is what is happening. And this is—you can say this is a condensation? No, but this is a trivial condensation. This is not a condensation. All the guys at zero temperature are all down there because they are freezing and there's no thermal energy to excite them.
+
+[00:31:52]
+[Lecturer]: But what we are kind of hinting is that let's say the temperature is not so high, a little bit above this temperature, let's say we have down here $N_0$, $N_0$ of bosons. $N_0$ is less than the total number of particles; the total number of particles is capital $N$. Zero is again for the ground state. So let us look at this like this. So this is a suggestion; it's perfectly exact. So what do I have here? I have $N$ equals the sum over $\langle n_s \rangle$. So I'm going to take out the ground state and leave all the rest, okay?
+
+[00:32:38]
+[Lecturer]: So I'm doing the following: I'm calling this $N$, which is actually the average $N$, but let us delete this—this is the average $N$ if there is a chemical potential, but this is essentially the number of particles in the box. And then I'm going to write the first thing. What is this? This is $N_0$, which is $\langle n_0 \rangle$, the ground state. This equation was just now here, right? Again, I put $E = 0$, I get this thing, this is the ground state.
+
+[00:33:10]
+[Lecturer]: And now I have all the rest. What is the rest? First excited state, second excited—all of the other guys. So now I'm going to define the problem: I'm going to define the problem for bosons in a box of size $V$, and these are my particles. And now I need to sum over all the energies, right? These are the $E$ sums, for example. But what do I do? I did what I did before with fermions: they are in a box, there is a density of states, and I change the summation to integration. And I do it exactly like I did it before.
+
+[00:33:46]
+[Lecturer]: So now all the rest as the integral from $0$ to infinity, $g(E)$, that is the famous density of states, I'll soon write it down.
+
+[00:33:50]
+[Lecturer]: And here I have—where is it? Ah, here. I have it here: $\lambda^{-1}$, how do I want to write it? Yeah. Exactly like here, so I'm using this one, let's call it—let's copy it—you have $\frac{1}{\lambda^{-1} e^{\beta E} - 1} dE$. Now you can delete the index. And this is giving you—what does it give you? You see, if you think about it, I know $N$, then this gives you $\mu$. Or if you say I know $\mu$, this gives you the average $N$.
+[Student]: But aren't you counting the ground zero twice? Because—
+
+[00:34:47]
+[Lecturer]: Because of the zero, no, because—that's a good question, but the answer is no, but it is a bit subtle. The reason is that, let me write it down, what is $g(E)$? The $g(E)$ is $V$—so if you want to be a mathematician, I don't think that's what you are aiming, you can write here $\epsilon$ and eventually take $\epsilon$ to zero. That's what a mathematician would do. That is fine, and you'll get the same results as I do, but the reason why it's not contributing is the following: what is the density of states at zero?
+
+[00:35:25]
+[Lecturer]: So again, this is a formula, you remember, we calculated the particle in the box, the energy levels, and then we counted a sphere, how many energy levels are in a sphere—all this was done, hopefully you remember this—and this is given by $\left(\frac{2m}{\hbar^2}\right)^{3/2} \sqrt{E}$. So here I'm using what? I'm using the fact that we are in dimension $d = 3$. I can ask the same question: what will happen in dimension $2$? And then this square root of $E$ would change. We talked about this, and again, this is a very well-known result; I'm just using it here.
+
+[00:36:10]
+[Lecturer]: But you see, the point here is that $g(E)$, this density of states where I'm going from the summation to the integral, behaves like this: it's increasing with the energy, because the bigger the energy is, the more states you have inside these spheres. But here the energy is, you know, the ground state is zero, I mean the $g(E)$ is zero, and then yeah, you can have here an $\epsilon$.
+
+[00:36:35]
+[Lecturer]: So okay, this is already some approximation. Here enters the mass of the atom, so now we know how the mass enters, and we can in principle try and solve this equation, for example numerically. Now, an important length scale is $\Lambda_T$, which is the de Broglie wavelength. I introduced it last lesson; I'm going to define it again, but I want you to remember it: $\sqrt{\frac{\hbar^2}{m k_B T}}$.
+
+[00:37:14]
+[Lecturer]: Actually, the critical temperature comes from a comparison between this length scale—so this is a wavelength—and another length scale in the problem, which is determined by the density of particles. So the density of the particles is the number of particles divided by the volume; that defines a length scale, also this defines a length scale. And when these two length scales will kind of be the same order, boom! Something dramatic happens: phase transition.
+
+[00:37:44]
+[Lecturer]: This is what's going on. And then if $m$ is fixed, then we will be able to find this critical temperature from this definition. So again, this is the wavelength of the atoms inside the box, so if you want to think about it like this, each one of them has some wavelength, and then there is also the distance between the particles, and these two scales, when they become the same, something happens.
+
+[00:38:12]
+[Lecturer]: And again, it's easy to see this is a wavelength, I mean this is just basic quantum mechanics: $m k_B T$ is like $p^2$, square root will give you $p$, and $\hbar^2 / p^2$ will give you the length scale. This is the usual, if you want, de Broglie—what de Broglie said, but in a thermal setting, because here I have the temperature.
+
+[00:38:40]
+[Lecturer]: So yeah, so okay, this will appear soon, and this will help us. So—
+[Student]: Can I ask a question?
+[Lecturer]: Yeah.
+[Student]: When we started to talk about wavelength, so are we in the quantum regime?
+[Lecturer]: Yeah, everything here is quantum. Bosons is statistical quantum, so—
+[Student]: You said $\lambda$ is $1$ when we're talking about quantum.
+[Lecturer]: Which $\lambda$? This $\lambda$?
+[Student]: No.
+[Lecturer]: $\lambda$ is $1$? $n_{\max}$ I said is $1$ when I talked about fermions.
+[Student]: No, the limit. You said $\lambda$ is between $1$ and $0$.
+
+[00:39:32]
+[Lecturer]: Ah, $\lambda$, the small $\lambda$! This is the big $\Lambda$. Yeah, the small $\lambda$, yes. Right. So yeah, what is the question?
+[Student]: So it's not—
+[Lecturer]: These are two different things. The small $\lambda$ is $\exp(\beta \mu)$, exponential of $\beta$ times the chemical potential. It's a totally thermodynamic quantity in the sense that it's related to temperature and chemical potential. This quantity, if you look at it, is coming from some kind of the mechanics, in the sense of undergraduate quantum mechanics—the usual definition of relation between momentum, this is momentum squared, $\hbar$, and this thing.
+
+[00:40:15]
+[Lecturer]: Now, so yeah, they are two very different things; one thing is one and the other thing is a totally different thing.
+[Student]: I understand.
+[Lecturer]: But they are related to each other, of course. They are related because in this equation, you see this prefactor here, all this prefactor? We can rewrite it in terms of these and the temperature will enter. Eventually we will relate the $\lambda$ and the chemical potential to this scale here, but this will come soon.
+[Student]: Okay. So I think it's just to understand where did you derive this—
+[Lecturer]: I just defined it, I just introduced it. I'm just saying as a physicist there is a length scale. I'm not yet using it, but I will. It's like a play: I put the gun on the table, you know it will be used later. That's all.
+
+[00:41:08]
+[Lecturer]: So then going back to this equation: $N - N_0$. Again, what is $N_0$? This is this part. I don't know $N_0$, right? That is actually the question: the condensation question is, what is this $N_0$? So we write it as—yeah, we're going to rewrite it a little bit as a sum, doing something maybe a little bit crazy:
+$\sum_{l=1}^{\infty} \int_{0}^{\infty} g(E) \lambda^l e^{-\beta E l} dE$.
+I'll soon explain.
+
+[00:41:46]
+[Lecturer]: So what did I do here? You see here I have a geometric series, so I expanded it as a geometric series and I turned it into an infinite sum. Usually you think about it as a bit crazy: why do I take a simple expression and turn it into an infinite sum? But you see exactly why, because now I can integrate—did I miss something? Yeah, no, now I can integrate because this guy is $\sqrt{E}$ with a prefactor. So now I have an integral from $0$ to infinity of $\sqrt{E}$ multiplied by an exponential; this is a very simple integral.
+
+[00:42:22]
+[Lecturer]: So what did I do here? If you want the math, I said like this:
+$\frac{1}{\lambda^{-1} e^{\beta E} - 1} = \frac{\lambda e^{-\beta E}}{1 - \lambda e^{-\beta E}} = \lambda e^{-\beta E} \sum_{l=0}^{\infty} (\lambda e^{-\beta E})^l$.
+And because I have this prefactor, eventually this sum is from $1$, and you see here that I have here $\lambda^l$. Yeah, you shift the index by one and then you get this number.
+
+[00:43:13]
+[Lecturer]: And now this integral is trivial, or nearly trivial; I'm going to use one integral. The integral is, as I mentioned, over energy only; I'm using this one. So I need to solve this integral only: $\int_0^\infty \sqrt{E} e^{-\beta E l} dE$.
+
+[00:43:30]
+[Lecturer]: Now it depends on $l$, which is in the summation. And this reminds you of a Gaussian integral, right? Because if this was $\sqrt{E}$, more or less you know this, so you know that the $\sqrt{\pi}$ will pop up. And this is indeed the case; this is given by $\frac{\sqrt{\pi}}{2 (l \beta)^{3/2}}$. Now this $3/2$ is eventually important. Where did it come from? It came from the energy levels, and it came from the dimensionality of the problem. This $3$ is related to the $E^{1/2}$; if I would replace this, I would get a different dependence on $l$.
+
+[00:44:12]
+[Lecturer]: But this is actually what will eventually lead to the existence of a phase transition in three dimensions. In two dimensions, if I would plug in $g(E)$ for two dimensions, I would not get the phase transition. The phase transition exists only in three dimensions and higher, actually, in this type of phase transition, and this is because of this $3/2$. So this is going to be later important.
+
+[00:44:36]
+[Lecturer]: So I can write $N - N_0$ as $V$—I'm skipping here some information, just rearranging this prefactor here with this $\beta$, just rearranging it a little bit into a dimensionless form—multiplied by the sum of $\lambda^l$ (this comes from here) times $l^{-3/2}$: $\frac{V}{\Lambda_T^3} \sum_{l=1}^{\infty} \frac{\lambda^l}{l^{3/2}}$.
+
+[00:45:10]
+[Lecturer]: So what did I do here? $N - N_0$ is the volume of the box, and here I have the de Broglie length scale to the power $3$, so this is with no units. This comes easily from this change of notation, so now I'm just making this kind of long equation, just compress it a bit. And I have here this infinite sum from $l = 1$ till infinity, which came from the expansion of the geometric series, which itself came from the partition function, and I get this infinite sum.
+
+[00:45:50]
+[Lecturer]: Now this infinite sum is a function; it's a function of $\lambda$, which means it's a function of the chemical potential. And this function is well known; it's called the polylog function. What I mean by well known: if you ask some AI or Mathematica or whatever you use, you can plot this function. But here I want to pay your attention: I mentioned before what are the interesting regimes. The interesting regimes are $\lambda = 1$ and $\lambda = 0$, the extreme regimes.
+
+[00:46:23]
+[Lecturer]: Notice that this object, when $\lambda = 1$, is $\sum_{l=1}^{\infty} \frac{1}{l^{3/2}}$. What is this object? So when $\lambda = 1$, this object is a sum. The first question: does the sum exist?
+[Student]: Yes.
+[Lecturer]: The answer: it exists because of the $3/2$. It converges, and actually this is a Riemann zeta function of $3/2$: $\zeta(3/2)$.
+
+[00:46:52]
+[Lecturer]: And this will come in handy later, and if I had here a different exponent—which would happen if the scaling here, for example, would be different—then I'll have a different Riemann function, and it might exist and it might be infinity. So you can imagine that this function, with a little change of the model, can go to infinity sometimes, and if that happens, again, no phase transition. But it is finite. Thank goodness it's finite, because otherwise it would be very boring.
+
+[00:47:21]
+[Lecturer]: So now what we need to do is essentially the same, but for the log, to get $P$ multiplied by $V$. Now what do I need to do? Let us look at it, and I want to just skip a few things. So what do I need to do? Again, the same thing: I have a summation over $k$; what do I do? Replace it with an integration over energy with this function $g(E)$. I take the log, I then expand it like I expanded it here with $\lambda$, so you'll get an infinite series—actually $\log(1 - x)$, this is the expansion that is used.
+
+[00:48:08]
+[Lecturer]: And then I integrate, like I integrated here the simple integral that we had here, and we get something similar, but slightly different.
+
+[00:48:20]
+[Lecturer]: I will skip this because of time, okay? I hope you don't mind, but it's important steps that you should be able to do. And again, I emphasize this already before, if I had here the energy, it will be something similar.
+
+[Lecturer]: I'll do the same tricks. These tricks are always done. So similarly, uh, I write it—I'll write it here—$PV$ is equal to $V k_B T$ multiplied by the thermal de Broglie wavelength, sum over $\lambda^l$, $l = 1$ till $\infty$, um, $l$, and now it's important, $5/2$. This comes up again from these expansions and integration over the density of state here. I'm not going to do the same thing over and over.
+
+[00:49:15]
+[Lecturer]: This function—so okay. So now we see this function and this function is the same. I mentioned this is called the polylog. This is also called the polylog, but this one is with $5/2$, this one is with $3/2$. They are not the same polylogs. So the polylog function is defined like this: these infinite sums. Let's write it here. So I can define a series, and this series converges for the relevant $\lambda$ that we are under study, both for the $5/2$ and, um, let's call it $\alpha$. This is sum $z^l$ over—this is from here—$l^\alpha$.
+
+[00:50:20]
+[Lecturer]: This is $z$ as a function—as a function of $z$. This is just the definition of the expansion of this function. Uh, the $z$ in our case is $\lambda$, but generally it's some $z$. So in this case we have the polylog—the $\mathrm{Li}$ is the polylog function, which again is tabulated. So here we have $\mathrm{Li}$, the polylog function of $5/2$, and in the other case we have the polylog function of $3/2$. Two functions that you can plot. Uh, of course we want to understand what they mean, but that is a second thing.
+
+[00:51:00]
+[Lecturer]: So I can summarize, and then I can write it here. So $PV$ is equal $V k_B T / \lambda_T^3$—again, this is dimensionless—multiplied by the polylog of $5/2$ of $\lambda$. And the other equation, which is slightly more interesting in fact, is $N - N_0$, which is equal to, um—we had it somewhere—it's here: $V$ over the wavelength to the power $3$, $\mathrm{Li}_{3/2}(\lambda)$.
+
+[00:52:00]
+[Lecturer]: So these are two equations, but actually they are not yet good enough. Why? Because we don't know what is $N_0$. We don't know yet what is $N_0$, but the $N_0$ is related to $\lambda$. So in principle these two equations are closed. Give me these two equations, I can plot them, I can take out—I can find $\lambda$ as a function of $N$, because also this is depending on $\lambda$, and then I can find the equation of state of this gas with these crazy polylog functions. Again, we want to do something a bit better, and that's what we're going to do now. So we are going to treat it first of all...
+
+[00:52:45]
+[Lecturer]: Um, yeah. So what is easy, or what we expect is easy, and we should always do easy things at the beginning. What is easy? Or what do we know? The physicists know the answer, you know the answer, everyone knows the answer, high school children know the answer. We know the high temperature limit. Uh, so we better check it first to see that things make sense. Because if that doesn't work, there's no point in going to low temperature.
+
+[00:53:18]
+[Lecturer]: So we will first deal with the high temperature, then we'll go to the low temperature, which is more interesting, but still, we should work with both. So now let us look at the high temperature. So what do we expect at high temperature?
+
+[00:53:36]
+[Student]: The classical limit?
+
+[00:53:38]
+[Lecturer]: Yeah, I said it already, so don't need to answer. Uh, we expect that $\lambda \ll 1$, and $\lambda$ is again $e^{\beta \mu} = \lambda$. Um, so first of all, what is $N_0$? We said already what is $N_0$, but let us write it down. This is thing. Now $\lambda$ is going to be small. This goes to zero. This is what we expect. The number of particles in the ground state is small. Now more strictly speaking, the number of particles in the ground state when the temperature is high, divided by the total number of particles $N$, goes to zero. And this is exactly what we get here if $\lambda$ is small. So this is great, because you see this annoying $N_0$ is not here. That's why you learn it in high school, because this is gone. If this is here, you need to come to the—come to university.
+
+[00:54:40]
+[Lecturer]: Now we can do a little bit better than usual equation of state, and that is: let us look at these polylogs. Now these polylogs were defined here, for example they were defined also here. What do we need to do when $\lambda$ is small? Ah, let's take the series expansion, let's take the first term, that's the minimum. But let's correct the ideal gas equation, so we will take also the first correction. You can do more if you want, but this $\lambda$ is small so let us look at this. Then this is this $\lambda$, you can take it from the definition, the first term is $l = 1$, plus $\lambda^2 / 2^{3/2}$. Again, this is when $l = 2$, the second term is $\alpha = 3/2$, then this is this $3/2$. It's this $3/2$.
+
+[00:55:40]
+[Lecturer]: Um, so we only look at $N$, we don't—no, we're not looking at this, but you can do the same, and soon we will do the same also here. Oh, let's do it also here. So $PV$ is equal $V k_B T / \lambda_T^3$, and now we are going to expand this, so the first term is with $l = 1$, so this is again $\lambda$, the leading term, and then you will have $\lambda^2 / 2^{5/2}$. And of course there are many more terms. Ah, okay. So from here, what do I get? I get that $N$—I'm using this equation—is $V / \lambda_T^3$, then I use this one: $\lambda + \lambda^2 / 2^{3/2}$. So this is the equation for $N$, and this is the equation for the pressure multiplied by the volume.
+
+[00:56:55]
+[Lecturer]: Okay, so how do I solve these equations? What do I mean by solve? I have this $\lambda$. I want—I don't want $\lambda$, I want to eliminate $\lambda$. Why? Because I want $PV$ as a function of $N$. That would be like the ideal gas equation, $PV = N k_B T$. So what do I do? The first thing, let's look at the zeroth order. Zeroth order I mean zeroth order in $\lambda$. What does it mean? Let's throw away the $\lambda^2$. That's smaller. This is small, this is small. So what is this $N$? $N$ is $V / \lambda_T^3$ multiplied by $\lambda$. And you see this is exactly what is here. Right? So using $N = (V / \lambda_T^3) \lambda$—this is a definition of $\lambda$—I throw away the second term, this, you see immediately, $PV = N k_B T$.
+
+[00:58:00]
+[Lecturer]: So great, we... this is a sanity check. We are not making a total fool of ourselves, and this is how you learn about the equation of state if you start from the end. That's why in high school you don't learn like this. But now, oh, we look at this and we can say, "Oh, we can do something better, because we can correct the ideal gas equation." And that's great, because you know, Bose-Einstein condensation, to be honest, it happens at very low temperatures when you go to the laboratory. It's very hard to find it. You can ask why do we bother—that's a very legitimate question—but it happens at very low temperatures, so it's much easier to work at high temperatures and find some corrections to the quantum effects, and then go and measure them. It's much easier. So this is what we are going to do now. Uh, easier—I mean from the point of view of an experimentalist. So to do that, we need to do some simple algebra.
+
+[00:59:02]
+[Lecturer]: How do we do that?
+
+[00:59:05]
+[Student]: Isn't it at high temperature?
+
+[00:59:07]
+[Lecturer]: To measure—measure things, yes. Because you know, I mean, you know it from the history. You know that when people measured gases, they measured "Oh, $PV = N k_B T$." They found it two thousand years ago, so it must have been easy. That's a proof it was easy. That's what I mean easy: it was found long time ago. The temperatures of Bose-Einstein condensation, for hydrogen is $10^{-6}$ Kelvin. You need to be able to cool.
+
+[00:59:35]
+[Student]: Yes.
+
+[00:59:36]
+[Lecturer]: For helium it's very low, I mean—let's say rubidium is something like $500 \cdot 10^{-9}$ Kelvin, nanoKelvin. So you need cooling methods to find it. But don't think that this makes this a silly exercise for academicians, because this is everything because it's a phase transition. That's the real reason why we learn it, it's a kind of phase transition. But in experiment this is very difficult, it's not easy at all. It was measured many times, but it's not trivial to measure. Nothing is trivial to measure.
+
+[01:00:15]
+[Lecturer]: So what we are going to do now to find the corrections at high temperature is we are going to define this object here—you see this one—we are going to define as $\eta$. So let us define it as $\eta = \lambda + \lambda^2 / 2^{3/2}$. And I'm using perturbation series, so first of all, what do I know? I know what is $\eta$. That's great, because $N$, $V$—I assume I know these objects. I know how big my box is, I know what is the length scale, because if I know the mass and temperature, I know this—multiplied by $\eta$. So $\eta$ is known, right? So, but now I want to find $\lambda$ in terms of $\eta$.
+
+[01:01:08]
+[Lecturer]: So, um, and okay, to leading order, $\lambda = \eta$. This is actually what we did here. To leading order. But now I'm going to the next order, to these corrections, and taking them into consideration. So what I do is I say $\lambda$—to leading order I know it's $\eta$. Simply, what do I mean to leading order? Throw this guy away. $\lambda = \eta$. This is what I wrote here. And then there is a correction: $A \cdot \eta^2$. We don't know what is $A$, we want to find $A$. It's very easy, but now this is how we do it. So we are going to find $A$.
+
+[01:01:58]
+[Lecturer]: So now, what am I going to use? I'm going to use the definition. I'm going to use the definition. How do we find $A$? I say $\eta$ is equal $\eta + A \eta^2$ plus—now I plug this in, right?—$(\eta + A \eta^2)^2 / 2^{3/2}$. I just used this equation here. Now this equation I need to solve until what order? Until order of $\eta^2$. So this is equal $\eta + A \eta^2 + \eta^2 / 2^{3/2}$. The rest are junk, because they are higher order like $\eta^3$. These are small numbers. So what is $A$? It's $-1 / 2^{3/2}$. Okay, so now I found what is this $A$.
+
+[01:02:59]
+[Lecturer]: And now I have $\eta$...
+
+[01:03:01]
+[Student]: What $\eta$ represents?
+
+[01:03:03]
+[Lecturer]: This.
+
+[01:03:04]
+[Student]: Yes, but like...
+
+[01:03:06]
+[Lecturer]: Soon you'll see. I'm going to throw $\eta$ away. That's the whole issue, I'm going to throw it away. What it represents is essentially—the idea is to put it in in order to take it out.
+
+[01:03:17]
+[Student]: Okay.
+
+[01:03:18]
+[Lecturer]: So the reason is I want to find $PV$, right? So I know what is $\eta$. This is $\eta$. If I know what is $\eta$, that is a good thing. I can say what it is. Now I'm going to plug it in here, because I know the relation between $\lambda$ and $\eta$ here. And then I'll have $PV$ in terms of something that I know—$\eta$ is known—and then I can relate it to the volume, to all these things. This is exactly what I'm doing here, and that's all.
+
+[01:04:04]
+[Lecturer]: So now we are going to use this equation. So we have $PV$ equal the volume $k_B T$ divided by $\lambda_T^3$. And now I have this $\lambda$—let's write it: $\lambda + \lambda^2 / 2^{5/2}$. Sorry, this one, $5/2$. Now I know what is $\lambda$, it's given by here. So this is $V k_B T / \lambda_T^3$. Let's plug it in: over there $\eta$ minus $1/2^{3/2} \eta^2$. And now I need to add this term here: $\lambda^2$, but again, it's a square, so what is this going to be? It's going to be simply $\eta^2$ to leading order, because this will be a correction already when I square it. Plus $\eta^2 / 2^{5/2}$.
+
+[01:05:33]
+[Lecturer]: Now I can easily sum—you see this is $3/2$, this is $5/2$. This is the same, but with a factor half. So I can sum—even I can do this. So if I do that, I get the following, and I slightly rearrange. I get $PV$... Okay, now I need to plug in $\eta$ of course. So let us do this. So what is $\eta$? We have it already, it's here. Where is it? Here. And now if you look at this one, what is $\eta$ proportional to? What is $N$ divided by $V$? That's the density. So let us add another guy which is very important: the density. This is the density of the gas, whatever it is. So $\eta$ is $(N/V)$ multiplied by... sorry, $\rho$ thermal length scale to the power $3$.
+
+[01:06:38]
+[Lecturer]: This is very important, and this is what I said at the beginning. This is the physics emerging. Because I said the density defines a distance between the atoms, and the wavelength defines another scale, and here they come together with this $\eta$. So this is another answer to your question. Whether or not this is small or big, this will determine whether or not you have a Bose-Einstein condensation, because this is a comparison of—actually, because of the power $3$, these are between two volumes, but this is the same thing as length scales. Take the cube root of this, and you are having it here.
+
+[01:07:17]
+[Lecturer]: So now I can use this equation, and you see that the first term here, $\rho \eta^2$, so you'll have it here. So the thermal scale will vanish. This is very good. Why is it good? Because this guy, this length scale, the de Broglie length scale, depends on what? On $\hbar$. We don't want the $\hbar$ to be in the leading term, right? So it will cancel here and here. So if I summarize this, what I see here on the blackboard is the following.
+
+[01:07:59]
+[Lecturer]: I have $PV$—um, now $V$ again, $V$ I can express with $N$ and $\rho$, right? I'm going to do that. Why? Because in the ideal gas equation you have $N k_B T$, right? And then this is this $1$. Again, this is like before, $\eta / \eta$ you see this goes away, $V \cdot \rho$ gives you the $N$, the number of particles. But now I have this correction, this is what is important here. This correction gives you $-\rho \lambda_T^3 / 2^{5/2}$.
+
+[01:08:48]
+[Lecturer]: And this is the correction to the ideal gas, because the particles are bosons, and there's this minus term, so the pressure is reduced. The pressure is reduced because they are starting slightly to condensate in the ground state, and these guys are not contributing. They are not hitting the wall, they are in very low energy, so there are less particles that can hit the walls and then the pressure is going down. So to summarize, or to see—by the way, you can do the same thing for fermions, and what will be the difference? You'll get here a plus.
+
+[01:09:28]
+[Lecturer]: So this I leave you—it's clear why it should be a plus. How do you know it's a plus? What happens to the pressure of a Fermi gas at zero temperature? We know. It's related to this Fermi energy surface, so there's a lot of energy inside, and then you can imagine there is also pressure. So we expect it to go up because you are approaching the Fermi statistics. So what we see here is the following: so as a function of this density times the de Broglie wavelength—this is a dimensionless quantity—and then I can have $PV / N k_B T$. This will be the classical gas. And the Bose-Einstein gas will go down. You cannot—this is a perturbation, you cannot continue this forever, so let's say this is up till $0.3$ or something like that. What goes over there is a totally different theory because we cannot use this simple expansion of the polylog.
+
+[01:10:48]
+[Lecturer]: So, and this will be—this is the fermions, Fermi-Dirac; this is the Bose-Einstein. And in principle you can measure it at high temperatures also, it's I guess much easier. It's not easy. Why is it not easy? Because in addition to this quantum effect, there is also the interaction between the particles, and you don't know when you measure what contributes to the change in the pressure, the usual equation of state: is it a quantum effect, or is it due to interactions? So I'm not going to say it's trivial; maybe there are other corrections, and that just makes it interesting.
+
+[01:11:26]
+[Lecturer]: Okay, questions on this classical limit?
+
+[01:11:31]
+[Student]: In the second equation you circled, isn't $\rho$ supposed to be squared?
+
+[01:11:37]
+[Lecturer]: Where?
+
+[01:11:38]
+[Student]: The $PV$ equals—the bottom one, the bottom. Isn't $\rho$ supposed to be squared because $\eta$ is squared?
+
+[01:11:45]
+[Lecturer]: No. This $\lambda$?
+
+[01:11:48]
+[Student]: No, the $\rho$ next to it. I mean...
+
+[01:11:49]
+[Lecturer]: No, you see the units are fine.
+
+[01:11:51]
+[Student]: But the $\lambda$...
+
+[01:11:53]
+[Lecturer]: Yeah, but it's also, you see, this $V$... the answer is no, this is correct, but maybe you need to work on it because you see this $V$ is... because you have a $V$ here, and then you have—this you say is $N / V$, right? $N^2 / V^2$. But this will cancel with this $V$, and eventually you'll have—and this $N$ is outside.
+
+[01:12:30]
+[Lecturer]: So if you look at it, it will work like this. You need to calculate this, maybe.
+[Student]: Yeah, okay.
+
+[Lecturer]: Uh, but the answer is no, because of this $V$. So what you are saying is, yeah. So, but you see it immediately, because this has the right units.
+[Student]: Okay.
+[Lecturer]: Um, so, yeah. And you see what happened here, you have here $\Lambda_T^3$, and this guy also gives you one, $\Lambda_T^3$. This guy and this guy will cancel. This is why you have it only to the power 3.
+[Student]: Yes.
+[Lecturer]: Once you agree on that, you know that this has to be $\rho$, because of units. And the $N$ is outside, and you do the same thing here and you get this one.
+
+[01:13:15]
+[Lecturer]: Okay, so these are the corrections to the gas, uh, the famous equation of the gas, and now we need to go to the low temperature limit. So let us do that. So in the low temperature limit, things are slightly more complicated.
+
+[01:13:45]
+[Lecturer]: We need to go back to the equations, because what did we do for the high temperature? We said $N_0$, because it's proportional to $\lambda$, is simply—we can neglect it. Of course we cannot neglect it now, because that's the whole effect actually. So going back to the equation for $N$, I'm going to rewrite it a little bit. I'm going to divide everything by $V$. And that is simply the density. And then we have $\mathrm{Li}_{3/2}$, this polylog function of $\lambda$, divided by $\Lambda_T^3$.
+
+[01:14:20]
+[Lecturer]: Again, the units make sense, and you believe me, this equation was existing already. Plus $\frac{\lambda}{1 - \lambda}$ divided by $V$. And what is this thing? This is what I called before $N_0$. So what we do usually, if $\lambda$ is finite—ah, if $\lambda$ is finite, then $1/V$, this will—you just neglect it. If $\lambda$ is finite, which means if the chemical potential is negative, some finite number, which means that if the chemical potential does not go to zero, then you can neglect this term. Uh, this is very useful.
+
+[01:15:00]
+[Lecturer]: So let us look when this can be done. When can I neglect it? So, okay, we can also write this slightly differently as $\rho \Lambda_T^3$—just multiply by this—equals $\mathrm{Li}_{3/2}(\lambda)$ plus $\frac{\lambda}{1 - \lambda} \frac{\Lambda_T^3}{V}$, the de Broglie wavelength to the power 3 divided by $V$.
+
+[01:15:40]
+[Lecturer]: So when can I throw away this term? The claim is, while this wavelength is compared to the density—but remember the density is not the volume, right? The density is $N$ divided by the volume—so we compare this. So if this $\lambda$ is finite, in the thermodynamic limit when you have a big box, this guy will go to zero. So let us see when we have solutions to this equation when we throw away this term. What does it mean, throw away this term? It means there's no condensation, right? Because this is $N_0$, as I mentioned here.
+
+[01:16:15]
+[Lecturer]: So let us check when we have this solution and see this. So what do I need to do? I need to take $\mathrm{Li}_{3/2}(\lambda)$, which is a known function. I can calculate it with a computer. $\lambda$ is again between $0$ and $1$. And I can plot it. So the relevant case is $0, 1$. This is the classical limit, this is the quantum limit. And it starts at zero, because it's an expansion, and it goes up like this. And what is the number here? This is $\mathrm{Li}_{3/2}$ at $1$. This is this Riemann zeta function $\zeta(3/2)$, and this is $2.612$, with some corrections.
+
+[01:17:00]
+[Lecturer]: So again, we have this infinite series of the polylog, and when we are at the quantum limit of $1$, then this is a finite number, which is this number here. This is how this function looks like. So what I'm solving here is a transcendental equation. So what do I do now? Let us put here, let's assume...
+
+[01:17:30]
+[Lecturer]: ...this is $\rho \Lambda_T^3$. What do I mean? I have a gas. It has some density, it has a mass, $\hbar$ is fixed, it has some number $\rho$. This number, let's say it's here. Then what is this thing? This is the solution, this gives you $\lambda$. Let's say $\lambda = 0.8$. If this $\lambda$ is $0.8$, you see here, this is $0.8 / (1 - 0.8)$ divided by $V$. $V$ is going to infinity, this goes away. Or the same here. Is this clear? This is the main point of the phase transition.
+
+[01:18:10]
+[Lecturer]: Now, so I can make the density lower, then if I make the density lower, what does it mean? I'm going down. Let's say the temperature is fixed and I make the density, so I'm going down here. What will happen then? Then the solution will be here. This is exactly what we expect. Physicists expect—why? I'm going to lower, lower densities, I'm making the gas more classical. Or I'm making the temperature higher and the density is fixed. Remember how $\Lambda_T$ depends on temperature? It's the inverse of the square root of temperature. So higher temperature means this goes down. If I fix the density, it goes down, and then the solution will be here.
+
+[01:18:55]
+[Lecturer]: Why does that make sense? What does it mean it goes to $\lambda = 0$? Now it means the chemical potential is bigger and bigger. That's the classical limit. You are attracted to this when this object is going down. But there's something much more interesting: let's increase it. That is, take the density and make it higher with fixed temperature, or lower the temperature at fixed density, and it will go up. This number will go up here. What will be the solution? It'll be up here. And eventually you'll have a different situation where it will be up here.
+
+[01:19:30]
+[Lecturer]: But then what? There's no solution! Then we cannot neglect this. We have to take it into consideration. That is the phase transition, as I'm going to show now. So this is case one, when this object is less than $2.612$. Then there is another case, where it's the same thing. So this is again $0, 1, 2.612$, but we are up here. This is $\rho \Lambda_T^3$. Again, I can control this in experiment easily. There is no solution.
+
+[01:20:10]
+[Lecturer]: And what I mean by no solution: no solution of this part of the equation. It doesn't mean that there is no solution with this part. With this part there is a solution, and we will find the solution. So you cannot neglect this. And if I cannot neglect this, I cannot—so in this case we have no condensation. We also see exactly when the transition happens. This is when this number is reached. This is the critical temperature if I know the density, etc. So you see this transition from these kind of graphs.
+
+[01:20:50]
+[Lecturer]: So what is the transition temperature, or how is it defined? Simply when—so there is $T_c$. This is a critical temperature. And this is when $\rho \Lambda_{T_c}^3$ is equal to this Riemann $\zeta(3/2)$, this magic number $2.612$. If you tell me what is the density, you tell me what is the mass of the particle, you tell me what is $\hbar$, I'll find the temperature which will satisfy this. Below that, boom, there's no condensation; above it, the temperature goes up, there is a condensation.
+[Student]: Can you maybe write the $\Lambda_{T_c}$ on the bottom so we'll remember, because we developed it at the beginning of the class?
+
+[01:21:45]
+[Lecturer]: Yeah, this is $\Lambda_T$ in general of $T$, you should remember it's $\hbar^2$ divided by $m k_B T$, because this is $p^2$, square root. And then there are factors here, if I remember, $2\pi$. You can check in your notebooks for $2\pi$. Is this correct?
+[Student]: Yes.
+[Lecturer]: Yeah, I even remember—what a waste of memory.
+
+[01:22:20]
+[Lecturer]: But, um, okay, so let us go back now. So again, this length scale when the temperature is—the control parameter is going up with temperature. So at very low temperature, this is very big. Very big means that this multiplication will go above this line here, $2.612$, and then there will be a condensation. So what is the $\lambda$? And we will go into the details a bit more; there are some very subtle things here.
+
+[01:23:00]
+[Lecturer]: So what is $\lambda$ below, up here? The answer is—and I'll soon show it—is that this $\lambda$ is nearly $1$, but with some correction that goes like $1/V$, one over the volume. So in the thermodynamic limit, what will happen here is $\frac{\lambda}{1 - \lambda}$—this goes to $1$, what is this? Infinity. But the volume is also infinity in some sense. So infinity divided by infinity will give you some finite number. That's the trick here. We will soon find out, but what we need to do here is kind of L'Hôpital, where we find $\lambda$ as a function of $V$. And it's $1$ minus some correction.
+
+[01:23:45]
+[Lecturer]: What does it mean it's $1$? It means that the chemical potential is zero. This is what we said at the beginning. Remember what is $\lambda$ and $\mu$. So let us look at this, but the picture that is emerging now is like this. I can have $\mu$—no, I want to plot $\lambda$. Now I plot $\lambda$, which is the chemical potential, as a function of $\rho \Lambda_T^3$. So again, I write here a dimensionless quantity. I can change temperature, I can change density. I can move on this line, and here it's going to be $1$, and here it's going to be something that goes to zero, and there is this critical point. What is this critical point? $2.612$.
+
+[01:24:35]
+[Lecturer]: That you will see this transition. And the magic is, according to this theory at least, I can change the bosons, I can have different masses, different atoms. If they are non-interacting, all of them will behave like this. Now this function is non-analytical, there is a cusp here. The derivatives are not continuous, and this is a signature of phase transition. This is what physicists really get excited about. Not anymore because of this, but this is a very general thing. Every phase transition has this discontinuity of some kind.
+
+[01:25:15]
+[Lecturer]: The reason why they are so excited about this—I don't want to disappoint you, because this theory is not really precise. Because close to this transition you need to take into consideration only the interactions. It's more complicated than this. But this is all what made statistical physics so great: working close to these phase transitions and finding the corrections due to the interactions, which is a much, much more complicated theory. So what we are doing here is elementary theory. If you go to, let's say, second degree, you'll see how around here there are deviations because of interactions. Remember, I'm neglecting the interaction between the particles.
+
+[01:26:00]
+[Lecturer]: So all the statistical physics after the '70s, '80s was involved around these points and theories, and these very strange behaviors close to these non-analytical points, leading to really amazing physics and all kinds of concepts. So let us define a diverging scale. What is the time? Okay, I should hurry up a bit. No, but we are close. So let us define a diverging scale. This is another thing, that close to a phase transition there is, in many cases, something that is diverging. So, diverging scale.
+
+[01:26:40]
+[Lecturer]: So we said that $\lambda$ is $1$ for $T < T_c$. I'll soon specify what is $T_c$ exactly, but it is given by this. And then what we will say is the following: that $\lambda$ is $1$—this is what we expect—in this limit of $a/V$. $a$ is not the $a$ that we had before, but something. So what are we saying here is that this is a small correction.
+
+[01:27:10]
+[Lecturer]: When $a$ is fixed, this is a small correction that will—and now we want to know what is this $a$. $a$ has units of volume, some volume. You can imagine what is the scale that must enter here. Maybe it's the density itself, maybe it's the wavelength. Okay, we will see what it is, but this is a small correction to $\lambda = 1 - a/V$. And we use—what do I use? I use this equation, let's call it—I don't remember—let's call it $\aleph$.
+
+[01:27:55]
+[Lecturer]: So from $\aleph$, what do we get? Okay, we get $\rho \Lambda_T^3$... So again, usually we just throw away this term if you are at high temperatures, but in the other limit which we are now studying, we are doing the opposite. $\mathrm{Li}_{3/2}(\lambda)$. But this $\lambda$ is $1$ to leading term. And you can calculate the corrections if you want these corrections, but soon I'll show you how this correction enters. This is plus $\frac{\Lambda_T^3}{V}$, this is this term. And then I write this as $\frac{1 - a/V}{1 - (1 - a/V)}$. This is this $\frac{\lambda}{1 - \lambda}$. What is all this junk? This is actually $N_0$, the number of particles.
+
+[01:29:00]
+[Lecturer]: And you see what is happening, this is kind of nice: this can be neglected, $1 - 1$ is $0$, minus $a/V$. Ah, this is nice. So I took the limit, this limit here with $V$, in such a way that it will be proportional to $V$ and then it will cancel this $V$. That's the trick here. So what we are left with is $\rho \Lambda_T^3$. What is $\mathrm{Li}_{3/2}(\lambda = 1)$? This I already said, this is the Riemann zeta function $\zeta(3/2)$ that we had before, which I always write as $\xi$, but it's a $\zeta$ function. I hope Riemann is not too upset.
+
+[01:29:45]
+[Lecturer]: And here I have $\Lambda_T^3 / V$ times $V$—$V$ goes upstairs—divided by $a$, and the $V$'s are cancelled. So I have this $a$, this small correction to the chemical potential, right? Because this is what I'm doing here: I'm correcting $\lambda$, $\lambda$ is the chemical potential. I'm correcting from this minus infinity thing. This is $\Lambda_T^3$—I'm just solving for $a$, so I'm just reorganizing here, I hope you don't mind—divided by $\rho \Lambda_T^3 - \zeta(3/2)$.
+
+[01:30:35]
+[Lecturer]: Again, this is the zeta function. This is this volume, it's a volume. Of course it's a volume, because we had here $a$, this is a volume divided by volume, this is dimensionless, and you see it is a volume here—this I didn't make a mistake. But you see what is happening here, this minus sign—because I moved it to the other side, because this is $a$—so you see when this condition, when this is zero, what is that? It's exactly this condition. What happens to this $a$?
+[Student]: It diverges.
+[Lecturer]: It diverges. It diverges and then—but this is when you're coming from high temperature, so we have this... So this $a$, if you are far, very low temperature, then it can be very small, and then the correction, I mean, yeah. So these are the corrections. So you can diverge when you are exactly at the point. But we are not exactly at the point, we are a little bit far from the point. But there is this scale that we have now just calculated.
+
+[01:31:50]
+[Lecturer]: So now let us look very quickly at what is $N_0$, because that is important. Again, using the same equations, it's all written already, I'm just tidying now. Um, so I have from this equation... I have... Yeah, so okay, so we need the $a$ to do that. So the density is $\mathrm{Li}_{3/2}(\lambda) / \Lambda_T^3$ plus $\frac{\lambda}{1 - \lambda}$—this is $N_0$—divided by $V$.
+
+[01:32:40]
+[Lecturer]: So, okay, we can also use $N_0 = \frac{\lambda}{1 - \lambda}$. Okay, we don't really need this equation, we can use it later. This is, as I mentioned already, this is what? This is $V/a$. Right? Because $\lambda$ is $1$, and this $\lambda$ is going to be $1$ on top, the correction is not important, $1 - 1$ is $0$, and then I get this $V/a$. But I know what is $a$, so I can write it as—I just organize a little bit—as $(\rho \Lambda_T^3 - 2.612) / \Lambda_T^3$ times volume. I just switched it.
+
+[01:33:30]
+[Lecturer]: Um, yeah, you see here when I switch it, it's $1/a$, so this goes away, these two go away, and you are left with $\rho V$. But what is $\rho \times V$?
+[Student]: What do you mean these two go away?
+[Lecturer]: It's trivial to see. I said you have $1/a$, so you have $\rho \Lambda_T^3$ divided by $\Lambda_T^3$, so you are just left with $\rho$. What is this guy? Ah, this is something I know, this is just $N$. So what I get is—and then I tidy it, I put it... Let us divide—what do I want to do? Yeah, so I have $N_0 = N$... What is this $2.612$?
+[Student]: It's the zeta function.
+[Lecturer]: Yeah, yeah, I know, I know, I know.
+[Student]: So what do you mean?
+[Lecturer]: What do I mean? From a physical point of view, it is by definition the critical temperature multiplied by $\rho$.
+
+[01:34:45]
+[Lecturer]: So this zeta function—this was the transition—was $\rho \Lambda_{T_c}^3$. Remember we had the condition, so once this number is this number, it's going to be here. So you have $V$, and here I have $\Lambda_T^3$. Is this clear? This number is $2.612$. This is the definition of this line we had here before.
+[Student]: Just on a specific equation.
+[Lecturer]: For a specific temperature that I'm looking for, for $T_c$. This temperature is the special temperature, so I'm looking for it. So this is the definition, this is this temperature, and you see here—oh sorry, this is to the power 3—and you see here $\rho \times V$, that is $N$.
+
+[01:35:30]
+[Lecturer]: So to summarize: now in this wavelength there is $\hbar$, there is mass, but you see everything will cancel except for the temperature. And it's the inverse of the—why? Again, $\Lambda_T$ goes like $1/\sqrt{T}$. So I'll have here $N_0 = N \left( 1 - (T/T_c)^{3/2} \right)$. This $3$ and this $2$ by definition gives you this $3/2$. So just plotting it: I see another—this is the second non-analytical function that we have after the $\lambda$.
+
+[01:36:50]
+[Lecturer]: So I can plot $N_0 / N$. Remember what this means: it means the number of particles in the ground state compared not to $1, 2, 100$, compared to the total number of particles. So this is a huge number, this capital $N$, Avogadro number of particles. It's a fraction. It goes from $1$ at zero temperature—this is trivial, because at zero temperature you go to the ground state. This is a function of $T/T_c$.
+
+[01:37:30]
+[Lecturer]: But when this $T/T_c$ is $1$, it goes like this, and here this formula tells you exactly how it goes with this exponent $3/2$ characterizing this transition. So in principle you can measure this, and see whether or not this $3/2$ is correct or not. Or change the dimension, and then you'll have maybe other types of exponent describing this thing. And again, this is a non-analytical function. And this is the condensation. Obviously up here there's no condensation, and this is the critical temperature below which this happens.
+
+[01:38:05]
+[Lecturer]: [Student]: The condensation is at high temperature?
+[Lecturer]: Condensation again—
+[Student]: Macro—
+[Lecturer]: No, the low—this is the low temperature. Here is the zero temperature, this is the high temperature.
+[Student]: Yeah, but if it's a curve...
+[Lecturer]: No, this is temperature, this is temperature. This is low temperature, below $T_c$. That is defined as low.
+[Student]: Maybe after.
+[Lecturer]: It's too late, I know.
+
+[01:38:30]
+[Lecturer]: So because it's so late, I will leave it as a simple exercise, because again, this definition here, $2.612$, gives you the critical temperature. All I need to know is—so this special temperature depends on the density. It's not some magical number; it will depend on how dense your system is. So for different densities, there are different temperatures. This is not a universal thing. What do I mean not universal? You change the density, you have different temperatures in principle.
+
+[01:39:10]
+[Lecturer]: Doesn't mean in practice that you can have it at room temperature, that's impossible. Because it's very hard to control the densities and things like that. So as I mentioned before, in practice this temperature is going to be very small. For rubidium, $500$ nanokelvin. And there were many Nobel Prizes for this, because the first Nobel Prize was Cohen-Tannoudji, which I mentioned—passed away recently—and he got the Nobel Prize just for cooling, to be able to cool. This is called laser cooling. And then other people came after him, Ketterle from MIT, and he measured the Bose-Einstein condensation once he could cool, etc., etc.
+
+[01:39:50]
+[Lecturer]: So you need to go to really low temperature, which means that at least for rubidium it was found not so long ago, even in your lifetime—maybe you were alive, maybe 25 years ago, he got the Nobel Prize. I don't remember. Okay, maybe you were not alive. But it's recent history on my scale. Okay.
+
+[01:40:15]
+[Lecturer]: So just what is this $T_c$? Again, I hope this is clear, this is when this is zero and then you go here, so $T_c$, let us write it down, is given by $k_B T_c = \rho^{2/3} \frac{2\pi \hbar^2}{m} \frac{1}{\zeta(3/2)^{2/3}}$, this magic Riemann function to the power $2/3$. Again, it depends on the density, and it's easy to understand why it's density to the power $2/3$. Because density is $1/\text{volume}$. One-third gives you length. To the power $2$ gives you $1/\text{length}^2$.
+
+[01:41:00]
+[Lecturer]: So this is $1/\text{length}^2$, this is $\hbar$—$\hbar^2$ over length squared divided by $m$ is an energy scale. So this is an energy scale given by $\hbar$, the density, and the mass. And this is what you kind of would expect, maybe. You just need to use dimensional analysis to find this. You could not find the zeta function, you could not find the $2\pi$. But this is the energy scale associated with some temperature, and something interesting happens. Now, dimensional analysis says something interesting surely happens here, but the fact that it is a phase transition, it's not trivial, of course. I mean, but this you could have guessed if you were looking for it, then you could guess it.
+
+[01:41:45]
+[Lecturer]: So this is this critical temperature, again associated with all kinds of non-analytical behaviors. We will stop here, and I will see you...

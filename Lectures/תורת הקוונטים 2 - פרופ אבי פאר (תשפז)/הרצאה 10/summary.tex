@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{10}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=qI9mt1v3ZBI}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 10: טור דייסון, פולס במערכת שתי רמות וכלל הזהב של פרמי}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+\usetikzlibrary{decorations.pathreplacing}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{21.12.2026}]{טור דייסון, פולס במערכת שתי רמות וכלל הזהב של פרמי}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{משוואת התנועה האינטגרלית וטור דייסון:} אופרטור הקידום בזמן בתמונת האינטראקציה $U_I(t)$ מקיים את המשוואה הדיפרנציאלית $i\hbar\partial_t U_I(t) = V_I(t) U_I(t)$ עם $U_I(0) = \idop$, השקולה למשוואה האינטגרלית $U_I(t) = \idop - \frac{i}{\hbar}\int_0^t dt'\,V_I(t')U_I(t')$. הצבה חוזרת מניבה את \textbf{טור דייסון} הסדור-בזמן: $U_I(t) = \idop + \sum_{n=1}^{\infty}\bigl(-\frac{i}{\hbar}\bigr)^n \int_0^t dt_1 \cdots \int_0^{t_{n-1}} dt_n\,V_I(t_1)\cdots V_I(t_n)$, שבו סדר האופרטורים קריטי מפני ש-$[V_I(t_1),V_I(t_2)] \neq 0$.
+  \item \textbf{אמפליטודת המעבר מסדר ראשון:} עבור מצב התחלתי עצמי $|i\rangle$ ומצב סופי עצמי $|f\rangle$ של $H_0$ עם הפרש תדרים $\omega_{fi} = (E_f - E_i)/\hbar$, מתקבל $c_f(t) = c_f^{(0)} - \frac{i}{\hbar}\int_0^t dt_1\,e^{i\omega_{fi} t_1} V_{fi}(t_1)$ — התמרת פורייה בחלון זמן סופי של איבר המטריצה $V_{fi}(t_1) = \langle f|V(t_1)|i\rangle$.
+  \item \textbf{פולס מרובע במערכת שתי רמות ושימור ההסתברות:} עבור פולס אחיד באורך $T$ והפרעה הרמיטית $V_{12} = V_{21}^* = V$, מתקבלת הסתברות המעבר $P_{1\to 2}(T) = \frac{|V|^2 T^2}{\hbar^2}\,\mathrm{sinc}^2(\Delta\omega T/2)$, ואילו בסדר ראשון $c_1(T) = 1$ (שימור הסתברות עד סדר $O(V)$ בלבד). התיקון מסדר שני $c_f^{(2)}(t) = -\frac{1}{\hbar^2}\sum_n \int_0^t dt_1 \int_0^{t_1} dt_2\,e^{i\omega_{fn}t_1} e^{i\omega_{ni}t_2} V_{fn}(t_1)V_{ni}(t_2)$ מתאר מסלולים דרך מצבי ביניים $|i\rangle \to |n\rangle \to |f\rangle$ ומשחזר במדויק את שימור ההסתברות $|c_1(T)|^2 + |c_2(T)|^2 = 1 + O(V^4)$.
+  \item \textbf{הפרעה הרמונית וקירוב הגל המסתובב:} עבור שדה קלאסי $V(t) = \hat{V}_0\cos(\omega_L t)$ הנדלק ב-$t=0$ בקרבת תהודת בליעה $\omega_L \approx \omega_{fi} > 0$, האיבר המהיר $e^{i(\omega_{fi}+\omega_L)t'}$ מתמצע לאפס לאורך מחזורים רבים, ומתקבל $P_{i\to f}(t) = \frac{|V_{fi}|^2 t^2}{4\hbar^2}\,\mathrm{sinc}^2\!\bigl(\frac{\omega_{fi}-\omega_L}{2}t\bigr)$.
+  \item \textbf{כלל הזהב של פרמי וסף היינון:} בגבול הזמנים הארוכים $\frac{t^2}{4}\mathrm{sinc}^2\!\bigl(\frac{\Delta t}{2}\bigr) \to \frac{\pi\hbar t}{2}\delta(E_f - E_i - \hbar\omega_L)$, כך שלאחר אינטגרציה על רצף מצבים בעל צפיפות $\rho(E_f)$ מתקבלת הסתברות יינון ליניארית בזמן $P_{\mathrm{ion}}(t) = \Gamma t$ וקצב קבוע $\Gamma = \frac{\pi}{2\hbar}|V_{fi}|^2\rho(E_f)\big|_{E_f = E_i + \hbar\omega_L}$ — המשחזר את תנאי הסף של איינשטיין לאפקט הפוטואלקטרי ללא קוונטיזציה של שדה האור.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.5cm} R{4.2cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+המילטוניאן בלתי מופרע (קבוע בזמן) והפרעה תלויה בזמן & $H_0,\; V(t)$ \\
+מצבים עצמיים של $H_0$ עם אנרגיות $E_n = \hbar\omega_n$ ותדרי מעבר $\omega_{fi} \equiv \omega_f - \omega_i$ & $|n\rangle,\; |i\rangle,\; |f\rangle,\; \omega_{fi}$ \\
+מצב המערכת וההפרעה בתמונת האינטראקציה: $V_I(t) = e^{\frac{i}{\hbar}H_0 t}V(t)e^{-\frac{i}{\hbar}H_0 t}$ & $|\psi_I(t)\rangle,\; V_I(t)$ \\
+אופרטור הקידום בזמן (פרופגטור) בתמונת שרדינגר ובתמונת האינטראקציה & $U(t,t_0),\; U_I(t)$ \\
+אופרטור היחידה ואיבר סדר $n$ בפיתוח ההפרעות & $\idop,\; U_I^{(n)}(t),\; c_f^{(n)}(t)$ \\
+אמפליטודת ההיטל של $|\psi_I(t)\rangle$ על $|f\rangle$ והסתברות המעבר $P_{i\to f}(t) = |c_f(t)|^2$ & $c_f(t),\; P_{i\to f}(t)$ \\
+איבר מטריצה של ההפרעה בין מצבים עצמיים של $H_0$ & $V_{fi}(t) \equiv \langle f|V(t)|i\rangle$ \\
+פונקציית $\mathrm{sinc}$ הבלתי-מנורמלת (מוסכמת הפיזיקה): $\mathrm{sinc}(x) \equiv \frac{\sin x}{x}$ & $\mathrm{sinc}(x)$ \\
+הפרעה הרמונית דיפולית $\hat{V}_0 = -\vec{d}\cdot\vec{E}_0$ בתדר לייזר $\omega_L$ & $V(t) = \hat{V}_0\cos(\omega_L t)$ \\
+צפיפות המצבים ברצף (לפי אנרגיה $E$ או לפי תדר $\omega$, כאשר $\rho_\omega(\omega) = \hbar\rho(E)$) & $\rho(E),\; \rho_\omega(\omega)$ \\
+קצב המעבר הקבוע לרצף לפי כלל הזהב של פרמי ($P_{\mathrm{ion}}(t) = \Gamma t$) & $\Gamma$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: Time-Evolution Operator in the Interaction Picture and Dyson Series
+% ==============================================================================
+\section{אופרטור הקידום בתמונת האינטראקציה וטור דייסון}
+
+בהמשך למבוא לתורת ההפרעות התלויות בזמן ולהגדרת תמונת האינטראקציה מן ההרצאה הקודמת, נשלים כעת את הפיתוח הפורמלי של אופרטור הקידום בזמן (הפרופגטור) כטור הפרעות מסודר — טור דייסון — ונגזור ממנו את הנוסחה הכללית לאמפליטודת המעבר מסדר ראשון.
+
+\subsection[הגדרת הפרופגטור ותזכורת לתמונת האינטראקציה]{הגדרת הפרופגטור ותזכורת לתמונת האינטראקציה\timestamp{00:18:25}}
+
+נבחן מערכת קוונטית המתוארת על ידי המילטוניאן מהצורה $H(t) = H_0 + V(t)$, כאשר $H_0$ הוא המילטוניאן מוכר ובלתי תלוי בזמן (שמצביו העצמיים $|n\rangle$ ואנרגיותיו $E_n = \hbar\omega_n$ ידועים), ואילו $V(t)$ היא הפרעה קטנה התלויה בזמן. מטרת הבעיה היא פתרון הדינמיקה: מציאת המצב $|\psi(t)\rangle$ בכל רגע $t$ מתוך מצב ההתחלה הנתון $|\psi(t_0)\rangle$ (בדרך כלל $t_0 = 0$). מאחר שמשוואת שרדינגר היא ליניארית, קיים אופרטור ליניארי יחיד המקשר בין שני הווקטורים הללו — \textbf{אופרטור הקידום בזמן} (או \textbf{הפרופגטור}) $U(t,t_0)$:
+\begin{equation}
+|\psi(t)\rangle = U(t,t_0)\,|\psi(t_0)\rangle, \qquad U(t_0,t_0) = \idop.
+\label{eq:prop_def}
+\end{equation}
+מטרת תורת ההפרעות התלויות בזמן היא לפתח את הפרופגטור בטור חזקות סדור של $V(t)$, שבו כל איבר ניתן לחישוב מפורש באמצעות הגדלים הידועים של $H_0$.
+
+הצעד הראשון בדרך לפיתוח זה הוא המעבר מ\textbf{תמונת שרדינגר},
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle = \bigl(H_0 + V(t)\bigr)|\psi(t)\rangle,
+\label{eq:schrodinger_full}
+\end{equation}
+אל \textbf{תמונת האינטראקציה} (בדומה למעבר למערכת מסתובבת או לאמפליטודה המשתנה לאט בתורת השדות), באמצעות ההגדרה:
+\begin{equation}
+|\psi(t)\rangle = e^{-\frac{i}{\hbar}H_0 t}\,|\psi_I(t)\rangle \quad \Longleftrightarrow \quad |\psi_I(t)\rangle = e^{+\frac{i}{\hbar}H_0 t}\,|\psi(t)\rangle.
+\label{eq:int_pic_def}
+\end{equation}
+בהיעדר הפרעה ($V(t) = 0$), מצב התחלתי $|\psi(0)\rangle = \sum_n c_n |n\rangle$ מתפתח לפי $|\psi(t)\rangle = \sum_n c_n e^{-i\omega_n t}|n\rangle = e^{-\frac{i}{\hbar}H_0 t}|\psi(0)\rangle$. השוואה להגדרה~\eqref{eq:int_pic_def} מראה שתחת $H_0$ בלבד אין כל דינמיקה בתמונת האינטראקציה:
+\begin{equation}
+V(t) = 0 \quad \Longrightarrow \quad |\psi_I(t)\rangle = |\psi(0)\rangle \qquad \forall\, t.
+\label{eq:free_stationary}
+\end{equation}
+הצבת~\eqref{eq:int_pic_def} במשוואת שרדינגר~\eqref{eq:schrodinger_full} מבטלת במדויק את האיבר $H_0$ משני האגפים ומותירה את המשוואה המדויקת עבור $|\psi_I(t)\rangle$:
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}|\psi_I(t)\rangle = V_I(t)\,|\psi_I(t)\rangle, \qquad V_I(t) \equiv e^{+\frac{i}{\hbar}H_0 t}\,V(t)\,e^{-\frac{i}{\hbar}H_0 t}.
+\label{eq:int_schrodinger}
+\end{equation}
+כך בודדה ההתפתחות החופשית והמהירה של $H_0$ אל תוך ההפרעה $V_I(t)$, וכל שינוי של $|\psi_I(t)\rangle$ נובע מן ההפרעה בלבד.
+
+\subsection[משוואה דיפרנציאלית ואינטגרלית עבור הפרופגטור]{משוואה דיפרנציאלית ואינטגרלית עבור הפרופגטור\timestamp{00:35:05}}
+
+נגדיר כעת את אופרטור הקידום בזמן בתמונת האינטראקציה $U_I(t) \equiv U_I(t,0)$ (כאשר ב-$t=0$ מתלכדות שתי התמונות, $|\psi_I(0)\rangle = |\psi(0)\rangle$):
+\begin{equation}
+|\psi_I(t)\rangle = U_I(t)\,|\psi(0)\rangle.
+\label{eq:ui_state_def}
+\end{equation}
+גזירת~\eqref{eq:ui_state_def} לפי הזמן $t$ (כאשר $|\psi(0)\rangle$ קבוע בזמן) והצבת משוואת התנועה~\eqref{eq:int_schrodinger} מניבות:
+\begin{equation}
+i\hbar\frac{\partial U_I(t)}{\partial t}\,|\psi(0)\rangle = i\hbar\frac{\partial}{\partial t}|\psi_I(t)\rangle = V_I(t)\,|\psi_I(t)\rangle = V_I(t)\,U_I(t)\,|\psi(0)\rangle.
+\label{eq:ui_diff_derivation}
+\end{equation}
+מאחר ששוויון~\eqref{eq:ui_diff_derivation} מתקיים לכל מצב התחלתי שרירותי $|\psi(0)\rangle$, הוא תקף כשוויון אופרטורי מלא. כלומר, הפרופגטור $U_I(t)$ מקיים את אותה משוואת שרדינגר כמו וקטור המצב:
+\begin{equation}
+i\hbar\frac{\partial U_I(t)}{\partial t} = V_I(t)\,U_I(t), \qquad U_I(0) = \idop.
+\label{eq:ui_ode}
+\end{equation}
+
+בשלב הבא נהפוך את המשוואה הדיפרנציאלית~\eqref{eq:ui_ode} ל\textbf{משוואה אינטגרלית} שקולה על ידי חלוקה ב-$i\hbar$ ואינטגרציה על הזמן מ-$0$ עד $t$:
+\begin{equation}
+U_I(t) - U_I(0) = -\frac{i}{\hbar}\int_0^t dt'\,V_I(t')\,U_I(t') \quad \Longrightarrow \quad U_I(t) = \idop - \frac{i}{\hbar}\int_0^t dt'\,V_I(t')\,U_I(t').
+\label{eq:ui_integral}
+\end{equation}
+בשלב זה טרם הוכנס שום קירוב — המשוואות~\eqref{eq:schrodinger_full}, \eqref{eq:ui_ode} ו-\eqref{eq:ui_integral} שקולות לחלוטין. אולם בעוד המשוואה הדיפרנציאלית אינה נוחה לפיתוח ישיר, הצורה האינטגרלית~\eqref{eq:ui_integral} קושרת את $U_I(t)$ לערכיו בזמנים קודמים $t' \in [0,t]$ דרך גורם הכופל את ההפרעה הקטנה $V_I(t')$, ולכן היא מתאימה באופן טבעי לפיתוח איטרטיבי לפי סדרים עולים של $V_I$.
+
+חשוב להבחין בין שתי טענות שונות שבהן מופיע אופרטור היחידה $\idop$:
+\begin{enumerate}
+  \item \textbf{תנאי התחלה מדויק:} $U_I(0) = \idop$ תקף תמיד, בכל סדר הפרעה, משום שבפרק זמן אפסי לא מתרחש כל שינוי במצב.
+  \item \textbf{קירוב סדר אפס ($V = 0$):} לפי~\eqref{eq:free_stationary}, בהיעדר הפרעה מתקיים $U_I^{(0)}(t) = \idop$ \emph{לכל} זמן $t$, שכן תמונת האינטראקציה כבר ספגה את הדינמיקה החופשית של $H_0$.
+\end{enumerate}
+
+\subsection[פיתוח איטרטיבי וטור דייסון הכללי]{פיתוח איטרטיבי וטור דייסון הכללי\timestamp{00:48:16}}
+
+נפרק את הפרופגטור לסכום תרומות לפי סדרי ההפרעה, $U_I(t) = U_I^{(0)}(t) + U_I^{(1)}(t) + U_I^{(2)}(t) + \cdots$, כאשר $U_I^{(n)}(t) \propto V_I^n$. הצבה חוזרת (איטרציית פיקארד) בתוך המשוואה האינטגרלית~\eqref{eq:ui_integral} מייצרת את הסדרים בזה אחר זה:
+\begin{itemize}
+  \item \textbf{סדר אפס:} מציבים $V_I = 0$ ומקבלים $U_I^{(0)}(t) = \idop$.
+  \item \textbf{עד סדר ראשון:} מציבים את קירוב הסדר האפס $U_I(t') \approx \idop$ בתוך האינטגרל ב-\eqref{eq:ui_integral}:
+  \begin{equation}
+  U_I(t) \approx \idop - \frac{i}{\hbar}\int_0^t dt_1\,V_I(t_1).
+  \label{eq:dyson_1st}
+  \end{equation}
+  \item \textbf{עד סדר שני:} מציבים את הביטוי המשופר~\eqref{eq:dyson_1st} (עבור הזמן $t_1$) בחזרה אל תוך האינטגרל ב-\eqref{eq:ui_integral}:
+  \begin{align}
+  U_I(t) &\approx \idop - \frac{i}{\hbar}\int_0^t dt_1\,V_I(t_1)\left[\idop - \frac{i}{\hbar}\int_0^{t_1} dt_2\,V_I(t_2)\right] \nonumber \\
+  &= \idop - \frac{i}{\hbar}\int_0^t dt_1\,V_I(t_1) + \left(-\frac{i}{\hbar}\right)^2 \int_0^t dt_1 \int_0^{t_1} dt_2\,V_I(t_1)\,V_I(t_2).
+  \label{eq:dyson_2nd}
+  \end{align}
+  \item \textbf{עד סדר שלישי:} הצבה נוספת של~\eqref{eq:dyson_2nd} מוסיפה אינטגרל משולש עם מקדם $\bigl(-\frac{i}{\hbar}\bigr)^3$:
+  \begin{equation}
+  U_I^{(3)}(t) = \left(-\frac{i}{\hbar}\right)^3 \int_0^t dt_1 \int_0^{t_1} dt_2 \int_0^{t_2} dt_3\,V_I(t_1)\,V_I(t_2)\,V_I(t_3).
+  \label{eq:dyson_3rd}
+  \end{equation}
+\end{itemize}
+המשך התהליך לאינסוף מוביל לביטוי הפורמלי הכללי של אופרטור הקידום בתמונת האינטראקציה.
+
+\begin{defbox}[breakable=false]{טור דייסון (\textenglish{Dyson Series})}
+אופרטור הקידום בזמן בתמונת האינטראקציה מ-$t_0 = 0$ עד $t$ נתון על ידי הטור הסדור-בזמן:
+\begin{equation}
+U_I(t) = \idop + \sum_{n=1}^{\infty} \left(-\frac{i}{\hbar}\right)^n \int_0^t dt_1 \int_0^{t_1} dt_2 \cdots \int_0^{t_{n-1}} dt_n \, V_I(t_1)\,V_I(t_2)\cdots V_I(t_n).
+\label{eq:dyson_general}
+\end{equation}
+בכל איבר מסדר $n$ מתקיים סדר הזמנים $t \ge t_1 \ge t_2 \ge \dots \ge t_n \ge 0$, והאופרטורים פועלים על המצב ההתחלתי לפי הסדר הכרונולוגי: $V_I(t_n)$ (המוקדם ביותר) פועל ראשון מימין, ואחריו $V_I(t_{n-1})$ וכן הלאה עד $V_I(t_1)$ (המאוחר ביותר) משמאל.
+\end{defbox}
+
+\textbf{מדוע סדר הזמנים קריטי?} האופרטור $V_I(t)$ תלוי בזמן, ובאופן כללי אופרטור אינו מתחלף עם עצמו בזמנים שונים:
+\begin{equation}
+\bigl[V_I(t_1),\, V_I(t_2)\bigr] \neq 0 \qquad (t_1 \neq t_2).
+\label{eq:noncommute_vi}
+\end{equation}
+ראוי לשים לב שגם כאשר ההפרעה בתמונת שרדינגר היא מן הצורה הפריקה $V(t) = \hat{V}_0\,g(t)$ (כך ש-$[V(t_1), V(t_2)] = 0$), ההפרעה בתמונת האינטראקציה $V_I(t) = g(t)\,e^{\frac{i}{\hbar}H_0 t}\hat{V}_0 e^{-\frac{i}{\hbar}H_0 t}$ \emph{אינה} מתחלפת עם עצמה בזמנים שונים כל עוד $[H_0, \hat{V}_0] \neq 0$. לפיכך לא ניתן להחליף את סדר המכפלה $V_I(t_1)\cdots V_I(t_n)$ או לפרק בפשטות את האינטגרלים המקוננים למכפלת אינטגרלים בלתי תלויים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0]
+  % Left panel: 2D integration simplex 0 <= t2 <= t1 <= t
+  \begin{scope}[shift={(0,0)}]
+    \fill[ochrebg] (0,0) -- (3.2,0) -- (3.2,3.2) -- cycle;
+    \draw[dashed, slate, line width=0.8pt] (0,3.2) -- (3.2,3.2) -- (3.2,0);
+    \draw[navy, line width=1.1pt] (0,0) -- (3.2,3.2);
+    \draw[->, line width=0.9pt, >=Stealth] (-0.2,0) -- (3.8,0) node[right, font=\small] {$t_1$};
+    \draw[->, line width=0.9pt, >=Stealth] (0,-0.2) -- (0,3.7) node[above, font=\small] {$t_2$};
+    \node[below, font=\small] at (3.2,0) {$t$};
+    \node[left, font=\small] at (0,3.2) {$t$};
+    \node[font=\footnotesize, text=navy, rotate=45, fill=white, inner sep=1.5pt] at (1.55,1.55) {$t_2 = t_1$};
+    \node[font=\footnotesize, text=ochre, align=center] at (2.0,0.72) {$0 \le t_2 \le t_1 \le t$\\[2pt]\texthebrew{תחום האינטגרציה}};
+    \node[font=\footnotesize, text=slate, align=center] at (0.85,2.55) {$t_2 > t_1$\\[1pt]\texthebrew{(אסור)}};
+    \node[font=\bfseries\small, text=navy] at (1.65,-0.95) {\texthebrew{(a) סימפלקס האינטגרציה בסדר שני}};
+  \end{scope}
+
+  % Right panel: Chronological operator ordering timeline
+  \begin{scope}[shift={(5.4,1.55)}]
+    \draw[->, line width=1.1pt, slate, >=Stealth] (0,0) -- (6.2,0) node[right, font=\small] {\texthebrew{זמן}};
+    \foreach \x/\lbl in {0.4/0, 1.8/t_n, 3.6/t_2, 4.9/t_1, 5.7/t} {
+      \draw[slate, line width=0.9pt] (\x,-0.12) -- (\x,0.12);
+      \node[below=3pt, font=\small] at (\x,-0.1) {$\lbl$};
+    }
+    \node[font=\small, text=slate] at (2.7,0.35) {$\cdots$};
+    % Interaction vertices
+    \foreach \x/\vname in {1.8/V_I(t_n), 3.6/V_I(t_2), 4.9/V_I(t_1)} {
+      \fill[burgundy] (\x,0) circle (2.6pt);
+      \draw[->, burgundy, line width=0.9pt, shortarrow] (\x,0.75) -- (\x,0.14);
+      \node[above=1pt, font=\footnotesize, text=burgundy] at (\x,0.75) {$\vname$};
+    }
+    \node[draw=navy, fill=navybg, rounded corners=2pt, font=\small, inner sep=5pt] at (3.1,-1.45)
+      {$\underbrace{V_I(t_1)}_{\text{\texthebrew{פועל אחרון}}} \cdots V_I(t_2)\;\underbrace{V_I(t_n)}_{\text{\texthebrew{פועל ראשון}}}\,|\psi(0)\rangle$};
+    \node[font=\bfseries\small, text=navy] at (3.1,-2.5) {\texthebrew{(b) סדר הפעולה הכרונולוגי בטור דייסון}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מבנה סידור הזמנים בטור דייסון: (a) משולש האינטגרציה $0 \le t_2 \le t_1 \le t$ (אזור צבוע בכתום) במחצית הקובייה $[0,t]^2$ עבור האיבר מסדר שני; (b) הפרעות $V_I(t_k)$ הפועלות בזמנים עוקבים (אדום), כאשר האופרטור בזמן המוקדם ביותר $t_n$ פועל ראשון על $|\psi(0)\rangle$ מימין והאופרטור המאוחר ביותר $t_1$ פועל אחרון משמאל.}
+\label{fig:dyson_ordering}
+\end{figure}
+
+\begin{aibox}[breakable=false]{הבהרה מתמטית: סימטריזציה ואופרטור סידור הזמן $\mathcal{T}$}
+כפי שמודגם באיור~\ref{fig:dyson_ordering} (סעיף \textenglish{(a)}), עבור $n=2$ אינטגרל הסימפלקס מכסה בדיוק מחצית מן הריבוע $[0,t]^2$. אם מגדירים את \textbf{אופרטור סידור הזמן} $\mathcal{T}$ המציב תמיד את האופרטור בעל הזמן המאוחר יותר משמאל — כלומר $\mathcal{T}[V_I(t_1)V_I(t_2)] = V_I(t_1)V_I(t_2)$ עבור $t_1 \ge t_2$ ו-$V_I(t_2)V_I(t_1)$ עבור $t_2 > t_1$ — אזי האינטגרל על המשולש השני ($t_2 > t_1$) שווה במדויק לאינטגרל על המשולש הראשון (על ידי החלפת שמות משתני האינטגרציה $t_1 \leftrightarrow t_2$). באופן כללי, הקובייה $[0,t]^n$ מתפרקת לכדי \textenglish{$n!$} סימפלקסים שווי-תרומה, ולכן טור דייסון~\eqref{eq:dyson_general} מקבל את הצורה הקומפקטית:
+\[
+U_I(t) = \sum_{n=0}^{\infty} \frac{1}{n!}\left(-\frac{i}{\hbar}\right)^n \int_0^t dt_1 \cdots \int_0^t dt_n\,\mathcal{T}\!\bigl[V_I(t_1)\cdots V_I(t_n)\bigr] \equiv \mathcal{T}\exp\!\left(-\frac{i}{\hbar}\int_0^t dt'\,V_I(t')\right).
+\]
+במקרה המיוחד שבו $[V_I(t_1), V_I(t_2)] = 0$ לכל $t_1, t_2$, אופרטור $\mathcal{T}$ הופך למיותר והביטוי מצטמצם לאקספוננט הרגיל $\exp\!\bigl(-\frac{i}{\hbar}\int_0^t dt'\,V_I(t')\bigr)$.
+\end{aibox}
+
+\subsection[תנאי התקפות, פירוק DC/AC ואמפליטודת המעבר מסדר ראשון]{תנאי התקפות, פירוק \textenglish{DC/AC} ואמפליטודת המעבר מסדר ראשון\timestamp{01:08:23}}
+
+לפני שניישם את טור דייסון, נבחן את תנאי התקפות של קטיעת הטור בסדר נמוך ואת הפירוק המעשי של ההפרעה:
+\begin{itemize}
+  \item \textbf{פירוק לרכיב \textenglish{DC} ורכיב \textenglish{AC}:} אם להפרעה $V(t)$ קיים ממוצע זמן בלתי מתאפס (רכיב סטטי, \textenglish{DC}), כדאי לבלוע אותו אל תוך $H_0$ (ולטפל בו באמצעות תורת ההפרעות הבלתי תלויה בזמן), כך שבתורת ההפרעות התלויות בזמן מטפלים אך ורק בחלק המשתנה בזמן (\textenglish{AC}).
+  \item \textbf{גודל ההפרעה לעומת משך הזמן:} בתורת ההפרעות התלויות בזמן, השאלה אם האיבר מסדר ראשון קטן ביחס ל-$\idop$ תלויה \emph{בשניהם יחד}: בעוצמת ההפרעה $|V|$ \emph{ובמשך האינטראקציה} $t$. עבור פרק זמן קצר דיו הקירוב מסדר ראשון תקף תמיד; לעומת זאת, גם עבור הפרעה חלשה מאוד, בחלוף זמן ארוך מספיק עלולה ההשפעה להצטבר ולדרוש סדרים גבוהים יותר. (בניתוח זה מניחים בנוסף כי שדה ההפרעה מחושב מקומית במיקום האטום, כך שניתן להזניח אפקטי פיגור זמן — \textenglish{retardation} — לאורך ממדי המערכת.)
+  \item \textbf{משמעות פיזיקלית:} האיבר $\idop$ מתאר מצב שמתקדם ללא הפרעה לפי $H_0$; האיבר מסדר ראשון מתאר פעולה \emph{יחידה} של ההפרעה ברגע כלשהו $t_1 \in [0,t]$ (בסיכום על כל הזמנים האפשריים); האיבר מסדר שני מתאר שתי פעולות עוקבות של ההפרעה בזמנים $t_2$ ו-$t_1$, וכן הלאה — מבנה הזהה רעיונית להתפתחות דיאגרמות פיינמן לפי מספר הקודקודים.
+\end{itemize}
+
+נחזור כעת לחישוב המצב המפורש. נפרש את $|\psi_I(t)\rangle$ בבסיס המצבים העצמיים $\{|m\rangle\}$ של ההמילטוניאן הבלתי מופרע $H_0$:
+\begin{equation}
+|\psi_I(t)\rangle = \sum_m c_m(t)\,|m\rangle, \qquad |\psi(0)\rangle = \sum_m c_m^{(0)}\,|m\rangle,
+\label{eq:state_expansion}
+\end{equation}
+כאשר $c_m^{(0)} \equiv c_m(0)$ הם המקדמים ההתחלתיים הידועים. נדגיש כי בניגוד לתורת ההפרעות הבלתי תלויות בזמן, המצבים $|m\rangle$ עצמם \emph{אינם} מתוקנים כאן — הם משמשים בסיס קבוע, וכל השפעת ההפרעה מתבטאת בהתפתחות בזמן של המקדמים $c_m(t)$.
+
+כדי למצוא את המקדם $c_f(t) = \langle f|\psi_I(t)\rangle$ עבור מצב סופי $|f\rangle$ כלשהו עד סדר ראשון, נטיל את הקירוב~\eqref{eq:dyson_1st} על $|\psi(0)\rangle \equiv |i\rangle$:
+\begin{equation}
+c_f(t) = \langle f|U_I(t)|i\rangle \approx \langle f|\left[\idop - \frac{i}{\hbar}\int_0^t dt_1\,V_I(t_1)\right]|i\rangle = c_f^{(0)} - \frac{i}{\hbar}\int_0^t dt_1\,\langle f|V_I(t_1)|i\rangle.
+\label{eq:cf_1st_vi}
+\end{equation}
+כאשר המצב ההתחלתי $|i\rangle$ והמצב הסופי $|f\rangle$ הם מצבים עצמיים של $H_0$ (עם אנרגיות $E_i = \hbar\omega_i$ ו-$E_f = \hbar\omega_f$), נציב את ההגדרה $V_I(t_1) = e^{\frac{i}{\hbar}H_0 t_1} V(t_1) e^{-\frac{i}{\hbar}H_0 t_1}$ ונפעיל את האקספוננט הימני על $|i\rangle$ ואת האקספוננט השמאלי על $\langle f|$:
+\begin{equation}
+\langle f|e^{\frac{i}{\hbar}H_0 t_1} V(t_1) e^{-\frac{i}{\hbar}H_0 t_1}|i\rangle = e^{i\omega_f t_1}\,\langle f|V(t_1)|i\rangle\,e^{-i\omega_i t_1} = e^{i(\omega_f - \omega_i)t_1}\,V_{fi}(t_1).
+\label{eq:vi_matrix_elem}
+\end{equation}
+מכאן מתקבלת הנוסחה המרכזית לאמפליטודת המעבר מסדר ראשון.
+
+\begin{defbox}[breakable=false]{אמפליטודת המעבר מסדר ראשון (התמרת פורייה בחלון סופי)}
+עבור מצבים עצמיים $|i\rangle, |f\rangle$ של $H_0$, אמפליטודת המצב $|f\rangle$ בזמן $t$ (עד סדר ראשון ב-$V$) נתונה על ידי:
+\begin{equation}
+c_f(t) = c_f^{(0)} - \frac{i}{\hbar}\int_0^t dt_1\,e^{i\omega_{fi} t_1}\,V_{fi}(t_1),
+\label{eq:first_order_amp}
+\end{equation}
+כאשר $\omega_{fi} \equiv \omega_f - \omega_i = (E_f - E_i)/\hbar$ הוא תדר המעבר האטומי ו-$V_{fi}(t_1) \equiv \langle f|V(t_1)|i\rangle$ הוא איבר המטריצה של ההפרעה בתמונת שרדינגר. עבור $|f\rangle \neq |i\rangle$ (כאשר $c_f^{(0)} = 0$), הסתברות המעבר היא $P_{i\to f}(t) = |c_f(t)|^2$.
+\end{defbox}
+
+הביטוי~\eqref{eq:first_order_amp} נושא משמעות פיזיקלית שקופה במיוחד: האינטגרל $\int_0^t dt_1\,e^{i\omega_{fi} t_1} V_{fi}(t_1)$ הוא \textbf{התמרת פורייה בחלון זמן סופי} $[0,t]$ של ההפרעה $V_{fi}(t_1)$ בתדר המעבר $\omega_{fi}$. לפיכך, מעבר יעיל מ-$|i\rangle$ אל $|f\rangle$ מתרחש רק כאשר לספקטרום התדרים של ההפרעה יש רכיב משמעותי בסביבת התדר $\omega_{fi}$.
+
+% ==============================================================================
+% Chapter 2: Square Pulse in a Two-Level System and Second-Order Perturbation
+% ==============================================================================
+\clearpage
+\section{פולס מרובע במערכת שתי רמות ותיקון מסדר שני}
+
+כדי לבחון את פורמליזם ההפרעות התלויות בזמן במקרה פשוט ומפורש, ננתח מערכת שתי רמות החשופה לפולס מרובע בזמן. דוגמה זו תחשוף הן את תופעת ההתרחבות הספקטרלית בזמן סופי והן את השאלה העקרונית של שימור ההסתברות, אשר תוביל אותנו ישירות לחישוב התיקון מסדר שני ולפרשנותו הדינמית.
+
+\subsection[הגדרת מערכת שתי הרמות וחישוב המעבר מסדר ראשון]{הגדרת מערכת שתי הרמות וחישוב המעבר מסדר ראשון\timestamp{01:29:00}}
+
+נבחן מערכת בעלת שני מצבים עצמיים של $H_0$, המסומנים $|1\rangle$ ו-$|2\rangle$ (כגון ספין-$\frac{1}{2}$ בשדה קבוע או זוג רמות אטומיות), שההמילטוניאן הבלתי מופרע שלה הוא אלכסוני:
+\begin{equation}
+H_0 = \begin{pmatrix} \hbar\omega_1 & 0 \\ 0 & \hbar\omega_2 \end{pmatrix}, \qquad \Delta\omega \equiv \omega_2 - \omega_1.
+\label{eq:two_level_h0}
+\end{equation}
+על המערכת מופעלת הפרעה הרמיטית בלתי-אלכסונית המצמדת את שני המצבים דרך מעטפת זמן $g(t)$:
+\begin{equation}
+V(t) = \begin{pmatrix} 0 & V \\ V^* & 0 \end{pmatrix} g(t), \qquad
+g(t) = \begin{cases} 1, & 0 \le t \le T, \\ 0, & \hebmath{אחרת}. \end{cases}
+\label{eq:two_level_v}
+\end{equation}
+לשם פשטות נניח כי קבוע הצימוד $V$ ממשי ($V^* = V$, כך ש-$V_{21} = V_{12} = V$). המערכת מתחילה ב-$t=0$ במצב $|1\rangle$, כלומר $|\psi(0)\rangle = |1\rangle$ ($c_1^{(0)} = 1,\; c_2^{(0)} = 0$), ונשאל מהי ההסתברות למצוא אותה במצב $|2\rangle$ בתום הפולס, ברגע $t = T$. (לכל $t > T$ ההפרעה כבויה, $g(t)=0$, ולכן המקדמים $c_m(t)$ אינם משתנים עוד.)
+
+נציב את הנתונים בנוסחת הסדר הראשון~\eqref{eq:first_order_amp} עבור $|i\rangle = |1\rangle$ ו-$|f\rangle = |2\rangle$. מאחר ש-$c_2^{(0)} = 0$ ו-$\langle 2|V(t_1)|1\rangle = V$ לכל $t_1 \in [0,T]$, מתקבל:
+\begin{align}
+c_2(T) &= -\frac{i}{\hbar}\int_0^T dt_1\,e^{i(\omega_2 - \omega_1)t_1}\,V = -\frac{i V}{\hbar}\left.\frac{e^{i\Delta\omega\,t_1}}{i\Delta\omega}\right|_0^T \nonumber \\
+&= -\frac{V}{\hbar}\,\frac{e^{i\Delta\omega T} - 1}{\Delta\omega} = -\frac{V}{\hbar}\,e^{i\frac{\Delta\omega T}{2}}\,\frac{e^{i\frac{\Delta\omega T}{2}} - e^{-i\frac{\Delta\omega T}{2}}}{\Delta\omega}.
+\label{eq:c2_eval_steps}
+\end{align}
+נשתמש בזהות $e^{ix} - e^{-ix} = 2i\sin x$ ונכפיל ונחלק במשך הפולס $T$:
+\begin{equation}
+c_2(T) = -\frac{i V T}{\hbar}\,e^{i\frac{\Delta\omega T}{2}}\,\frac{\sin\!\bigl(\frac{\Delta\omega T}{2}\bigr)}{\frac{\Delta\omega T}{2}} = -\frac{i V T}{\hbar}\,e^{i\frac{\Delta\omega T}{2}}\,\mathrm{sinc}\!\left(\frac{\Delta\omega T}{2}\right),
+\label{eq:c2_exact_1st}
+\end{equation}
+כאשר הגדרנו את פונקציית $\mathrm{sinc}$ הבלתי-מנורמלת $\mathrm{sinc}(x) \equiv \frac{\sin x}{x}$ (עם $\mathrm{sinc}(0) = 1$). בעת מעבר להסתברות המעבר, גורם הפאזה $-i e^{i\Delta\omega T/2}$ (שערכו המוחלט $1$) נופל ומתקבלת התוצאה הבאה.
+
+\begin{defbox}[breakable=false]{הסתברות המעבר עבור פולס מרובע במערכת שתי רמות}
+בסדר ראשון בתורת ההפרעות, הסתברות המעבר מ-$|1\rangle$ ל-$|2\rangle$ בתום פולס מרובע באורך $T$ היא:
+\begin{equation}
+P_{1\to 2}(T) = \bigl|c_2(T)\bigr|^2 = \frac{V^2 T^2}{\hbar^2}\,\mathrm{sinc}^2\!\left(\frac{\Delta\omega T}{2}\right) = \frac{4V^2}{\hbar^2 (\Delta\omega)^2}\,\sin^2\!\left(\frac{\Delta\omega T}{2}\right).
+\label{eq:p12_square_pulse}
+\end{equation}
+\end{defbox}
+
+תוצאה~\eqref{eq:p12_square_pulse} מגלמת תחרות מרתקת בין שתי תלויות בזמן $T$, המומחשת באיור~\ref{fig:square_pulse}:
+\begin{itemize}
+  \item \textbf{בתהודה או בזמנים קצרים ($\Delta\omega T \ll 1$):} מאחר ש-$\mathrm{sinc}(0) = 1$, ההסתברות גדלה \emph{ריבועית} בזמן, $P_{1\to 2}(T) \approx \frac{V^2 T^2}{\hbar^2}$ (ובהתאם, הקירוב תקף רק כל עוד $\frac{|V|T}{\hbar} \ll 1$).
+  \item \textbf{מחוץ לתהודה ($\Delta\omega \neq 0$):} הפונקציה $\mathrm{sinc}^2(\Delta\omega T/2)$ מתנודדת ומגיעה לאפס בכל פעם ש-$\Delta\omega T = 2\pi k$ ($k \in \mathbb{Z}\setminus\{0\}$). ככל ש-$T$ גדל, רוחב האונה המרכזית $\Delta\omega \sim 2\pi/T$ הולך ומצטמצם — ביטוי ישיר של יחס אי-הוודאות זמן-אנרגיה: פולס קצר מכיל ספקטרום תדרים רחב ולכן מסוגל לעורר מעבר גם עבור פער אנרגיה $\hbar\Delta\omega \neq 0$, בעוד שפולס ארוך של הפרעה קבועה ($\omega = 0$) מדכא מעברים בעלי $\Delta\omega \neq 0$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_square_pulse.pdf}
+\end{english}
+\caption{תגובת מערכת שתי רמות לפולס מרובע באורך $T$: (a) התגובה הספקטרלית המנורמלת $\mathrm{sinc}^2(\Delta\omega T/2)$ כפונקציה של אי-ההתאמה המנורמלת $\Delta\omega T/(2\pi)$, עם אונה מרכזית ברוחב $\Delta\omega = \pm 2\pi/T$ (אזור כתום) ואפסים בקווים המקווקווים האפורים; (b) השוואה בין קירוב הסדר הראשון (קווים מקווקווים ומנוקדים) לבין הפתרון המדויק של תנודות רבי (קווים רציפים) בתהודה $\Delta\omega=0$ (כחול) ומחוץ לתהודה $\Delta\omega=2.5\,V/\hbar$ (אדום). באזור הכתום ($VT/\hbar \ll 1$) ההתאמה מצוינת, ובהמשך חורג הקירוב מסדר ראשון מן הגבול הפיזיקלי $P \le 1$.}
+\label{fig:square_pulse}
+\end{figure}
+
+\subsection[שימור ההסתברות בסדר ראשון ופרדוקס אי-ההתרוקנות]{שימור ההסתברות בסדר ראשון ופרדוקס אי-ההתרוקנות\timestamp{01:59:10}}
+
+נשאל כעת שאלה משלימה: מהי ההסתברות \emph{להישאר} במצב ההתחלתי $|1\rangle$ בתום הפולס, $P_{1\to 1}(T) = |c_1(T)|^2$? אמנם ניתן להשיב בעקיפין $P_{1\to 1} = 1 - P_{1\to 2}$, אך נחשב את $c_1(T)$ ישירות מתוך נוסחת הסדר הראשון~\eqref{eq:first_order_amp} עבור $|i\rangle = |f\rangle = |1\rangle$. מאחר ש-$c_1^{(0)} = 1$ ואיבר המטריצה האלכסוני של ההפרעה מתאפס, $\langle 1|V(t_1)|1\rangle = 0$, מתקבל:
+\begin{equation}
+c_1(T) = 1 - \frac{i}{\hbar}\int_0^T dt_1\,\underbrace{\langle 1|V(t_1)|1\rangle}_{0} = 1 \quad \Longrightarrow \quad P_{1\to 1}(T) = \bigl|c_1(T)\bigr|^2 = 1.
+\label{eq:c1_first_order}
+\end{equation}
+לכאורה מתקבלת סתירה לשימור ההסתברות: המצב המעורר $|2\rangle$ התמלא בהסתברות $P_{1\to 2}(T) > 0$, בעוד שהמצב ההתחלתי $|1\rangle$ לא התרוקן כלל, כך ש-$P_{1\to 1}(T) + P_{1\to 2}(T) = 1 + \frac{V^2 T^2}{\hbar^2}\mathrm{sinc}^2(\Delta\omega T/2) > 1$.
+
+יישוב הפרדוקס טמון בספירה עקבית של \textbf{סדרי הפיתוח ב-$V$}:
+\begin{itemize}
+  \item אין חוק שימור למקדמים אלא לריבועי הערכים המוחלטים (ההסתברויות).
+  \item בחישוב מסדר ראשון, המקדמים נכונים עד סדר $O(V)$: $c_2(T) = O(V)$ ו-$c_1(T) = 1 + 0\cdot V + O(V^2)$.
+  \item כאשר מעלים בריבוע לקבלת ההסתברות, התרומה החורגת מ-$1$ היא מסדר $O(V^2)$ — כלומר בדיוק בסדר שבו הזנחנו את התיקון מסדר שני $c_1^{(2)}(T)$!
+\end{itemize}
+אנלוגיה טריגונומטרית פשוטה ממחישה זאת היטב: עבור זווית קטנה $\alpha \ll 1$, הקירוב מסדר ראשון הוא $\sin\alpha \approx \alpha$ ו-$\cos\alpha \approx 1$. סכום הריבועים בקירוב זה הוא $\sin^2\alpha + \cos^2\alpha \approx 1 + \alpha^2$, שאינו $1$ במדויק אלא $1 + O(\alpha^2)$ — משום שהתיקון המחסיר $-\alpha^2$ מגיע מן האיבר מסדר שני $\cos\alpha = 1 - \frac{1}{2}\alpha^2 + \cdots$. באופן זהה לחלוטין, ההתרוקנות של $|1\rangle$ מופיעה רק בחישוב התיקון מסדר שני $c_1^{(2)}(T)$.
+
+\subsection[תיקון מסדר שני, מצבי ביניים ופרשנות דינמית]{תיקון מסדר שני, מצבי ביניים ופרשנות דינמית\timestamp{02:08:00}}
+
+כדי לחשב את התיקון מסדר שני לאמפליטודה, $c_f^{(2)}(t)$, ניקח את האיבר השני בטור דייסון~\eqref{eq:dyson_general} ונטיל אותו בין המצב העצמי ההתחלתי $|i\rangle$ למצב העצמי הסופי $|f\rangle$:
+\begin{equation}
+c_f^{(2)}(t) = -\frac{1}{\hbar^2}\int_0^t dt_1 \int_0^{t_1} dt_2\,\langle f|V_I(t_1)\,V_I(t_2)|i\rangle.
+\label{eq:cf2_start}
+\end{equation}
+נרשום במפורש את $V_I(t_1)$ ואת $V_I(t_2)$ באמצעות $e^{\pm\frac{i}{\hbar}H_0 t}$:
+\begin{equation}
+\langle f|V_I(t_1)\,V_I(t_2)|i\rangle = \langle f|e^{\frac{i}{\hbar}H_0 t_1}\,V(t_1)\,e^{-\frac{i}{\hbar}H_0 t_1}\,e^{\frac{i}{\hbar}H_0 t_2}\,V(t_2)\,e^{-\frac{i}{\hbar}H_0 t_2}|i\rangle.
+\label{eq:cf2_expanded}
+\end{equation}
+את האקספוננטים החיצוניים ניתן להפעיל ישירות על $\langle f|$ ועל $|i\rangle$, אך בין $V(t_1)$ ל-$V(t_2)$ ניצבים שני אקספוננטים אופרטוריים שאינם סמוכים למצב עצמי. כדי לפשט אותם, נכניס בין שני האקספוננטים את \textbf{יחס השלמות} של בסיס המצבים העצמיים של $H_0$, $\idop = \sum_n |n\rangle\langle n|$:
+\begin{align}
+\langle f|V_I(t_1)\,V_I(t_2)|i\rangle &= \sum_n \langle f|e^{\frac{i}{\hbar}H_0 t_1} V(t_1) e^{-\frac{i}{\hbar}H_0 t_1}|n\rangle \langle n|e^{\frac{i}{\hbar}H_0 t_2} V(t_2) e^{-\frac{i}{\hbar}H_0 t_2}|i\rangle \nonumber \\
+&= \sum_n e^{i\omega_f t_1}\,V_{fn}(t_1)\,e^{-i\omega_n t_1}\,e^{i\omega_n t_2}\,V_{ni}(t_2)\,e^{-i\omega_i t_2}.
+\label{eq:cf2_completeness}
+\end{align}
+איסוף הפאזות מניב את הנוסחה הכללית לאמפליטודת המעבר מסדר שני.
+
+\begin{defbox}[breakable=false]{אמפליטודת המעבר מסדר שני דרך מצבי ביניים}
+התיקון מסדר שני לאמפליטודה של המצב $|f\rangle$ בזמן $t$ (ממצב התחלתי $|i\rangle$) הוא:
+\begin{equation}
+c_f^{(2)}(t) = -\frac{1}{\hbar^2}\sum_n \int_0^t dt_1 \int_0^{t_1} dt_2 \, e^{i(\omega_f - \omega_n)t_1}\,e^{i(\omega_n - \omega_i)t_2}\,V_{fn}(t_1)\,V_{ni}(t_2).
+\label{eq:cf2_final}
+\end{equation}
+\end{defbox}
+
+לנוסחה~\eqref{eq:cf2_final} משמעות \textbf{דינמית} ברורה המאוירת באיור~\ref{fig:pathways}:
+\begin{itemize}
+  \item בסדר ראשון מתבצע מעבר \emph{ישיר} יחיד מ-$|i\rangle$ אל $|f\rangle$ דרך איבר המטריצה $V_{fi}(t_1)$.
+  \item בסדר שני המערכת מבצעת מעבר \emph{דו-שלבי}: בזמן המוקדם $t_2$ ההפרעה מעבירה את המערכת מ-$|i\rangle$ אל \textbf{מצב ביניים} $|n\rangle$ (דרך $V_{ni}(t_2)$), ובזמן המאוחר $t_1 \ge t_2$ ההפרעה פועלת שנית ומעבירה אותה מ-$|n\rangle$ אל $|f\rangle$ (דרך $V_{fn}(t_1)$). הסכימה $\sum_n$ מסכמת את כל מסלולי הביניים האפשריים (והניוון אינו יוצר כל בעיה משום שאין כאן מכני אנרגיה מתאפסים — מצבים מנוונים פשוט תורמים כל אחד את מסלולו לסכום).
+  \item בסדר שלישי מופיעים מסלולים תלת-שלביים $|i\rangle \xrightarrow{t_3} |n_1\rangle \xrightarrow{t_2} |n_2\rangle \xrightarrow{t_1} |f\rangle$ בסכימה כפולה על $n_1, n_2$, וכן הלאה.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  lvl/.style={slate, line width=0.85pt},
+  arr1/.style={->, navy, line width=1.2pt, >=Stealth},
+  arr2/.style={->, burgundy, line width=1.15pt, >=Stealth},
+  arr3/.style={->, ochre, line width=1.1pt, >=Stealth}
+]
+  % Energy levels shared across 3 columns
+  \foreach \xoff/\titletext in {0/\texthebrew{סדר ראשון}, 4.5/\texthebrew{סדר שני}, 9.2/\texthebrew{סדר שלישי}} {
+    % Ground |i>, Final |f>, and intermediate levels |n>
+    \draw[lvl] (\xoff, 0.0) -- (\xoff+2.7, 0.0);
+    \draw[lvl] (\xoff, 1.3) -- (\xoff+2.7, 1.3);
+    \draw[lvl, dashed, opacity=0.7] (\xoff, 2.3) -- (\xoff+2.7, 2.3);
+    \draw[lvl, dashed, opacity=0.7] (\xoff, 2.8) -- (\xoff+2.7, 2.8);
+    \draw[lvl, dashed, opacity=0.7] (\xoff, 3.3) -- (\xoff+2.7, 3.3);
+    \node[font=\bfseries\small, text=navy] at (\xoff+1.35, -0.65) {\titletext};
+  }
+
+  % Left labels on column 1
+  \node[left=3pt, font=\small] at (0, 0.0) {$|i\rangle$};
+  \node[left=3pt, font=\small] at (0, 1.3) {$|f\rangle$};
+  \node[left=3pt, font=\small, text=slate] at (0, 2.8) {$\{|n\rangle\}$};
+
+  % Brace on rightmost column
+  \draw[decorate, decoration={brace, amplitude=4pt}, slate, line width=0.7pt]
+    (12.05, 3.4) -- (12.05, 2.2) node[midway, right=5pt, font=\footnotesize, text=slate] {\texthebrew{מצבי ביניים}};
+
+  % 1st order: direct i -> f
+  \draw[arr1] (1.35, 0.06) -- (1.35, 1.24)
+    node[midway, right=4pt, font=\footnotesize, text=navy] {$V_{fi}(t_1)$};
+
+  % 2nd order: i -> n -> f (two representative paths)
+  \draw[arr2] (5.2, 0.06) -- (5.2, 2.74)
+    node[pos=0.62, left=2pt, font=\scriptsize, lblbg=burgundy] {$V_{ni}(t_2)$};
+  \draw[arr2] (5.52, 2.74) -- (5.52, 1.36)
+    node[pos=0.5, right=2pt, font=\scriptsize, lblbg=burgundy] {$V_{fn}(t_1)$};
+  \draw[arr2, opacity=0.4] (6.65, 0.06) -- (6.65, 3.24);
+  \draw[arr2, opacity=0.4] (6.92, 3.24) -- (6.92, 1.36);
+  \node[font=\scriptsize, text=burgundy] at (5.95, 3.65) {$\sum_n$};
+
+  % 3rd order: i -> n1 -> n2 -> f
+  \draw[arr3] (9.75, 0.06) -- (9.75, 2.24)
+    node[pos=0.42, left=2pt, font=\scriptsize, lblbg=ochre] {$t_3$};
+  \draw[arr3] (10.42, 2.24) -- (10.42, 3.24)
+    node[pos=0.55, left=2pt, font=\scriptsize, lblbg=ochre] {$t_2$};
+  \draw[arr3] (11.1, 3.24) -- (11.1, 1.36)
+    node[pos=0.5, right=2pt, font=\scriptsize, lblbg=ochre] {$t_1$};
+  \node[font=\scriptsize, text=ochre] at (10.55, 3.65) {$\sum_{n_1,n_2}$};
+\end{tikzpicture}
+\end{english}
+\caption{הפרשנות הדינמית של תורת ההפרעות התלויות בזמן: בסדר ראשון (כחול) מתרחש מעבר ישיר $|i\rangle \to |f\rangle$; בסדר שני (אדום) המערכת עוברת בזמן $t_2$ למצב ביניים $|n\rangle$ ובזמן $t_1 \ge t_2$ אל $|f\rangle$ בסכימה על כל מצבי הביניים; בסדר שלישי (כתום) נסכמים מסלולים תלת-שלביים בזמנים $t_3 \le t_2 \le t_1$.}
+\label{fig:pathways}
+\end{figure}
+
+במערכת שתי הרמות שלנו, משמעות התוצאה מיידית: עבור $|i\rangle = |f\rangle = |1\rangle$, קיים מסלול דו-שלבי יחיד שבו המערכת עולה בזמן $t_2$ אל $|2\rangle$ וחוזרת בזמן $t_1$ אל $|1\rangle$ ($|1\rangle \to |2\rangle \to |1\rangle$). מסלול זה תורם תיקון בעל חלק ממשי \emph{שלילי} מסדר $O(V^2)$ ל-$c_1(T)$, ובעת חישוב $|c_1(T)|^2 = |1 + c_1^{(2)}(T)|^2$ האיבר הצולב $2\,\mathrm{Re}\,c_1^{(2)}(T)$ מקטין את ההסתברות להישאר ב-$|1\rangle$ ומאזן את $P_{1\to 2}(T)$.
+
+\begin{aibox}[breakable=false]{הבהרה מתמטית: חישוב מדויק של $c_1^{(2)}(T)$ ואימות שימור ההסתברות עד $O(V^2)$}
+נציב בנוסחה~\eqref{eq:cf2_final} את $|i\rangle = |f\rangle = |1\rangle$ עבור פולס מרובע במערכת שתי רמות ($V_{11}=0$, $V_{12}=V_{21}^*=V$). רק מצב הביניים $n=2$ תורם:
+\begin{align*}
+c_1^{(2)}(T) &= -\frac{|V|^2}{\hbar^2}\int_0^T dt_1\,e^{-i\Delta\omega\,t_1}\int_0^{t_1} dt_2\,e^{i\Delta\omega\,t_2}
+= -\frac{|V|^2}{\hbar^2}\int_0^T dt_1\,\frac{1 - e^{-i\Delta\omega\,t_1}}{i\Delta\omega} \\
+&= \frac{|V|^2}{\hbar^2}\left[\frac{i T}{\Delta\omega} - \frac{1 - e^{-i\Delta\omega T}}{(\Delta\omega)^2}\right].
+\end{align*}
+החלק הממשי של $c_1^{(2)}(T)$ (היחיד שתורם לאיבר הצולב ב-$|1 + c_1^{(2)}|^2$) הוא בדיוק מחצית מ-$-P_{1\to 2}(T)$:
+\begin{align*}
+\mathrm{Re}\,c_1^{(2)}(T) &= -\frac{|V|^2}{\hbar^2}\,\frac{1 - \cos(\Delta\omega T)}{(\Delta\omega)^2} = -\frac{|V|^2}{\hbar^2}\,\frac{2\sin^2\!\bigl(\frac{\Delta\omega T}{2}\bigr)}{(\Delta\omega)^2} \\
+&= -\frac{1}{2}\,\frac{|V|^2 T^2}{\hbar^2}\,\mathrm{sinc}^2\!\left(\frac{\Delta\omega T}{2}\right) = -\frac{1}{2}P_{1\to 2}(T).
+\end{align*}
+בפרט, בתהודה ($\Delta\omega \to 0$) מתקבל $c_1^{(2)}(T) = -\frac{|V|^2 T^2}{2\hbar^2}$. מכאן נובע שההסתברות להישאר במצב $|1\rangle$ היא:
+\[
+P_{1\to 1}(T) = \bigl|1 + c_1^{(2)}(T)\bigr|^2 = 1 + 2\,\mathrm{Re}\,c_1^{(2)}(T) + \bigl|c_1^{(2)}(T)\bigr|^2 = 1 - P_{1\to 2}(T) + O(V^4),
+\]
+כך שסכום ההסתברויות $P_{1\to 1}(T) + P_{1\to 2}(T) = 1 + O(V^4)$ נשמר במדויק עד סדר $O(V^2)$ לכל $\Delta\omega$ ולכל $T$.
+\end{aibox}
+
+\begin{rulebox}[breakable=false]{קריטריון העקביות העצמית לתקפות הסדר הראשון}
+בדיקה מעשית להצדקת שימוש בתורת הפרעות תלויה בזמן מסדר ראשון נעשית \emph{בדיעבד}: מחשבים את הסתברות המעבר $P_{i\to f}(t)$ ובודקים האם מתקיים $P_{i\to f}(t) \ll 1$ (למשל $\sim 1\%$). אם מתקבלת הסתברות מסדר גודל משמעותי (כגון $50\%$), הנחת $c_i \approx 1$ קורסת — תהליכי חזרה ומעברים רב-שלביים מסדרים גבוהים הופכים הכרחיים ויש לעבור לסדרים גבוהים יותר או לפתרון לא-הפרעתי.
+\end{rulebox}
+
+% ==============================================================================
+% Chapter 3: Harmonic Perturbation and Fermi's Golden Rule
+% ==============================================================================
+\clearpage
+\section{הפרעה הרמונית וכלל הזהב של פרמי}
+
+ניישם כעת את תורת ההפרעות התלויות בזמן מסדר ראשון לאחת הבעיות המרכזיות בפיזיקה הקוונטית: מעבר ממצב קשור אל \textbf{רצף צפוף של מצבים סופיים} תחת הפרעה הרמונית (כגון יינון אטום על ידי שדה לייזר). ניתוח זה יוביל ל\textbf{כלל הזהב של פרמי} ויאפשר להסיק את תנאי הסף של האפקט הפוטואלקטרי ללא קוונטיזציה של שדה הקרינה.
+
+\subsection[הגדרת בעיית היינון בהפרעה הרמונית וקירוב הגל המסתובב]{הגדרת בעיית היינון בהפרעה הרמונית וקירוב הגל המסתובב\timestamp{02:25:48}}
+
+נבחן אטום הנמצא ב-$t=0$ במצב קשור התחלתי $|i\rangle$ (אנרגיה $E_i = \hbar\omega_i$). מעל סף היינון $E_{\mathrm{th}}$ קיים סט צפוף של מצבים סופיים $\{|f\rangle\}$, שבגבול המערכת הפתוחה מהווה \textbf{רצף מצבים} (כלומר האלקטרון משתחרר מן האטום). ברגע $t=0$ נדלק שדה אלקטרומגנטי מונוכרומטי קלאסי בתדר $\omega_L$, המפעיל על האטום הפרעת דיפול חשמלי הרמונית:
+\begin{equation}
+V(t) = -\vec{d}\cdot\vec{E}_0\,\cos(\omega_L t) \equiv \hat{V}_0\,\cos(\omega_L t) \qquad (t \ge 0),
+\label{eq:harmonic_pert}
+\end{equation}
+כאשר $\vec{d}$ הוא אופרטור הדיפול האטומי ו-$\vec{E}_0$ משרעת השדה החשמלי. נסמן את איבר המטריצה של החלק המרחבי של ההפרעה ב-$V_{fi} \equiv \langle f|\hat{V}_0|i\rangle$. מטרתנו היא לחשב את קצב היינון של האטום ואת תלותו בתדר השדה $\omega_L$.
+
+נחשב תחילה את אמפליטודת המעבר מסדר ראשון אל מצב סופי \emph{ספציפי} $|f\rangle \neq |i\rangle$ באמצעות נוסחה~\eqref{eq:first_order_amp} (מאחר ש-$c_f^{(0)} = 0$):
+\begin{equation}
+c_f(t) = -\frac{i}{\hbar}\int_0^t dt'\,\langle f|V_I(t')|i\rangle = -\frac{i V_{fi}}{\hbar}\int_0^t dt'\,e^{i\omega_{fi} t'}\,\cos(\omega_L t'),
+\label{eq:fgr_cf_cos}
+\end{equation}
+כאשר $\omega_{fi} \equiv \omega_f - \omega_i = (E_f - E_i)/\hbar > 0$ (עבור תהליך בליעה/יינון שבו $E_f > E_i$). נפתח את הקוסינוס לאקספוננטים, $\cos(\omega_L t') = \frac{1}{2}\bigl(e^{i\omega_L t'} + e^{-i\omega_L t'}\bigr)$:
+\begin{equation}
+c_f(t) = -\frac{i V_{fi}}{2\hbar}\int_0^t dt'\left[e^{i(\omega_{fi} + \omega_L)t'} + e^{i(\omega_{fi} - \omega_L)t'}\right].
+\label{eq:fgr_two_terms}
+\end{equation}
+
+בשלב זה מבצעים את \textbf{קירוב הגל המסתובב} (\textenglish{Rotating Wave Approximation, RWA}). בקרבת תנאי התהודה לבליעה, $\omega_L \approx \omega_{fi} > 0$, התנהגותם של שני האקספוננטים ב-\eqref{eq:fgr_two_terms} שונה בתכלית:
+\begin{itemize}
+  \item \textbf{האיבר המהיר (האנטי-תהודתי):} $e^{i(\omega_{fi} + \omega_L)t'} \approx e^{i 2\omega_L t'}$ מתנודד במהירות בתדר כפול מתדר האור. לאורך זמן אינטראקציה הכולל מחזורי אור רבים ($\omega_L t \gg 1$), תרומתו לאינטגרל מתמצעת לכדי אפס (חסומה על ידי $\sim 1/(2\omega_L)$ ואינה גדלה עם $t$).
+  \item \textbf{האיבר האיטי (התהודתי):} $e^{i(\omega_{fi} - \omega_L)t'}$ משתנה לאט בזמן (ובתהודה המדויקת שווה ל-$1$), ולכן תרומתו לאינטגרל מצטברת באופן קוהרנטי עם הזמן $t$.
+\end{itemize}
+(הערה: אילו בחנו פליטה מאולצת ממצב מעורר למצב נמוך יותר, $\omega_{fi} < 0$, תפקידי שני האיברים היו מתחלפים והאיבר $e^{i(\omega_{fi}+\omega_L)t'}$ היה התהודתי.)
+
+לאחר הזנחת האיבר המתנודד במהירות, האינטגרל זהה בצורתו לאינטגרל שפתרנו ב-\eqref{eq:c2_eval_steps}–\eqref{eq:c2_exact_1st} עבור הפולס המרובע, כאשר אי-ההתאמה $\Delta\omega$ מוחלפת ב-$\omega_{fi} - \omega_L$:
+\begin{equation}
+c_f(t) \approx -\frac{i V_{fi}}{2\hbar}\int_0^t dt'\,e^{i(\omega_{fi} - \omega_L)t'} = -\frac{i V_{fi}\,t}{2\hbar}\,e^{i\frac{\omega_{fi} - \omega_L}{2}t}\,\mathrm{sinc}\!\left(\frac{\omega_{fi} - \omega_L}{2}t\right).
+\label{eq:fgr_cf_sinc}
+\end{equation}
+הסתברות המעבר למצב הסופי הבודד $|f\rangle$ היא אפוא:
+\begin{equation}
+P_{i\to f}(t) = \bigl|c_f(t)\bigr|^2 = \frac{|V_{fi}|^2\,t^2}{4\hbar^2}\,\mathrm{sinc}^2\!\left(\frac{\omega_{fi} - \omega_L}{2}t\right).
+\label{eq:fgr_p_single}
+\end{equation}
+
+\subsection[גבול הזמנים הארוכים והתכנסות לפונקציית דלתא]{גבול הזמנים הארוכים והתכנסות לפונקציית דלתא\timestamp{02:42:35}}
+
+נבחן כעת את התנהגות הגרעין הספקטרלי $K_t(\Delta) \equiv \frac{t^2}{4}\,\mathrm{sinc}^2\!\bigl(\frac{\Delta t}{2}\bigr)$ (כאשר $\Delta \equiv \omega_{fi} - \omega_L$) בגבול שבו משך האינטראקציה $t$ ארוך דיו (כך שרוחב האונה המרכזית $2\pi/t$ צר הרבה יותר מן הסקאלה שבה משתנים $|V_{fi}|^2$ וצפיפות המצבים ברצף).
+
+במבט ראשון, הגורם $t^2$ במשוואה~\eqref{eq:fgr_p_single} עלול להטעות ולרמוז כי ההסתברות גדלה ריבועית בזמן. אולם ניתוח מדוקדק של צורת הגרעין $K_t(\Delta)$ מגלה את הנקודה העדינה והמכריעה:
+\begin{itemize}
+  \item \textbf{גובה השיא} ב-$\Delta = 0$ אכן גדל כ-$t^2/4$.
+  \item \textbf{רוחב השיא} קטן כ-$1/t$ (האפסים הראשונים נמצאים ב-$\Delta = \pm 2\pi/t$).
+  \item לפיכך, \textbf{השטח הכולל} מתחת לעקומה $K_t(\Delta)$ גדל \emph{ליניארית} בזמן $t$ (גובה $\propto t^2$ כפול רוחב $\propto 1/t$).
+\end{itemize}
+כלומר, אם מחלקים את $K_t(\Delta)$ ב-$t$, מתקבלת סדרת פונקציות שגובהה גדל כ-$t$, רוחבה קטן כ-$1/t$ ושטחה קבוע — הגדרה קלאסית של פונקציית דלתא של דיראק, כפי שמומחשת באיור~\ref{fig:fermi_delta} (סעיף \textenglish{(a)}).
+
+\begin{aibox}[breakable=false]{הבהרה מתמטית: נרמול מדויק של גבול הדלתא והמעבר מ-$t^2$ ל-$t$}
+נחשב את השטח המדויק של הגרעין $K_t(\Delta) = \frac{t^2}{4}\mathrm{sinc}^2\!\bigl(\frac{\Delta t}{2}\bigr)$ באמצעות ההצבה $x = \frac{\Delta t}{2}$ ($d\Delta = \frac{2}{t}\,dx$) והזהות הידועה $\int_{-\infty}^{\infty}\frac{\sin^2 x}{x^2}\,dx = \pi$:
+\[
+\int_{-\infty}^{\infty} \frac{t^2}{4}\,\mathrm{sinc}^2\!\left(\frac{\Delta t}{2}\right) d\Delta = \frac{t^2}{4}\cdot\frac{2}{t}\int_{-\infty}^{\infty}\frac{\sin^2 x}{x^2}\,dx = \frac{\pi t}{2}.
+\]
+מכאן שבמובן התפלגותי (תחת אינטגרל על פונקציה חלקה של $\Delta$), מתקיים בגבול $t \to \infty$:
+\[
+\frac{t^2}{4}\,\mathrm{sinc}^2\!\left(\frac{\omega_{fi} - \omega_L}{2}t\right) \xrightarrow[\,t\to\infty\,]{} \frac{\pi t}{2}\,\delta(\omega_{fi} - \omega_L) = \frac{\pi\hbar t}{2}\,\delta(E_f - E_i - \hbar\omega_L),
+\]
+כאשר בשוויון האחרון השתמשנו בתכונת קנה המידה $\delta(\Delta E / \hbar) = \hbar\,\delta(\Delta E)$. הצבה ב-\eqref{eq:fgr_p_single} נותנת את ההסתברות האסימפטוטית למצב $|f\rangle$:
+\[
+P_{i\to f}(t) \xrightarrow[\,t\to\infty\,]{} \frac{\pi |V_{fi}|^2}{2\hbar^2}\,t\,\delta(\omega_{fi} - \omega_L) = \frac{\pi |V_{fi}|^2}{2\hbar}\,t\,\delta(E_f - E_i - \hbar\omega_L).
+\]
+זוהי הסיבה המדויקת לכך שההסתברות הכוללת למעבר לרצף היא \textbf{ליניארית ב-$t$} (קצב מעבר קבוע) ולא ריבועית ב-$t$.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_fermi_delta.pdf}
+\end{english}
+\caption{התכנסות הגרעין הספקטרלי ודגימת רצף המצבים בכלל הזהב של פרמי: (a) הפונקציה המנורמלת בזמן $(t/4)\,\mathrm{sinc}^2\![(\omega_{fi}-\omega_L)t/2]$ עבור זמנים הולכים וגדלים $t = 2t_0$ (אפור), $6t_0$ (כתום) ו-$16t_0$ (כחול) מתחדדת סביב $\omega_{fi}=\omega_L$ תוך שמירה על שטח קבוע $\pi/2$; (b) חלון ה-$\mathrm{sinc}^2$ הצר (כחול) דוגם את צפיפות המצבים החלקה של הרצף $\rho(E_f)$ (אדום, מתאפסת מתחת לסף היינון $E_{\mathrm{th}}$) בנקודת התהודה $E_f = E_i + \hbar\omega_L$.}
+\label{fig:fermi_delta}
+\end{figure}
+
+\subsection[אינטגרציה על רצף המצבים, כלל הזהב והאפקט הפוטואלקטרי]{אינטגרציה על רצף המצבים, כלל הזהב והאפקט הפוטואלקטרי\timestamp{02:48:15}}
+
+בבעיית היינון איננו מתעניינים במצב סופי מסוים $|f\rangle$, אלא בהסתברות הכוללת שהאטום התיינן אל \emph{איזשהו} מצב ברצף, $P_{\mathrm{ion}}(t) = \sum_f P_{i\to f}(t)$. מאחר שהמצבים הסופיים מהווים רצף, מחליפים את הסכום באינטגרל משוקלל על ידי \textbf{צפיפות המצבים} $\rho(E_f)$ (מספר המצבים ליחידת אנרגיה בסביבת $E_f$):
+\begin{equation}
+P_{\mathrm{ion}}(t) = \sum_f P_{i\to f}(t) \approx \int dE_f\,\rho(E_f)\,P_{i\to f}(t).
+\label{eq:fgr_sum_to_int}
+\end{equation}
+כפי שמודגם באיור~\ref{fig:fermi_delta} (סעיף \textenglish{(b)}), כאשר $t$ גדול מספיק כך שרוחב החלון $2\pi\hbar/t$ צר בהרבה מסקאלת השינוי של $\rho(E_f)$ ושל $|V_{fi}|^2$, פונקציית הדלתא שולפת מן האינטגרל אך ורק את הערכים באנרגיית התהודה $E_f = E_i + \hbar\omega_L$:
+\begin{equation}
+P_{\mathrm{ion}}(t) = \int dE_f\,\rho(E_f)\,\frac{\pi |V_{fi}|^2}{2\hbar}\,t\,\delta(E_f - E_i - \hbar\omega_L) = \left.\frac{\pi}{2\hbar}|V_{fi}|^2\,\rho(E_f)\right|_{E_f = E_i + \hbar\omega_L}\cdot t.
+\label{eq:fgr_pion}
+\end{equation}
+חלוקה בזמן $t$ מניבה קצב מעבר קבוע בזמן — \textbf{כלל הזהב של פרמי}.
+
+\begin{defbox}[breakable=false]{כלל הזהב של פרמי (\textenglish{Fermi's Golden Rule})}
+עבור הפרעה הרמונית $V(t) = \hat{V}_0\cos(\omega_L t) = \frac{1}{2}\hat{V}_0\bigl(e^{i\omega_L t} + e^{-i\omega_L t}\bigr)$ המצמדת מצב התחלתי $|i\rangle$ לרצף מצבים סופיים בעל צפיפות מצבים $\rho(E_f)$, הסתברות היינון גדלה ליניארית בזמן $P_{\mathrm{ion}}(t) = \Gamma\,t$, עם קצב מעבר קבוע:
+\begin{equation}
+\Gamma = \frac{\pi}{2\hbar}\left|\langle f|\hat{V}_0|i\rangle\right|^2 \rho(E_f)\Big|_{E_f = E_i + \hbar\omega_L} = \frac{2\pi}{\hbar}\left|\langle f|\tfrac{1}{2}\hat{V}_0|i\rangle\right|^2 \rho(E_f)\Big|_{E_f = E_i + \hbar\omega_L}.
+\label{eq:fermi_golden_rule}
+\end{equation}
+במונחי צפיפות המצבים לפי תדר $\rho_\omega(\omega_f) = \hbar\rho(E_f)$, מתקבלת הצורה השקולה $\Gamma = \frac{\pi}{2\hbar^2}|V_{fi}|^2\rho_\omega(\omega_f)\big|_{\omega_{fi} = \omega_L}$.
+\end{defbox}
+
+לכלל הזהב של פרמי השלכה עקרונית מפתיעה בנוגע ל\textbf{אפקט הפוטואלקטרי}, המומחשת באיור~\ref{fig:photoelectric}:
+\begin{itemize}
+  \item \textbf{תנאי סף התדר של איינשטיין:} מעבר יינון מתרחש אך ורק אם קיימים מצבי רצף באנרגיה $E_f = E_i + \hbar\omega_L$, כלומר אם $\rho(E_i + \hbar\omega_L) > 0$. כאשר $\hbar\omega_L < E_{\mathrm{th}} - E_i$, צפיפות מצבי הרצף בנקודה זו היא אפס, ולכן $\Gamma = 0$ — אין יינון כלל, ללא תלות בעוצמת השדה $|E_0|$.
+  \item \textbf{פרופורציונליות לעוצמת האור:} מעל הסף ($\hbar\omega_L > E_{\mathrm{th}} - E_i$), קצב היינון פרופורציוני ל-$|V_{fi}|^2 \propto |E_0|^2$, כלומר ליניארי בעוצמת (אינטנסיביות) השדה האלקטרומגנטי.
+  \item \textbf{הסקה סמי-קלאסית ללא פוטונים:} שתי התוצאות המזוהות עם הסברו של איינשטיין לאפקט הפוטואלקטרי — סף התדר $\hbar\omega_L \ge E_{\mathrm{th}} - E_i$ והקצב הליניארי בעוצמה — מתקבלות כאן \emph{בלי לקוונטט את שדה האור כלל}! ההפרעה $V(t) = -\vec{d}\cdot\vec{E}_0\cos(\omega_L t)$ היא פונקציה קלאסית לגמרי, ודי בקוונטיזציה של האטום עצמו כדי לייצר את כלל הסף.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0]
+  % Continuum shading
+  \fill[navybg] (0.5,2.4) rectangle (10.5,4.15);
+  \foreach \y in {2.55, 2.75, 2.95, 3.15, 3.35, 3.55, 3.75, 3.95} {
+    \draw[navy, opacity=0.35, line width=0.5pt] (0.5,\y) -- (10.5,\y);
+  }
+  % Ionization threshold
+  \draw[slate, dashed, line width=1.0pt] (0.3,2.4) -- (10.7,2.4);
+  \node[right=4pt, font=\footnotesize, text=slate] at (10.7,2.4) {\texthebrew{סף יינון $E_{\mathrm{th}}$}};
+  \node[font=\footnotesize, text=navy, fill=navybg, inner sep=2pt] at (5.5,3.88) {\texthebrew{רצף מצבי היינון $\rho(E_f) > 0$}};
+
+  % Bound initial state |i>
+  \draw[navy, line width=1.3pt] (0.8,0.4) -- (10.2,0.4);
+  \node[left=4pt, font=\small, text=navy] at (0.8,0.4) {$|i\rangle,\; E_i$};
+
+  % Case 1 (Left): Below threshold
+  \draw[->, burgundy, line width=1.35pt, >=Stealth] (2.8,0.44) -- (2.8,1.82);
+  \draw[burgundy, dotted, line width=0.9pt] (2.0,1.85) -- (3.6,1.85);
+  \node[left=3pt, font=\footnotesize, text=burgundy] at (2.8,1.15) {$\hbar\omega_L$};
+  \node[font=\footnotesize, text=burgundy, align=center] at (2.8,-0.25)
+    {\texthebrew{מתחת לסף: $\rho(E_i+\hbar\omega_L)=0$}\\[1pt]\texthebrew{אין יינון ($\Gamma = 0$)}};
+
+  % Case 2 (Right): Above threshold
+  \draw[->, ochre, line width=1.45pt, >=Stealth] (7.8,0.44) -- (7.8,3.22);
+  \draw[ochre, line width=1.0pt] (6.8,3.25) -- (8.8,3.25);
+  \node[right=4pt, font=\footnotesize, text=ochre] at (7.8,1.65) {$\hbar\omega_L$};
+  \node[right=4pt, font=\scriptsize, text=ochre, fill=navybg, inner sep=1.5pt] at (8.8,3.25) {$E_f = E_i + \hbar\omega_L$};
+  \node[font=\footnotesize, text=navy, align=center] at (7.8,-0.25)
+    {\texthebrew{מעל הסף: $\rho(E_i+\hbar\omega_L)>0$}\\[1pt]$\Gamma = \frac{\pi}{2\hbar}|V_{fi}|^2\rho(E_f) > 0$};
+\end{tikzpicture}
+\end{english}
+\caption{תנאי הסף ביינון אטום לפי כלל הזהב של פרמי: משמאל (אדום), כאשר $\hbar\omega_L < E_{\mathrm{th}} - E_i$, אין מצבים זמינים באנרגיית התהודה ולכן $\Gamma = 0$; מימין (כתום), כאשר $\hbar\omega_L > E_{\mathrm{th}} - E_i$, תדר הלייזר דוגם את רצף המצבים ($\rho(E_f) > 0$) ומתקבל קצב יינון קבוע הפרופורציוני לעוצמת השדה $|E_0|^2$.}
+\label{fig:photoelectric}
+\end{figure}
+
+טבלה~\ref{tab:tdpt_regimes} מסכמת את שלושת המשטרים הפיזיקליים המרכזיים שפותחו בהרצאה, ממערכת שתי הרמות הבדידה ועד כלל הזהב של פרמי ברצף.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין המשטרים המרכזיים של תורת ההפרעות התלויות בזמן מסדר ראשון.}
+\label{tab:tdpt_regimes}
+\begin{tabular}{R{4.1cm} R{5.5cm} R{3.0cm} R{2.8cm}}
+\toprule
+\textbf{תלות אופיינית בזמן ותנאי תקפות} & \textbf{ביטוי עיקרי} & \textbf{אופי ההפרעה והספקטרום} & \textbf{משטר / מודל} \\
+\midrule
+התמרת פורייה בחלון $[0,t]$; תקף כל עוד $P_{i\to f}(t) \ll 1$ & $c_f(t) = c_f^{(0)} - \frac{i}{\hbar}\int_0^t e^{i\omega_{fi}t_1}V_{fi}(t_1)\,dt_1$ & הפרעה כללית $V(t)$, מצבים בדידים & \textbf{נוסחת סדר ראשון כללית} \\
+\addlinespace[4pt]
+ריבועית בזמן בתהודה ($\Delta\omega T \ll 1$), רוחב אונה $\sim 2\pi/T$ & $P_{1\to 2}(T) = \frac{|V|^2 T^2}{\hbar^2}\mathrm{sinc}^2\!\bigl(\frac{\Delta\omega T}{2}\bigr)$ & פולס מרובע קבוע, שתי רמות בדידות & \textbf{פולס מרובע (שתי רמות)} \\
+\addlinespace[4pt]
+ליניארית בזמן ($P_{\mathrm{ion}} = \Gamma t$, קצב קבוע); $\omega_L^{-1} \ll t \ll \Gamma^{-1}$ & $\Gamma = \frac{\pi}{2\hbar}|V_{fi}|^2\rho(E_f)\big|_{E_f = E_i + \hbar\omega_L}$ & הפרעה הרמונית $\hat{V}_0\cos(\omega_L t)$, רצף מצבים & \textbf{כלל הזהב של פרמי} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rulebox}[breakable=false]{חלון הזמנים לתקפות כלל הזהב של פרמי}
+המעבר לקצב קבוע $P_{\mathrm{ion}}(t) = \Gamma t$ מניח \textbf{חלון זמנים ביניים} $\omega_L^{-1} \ll t \ll \Gamma^{-1}$: הזמן $t$ חייב להיות \emph{ארוך מספיק} כדי שהאיבר האנטי-תהודתי יתמצע לאפס וכדי שרוחב החלון $2\pi\hbar/t$ יהיה צר מסקאלת השינוי של $\rho(E_f)$, אך בו-זמנית \emph{קצר מספיק} כדי שהסתברות היינון הכוללת תישאר קטנה ($P_{\mathrm{ion}}(t) = \Gamma t \ll 1$) והמצב ההתחלתי $|i\rangle$ טרם התרוקן.
+\end{rulebox}
+
+\end{document}

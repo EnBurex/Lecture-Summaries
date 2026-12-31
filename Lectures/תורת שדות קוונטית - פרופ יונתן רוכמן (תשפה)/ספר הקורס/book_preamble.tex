@@ -1,0 +1,296 @@
+% ==============================================================================
+% Combined Book Preamble for Hebrew QFT Lecture Notes (XeLaTeX + babel bidi)
+% Location: Lectures/תורת שדות קוונטית - פרופ יונתן רוכמן (תשפה)/ספר הקורס/book_preamble.tex
+% Preserves typography, colors, boxes, and macros of tex/lecture_preamble.tex.
+% ==============================================================================
+
+\usepackage[margin=2.05cm,headheight=22pt,headsep=10pt]{geometry}
+\usepackage{emptypage}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{slashed}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xtab}
+\usepackage{multicol}
+\usepackage[justification=raggedleft,singlelinecheck=false,labelfont=bf,font=small]{caption}
+\usepackage{tocloft}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,positioning,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{makeidx}
+\usepackage[pdfdirection=R2L]{hyperref}
+
+% Hebrew + English typography via modern babel (bidi=default)
+\usepackage[no-math]{fontspec}
+\usepackage[bidi=default,layout=sectioning.tabular.lists]{babel}
+\babelprovide[import,main]{hebrew}
+\babelprovide[import]{english}
+\babelfont{rm}[Ligatures=TeX]{David CLM}
+\babelfont{sf}[Ligatures=TeX]{David CLM}
+\babelfont{tt}{Miriam Mono CLM}
+\babelfont[english]{rm}[Ligatures=TeX]{Latin Modern Roman}
+\babelfont[english]{sf}[Ligatures=TeX]{Latin Modern Sans}
+\babelfont[english]{tt}{Latin Modern Mono}
+\newcommand{\textenglish}[1]{\foreignlanguage{english}{#1}}
+\newenvironment{english}{\begin{otherlanguage}{english}}{\end{otherlanguage}}
+
+% Bidi-safe colored Hebrew fonts (Script=Hebrew enables OpenType rtlm parenthesis mirroring)
+\newfontfamily\navyhefont[Script=Hebrew,Color=163860,Ligatures=TeX]{David CLM}
+\newfontfamily\slatehefont[Script=Hebrew,Color=5A6772,Ligatures=TeX]{David CLM}
+
+% Number equations within sections: (chapter.section.equation), e.g. (1.1.1)
+\numberwithin{equation}{section}
+
+% Keep equation tags in proper LTR parentheses (1.1.1) and UNIFORMLY on the LEFT
+% across BOTH equation and align/gather under XeTeX babel bidi=default + leqno.
+\makeatletter
+\def\tagform@#1{\maketag@@@{\textenglish{(\ignorespaces#1\unskip\@@italiccorr)}}}
+\let\veqno=\@@eqno
+\makeatother
+
+% Full Table of Contents styling (Chapters + Sections + Subsections, black links & page numbers)
+\setcounter{tocdepth}{2}
+\addto\captionshebrew{\renewcommand{\contentsname}{תוכן עניינים}}
+\renewcommand{\cfttoctitlefont}{\LARGE\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{4pt}{\color{navy}\rule{\textwidth}{0.8pt}}\par\vspace{6pt}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\setlength{\cftbeforechapskip}{8pt}
+\setlength{\cftbeforesecskip}{2.5pt}
+\setlength{\cftbeforesubsecskip}{0.5pt}
+\setlength{\cftsecindent}{0.8em}
+\setlength{\cftsecnumwidth}{2.5em}
+\setlength{\cftsubsecindent}{1.8em}
+\setlength{\cftsubsecnumwidth}{3.3em}
+\renewcommand{\cftchapfont}{\bfseries\color{black}}
+\renewcommand{\cftchappagefont}{\bfseries\color{black}}
+\renewcommand{\cftsecfont}{\normalfont\color{black}}
+\renewcommand{\cftsecpagefont}{\normalfont\color{black}}
+\renewcommand{\cftsubsecfont}{\small\normalfont\color{black}}
+\renewcommand{\cftsubsecpagefont}{\small\normalfont\color{black}}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapafterpnum}{\par}
+
+% Tight spacing around figures and captions (matching original lectures)
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\renewcommand{\labelitemi}{$\bullet$}
+
+% Unified Academic Color Palette
+\definecolor{navy}{RGB}{22,56,96}
+\definecolor{navybg}{RGB}{242,246,251}
+\definecolor{burgundy}{RGB}{139,30,36}
+\definecolor{burgundybg}{RGB}{252,244,244}
+\definecolor{ochre}{RGB}{192,108,40}
+\definecolor{ochrebg}{RGB}{254,249,242}
+\definecolor{slate}{RGB}{90,103,114}
+\definecolor{tsgray}{RGB}{152,162,172}
+
+% Metadata macros
+\providecommand{\coursename}{תורת שדות קוונטית}
+\providecommand{\lecturelabel}{}
+\providecommand{\lectureurl}{}
+\providecommand{\pdftitletext}{תורת שדות קוונטית — סיכומי הרצאות 1–12}
+\providecommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\providecommand{\fslash}[1]{\slashed{#1}}
+
+% Load shared math & timestamp macros (\idop, raised \dagger, \vec, \timestamp)
+\IfFileExists{lecture_macros.tex}{\input{lecture_macros.tex}}{\input{../../../tex/lecture_macros.tex}}
+% Make \vec safe inside amsmath nested accents like \hat{\vec{p}}
+% (amsmath replaces \mathaccentV during accent-depth counting & nested rendering,
+% where \mathchoice + \vphantom{\origvec{p}} would miscount \macc@depth)
+\makeatletter
+\let\qft@orig@mathaccentV\mathaccentV
+\DeclareRobustCommand{\vec}[1]{%
+  \ifx\mathaccentV\qft@orig@mathaccentV
+    {\mathchoice%
+      {\origvec{#1}}%
+      {\origvec{#1}}%
+      {\smash[t]{\origvec{#1}}\vphantom{\scriptstyle\origvec{p}}}%
+      {\smash[t]{\origvec{#1}}\vphantom{\scriptscriptstyle\origvec{p}}}}%
+  \else
+    \origvec{#1}%
+  \fi
+}
+\makeatother
+
+% Two-sided running headers & black centered page numbers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy!35}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{סעיף~\textenglish{\thesection}:\ #1}}
+\fancyhead[RE]{\footnotesize\textcolor{slate}{\beginR\leftmark\endR}}
+\fancyhead[LO]{\footnotesize\textcolor{slate}{\beginR\rightmark\endR}}
+\fancyfoot[C]{\footnotesize\textcolor{black}{\textenglish{\thepage}}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\footnotesize\textcolor{black}{\textenglish{\thepage}}}%
+}
+
+% Custom lecture chapter opener:
+%   #1 = TOC & running-header title (single line, no \\ breaks)
+%   #2 = Display title for chapter banner (may include balanced \\ breaks)
+\newcommand{\lecturechapter}[2]{%
+  \cleardoublepage
+  \refstepcounter{chapter}%
+  \thispagestyle{plain}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{הרצאה~\textenglish{\thechapter}: #1}%
+  \markboth{הרצאה~\textenglish{\thechapter}: #1}{}%
+  \begin{center}
+    \vspace*{0.10cm}
+    {\color{navy}\rule{\textwidth}{1.6pt}}\\[0.55em]
+    {\LARGE\bfseries הרצאה~\textenglish{\thechapter}: #2}\\[0.50em]
+    {\color{navy}\rule{\textwidth}{0.8pt}}
+  \end{center}
+  \vspace{0.35cm}
+}
+
+% Unnumbered front/back matter chapter banner
+\newcommand{\frontbackchapter}[2]{%
+  \cleardoublepage
+  \thispagestyle{plain}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+  \begin{center}
+    \vspace*{0.05cm}
+    {\color{navy}\rule{\textwidth}{1.4pt}}\\[0.45em]
+    {\LARGE\bfseries #2}\\[0.40em]
+    {\color{navy}\rule{\textwidth}{0.7pt}}
+  \end{center}
+  \vspace{0.25cm}
+}
+
+% Unified solid-header-bar tcolorbox environments (identical to lecture_preamble.tex)
+\newtcolorbox{glancebox}{
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=navybg,
+  colframe=navy,
+  fonttitle=\bfseries\color{white},
+  title=ההרצאה במבט חטוף,
+  boxrule=0.6pt,
+  arc=2pt,
+  top=5pt,
+  bottom=5pt
+}
+
+\newtcolorbox{defbox}[1]{
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=navybg,
+  colframe=navy,
+  fonttitle=\bfseries\color{white},
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{rulebox}[1]{
+  breakable,
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=burgundybg,
+  colframe=burgundy,
+  fonttitle=\bfseries\color{white},
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{aibox}[1]{
+  breakable,
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=ochrebg,
+  colframe=ochre,
+  fonttitle=\bfseries\color{white},
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=burgundy,
+  linktoc=all,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdftitle={\pdftitletext},
+  pdfauthor={\pdfauthortext}
+}
+
+% Prevent XeTeX babel bidi=default from reversing hyperref pdf:bann / pdf:eann
+% specials in RTL text: wrap internal \ref/\eqref and TOC links in an outer LTR
+% box with inner RTL direction so links never leak onto body text or figures.
+\makeatletter
+\AtBeginDocument{%
+  \let\orig@hyper@link@\hyper@link@
+  \def\hyper@link@[#1]#2#3#4{%
+    \mbox{\beginL\orig@hyper@link@[#1]{#2}{#3}{\beginR #4\endR}\endL}%
+  }%
+  \let\orig@Hy@toclinkstart\Hy@toclinkstart
+  \let\orig@Hy@toclinkend\Hy@toclinkend
+  \def\Hy@toclinkstart{\mbox\bgroup\beginL\orig@Hy@toclinkstart\beginR}%
+  \def\Hy@toclinkend{\endR\orig@Hy@toclinkend\endL\egroup}%
+}
+\makeatother
+
+% Clickable black LTR page reference helper for the back-of-book index
+\newcommand{\idxpage}[1]{\hyperlink{page.#1}{\textenglish{#1}}}
+
+% Index formatting helpers (bidi-safe: zero \color stack pushes, zero leaks)
+\newcommand{\idxletterhead}[1]{%
+  \par\vspace{0.55em}%
+  \noindent{\large\bfseries\navyhefont #1}\\[-0.30em]%
+  \noindent\rule{\linewidth}{0.4pt}%
+  \par\nopagebreak\vspace{0.18em}%
+}
+\newcommand{\idxitem}[2]{%
+  \par\noindent\normalcolor #1\if\relax\detokenize{#2}\relax\else,\ \nobreak #2\fi\par
+}
+\newcommand{\idxsubitem}[2]{%
+  \par\noindent\normalcolor\hspace*{1.1em}---\ #1\if\relax\detokenize{#2}\relax\else,\ \nobreak #2\fi\par
+}
+
+\makeindex
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}

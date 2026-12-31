@@ -1,0 +1,76 @@
+# Python & Node
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+
+# Secrets & personal credentials
+.env
+.env.*
+cookies.txt
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Raw media, Jellyfin, original lecturer notes & downloads
+Raw/
+Jellyfin/
+Lectures/**/notes/
+Lectures/**/preview/
+Lectures/_test/
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.wav
+*.ogg
+*.part
+*.ytdl
+
+# Images & yt-dlp metadata (contains IP)
+*.info.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# PDFs: ignore by default, keep only our generated lecture summaries, figures & combined books
+*.pdf
+!Lectures/**/summary.pdf
+!Lectures/**/figures/*.pdf
+!Lectures/**/*_full.pdf
+
+# Inside Lectures/**/work/: ignore everything except clean transcripts & correction logs
+Lectures/**/work/*
+!Lectures/**/work/transcript_ai.txt
+!Lectures/**/work/silent_corrections.md
+!Lectures/**/work/coverage.md
+!Lectures/**/work/lec*/
+Lectures/**/work/lec*/*
+!Lectures/**/work/lec*/transcript_ai.txt
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.idx
+*.ind
+*.ilg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+
+# Editor & OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

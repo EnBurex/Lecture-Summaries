@@ -1,0 +1,627 @@
+[00:00:00]
+[Lecturer]: Well, in today's lecture—actually, the end of today's lecture is where we're going to show a relationship between a two-point correlator and the Green's function of the differential equation that is associated with, say, the wave equation, which gives you the saddle-point solution. Okay? So we'll see that.
+
+[00:00:40]
+[Lecturer]: Yeah, so let me start. Okay, so what are we going to do today? Today we're going to do coherent state path integrals. And this will give us a tool—it's not the only way, but it's a very useful way—to do quantum field theory.
+
+[00:01:20]
+[Lecturer]: So just to give you context, up to now we described classical field theories. We discussed classical field theories using Lagrangians. Okay? Then we quantize their corresponding Hamiltonians. Okay?
+
+[00:02:05]
+[Lecturer]: So we had—yeah, we could say that we had... One example would be the Klein-Gordon theory: $\partial_\mu \phi^* \partial^\mu \phi - m \phi^2$. And then we move to a Hamiltonian, which is something like $\pi^2$—maybe I'll write it like this: $\pi^2 + (\nabla\phi)^2 + m \phi^2$ [spoken: "$\pi^2 + \phi^2 + m \phi^2$"]. This is $\mathcal{H}$. This is the Hamiltonian density.
+
+[00:02:55]
+[Lecturer]: And from this, we then diagonalize it using ladder operators. So eventually we can write this as some $\hbar$, let's say $\hbar \omega_k a_k^\dagger a_k$, and, you know, plus the infinity term. So this—and these are ladder operators, which create particles.
+
+[00:03:45]
+[Lecturer]: And this is, you know, this is enough. This is basically a quantum field theory; we describe it... So we can add, you know, we can add to the Hamiltonian, we can write now something like $\hbar \omega_k a_k^\dagger a_k$, plus then we can add maybe some interaction, I don't know, something like a sum over $p$ and $q$, I don't know, some $U_q a_{p+q}^\dagger a_{k-q}^\dagger a_k a_p$, I don't know, something like this.
+
+[00:04:30]
+[Lecturer]: And that would describe a term that already breaks the integrability and the quadratic properties of the Hamiltonian, but we can take this into account and study it, and we can add different terms which have different meanings. We can couple these kind of particles—we said we're calling these guys particles—we can couple them to other fields and do all sorts of stuff.
+
+[00:05:15]
+[Lecturer]: But it turns out that it's extremely useful to reformulate this quantum field theory in terms of a Lagrangian and a path integral formalism. It's kind of equivalent to, say, you know, initially you learned about Hamiltonians, you solve wave functions and all that, and then later you learned about Feynman path integrals. Feynman path integrals are different, right? When you do a Feynman path integral, you're not, you know, treating some Hamiltonian as an operator. Instead, you're taking some classical action, but you're summing over it in a clever way that takes into account quantum effects.
+
+[00:06:00]
+[Lecturer]: And it turns out that many things—let me give you examples, like renormalization theory or perturbation theory and stuff like that—are more difficult to do in this operator formalism. So instead, we want to use actions. We want to enjoy, you know, what Feynman path integral formalism has to do, and in fact, the Feynman path integral is most—like, what makes it really—its biggest contribution to science or something shows itself in quantum field theory.
+
+[00:06:45]
+[Lecturer]: Okay? So we really want to find a way to formulate, you know, this kind of what I would call a many-body description, or a quantum field theory, in terms of path integrals. And that's the idea. Now we have—these are like particles, okay? They're the well-behaved object that we want to look at. Now we want to write general theories like this in terms of path integrals. So that's what we want to do.
+
+[00:07:25]
+[Lecturer]: And another thing I want to mention is that we basically looked at two paradigmatic theories. One of them was, you know, this Klein-Gordon theory, but the other one was the Dirac theory. So, you know, this was like—let's call this Klein-Gordon. Okay? And we had Dirac theory. So for Dirac theory we could write something like $\mathcal{L} = \bar{\psi} i \gamma^\mu \partial_\mu \psi - m \psi^2$, okay?
+
+[00:08:15]
+[Lecturer]: And what these two theories describe basically, they're like paradigmatic examples. This one is a bosonic theory, and this one is a fermionic theory. So we saw that in order to stabilize the vacuum here we need to use fermions. And these will actually be enough—these are paradigmatic examples of quadratic theories, free theories. The particles in these theories are free. Okay? That's because we diagonalize them with waves; they propagate forever, nothing stops that. Yeah, that's what we call also integrable theories—very, very simple, simplest possible thing.
+
+[00:09:05]
+[Lecturer]: But any theory we want to consider, these will be like the cornerstones. So we can, for example, add interactions and non-analyticities here—non—you know, quartic terms here, or we could add interactions here. You could think about the general structure here as some sort of matrix, so this kind of structure might be more complicated, like in a lattice, but still it's just going to be, you know, some spinors with a matrix that connects them, and that's what we also have, say, in a crystal or many other well-known examples.
+
+[00:09:50]
+[Lecturer]: So these are our paradigmatic free theories. Okay, so it turns out that the way to move from this to a path integral is—and in both cases this is what we're going to have: we diagonalize this Lagrangian, or sorry, not Lagrangian, here we go to a Hamiltonian, right? We have a Hamiltonian, which—okay, maybe I'll write it. What was the Hamiltonian here? It was... I guess we have $i \psi^\dagger$—okay, sorry, $\gamma$... It's really hot in here.
+[Student]: Yes.
+
+[00:10:40]
+[Lecturer]: ...plus $m$—oh, sorry, let's write $\bar{\psi}$, and then we have $\bar{\psi}\psi$. This is our Hamiltonian. Oh, and also here this is not $\psi$ like that, it's $\bar{\psi}\psi$. Okay? So this is our Hamiltonian. This is actually what we—and these $\psi$'s, these $\psi$'s by the way, they take the same role as these... So, sorry. No, no, maybe I should mention it again.
+
+[00:11:25]
+[Lecturer]: This we can then diagonalize, right? And we had a theory—yeah, so maybe this would be like a bosonic theory, but then we can write a general fermionic theory as—what did we have? We had some, you know, $\hbar$—let's not write $\hbar$, let's just call it—we had something like $E_p (a_{p\alpha}^\dagger a_{p\alpha} + b_{p\alpha}^\dagger b_{p\alpha})$, right? There was an $\alpha$ here. Something like this.
+
+[00:12:15]
+[Lecturer]: And then to this theory, okay, we can also add interaction terms. We can have something like, you know, I don't know, like some $g$, you know, I don't know, $a_{p\alpha}^\dagger a_{p\beta}^\dagger$—this can be, sorry, here we need a sum again over, say, $p$ and $q$, this can be a function of $q$, and then we have again, I don't know, $a_{p+q,\alpha}^\dagger a_{k-q,\beta}^\dagger a_{k\beta} a_{p\alpha}$. This is, say, you know, interaction only within the same particle $a$, and density-density-like interaction, but we can add many terms like that; you can play around with it. And the idea is that, you know, we want to treat these kind of models.
+
+[00:13:05]
+[Lecturer]: So it turns out that the way to write a path integral for this kind of theories is to use coherent states. So what we need, we need to discuss or refresh your memory about coherent states—and refresh my own memory because today was extremely hectic, so I barely remember myself what coherent states are. So the idea behind a coherent state is that they're eigenstates of these ladder operators.
+
+[00:13:50]
+[Lecturer]: So generally, if I have—and let's start from bosonic ones. Bosonic coherent states. So the idea is that if I have a coherent state $|\phi\rangle$, it gives me $\phi$ times the state $|\phi\rangle$: $a|\phi\rangle = \phi|\phi\rangle$. That's how we define a coherent state. And we can generate a coherent state like this by taking $e^{\phi a^\dagger}$ acting on the vacuum, which would be a sum over $n = 0$ to $\infty$ of $\frac{(\phi a^\dagger)^n}{n!}$ acting on the vacuum. So you'll see that this coherent state is a superposition of many, many different occupational states.
+
+[00:14:35]
+[Lecturer]: And then, okay, I'll also add to your exercise on the Dirac maybe a few exercises on these coherent states, and you can play around with them and show, you know, explicitly by applying, you know, $a$ on this, that this holds. All you really need is—it can be shown using the fact that $a (a^\dagger)^n = n (a^\dagger)^{n-1} + (a^\dagger)^n a$. And the point is that this second term, because it's acting on the vacuum, destroys it. So you can show it using that. It's kind of trivial.
+
+[00:15:25]
+[Lecturer]: And then this implies on the other hand that, you know, by Hermitian conjugation, we find that this is true [$\langle \phi | a^\dagger = \langle \phi | \phi^*$], right? And we can also work out then that because of the commutation relation between these $a$ and $a^\dagger$, $a^\dagger$ acting on $|\phi\rangle$ is like a derivative. Okay? This is $\frac{d}{d\phi}$ in the space of these $\phi$'s.
+
+[00:16:15]
+[Lecturer]: Okay, let's see what else do we have. And now we can also work out overlaps—overlap of two coherent states. So if we compute, say, $\langle\phi_1|\phi_2\rangle$ like this, we get $e^{\phi_1^* \phi_2}$. And therefore $\langle\phi|\phi\rangle = e^{|\phi|^2}$. Okay?
+
+[00:17:05]
+[Lecturer]: What does this imply? Well, you can see from here basically that each one of these coherent states actually includes all excitations in the Hilbert space. So we should expect these states to be able to span the entire Hilbert space. Okay? There's the same—you know, you can count, you have more than enough states. But on the other hand, you can see that they're not orthogonal. So this implies that they are what we call an overcomplete basis. Okay? They span too much; there are too many of them.
+
+[00:17:50]
+[Lecturer]: So then, if we want to define the identity matrix in this space, we need to use what is known as the resolution of identity, which, when you have a complete basis, the identity is trivial—it's just an outer product summed over all states. Here, let's start from the fact that these $\phi$'s are continuous parameters; we have an infinite number of them. And yeah, as I mentioned, they're not orthogonal to each other. That also goes hand in hand, right? We couldn't have an infinite number of them, which is—say, for a complete basis, we would have in this case a discrete set, an infinite discrete set of states.
+
+[00:18:40]
+[Lecturer]: Here we have an infinite continuous set, so it's a different strength of infinity. So obviously that also implies immediately that they must be overcomplete. And then we define the following thing: an integral of $d\phi^* d\phi$—here we're treating $\phi^*$ and $\phi$ as two orthogonal...
+
+[00:19:25]
+[Lecturer]: Like, you could think about this like a two-dimensional integral, like $dx\,dy$, or you could look at $\phi$ and $\phi^*$, $e^{-|\phi|^2} |\phi\rangle\langle\phi|$—this is an operator, okay? And this is the identity. So how do you show that it's an identity? You want to show that it gives you—you know, it doesn't modify a state. Okay? In this space.
+
+[00:20:15]
+[Lecturer]: So just, you know, if you want to prove this, what you want to show is that $\langle m|$—so you can span the entire Hilbert space using these different excitation number states, and you want to show that this [$\langle m | \hat{I} | n \rangle$] is $\delta_{nm}$. Okay?
+
+[00:21:00]
+[Lecturer]: And the way to do that is—so you have something like the integral $\int \frac{d\phi\,d\phi^*}{\pi} e^{-|\phi|^2}$, and then we have $\langle m|\phi\rangle \langle\phi|n\rangle$. Then we have two things we need to explain. First one is that $\langle\phi|n\rangle$, this overlap, is $\frac{\phi^n}{\sqrt{n!}}$—delta—no, there is no delta, right? Okay?
+
+[00:21:45]
+[Lecturer]: And that's one thing we need. And so this integral becomes an integral $\int \frac{dx\,dy}{\pi} e^{-x^2 - y^2}$, so it's like a Gaussian, and then these two guys, they become—so this guy becomes $(x + iy)$—sorry, this becomes $(x - iy)^m$, and this guy becomes $(x + iy)^n$.
+
+[00:22:30]
+[Lecturer]: And yeah, I guess you can think about this as—how does it work? These are like vortices or something—it's the opposite of poles, these are zeros, but by symmetry they cancel out unless $m = n$. Okay? And then you get—ah, oh, and okay, I forgot, this is like $\sqrt{m!}$ [spoken: "$\sqrt{m}$"], this is $\sqrt{n!}$ [spoken: "$\sqrt{n}$"]. And then you just get the $n$-th moment of this Gaussian distribution, which is exactly $n!$, and then you get $\delta_{nm}$. So that gives you the resolution of identity.
+
+[00:23:15]
+[Lecturer]: And then finally we can generalize $\phi$ to be a vector $\vec{\phi}$, which is like, you know, $(\phi_1, \phi_2, \phi_3, \dots)$. And these $\phi$'s, they can be, you know, like a spatial coordinate, for example. So let's imagine that—if you remember...
+
+[00:24:00]
+[Lecturer]: Well, no, you don't remember because it's a different course and I'm mixing up things. But here, for example, you have these $a_k$. $k$ is a continuous... But here, for example, you have this $a(k)$, where $k$ is a continuous parameter. So we might, for the purpose of getting our heads wrapped around it, discretize $k$, and then we have a discrete set of vectors—this is the first $k$, this is the second $k$, this is the third $k$—and in the end we can take the number of these $k$'s, or the distance between them, to zero. But for the purpose of the calculation, you can imagine that $\phi$ is like a vector with different components, and these are, say, labeled by $k$. Yeah.
+
+[00:24:48]
+[Student]: It's like in the Dirac equation, right? That you have spin and negative energy indices, but...
+
+[Lecturer]: Yeah, you can... Well, what I'm trying to say is that up to now we discussed a single coherent state. Like we had a single harmonic oscillator, but we know that in a quantum field theory we have a continuum of these. That's how we think about these quantum field theories. At least when they're free, the free quantum field theories are like a continuum where at each point in space you have a harmonic oscillator. Okay? For each dimension, for each orbital, for each spatial dimension, so on and so forth.
+
+[00:25:35]
+[Lecturer]: Well, actually for each spatial dimension it depends on what we're looking at, but yeah, that's kind of the point. So I just want to say that let's assume that we're discretizing. And the reason I'm saying that is because I want to describe now $\phi$ as a vector, okay? Or I could equivalently write something like $\phi(k)$, where $k$ is just a generic index. Then I would have something like $e^{\sum_k \phi_k a_k^\dagger} |0\rangle$.
+
+[00:26:20]
+[Lecturer]: And then if I do something like $\langle \vec{\phi} | \vec{\phi} \rangle$, okay, then that would be $e^{\sum_k \phi_k^* \phi_k}$. And the resolution of identity would be something like—there would be something like a measure. Okay, maybe I'll write $\int d(\phi^\dagger, \phi)$ like that.
+
+[00:27:05]
+[Lecturer]: Then I have $e^{-\phi^\dagger \phi} |\phi\rangle\langle\phi|$, and this measure guy—for bosons, it's like a product over all these $k$'s of $\frac{d\phi_k^* \, d\phi_k}{\pi}$. So now we can use this to compute expectation values.
+
+[00:27:50]
+[Lecturer]: So when we look at Hamiltonians like that, we want to take their expectation values. And here we're going to specifically focus on expectation values of, as Joseph mentioned once, normal-ordered Hamiltonians. It means that I'm going to assume that I took all the $a$'s to the right and all the $a^\dagger$'s to the left. And we can do this either by commuting the Hamiltonian, but we saw that also physically it makes sense to assume that any physical theory comes normal-ordered.
+
+[00:28:40]
+[Lecturer]: So say our Hamiltonian has this form. Let's look at the top Hamiltonian. So the Hamiltonian itself, $H$, of some bosonic field theory would be, say, an integral $\int \frac{d^3 p}{(2\pi)^3} \hbar \omega_p a_p^\dagger a_p$.
+
+[00:29:25]
+[Lecturer]: And then we have plus another integral $\int \frac{d^3 k \, d^3 q}{(2\pi)^6}$—let's call it $d^3 k \, d^3 q$ over $(2\pi)^6$—and then we have something like—oh sorry, I wrote there $U(q)$, and then I have $a^\dagger_{p+q} a^\dagger_{k-q} a_k a_p$. Okay, this is like a generic Hamiltonian.
+
+[00:30:10]
+[Lecturer]: By the way, do you understand why I write these momenta? Did you ever see this kind of balance between the momenta? Like, for example, why is this $U$, $U(q)$, and not $p$ or $k$? What's going on here? Do you understand, or did you ever see anything like that? I know that you guys probably have.
+
+[Student]: What is $U$?
+
+[Lecturer]: $U$ is the interaction in this case. So we have a quadratic term, which describes the free part of the theory, which we discussed in the previous lectures. Okay, this is the case for bosons, so you could think about it like Klein-Gordon theory, but now I allow these particles to interact.
+
+[00:30:55]
+[Lecturer]: Okay? If you want, you could think of the Klein-Gordon theory as a phonon theory, right? If you remember when I talked about it, I said you could think of it like optical phonons, for example, in a crystal. And then you could add to the optical phonons—like especially longitudinal optical phonons, by the way—you could add anharmonic terms. You know that anharmonic terms go like the displacement to the fourth, right? The quadratic, the harmonic part, which describes a harmonic theory of crystals, is quadratic, but the anharmonic part would be—so you could have also cubed terms, I'm putting that aside for a moment, but let's say you have quartic terms, they go like $u^4$.
+
+[00:31:45]
+[Lecturer]: And then you get terms like this. This describes interaction between phonons. Like you have two phonons which are destroyed and two phonons that are created. So diagrammatically, which we will see, it's like two phonons are coming in, there is a scattering event, and then two phonons come out. And what I'm telling you is that the amplitude of this process is $U(q)$. And you see there's a sum over all $p$, all $k$, and all $q$, and I chose that the incoming are with momenta $k$ and $p$, and the outgoing are coming out with $p+q$ and $k-q$.
+
+[00:32:35]
+[Lecturer]: And I'm asking you why: why did I choose to label them in this way? Did you ever see this notation, or this choice of momenta? Any answers?
+
+[Student]: The exchange momentum? That's the way you can write the conservation of momentum.
+
+[Lecturer]: Right. This is in fact a generic form of an interaction which only depends on the difference in real space between the two coordinates. So $q$ is what we call the momentum exchange, and this form ensures that we have a spatially invariant theory—it doesn't depend on where you are.
+
+[00:33:20]
+[Lecturer]: Okay? So that's why the interaction only depends on $q$: $q$ is the exchange momentum which couples to the difference between the two coordinates. So if this $U$ in real space—let's write it like this: if $U$, which depends on the coordinates of these two particles, is $U(\mathbf{r} - \mathbf{r}')$, then you can make a Fourier transform with a single coordinate, and that coordinate I call $q$; that's the momentum exchange. And at home, you can convince yourself by starting from a real-space interaction like this...
+
+[00:34:05]
+[Lecturer]: ...and having a term that looks like $U(\mathbf{r} - \mathbf{r}') a^\dagger(\mathbf{r}) a^\dagger(\mathbf{r}') a(\mathbf{r}') a(\mathbf{r})$, which is basically like a local particle-particle interaction, and you can Fourier transform this and you will get this form.
+
+It really is extremely hot. [Brief pause; checks the AC] You turned on the AC, right?
+
+[Student]: Maybe we can open the window?
+
+[Lecturer]: Yeah, I'll do that.
+
+[00:34:50]
+[Lecturer]: The only problem with that is that it brings in a lot of noise. Let's open this to get some air moving. [Sound of window opening] Okay. Good.
+
+So now, how do I take an expectation value like this? The beauty of it is that you see, because it's normal-ordered, right?
+
+[00:35:35]
+[Lecturer]: Because it's normal-ordered, then I can compute—I can look at something like $\langle \phi | H | \phi \rangle$. But remember that $|\phi\rangle$ has a weight to itself, which we don't want, so we divide by $\langle \phi | \phi \rangle$. And this gives us our Hamiltonian, and this will just be an integral, in our case, $\int \frac{d^3 p}{(2\pi)^3} \hbar \omega_p \phi^*(p) \phi(p)$...
+
+[00:36:25]
+[Lecturer]: ...plus $\int \frac{d^3 k \, d^3 q}{(2\pi)^6} U(q) \phi^*(p+q) \phi^*(k-q) \phi(k) \phi(p)$. Okay? Now we're getting a taste for how these kind of theories are represented.
+
+[00:37:10]
+[Lecturer]: And we can denote this, okay, for future use, as $H(\phi^*, \phi)$, or $\phi^\dagger$ maybe. Okay? So whenever I write something like this, I mean take your Hamiltonian, assuming it's normal-ordered, okay, and just substitute everywhere where you have $a^\dagger$ with $\phi^*$, and everywhere where you have $a$ with $\phi$.
+
+[00:37:55]
+[Lecturer]: [Brief pause while writing on the board] Now let's define the trace operation. Trace. So if I want to take a trace of an operator—trace of some generic operator, $\operatorname{Tr}(\mathcal{O})$—then by definition this thing is $\sum_n \langle n | \mathcal{O} | n \rangle$. So $\mathcal{O}$ is some generic quantum operator, and I want to compute its trace; you'll see in a moment why. Okay?
+
+[00:38:45]
+[Lecturer]: And $|n\rangle$ is some complete basis—your... how do you write "favorite"? Is there an "i" here?
+
+[Student]: F-a-v-o-r-i-t-e.
+
+[Lecturer]: What?
+
+[Student]: F-a-v-o-r-i-t-e.
+
+[Lecturer]: Favorite. Favorite complete basis. Okay? Whatever, it can be any complete basis.
+
+[00:39:30]
+[Lecturer]: Then what we do is we stick here and here resolutions of identity. Okay? But preferably, a very nice complete basis is of course when these are the Fock states, the occupation states. Then we get—sorry, we have a sum over $n$, an integral $\int d(\phi^\dagger, \phi)$—okay, maybe I'll continue this for the time being here because I'm tired of switching boards—$e^{-\phi^\dagger \phi}$.
+
+[00:40:15]
+[Lecturer]: Okay, so I can either write the sum over $k$ explicitly or just assume it stays as a vector product. Remember that anytime a vector product is actually a sum over whatever: $k$, spin, orbital, okay? And then we have $\langle n | \phi \rangle \langle \phi | \mathcal{O} | n \rangle$. And then we can switch—because these are c-numbers, I can just move them and shift them around—and I get an integral $\int d(\phi^\dagger, \phi) \, e^{-\phi^\dagger \cdot \phi} \langle \phi | \mathcal{O} \left(\sum_n |n\rangle\langle n|\right) |\phi\rangle$.
+
+[00:41:00]
+[Lecturer]: Okay? Now this guy is not a resolution of identity—it's just identity, it's a trivial resolution of identity—so then we're left with $\int d(\phi^\dagger, \phi) \, e^{-|\phi|^2} \langle \phi | \mathcal{O} | \phi \rangle$. So this is a trace. This is equivalent to that.
+
+Now we're in position to compute the path integral. Ah, no, no, before I do path integral, okay, I do fermions.
+
+[00:41:45]
+[Lecturer]: Okay, questions about all this? How am I with time? What's the time?
+
+[Student]: [inaudible]
+
+[Lecturer]: So let's do fermions and then go on a break, okay? Sounds reasonable?
+
+[Student]: Sounds reasonable.
+
+[Lecturer]: Okay, now—so this was all bosonic coherent states. What happens with fermions?
+
+[00:42:35]
+[Lecturer]: So with fermions, as you probably already know, we have a problem, because say I want to describe—okay, fermionic coherent states. Say I want to have a fermionic operator, say $c$, or maybe we can call it $\psi$, acting on some $|\eta\rangle$ giving me $\eta |\eta\rangle$. That's what I want.
+
+[00:43:25]
+[Lecturer]: Now let's imagine that I have, like over there where I had a space of many of these oscillators, say I have two positions in space, right? So I want to have like a vector with two positions. So I want to have something like $\psi_1 \psi_2$ acting on $|\eta_1, \eta_2\rangle$, and this will give me, say, $\eta_1 \eta_2 |\eta_1, \eta_2\rangle$. But on the other hand, this guy is also equal to $-\psi_2 \psi_1 |\eta_1, \eta_2\rangle$, which is equal to, say, $-\eta_2 \eta_1 |\eta_1, \eta_2\rangle$.
+
+[00:44:15]
+[Lecturer]: Okay? So in order for all this to work, we need $\eta_1 \eta_2 = -\eta_2 \eta_1$. Okay? So that implies that again, just like in Dirac theory and Clifford algebra, we need basically these numbers to obey the Clifford algebra. So the question is... well, actually that's not true. I take that back. It's not exactly Clifford algebra, because when you square them you don't get the identity. So we need numbers—numbers that anticommute—and that's what they call Grassmann variables.
+
+[00:45:00]
+[Lecturer]: Okay? So then we need to say a few words about Grassmann variables. So to the best of my understanding—and I haven't checked carefully—Grassmann developed this formalism somewhere in the middle of the 19th century, so well before all quantum field theory and the Dirac equation and quantum mechanics, just as a mathematician, and then it became very important for this purpose.
+
+[00:45:45]
+[Lecturer]: So the first thing is—[flipping through notes] let me find my hands and legs. Okay. So we want $\{\eta_1, \eta_2\} = 0$, which implies that $\eta_j^2 = 0$ for all $j$. Okay? So two Grassmann variables squared are zero. Yeah.
+
+[00:46:35]
+[Lecturer]: Then there are a bunch of definitions. So differentiation says that $\frac{\partial \eta_j}{\partial \eta_i} = \delta_{ij}$, which is just what we're used to.
+
+[00:47:20]
+[Lecturer]: But the integration is weird. So integration gives us an integral $\int d\eta_i$—and this integral here, I'm talking about integrating over the space of these variables; so you could think about an integral of a number from $-\infty$ to $\infty$, here it's an integral over the space of these variables—then this guy is basically $0$: $\int d\eta_i = 0$.
+
+[00:48:05]
+[Lecturer]: Okay? But the integral $\int d\eta_i \, \eta_i$ is $1$. [00:48:20]
+[Lecturer]: ...is $1$. Okay? And then, that implies, for example, that the integral over $d\eta$ of $f(\eta)$—okay, some function of Grassmann variables—is actually the integral $d\eta$ of, say, $f(0) + f'(0)\eta + \frac{1}{2}f''(0)\eta^2 + \frac{1}{3}f^{(3)}(0)\eta^3 + \dots$
+
+[00:49:00]
+[Lecturer]: And when you do an expansion like that, first of all, all these are trivially zero. All these are trivially zero because of this rule here. And then this guy is also zero, so we just get $f'(0)$. Okay? Which is $\frac{df}{d\eta}$. Okay?
+
+[00:49:25]
+[Student]: What happens if it diverges at zero?
+[Lecturer]: What?
+[Student]: What happens if the derivative diverges? Like the square root of $\eta$?
+[Lecturer]: What happens if you want to write a derivative that diverges? So you want to write a discontinuous function of Grassmann variables.
+[Student]: Or maybe—I'm asking what is the integral of $d\eta \sqrt{\eta}$? Does it diverge? The integral does not converge?
+[Lecturer]: Square root of $\eta$...
+[Student]: I don't think there's even a meaning on the square root.
+[Lecturer]: Yeah, you need to define, I think, the square root, because it's the opposite to a square, and the square is zero. So, yeah, you know, the square root is already infinity. It's already infinity because it should be the inverse of the square.
+
+[00:50:25]
+[Student]: The inverse is not defined.
+[Lecturer]: Inverse is not defined. Or at least from a naive perspective it's infinity.
+[Student]: Infinity.
+[Lecturer]: Yeah. So then—oh, that was stupid of me. I shouldn't have done that. I could have used this. I'm going to write it again now, but... Let me see. Ah, okay. Then, commutation. Three.
+
+[00:51:20]
+[Lecturer]: In order for our theory to be consistent, we need also—we need, if we have $\{\psi_j, \eta_i\}$, this thing should also be zero, where this is the operator, the fermionic operator, and this is the Grassmann variable. So they also anticommute. And then four is Gaussian integral. Oh, you know what, I forgot something. There's something I forgot that I need to go over in a moment.
+
+[00:52:15]
+[Lecturer]: I forgot something here, that let me just quickly mention: bosonic Gaussian integral. Sorry, I forgot this. You know, if I write an integral $\int d\phi^\dagger \phi$, okay, and I have here $e^{\phi^\dagger A \phi}$—okay, $A$ is a matrix now. So do you know how to perform such an integral?
+
+[00:53:10]
+[Student]: Yeah, it's one over the determinant.
+[Lecturer]: Good. So the point is that what we do is we diagonalize $A$, then we get eigenvalues. We get a new basis. Now, because we use a unitary transformation, okay, or at least an orthogonal transformation essentially, then the measure is not changed. Okay? And we get just a product of all these Gaussian integrals, which is just a product of these eigenvalues—sorry, we get one over the product of these eigenvalues.
+
+[00:53:50]
+[Lecturer]: Right? Because each—okay, maybe I'll write that. So we get something like $\int d\tilde{\phi}^\dagger \tilde{\phi}$—these $\tilde{\phi}$'s are the rotated basis—and then we have $e^{\sum_j \epsilon_j |\tilde{\phi}_j|^2}$ like this, okay? And then this thing gives us the product over all these $j$'s of $\frac{1}{\epsilon_j}$. Okay? And there's also a factor of $\pi$, but remember that the factor of $\pi$ for each one of them is already in this measure thing. And then this gives $\frac{1}{\det(A)}$, basically. So that's a well-known result. Okay?
+
+[00:54:40]
+[Lecturer]: Now what is going to happen for the Gaussian integral in this case? Then we have an integral, say, $\int d\bar{\eta} \eta$, where these are now vectors, again, in space. Now, the whole point is that this is not the complex conjugate of $\eta$. It's basically some other Grassmann variables which are associated with the—like, so when we perform a Hermitian conjugation in this Hilbert space, then we need, like, for each $\eta$, we need a corresponding $\bar{\eta}$. That's basically the idea. And then we have something like $e^{\bar{\eta} A \eta}$, okay?
+
+[00:55:35]
+[Lecturer]: Now in this case it's much simpler because we can just expand, so we write $\int d\bar{\eta} \eta$, and then we have something like $1 + \bar{\eta} A \eta$. And now again we can perform the same—so these Grassmann variables, they also allow us to make transformations, linear transformations, completely fine. So you perform a linear transformation and you get something like an integral $\int d\tilde{\bar{\eta}} \tilde{\eta} \left(1 + \sum_j \epsilon_j \tilde{\bar{\eta}}_j \tilde{\eta}_j\right)$, okay?
+
+[00:56:35]
+[Lecturer]: Ah, by the way, this identity here is again the same as before: you see all these higher orders when I expand just vanish. Okay? And then this guy gives me the sum over $j$ $\epsilon_j$ [speaker slip for product] because this term is zero because of the rules, and this just gives me $\det(A)$. So we see a property that distinguishes fermionic—this is like fermionic Gaussian integrals—from bosonic Gaussian integrals is that in bosonic ones we get $\frac{1}{\det A}$, for fermions we get $\det A$. And let's see if I have anything left to discuss.
+
+[00:57:25]
+[Lecturer]: Oh, and then the last thing. The last thing is the coherent states themselves. So we create them in the following way: we have $e^{-\eta c^\dagger} |0\rangle$, which is equal to $(1 - \eta c^\dagger)|0\rangle$, okay? And this thing is $|0\rangle - \eta |1\rangle$. And we claim that this is a state which gives us $\eta$ times the same state, and let's see how that works.
+
+[00:58:15]
+[Lecturer]: Because if I act with $c$ on—so this is the state, sorry, this is the state $|\eta\rangle$. What I mean is that this is the state $|\eta\rangle$. And if I act with $c$—sorry, not $c$, $\psi$. Oh, sorry, sorry, $\psi$, $\psi$, $\psi$. Sorry about that. Okay, so $\psi$ is some fermionic operator which we described here. Okay? I might substitute sometimes $\eta$, $\psi$, $c$, so, you know, please correct me if I do so.
+
+[00:58:55]
+[Lecturer]: So if I act with $\psi$ on this, we expect it to give $\eta$ times $|\eta\rangle$. So I'm working exactly on this, so I have $\psi |0\rangle - \psi \eta |1\rangle$, okay? Now this thing destroys the vacuum state, so this guy is zero. Here we need to interchange them before we can act on the state. So this gives me $\eta \psi |1\rangle$ because of the anticommutation between them, and then I get $\eta |0\rangle$. Okay?
+
+[00:59:45]
+[Lecturer]: On the other hand, if I look at $\eta |\eta\rangle$, okay, that's like $\eta |0\rangle - \eta^2 |1\rangle$. But $\eta^2$ is zero, so that's $\eta |0\rangle$. So I see that indeed it gives me $\eta |0\rangle$.
+
+[01:00:15]
+[Lecturer]: And then finally, maybe the last comment is that $\langle \eta |$, that's what I was trying to say before, I'm going to interpret it as $\langle 0 | e^{-\psi \bar{\eta}}$. Okay? That's how I'm going to interpret it. I hope I didn't get anything wrong; this is like $\langle 0 | e^{\bar{\eta} \psi}$.
+
+[01:00:50]
+[Lecturer]: Now, what we're going to do is we're going to use all this formalism to derive the path integral for a many-body state, but before that let's take a break.
+
+*(Break in recording)*
+
+[01:01:05]
+[Lecturer]: Why—why did we... what? Ah, yes.
+[Student]: The last...
+[Lecturer]: It's wrong? The minus should be here?
+[Student]: No, I just don't understand...
+[Lecturer]: Okay, let's see. So let's try and do this. So let's open this guy. So $\langle 0 | e^{-\psi \bar{\eta}}$ is equal to $\langle 0 | (1 - \psi \bar{\eta})$, okay? That is equal to $\langle 0 | - \langle 1 | \bar{\eta}$.
+
+[01:02:00]
+[Lecturer]: Okay, now let's act on that with $\psi^\dagger$. So we want—what we demand is that $\langle \eta | \psi^\dagger$ would be equal to $\langle \eta | \bar{\eta}$. That's what we want. That's how we define it. Okay? So on one hand, if I act—I write $(\langle 0 | - \langle 1 | \bar{\eta}) \psi^\dagger$.
+
+[01:02:50]
+[Lecturer]: Well, this guy, I want to remind you that it destroys this vacuum, because it's the Hermitian conjugate of the other. And here it's going to give us zero, so we get—sorry, no, no, but so this thing is equal to $\langle 1 | \psi^\dagger \bar{\eta}$, because we interchange between them and they anticommute, and then this guy gives $\langle 0 | \bar{\eta}$. And if I multiply this whole thing by $\bar{\eta}$ from the left, I'm going to get the same.
+
+[01:03:30]
+[Student]: Is $\eta \bar{\eta}$ a real number, just like $\psi \psi^*$?
+[Lecturer]: I don't think it's a real number. Because, for example, if you take, say, $\bar{\eta} \eta$ and you multiply it by $\eta$, what do you get?
+[Student]: Zero.
+[Lecturer]: Zero.
+[Student]: Wait, what?
+[Lecturer]: What?
+[Student]: Is it—because if you define Grassmann variables, is it a field or a ring? I mean...
+[Lecturer]: A ring? You're asking in which space it lives?
+[Student]: Yes.
+[Lecturer]: Oh, that's up to you. You can put Grassmann variables on a ring, you can put them in a cluster, you can put them in 3D, you can do with them whatever you want.
+[Student]: So defining the imaginary numbers for the Grassmann...
+
+[01:04:30]
+[Lecturer]: There are no imaginary numbers. No, no, no. Again, what I was saying is that for each $\eta$, we associate a second $\bar{\eta}$ which is linked to it.
+[Student]: Right.
+[Lecturer]: And that will be, when we perform the Hermitian conjugation operation, they will be linked with each other.
+[Student]: They are linked in a way they are not... independent [Hebrew: *bilti tluyim*]?
+
+[01:05:00]
+[Lecturer]: They are independent, in the same way that $\phi$ and $\phi^*$ are independent variables—like you could use $x$ and $y$ as a coordinate basis or $\phi$ and $\phi^*$ as a coordinate basis. In the same way they're independent, but we link them in a way that we need—you know, when we describe our Hilbert space, we need to decide, you know, when I wrote this, I needed it to be associated with $\bar{\eta}$. So in that sense I create some sort of artificial link to formulate my Hilbert space.
+
+[01:05:45]
+[Lecturer]: But the point is that if I perform complex conjugation—complex conjugation is not something I can apply. The whole package of the Hermitian conjugation is what takes $\psi$ to $\bar{\psi}$. I just do it to have a consistent Hilbert space description. If you like, these Grassmann variables are objects which are my utility; I use them. So I use them in that manner such that I have a consistent theory. Okay?
+
+[01:06:30]
+[Lecturer]: Now—but hey, guys, you're supposed to know all this. You already learned it. Okay. So now, the point is that all this formalism was in order to define a field integral to compute the quantum partition function.
+
+[01:07:15]
+[Lecturer]: So the quantum partition function—so the quantum partition function, by the way, you can think about it as something we will use to compute quantities of, say, fermionic and bosonic systems at thermal equilibrium, but you can also relate it to just the general path integral—you'll see in a moment—in this multidimensional space, through what we call a Wick rotation.
+
+[01:08:05]
+[Lecturer]: So, but you know, in the quantum case, this is $e^{-\beta H}$, okay? And because we might want to use systems that have a conserved number of particles and systems that don't—like for example, we saw in the condensed matter course that phonons are not conserved, but we might think of bosonic particles like helium atoms in a superfluid or something—then we could also add to this a chemical potential to fix the number. For now I'm not getting into that detail.
+
+[01:08:50]
+[Lecturer]: Then we already defined this guy, right? Oh, shoot! I forgot something. One last thing: trace with Grassmann variables. To define the trace, we want to do like before: we have the trace of some operator $O(\psi^\dagger, \psi)$, okay? And I want to compute its trace. So as we said before, we can have a sum over $n$, $\sum_n \langle n | O(\psi^\dagger, \psi) | n \rangle$.
+
+[01:09:45]
+[Lecturer]: And as before, I'm assuming that this guy is normal-ordered. Okay, it's normal-ordered, and it comes—with fermions this is very important—it comes with the same amount of $\psi$'s as $\psi^\dagger$'s. Okay, I don't want to look at traces of operators that are fermionic by themselves, meaning that they have an odd number of fermionic fields.
+
+[01:10:20]
+[Lecturer]: Okay, and so then I can insert a resolution of identity, which I also didn't describe. What is wrong with me? Okay, so I need to—yeah, this is all mixed up. So sorry, I need also a resolution of identity. Resolution of identity. So to that end—sorry, sorry, I'm all mixed up. I jumped ahead too fast.
+
+[01:10:55]
+[Lecturer]: So I had the Gaussian integral over there. Now let's compute the overlap, say, between $\langle \eta |$ and, I don't know, $| \kappa \rangle$, whatever, okay? Then this guy is like writing $(\langle 0 | + \langle 1 | \bar{\eta})$, this whole thing multiplies $(|0\rangle + \kappa |1\rangle)$, okay?
+
+[01:11:40]
+[Lecturer]: And this thing is equal to $1 + \bar{\eta}\kappa$, which is to the best of our knowledge $e^{\bar{\eta}\kappa}$.
+
+[01:12:05]
+[Lecturer]: Okay? So that means that we can define a resolution of identity. So again, we have an overlap which looks exactly like before, okay? So we can define this as a sum over, say, $\int d\bar{\eta} \eta \, e^{-\bar{\eta}\eta} | \eta \rangle \langle \eta |$, as before. The only difference is that this guy over here is a product over all, say, $\eta$'s, $d\bar{\eta}_j d\eta_j$—now we're getting air finally—and there is no $\pi$. Okay? We don't need a $\pi$, because the Gaussian integral doesn't have that $\pi$ factor. And that gives us—is aided by this result.
+
+[01:13:15]
+[Lecturer]: This means that we can write this guy as a sum over $n$, $\langle n|$, and here we're going to stick a resolution of identity. Resolution of identity. So we have $O$—sorry, this is $O(\psi^\dagger, \psi)$—and here we have a sum [integral] $d\bar{\eta} d\eta \, e^{-\bar{\eta}\eta} |\eta\rangle\langle\eta|n\rangle$. Okay?
+
+[01:14:00]
+[Lecturer]: Now, because we have two of everything, we can actually interchange between $O$ and this $\eta$. So this thing becomes $\sum_n \langle n | \eta \rangle$... $d\bar{\eta} d\eta \, e^{-\bar{\eta}\eta} O(\bar{\eta}, \eta)$, which is now written as a function of Grassmann variables instead of... Oh no, no, no, no, no, no, no! Very bad, very bad. I jumped. So now what I want to do is I want to take—sorry, sorry, okay, let me write this properly.
+
+[01:14:50]
+[Lecturer]: So now I exchange between the integral and... So I take this integral outside, and I can do that because this whole thing is quadratic in these guys, so for any minus sign I collect, I collect two such minus signs. And then I have a sum over $n$, $\langle n | O(\psi^\dagger, \psi) | \eta \rangle\langle \eta | n \rangle$. Okay? So let me erase this guy for a moment; we'll get it later.
+
+[01:15:40]
+[Lecturer]: So now what I want to do is I want to take this guy all the way to the other side such that I have an identity. But when I do that, I actually need to interchange this $\eta$ with that $\eta$.
+
+[01:16:25]
+[Lecturer]: So what I want to argue is that $\langle \eta | n \rangle$—sorry—I want to argue that $\langle n | O(\psi^\dagger, \psi)$—sorry, what did I write over there? Yeah, sorry, $O(\psi^\dagger, \psi) |\eta\rangle\langle\eta| n \rangle$—is equal to $\langle -\eta | n \rangle\langle n | O$—this is an operator—$O(\psi^\dagger, \psi) |\eta\rangle$. Okay?
+
+[01:17:15]
+[Lecturer]: And to prove that, first of all, we must assume that this is quadratic in the $\psi$'s. So this doesn't participate in this exchange process. The only guy that gives the minus sign is the fact that here we have one Grassmann guy and here we have another Grassmann. Okay? And maybe a good way of thinking about it—okay, does anybody have any complaints about that or questions? Do you want me to show it?
+
+[01:17:55]
+[Student]: How did we get the minus?
+[Lecturer]: Okay. So someone dared. So we can think about—maybe a good way is to look at this, and then to look at this. Okay? Let's look at these two. So this guy I'm writing explicitly: this is $\langle 0 |$... Aha, yeah. Oh no. No, I can't do it like this. I need to have some operator. Sorry, I need to have $\langle \eta |$, some operator, $|\eta\rangle$. Okay? And—sorry—and some... Yeah, I'll have to show it, I'll have to show it.
+
+[01:18:55]
+[Lecturer]: So let's say I have something like this, and I have... Let's try and show it. So I have $\langle n | \eta \rangle\langle \eta | O(\psi^\dagger, \psi)$... So allow me, instead of this $O(\psi^\dagger, \psi)$, allow me to have $\psi^\dagger \psi$, as a representative of a general operator which is quadratic. Let's look at this specific case, and here we have $|n\rangle$. Okay? And then on the other hand, I want to look at—I want to exchange them—I want to have $\langle n | \psi^\dagger \psi | \eta \rangle\langle \eta | n \rangle$. Okay?
+
+[01:19:55]
+[Lecturer]: And then $n$ can either be $1$ or $0$. Okay? So let's compute this guy. So this guy looks like—so I have two cases: I have $\langle 0 |$ times $|0\rangle + \eta |1\rangle$, okay? Times... Okay, so this guy just gives me—this guy gives me $1$, and this guy gives me $0$, so I get $0$. Okay? So if $n = 0$, I get $0$, because this guy will act on $|0\rangle$ and it's just $0$.
+
+[01:20:45]
+[Lecturer]: If I have $1$, on the other hand, this guy gives me $1$. Okay? And then I get $1$ between $\eta$ and $1$ between $\eta$, so I get $\bar{\eta}$... So okay, let me write that explicitly: this guy gives me $\eta$, and this guy is going to give me $\bar{\eta}$. Okay? So this is if $n = 1$.
+
+[01:21:25]
+[Lecturer]: Now let's do this guy. So this guy now gives me something else. So this one only chooses the... Yeah. So this guy—so I have—so if $n = 0$, I have $\langle 0 | \psi^\dagger \psi | \eta \rangle$. What does this guy—okay, let me make some more room here.
+
+[01:22:10]
+[Student]: That's zero as well.
+[Lecturer]: That's zero as well?
+[Student]: Yeah, you can act from the left with $\psi^\dagger$.
+[Lecturer]: Ah, $\psi^\dagger$! Ah, that's zero, okay. So here I get zero again. Good. Okay. That makes sense. [laughter] Okay. That's good, you know, math works. Okay, and now the case where it's $1$.
+
+[01:22:45]
+[Lecturer]: So $1$, I'm going to get $\langle 1 |$... Oh, what am I talking about! Jesus Christ. No, no, no. This is not—we want, sorry, we want $\langle \eta | \psi^\dagger \psi | n \rangle\langle n | \eta \rangle$. Sorry. And now this is obvious, right? Because this guy again will choose—okay, this will nullify the $0$—but here we get, you know, we trivially get $\bar{\eta}\eta$, right, if $n = 1$, which is equal to $-\eta\bar{\eta}$. Okay? So there's a minus sign with respect to that, and you can account for this minus sign by just plugging in $-\eta$.
+
+[01:23:45]
+[Lecturer]: Okay? So to conclude, what we're going to have is that this guy is equal to $\int d\bar{\eta} d\eta \, \langle \eta | O(\psi^\dagger, \psi) \sum_n |n\rangle\langle n| \eta \rangle$, and this guy, sorry, is just identity. And now when we act with $\eta$ on both sides, now because this guy is normal-ordered, I can transfer it to become an integral $\int d\bar{\eta} d\eta$ of the expectation value. So I get $e^{-\bar{\eta}\eta}$ times $O$... What am I doing right now? Ah, sorry, I forgot there's a factor here of $e^{-\bar{\eta}\eta}$, but the point is now I have $\bar{\eta}$ and $\eta$. Okay? So that's how we write the trace for fermions, just like—oh!
+
+[01:24:40]
+[Lecturer]: Oh my God, what is going on? No, this becomes $\langle -\eta |$—sorry, this is minus! Minus. Right? So here we have $\langle -\eta | O(\psi^\dagger, \psi) | \eta \rangle$. Yeah, that's what I wanted to say. Right? Is that okay?
+[Student]: Yeah.
+[Lecturer]: Jesus, so many mistakes. Let me see. Good.
+
+[01:25:30]
+[Lecturer]: So yeah, so this, in principle, we can interpret as an integral $\int d\bar{\eta} d\eta \, e^{-\bar{\eta}\eta}$ and then $O(-\bar{\eta}, \eta)$. That's the trace. Okay.
+
+[01:25:55]
+[Silence while erasing the board]
+
+[01:26:25]
+[Lecturer]: So now we can finally do the path integral. Coherent state [path integral]. So what we're going to compute is, as I mentioned, the partition function is just the trace of $e^{-\beta H}$. And $H$ can either be a Hamiltonian of fermions or bosons.
+
+[01:27:05]
+[Lecturer]: And then this thing is a sum over $n$, $\langle n | e^{-\beta H} | n \rangle$, but we just saw that we can rewrite this guy as an integral $\int d\bar{\psi} d\psi$. Now $\psi$ is like, you know, $\phi$ for bosons and $\eta$ for fermions. Okay?
+
+[01:27:45]
+[Lecturer]: And then this measure is the associated measure, and then we have $\langle \zeta\psi |$—sorry, $e^{-\bar{\psi}\psi}$, which is, you know, for the bosons the bar would be complex conjugation—$\langle \zeta\psi | e^{-\beta H} | \psi \rangle$. Okay?
+
+[01:28:15]
+[Lecturer]: Now we have a problem, because while we talked about traces for normal-ordered operators, is this operator normal-ordered? No. Why isn't it normal-ordered? Because even if the Hamiltonian is normal-ordered, if I take it to the power $n$, it's not normal-ordered anymore. Obviously. So we need to solve that in some way, and what we do is we write the following thing.
+
+[01:28:55]
+[Lecturer]: Okay, I'll write: because $e^{-\beta H}$ is not normal-ordered, we can't take its expectation value.
+
+[01:29:35]
+[Lecturer]: So what we do is we write $e^{-\beta \bar{H}}$ is equal to $(e^{-\Delta H})^N$—not $\bar{H}$, sorry—to the power of $N$, where $N$ is $\beta / \Delta$. And by the way, this $\beta$, if I didn't mention, $\beta = 1/T$, temperature, for now. Okay?
+
+[01:30:10]
+[Lecturer]: And what we've done here is I want to think about these $\Delta$'s as small increments, very small increments. And then—again, we have the same problem, we didn't lose the problem—but the point is that... Okay. Then if $\Delta$ is small enough, the corrections to the normal-ordered case are negligible.
+
+[01:31:00]
+[Lecturer]: So what do I mean by that? I mean that $e^{-\Delta H}$, if I take the expectation value of, say, $\langle \psi_1 | e^{-\Delta H} | \psi_2 \rangle$, okay, then this thing is going to be $e^{-\Delta H(\bar{\eta}_1, \eta_2)}$, okay, plus $O(\Delta^2)$. Okay? And in the end we're going to take $\Delta \to 0$. Good.
+
+[01:31:50]
+[Lecturer]: So now let me write... Now I have that this partition function is equal to an integral $\int d\bar{\psi} d\psi$, and I want you to remember that these can be vectors, okay? They can be—you know, there can be a spatial sum here. This could be like a vector product between two fields where the components are like space, orbit, spin, whatever you want.
+
+[01:32:45]
+[Lecturer]: Okay? So I have here $e^{-\bar{\psi}\psi}$, then I have $\langle \zeta\psi |$, then I have $e^{-\Delta H} e^{-\Delta H} e^{-\Delta H}$—you get the message—$e^{-\Delta H} |\psi\rangle$. Okay? And that's like $N$ times. Now I'm going to stick a resolution of identity here, here, here, and here. Okay? So if there are $N$ of these guys, then there are $N - 1$ resolutions of identity.
+
+[01:33:45]
+[Lecturer]: So then I have an integral... Now allow me to call this guy—let me denote it by $N$, like large $N$. Yeah, you have a question?
+[Student]: Where did $\rho$ come from?
+[Lecturer]: This is not $\rho$, this is $\zeta$. Oh, I forgot to mention—good, good point—$\zeta$ is $1$ for bosons and $-1$ for fermions. This is what I tried to explain before, that when you exchange—you know, you want to get rid of this guy here in the middle—so we saw that it led to this minus sign. See?
+
+[01:34:40]
+[Lecturer]: Okay. Now what I'm going to do, I'm going to write something like $\prod_{j=1}^N d\bar{\psi}_j d\psi_j$, okay? And the $N$ guy is this guy, is this $\psi$. So then I have $e^{-\sum_{j=1}^N}$—oh, sorry, no, no. Then I have $\bar{\psi}_N \psi_N$. I don't know if this is going to work, but I'm tired of looking at my notes so I'm going to derive it as I just go along.
+
+[01:35:30]
+[Lecturer]: And then I have, you know, $\langle \zeta\psi_N |$—let me call this $\psi_0$. $\psi_0$, and I write here $\psi_0 = \zeta\psi_N$. Okay? That's my condition. So this is $\langle \psi_0 | e^{-\Delta H} | \psi_1 \rangle$—oh! Yeah, yeah, sorry, take it back: each resolution of identity comes with a factor. So I do have a sum over $j = 1$ to $N$ of $\bar{\psi}_j \psi_j$. Okay? And each one of these $j$'s can be a vector of spatial coordinates, so it's an inner product—you know, it could be like an integral over space—but everything is implicit.
+
+[01:36:15]
+[Lecturer]: Now $e^{-\Delta H} |\psi_2\rangle\langle\psi_2|$, ta-ta-ta-ta-ta-ta, and then my last guy is like $|\psi_{N-1}\rangle\langle\psi_{N-1}|$—sorry—Jesus.
+
+[01:36:40]
+[Lecturer]: So I'm going to continue here, and then I have $|\psi_{N-1}\rangle \langle \psi_{N-1} | e^{-\delta H} | \psi_N \rangle$. That's it.
+
+Okay? Now, what now? What now?
+
+[01:37:15]
+[Lecturer]: So now I can use this approximation, assuming that I take $N$ to infinity, then this $\delta$ is very small, and I can just substitute all these with their expectation value.
+
+Oh, by the way, this is wrong. Why didn't you stop me? Because this is wrong, right? There's something missing here.
+
+[01:37:55]
+[Lecturer]: Again. If I write $\frac{\langle \eta_1 | e^{-\delta H(\bar{\psi}, \psi)} | \eta_2 \rangle}{\langle \eta_1 | \eta_2 \rangle}$, right? Then it gives what I said: then it gives $e^{-\delta H(\bar{\eta}_1, \eta_2)} + \mathcal{O}(\delta^2)$. Because this is an overcomplete basis, I can't just take this expectation value. Okay? So what will happen here is that I also have these factors. And then I will use the fact that $\langle \eta_1 | \eta_2 \rangle$, okay, this guy, is $e^{\bar{\eta}_1 \eta_2}$.
+
+[01:38:45]
+[Lecturer]: Okay? So now I can multiply all these things. So I get that this is equal to the integral over $\prod_{j=1}^N d\bar{\psi}_j \, \psi_j$, with $\psi_0 = \zeta \psi_N$ — okay, that's our condition. Then we have $e^{-\sum_{j=1}^N}$, and then I have $\bar{\psi}_j \psi_j - \bar{\psi}_j \psi_{j+1}$.
+
+[01:39:35]
+[Lecturer]: So you see, this is always $\psi_{j+1}$. Okay, this is all of these guys. And then I have plus—sorry, minus $\delta H(\bar{\psi}_j, \psi_{j+1})$. Is that okay?
+
+[Silence / writing on board]
+
+[01:40:20]
+[Lecturer]: Any complaints?
+
+[Student]: Why do you have the $j, j$?
+
+[Lecturer]: Why do I have the $j, j$ term?
+
+[Student]: Yeah.
+
+[Lecturer]: The $j, j$ term came from the fact that this is the resolution of identity. Oh, by the way, this is a plus. Okay? So each—I inserted here a resolution of identity. The resolution of identity is not written on the board, but it comes with this factor. Okay? So that's one thing.
+
+[01:41:05]
+[Lecturer]: Then this part, this term, comes from the overlaps, because we said that these are overcomplete, so they're not orthogonal to each other, or they're not normalized. Okay? And then this guy is that guy. Okay, and I close the parentheses. And the plus is because I took a minus out.
+
+[Student]: Right, yeah. Okay.
+
+[Lecturer]: Good. So now the last step is to rewrite this as a derivative.
+
+[01:41:50]
+[Lecturer]: So, writing it here, I have an integral with $\psi_0 = \zeta \psi_N$, $\prod_{j=1}^N d\psi_j \, \bar{\psi}_j$, and now I'm going to write it as $e^{-\sum_{j=1}^N}$: I'm going to put here a $\delta$, open a parenthesis, and then I have $\bar{\psi}_j \frac{\psi_j - \psi_{j+1}}{\delta}$, okay, and plus $H(\bar{\psi}_j, \psi_{j+1})$.
+
+[01:42:45]
+[Lecturer]: Okay? Now we identify this guy—in the limit where we take $N$ to zero, we identify this guy as an integral, right? And this guy as a derivative.
+
+[Student]: $N$ to infinity, right?
+
+[Lecturer]: $N$ to infinity.
+
+[01:43:30]
+[Lecturer]: And this guy will become a measure. So basically we can write this thing as an integral where $\psi(0) = \zeta \psi(\beta)$, okay, $\mathcal{D}[\bar{\psi}, \psi]$, okay, $e^{-S[\bar{\psi}, \psi]}$ — oh, we have a minus here, right? And this $S$ is none other than the action in Euclidean space, which gives us an integral from $0$ to $\beta$, $d\tau$ — this is this integral — and then we have $-\bar{\psi} \partial_\tau \psi$, right, this is minus the derivative of $\psi$, plus $H(\bar{\psi}, \psi)$.
+
+[01:44:25]
+[Lecturer]: Okay? And the only condition we have, which we will see later how it affects us, is that there is some sort of periodicity. Okay? This path integral, if you like, is a path integral over configurations of these fields. So remember that this $\psi$ and $\bar{\psi}$ are associated with, say, $a$ and $a^\dagger$, respectively. Okay? And we're talking about coherent states. So we're integrating over coherent states, and we're asking what is the probability to start in some coherent state and to end in some coherent state, or to start in some coherent state and end in the minus of that coherent state, depending on whether it's bosons or fermions.
+
+[01:45:15]
+[Lecturer]: What else? Another thing is that you can view this action as a Euclidean... wait, is this actually... wait a second.
+
+[01:46:05]
+[Lecturer]: Yeah, so if I would do a real-time integral, right, I should have $e^{\frac{i}{\hbar} S[\bar{\psi}, \psi]}$. That's in real time. Okay? Where this $S$ would be an integral over $dt$, which I'm not specifying what it is. And then I'm going to have $i$—sorry, not $i$. How does it go?
+
+[01:46:45]
+[Lecturer]: Oh, maybe yeah, maybe I do. Maybe I have here $\bar{\psi} (-i \partial_t \psi) - H(\bar{\psi}, \psi)$. And we see that if we take $\tau$—sorry, if we take $t = i\tau$, right? Sorry, $-i\tau$. $-i\tau$, then I think we get exactly the result we had there. $i\tau$ or $-i\tau$... maybe it should be $i$, never mind, $i$. So what I'm trying to say here—wait, is it actually... yeah, I guess.
+
+[01:47:40]
+[Lecturer]: Okay, I'll get back to you about this. What I'm trying to say is that another way you could view this integral is not a thermal average, but just a Wick rotation of a path integral in real space. Okay? Although then we need to describe exactly what we're calculating. Okay? But it definitely gives us a way to compute systems close to thermal equilibrium.
+
+[01:48:25]
+[Lecturer]: Second thing I want to mention is that you see that we have this emergent coordinate which we call $\tau$. $\tau$ is known as imaginary time, and it has no meaning. Okay? No, seriously, it has meaning, but you know, you can interpret it as a Wick rotation of real time, but besides that it's more of a mathematical trick which helps us to calculate thermal averages. Now, what is this time? This time is the price that we pay, okay, because we want to compute a quantum average, yeah, but we don't want to use operators.
+
+[01:49:10]
+[Lecturer]: So something needs to keep track of the fact that operators don't commute with each other, which we lost when we went to numbers. Now it's true—it's true that the Grassmann variables know about the anticommutation relation between different operators, but they don't know about the nontrivial commutation relation between the same, like $c$ and $c^\dagger$ of the same state. This is exactly encompassed in this term.
+
+[01:49:55]
+[Lecturer]: So one way to view this time dependence is that these fields can fluctuate in space, because remember that this is like a vector product over different spatial coordinates or orbital coordinates and so on. And the space fluctuations is what we're used to from classical statistical mechanics, for example. But they can also fluctuate in this time, this $\tau$. And these fluctuations in time is what we call quantum fluctuations. Okay?
+
+[01:50:45]
+[Lecturer]: So why am I saying that? Because imagine that I were to assume that these fields $\psi$ and $\bar{\psi}$ do not depend on time. Then this time derivative would fall, this integral would become trivial—it would just give $\beta$—and I would have $e^{-\beta H}$ of these classical fields. And that's exactly the limit where I get classical statistical mechanics, just the free energy. Okay, it's just the usual Gibbs free energy, and that's it.
+
+[01:51:25]
+[Lecturer]: What else do I want to say? Yeah, and the last thing is that you see, when you identify this structure, I want you to be aware of this kind of structure, because what this tells us—remember that this is some field, which is like a coherent state associated with $a^\dagger$, and this is associated with $a$. So the fact that they multiply each other in the field theory and have this single time derivative is exactly what implements the fact that they don't commute with each other, so easily.
+
+[01:52:15]
+[Lecturer]: So anytime you see some operator, time derivative, times another operator, you know that in the Hamiltonian version of this Lagrangian, these guys shouldn't commute. And it makes sense, because if I take a time derivative of one of these things, then I'm going to get a Hamiltonian—basically some sort of a Hamiltonian equation, or like a diffusion equation.
+
+Okay. So that's all I wanted to comment about that. How am I with time? I don't have much time, but let me maybe finish by describing these Matsubara frequencies. So technically, what we do often when we try to compute path integrals of this type is we use Matsubara frequencies.
+
+[01:52:55]
+[Student]: So another way of seeing it is you gain a dimension, right?
+
+[Lecturer]: Ah, yes. This is another thing that I would like to mention, is that—that's true. What we see in the end is that our theory—so say we had some space, and now we have this coordinate $\tau$, which goes from $0$ to $\beta$, and then there is either periodic or antiperiodic boundary conditions on this cylinder. So basically the object on which we are integrating now looks like this kind of generalized cylinder.
+
+[01:53:45]
+[Lecturer]: Okay? And when we take $\beta$ to infinity, it's like taking this cylinder to infinity. And then we have Fourier transforms and stuff like that, which we'll discuss in a moment. But what did I want to say about that? I wanted to say something, but I don't remember what. Yeah, we get an extra dimension. Oh, I know what I wanted to say.
+
+[01:54:35]
+[Lecturer]: So in many cases, one of the interesting facts is that due to this mapping, there are many situations in which you can write—basically it's all the bosonic theories. All the bosonic theories that are inherently bosonic, you can rewrite them—oh, up to gauge fields; one needs to be careful with gauge fields. I'm not getting into gauge fields, let's put that aside—but if you have a bosonic theory which is not gauged, it basically means that if you have a $d$-dimensional problem of a bosonic theory which is not gauged, then it's actually equivalent to a classical statistical mechanics field theory in $d + 1$ dimensions.
+
+[01:55:25]
+[Lecturer]: Okay? And the extra dimension is this $\tau$. Okay? That's a very powerful statement. It means that basically everything we know about statistical mechanical models, we can use it to understand quantum models. Okay? But what makes it more interesting is that, you know, fermions, for example, do not have a classical counterpart. So there—and with gauge fields also—you can have situations where the action is actually complex, and you can have all sorts of interesting stuff where basically this guy here is not exactly a well-defined probability: it can oscillate, it can be complex, stuff like that. And that's the interesting situations.
+
+[01:56:00]
+[Lecturer]: Matsubara frequencies. Okay, so now, as I mentioned, you know, we want to take advantage of Fourier theory. As we know, it diagonalizes—we've seen already, right, that the way we solved most of our models is we took a Lagrangian, we got a Hamiltonian, then we Fourier transformed the Hamiltonian, and then we used $a$ and $a^\dagger$ to diagonalize.
+
+[01:56:48]
+[Lecturer]: Now, what we see is basically we take these Hamiltonians and we write them in terms of a path integral, but we noticed that we develop another derivative. We develop another dimension and another derivative. So in order to also, you know, diagonalize that part, we need to also perform a Fourier transform with respect to this $\tau$. So we define $\psi(\tau) = \sum_{\omega_n} e^{-i\omega_n \tau} \psi_n$ [spoken: $e^{-\omega_n} \psi_n$]. And therefore $\psi_n = \frac{1}{\beta} \int_0^\beta d\tau \, e^{i\omega_n \tau} \psi(\tau)$ [spoken: $\omega(\tau)$].
+
+[01:57:40]
+[Lecturer]: Now, these are states on a cylinder. So for bosons, we know what these $\omega_n$ need to be, right? They're just $\frac{2\pi n}{\beta}$ in the case of bosons. And then it's periodic. But if we have an anti-periodic condition, then we need to write $\frac{2\pi (n + 1/2)}{\beta}$ for fermions. Okay? And $n$ is basically in $\mathbb{Z}$.
+
+[01:58:25]
+[Lecturer]: This is something that always kind of bugged me, I never really worked it out, because in principle if you have... [brief pause] Oh, no, no, that's fine. Okay, so one thing to notice is that—no, no, now I worked it out. So because the integral is between $0$ and $\beta$, you could think about an equivalent integral between $-\beta/2$ to $\beta/2$. And then, you know, you need to sum over negative and positive components. Okay. Let's see. And now let's look at some typical Hamiltonians.
+
+[01:59:15]
+[Lecturer]: So let's say—let's just look at an example. So say our Hamiltonian was a sum over $\frac{d^3 p}{(2\pi)^3} \hbar \omega_p a^\dagger_p a_p$ plus $\int \frac{d^3 q \, d^3 k}{(2\pi)^6} U_q \, a^\dagger_{p+q} a^\dagger_{k-q} a_k a_p$. Okay?
+
+[02:00:15]
+[Lecturer]: Then our action—the action that we get, $S$, is going to be a sum over $\omega_n$, an integral $\frac{d^3 p}{(2\pi)^3}$, and then I open this guy up, so I'm going to get—so where is the time derivative?
+
+[02:00:50]
+[Lecturer]: You see I have $\partial_\tau$ on $\psi$, that gives me $-i\omega$. With a minus here, I get $i\omega$: $i\omega_n$, and then I have $+ \hbar \omega_p$, $a^\dagger$—sorry, $\phi$: $\phi^*_n(p) \phi_n(p)$.
+
+[02:01:28]
+[Lecturer]: And then this guy here is going to be equal to—okay, so here we need to be careful, because I want to remind you that this whole thing was local in time. So when I do the Fourier transform, local in time, then I get this mess that you're going to see right now. I'm going to have, you know, like $n'$ and, I don't know, $\nu$, whatever. And then I'm going to have an integral $\frac{d^3 k \, d^3 q}{(2\pi)^6}$.
+
+[02:02:15]
+[Lecturer]: Then I have this $U_q$, stays $U_q$, but then I have something like $\phi^*_{n+\nu}(p+q) \, \phi^*_{n'-\nu}(k-q) \, \phi_{n'}(k) \, \phi_n(p)$. How's that? Okay?
+
+[02:02:50]
+[Lecturer]: So that would be a typical theory. This would be the quadratic part of the theory. This is what we call $G_0^{-1}(i\omega_n, p)$. That's the inverse Green's function.
+
+[Student]: And there's a $1/\beta$, right?
+
+[Lecturer]: A $1/\beta$ here?
+
+[Student]: In the second one.
+
+[Lecturer]: Oh, right, yes, yes, of course. $1/\beta$. Good. And here there is something—I don't know if there's a $\beta$ in front. Let me see. Ah, I think there's a $\beta$ here in front of this whole thing.
+
+[Student]: No, I'm pretty sure there's one in the first one, and there's... [indistinct] in the second one.
+
+[02:03:35]
+[Lecturer]: Let's see, let's see. So let's assume that we substitute this, and then we perform the integral. The integral gives a $\beta$. Yeah, each integral gives a $\beta$. So maybe it's just $\beta$ times the whole thing, right?
+
+[Student]: Right.
+
+[Lecturer]: Yeah, so it's like this, I think. Because you see this sum doesn't have any units. So this object has the same units as that.
+
+[Student]: Right.
+
+[Lecturer]: Okay.
+
+[02:04:20]
+[Lecturer]: So, I think this might be a good place to stop. What's the time right now? Or is it too early?
+
+[Student]: I think it's a good [place].
+
+[Lecturer]: It's a good place to stop. So next class—so now we have the path integral. Next class what we're going to do is we're going to get used to performing, like, computing stuff with these Matsubara frequencies, and then I'll also show what you asked about the relationship between the propagator and the Green's function.
+
+[02:05:10]
+[Lecturer]: And then we'll have a tool. We'll have a way to compute many-body path integrals, or understand what they mean. And then we'll move on to do basically the second part of the course, which is actually utilizing quantum field theory to compute stuff like, you know, maybe we'll do like instabilities, perturbation theory, renormalization group, dealing with disordered systems, stuff like that.
+
+[02:05:55]
+[Lecturer]: Okay? But we still have something to finish. So, we're going for a break right now, right? Because we're going for Passover—we're not meeting next Thursday.
+
+[Student]: Right. Yeah, yeah.
+
+[Lecturer]: Okay, so have a happy Passover.
+
+[Student]: Thank you. Thanks.
+
+[02:06:15]
+[End of lecture; ~56 seconds of classroom packing up and ambient noise until the recording ends at 02:07:11.]

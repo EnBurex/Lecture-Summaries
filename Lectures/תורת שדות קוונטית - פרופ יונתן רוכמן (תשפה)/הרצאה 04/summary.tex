@@ -1,0 +1,1146 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{4}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=k_Xqo1-ezBM}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 4: סיכום מצוברה, קווזי-חלקיקים, תורת הפרעות ודיאגרמות פיינמן}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.15cm}
+  {\rule{\textwidth}{1.6pt}}\\[0.55em]
+  {\Large תורת שדות קוונטית}\\[0.35em]
+  {\LARGE\bfseries הרצאה 4: סיכום מצוברה, קווזי-חלקיקים, תורת הפרעות ודיאגרמות פיינמן}\\[0.55em]
+  {\normalsize פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 24.4.2025}\\[0.45em]
+  {\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.20cm}
+
+\begin{glancebox}
+  \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{סכומי מצוברה והאנרגיה החופשית של גז קוונטי:} בתורה חופשית במרחב התנע ותדירויות מצוברה $\omega_n$, פונקציית החלוקה היא דטרמיננטה גאוסית $Z = \det[\beta(-i\hat{\omega}+\hat{\varepsilon})]^{-\zeta}$. המרת סכום מצוברה לאינטגרל מסלול במישור המרוכב באמצעות $g(z) = \frac{\zeta\beta}{e^{\beta z}-\zeta}$ ואינטגרציה בחלקים סביב חתך הענף הלוגריתמי מניבות את האנרגיה החופשית הגרנד-קנונית
+    \[
+      F = \frac{\zeta}{\beta}\sum_{\vec{k}}\ln\!\left(1 - \zeta e^{-\beta\varepsilon_{\vec{k}}}\right), \qquad \zeta = \begin{cases}+1 & \text{\beginR בוזונים,\endR} \\ -1 & \text{\beginR פרמיונים.\endR}\end{cases}
+    \]
+    ביטוי זה נותר שימושי גם במערכות עם אינטראקציות חזקות בכל משטר שבו קיימים \textbf{קווזי-חלקיקים} ארוכי-חיים (פונונים, נוזלי פרמי ועירורים שבריים במגנטים מתוסכלים כגון סריג קגומה).
+    \item \textbf{פונקציית גרין, פונקציונל יוצר ותורת $\phi^4$:} הגרעין הריבועי $G^{-1}$ של פעולה גאוסית מגדיר בנקודת האוכף את המשוואה הדיפרנציאלית הקלאסית ($G^{-1}G(x-y)=\delta^{(D)}(x-y)$), והשלמה לריבוע בפונקציונל היוצר $Z[\bar{J},J] = Z[0,0]\exp(\int\bar{J}GJ)$ מוכיחה כי אותו $G$ הוא פונקציית הקורלציה הדו-נקודתית $\langle\psi(x)\bar{\psi}(y)\rangle = G(x-y)$. הוספת האינטראקציה $\frac{\lambda}{4!}\phi^4$ שוברת את אינווריאנטיות קנה-המידה ב-$\hbar$ ($\phi\to\sqrt{\hbar}\tilde{\phi} \implies \lambda\to\hbar\lambda$), כך ש-$\lambda$ שולט בעוצמת התנודות הקוונטיות ובקריסת קירוב נקודת האוכף.
+    \item \textbf{תורת הפרעות, משפט וויק והתמרת האברד--סטרטונוביץ':} פיתוח $e^{-S_I}$ בטור חזקות ב-$\lambda$ מצמצם כל סדר של $G(k)$ לקורלטורים $N$-נקודתיים בתורה החופשית. \textbf{משפט וויק} (המוכח מגזירה פונקציונלית של $Z[J] = Z[0]\exp(\tfrac{1}{2}JGJ)$) מפרק כל קורלטור זוגי לסכום של $\frac{N!}{(N/2)!\,2^{N/2}} = (N-1)!!$ זיווגים של פרופגטורים. בניגוד לתורת הפרעות המפתחת סביב נקודת האוכף החופשית, התמרת האברד--סטרטונוביץ' מחדירה שדה בוזוני מתווך כדי לפתח סביב נקודת אוכף אינטראקטיבית מתאימה יותר.
+    \item \textbf{דיאגרמות פיינמן, ביטול בועות ואקום והתבדרויות \textenglish{IR/UV}:} הדיאגרמות הלא-קשירות (בועות ואקום) מתבטלות במדויק מול המכנה $1/Z$, כך שרק דיאגרמות קשירות תורמות לקורלציות. כללי פיינמן במרחב התנע לתורת $\phi^4$ ממפים כל גרף לאינטגרל לולאות; בסדר ראשון מתקבל תיקון הראשן
+    \[
+      \lambda G_1(k) = -\frac{\lambda}{2}\bigl[G_0(k)\bigr]^2\int\frac{d^D q}{(2\pi)^D}\,\frac{1}{q^2+m^2}\,,
+    \]
+    אשר התכנסותו והתבדרויות ה-\textenglish{IR} וה-\textenglish{UV} שלו נקבעות ישירות על ידי ממד המרחב-זמן האוקלידי $D = d+1$.
+    \item \textbf{סדרים גבוהים וגורמי סימטריה:} ספירת הקומבינטוריקה $Q$ של דיאגרמות מסדר גבוה מראה שהמקדם $\frac{1}{n!(4!)^n}$ מבטל באופן גנרי תמורות קודקודים ורגליים, ונותר \textbf{גורם הסימטריה} $S = \frac{Q}{n!(4!)^n}$ המשקף אילוצי סימטריה פנימיים (לולאות עצמיות, קווים מקבילים והחלפות הדדיות). מנייה הדרגתית צעד-אחר-צעד (לצד מניית אוטומורפיזמים) מספקת מתכון מדויק לחישוב $S$ בכל סדר.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה ממשיך את פורמליזם אינטגרל המסלול לסיכום מצוברה ולאנרגיה החופשית, ומפתח באופן שיטתי את תורת ההפרעות הדיאגרמטית, כללי פיינמן וחישוב גורמי הסימטריה בתורת $\phi^4$.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\vspace{0.25cm}
+
+\section*{טבלת סימונים ומוסכמות}
+\vspace{0.02cm}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{} p{12.0cm} >{$}c<{$} @{}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרות} & \multicolumn{1}{c@{}}{\textbf{סימון}} \\
+\midrule
+יחידות טבעיות $\hbar = k_B = c = 1$ (פרט לניתוח מפורש של קנה-המידה ב-$\hbar$); טמפרטורה הופכית $\beta = 1/T$ ופוטנציאל כימי $\mu$. & \beta,\, T,\, \mu \\
+אינדקס סטטיסטיקה: $\zeta = +1$ לבוזונים (תנאי שפה מחזוריים) ו-$\zeta = -1$ לפרמיונים (תנאי שפה אנטי-מחזוריים). & \zeta \in \{+1,-1\} \\
+שדות אינטגרל המסלול ($\psi$ סקלרי לבוזונים או גרסמני לפרמיונים), פעולה אוקלידית $S[\bar{\psi},\psi]$ ומידת האינטגרציה $\mathcal{D}[\bar{\psi},\psi]$. & \psi,\, \bar{\psi},\, S,\, \mathcal{D}[\bar{\psi},\psi] \\
+תדירויות מצוברה: $\omega_n = \frac{2\pi n}{\beta}$ לבוזונים ו-$\omega_n = \frac{2\pi(n+1/2)}{\beta}$ לפרמיונים ($n\in\mathbb{Z}$); אנרגיה יחסית ל-$\mu$: $\varepsilon_{\vec{k}} = \frac{\vec{k}^2}{2m}-\mu$. & \omega_n,\, \varepsilon_{\vec{k}} \\
+פונקציית המשקל לסיכום מצוברה $g(z) = \frac{\zeta\beta}{e^{\beta z}-\zeta}$, התפלגות אכלוס $n_\zeta(\varepsilon) = (e^{\beta\varepsilon}-\zeta)^{-1}$ ואנרגיה חופשית גרנד-קנונית $F = -\frac{1}{\beta}\ln Z$. & g(z),\, n_\zeta(\varepsilon),\, F \\
+פונקציונל יוצר עם שדות מקור $Z[\bar{J},J]$ (או $Z[J]$ לשדה ממשי), פונקציית גרין מלאה $G$ ופונקציית גרין חופשית $G_0$. & Z[\bar{J},J],\, G,\, G_0 \\
+ממד המרחב-זמן האוקלידי $D \equiv d+1$ (כאשר $d$ ממד המרחב); שטח פני ספרת היחידה $S_{D-1} = \frac{2\pi^{D/2}}{\Gamma(D/2)}$ וקטעון אולטרה-סגול $\Lambda$. & D,\, S_{D-1},\, \Lambda \\
+שדה סקלרי ממשי בתורת $\phi^4$ האוקלידית עם מסה $m$ וקבוע צימוד $\lambda$: $\mathcal{L} = \mathcal{L}_0 + \mathcal{L}_I = \frac{1}{2}[(\partial_\mu\phi)^2 + m^2\phi^2] + \frac{\lambda}{4!}\phi^4$. & \phi(x),\, m,\, \lambda \\
+ערך תצפית בתורה החופשית $\langle\cdots\rangle_0 = \frac{1}{Z_0}\int\mathcal{D}\phi\,(\cdots)\,e^{-S_0[\phi]}$; תרומת סדר $n$ לפיתוח $G(k) = \sum_{n=0}^\infty G_n(k)\lambda^n$. & \langle\cdots\rangle_0,\, G_n(k) \\
+מספר התכווצויות וויק $Q$ המניבות דיאגרמה נתונה וגורם הסימטריה הכפלי $S = \frac{Q}{n!(4!)^n}$ (הופכי סדר חבורת האוטומורפיזמים $|\mathrm{Aut}| = 1/S$). & Q,\, S,\, |\mathrm{Aut}| \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+
+\section{סכומי מצוברה, האנרגיה החופשית וקווזי-חלקיקים}
+\label{sec:matsubara_free_energy}
+
+\subsection[חזרה: אינטגרל המסלול, תנודות קוונטיות ותדירויות מצוברה]{חזרה: אינטגרל המסלול, תנודות קוונטיות ותדירויות מצוברה\timestamp{00:00:00}{0}}
+
+בהמשך לפורמליזם אינטגרל המסלול במצבים קוהרנטיים שפותח בהרצאה הקודמת, נסכם בקצרה את המרכיבים המשמשים נקודת מוצא לחישוב גדלים פיזיקליים. בהינתן המילטוניאן אופרטורי בסדר נורמלי של אופרטורי סולם $a^\dagger_i, a_i$, כגון
+\begin{equation}
+  \hat{H}[a^\dagger, a] = \sum_{i,j} a^\dagger_i G_{0,ij}^{-1} a_j + \sum_{i,j,k,l} U_{ijkl}\, a^\dagger_i a^\dagger_j a_k a_l + \dots\,,
+  \label{eq:general_normal_ordered_H}
+\end{equation}
+עוברים לפונקציונל שדות $H[\bar{\psi},\psi]$: כאשר האלגברה בוזונית ($[a_i, a^\dagger_j] = \delta_{ij}$), השדות $\psi, \bar{\psi}$ הם שדות סקלריים מרוכבים רגילים; וכאשר האלגברה פרמיונית ($\{a_i, a^\dagger_j\} = \delta_{ij}$), הם שדות \textbf{גרסמן} אנטי-חילופיים.
+
+פונקציית החלוקה הגרנד-קנונית בשיווי משקל תרמי בטמפרטורה הופכית $\beta = 1/T$ ניתנת על ידי אינטגרל פונקציונלי בזמן מדומה $\tau \in [0,\beta]$:
+\begin{equation}
+  Z = \int_{\substack{\psi(0) = \zeta\psi(\beta) \\ \bar{\psi}(0) = \zeta\bar{\psi}(\beta)}} \mathcal{D}[\bar{\psi},\psi]\,e^{-S[\bar{\psi},\psi]}\,, \qquad
+  S[\bar{\psi},\psi] = \int_0^\beta d\tau\,\Bigl(\bar{\psi}\,\partial_\tau\psi + H[\bar{\psi},\psi] - \mu N[\bar{\psi},\psi]\Bigr)\,,
+  \label{eq:thermal_path_integral_recap}
+\end{equation}
+כאשר $\zeta = +1$ לבוזונים (תנאי שפה מחזוריים) ו-$\zeta = -1$ לפרמיונים (תנאי שפה אנטי-מחזוריים). (אותו פורמליזם בדיוק תקף גם לחישוב ערכי תצפית בוואקום בתורת שדות יחסותית, תוך החלפת תנאי השפה התרמיים ומעבר בסיבוב וויק לזמן ממשי).
+
+לאיבר הנגזרת $\bar{\psi}\partial_\tau\psi$ בפעולה~\eqref{eq:thermal_path_integral_recap} יש משמעות פיזיקלית כפולה:
+\begin{enumerate}
+  \item \textbf{קידוד אי-החילופיות הקנונית:} בפונקציונל $H[\bar{\psi},\psi]$ השדות אינם עוד אופרטורים, ולכן כל המידע על יחסי החילוף (או האנטי-חילוף) בין $a_i$ ל-$a^\dagger_i$ מאוחסן באיבר $\bar{\psi}\partial_\tau\psi$. לדוגמה, במעבר להצגת צפיפות--פאזה של שדה בוזוני, $\psi = \sqrt{\rho_0 + \delta\rho}\,e^{i\theta}$, האיבר $\bar{\psi}\partial_\tau\psi$ מניב איבר המפגיש את הצפיפות ונגזרת הפאזה: $i\,\delta\rho\,\partial_\tau\theta$, המשקף את העובדה שמספר החלקיקים (הצפיפות) והפאזה הם משתנים צמודים קנונית.
+  \item \textbf{תנודות קוונטיות בזמן מדומה:} התלות במרחב $\vec{x}$ מייצגת תצורת שדה מרחבית רגילה, ואילו התלות בזמן המדומה $\tau$ מייצגת \textbf{תנודות קוונטיות} (\textenglish{quantum fluctuations}). אם משתיקים את התלות ב-$\tau$ (כלומר משאירים רק את האופן הקבוע בזמן מדומה), האינטגרל על $\tau$ מצטמצם לגורם $\beta$ ומתקבלת מכניקה סטטיסטית קלאסית.
+\end{enumerate}
+
+מבחינה גאומטרית, תנאי השפה $\psi(0) = \zeta\psi(\beta)$ מציבים את השדה על \textbf{גליל} שהיקפו $\beta$ לאורך ציר $\tau$. לפיכך ניתן לפתח את השדה בטור פורייה בדיד על \textbf{תדירויות מצוברה}:
+\begin{gather}
+  \psi(\tau) = \sum_{\omega_n} \psi_n\,e^{-i\omega_n\tau}\,, \qquad
+  \psi_n = \frac{1}{\beta}\int_0^\beta d\tau\,e^{i\omega_n\tau}\,\psi(\tau)\,, \nonumber\\
+  \omega_n = \begin{cases}
+    \dfrac{2\pi n}{\beta}, & \text{\beginR בוזונים ($\zeta = +1$),\endR}\\[8pt]
+    \dfrac{2\pi\bigl(n + \tfrac{1}{2}\bigr)}{\beta}, & \text{\beginR פרמיונים ($\zeta = -1$),\endR}
+  \end{cases}
+  \label{eq:matsubara_recap}
+\end{gather}
+עבור $n \in \mathbb{Z}$.
+
+\subsection[הגז החופשי ושיטת אינטגרציית המסלול לסכומי מצוברה]{הגז החופשי ושיטת אינטגרציית המסלול לסכומי מצוברה\timestamp{00:10:40}{640}}
+
+כדוגמה מרכזית ליישום פורמליזם מצוברה, נתבונן בגז חופשי של פרמיונים או בוזונים ב-$d$ ממדי מרחב. הפעולה האוקלידית במרחב הממשי היא
+\begin{equation}
+  S[\bar{\psi},\psi] = \int_0^\beta d\tau \int d^d x\,\bar{\psi}(x)\left(\partial_\tau - \frac{\nabla^2}{2m} - \mu\right)\psi(x)\,,
+  \label{eq:free_gas_real_space}
+\end{equation}
+כאשר $x \equiv (\tau, \vec{x})$. במעבר למרחב התנע $\vec{k}$ ותדירויות מצוברה $\omega_n$ מתלכסנת הפעולה לסכום של אופנים בלתי-תלויים:
+\begin{equation}
+  S[\bar{\psi},\psi] = \beta\sum_{\omega_n, \vec{k}}\bigl(-i\omega_n + \varepsilon_{\vec{k}}\bigr)\,\bar{\psi}_{\vec{k},n}\psi_{\vec{k},n}\,, \qquad
+  \varepsilon_{\vec{k}} \equiv \frac{\vec{k}^2}{2m} - \mu\,.
+  \label{eq:free_gas_matsubara}
+\end{equation}
+(אותו מבנה בדיוק מתקיים לכל יחס נפיצה $\varepsilon_{\vec{k}}$ של תורה חופשית, כולל תורת דיראק). מכיוון שהפעולה~\eqref{eq:free_gas_matsubara} ריבועית, אינטגרל המסלול הוא אינטגרל גאוסי מדויק המניב דטרמיננטה במרחב האופנים $(\omega_n, \vec{k})$:
+\begin{equation}
+  Z = \det\!\Bigl[\beta\bigl(-i\hat{\omega} + \hat{\varepsilon}\bigr)\Bigr]^{-\zeta}
+  = \begin{cases}
+    \displaystyle\prod_{n,\vec{k}}\beta\bigl(-i\omega_n + \varepsilon_{\vec{k}}\bigr), & \text{\beginR פרמיונים ($\zeta = -1$),\endR}\\[14pt]
+    \displaystyle\prod_{n,\vec{k}}\frac{1}{\beta\bigl(-i\omega_n + \varepsilon_{\vec{k}}\bigr)}, & \text{\beginR בוזונים ($\zeta = +1$).\endR}
+  \end{cases}
+  \label{eq:free_Z_det}
+\end{equation}
+כאן $\hat{\omega}$ ו-$\hat{\varepsilon}$ הן מטריצות אלכסוניות במרחב $(n,\vec{k})$ שאיבריהן האלכסוניים הם $\omega_n$ ו-$\varepsilon_{\vec{k}}$ בהתאמה. האנרגיה החופשית הגרנד-קנונית (הפוטנציאל הגרנד-קנוני) $F \equiv -\frac{1}{\beta}\ln Z$ מקבלת אפוא את הצורה
+\begin{equation}
+  F = -\frac{1}{\beta}\ln Z = \frac{\zeta}{\beta}\sum_{n,\vec{k}}\ln\!\Bigl[\beta\bigl(-i\omega_n + \varepsilon_{\vec{k}}\bigr)\Bigr]\,.
+  \label{eq:F_matsubara_sum}
+\end{equation}
+
+כדי לחשב באופן כללי סכום על תדירויות מצוברה מהצורה $\sum_{n=-\infty}^{\infty} h(i\omega_n)$, ממירים אותו לאינטגרל מסלול במישור המרוכב $z$:
+\begin{equation}
+  \sum_{n} h(i\omega_n) = \frac{1}{2\pi i}\oint_{C_{\mathrm{axis}}} dz\,g(z)\,h(z)\,,
+  \label{eq:matsubara_contour_general}
+\end{equation}
+כאשר $C_{\mathrm{axis}}$ הוא מסלול סגור (נגד כיוון השעון) המקיף את כל הציר המדומה אך אינו מקיף אף סינגולריות של $h(z)$, ופונקציית המשקל $g(z)$ נבחרת כך שיהיו לה קטבים פשוטים בדיוק בנקודות $z = i\omega_n$ עם שארית $+1$:
+\begin{equation}
+  g(z) = \frac{\zeta\beta}{e^{\beta z} - \zeta}\,, \qquad
+  \operatorname*{Res}_{z = i\omega_n} g(z) = \lim_{z \to i\omega_n}\frac{(z - i\omega_n)\,\zeta\beta}{e^{\beta z} - \zeta} = \frac{\zeta\beta}{\beta e^{i\beta\omega_n}} = \frac{\zeta}{\zeta} = +1\,.
+  \label{eq:weight_function_g}
+\end{equation}
+ואכן, הקטבים של $g(z)$ מתקבלים כאשר $e^{\beta z} = \zeta$, כלומר $z = i\cdot 2\pi n T$ לבוזונים ($0, \pm 2\pi i T, \pm 4\pi i T, \dots$) ו-$z = i\cdot 2\pi(n+\tfrac{1}{2})T$ לפרמיונים ($\pm i\pi T, \pm 3\pi i T, \dots$).
+
+בהנחה שהמכפלה $g(z)h(z)$ דועכת מהר מספיק כאשר $|z| \to \infty$ (למשל באמצעות גורם התכנסות $e^{z 0^+}$), ניתן לנפח את המסלול $C_{\mathrm{axis}}$ למעגל אינסופי שמתאפס, תוך עקיפת הסינגולריות של $h(z)$ כמתואר באיור~\ref{fig:matsubara_poles_contour}. העיוות מותיר לולאות קטנות המקיפות כל קוטב $z_0$ של $h(z)$ \textbf{בכיוון השעון} (הפוך למגמת $C_{\mathrm{axis}}$), ולכן משפט השאריות נותן:
+\begin{equation}
+  \sum_{n} h(i\omega_n) = -\sum_{z_0}\operatorname*{Res}_{z = z_0}\bigl[g(z)\,h(z)\bigr]\,.
+  \label{eq:matsubara_residue_formula}
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Stealth, scale=0.92]
+    % Left panel: initial contour C_axis + inflated contour avoiding poles
+    \begin{scope}[shift={(0,0)}]
+      \draw[->, slate, thick] (-2.2,0) -- (2.15,0) node[above=2pt, font=\small] {$\mathrm{Re}(z)$};
+      \draw[->, slate, thick] (0,-2.35) -- (0,2.45) node[above, font=\small] {$\mathrm{Im}(z)=i\omega$};
+
+      % Fermionic Matsubara poles (crosses in burgundy) and bosonic (dots in navy)
+      \foreach \y/\lbl in {-1.5/$-3\pi T$, -0.5/$-\pi T$, 0.5/$\pi T$, 1.5/$3\pi T$} {
+        \node[burgundy, font=\scriptsize\bfseries] at (0,\y) {$\times$};
+        \node[right, font=\tiny, slate, fill=white, inner sep=1pt] at (0.28,\y) {\lbl};
+      }
+      \foreach \y in {-2.0, -1.0, 0.0, 1.0, 2.0} {
+        \fill[navy] (0,\y) circle (1.5pt);
+      }
+
+      % Tight initial contour C_axis around imaginary axis (CCW)
+      \draw[navy, thick, dashed] (0.22,-2.15) -- (0.22,2.15) arc (0:180:0.22) -- (-0.22,-2.15) arc (180:360:0.22);
+      \draw[->, navy, thick] (0.22,0.85) -- (0.22,1.15);
+      \draw[->, navy, thick] (-0.22,-0.85) -- (-0.22,-1.15);
+      \node[navy, font=\scriptsize, fill=white, inner sep=1pt] at (-0.65,1.85) {$C_{\mathrm{axis}}$};
+
+      % Poles of h(z)
+      \fill[ochre] (1.35,0.85) circle (2.2pt);
+      \node[ochre, font=\scriptsize, above right=1pt] at (1.35,0.85) {$z_1$};
+      \fill[ochre] (-1.35,-0.95) circle (2.2pt);
+      \node[ochre, font=\scriptsize, below left=1pt] at (-1.35,-0.95) {$z_2$};
+
+      \node[font=\footnotesize, slate] at (0,-2.72) {(a) Initial contour around $z = i\omega_n$};
+    \end{scope}
+
+    % Arrow between panels
+    \draw[->, very thick, navy] (2.75,0) -- (3.85,0) node[midway, above=3pt, font=\scriptsize, navy] {deform} node[midway, below=3pt, font=\scriptsize, slate] {$R\to\infty$};
+
+    % Right panel: deformed contour -> CW loops around poles of h(z)
+    \begin{scope}[shift={(6.75,0)}]
+      \draw[->, slate, thick] (-2.4,0) -- (2.5,0) node[right, font=\small] {$\mathrm{Re}(z)$};
+      \draw[->, slate, thick] (0,-2.35) -- (0,2.45) node[above, font=\small] {$\mathrm{Im}(z)$};
+
+      % Matsubara poles remain unenclosed
+      \foreach \y in {-1.5, -0.5, 0.5, 1.5} {
+        \node[burgundy, font=\scriptsize\bfseries] at (0,\y) {$\times$};
+      }
+      \foreach \y in {-2.0, -1.0, 0.0, 1.0, 2.0} {
+        \fill[navy] (0,\y) circle (1.5pt);
+      }
+
+      % Outer vanishing circle (dashed light)
+      \draw[slate!45, dashed, thick] (0,0) circle (2.15);
+
+      % CW circles around z_1 and z_2
+      \fill[ochre] (1.35,0.85) circle (2.2pt);
+      \draw[burgundy, thick] (1.35,0.85) circle (0.34);
+      \draw[->, burgundy, thick] (1.35,1.19) -- (1.42,1.185);
+      \node[ochre, font=\scriptsize, fill=white, inner sep=1pt] at (1.92,1.22) {$z_1$};
+
+      \fill[ochre] (-1.35,-0.95) circle (2.2pt);
+      \draw[burgundy, thick] (-1.35,-0.95) circle (0.34);
+      \draw[->, burgundy, thick] (-1.35,-0.61) -- (-1.28,-0.615);
+      \node[ochre, font=\scriptsize, fill=white, inner sep=1pt] at (-1.92,-1.32) {$z_2$};
+
+      \node[font=\footnotesize, slate] at (0,-2.72) {(b) Clockwise loops around poles of $h(z)$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{english}
+  \caption{עיוות מסלול האינטגרציה לסיכום מצוברה במישור $z$ המרוכב: (a) המסלול ההתחלתי $C_{\mathrm{axis}}$ מקיף נגד כיוון השעון את קטבי $g(z)$ על הציר המדומה (נקודות כחולות לבוזונים ב-$2\pi i n T$ וצלבים בורדו לפרמיונים ב-$2\pi i(n+\tfrac{1}{2})T$); (b) ניפוח המסלול אל אינסוף מותיר לולאות עם כיוון השעון סביב קטבי $h(z)$ (בצבע אוכרה), המניבות את נוסחת השאריות~\eqref{eq:matsubara_residue_formula} בסימן שלילי.}
+  \label{fig:matsubara_poles_contour}
+\end{figure}
+
+\begin{aibox}{דוגמת יישום: חילוץ התפלגות האכלוס $n_\zeta(\varepsilon)$}
+  עבור הפונקציה $h(z) = \frac{e^{z 0^+}}{\beta(-z + \varepsilon)}$ (המופיעה בחישוב צפיפות החלקיקים $\langle\bar{\psi}(\tau^+)\psi(\tau)\rangle$), קיים קוטב פשוט יחיד ב-$z_0 = \varepsilon$. גורם ההתכנסות $e^{z 0^+}$ מבטיח דעיכה אקספוננציאלית הן ב-$\mathrm{Re}(z)\to+\infty$ ($e^{z 0^+}g(z) \sim \zeta\beta e^{-(\beta-0^+)z}$) והן ב-$\mathrm{Re}(z)\to-\infty$ ($e^{z 0^+}g(z) \sim -\beta e^{z 0^+}$). לפי~\eqref{eq:matsubara_residue_formula}:
+  \[
+    \frac{1}{\beta}\sum_n \frac{e^{i\omega_n 0^+}}{-i\omega_n + \varepsilon}
+    = -\operatorname*{Res}_{z=\varepsilon}\!\left[\frac{e^{z 0^+}}{\beta(-z+\varepsilon)}\,\frac{\zeta\beta}{e^{\beta z}-\zeta}\right]
+    = -\left(-\frac{1}{\beta}\right)\frac{\zeta\beta}{e^{\beta\varepsilon}-\zeta}
+    = \frac{\zeta}{e^{\beta\varepsilon}-\zeta} = \zeta\,n_\zeta(\varepsilon)\,,
+  \]
+  ולאחר הכפלה ב-$\zeta$ (בשל החלפת סדר השדות $\bar{\psi}\psi = \zeta\psi\bar{\psi}$) מתקבלת התפלגות האכלוס המוכרת $n_\zeta(\varepsilon) = (e^{\beta\varepsilon}-\zeta)^{-1}$ (בוזה--איינשטיין ל-$\zeta=+1$, פרמי--דיראק ל-$\zeta=-1$).
+\end{aibox}
+
+\subsection[חישוב האנרגיה החופשית באמצעות חתך ענף ואינטגרציה בחלקים]{חישוב האנרגיה החופשית באמצעות חתך ענף ואינטגרציה בחלקים\timestamp{00:26:30}{1590}}
+
+נחזור כעת אל האנרגיה החופשית~\eqref{eq:F_matsubara_sum}. לכל אופן $\vec{k}$, הפונקציה $h_{\vec{k}}(z) = \ln(\varepsilon_{\vec{k}} - z)$ (עד כדי קבוע חיבורי שאינו תלוי ב-$\varepsilon_{\vec{k}}$) אינה בעלת קטבים מבודדים אלא בעלת \textbf{נקודת הסתעפות} ב-$z = \varepsilon_{\vec{k}}$ ו\textbf{חתך ענף} (\textenglish{branch cut}) לאורך הקרן הממשית $[\varepsilon_{\vec{k}}, +\infty)$, שבה הארגומנט $\varepsilon_{\vec{k}} - z$ שלילי.
+
+כאשר מנפחים את המסלול $C_{\mathrm{axis}}$ אל אינסוף, הוא עוטף את חתך הענף בכיוון השעון במסלול "חור מנעול" (איור~\ref{fig:branch_cut_contour}): מעל החתך ($z_+ = x + i\delta$) משמאל לימין ($\varepsilon_{\vec{k}} \to +\infty$), ומתחת לחתך ($z_- = x - i\delta$) מימין לשמאל ($+\infty \to \varepsilon_{\vec{k}}$). לכן, סכום השאריות הופך לאינטגרל לאורך חתך הענף:
+\begin{equation}
+  F = \frac{\zeta}{2\pi i\,\beta}\sum_{\vec{k}}\int_{\varepsilon_{\vec{k}}}^{\infty} dx\,g(x)\Bigl[\ln(\varepsilon_{\vec{k}} - z_-) - \ln(\varepsilon_{\vec{k}} - z_+)\Bigr]\,,
+  \label{eq:F_branch_cut_half}
+\end{equation}
+כאשר $z_\pm \equiv x \pm i\delta$ ($\delta \to 0^+$), והפרש השפות נובע ממגמת האינטגרציה ההפוכה מעל החתך ומתחתיו. מאחר שעבור $x < \varepsilon_{\vec{k}}$ הפונקציה $\ln(\varepsilon_{\vec{k}} - z)$ אנליטית על הציר הממשי, ההפרש $\ln(\varepsilon_{\vec{k}} - z_-) - \ln(\varepsilon_{\vec{k}} - z_+)$ מתאפס זהותית בקטע $(-\infty, \varepsilon_{\vec{k}})$. לכן ניתן להרחיב את גבול האינטגרציה התחתון אל $-\infty$ מבלי לשנות את ערך האינטגרל:
+\begin{equation}
+  F = \frac{\zeta}{2\pi i\,\beta}\sum_{\vec{k}}\int_{-\infty}^{\infty} dx\,g(x)\Bigl[\ln(\varepsilon_{\vec{k}} - z_-) - \ln(\varepsilon_{\vec{k}} - z_+)\Bigr]\,.
+  \label{eq:F_branch_cut_full}
+\end{equation}
+
+כעת נבצע \textbf{אינטגרציה בחלקים}, תוך זיהוי הנגזרת הקדומה המדויקת של $g(x)$:
+\begin{equation}
+  \frac{d}{dx}\ln\!\left(1 - \zeta e^{-\beta x}\right) = \frac{\zeta\beta e^{-\beta x}}{1 - \zeta e^{-\beta x}} = \frac{\zeta\beta}{e^{\beta x} - \zeta} = g(x)\,.
+  \label{eq:antiderivative_g}
+\end{equation}
+אברי השפה מתאפסים בשני הקצוות: עבור $x \to -\infty$ הפרש הלוגריתמים מתאפס זהותית, ועבור $x \to +\infty$ הביטוי $\ln(1 - \zeta e^{-\beta x}) \sim -\zeta e^{-\beta x}$ דועך אקספוננציאלית לאפס. נותר אפוא:
+\begin{equation}
+  F = \frac{\zeta}{2\pi i\,\beta}\sum_{\vec{k}}\int_{-\infty}^{\infty} dx\,\ln\!\left(1 - \zeta e^{-\beta x}\right)\left(\frac{1}{\varepsilon_{\vec{k}} - x - i\delta} - \frac{1}{\varepsilon_{\vec{k}} - x + i\delta}\right),
+  \label{eq:F_ibp_intermediate}
+\end{equation}
+לאחר שגזירת $\ln(\varepsilon_{\vec{k}} - x \pm i\delta)$ לפי $x$ מניבה $-\frac{1}{\varepsilon_{\vec{k}} - x \pm i\delta}$ ומתלכדת עם סימן המינוס של האינטגרציה בחלקים. נחשב את ההפרש בסוגריים בגבול $\delta \to 0^+$:
+\begin{equation}
+  \frac{1}{\varepsilon_{\vec{k}} - x - i\delta} - \frac{1}{\varepsilon_{\vec{k}} - x + i\delta}
+  = 2i\,\mathrm{Im}\!\left(\frac{1}{\varepsilon_{\vec{k}} - x - i\delta}\right)
+  = \frac{2i\delta}{(\varepsilon_{\vec{k}} - x)^2 + \delta^2}
+  \;\xrightarrow{\;\delta \to 0^+\;}\; 2\pi i\,\delta(x - \varepsilon_{\vec{k}})\,.
+  \label{eq:lorentzian_to_delta}
+\end{equation}
+הגורם $2\pi i$ מצטמצם עם $\frac{1}{2\pi i}$, ואינטגרציית הדלתא מניבה את התוצאה היסודית של הגז הקוונטי החופשי:
+
+\begin{defbox}{האנרגיה החופשית הגרנד-קנונית של גז קוונטי חופשי}
+  לכל מערכת של בוזונים ($\zeta = +1$) או פרמיונים ($\zeta = -1$) חופשיים בעלי ספקטרום אנרגיה $\varepsilon_{\vec{k}} = \epsilon_{\vec{k}} - \mu$, האנרגיה החופשית הגרנד-קנונית היא:
+  \begin{equation}
+    F = -\frac{1}{\beta}\ln Z = \frac{\zeta}{\beta}\sum_{\vec{k}}\ln\!\left(1 - \zeta e^{-\beta\varepsilon_{\vec{k}}}\right)
+    = \begin{cases}
+      +\dfrac{1}{\beta}\displaystyle\sum_{\vec{k}}\ln\!\left(1 - e^{-\beta\varepsilon_{\vec{k}}}\right), & \text{\beginR בוזונים ($\zeta = +1$),\endR}\\[12pt]
+      -\dfrac{1}{\beta}\displaystyle\sum_{\vec{k}}\ln\!\left(1 + e^{-\beta\varepsilon_{\vec{k}}}\right), & \text{\beginR פרמיונים ($\zeta = -1$).\endR}
+    \end{cases}
+    \label{eq:free_energy_final}
+  \end{equation}
+\end{defbox}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Stealth, scale=0.95]
+    \draw[->, slate, thick] (-2.9,0) -- (4.3,0) node[right, font=\small] {$\mathrm{Re}(z)$};
+    \draw[->, slate, thick] (0,-2.35) -- (0,2.45) node[above, font=\small] {$\mathrm{Im}(z)$};
+
+    % Matsubara poles on imaginary axis
+    \foreach \y in {-1.6, -0.8, 0.8, 1.6} {
+      \node[burgundy, font=\scriptsize\bfseries] at (0,\y) {$\times$};
+    }
+    \node[burgundy, font=\scriptsize, left=4pt] at (0,1.6) {$i\omega_n$};
+
+    % Branch point at eps_k and branch cut to +infinity
+    \fill[navy] (1.1,0) circle (2.4pt);
+    \node[navy, font=\small, fill=white, inner sep=1pt] at (0.72,-0.45) {$\varepsilon_{\vec{k}}$};
+    \draw[->, navy, thin] (0.85,-0.32) -- (1.06,-0.07);
+    \draw[burgundy, very thick, decorate, decoration={zigzag, segment length=5pt, amplitude=1.6pt}] (1.1,0) -- (3.85,0);
+    \node[burgundy, font=\scriptsize, fill=white, inner sep=1.5pt] at (2.45,-1.12) {branch cut of $\ln(\varepsilon_{\vec{k}}-z)$};
+
+    % Keyhole contour (CW around branch cut, outer circle vanishes)
+    \draw[navy, thick]
+      (3.65,0.22) arc (3.5:356.5:3.66 and 2.15);
+    \draw[->, navy, thick] (-3.55,0.3) -- (-3.58,0.1);
+    \draw[navy, thick] (3.65,0.22) -- (1.1,0.22) arc (90:270:0.22) -- (3.65,-0.22);
+    \draw[->, navy, thick] (2.1,0.22) -- (2.55,0.22);
+    \draw[->, navy, thick] (2.55,-0.22) -- (2.1,-0.22);
+
+    \node[navy, font=\scriptsize, fill=white, inner sep=1pt] at (2.35,0.54) {$z_+ = x + i\delta$};
+    \node[navy, font=\scriptsize, fill=white, inner sep=1pt] at (2.35,-0.56) {$z_- = x - i\delta$};
+  \end{tikzpicture}
+  \end{english}
+  \caption{מסלול האינטגרציה סביב חתך הענף של $\ln(\varepsilon_{\vec{k}} - z)$ לאורך $[\varepsilon_{\vec{k}}, +\infty)$ במישור $z$. האינטגרל על המעגל החיצוני דועך, ונותרים שני החופים $z_\pm = x \pm i\delta$ בעלי מגמות מנוגדות; בחלק $x > \varepsilon_{\vec{k}}$ פונקציית המשקל $g(x) \sim \zeta\beta e^{-\beta x}$ מבטיחה התכנסות אקספוננציאלית.}
+  \label{fig:branch_cut_contour}
+\end{figure}
+
+איור~\ref{fig:free_energy_distributions} מציג את ההתנהגות הכמותית של תרומת אופן בודד לאנרגיה החופשית $\beta f_\zeta(\varepsilon_{\vec{k}}) = \zeta\ln(1 - \zeta e^{-\beta\varepsilon_{\vec{k}}})$ ושל פונקציית האכלוס $n_\zeta(\varepsilon_{\vec{k}})$ כפונקציה של $\beta\varepsilon_{\vec{k}}$. בפרמיונים, בגבול הטמפרטורה האפסית ($\beta\to\infty$), כל אופן מתחת לאנרגיית פרמי ($\varepsilon_{\vec{k}} < 0$) תורם $f_{-1}(\varepsilon_{\vec{k}}) \to \varepsilon_{\vec{k}}$ (אנרגיית ים פרמי) בעוד אופנים מעל אנרגיית פרמי תורמים אפס; בבוזונים, נדרש $\varepsilon_{\vec{k}} > 0$ והתקרבות $\varepsilon_{\vec{k}} \to 0^+$ מובילה להתבדרות לוגריתמית של $f_{+1}$ ולהתעבות בוזה--איינשטיין ($n_{+1} \to \infty$).
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_free_energy_distributions.pdf}
+  \end{english}
+  \caption{חישוב נומרי של תוצאת סיכום מצוברה~\eqref{eq:free_energy_final}: \textbf{משמאל:} תרומת אופן יחיד לאנרגיה החופשית חסרת הממדים $\beta f_\zeta(\varepsilon_{\vec{k}}) = \zeta\ln(1-\zeta e^{-\beta\varepsilon_{\vec{k}}})$ לבוזונים (כחול כהה) ולפרמיונים (בורדו), בהשוואה לגבול הקלאסי $-e^{-\beta\varepsilon}$ (אוכרה מנוקד) ולאסימפטוטת $T\to 0$ של ים פרמי (אפור מקווקו). \textbf{מימין:} התפלגויות האכלוס $n_\zeta(\varepsilon_{\vec{k}})$ המדגימות את תקרת פאולי ($n_F \le 1$) מול ההתבדרות הבוזונית ב-$\varepsilon \to 0^+$.}
+  \label{fig:free_energy_distributions}
+\end{figure}
+
+\subsection[קווזי-חלקיקים, מבודדי מוט, סדר נאל ותסכול גאומטרי]{קווזי-חלקיקים, מבודדי מוט, סדר נאל ותסכול גאומטרי\timestamp{00:34:40}{2080}}
+
+במבט ראשון עלול להיראות שנוסחת האנרגיה החופשית~\eqref{eq:free_energy_final} מוגבלת אך ורק לגזים אידיאליים ללא אינטראקציה. בפועל, זוהי אחת הנוסחאות השימושיות ביותר בפיזיקה של מערכות מרובות-גופים, בזכות מושג ה\textbf{קווזי-חלקיקים} (\textenglish{quasiparticles}): גם במערכת עם אינטראקציות חזקות מאוד, לעיתים קרובות העירורים היסודיים באנרגיות נמוכות הם עירורים אפקטיביים ארוכי-חיים (כמעט משומרים) המתנהגים כחלקיקים כמעט חופשיים, ולכן מצייתים בקירוב מצוין לביטוי~\eqref{eq:free_energy_final} עם יחס הנפיצה האפקטיבי שלהם. דוגמאות מרכזיות כוללות:
+\begin{itemize}
+  \item \textbf{פונונים ונוזלי פרמי:} תנודות קולקטיביות של גביש מתוארות כבוזונים חופשיים (פונונים); בגז אלקטרונים עם אינטראקציות, תורת נוזל פרמי של לנדאו מתארת עירורים פרמיוניים ארוכי-חיים ליד משטח פרמי.
+  \item \textbf{מבודדי מוט וסדר נאל אנטי-פרומגנטי:} כאשר הדחייה האלקטרונית במתכת חזקה במיוחד, האלקטרונים עוברים לוקליזציה על אתרי הסריג ונוצר \textbf{מבודד מוט} (\textenglish{Mott insulator}), שבו דרגות החופש באנרגיה נמוכה הן הספינים. על סריג דו-חלקי כגון סריג ריבועי (למשל בתחמוצות הנחושת של מוליכי-על בטמפרטורה גבוהה), מצב היסוד המועדף הוא \textbf{סדר נאל} (\textenglish{Néel order}) אנטי-פרומגנטי שבו ספינים שכנים מנוגדים זה לזה (איור~\ref{fig:neel_kagome}a). הסיבה הפיזיקלית להעדפת סדר זה היא \textbf{הורדת האנרגיה הקינטית} (שחלוף-על): כאשר ספינים שכנים מנוגדים, מותר דילוג וירטואלי של אלקטרון לאתר השכן מבלי להפר את עקרון האיסור של פאולי, מה שמוריד את אנרגיית מצב היסוד לעומת היערכות פרומגנטית שבה הדילוג חסום.
+  \item \textbf{תסכול גאומטרי בסריג קגומה ועירורים שבריים:} בסריגים שאינם דו-חלקיים, כגון \textbf{סריג קגומה} (\textenglish{Kagome lattice}) הבנוי ממשולשים החולקים קודקודים ויוצרים מבנה של כוכבים מחומשי-שש (מגני דוד מחוברים, איור~\ref{fig:neel_kagome}b), לא ניתן לסדר ספינים אנטי-מקבילים לאורך כל הצלעות בו-זמנית --- כל משולש הוא \textbf{מתוסכל גאומטרית} (\textenglish{geometrically frustrated}). התסכול מחזק באופן דרמטי את התנודות הקוונטיות ועשוי למנוע סדר מגנטי קלאסי לטובת מצבי יסוד קוונטיים אקזוטיים (כגון נוזלי ספין), שבהם העירורים עוברים \textbf{שברור} (\textenglish{fractionalization}) לקווזי-חלקיקים מגיחים. כאשר עירורים מגיחים אלו ארוכי-חיים, גם התרמודינמיקה שלהם מתוארת באמצעות~\eqref{eq:free_energy_final}.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Stealth, scale=0.95]
+    % (a) Square lattice with Neel order & virtual hopping
+    \begin{scope}[shift={(0,0)}]
+      \foreach \x in {0, 1.35, 2.7} {
+        \draw[slate!45, thin] (\x,-0.3) -- (\x,2.9);
+      }
+      \foreach \y in {0, 1.35, 2.7} {
+        \draw[slate!45, thin] (-0.3,\y) -- (3.0,\y);
+      }
+      \foreach \ix in {0,1,2} {
+        \foreach \iy in {0,1,2} {
+          \pgfmathtruncatemacro{\parity}{mod(\ix+\iy,2)}
+          \pgfmathsetmacro{\px}{1.35*\ix}
+          \pgfmathsetmacro{\py}{1.35*\iy}
+          \fill[slate] (\px,\py) circle (2.2pt);
+          \ifnum\parity=0
+            \draw[->, very thick, navy] (\px,\py-0.30) -- (\px,\py+0.36);
+          \else
+            \draw[->, very thick, burgundy] (\px,\py+0.30) -- (\px,\py-0.36);
+          \fi
+        }
+      }
+      % Virtual hopping arc
+      \draw[<->, ochre, thick, dashed] (0.18,1.72) to[bend left=36] node[above=3pt, font=\scriptsize, ochre, fill=white, inner sep=1.5pt] {virtual hopping} (1.18,1.72);
+      \node[font=\footnotesize, slate] at (1.35,-0.78) {(a) Square lattice: Néel order};
+    \end{scope}
+
+    % (b) Frustrated Kagome motif (Star of David)
+    \begin{scope}[shift={(7.95,1.25)}, scale=1.05]
+      % Hexagon vertices of Kagome star
+      \coordinate (H0) at (0:0.95);
+      \coordinate (H1) at (60:0.95);
+      \coordinate (H2) at (120:0.95);
+      \coordinate (H3) at (180:0.95);
+      \coordinate (H4) at (240:0.95);
+      \coordinate (H5) at (300:0.95);
+      % Outer star tips
+      \coordinate (T0) at (30:1.65);
+      \coordinate (T1) at (90:1.65);
+      \coordinate (T2) at (150:1.65);
+      \coordinate (T3) at (210:1.65);
+      \coordinate (T4) at (270:1.65);
+      \coordinate (T5) at (330:1.65);
+
+      % Draw Kagome bonds
+      \draw[slate!65, thick] (H0)--(H1)--(H2)--(H3)--(H4)--(H5)--cycle;
+      \draw[slate!65, thick] (H0)--(T0)--(H1) (H1)--(T1)--(H2) (H2)--(T2)--(H3) (H3)--(T3)--(H4) (H4)--(T4)--(H5) (H5)--(T5)--(H0);
+
+      % Highlight one frustrated top triangle
+      \fill[ochre!18] (H1)--(T1)--(H2)--cycle;
+      \draw[ochre, thick] (H1)--(T1)--(H2)--cycle;
+
+      % Lattice sites
+      \foreach \p in {H0,H1,H2,H3,H4,H5,T0,T1,T2,T3,T4,T5} {
+        \fill[slate] (\p) circle (2pt);
+      }
+
+      % Spins on frustrated triangle
+      \draw[->, very thick, navy] ($(H2)+(0,-0.25)$) -- ($(H2)+(0,0.32)$);
+      \draw[->, very thick, burgundy] ($(H1)+(0,0.25)$) -- ($(H1)+(0,-0.32)$);
+      \node[ochre, font=\normalsize\bfseries, fill=white, inner sep=1pt] at ($(T1)+(0.32,0.05)$) {?};
+
+      \node[font=\footnotesize, slate] at (0,-2.03) {(b) Kagome lattice: geometric frustration};
+    \end{scope}
+  \end{tikzpicture}
+  \end{english}
+  \caption{השפעת הגאומטריה של הסריג במבודד מוט: (a) על סריג ריבועי דו-חלקי, סדר נאל אנטי-פרומגנטי מאפשר דילוג וירטואלי של אלקטרונים ללא חסימת פאולי ומקטין את האנרגיה הקינטית; (b) על סריג קגומה הבנוי ממשולשים החולקים קודקודים, הספין השלישי בכל משולש מתוסכל גאומטרית, מה שמגביר תנודות קוונטיות ועשוי להניב עירורים קווזי-חלקיקיים שבריים.}
+  \label{fig:neel_kagome}
+\end{figure}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+
+\section{פונקציית גרין, פונקציונל יוצר ותורת $\phi^4$}
+\label{sec:greens_and_phi4}
+
+\subsection[מדוע גרעין הפעולה ההופכי הוא פונקציית גרין?]{מדוע גרעין הפעולה ההופכי הוא פונקציית גרין?\timestamp{00:39:35}{2375}}
+
+במהלך העיסוק בתורות שדות גאוסיות עולה שאלה עקרונית: מדוע הגודל $G$ המופיע כגרעין ההופכי $G^{-1}$ בתוך הפעולה
+\begin{equation}
+  S[\bar{\psi},\psi] = \int d^D x\,\bar{\psi}(x)\,G^{-1}\,\psi(x)
+  \label{eq:gaussian_action_Ginv}
+\end{equation}
+(כאשר $D \equiv d+1$ הוא ממד המרחב-זמן האוקלידי) קרוי \textbf{פונקציית גרין}, ומהו הקשר המדויק בין שתי המשמעויות שלו --- (1) פתרון משוואה דיפרנציאלית אי-הומוגנית, ו-(2) פונקציית הקורלציה הדו-נקודתית $\langle\psi(x)\bar{\psi}(y)\rangle$?
+
+\paragraph{הקשר למשוואות דיפרנציאליות (נקודת האוכף):} משוואת התנועה הקלאסית מתקבלת ממינימיזציה של הפעולה (נקודת האוכף $\frac{\delta S}{\delta\bar{\psi}} = 0$). לדוגמה, עבור פעולת משוואת הגלים של שדה סקלרי ממשי
+\begin{equation}
+  S[\phi] = \frac{1}{2}\int dt\int d^d x\,\phi\bigl(\partial_t^2 - c^2\nabla^2\bigr)\phi
+  \quad\Longrightarrow\quad
+  \frac{\delta S}{\delta\phi} = 0 \;\Longleftrightarrow\; \underbrace{\bigl(\partial_t^2 - c^2\nabla^2\bigr)}_{\equiv\, L}\,\phi = 0\,.
+  \label{eq:saddle_wave_eq}
+\end{equation}
+באנליזה של משוואות דיפרנציאליות, פונקציית גרין $G(x-y)$ של האופרטור הדיפרנציאלי $L$ מוגדרת כפתרון המשוואה האי-הומוגנית עם מקור נקודתי:
+\begin{equation}
+  L\,G(x-y) = \delta^{(D)}(x-y)\,,
+  \label{eq:L_G_delta}
+\end{equation}
+ומכאן הטבעיות של הסימון $L \equiv G^{-1}$ עבור הגרעין הריבועי בפעולה~\eqref{eq:gaussian_action_Ginv}.
+
+\paragraph{הקשר לפונקציית הקורלציה הדו-נקודתית (שיטת שדות המקור):} נותר להוכיח כי אותו הופכי $G$ בדיוק שווה לערך התצפית $\langle\psi(x)\bar{\psi}(y)\rangle$ בתורה הגאוסית. לשם כך מצמדים את השדות ל\textbf{שדות מקור} חיצוניים $J(x), \bar{J}(x)$ (שדות מרוכבים לבוזונים או משתני גרסמן לפרמיונים) ומגדירים את \textbf{הפונקציונל היוצר}:
+\begin{equation}
+  Z[\bar{J}, J] \equiv \int \mathcal{D}[\bar{\psi},\psi]\,\exp\!\left(-S[\bar{\psi},\psi] - \int d^D x\,\bigl[\bar{\psi}(x)J(x) + \bar{J}(x)\psi(x)\bigr]\right).
+  \label{eq:generating_functional_realspace}
+\end{equation}
+גזירה פונקציונלית לפי $\bar{J}(x)$ משנה את הפעולה רק בנקודה $x$ ומורידה מהאקספוננט את הגורם $(-\psi(x))$; גזירה נוספת משמאל לפי $J(y)$ מורידה את $(-\bar{\psi}(y))$ (ועבור פרמיונים שני היפוכי הסימן מבטלים זה את זה: $\zeta^2 = +1$). הצבת $J = \bar{J} = 0$ לאחר הגזירה משחזרת בדיוק את פונקציית הקורלציה הדו-נקודתית המנורמלת:
+\begin{equation}
+  \bigl\langle\psi(x)\bar{\psi}(y)\bigr\rangle = \left.\frac{1}{Z[0,0]}\,\frac{\delta^2 Z[\bar{J}, J]}{\delta J(y)\,\delta\bar{J}(x)}\right|_{J=\bar{J}=0}\,.
+  \label{eq:two_pt_from_ZJ}
+\end{equation}
+
+מצד שני, ניתן לחשב את~\eqref{eq:generating_functional_realspace} במדויק על ידי \textbf{השלמה לריבוע} (תוך התייחסות ל-$G^{-1}$ כמטריצה הפיכה, שניתן לממשה מפורשות על ידי דיסקרטיזציה של המרחב-זמן):
+\begin{align}
+  \int d^D x\,\bigl(\bar{\psi} G^{-1}\psi + \bar{\psi}J + \bar{J}\psi\bigr)
+  &= \int d^D x\,\Bigl[\bigl(\bar{\psi} + \bar{J}G\bigr) G^{-1}\bigl(\psi + GJ\bigr) - \bar{J}GJ\Bigr]\,,
+  \label{eq:complete_square_realspace}
+\end{align}
+כאשר הסימון הקומפקטי $\int d^D x\,\bar{J}GJ$ מייצג $\int d^D x\,d^D y\,\bar{J}(x)G(x-y)J(y)$. בהחלפת משתנים $\varphi = \psi + GJ$ ו-$\bar{\varphi} = \bar{\psi} + \bar{J}G$, מידת האינטגרציה אינווריאנטית להזזות ($\mathcal{D}[\bar{\psi},\psi] = \mathcal{D}[\bar{\varphi},\varphi]$) והאינטגרל על $(\bar{\varphi},\varphi)$ מחזיר בדיוק את $Z[0,0]$:
+\begin{equation}
+  Z[\bar{J}, J] = Z[0,0]\,\exp\!\left(+\int d^D x\,d^D y\,\bar{J}(x)\,G(x-y)\,J(y)\right).
+  \label{eq:ZJ_exact_realspace}
+\end{equation}
+הפעלת הגזירה~\eqref{eq:two_pt_from_ZJ} על~\eqref{eq:ZJ_exact_realspace} משלימה את ההוכחה:
+\begin{defbox}{זהות פונקציית הקורלציה ופונקציית גרין בתורה גאוסית}
+  בתורה שדתית גאוסית (בוזונית או פרמיונית) עם פעולה $S = \int d^D x\,\bar{\psi}G^{-1}\psi$, פונקציית הקורלציה הדו-נקודתית שווה במדויק להופכי של אופרטור המשוואה הדיפרנציאלית של נקודת האוכף:
+  \begin{equation}
+    \bigl\langle\psi(x)\bar{\psi}(y)\bigr\rangle = G(x-y)\,, \qquad G^{-1}G(x-y) = \delta^{(D)}(x-y)\,.
+    \label{eq:correlator_equals_G}
+  \end{equation}
+\end{defbox}
+
+\subsection[תורת $\phi^4$ הממשית ופרשנות האינטראקציה כתנודות קוונטיות]{תורת $\phi^4$ הממשית ופרשנות האינטראקציה כתנודות קוונטיות\timestamp{00:51:55}{3115}}
+
+תורות גאוסיות ניתנות לפתרון מדויק אך מתארות עולם פיזיקלי חסר אינטראקציות (חלקיקים אינם מתפזרים זה מזה). כדי לחקור פיזיקה לא-ליניארית ומרובת-גופים, נתבונן בתורת השדות הקוונטית האינטראקטיבית הפשוטה והפרדיגמטית ביותר --- \textbf{תורת $\phi^4$ הממשית} ב-$D = d+1$ ממדים אוקלידיים, שצפיפות הלגרנז'יאן האוקלידית שלה היא:
+\begin{equation}
+  \mathcal{L}[\phi] = \underbrace{\frac{1}{2}\Bigl[(\partial_\mu\phi)^2 + m^2\phi^2\Bigr]}_{\mathcal{L}_0} + \underbrace{\frac{\lambda}{4!}\phi^4}_{\mathcal{L}_I}\,, \qquad
+  S[\phi] = \int d^D x\,\mathcal{L}[\phi] = S_0[\phi] + S_I[\phi]\,.
+  \label{eq:phi4_lagrangian}
+\end{equation}
+האיבר $\mathcal{L}_I = \frac{\lambda}{4!}\phi^4$ הוא ההופך את התורה לאינטראקטיבית, לא-ליניארית ולא-אינטגרבילית (הסיבה הקומבינטורית למקדם $\frac{1}{4!}$ תתברר במפורש בפרק~\ref{sec:higher_orders_symmetry}).
+
+לתורת $\phi^4$ יש משמעות עמוקה בהבנת המושג \textbf{תנודות קוונטיות} וגבול הקירוב הסמי-קלאסי. נשחזר באופן מפורש את קבוע פלאנק $\hbar$ באקספוננט אינטגרל המסלול $\exp\bigl(-\frac{1}{\hbar}\int d^D x\,\mathcal{L}[\phi]\bigr)$:
+\begin{itemize}
+  \item \textbf{בתורה גאוסית ($\lambda = 0$):} עבור כל קבוע $A > 0$, מתקיים $A\,\mathcal{L}_0[\phi] = \mathcal{L}_0[\sqrt{A}\,\phi]$. בפרט, תחת החלפת המשתנים $\phi = \sqrt{\hbar}\,\tilde{\phi}$ נעלם $\hbar$ לחלוטין מהפעולה החופשית:
+  \begin{equation}
+    \frac{1}{\hbar}\mathcal{L}_0[\phi] = \frac{1}{2}\Bigl[(\partial_\mu\tilde{\phi})^2 + m^2\tilde{\phi}^2\Bigr] = \mathcal{L}_0[\tilde{\phi}]\,.
+    \label{eq:hbar_gaussian_invariance}
+  \end{equation}
+  פירוש הדבר שבתורה גאוסית אין פרמטר חסר-ממד השולט בעוצמת התנודות סביב נקודת האוכף --- קירוב נקודת האוכף (שיטת המורד התלול ביותר / הפאזה הסטציונרית) מדויק לחלוטין בכל ערך של $\hbar$.
+  \item \textbf{בתורה אינטראקטיבית ($\lambda \neq 0$):} תחת אותה הצבה $\phi = \sqrt{\hbar}\,\tilde{\phi}$, האיבר הרביעי אינו אינווריאנטי וצובר גורם $\hbar$:
+  \begin{equation}
+    \frac{1}{\hbar}\mathcal{L}[\phi] = \frac{1}{2}\Bigl[(\partial_\mu\tilde{\phi})^2 + m^2\tilde{\phi}^2\Bigr] + \frac{\hbar\lambda}{4!}\,\tilde{\phi}^4\,.
+    \label{eq:hbar_phi4_scaling}
+  \end{equation}
+  מכאן עולה כי \textbf{קבוע הצימוד $\lambda$ מתפקד בדיוק כמו $\hbar$}: צימוד $\lambda$ גדול שקול ל-$\hbar$ גדול, כלומר לתנודות קוונטיות חזקות ולקריסת הקירוב הסמי-קלאסי סביב נקודת האוכף. תכונת אינווריאנטיות קנה-המידה של~\eqref{eq:hbar_gaussian_invariance} מול שבירתה ב-\eqref{eq:hbar_phi4_scaling} קשורה ישירות ל\textbf{חבורת הרנורמליזציה (\textenglish{RG})}, שבה התורה החופשית מהווה \textbf{נקודת שבת גאוסית} (\textenglish{Gaussian fixed point}) והאינטראקציה $\lambda\phi^4$ מסיטה את הזרימה ממנה.
+\end{itemize}
+
+טבלה~\ref{tab:gaussian_vs_interacting} מסכמת את ההבדלים המבניים בין שתי התורות.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{} >{\centering\arraybackslash}p{5.5cm} >{\centering\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{3.6cm} @{}}
+    \toprule
+    \textbf{תורה אינטראקטיבית ($\lambda \neq 0$)} & \textbf{תורה גאוסית ($\lambda = 0$)} & \textbf{מאפיין} \\
+    \midrule
+    $\mathcal{L}_0 + \frac{\lambda}{4!}\phi^4$ (לא-ליניארית, לא-אינטגרבילית) & $\mathcal{L}_0 = \frac{1}{2}[(\partial_\mu\phi)^2+m^2\phi^2]$ (ריבועית) & מבנה הפעולה \\
+    $\phi=\sqrt{\hbar}\tilde{\phi} \implies \lambda_{\mathrm{eff}} = \hbar\lambda$ (שבירת אינווריאנטיות) & $A\mathcal{L}_0[\phi]=\mathcal{L}_0[\sqrt{A}\phi]$ (ניתן לבלוע את $\hbar$) & קנה-מידה ב-$\hbar$ \\
+    תנודות סביב האוכף נשלטות ע"י $\hbar\lambda$; קירוב בלבד & קירוב נקודת האוכף מדויק לחלוטין & מעמד נקודת האוכף \\
+    מחייב תורת הפרעות, דיאגרמות או שיטות לא-הפרעתיות & פירוק מלא לזיווגים (משפט וויק מדויק) & חישוב קורלציות \\
+    \bottomrule
+  \end{tabular}
+  \caption{השוואה מבנית בין תורת שדות גאוסית לבין תורת $\phi^4$ אינטראקטיבית תחת שינוי קנה-מידה בשדה וב-$\hbar$.}
+  \label{tab:gaussian_vs_interacting}
+\end{table}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+
+\section{תורת הפרעות, משפט וויק והשוואה להתמרת האברד--סטרטונוביץ'}
+\label{sec:perturbation_wick}
+
+\subsection[פיתוח הפרעתי של פונקציית גרין במרחב התנע]{פיתוח הפרעתי של פונקציית גרין במרחב התנע\timestamp{01:00:50}{3650}}
+
+מטרתנו המרכזית בתורת שדות קוונטית היא לחשב \textbf{פונקציות קורלציה}, האוצרות את כל המידע הפיזיקלי על המערכת. בתורת $\phi^4$ הממשית~\eqref{eq:phi4_lagrangian}, נעבור למרחב התנע האוקלידי $D$-ממדי באמצעות התמרת הפורייה
+\begin{equation}
+  \phi(x) = \int\frac{d^D k}{(2\pi)^D}\,e^{i k\cdot x}\,\phi(k)\,, \qquad
+  \phi(k) = \int d^D x\,e^{-i k\cdot x}\,\phi(x)\,, \qquad
+  \int d^D x\,e^{i k\cdot x} = (2\pi)^D\,\delta^{(D)}(k)\,.
+  \label{eq:fourier_convention}
+\end{equation}
+במוסכמה זו הפעולה החופשית ופעולת האינטראקציה מקבלות את הצורה:
+\begin{align}
+  S_0[\phi] &= \frac{1}{2}\int\frac{d^D k}{(2\pi)^D}\,(k^2 + m^2)\,\phi(-k)\phi(k)\,, \label{eq:S0_momentum} \\
+  S_I[\phi] &= \frac{\lambda}{4!}\int\left(\prod_{j=1}^4\frac{d^D q_j}{(2\pi)^D}\right)\phi(q_1)\phi(q_2)\phi(q_3)\phi(q_4)\,(2\pi)^D\delta^{(D)}\!\left(\sum_{j=1}^4 q_j\right). \label{eq:SI_momentum}
+\end{align}
+פונקציית גרין המלאה $G(k)$ במרחב התנע מוגדרת מתוך פונקציית הקורלציה הדו-נקודתית לאחר הפרדת פונקציית הדלתא של שימור התנע הכולל:
+\begin{equation}
+  \bigl\langle\phi(k)\phi(k')\bigr\rangle = \frac{1}{Z}\int\mathcal{D}\phi\,\phi(k)\phi(k')\,e^{-S_0[\phi]-S_I[\phi]} \equiv (2\pi)^D\delta^{(D)}(k+k')\,G(k)\,.
+  \label{eq:full_G_def}
+\end{equation}
+בתורה החופשית ($\lambda = 0$) מתקבל ישירות הפרופגטור החופשי:
+\begin{equation}
+  \bigl\langle\phi(k)\phi(k')\bigr\rangle_0 = (2\pi)^D\delta^{(D)}(k+k')\,G_0(k)\,, \qquad
+  G_0(k) = \frac{1}{k^2 + m^2}\,.
+  \label{eq:G0_momentum}
+\end{equation}
+
+כאשר $\lambda \neq 0$, אינטגרל המסלול~\eqref{eq:full_G_def} אינו ניתן לחישוב אנליטי סגור. הפילוסופיה של \textbf{תורת ההפרעות} היא להניח שניתן לפתח את $G(k)$ בטור חזקות בפרמטר הקטן $\lambda$:
+\begin{equation}
+  G(k) = \sum_{n=0}^{\infty} G_n(k)\,\lambda^n\,,
+  \label{eq:G_pert_series}
+\end{equation}
+ולקוות שלטור קיים רדיוס התכנסות סופי או שניתן לבצע לו סיכום-מחדש (\textenglish{resummation}) לביטוי אנליטי מדויק יותר. פיתוח האקספוננט $e^{-S_I[\phi]} = \sum_{n=0}^\infty \frac{(-S_I[\phi])^n}{n!}$ ב-\eqref{eq:full_G_def} נותן:
+\begin{align}
+  \bigl\langle\phi(k)\phi(k')\bigr\rangle
+  &= \frac{1}{Z}\int\mathcal{D}\phi\,\phi(k)\phi(k')\,\sum_{n=0}^{\infty}\frac{\bigl(-S_I[\phi]\bigr)^n}{n!}\,e^{-S_0[\phi]}
+  = \frac{Z_0}{Z}\left\langle\phi(k)\phi(k')\,\sum_{n=0}^{\infty}\frac{\bigl(-S_I[\phi]\bigr)^n}{n!}\right\rangle_{\!0} \nonumber\\
+  &= \frac{Z_0}{Z}\sum_{n=0}^{\infty}\frac{(-\lambda)^n}{n!\,(4!)^n}\left\langle\phi(k)\phi(k')\left[\int\!\left(\prod_{j=1}^4\frac{d^D q_j}{(2\pi)^D}\phi(q_j)\right)(2\pi)^D\delta^{(D)}\!\left(\sum_{j=1}^4 q_j\right)\right]^n\right\rangle_{\!0}\!,
+  \label{eq:G_pert_explicit}
+\end{align}
+כאשר $\langle\mathcal{O}\rangle_0 \equiv \frac{1}{Z_0}\int\mathcal{D}\phi\,\mathcal{O}\,e^{-S_0[\phi]}$ הוא ערך התצפית ביחס ל\textbf{תורה הגאוסית החופשית} בלבד. בכך צומצמה הבעיה כולה לחישוב פונקציות קורלציה $N$-נקודתיות בתורה החופשית: $\bigl\langle\prod_{j=1}^{N}\phi(q_j)\bigr\rangle_0$ (עבור $N = 4n+2$ בסדר $n$).
+
+\subsection[משפט וויק והוכחתו באמצעות הפונקציונל היוצר]{משפט וויק והוכחתו באמצעות הפונקציונל היוצר\timestamp{01:09:30}{4170}}
+
+הכלי האלגברי המאפשר לחשב כל פונקציית קורלציה $N$-נקודתית בתורה גאוסית הוא \textbf{משפט וויק}.
+
+\begin{defbox}{משפט וויק (\textenglish{Wick's Theorem})}
+  בתורה גאוסית חופשית $S_0[\phi]$, כל פונקציית קורלציה $N$-נקודתית מתאפסת עבור $N$ אי-זוגי, ועבור $N$ זוגי מתפרקת לסכום כל הזיווגים האפשריים למכפלות של $N/2$ פונקציות קורלציה דו-נקודתיות. מספר האיברים הכולל בסכום הוא
+  \begin{equation}
+    \mathcal{N}_{\mathrm{pair}}(N) = \frac{N!}{(N/2)!\,2^{N/2}} = (N - 1)!!\,.
+    \label{eq:wick_pairings_count}
+  \end{equation}
+  לדוגמה, עבור $N = 4$ מתקבלים $3!! = 3$ זיווגים:
+  \begin{equation}
+    \bigl\langle\phi_1\phi_2\phi_3\phi_4\bigr\rangle_0
+    = \langle\phi_1\phi_2\rangle_0\langle\phi_3\phi_4\rangle_0
+    + \langle\phi_1\phi_3\rangle_0\langle\phi_2\phi_4\rangle_0
+    + \langle\phi_1\phi_4\rangle_0\langle\phi_2\phi_3\rangle_0\,.
+    \label{eq:wick_N4}
+  \end{equation}
+\end{defbox}
+
+\paragraph{הוכחה באמצעות הפונקציונל היוצר $Z[J]$:} נצמד את השדה הממשי $\phi$ לשדה מקור ממשי $J$ בפעולה החופשית $S[\phi, J] = \frac{1}{2}\phi_i G_{0,ij}^{-1}\phi_j - J_i\phi_i$ (כאן האינדקסים מייצגים מיקום או תנע ומוסכמת הסכימה חלה). השלמה לריבוע זהה ל-\eqref{eq:complete_square_realspace} נותנת:
+\begin{equation}
+  \frac{1}{2}\phi_i G_{0,ij}^{-1}\phi_j - J_i\phi_i
+  = \frac{1}{2}\bigl(\phi_i - J_l G_{0,li}\bigr)G_{0,ij}^{-1}\bigl(\phi_j - G_{0,jk}J_k\bigr) - \frac{1}{2}J_i G_{0,ij} J_j\,,
+  \label{eq:real_complete_square}
+\end{equation}
+(הצבת $+J_i\phi_i$ מניבה אותה תוצאה בדיוק עבור כל $N$ זוגי כי $(-1)^N = +1$). לכן הפונקציונל היוצר הוא
+\begin{equation}
+  Z[J] = Z_0\,\exp\!\left(\frac{1}{2}J_i G_{0,ij} J_j\right),
+  \label{eq:ZJ_real_exact}
+\end{equation}
+וכל פונקציית קורלציה $N$-נקודתית מתקבלת מ-$N$ גזירות פונקציונליות ב-$J = 0$:
+\begin{equation}
+  \bigl\langle\phi_{i_1}\phi_{i_2}\cdots\phi_{i_N}\bigr\rangle_0
+  = \left.\frac{1}{Z_0}\,\frac{\delta^N Z[J]}{\delta J_{i_1}\delta J_{i_2}\cdots\delta J_{i_N}}\right|_{J=0}
+  = \left.\frac{\delta^N}{\delta J_{i_1}\cdots\delta J_{i_N}}\exp\!\left(\frac{1}{2}J_a G_{0,ab} J_b\right)\right|_{J=0}\,.
+  \label{eq:wick_proof_deriv}
+\end{equation}
+מביטוי~\eqref{eq:wick_proof_deriv} נובעות מיד כל תכונות משפט וויק:
+\begin{enumerate}
+  \item \textbf{איפוס $N$ אי-זוגי:} מאחר שהאקספוננט מכיל רק חזקות זוגיות של $J$ (או לחילופין: הנגזרת הראשונה מורידה גורם $G J$, וכל נגזרת הבאה פועלת או על $J$ קיים ומסלקת אותו או על האקספוננט ומוסיפה $J$ חדש), לאחר מספר אי-זוגי של גזירות נותר תמיד לפחות גורם אחד של $J$, המתאפס בהצבת $J = 0$.
+  \item \textbf{כל הזיווגים עבור $N$ זוגי:} בפיתוח הטיילור של האקספוננט, רק האיבר מסדר $m = N/2$ --- כלומר הביטוי $\frac{1}{m!\,2^m}(J_a G_{0,ab} J_b)^m$ --- שורד את $N$ הגזירות והצבת $J = 0$. כל נגזרת בוחרת אחד משני המקורות בתוך אחד מ-$m$ הגורמים $J G_0 J$, וכך מתקבלים כל הזיווגים השונים עם משקל $1$ לכל זיווג מובחן (הגורם $m!$ מבטל את תמורות $m$ הזוגות, והגורם $2^m$ מבטל את החלפת הסדר בתוך כל זוג בזכות סימטריית $G_{0,ab} = G_{0,ba}$).
+  \item \textbf{הכללה לפרמיונים (שדות גרסמן):} כאשר $\psi, \bar{\psi}$ הם שדות פרמיוניים, שדות המקור $J, \bar{J}$ הם משתני גרסמן אנטי-חילופיים. אותן גזירות פונקציונליות פועלות באופן אנלוגי, והעברת נגזרת גרסמנית מעל שדות גרסמן אחרים יוצרת אוטומטית את סימן התמורה $(-1)^{\mathrm{sgn}(\pi)}$ לכל זיווג.
+\end{enumerate}
+
+\begin{aibox}{הסבר קומבינטורי לנוסחת הזיווגים $(N-1)!! = \frac{N!}{(N/2)!\,2^{N/2}}$}
+  מדוע עבור $N = 4$ ישנם $3$ זיווגים ולא $\binom{4}{2} = 6$? הביטוי $\binom{4}{2} = 6$ סופר את מספר הדרכים לבחור זוג בודד מתוך $4$ שדות, אך בבחירת הזוג $(\phi_1,\phi_4)$ נקבע אוטומטית גם הזוג המשלים $(\phi_2,\phi_3)$, כך שבחירת $(\phi_2,\phi_3)$ תחילה נותנת את אותה חלוקה לזוגות --- כלומר ספירה כפולה בפקטור $2$.
+
+  בכלליות, ישנן שתי דרכים שקולות להגיע ל-\eqref{eq:wick_pairings_count}:
+  \begin{itemize}
+    \item \textbf{אינדוקציה:} לשדה הראשון $\phi_1$ יש $N-1$ בני זוג אפשריים; לאחר שזווג, נותרים $N-2$ שדות, ולכן $\mathcal{N}_{\mathrm{pair}}(N) = (N-1)\cdot\mathcal{N}_{\mathrm{pair}}(N-2) = (N-1)(N-3)\cdots 3\cdot 1 = (N-1)!!$.
+    \item \textbf{חלוקה לתמורות:} נסדר את $N$ השדות בשורה ב-$N!$ דרכים ונחלק אותם ברצף ל-$N/2$ זוגות. הסדר הפנימי בכל זוג אינו משנה (חילוק ב-$2^{N/2}$) והסדר בין $N/2$ הזוגות אינו משנה (חילוק ב-$(N/2)!$), ומכאן $\frac{N!}{(N/2)!\,2^{N/2}}$.
+  \end{itemize}
+  מספר זה גדל מהר מאוד עם סדר תורת ההפרעות $n$ (כאשר $N = 4n+2$):
+  \begin{gather*}
+    N = 2 \Rightarrow 1\,,\qquad N = 4 \Rightarrow 3\,,\qquad N = 6 \Rightarrow 15\,,\qquad N = 8 \Rightarrow 105\,, \\
+    N = 10 \Rightarrow 945\,,\qquad N = 14\;(n=3) \Rightarrow 13!! = 135{,}135\,.
+  \end{gather*}
+\end{aibox}
+
+\subsection[השוואה מושגית: תורת הפרעות מול התמרת האברד--סטרטונוביץ']{השוואה מושגית: תורת הפרעות מול התמרת האברד--סטרטונוביץ'\timestamp{01:17:15}{4635}}
+
+טרם מעבר לייצוג הדיאגרמטי, כדאי למקם את תורת ההפרעות ביחס לשיטה מרכזית אחרת לטיפול באינטראקציות באינטגרל המסלול --- \textbf{התמרת האברד--סטרטונוביץ'} (\textenglish{Hubbard--Stratonovich transformation}), שתידון בהרחבה בהמשך הקורס.
+
+בהתמרת האברד--סטרטונוביץ' מפרקים אינטראקציה רביעית (כגון $\lambda\phi^4$ או אינטראקציה ארבע-פרמיונית) באמצעות החדרת \textbf{שדה בוזוני עזר מתווך} (\textenglish{auxiliary bosonic field}), הממלא תפקיד דומה לבוזון מתווך בתורת שדות. הבחירה בשדה המתווך אינה יחידה: ניתן לפרק אותה אינטראקציה במספר ערוצים פיזיקליים שונים (למשל ערוץ צפיפות, ערוץ ספין או ערוץ זיווג). אמנם ההתמרה מדויקת לפני ביצוע קירובים, אולם צורת \textbf{נקודת האוכף} בשדה העזר תלויה בחוזקה בבחירת הערוץ: אם נבחר ערוץ מתאים למצב הפיזיקלי של המערכת, נקודת האוכף שלו תהיה קרובה למצב האמיתי והתנודות סביבה יהיו חלשות (כפי שנמדד למשל באמצעות \textbf{קריטריון גינזבורג}).
+
+מנקודת מבט זו, כפי שמסוכם בטבלה~\ref{tab:pert_vs_hs}, \textbf{תורת ההפרעות} היא מקרה פרטי של פיתוח תנודות סביב \textbf{נקודת האוכף הלא-אינטראקטיבית (הגאוסית)}, ולכן היא יעילה במשטר צימוד חלש שבו המצב החופשי קרוב לפיזיקה האמיתית; לעומת זאת, התמרת האברד--סטרטונוביץ' כללית יותר ומאפשרת לתאר מצבים שבורי-סימטריה ואינטראקציות חזקות שאינם נגישים בפיתוח נאיבי סביב התורה החופשית.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{} >{\centering\arraybackslash}p{5.8cm} >{\centering\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{3.3cm} @{}}
+    \toprule
+    \textbf{התמרת האברד--סטרטונוביץ'} & \textbf{תורת הפרעות} & \textbf{קריטריון} \\
+    \midrule
+    החדרת שדה בוזוני מתווך לפירוק האינטראקציה & פיתוח טיילור ישיר של $e^{-S_I}$ בחזקות $\lambda$ & מנגנון מתמטי \\
+    נקודת אוכף אינטראקטיבית של שדה העזר & נקודת האוכף החופשית (הגאוסית, $\lambda=0$) & נקודת הפיתוח \\
+    לא יחידה; תלויה בבחירת ערוץ הפירוק המתאים & יחידה ושיטתית סדר אחר סדר & יחידות \\
+    מתאימה גם לצימוד חזק ולשבירת סימטריה (קריטריון גינזבורג) & תקפה כאשר התורה קרובה לנקודת השבת הגאוסית & תחום ישימות \\
+    \bottomrule
+  \end{tabular}
+  \caption{השוואה מושגית בין תורת ההפרעות לבין שיטת האברד--סטרטונוביץ' בטיפול בתורות שדות אינטראקטיביות.}
+  \label{tab:pert_vs_hs}
+\end{table}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+
+\section{דיאגרמות פיינמן, ביטול דיאגרמות לא-קשירות וכללי פיינמן לתורת $\phi^4$}
+\label{sec:feynman_diagrams_rules}
+
+\subsection[סדר ראשון בתורת ההפרעות: דיאגרמות קשירות מול לא-קשירות]{סדר ראשון בתורת ההפרעות: דיאגרמות קשירות מול לא-קשירות\timestamp{01:22:25}{4945}}
+
+\textbf{דיאגרמות פיינמן} הן שפה גרפית קומפקטית ושיטתית לארגון וחישוב איברי ההתכווצויות הנובעים ממשפט וויק. נדגים זאת תחילה בסדר הראשון ב-$\lambda$ בפיתוח~\eqref{eq:G_pert_explicit} של פונקציית הקורלציה הדו-נקודתית:
+\begin{equation}
+  \bigl\langle\phi(k)\phi(k')\bigr\rangle^{(1)}_{\text{num}}
+  = -\frac{\lambda}{4!}\int\!\left(\prod_{j=1}^4\frac{d^D q_j}{(2\pi)^D}\right)(2\pi)^D\delta^{(D)}\!\left(\sum_{j=1}^4 q_j\right)
+  \Bigl\langle\phi_k\phi_{k'}\,\phi_{q_1}\phi_{q_2}\phi_{q_3}\phi_{q_4}\Bigr\rangle_{\!0}\,.
+  \label{eq:G1_wick_start}
+\end{equation}
+כאן ישנם $N = 6$ שדות, ולפי~\eqref{eq:wick_pairings_count} קיימות $\mathcal{N}_{\mathrm{pair}}(6) = 5!! = 15$ התכווצויות וויק שונות. התבוננות במבנה הקישוריות מגלה כי כל $15$ ההתכווצויות מתחלקות בדיוק לשתי מחלקות טופולוגיות שונות לחלוטין (איור~\ref{fig:wick_G1_types}):
+\begin{itemize}
+  \item \textbf{סוג \textenglish{I} --- דיאגרמות לא-קשירות (\textenglish{disconnected}):} שני השדות החיצוניים $\phi(k)$ ו-$\phi(k')$ מתכווצים זה לזה (קו חופשי אחד), וארבעת שדות הקודקוד $\phi(q_1)\phi(q_2)\phi(q_3)\phi(q_4)$ מתכווצים בינם לבין עצמם ב-$3!! = 3$ דרכים, ויוצרים דיאגרמת "שמינייה" סגורה שאינה מחוברת לרגליים החיצוניות.
+  \item \textbf{סוג \textenglish{II} --- דיאגרמות קשירות (\textenglish{connected}, דיאגרמת "ראשן" / \textenglish{tadpole}):} השדה החיצוני $\phi(k)$ מתכווץ לאחד מ-$4$ שדות הקודקוד, השדה החיצוני $\phi(k')$ מתכווץ לאחד מ-$3$ השדות הנותרים בקודקוד, ושני שדות הקודקוד האחרונים מתכווצים ביניהם בלולאה סגורה ($1$ דרך). סך כל ההתכווצויות מסוג זה הוא $Q = 4 \times 3 \times 1 = 12$ (ובדיקת סכום: $3 + 12 = 15$).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Stealth, scale=0.94]
+    % Left: Type I (Disconnected)
+    \begin{scope}[shift={(0,0)}]
+      \node[font=\footnotesize\bfseries, burgundy] at (2.15,2.40) {Type I: Disconnected ($3$)};
+
+      % 6 field nodes
+      \node[font=\small] (a1) at (0.0,1.4) {$\phi_{k}$};
+      \node[font=\small] (a2) at (0.85,1.4) {$\phi_{k'}$};
+      \node[font=\small] (a3) at (1.85,1.4) {$\phi_{q_1}$};
+      \node[font=\small] (a4) at (2.65,1.4) {$\phi_{q_2}$};
+      \node[font=\small] (a5) at (3.45,1.4) {$\phi_{q_3}$};
+      \node[font=\small] (a6) at (4.25,1.4) {$\phi_{q_4}$};
+
+      % Contraction brackets
+      \draw[burgundy, thick] (a1.north) -- ++(0,0.28) -| (a2.north);
+      \draw[navy, thick] (a3.north) -- ++(0,0.28) -| (a4.north);
+      \draw[ochre, thick] (a5.north) -- ++(0,0.28) -| (a6.north);
+
+      % Downward arrow
+      \draw[->, slate, thick] (2.15,0.95) -- (2.15,0.42);
+
+      % Diagram: free line + figure-8 vacuum bubble
+      \fill[black] (0.5,-0.55) circle (2pt);
+      \fill[black] (1.95,-0.55) circle (2pt);
+      \draw[burgundy, very thick] (0.5,-0.55) -- (1.95,-0.55);
+      \node[below=3pt, font=\scriptsize] at (0.5,-0.55) {$k$};
+      \node[below=3pt, font=\scriptsize] at (1.95,-0.55) {$-k$};
+
+      \fill[black] (3.45,-0.55) circle (2.6pt);
+      \draw[navy, very thick] (3.45,-0.55) .. controls (2.85,0.25) and (4.05,0.25) .. (3.45,-0.55);
+      \draw[ochre, very thick] (3.45,-0.55) .. controls (2.85,-1.35) and (4.05,-1.35) .. (3.45,-0.55);
+      \node[navy, font=\scriptsize] at (3.45,0.22) {$q_1$};
+      \node[ochre, font=\scriptsize] at (3.45,-1.32) {$q_3$};
+    \end{scope}
+
+    % Divider
+    \draw[slate!40, dashed] (5.35,-1.55) -- (5.35,2.60);
+
+    % Right: Type II (Connected tadpole)
+    \begin{scope}[shift={(6.45,0)}]
+      \node[font=\footnotesize\bfseries, navy] at (2.15,2.40) {Type II: Connected tadpole ($12$)};
+
+      \node[font=\small] (b1) at (0.0,1.4) {$\phi_{k}$};
+      \node[font=\small] (b2) at (0.85,1.4) {$\phi_{k'}$};
+      \node[font=\small] (b3) at (1.85,1.4) {$\phi_{q_1}$};
+      \node[font=\small] (b4) at (2.65,1.4) {$\phi_{q_2}$};
+      \node[font=\small] (b5) at (3.45,1.4) {$\phi_{q_3}$};
+      \node[font=\small] (b6) at (4.25,1.4) {$\phi_{q_4}$};
+
+      % Contraction brackets
+      \draw[burgundy, thick] (b1.north) -- ++(0,0.34) -| (b3.north);
+      \draw[ochre, thick] (b2.south) -- ++(0,-0.26) -| (b4.south);
+      \draw[navy, thick] (b5.north) -- ++(0,0.28) -| (b6.north);
+
+      % Downward arrow
+      \draw[->, slate, thick] (2.15,0.78) -- (2.15,0.40);
+
+      % Tadpole diagram
+      \fill[black] (0.6,-0.92) circle (2pt);
+      \fill[black] (2.15,-0.92) circle (2.8pt);
+      \fill[black] (3.7,-0.92) circle (2pt);
+      \draw[burgundy, very thick] (0.6,-0.92) -- (2.15,-0.92);
+      \draw[ochre, very thick] (2.15,-0.92) -- (3.7,-0.92);
+      \draw[navy, very thick] (2.15,-0.92) .. controls (1.35,0.12) and (2.95,0.12) .. (2.15,-0.92);
+
+      \node[below=3pt, font=\scriptsize] at (1.35,-0.92) {$k$};
+      \node[below=3pt, font=\scriptsize] at (2.95,-0.92) {$k$};
+      \node[navy, font=\scriptsize, fill=white, inner sep=1pt] at (2.15,0.06) {$q$};
+
+      % Labels for propagator & vertex
+      \draw[<-, slate, thin] (2.52,-0.25) -- (3.35,0.06) node[right, font=\scriptsize, slate] {propagator};
+      \draw[<-, slate, thin] (2.15,-1.08) -- (2.15,-1.48) node[below, font=\scriptsize, slate] {vertex};
+    \end{scope}
+  \end{tikzpicture}
+  \end{english}
+  \caption{חלוקת $15$ התכווצויות וויק בסדר הראשון של $G(k)$ לשתי מחלקות טופולוגיות: משמאל, $3$ התכווצויות לא-קשירות (קו חופשי כפול בועת ואקום בצורת שמינייה); מימין, $12$ התכווצויות קשירות המייצרות את דיאגרמת הראשן (\textenglish{tadpole}), שבה מסומנים הפרופגטור והקודקוד.}
+  \label{fig:wick_G1_types}
+\end{figure}
+
+\subsection[ביטול הדיאגרמות הלא-קשירות על ידי פונקציית החלוקה $1/Z$]{ביטול הדיאגרמות הלא-קשירות על ידי פונקציית החלוקה $1/Z$\timestamp{01:33:55}{5635}}
+
+הרכיבים הסגורים בדיאגרמות מסוג \textenglish{I} אינם מחוברים לשום רגל חיצונית, ומייצגים פיזיקלית \textbf{בועות ואקום} (\textenglish{vacuum bubbles}) --- תנודות קוונטיות של הוואקום עצמו. מדוע ניתן להשמיט לחלוטין את כל הדיאגרמות הלא-קשירות מחישוב פונקציית גרין $G(k)$?
+
+הסיבה טמונה בגורם הנרמול $1/Z$ המופיע בהגדרת פונקציית הקורלציה~\eqref{eq:full_G_def}. גם פונקציית החלוקה $Z$ עצמה אינה ידועה במדויק בתורה אינטראקטיבית, ומתפתחת בטור הפרעתי משלה:
+\begin{equation}
+  Z = \int\mathcal{D}\phi\,e^{-S_0[\phi]-S_I[\phi]}
+  = Z_0\sum_{m=0}^{\infty}\frac{1}{m!}\bigl\langle(-S_I)^m\bigr\rangle_0
+  = Z_0\Bigl(1 + \sum\text{\beginR כל דיאגרמות הוואקום\endR}\Bigr)\,.
+  \label{eq:Z_vacuum_expansion}
+\end{equation}
+כל איבר לא-קשיר במונה של~\eqref{eq:G_pert_explicit} מתפרק למכפלה של רכיב קשיר (המחובר לרגליים החיצוניות $\phi_k, \phi_{k'}$) כפול דיאגרמת ואקום בלתי-תלויה. כאשר מסכמים את כל הסדרים יחד, סכום בועות הוואקום המוכפלות בכל דיאגרמה קשורה משחזר במדויק את הטור~\eqref{eq:Z_vacuum_expansion} של $Z/Z_0$, ולכן מתבטל זהותית מול המכנה $Z_0/Z$:
+\begin{equation}
+  \bigl\langle\phi(k)\phi(k')\bigr\rangle
+  = \frac{\Bigl(\sum\text{\beginR דיאגרמות קשירות\endR}\Bigr)\cdot\Bigl(1 + \sum\text{\beginR דיאגרמות ואקום\endR}\Bigr)}{1 + \sum\text{\beginR דיאגרמות ואקום\endR}}
+  = \sum\text{\beginR דיאגרמות קשירות בלבד\endR}\,.
+  \label{eq:disconnected_cancellation}
+\end{equation}
+
+\begin{aibox}{אימות אלגברי מפורש של ביטול $1/Z$ בסדר ראשון ובסדר כללי}
+  נסמן ב-$V_1 \equiv \langle -S_I \rangle_0$ את תרומת בועת השמינייה מסדר ראשון (עם $3$ התכווצויות), וב-$C_1(k,k')$ את תרומת דיאגרמת הראשן הקשורה (עם $12$ התכווצויות). אזי עד סדר $\mathcal{O}(\lambda)$:
+  \begin{align*}
+    \text{\beginR מונה:\endR}\quad & \bigl\langle\phi_k\phi_{k'}(1 - S_I + \dots)\bigr\rangle_0 = \langle\phi_k\phi_{k'}\rangle_0 + \langle\phi_k\phi_{k'}\rangle_0\,V_1 + C_1(k,k') + \mathcal{O}(\lambda^2)\,, \\
+    \text{\beginR מכנה:\endR}\quad & \frac{Z}{Z_0} = 1 + V_1 + \mathcal{O}(\lambda^2) \;\Longrightarrow\; \left(\frac{Z}{Z_0}\right)^{-1} = 1 - V_1 + \mathcal{O}(\lambda^2)\,.
+  \end{align*}
+  הכפלת המונה ב-$(Z/Z_0)^{-1}$ מבטלת בדיוק את האיבר הלא-קשיר $\langle\phi_k\phi_{k'}\rangle_0 V_1$:
+  \[
+    \bigl\langle\phi_k\phi_{k'}\bigr\rangle = \bigl(\langle\phi_k\phi_{k'}\rangle_0(1+V_1) + C_1\bigr)(1 - V_1) + \mathcal{O}(\lambda^2) = \langle\phi_k\phi_{k'}\rangle_0 + C_1(k,k') + \mathcal{O}(\lambda^2)\,.
+  \]
+  בסדר כללי $n$, בחירת $r$ קודקודים המתחברים לרכיב הקשיר ו-$n-r$ קודקודים בלתי-תלויים בבועות ואקום אפשרית ב-$\binom{n}{r} = \frac{n!}{r!(n-r)!}$ דרכים; מקדם זה מצמצם בדיוק את $\frac{1}{n!}$ ל-$\frac{1}{r!}\cdot\frac{1}{(n-r)!}$, וכך המונה מתפרק לפירוק המכפלתי~\eqref{eq:disconnected_cancellation} בכל סדר $n$.
+\end{aibox}
+
+\subsection[כללי פיינמן במרחב התנע לתורת $\phi^4$ הממשית]{כללי פיינמן במרחב התנע לתורת $\phi^4$ הממשית\timestamp{01:36:20}{5780}}
+
+נבדוק במפורש את התוצאה של התכווצות קשירה יחידה מסוג \textenglish{II} ב-\eqref{eq:G1_wick_start}, למשל $\langle\phi_k\phi_{q_1}\rangle_0\langle\phi_{k'}\phi_{q_2}\rangle_0\langle\phi_{q_3}\phi_{q_4}\rangle_0$:
+\begin{align}
+  &\int\!\left(\prod_{j=1}^4\frac{d^D q_j}{(2\pi)^D}\right)(2\pi)^D\delta^{(D)}\!\left(\sum_{j=1}^4 q_j\right)
+  \frac{(2\pi)^{3D}\,\delta^{(D)}(k+q_1)\,\delta^{(D)}(k'+q_2)\,\delta^{(D)}(q_3+q_4)}{(k^2+m^2)(k'^2+m^2)(q_3^2+m^2)} \nonumber\\
+  &\qquad = (2\pi)^D\delta^{(D)}(k+k')\,\bigl[G_0(k)\bigr]^2\int\frac{d^D q}{(2\pi)^D}\,\frac{1}{q^2+m^2}\,,
+  \label{eq:tadpole_delta_algebra}
+\end{align}
+כאשר ביצוע האינטגרלים על $q_1, q_2, q_4$ כופה $q_1 = -k$, $q_2 = -k'$ ו-$q_4 = -q_3 \equiv -q$, מותיר את שימור התנע הכולל $(2\pi)^D\delta^{(D)}(k+k')$, ומותיר אינטגרל אחד על תנע הלולאה הפנימי $q$ שאינו נקבע על ידי התנעים החיצוניים. הכפלה ב-$-\frac{\lambda}{4!}$ ובמספר ההתכווצויות הקשירות $Q = 12$ נותנת את תיקון הסדר הראשון ל-$G(k)$:
+\begin{equation}
+  G_1(k)\,\lambda = -\frac{\lambda Q}{4!}\,\bigl[G_0(k)\bigr]^2\int\frac{d^D q}{(2\pi)^D}\,\frac{1}{q^2+m^2}
+  = -\frac{\lambda}{2}\,\bigl[G_0(k)\bigr]^2\int\frac{d^D q}{(2\pi)^D}\,\frac{1}{q^2+m^2}\,.
+  \label{eq:G1_exact_tadpole}
+\end{equation}
+
+מתוך מבנה זה מתגבשת מערכת כללים אוניברסלית הממפה כל דיאגרמה קשורה ישירות לביטוי האינטגרלי שלה (איור~\ref{fig:feynman_rules_phi4}):
+
+\begin{defbox}{כללי פיינמן במרחב התנע לתורת $\phi^4$ הממשית}
+  כדי לחשב את תרומתה של כל דיאגרמה קשורה מסדר $n$ לפונקציית גרין $G(k)$ (לאחר הפרדת $(2\pi)^D\delta^{(D)}(k+k')$):
+  \begin{enumerate}
+    \item \textbf{פרופגטור:} לכל קו (חיצוני או פנימי) בעל תנע $k$ משייכים גורם $G_0(k) = \dfrac{1}{k^2+m^2}$. מאחר ש-$\phi$ הוא שדה \textbf{ממשי} (וחלקיק הוא האנטי-חלקיק של עצמו, $G_0(-k) = G_0(k)$), לקווים אין חץ כיווניות.
+    \item \textbf{קודקוד:} לכל קודקוד מרובע-רגליים משייכים גורם $(-\lambda)$.
+    \item \textbf{שימור תנע:} כופים שימור תנע בכל קודקוד, $\sum_{j=1}^4 q_j = 0$ (כך שסכום התנעים הנכנסים שווה לסכום היוצאים).
+    \item \textbf{אינטגרציה על לולאות:} מבצעים אינטגרציה $\displaystyle\int\frac{d^D q}{(2\pi)^D}$ על כל תנע פנימי בלתי-נקבע (אחד לכל לולאה עצמאית).
+    \item \textbf{גורם סימטריה:} מכפילים בגורם הסימטריה $S = \dfrac{Q}{n!\,(4!)^n}$ (שווה ל-$1/|\mathrm{Aut}|$, כאשר במקורות ספרותיים רבים קוראים למספר השלם $1/S$ "גורם הסימטריה" ואז מחלקים בו).
+  \end{enumerate}
+\end{defbox}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Stealth, scale=1.0]
+    % Propagator rule
+    \begin{scope}[shift={(0,0)}]
+      \node[font=\small\bfseries, navy, anchor=west] at (0,1.05) {1. Propagator};
+      \draw[navy, very thick] (0,0) -- (2.3,0) node[midway, above=4pt, font=\small] {$k$};
+      \fill[navy] (0,0) circle (2pt) (2.3,0) circle (2pt);
+      \node[font=\normalsize, anchor=west] at (2.55,0) {$=\; G_0(k) = \dfrac{1}{k^2 + m^2}$};
+    \end{scope}
+
+    % Vertex rule
+    \begin{scope}[shift={(8.45,0)}]
+      \node[font=\small\bfseries, burgundy, anchor=west] at (-0.65,1.05) {2. Four-point vertex};
+      \coordinate (V) at (0.6,0);
+      \draw[burgundy, very thick] ($(V)+(-0.65,-0.52)$) -- ($(V)+(0.65,0.52)$);
+      \draw[burgundy, very thick] ($(V)+(-0.65,0.52)$) -- ($(V)+(0.65,-0.52)$);
+      \fill[black] (V) circle (3pt);
+      \node[font=\scriptsize, below left=1pt] at ($(V)+(-0.62,-0.48)$) {$q_1$};
+      \node[font=\scriptsize, below right=1pt] at ($(V)+(0.62,-0.48)$) {$q_2$};
+      \node[font=\scriptsize, above right=1pt] at ($(V)+(0.62,0.48)$) {$q_3$};
+      \node[font=\scriptsize, left=2pt] at ($(V)+(-0.65,0.54)$) {$q_4 = -\sum_{i=1}^3 q_i$};
+      \node[font=\normalsize, anchor=west] at (1.55,0) {$=\; -\lambda$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{english}
+  \caption{אבני הבניין של כללי פיינמן במרחב התנע לתורת $\phi^4$ הממשית: הפרופגטור החופשי (ללא חץ כיוון) והקודקוד הרביעי המקיים שימור תנע.}
+  \label{fig:feynman_rules_phi4}
+\end{figure}
+
+\subsection[אינטגרל הלולאה הבודדת והתבדרויות \textenglish{IR/UV} לפי הממד]{אינטגרל הלולאה הבודדת והתבדרויות \textenglish{IR/UV} לפי הממד\timestamp{01:45:45}{6345}}
+
+נעריך את אינטגרל הלולאה הבודדת בתיקון הראשן~\eqref{eq:G1_exact_tadpole} במעבר לקואורדינטות כדוריות ב-$D = d+1$ ממדים אוקלידיים. מאחר שהאינטגרנד תלוי רק בגודל $q = |q|$, האינטגרציה הזוויתית מניבה את שטח פני ספרת היחידה $S_{D-1} = \frac{2\pi^{D/2}}{\Gamma(D/2)}$ (למשל $S_0 = 2$, $S_1 = 2\pi$, $S_2 = 4\pi$, $S_3 = 2\pi^2$):
+\begin{equation}
+  G_1(k)\,\lambda = -\frac{\lambda}{2}\,\bigl[G_0(k)\bigr]^2\,\frac{S_{D-1}}{(2\pi)^D}\int_0^{\Lambda} dq\,\frac{q^{D-1}}{q^2 + m^2}\,, \qquad
+  S_{D-1} = \frac{2\pi^{D/2}}{\Gamma(D/2)}\,,
+  \label{eq:tadpole_spherical}
+\end{equation}
+כאשר $\Lambda$ הוא קטעון אולטרה-סגול (\textenglish{UV cutoff}) המייצג סקאלת אנרגיה/תנע מיקרוסקופית גבוהה (כגון קבוע סריג הופכי $1/a$).
+
+בדיקת הממד של האינטגרל $I_D(\Lambda; m) \equiv \frac{S_{D-1}}{(2\pi)^D}\int_0^\Lambda dq\,\frac{q^{D-1}}{q^2+m^2}$ חושפת תלות דרמטית בממד המרחב-זמן $D$ בשני גבולות קצה (ראו איור~\ref{fig:tadpole_divergences} וטבלה~\ref{tab:ir_uv_dims}):
+\begin{itemize}
+  \item \textbf{גבול התנעים הנמוכים (\textenglish{IR}, $q \to 0$):} עבור $m > 0$ המסה מספקת רגולריזציה טבעית והאינטגרל מתכנס ב-$q \to 0$ בכל ממד $D \ge 1$. אולם בגבול חסר המסה ($m \to 0$, כגון בנקודה קריטית), האינטגרנד מתנהג כ-$q^{D-3}$, ולכן הוא מתכנס ב-\textenglish{IR} עבור $D > 2$, מתבדר לוגריתמית ב-$D = 2$, ומתבדר חזקתית עבור $D < 2$.
+  \item \textbf{גבול התנעים הגבוהים (\textenglish{UV}, $q \to \infty$):} עבור $q \gg m$, האינטגרנד מתנהג כ-$q^{D-3}$. לכן ב-$D = 1$ האינטגרל מתכנס לסכום סופי $I_1(\infty; m) = \frac{1}{2m}$; ב-$D = 2$ הוא מתבדר לוגריתמית כ-$\frac{1}{2\pi}\ln(\Lambda/m)$; ב-$D = 3$ הוא מתבדר ליניארית כ-$\frac{\Lambda}{2\pi^2}$; וב-$D = 4$ הוא מתבדר ריבועית כ-$\frac{\Lambda^2}{16\pi^2}$.
+\end{itemize}
+התבדרויות אלה אינן "תקלה" אלא מצביעות על הצורך ב\textbf{רנורמליזציה} (ספיגת תיקון הראשן הבלתי-תלוי ב-$k$ אל תוך המסה המרונורמלת $m^2_{\mathrm{eff}}$) ומהוות שער ישיר לתורת חבורת הרנורמליזציה שתידון בהמשך הקורס.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_tadpole_divergences.pdf}
+  \end{english}
+  \caption{ניתוח נומרי של אינטגרל הלולאה הבודדת~\eqref{eq:tadpole_spherical} עבור $m = 1$ בממדי מרחב-זמן אוקלידיים $D = 1, 2, 3, 4$: \textbf{משמאל:} האינטגרנד הרדיאלי $\frac{S_{D-1}}{(2\pi)^D}\frac{q^{D-1}}{q^2+m^2}$ הממחיש דעיכה ($D=1$), זנב $1/q$ ($D=2$), שאיפה לקבוע ($D=3$) וצמיחה ליניארית ($D=4$). \textbf{מימין:} תלות האינטגרל המרוגלר $I_D(\Lambda; m=1)$ בקטעון ה-\textenglish{UV} $\Lambda/m$ בגרף לוג-לוג, המדגימה התכנסות ל-$1/(2m)$ ב-$D=1$ מול התבדרות לוגריתמית ($D=2$), ליניארית ($D=3$) וריבועית ($D=4$).}
+  \label{fig:tadpole_divergences}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{} >{\centering\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{4.0cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.5cm} @{}}
+    \toprule
+    \textbf{התנהגות \textenglish{UV} ($\Lambda \gg m$)} & \textbf{התנהגות \textenglish{IR} ($m \to 0$)} & \textbf{שטח ספרה $S_{D-1}$} & \textbf{ממד $D = d+1$} \\
+    \midrule
+    מתכנס: $\frac{1}{2m}$ & מתבדר חזקתית ($\sim m^{-1}$) & $2$ & $D = 1$ \\
+    מתבדר לוגריתמית: $\frac{1}{2\pi}\ln(\Lambda/m)$ & מתבדר לוגריתמית & $2\pi$ & $D = 2$ \\
+    מתבדר ליניארית: $\frac{\Lambda}{2\pi^2} - \frac{m}{4\pi}$ & מתכנס (סופי ב-$m=0$) & $4\pi$ & $D = 3$ \\
+    מתבדר ריבועית: $\frac{\Lambda^2}{16\pi^2} - \frac{m^2}{16\pi^2}\ln\frac{\Lambda^2}{m^2}$ & מתכנס (סופי ב-$m=0$) & $2\pi^2$ & $D = 4$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{מיון התכנסות והתבדרויות \textenglish{IR} ו-\textenglish{UV} של אינטגרל הראשן החד-לולאתי $I_D(\Lambda; m)$ כתלות בממד המרחב-זמן האוקלידי $D$.}
+  \label{tab:ir_uv_dims}
+\end{table}
+
+% ==================== CHAPTER 5 ====================
+\clearpage
+
+\section{סדרים גבוהים וחישוב שיטתי של גורמי סימטריה}
+\label{sec:higher_orders_symmetry}
+
+\subsection[דוגמה מסדר שלישי: ספירת התכווצויות $Q$ וגורם הסימטריה $S$]{דוגמה מסדר שלישי: ספירת התכווצויות $Q$ וגורם הסימטריה $S$\timestamp{01:48:25}{6505}}
+
+כדי להבין את מקורם של גורמי הסימטריה בסדרים גבוהים, נתבונן באיבר מסדר שלישי ($n = 3$) בפיתוח ההפרעתי של $G(k)$:
+\begin{equation}
+  \frac{1}{3!}\left(-\frac{\lambda}{4!}\right)^3
+  \int\mathcal{D}\phi\,e^{-S_0[\phi]}\,\phi(k)\phi(-k)
+  \left(\int_q \phi\phi\phi\phi\right)
+  \left(\int_p \phi\phi\phi\phi\right)
+  \left(\int_l \phi\phi\phi\phi\right).
+  \label{eq:third_order_start}
+\end{equation}
+כאן מופיעים $N = 2 + 3\times 4 = 14$ שדות, שלהם יש $13!! = 135{,}135$ התכווצויות וויק בסך הכל. נבחר \textbf{דיאגרמה קשורה ספציפית} בעלת שלוש לולאות (איור~\ref{fig:third_order_3loop}):
+\begin{itemize}
+  \item הקודקוד הראשון (שנסמנו $q$) מחובר לרגל החיצונית הנכנסת $k$, יוצר לולאה עצמית בתנע $q$, ושולח קו פנימי בתנע $k$ (משימור תנע!) אל הקודקוד השני.
+  \item הקודקוד השני (שנסמנו $p$) מחובר לקו הפנימי $k$ המגיע מקודקוד $q$, לרגל החיצונית היוצאת $k$, ולשני קווים פנימיים היוצאים מעלה אל הקודקוד השלישי ויוצרים בועת תנע $p$ (שני קווים הנושאים תנעים $+p$ ו-$-p$).
+  \item הקודקוד השלישי (שנסמנו $l$) מקבל את שני קווי בועת $p$ וסוגר את שתי רגליו הנותרות בלולאה עצמית בתנע $l$.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Stealth, scale=1.02]
+    % Horizontal backbone (3 propagators of momentum k)
+    \draw[navy, very thick] (0,0) -- (2.1,0) node[midway, below=3pt, font=\small] {$k$};
+    \draw[navy, very thick] (2.1,0) -- (5.0,0) node[midway, below=3pt, font=\small] {$k$};
+    \draw[navy, very thick] (5.0,0) -- (7.1,0) node[midway, below=3pt, font=\small] {$k$};
+    \fill[navy] (0,0) circle (2pt) (7.1,0) circle (2pt);
+
+    % Vertex q (left) + q-tadpole loop
+    \fill[black] (2.1,0) circle (3pt);
+    \node[below=10pt, font=\scriptsize, burgundy] at (2.1,0) {$q$-vertex};
+    \draw[burgundy, very thick] (2.1,0) .. controls (1.35,1.25) and (2.85,1.25) .. (2.1,0);
+    \node[burgundy, font=\small] at (2.1,1.16) {$q$};
+
+    % Vertex p (middle) + p-bubble (2 lines: +p and -p) to vertex l (top)
+    \fill[black] (5.0,0) circle (3pt);
+    \node[below=10pt, font=\scriptsize, navy] at (5.0,0) {$p$-vertex};
+    \fill[black] (5.0,1.45) circle (3pt);
+    \node[right=10pt, font=\scriptsize, ochre] at (5.0,1.45) {$l$-vertex};
+
+    \draw[navy, very thick] (5.0,0) .. controls (4.35,0.45) and (4.35,1.00) .. (5.0,1.45);
+    \draw[navy, very thick] (5.0,0) .. controls (5.65,0.45) and (5.65,1.00) .. (5.0,1.45);
+    \node[navy, font=\small] at (4.22,0.72) {$p$};
+    \node[navy, font=\small] at (5.86,0.72) {$-p$};
+
+    % l-tadpole loop on top of l-vertex
+    \draw[ochre, very thick] (5.0,1.45) .. controls (4.30,2.60) and (5.70,2.60) .. (5.0,1.45);
+    \node[ochre, font=\small] at (5.0,2.52) {$l$};
+  \end{tikzpicture}
+  \end{english}
+  \caption{הדיאגרמה הקשורה מסדר שלישי ($n=3$) בעלת $7$ פרופגטורים ושלוש לולאות עצמאיות ($q, p, l$): שלושה פרופגטורים של תנע $k$ לאורך השדרה הראשית, לולאת ראשן $q$, בועה כפולה בתנע $p$ בין קודקוד $p$ לקודקוד $l$, ולולאת ראשן $l$ בראשה.}
+  \label{fig:third_order_3loop}
+\end{figure}
+
+נספור כעת במדויק את \textbf{הגורם הקומבינטורי $Q$} --- מספר התכווצויות וויק מתוך~\eqref{eq:third_order_start} המניבות את הדיאגרמה שבאיור~\ref{fig:third_order_3loop}:
+\begin{equation}
+  Q = \underbrace{3!}_{\text{\beginR תמורת 3 הקודקודים\endR}}
+  \times \underbrace{(4\times 3)}_{\text{\beginR קודקוד $q$\endR}}
+  \times \underbrace{(4\times 3\times 2)}_{\text{\beginR קודקוד $p$\endR}}
+  \times \underbrace{(4\times 3)}_{\text{\beginR קודקוד $l$\endR}}
+  \times \underbrace{\frac{1}{2}}_{\substack{\text{\beginR תמורה הדדית של\endR} \\ \text{\beginR שתי קשתות $p$\endR}}}
+  = 10{,}368\,.
+  \label{eq:Q_third_order}
+\end{equation}
+פירוט כל גורם ב-\eqref{eq:Q_third_order}:
+\begin{enumerate}
+  \item \textbf{תמורת הקודקודים ($3!$):} בחירה איזה משלושת האינטגרלים ב-\eqref{eq:third_order_start} ממלא את תפקיד קודקוד $q$, איזה את תפקיד קודקוד $p$, ואיזה את תפקיד קודקוד $l$.
+  \item \textbf{קודקוד $q$ ($4\times 3$):} $4$ בחירות לרגל המתחברת ל-$\phi(k)$, $3$ בחירות לרגל הממשיכה אל קודקוד $p$, ושתי הרגליים הנותרות נסגרות זו לזו בלולאת $q$ בדרך יחידה ($1$).
+  \item \textbf{קודקוד $p$ ($4\times 3\times 2 = 4!$):} כל ארבע הרגליים שלו נבדלות בחיבורן החיצוני --- $4$ בחירות לקו המגיע מקודקוד $q$, $3$ בחירות לרגל החיצונית $\phi(-k)$, ו-$2\times 1$ דרכים לחבר את שתי הרגליים הנותרות אל קודקוד $l$.
+  \item \textbf{קודקוד $l$ ($4\times 3$):} $4$ בחירות לרגל המקבלת את הקשת הראשונה מבועת $p$, $3$ בחירות לרגל המקבלת את הקשת השנייה, ודרך יחידה ($1$) לסגור את שתי הרגליים הנותרות ללולאת $l$.
+  \item \textbf{תיקון ספירה כפולה ($\tfrac{1}{2}$):} בסעיפים 3 ו-4 הבחנו באופן מלאכותי בין "הקשת הראשונה" ל"קשת השנייה" בבועת $p$. החלפה בו-זמנית של שתי הרגליים בקודקוד $p$ יחד עם שתי הרגליים התואמות בקודקוד $l$ משאירה את הזיווג זהה לחלוטין, ולכן יש לחלק ב-$2$.
+\end{enumerate}
+
+כעת משווים את $Q$ אל המכנה הקומבינטורי $3!\,(4!)^3 = 82{,}944$ המגיע מטור הטיילור ($\frac{1}{3!}$) וממקדם הקודקוד ($\frac{1}{4!}$ לכל קודקוד):
+\begin{itemize}
+  \item הגורם $3!$ (ובאופן כללי $n!$) \textbf{מצטמצם באופן גנרי} עם $\frac{1}{n!}$ של פיתוח האקספוננט.
+  \item הגורם $(4!)^3$ (ובאופן כללי $(4!)^n$) מבטל את תמורות $4$ הרגליים של כל קודקוד --- וזוהי בדיוק הסיבה שכותבים $\frac{\lambda}{4!}\phi^4$ בלגרנז'יאן! (בתורות אחרות שבהן המקדם שונה, כגון $\phi^4$ מרוכבת עם $\frac{\lambda}{(2!)^2}|\phi|^4$ או יוקאווה ללא עצרת, יש להשוות למכנה המתאים לתורה).
+\end{itemize}
+מגדירים את \textbf{גורם הסימטריה} $S$ כיחס בין $Q$ לבין $n!(4!)^n$:
+\begin{equation}
+  S \equiv \frac{Q}{3!\,(4!)^3} = \frac{3!\cdot(4\cdot 3)\cdot 4!\cdot(4\cdot 3)\cdot\tfrac{1}{2}}{3!\,(4!)^3} = \frac{1}{2}\cdot\frac{1}{2}\cdot\frac{1}{2} = \frac{1}{8}\,.
+  \label{eq:S_third_order}
+\end{equation}
+כך כל אחד משלושת גורמי $\frac{1}{2}$ מתאים לאילוץ סימטריה גאומטרי ברור: היפוך לולאת $q$, היפוך לולאת $l$, והחלפת שתי הקשתות המקבילות בבועת $p$. מכיוון שהדיאגרמה כוללת $7$ פרופגטורים ($3$ של תנע $k$, אחד של $q$, \textbf{שניים} של $p$, ואחד של $l$), ערכה המדויק לפי כללי פיינמן הוא:
+\begin{equation}
+  \mathcal{D}_{3\text{-loop}}(k)
+  = \frac{(-\lambda)^3}{8}\,\bigl[G_0(k)\bigr]^3
+  \left(\int\frac{d^D q}{(2\pi)^D}\,\frac{1}{q^2+m^2}\right)^{\!2}
+  \left(\int\frac{d^D p}{(2\pi)^D}\,\frac{1}{(p^2+m^2)^2}\right).
+  \label{eq:third_order_value}
+\end{equation}
+
+\subsection[שיטה שיטתית ומדויקת לחישוב גורמי סימטריה בתורת $\phi^4$]{שיטה שיטתית ומדויקת לחישוב גורמי סימטריה בתורת $\phi^4$\timestamp{02:06:10}{7570}}
+
+בסיום הדיון בקומבינטוריקה נציג אלגוריתם שיטתי, נטול ניחושים, לחישוב גורם הסימטריה $S = \frac{Q}{n!(4!)^n}$ של כל דיאגרמת $\phi^4$ (עבור רגליים חיצוניות קבועות ומובחנות), לצד אימותו באמצעות סימטריות הדיאגרמה (אוטומורפיזמים).
+
+\begin{rulebox}{האלגוריתם השיטתי לחישוב גורם סימטריה $S$ בתורת $\phi^4$}
+  עבור דיאגרמה בעלת $n$ קודקודים (מכנה קומבינטורי $n!\,(4!)^n$):
+  \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textbf{פריסה:} מניחים על הדף את כל הנקודות החיצוניות הקבועות ואת $n$ הקודקודים (לכל קודקוד $4$ רגליים חופשיות, עדיין ללא תיוג).
+    \item \textbf{חיבור הדרגתי ומנייה:} בונים את הדיאגרמה קו אחר קו. בכל צעד כופלים במספר הבחירות האפשריות של קודקוד ורגל פנויה ליצירת אותו קו.
+    \item \textbf{מניעת ספירה כפולה:} אם בשלב כלשהו נבחרו באופן בלתי-תלוי שני זוגות קשתות המקבילות זו לזו, מחלקים בפקטור ההיפוך ההדדי; לחילופין, מקבעים מראש רגל מוצא ספציפית וכך נמנעים מראש מספירה כפולה.
+    \item \textbf{חילוק במכנה:} מחלקים את המכפלה הכוללת $Q$ במכנה $n!\,(4!)^n$ לקבלת $S = Q/\bigl[n!(4!)^n\bigr]$.
+    \item \textbf{אימות מהיר (אוטומורפיזמים):} בודקים כי $1/S = |\mathrm{Aut}|$ שווה למכפלת גורם $2$ לכל לולאה עצמית (ראשן), $k!$ לכל קבוצת $k$ קווים פנימיים מקבילים בין אותו זוג קודקודים, ומספר תמורות הקודקודים המשמרות את הדיאגרמה כאשר הרגליים החיצוניות קבועות.
+  \end{enumerate}
+\end{rulebox}
+
+נדגים את האלגוריתם על ארבע דיאגרמות מפתח (איור~\ref{fig:symmetry_factor_examples} וטבלה~\ref{tab:symmetry_factors}):
+
+\paragraph{דוגמה 1 --- דיאגרמת הראשן ($n=1$, $2$ רגליים חיצוניות):}
+המכנה הוא $1!\cdot 4! = 24$. מניחים שתי נקודות חיצוניות וקודקוד אחד בעל $4$ רגליים:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{צעד 1:} חיבור הרגל החיצונית השמאלית אל הקודקוד --- $4$ אפשרויות.
+  \item \textbf{צעד 2:} חיבור הרגל החיצונית הימנית אל אחת מ-$3$ הרגליים הנותרות --- $3$ אפשרויות (לחילופין, סגירת לולאה מ-$3$ הרגליים הנותרות ב-$\binom{3}{2}=3$ דרכים והשארת רגל אחת לימין --- אותה מכפלה בדיוק).
+  \item \textbf{צעד 3:} סגירת שתי הרגליים הנותרות ללולאה --- $1$ אפשרות.
+\end{itemize}
+מתקבל $S = \frac{4 \times 3 \times 1}{4!} = \frac{1}{2}$ (אימות אוטומורפיזם: היפוך הלולאה העצמית, $|\mathrm{Aut}| = 2$).
+
+\paragraph{דוגמה 2 --- בועת הוואקום בצורת שמינייה ($n=1$, $0$ רגליים חיצוניות):}
+המכנה הוא $1!\cdot 4! = 24$. מניחים קודקוד יחיד בעל $4$ רגליים: מקבעים רגל אחת ובוחרים את בת זוגה מבין $3$ הרגליים הנותרות ($3$ אפשרויות), ושתי הרגליים האחרונות נסגרות בדרך יחידה ($1$). מתקבל $S = \frac{3}{4!} = \frac{1}{8}$ (אימות אוטומורפיזם: היפוך לולאה שמאלית $\times 2$, היפוך לולאה ימנית $\times 2$, והחלפת שתי הלולאות זו בזו $\times 2$, כלומר $|\mathrm{Aut}| = 2^3 = 8$).
+
+\paragraph{דוגמה 3 --- דיאגרמת השקיעה / רנורמליזציית המהירות (\textenglish{sunset}, $n=2$, $2$ רגליים חיצוניות):}
+המכנה הוא $2!\,(4!)^2 = 1{,}152$. מניחים שתי נקודות חיצוניות ושני קודקודים:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{צעד 1:} חיבור הרגל החיצונית השמאלית לאחד מ-$2$ הקודקודים ולאחת מ-$4$ רגליו --- $2 \times 4 = 8$ אפשרויות.
+  \item \textbf{צעד 2:} חיבור הרגל החיצונית הימנית לקודקוד השני (הנותר) ולאחת מ-$4$ רגליו --- $4$ אפשרויות.
+  \item \textbf{צעד 3:} נותרות $3$ רגליים פנויות בכל קודקוד שיש לזווג ביניהן --- קיימים בדיוק $3! = 6$ זיווגים בלתי-שקולים (כל התמורות של $3$ הקווים המקבילים).
+\end{itemize}
+מתקבל $S = \frac{(2\times 4)\times 4 \times 3!}{2!\,(4!)^2} = \frac{192}{1{,}152} = \frac{1}{3!} = \frac{1}{6}$ (אימות אוטומורפיזם: $3!$ תמורות של שלושת הקווים הפנימיים המקבילים).
+
+\paragraph{דוגמה 4 --- דיאגרמה ארבע-נקודתית עם $4$ קודקודים ושני ראשנים ($n=4$, $4$ רגליים חיצוניות):}
+המכנה הוא $4!\,(4!)^4 = (4!)^5 = 7{,}962{,}624$. מניחים $4$ נקודות חיצוניות מובחנות ($1,2$ משמאל; $3,4$ מימין) ו-$4$ קודקודים (שמאלי, ימני, עליון ותחתון):
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{צעדים 1--2 (שני הקווים החיצוניים השמאליים):} חיבור נקודה $1$ לאחד מ-$4$ הקודקודים ואחת מ-$4$ רגליו ($4\times 4$), ונקודה $2$ לאחת מ-$3$ הרגליים הנותרות באותו קודקוד שמאלי ($3$).
+  \item \textbf{צעדים 3--4 (שני הקווים החיצוניים הימניים):} חיבור נקודה $3$ לאחד מ-$3$ הקודקודים הנותרים ואחת מ-$4$ רגליו ($3\times 4$), ונקודה $4$ לאחת מ-$3$ הרגליים הנותרות באותו קודקוד ימני ($3$).
+  \item \textbf{צעדים 5--6 (חיבור הקודקוד השמאלי לעליון ולתחתון):} מקבעים אחת משתי הרגליים הפנויות של הקודקוד השמאלי ומחברים אותה לאחד מ-$2$ הקודקודים הפנימיים הנותרים ("העליון") ולאחת מ-$4$ רגליו ($2\times 4$); הרגל האחרונה משמאל מתחברת לקודקוד הפנימי השני ("התחתון") ולאחת מ-$4$ רגליו ($4$). (בחירה חופשית של רגל המוצא משמאל ושל הקודקוד העליון נותנת $2\times(2\times 4)\times 4$ עם תיקון היפוך הדדי $\tfrac{1}{2}$).
+  \item \textbf{צעדים 7--8 (חיבור הקודקוד הימני וסגירת הלולאות):} מקבעים אחת משתי הרגליים הפנויות של הקודקוד הימני ומחברים אותה לעליון ($3$ רגליים) או לתחתון ($3$ רגליים) --- $2\times 3 = 6$ אפשרויות; הרגל האחרונה מימין מתחברת לקודקוד הפנימי האחר ($3$). שתי הלולאות העצמיות נסגרות כל אחת בדרך יחידה ($1\times 1$).
+\end{itemize}
+מכפלת כל הגורמים נותנת:
+\begin{equation}
+  S = \frac{(4\times 4)\cdot 3 \cdot (3\times 4)\cdot 3 \cdot (2\times 4)\cdot 4 \cdot (2\times 3)\cdot 3 \cdot 1\cdot 1}{(4!)^5}
+    = \frac{995{,}328}{7{,}962{,}624} = \frac{1}{8}\,.
+  \label{eq:S_four_vertex}
+\end{equation}
+אימות האוטומורפיזמים מאשר זאת מיד: הקודקודים השמאלי והימני מקובעים ע"י הרגליים החיצוניות, ולכן הסימטריות הן היפוך הלולאה העליונה ($\times 2$), היפוך הלולאה התחתונה ($\times 2$), והחלפת הקודקוד העליון והתחתון ($\times 2$), כלומר $|\mathrm{Aut}| = 2^3 = 8 \implies S = 1/8$.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Stealth, scale=0.86]
+    % (1) Tadpole
+    \begin{scope}[shift={(0,0)}]
+      \draw[navy, very thick] (0,0) -- (2.5,0);
+      \fill[burgundy] (0,0) circle (2.2pt) (2.5,0) circle (2.2pt);
+      \fill[black] (1.25,0) circle (2.8pt);
+      \draw[navy, very thick] (1.25,0) .. controls (0.65,1.05) and (1.85,1.05) .. (1.25,0);
+      \node[slate, font=\tiny] at (0.88,-0.22) {$1$};
+      \node[slate, font=\tiny] at (0.95,0.32) {$2$};
+      \node[slate, font=\tiny] at (1.55,0.32) {$3$};
+      \node[slate, font=\tiny] at (1.62,-0.22) {$4$};
+      \node[font=\footnotesize, navy] at (1.25,-0.75) {(1) Tadpole: $S = \frac{1}{2}$};
+    \end{scope}
+
+    % (2) Figure-8 vacuum bubble
+    \begin{scope}[shift={(3.9,0.22)}]
+      \fill[black] (1.15,0) circle (2.8pt);
+      \draw[burgundy, very thick] (1.15,0) .. controls (0.15,0.85) and (0.15,-0.85) .. (1.15,0);
+      \draw[burgundy, very thick] (1.15,0) .. controls (2.15,0.85) and (2.15,-0.85) .. (1.15,0);
+      \node[font=\footnotesize, burgundy] at (1.15,-0.97) {(2) Figure-8: $S = \frac{1}{8}$};
+    \end{scope}
+
+    % (3) Sunset diagram
+    \begin{scope}[shift={(7.45,0.22)}]
+      \draw[navy, very thick] (0,0) -- (2.8,0);
+      \fill[burgundy] (0,0) circle (2.2pt) (2.8,0) circle (2.2pt);
+      \fill[black] (0.75,0) circle (2.8pt) (2.05,0) circle (2.8pt);
+      \draw[navy, very thick] (0.75,0) .. controls (1.05,0.85) and (1.75,0.85) .. (2.05,0);
+      \draw[navy, very thick] (0.75,0) .. controls (1.05,-0.85) and (1.75,-0.85) .. (2.05,0);
+      \node[font=\footnotesize, navy] at (1.4,-0.97) {(3) Sunset: $S = \frac{1}{3!} = \frac{1}{6}$};
+    \end{scope}
+
+    % (4) 4-vertex 4-point diagram with two tadpoles
+    \begin{scope}[shift={(11.55,0.22)}]
+      \coordinate (L) at (0.65,0);
+      \coordinate (R) at (2.85,0);
+      \coordinate (T) at (1.75,0.62);
+      \coordinate (B) at (1.75,-0.62);
+      % External legs
+      \draw[navy, very thick] (0,0.62) -- (L) -- (0,-0.62);
+      \draw[navy, very thick] (3.5,0.62) -- (R) -- (3.5,-0.62);
+      \fill[burgundy] (0,0.62) circle (2.2pt) (0,-0.62) circle (2.2pt) (3.5,0.62) circle (2.2pt) (3.5,-0.62) circle (2.2pt);
+      % Internal diamond edges
+      \draw[ochre, very thick] (L) to[bend left=18] (T) to[bend left=18] (R);
+      \draw[ochre, very thick] (L) to[bend right=18] (B) to[bend right=18] (R);
+      % Top & bottom tadpoles
+      \draw[slate, very thick] (T) .. controls (1.28,1.35) and (2.22,1.35) .. (T);
+      \draw[slate, very thick] (B) .. controls (1.28,-1.35) and (2.22,-1.35) .. (B);
+      % Vertices
+      \fill[black] (L) circle (2.6pt) (R) circle (2.6pt) (T) circle (2.6pt) (B) circle (2.6pt);
+      \node[font=\footnotesize, ochre] at (1.75,-1.52) {(4) 4-vertex: $S = \frac{1}{8}$};
+    \end{scope}
+  \end{tikzpicture}
+  \end{english}
+  \caption{ארבע דיאגרמות הדגמה לחישוב גורם הסימטריה $S = Q/\bigl[n!(4!)^n\bigr]$ בשיטת החיבור ההדרגתי (נקודות חיצוניות קבועות באדום-בורדו, קודקודים בשחור): (1) ראשן, (2) בועת שמינייה, (3) דיאגרמת שקיעה, ו-(4) דיאגרמה ארבע-נקודתית עם שני ראשנים.}
+  \label{fig:symmetry_factor_examples}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabular}{@{} >{\raggedleft\arraybackslash}p{4.8cm} >{$}c<{$} >{$}c<{$} >{$}c<{$} >{\raggedleft\arraybackslash}p{3.4cm} @{}}
+    \toprule
+    \textbf{סימטריות האוטומורפיזם ($|\mathrm{Aut}|=1/S$)} & \multicolumn{1}{c}{\textbf{$S$}} & \multicolumn{1}{c}{\textbf{$Q$}} & \multicolumn{1}{c}{\textbf{$n!\,(4!)^n$}} & \textbf{דיאגרמה} \\
+    \midrule
+    היפוך לולאה עצמית ($2$) & \frac{1}{2} & 12 & 24 & ראשן (סדר $1$) \\
+    שתי לולאות עצמיות + החלפתן ($2\cdot 2\cdot 2$) & \frac{1}{8} & 3 & 24 & בועת שמינייה (ואקום) \\
+    תמורות $3$ קווים מקבילים ($3!$) & \frac{1}{6} & 192 & 1{,}152 & שקיעה (\textenglish{sunset}, סדר $2$) \\
+    שני ראשנים + זוג קשתות מקבילות ($2^3$) & \frac{1}{8} & 10{,}368 & 82{,}944 & $3$-לולאות (איור~\ref{fig:third_order_3loop}) \\
+    שני ראשנים + החלפת עליון/תחתון ($2^3$) & \frac{1}{8} & 995{,}328 & 7{,}962{,}624 & $4$-קודקודים (איור~\ref{fig:symmetry_factor_examples}) \\
+    \bottomrule
+  \end{tabular}
+  \caption{ריכוז המכנה הקומבינטורי $n!(4!)^n$, מספר ההתכווצויות $Q$, גורם הסימטריה $S = Q/[n!(4!)^n]$ ופירוש האוטומורפיזם עבור כל הדיאגרמות שנדונו בתורת $\phi^4$.}
+  \label{tab:symmetry_factors}
+\end{table}
+
+\begin{rulebox}{עקרונות מפתח להמשך פיתוח תורת ההפרעות}
+  המבנה שפותח בהרצאה זו מניח את התשתית המלאה לניתוח תורות שדות אינטראקטיביות מתקדמות:
+  \begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{מן הגז החופשי לקווזי-חלקיקים:} טכניקת סיכום מצוברה ממירה סכומים בדידים לאינטגרלי מסלול במישור המרוכב ומניבה את האנרגיה החופשית $F = \frac{\zeta}{\beta}\sum_{\vec{k}}\ln(1-\zeta e^{-\beta\varepsilon_{\vec{k}}})$, שתקפותה מתרחבת למערכות אינטראקטיביות בכל משטר של קווזי-חלקיקים ארוכי-חיים.
+    \item \textbf{תורת הפרעות, וויק ודיאגרמות קשירות:} כל פונקציית קורלציה מתפרקת באמצעות משפט וויק לסכום דיאגרמות פיינמן קשירות בלבד (לאחר ביטול בועות הוואקום מול $1/Z$), שערכן נקבע לפי כללי פיינמן במרחב התנע.
+    \item \textbf{הכללה לתורות עשירות יותר:} התבנית של כללי פיינמן וחישוב גורמי הסימטריה $S$ תורחב בהרצאות הבאות לשדות מרוכבים (עם חצי כיוון לפרופגטורים), לשדות פרמיוניים ולתורות יוקאווה/\textenglish{QED}, ותוביל ל\textbf{משוואת דייסון}, ל\textbf{אנרגיה העצמית} ול\textbf{חבורת הרנורמליזציה}.
+  \end{enumerate}
+\end{rulebox}
+
+\end{document}

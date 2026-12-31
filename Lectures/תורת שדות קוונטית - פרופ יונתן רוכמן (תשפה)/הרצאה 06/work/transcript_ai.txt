@@ -1,0 +1,799 @@
+[00:00:00]
+[Lecturer]: So let's start by reminding ourselves what we did last time. So we were talking about Feynman rules, Feynman diagrams. Feynman rules. And we started with the scalar, real $\phi^4$ field theory. And we saw these kind of diagrams, for example this diagram, which we argued is some symmetry factor times the value of this diagram.
+
+[00:00:38]
+[Lecturer]: And the value of this diagram is basically integrating over all undetermined momenta, conserving momenta according to the Feynman rules of the specific theory. In this case, for example, it's $\frac{d^{d+1}p}{(2\pi)^{d+1}}$ times the propagator. So for example, this is the propagator if this is a four-momentum. And then I also sent you an email on how to—Zvi taught us how to calculate these symmetry factors.
+
+[00:01:15]
+[Lecturer]: So for example, here, in this very simple diagram, we basically draw the vertices first and the outer legs, and then we connect. For example, here there are four possible connections, so it gives me a factor of $4$. Then I connect here, I have three options, so it's $3$, and then here I have no options, that's the only thing I can do. And therefore this diagram is $4 \times 3$ divided by $4!$, which is $\frac{1}{2}$. And I wrote a long note on how, with a few different examples, you can go over it. Then we saw complex fields. So complex scalar fields.
+
+[00:01:55]
+[Lecturer]: I argued that then, for example, the propagator can acquire a direction. So let me write it like this. You have something like $\phi$, $\bar{\phi}$, would be something like this. Then the same story holds there, except then you have to make sure that, you know, to count not only—not only connect the diagram appropriately, but also have the directionality fixed. So you can't have, for example, a diagram like this where they're going into—you can't have that, because you need the propagator to go in a specific direction, and that's just reflecting the fact that $\bar{\psi}\bar{\psi}$ is basically zero. For example, $\bar{\phi}\bar{\phi}$, sorry.
+
+[00:02:47]
+[Lecturer]: And then we talked about the Yukawa theory. So the Yukawa theory is where things start to become interesting, because, you know, our action is something like $\bar{\psi} G_0^{-1} \psi$ plus, say, $\frac{1}{2} \phi D_0^{-1} \phi$ probably, plus some sort of $\lambda \phi \bar{\psi} \psi$.
+
+[00:03:38]
+[Lecturer]: And I've argued that this is a very general thing. It happens anytime we couple a boson to density. This happens in many situations. One example is electron-phonon coupling. Okay? Actually, with electron-phonon coupling, there are a bit of details that need to be discussed.
+
+[00:04:20]
+[Lecturer]: For example, you can either couple to acoustic phonons, which are like density, and then—but then the coupling constant has some spatial dependence, which is important. Or if you like, the coupling is not to $\phi$, but to the divergence of the displacement $u$, which is like density of the ions.
+
+[00:05:00]
+[Lecturer]: But that's a detail. In other words, phonons are vectors, like they're a vector field of displacement, and they're not a scalar field. So you need to, like, either you write this as an effective model for electron-phonon coupling, or you need to formulate exactly what you mean. And another example would be like the Higgs boson, but it's a very useful toy model to study the interaction between fermions and bosons.
+
+[00:05:44]
+[Lecturer]: And then there are other examples where you can couple the boson instead of to density, you can couple it to some other fermion bilinear with the appropriate symmetry. For example, if you're coupling to magnetic fluctuations, say $\phi$ is magnetism, then you would put a Pauli matrix here or something to represent the fact that it's magnetic. Yeah, there are different examples. So it's a well-known result.
+
+[00:06:19]
+[Lecturer]: And then we looked at the boson self-energy. Okay, and specifically—ah, okay, first of all, before that, let me first write the Feynman rules. So we have something like $\langle \phi \phi \rangle$ is a dashed line like this, and $\langle \psi \bar{\psi} \rangle$, that's our Green's function, it's like this. And then we have the vertex, which would be a scattering from some state $k$ to $k + q$, and this would be a boson carrying $q$.
+
+[00:07:10]
+[Lecturer]: Okay, and then we said that the boson Green's function $D$, $D(q)$, we can formally write it as a path integral, and that would be a set of diagrams... you know, and so on and so forth. And we can think about many other diagrams.
+
+[00:08:05]
+[Lecturer]: But we focused specifically on this diagram, which is what we call the bare bubble. So this bare bubble, we denoted it by $\Pi(i\omega, q)$ in Matsubara space. And here we have an extra minus sign from the fermion loop. So this is a general thing that anytime you have a fermion loop, you're going to have an extra minus sign. And this thing, we calculated it and we found that it's proportional to the electronic density of states.
+
+[00:09:02]
+[Lecturer]: So we expanded this for a specific model, where this $G_0^{-1}$ is something like $i\omega - v_F(k - k_F)$. So we're expanding something around some Fermi surface, I'm assuming it to be symmetric, I have a Fermi sea and all that. Then in this case there is a density of states, which is basically $\frac{k_F^{d-1}}{v_F}$. Okay, it's proportional to this, with some factor which is related to the $d$-dimensional sphere, whatever. And then there is this factor: $1 - \frac{i\omega}{v_F q} \ln\left(\frac{\omega - i v_F q}{\omega + i v_F q}\right)$.
+
+[00:09:50]
+[Lecturer]: And then we argued that, okay, you know, we can, with the exact same price, we can actually sum up all diagrams. So these diagrams might be difficult, but we can easily sum up, you know, this plus that. Okay, and this is known as the Random Phase Approximation. And from other techniques in field theory which we might learn in the future, you can even see that summing up only these diagrams is equivalent to assuming that the bosonic field remains quadratic or harmonic. Okay?
+
+[00:10:35]
+[Lecturer]: So what we get is—I call it $D_{\text{RPA}}$—is basically $\frac{1}{D_0^{-1} - \lambda^2 \Pi}$. So $\Pi$ can be viewed as a self-energy correction to the bosonic propagator. And then we saw from $\Pi$, we saw two interesting things. One of them was a mass renormalization, so we saw that this mass here is shifted. And the second thing is that we saw that this thing leads to dissipation.
+
+[00:11:20]
+[Lecturer]: So we did analytic continuation of this $\omega$, and we saw that it naturally leads to a situation where we basically have something like this, where here you have dissipation, okay, only in this region, where this is $v_F q$, this is $q$, and this is $\omega$. And what this represents—this is what we called the particle-hole continuum, okay? Particle-hole continuum.
+
+[00:12:05]
+[Lecturer]: And what it represents is the region where kinematic constraints allow for a boson with the corresponding $\omega$ and $q$ to scatter on the Fermi surface—okay, from a Fermi surface, let's put it that way. And therefore it is dissipated, or basically what happens is that the boson propagates, and as it propagates it kind of generates these particle-hole excitations and loses its energy and dephases. Okay, so this is what we can get from this approach in field theory.
+
+[00:12:55]
+[Lecturer]: And now what I want to do is the complementary picture, which is compute the fermion self-energy. Okay? Any questions about that?
+
+[Student]: You said boson like scattered. What did you say about the boson and the Fermi surface?
+
+[Lecturer]: So what these processes describe is basically a boson which is propagating and then spontaneously generating a particle-hole excitation, this is this. Okay? So basically the ground state of the system is where all the fermionic states are like that, and then we're looking at the propagator, the correlation function.
+
+[00:13:45]
+[Lecturer]: You know, the correlation function, as we will show maybe this lecture, maybe the next, is actually related to a correlator. Well, we already know it: it's basically a correlation of a small perturbation of the bosonic field at two different locations or something like that, controlled by this thing. So naively, you know, if the Fermi surface and the boson are decoupled, then it's only controlled by this $D_0$ guy. Okay, that controls the correlations of the boson.
+
+[00:14:35]
+[Lecturer]: But once you have this coupling, then it leads to the fact that it can basically suddenly, you know, create a hole and a particle on top of this Fermi sea, okay, which is this process here. And then they kind of propagate and then re-annihilate and emit back the boson. And so instead of just propagating freely, it does these processes, and for this reason these are called polarizations, because in the language of photons, for example, the way we interpret these processes is that the photon is propagating and it polarizes the electronic medium, which is this, and then it reabsorbs it and continues to propagate.
+
+[00:15:25]
+[Lecturer]: And what happens is that what we find eventually is that this $\Pi$ has a dissipative term in it. So it means that, you know, if I think about this—like I'm writing this propagator as a propagator of some wave equation or something—I find that actually it's described, in this regime here, it's described like a damped oscillator, which has a lifetime. And the way we interpret this lifetime is that every time you generate these quasiparticles and then they re-emit, you know, you lose some information, so the boson is not exactly, you know, coming back at the same momenta, it may decay into different—
+
+[00:16:15]
+[Student]: Because there is momentum conservation, right?
+
+[Lecturer]: Yeah, there is momentum conservation, okay, but that's because we're focusing only on the part that does conserve, like we're demanding this conservation. But no one promises us that some of the—
+
+[Student]: Like the direction...
+
+[Lecturer]: No, no, that some of the boson was emitted into some other excitations. Like an important issue is that we're not following all possible diagrams, all possible processes. Right? For example, if I really want to think about all possible processes, then, you know, this can also happen, right? You know, and then something like this, and, you know, I don't know, something like this—you know, it never ends, you know, it's like—and these are the kind of processes that might happen, for example, in a collider. But we're not focusing on this. We're actually only looking at this.
+
+[00:17:05]
+[Lecturer]: And by focusing or projecting only to these diagrams, we're kind of losing information. It's actually completely equivalent to Fermi's Golden Rule, up to this approximation. This is like a Fermi's Golden Rule. So it's telling us—if you take the imaginary part, it's like Fermi's Golden Rule—so it's telling us, due to these allowed transitions, what is the rate at which this decays into all sorts of other excitations which we didn't take into account. That's how we interpret this. Okay? Good.
+
+[00:17:58]
+[Lecturer]: So now I want to do the equivalent picture, which is the electron self-energy. Okay? So as before, we can write the fermionic propagator, right, as $\frac{1}{Z}$, the integral $\int \mathcal{D}\phi \, \mathcal{D}\bar{\psi} \, \mathcal{D}\psi$ of $\psi(k) \bar{\psi}(k)$,
+
+[00:18:42]
+[Lecturer]: and then we have a sum over $m = 0$ to $\infty$, $\frac{(-1)^m}{m!}$, then we have this $S_{\phi\psi}$, which is this coupling here, to the power of $m$, times $e^{-S_\psi - S_\phi}$. Okay?
+
+[00:19:23]
+[Lecturer]: And these, like this thing, it will also lead to all sorts of diagrams, like this diagram, like this diagram, okay, and so on and so forth.
+
+[00:20:05]
+[Lecturer]: So let's focus on this type of diagram, and actually also this kind of diagram. So we can actually take into account both kinds of diagrams: instead of plugging in $D_0$, plug in the renormalized $D$. And that means that instead of every $D$ that we put, we put the entire series of all possible polarizations. Okay? Is that clear?
+
+[00:20:42]
+[Student]: What's the meaning of this? Is it like making it more exact, I mean—
+
+[Lecturer]: Yeah, so the point is that we try to—the name of the game here is to try and use perturbation theory to see what kind of effects we should expect. Okay? Eventually, what I'm going to argue—it turns out, for example, that this diagram that we're going to compute here, it will give us something very deep about Fermi liquids. But if you use it in Dirac theory in vacuum, it gives you, for example, the Lamb shift that is observed in the hydrogen atom.
+
+[00:21:35]
+[Lecturer]: So the beauty of this approach is that we're not doing anything exactly; we're just computing correlations in a perturbative manner, but sometimes it allows us access to properties which we see in experiment capture the physics. So this RPA approximation, for example, we saw that it can be used to understand this Landau damping process, which is observed in experiment. You can also get the plasmon frequencies from this, you can get Thomas-Fermi screening from this—there are many different things you can do with it. And now with this thing, also, as I've just mentioned, you can use it to get a bunch of physical phenomena that you can observe in experiment.
+
+[00:22:30]
+[Lecturer]: And then the name of the game is to control the calculation, to ask yourself, for example, why are these diagrams more important than other diagrams? Okay? So one way to do that is just to make $\lambda$ very small. So if $\lambda$ is very small, you see that the diagrams that I'm focusing on—this one and this one—are the first ones to appear. Even if you look at the full expansion, this is the lowest order. So that's one approach, is to look at the lowest order. And then, you know, summing up the entire series or not is basically just equivalent, because you're assuming that $\lambda$ is very small and that everything is controlled.
+
+[00:23:18]
+[Lecturer]: But there are other techniques to make these diagrams more important. So sometimes you get that specifically these diagrams have a stronger effect due to other reasons. One of them, a famous approach, is called large $N$. Large-$N$ approach means that you can imagine, for example, that you enhance—instead of having just one fermion species, imagine that you sum over this $N$ such that you have $N$ fermions like this, and then here you have a coupling like this.
+
+[00:24:00]
+[Lecturer]: So this $\phi$ couples to all of these fermions. Then it turns out that, for example, if I'm looking at second-order diagrams, then I can compare this diagram to this diagram, right? They're the same order.
+
+[Student]: Mhm.
+
+[Lecturer]: It turns out that in this limit, this one is much, much larger by a factor of $N$. Okay, so that's another way to prefer a specific subset of diagrams.
+
+[00:24:45]
+[Lecturer]: And then there is another issue, which is related to kind of dephasing. So in these processes, you see, there is no interference in the bubble. Here, this requires—this is like a boson which emits these electrons, they just propagate and then are reabsorbed. Here, you need something more sophisticated to happen. Like one boson needs to emit two electrons, which then emit another boson, and then, you know, re-collide to create... So these kind of processes sometimes, you know, there are all sorts of effects like when the boson is much, much slower than the electron, meaning that its frequency is much smaller than the Fermi energy, it turns out that these diagrams become very, very small. And there are other ways, so, to control these kind of calculations.
+
+[00:25:40]
+[Lecturer]: And then there is what people do often is they sometimes don't have justification to use these diagrams, they just do. And, you know, see what results they give and try to compare them to experiment. You know, we kind of do what we can. But yeah, it's... okay. And yeah, that was kind of—if you were at the colloquium by Avi Klein, he gave a colloquium like three weeks ago, I guess, that was the message, basically. The message is: why does the subset of diagrams exactly that I'm writing down now, why do they work so well for strongly correlated materials where they shouldn't, because $\lambda$ is very strong? And we have some speculations on why that's so.
+
+[00:26:35]
+[Lecturer]: Okay, so now, let's focus indeed on this diagram. This is called the fermionic self-energy. So this is $\frac{1}{Z}$, you know, integral over $D\psi$ and $\phi$, $\psi_k \bar{\psi}_k$... oh, sorry. $\frac{\lambda^2}{2}$. And then we have—so let's give these guys some momentum, let's say the external ones are $k$, that's what we're looking for. Okay? And then we can have some internal $p$, or let's call this $k+q$, and then this would be $q$... maybe $k-q$. Doesn't matter, it's actually the same.
+
+[00:27:30]
+[Lecturer]: So then we have $\phi(q)\phi(-q) \bar{\psi}_{k-q}\psi_{k-q} \bar{\psi}_k$... sorry, yeah, yeah, sorry, $\bar{\psi}_{k+q} \psi_k$... oh, sorry, this is $k$ and this is $k-q$, $\psi_{k-q}$. So here I've already imposed momentum conservation, but we could have just written it with delta functions and they would lead to this exact result.
+
+[00:28:25]
+[Lecturer]: So the point is that this describes a process where you destroy the particle at $k$, create a particle at $k-q$, and this is the opposite one. And now the contractions that we're going to make is of course this gets contracted with that, and then these guys go outwards. So this guy goes here, and this guy, sorry, goes here. Ah, no, here. Okay?
+
+[00:29:10]
+[Lecturer]: And now we can try and track the minus signs. So this gives me one minus sign, and then flipping them is another minus sign, so I got two minus signs. Now I need to flip this, I get one minus sign. Okay? Then I go through this pair, it gives me overall nothing, and then I flip... oh. Let's do this properly. So I should get $\psi \bar{\psi}_{k, k}$, and then I have $\bar{\psi}_{k-q} \psi_k \bar{\psi}_k \psi_{k-q}$. So... oh yeah, yeah, yeah, okay, okay, okay, I see it. So this one I can take over here. Okay? And then I need to switch between them, so that gives me two minus signs.
+
+[00:30:05]
+[Lecturer]: So that's the first step. So I go to $\psi_k \psi_k \bar{\psi}_k \bar{\psi}_{k-q} \bar{\psi}_k$... sorry, what did I do here? Okay. Then I have $\psi_{k-q}$. Okay? So this guy and this guy have contracted. Okay? And here I have no minus signs because I got two minus signs. Now I'm going to take this through this guy, so that's one minus sign, and then through the other one, so it gives me a second minus sign. So then I go to, I basically get—oh, sorry, just, no, no, sorry. I take it through this guy, that gives me a minus sign, no other minus signs.
+
+[00:31:00]
+[Lecturer]: So I get $-\psi_k \bar{\psi}_k \psi_k \bar{\psi}_k$. Okay? And then I'm left with $\bar{\psi}_{k-q} \psi_{k-q}$. Okay? So now I get an additional minus sign when I flip between these two and contract. So overall there is no minus sign. As I promised you, because there is no fermion loop, there is no minus sign. Okay? Good.
+
+[00:31:50]
+[Lecturer]: So now we can write this down. This becomes equal to... so I'm going to omit—so these guys just give me $G_0(k)$ and this gives $G_0(k)$, so it gives this $G_0(k)^2$, I'm going to omit that. And then I have—oh, and the $2$ here! The $2$ also cancels with the two ways I can contract the vertex, right? So that's—we said that the factorial always cancels out. This is a general thing for, you know, Yukawa and QED: there are no symmetry factors. All diagrams come with a factor $1$.
+
+[00:32:45]
+[Lecturer]: And then we have an integral, let's say $\int \frac{d^{d+1}q}{(2\pi)^{d+1}}$, and then we have $D(q) G_0(k-q)$. So this is basically the object we want to calculate. Oh, and this is proportional to $\lambda^2$. $\lambda^2$. Okay, and therefore this prompts us to define this function $\Sigma(i\omega, q)$ as basically this integral $\int_{-\infty}^\infty \frac{d\Omega}{2\pi} \int \frac{d^d q}{(2\pi)^3}$...
+
+[00:33:30]
+[Lecturer]: ...and then we have here, in principle we have $D_0^{-1} - \lambda^2 \Pi(i\Omega, q)$ times $\frac{1}{i(\omega - \Omega) \pm v_F(|k - q| - k_F)}$. Okay, that's for a Fermi surface. If you have Dirac fermions, then this will be a Dirac whatever, you know. There would be some trace, but I'm not getting into that.
+
+[00:34:15]
+[Student]: Why does the contraction of $\phi_q \phi_{-q}$ give the propagator $D$ and not $D_0$, since this belongs to the free...?
+
+[Lecturer]: Why did I take it to be $D$ instead of $D_0$?
+
+[Student]: Yes, in the integral you wrote...
+
+[Lecturer]: That's just a decision. So I don't have to—I could put this $D_0$. Okay. So that's exactly the difference. What you're asking me is, we could calculate—sorry, we could calculate this diagram. Okay? But since we already have $\Pi$, we might as well add to this diagram this diagram, and this diagram, and so on. Okay? It's just...
+
+[00:35:05]
+[Student]: Oto kesef.
+
+[Lecturer]: Actually, it's not just oto kesef. What I'm going to argue now is that, okay, you can calculate with this $D_0$. And we might do that. But it turns out that the singular part—like, the most interesting effect—comes from this $\Pi$. Okay?
+
+[00:35:55]
+[Lecturer]: So what I actually want to argue is that $\frac{1}{D_0^{-1} - \lambda^2 \Pi}$, okay, this is like, you know, it's like $\Omega^2 + c q^2 + m^2 - \lambda^2 \Pi$. Okay? And when this... so, okay, what happens is that at very high frequency, okay, and momenta, the boson is essentially free from the fermion. At low frequency, it's actually dominated by these terms. And I want to focus specifically on the limit where $\lambda$ is weak and $m$ is the most dominant effect.
+
+[00:36:50]
+[Lecturer]: This will be equivalent, by the way—we haven't talked about this, but one way to view... you know, if we look at this—where's the original theory? I wiped it out. But, you know, if you look at this theory, this Yukawa theory... This theory, in fact, means that if I look naively at this theory, it looks like the fermions are non-interacting, right? Because they're free. And the bosons are non-interacting, but it's only that the fermions are interacting with the bosons.
+
+[00:37:40]
+[Lecturer]: But if you think about it for a moment, that means that actually the electrons are interacting with the electrons through the bosons, right? So it's kind of like, I don't know... we don't like to talk to Hamas, okay? But somehow we're interacting with them, right? We're doing it through, I don't know, from Egypt or Qatar or... I don't know. So, the same thing here. And the kind of diagrams you can imagine that if you want to calculate—if you want to estimate, for example, what is the interaction between the fermions—you can look at correlators. Okay, you can look at amplitudes.
+
+[00:38:30]
+[Lecturer]: And specifically, we can use Feynman diagrams to calculate this amplitude. So this amplitude gives us—and maybe in the homework I'll give you in QED to show that for QED this diagram, in the static limit where you take $\Omega$ to zero, you obtain the Coulomb interaction. So the Coulomb interaction is in fact what happens when we think about two electrons exchanging a photon between them.
+
+[00:39:15]
+[Lecturer]: Now why am I saying this? Because it means that the limit where this $m$ is dominant is kind of like an interaction that is a contact interaction—constant—because these terms, they give spatial and temporal correlations. But if we neglect them, it's like we have no spatial and temporal correlations. Okay, everything is a delta function in time and in space, and then this $\Pi$ is what would renormalize the interaction due to renormalization effects through, you know, this kind of process. So I'm saying this—you'll understand in a moment why I'm saying that.
+
+[00:40:05]
+[Lecturer]: But anyway, what I wanted to argue is that when $\Pi \lambda^2$ is much greater than $\Omega^2$ and $c q^2$, and this is much smaller than $m^2$, okay? So in this limit, we can expand...
+
+[00:40:55]
+[Lecturer]: By the way, I forgot to mention that this $m$ is actually renormalized. So I don't know if you remember, in the last lecture we called it $\tilde{m}$ because this diagram shifts $m$, but just to be consistent, then we can say that this thing is equal to $\tilde{m}^2 \left(1 + \frac{\lambda^2 \Pi(i\Omega, q)}{\tilde{m}^2}\right)$.
+
+[00:41:35]
+[Lecturer]: Yes? What? You wanted to say something?
+
+[Student]: Yes, but isn't it like renormalizing it—isn't it like absorbing...
+
+[Lecturer]: Double counting? No, what... it's absorbing like the $\Pi$?
+
+[Lecturer]: You're asking about this $\tilde{m}$, you know, shifting it from $m$ to $\tilde{m}$? So I'll just remind you, by the way, that $\tilde{m}$, the renormalized mass, is $m - \lambda^2 N(0)$, I think, something like that. Okay? And that means I am taking into account the constant. Okay? So this $\Pi$, if you like, you can call this $\delta \Pi$, if you like. It's only the part that is non-trivial in $\Pi$. Okay?
+
+[00:42:35]
+[Lecturer]: And then you can show, okay, that if you plug this guy in, okay, then the self-energy is zero. Okay? So this term doesn't contribute to self-energy. So we only take this part. Okay? Now, if you put in these correlations, you will get some self-energy, but it's less interesting than what this $\Pi$ has to say, because this $\Pi$ has to say something more—a stronger effect.
+
+[00:43:25]
+[Lecturer]: So we end up with this... Oh, by the way, why didn't you stop me? This is bullshit.
+
+[Student]: $\omega$ and $k$.
+
+[Lecturer]: This is like $i\omega$ and $k$. Yeah, these are fermionic. Okay? $i\omega$ and $k$. Good. So this thing is equal to $\lambda^2$, a closed integral over the surface of the sphere, an integral from $0$ to $\infty$, $\int_0^\infty \frac{dq \, q^2}{(2\pi)^d}$, an integral $\int_{-\infty}^\infty \frac{d\Omega}{2\pi}$, and then, okay.
+
+[00:44:25]
+[Student]: Is it $q^{d-1}$?
+
+[Lecturer]: $q^{d-1}$. Oh, sorry, $d-1$. Okay. And then... okay. So now I want to plug in this part of the diagram, this. So I want to argue that when $\Omega$ is much smaller than $v_F q$, what we get is $\frac{|\Omega|}{v_F q}$, okay, times density of states. So that's what we're going to put here. We're going to put here $N(0) \frac{|\Omega|}{v_F q}$, and then we're left with $\frac{1}{i(\omega - \Omega) - v_F(|k - q| - k_F)}$. Okay?
+
+[00:45:25]
+[Student]: Shouldn't there be like $1$ or something like that?
+
+[Lecturer]: $1$? There is $1 + \lambda^2$ on the left...
+
+[Student]: $1 + \lambda^2$... in the, like...
+
+[Lecturer]: Ah, this!
+
+[Student]: Yeah.
+
+[Lecturer]: No, no, so as I mentioned, if you plug this part in the self-energy, it gives you zero. Okay. You'll see in a moment why, actually. Okay? Okay, we'll see in a moment.
+
+[00:46:15]
+[Lecturer]: Okay, so now we can perform—so this guy gives a non-trivial contribution here. So first thing we write is that $|k - q| - k_F$ is... so there are two terms here, there is the $k^2$... okay, so maybe I'll write it. So this is like $\sqrt{k^2 + q^2 - 2 k q \cos\theta} - k_F$.
+
+[00:47:00]
+[Lecturer]: Now we're assuming that all $k$'s are on $k_F$, so we assume that $q$ is much, much smaller than $k_F$. Why does this make sense? First of all, we don't have to make this assumption, but the interesting physics comes from that limit. Okay? So I'm—you know, you can look at the self-energy anywhere you like and it will give you reasonable results, but I'm focusing on this specific regime, and in many cases it's very relevant. But this is what gives the singular contribution.
+
+[00:47:45]
+[Lecturer]: Okay? Now we can expand—so I can neglect this, I can take this $k$ out here, and then what I get is something like $k_F\left(1 - \frac{q}{k_F}\cos\theta\right) - k_F$, right? So this whole thing just becomes $-q\cos\theta$.
+
+[00:48:20]
+[Lecturer]: So that's the first thing I want to mention.
+[Student]: Like, you're calculating $\Sigma$ on $k$, like near $k_F$ or something? Because you said $k$ is like...
+[Lecturer]: Yes, yes, yes, yes. I am looking at $\Sigma$ for particles very close to the Fermi surface. Okay? Actually, there is, you know, when we go far away—okay, we will see actually what happens. Okay, but yes, definitely.
+
+[00:49:00]
+[Student]: Also, I think there is like $\tilde{m}^4$ missing.
+[Lecturer]: Ah, right, right, right. $\frac{1}{\tilde{m}^4}$. Yeah, so... yeah. Okay?
+[Student]: Mm-hmm.
+
+[00:49:45]
+[Lecturer]: So now, the second thing I want to argue is that this closed integral $dS_q$ over $\frac{1}{i\omega - \Omega + v_F q \cos\theta}$—this thing gives us... well, this gives us some factor related to the dimensionality of this sphere, times $\frac{1}{v_F q} \log\left(\frac{i\omega + v_F q}{i\omega - v_F q}\right)$. Okay? Now I want to remind you that we're looking at the limit... where did I write this? So we're looking at the limit where the $\omega$'s are very small.
+
+[00:50:45]
+[Student]: Wait, is that small $\omega - \Omega$? Like the result of the integral... I mean, you have on the left side of the integral that is $\omega - \Omega$, and the right side...
+[Lecturer]: Ah, oh, sorry, sorry. You're right. No, no, okay, let me write this: $i\omega + v_F q \cos\theta$, then this guy gives...
+[Student]: Okay. What is...
+[Lecturer]: I want to establish what this integral gives for a general $\omega$, and then I'll substitute this $\omega - \Omega$.
+[Student]: Okay.
+[Lecturer]: Okay? What's...
+[Student]: No, go ahead.
+
+[00:51:40]
+[Lecturer]: So the point is that what I want to argue is that when $v_F q$ is much larger than $\omega$, and I want to focus on the very low-$\omega$ limit, this thing just becomes a sign. So this thing becomes, when $v_F q \gg \omega$, this becomes $-\frac{i\pi}{v_F q}\operatorname{sign}(\omega)$. Okay, and actually, I'm going to prove this in a moment for a different diagram that we'll calculate. So if you don't understand why, then just wait. Okay? But here we don't have $\operatorname{sign}(\omega)$, we have $\operatorname{sign}(\omega - \Omega)$.
+
+[00:52:40]
+[Lecturer]: So we have that the self-energy is $-\frac{i\pi \lambda^2}{\tilde{m}^4 v_F^2} \int \frac{dq}{2\pi}$ to the $d$... Okay, let's...
+
+[00:53:30]
+[Lecturer]: Let's assume for a moment that we're looking at 3D, $d = 3$. Because now that dimensionality is important, I can't continue without making some assumption about the dimensionality. Then this is from $0$ to $\infty$, this is from $-\infty$ to $\infty$.
+
+[00:54:10]
+[Student]: I don't know if it's important, but if it's 3D, aren't you missing like a $2\pi$ from the [unclear]?
+[Lecturer]: $2\pi$, yeah, exactly. That's the $2\pi$ that gives us $2\pi$ there.
+
+[00:55:05]
+[Student]: What are we looking for?
+[Lecturer]: No, no, everything is fine. So now what I have here is sign... so I have density of states, I have $|\Omega|$, and I have $\operatorname{sign}(\omega - \Omega)$. Okay? So the first thing I want to argue is that this $q$ here has some sort of cutoff. I'm going to assume that it gets cut off somewhere. So this thing gives us... ah, by the way, so I have here $q^2$, and this goes with the $q$, so this gives us $\frac{\Lambda^2}{2}$, which is some cutoff. This integral, I'm not interested in it.
+
+[00:56:00]
+[Lecturer]: And then this diagram—sorry, this integral—this integral I want to argue is that if I draw $\operatorname{sign}(\omega - \Omega)$ as a function of say $\Omega$, then when $\Omega$ is negative it's positive, but it changes at $\omega$ instead of... so it's basically like this, and here it's like this. Okay?
+
+[00:56:55]
+[Lecturer]: Now I'm going to assume that also this guy has some cutoff, say here and here, cuts off the integral. And then you can see that this integral basically—if I look at this regime up to say $-\omega$, then everything on this side of the diagram cancels with everything on this side of the diagram, because this is an even function. So I'm only left with an integral from $-\omega$ to $\omega$ over $|\Omega|$. Okay? And then this integral—the integral is $2 \int_0^\omega \Omega \, d\Omega$, which gives us just $\frac{\omega^2}{2}$.
+
+[00:57:45]
+[Lecturer]: But we have to be careful, because what happens when $\omega$ becomes negative? When $\omega$ becomes negative, then the picture—so this is for $\omega$ positive. Okay? But if we have a negative $\omega$, let's see what happens when we have a negative $\omega$. So here we have $\operatorname{sign}(\omega - \Omega)$, and $\omega < 0$, and this is $\Omega$. Then we have here the point $-\omega$. Here we have $-\Lambda$, here we have $\Lambda$, and then it basically switches here.
+
+[00:58:40]
+[Lecturer]: So then that means that—and here we have $\omega$—sorry, this is $-\omega$ and this is $\omega$. Yes? And then this part of the diagram cancels with that part of the diagram, and we get a negative contribution. So what I want to argue is that this comes with a $\operatorname{sign}(\omega)$... oh, $\omega$. Okay?
+
+[00:59:10]
+[Lecturer]: So if I sum everything up, what I get is that the electron self-energy $\Sigma(i\omega)$ becomes $-\frac{i\pi \lambda^2}{4 \tilde{m}^4 v_F^2} \Lambda^2 \omega^2 \operatorname{sign}(\omega)$. Okay?
+
+[00:59:55]
+[Lecturer]: And, okay, and this expression—okay, and the first thing I want to mention is that, you know, if we've calculated this plus say that, we can then, as Oz said, with the same money, we can, you know, sum up all these things, and we basically get that $G$ is equal to $\frac{1}{G_0^{-1} - \Sigma}$ that we have here. So this $\Sigma$ again becomes like a damping term. Okay?
+
+[01:00:40]
+[Lecturer]: But the crucial thing, which turns out to be extremely important, is that this damping—so I can write this thing, this thing goes like $\frac{1}{i\omega - v_F(k - k_F) - i\gamma(\omega)}$. And this $\gamma(\omega)$—I might give you an exercise also to think about that—this $\gamma(\omega)$ is much, much smaller than this $\omega$ in the limit of $\omega \to 0$. You see that? Because this goes to zero like $\omega^2$, and this goes to zero linear.
+[Student]: Yes. Mm-hmm.
+
+[01:01:25]
+[Lecturer]: This, my friends, is the condition for the stability of a Fermi liquid. Okay? The reason Fermi liquids are stable to a short-ranged interaction—meaning an interaction that is mediated by a massive boson—is exactly this argument I gave you here. And I'll also give you in the exercise to look at the example when you tune this mass to zero. It modifies the behavior of the equation, and then what you get is—you will see that then the self-energy, this $\gamma(\omega)$, it doesn't go like $\omega^2$, but it goes like $\omega$ to some power which is smaller than $1$.
+
+[01:02:15]
+[Lecturer]: And I'll also let you calculate then the fermion distribution function, because you know that from the Green's function we can calculate the distribution function by taking the imaginary part and integrating. So basically, yeah, what you'll find is that the Fermi surface exists only when the power of this damping term is greater than $1$. And it's the same argument that Landau originally did from Fermi's golden rule, just formulated in this kind of field-theoretic approach. And I might even add, you know, the original Fermi's golden rule argument to the exercise. Okay, so this is like a very important result in Fermi liquids.
+
+[01:03:05]
+[Lecturer]: And then finally, the last thing I want to say is that we talked about the Lamb shift, then it turns out that the Lamb shift comes from exactly the same diagram. Of course, the physics is completely different because we're looking at different energy scales, we're looking at Dirac fermions instead of, you know, fermions around the Fermi surface and so on and so forth, but it has the same origin. Basically, the fermionic Green's function is modified, and this changes the energies of the fermionic bound states around the potential. Maybe we'll also add that, but for that we need QED and we need Dirac fermions, which is much more complicated.
+
+[01:03:50]
+[Student]: Yes. I'm not sure I understood why because $\lambda$—sorry, $\gamma$ is smaller than $\omega$—happens what you said.
+[Lecturer]: First of all, you can, you know, in the exercise I'll let you do that. Like, you can calculate the distribution function, and you'll find that as long as the power of this—like, this frequency dependence goes to zero faster than this term here, then the distribution function that you get will have a jump, a finite jump at $k_F$. And that's the property that we call a Fermi surface. Okay?
+
+[01:04:35]
+[Lecturer]: But from an intuitive argument, it would be that imagine that I create a wave. Okay? These are like the propagators of matter waves—like we're talking about fermions. Okay, and $\omega$ is the frequency, and $k$ is their momentum. So imagine that I'm very close to the Fermi surface, and I generate a very small energy excitation. Then you see that depending on the energy of the excitation, you get a certain damping. What this expression is telling you is that as you lower the frequency, the lifetime—the lifetime that is relative to the... because what does this $\omega$ represent? It represents the time evolution, the frequency if you like, of this wave with respect to the Fermi energy. So the pole—you know, the pole of the Green's function happens on the Fermi surface when this is zero and this is zero. So energy is kind of measured with respect to the Fermi surface.
+
+[01:05:35]
+[Lecturer]: So as I come closer and closer to the Fermi surface, then my lifetime kind of starts to diverge with respect to the oscillation frequency. Because think about it: you could say, "Okay, $\omega$ goes to zero always—sorry, $\gamma$ always goes to zero unless you have like disorder or something." But it's important how fast it goes to zero, because it's not enough that $\gamma$ goes to zero in the $\omega \to 0$ limit, because remember that the oscillation time of this wave also goes to zero as you take $\omega \to 0$. So the real question about damping is like: how many oscillations can I make before it decays? Right?
+
+[01:06:30]
+[Lecturer]: So that's the important question. And once—you see, once this term becomes larger than that, then these waves become overdamped. And in the other regime, I can do many, many oscillations before I decay. What I'm telling you here is that if you take an arbitrarily low frequency, you will get an arbitrarily long number of oscillations—an arbitrarily large number of oscillations—before you decay. So it means that these quasiparticles are becoming sharper and sharper excitations as you come closer to the Fermi surface. And this is a very nontrivial statement, because it means that if I take a Fermi liquid—if I take a Fermi surface—and I add to it interactions as a perturbation, they do not destabilize it. Okay? It can stay, again, arbitrarily close.
+
+[01:07:25]
+[Lecturer]: And this argument is important because naively there is no reason why this free-fermion description, which we use, you know, in statistical mechanics, or, you know, Drude uses—or I don't know, Drude-Sommerfeld or whatever—use to describe metals, why it should work in a real system where the electrons are strongly interacting.
+
+[01:08:00]
+[Lecturer]: Now, by the way, I didn't mention this, but the physics here, which is not really easy to see from the diagram—but I will give you in the exercise a way to see it—it has to do with the kinematics here. Because you have a Fermi surface, then you're extremely limited into like the kinematic constraints on where you can scatter on the Fermi surface. Oh, shoot. Is what limits this... sorry... is what limits this frequency dependence. So as you go to lower and lower energy, there's less and less phase space for these excitations to scatter.
+
+[01:08:50]
+[Lecturer]: Okay, I think this is a good time to go on a break. Just so you won't say I didn't show it to you, let me write the Feynman rules for QED, and maybe we'll play around a little bit [with] the exercise, the home assignment. So we have $\int d^4x \, \bar{\psi}(i\not{D} - m)\psi$.
+
+[01:09:45]
+[Lecturer]: And then we have $S_A$... $S_A$ is $d^4x$, then we have $A_\alpha$... $\partial_\alpha$... wait a second, what's going on? Something here is messed up. So I think this should be something like... okay, let's... it's probably $\partial_\alpha \partial_\beta A_\beta$ or something like this.
+
+[01:10:45]
+[Lecturer]: So here, like, you know, $x$, $x_\alpha$ is $g_{\alpha\beta} x^\beta$, right? Something like this. And then we have...
+
+[01:11:30]
+[Lecturer]: Okay, and then we have $S_{A\psi}$, the coupling, is $e \, d^4x \, \bar{\psi} \gamma^\mu \psi A_\mu$. Okay? So we're coupling—I don't know if you remember, it was a while back in the course, but when we did the Dirac theory, then this we discussed that this is a current operator. So the current operator couples to the gauge field. Okay?
+
+[01:12:20]
+[Lecturer]: And that gives us the following... So we have $D_{\mu\nu}$ of say $q$, which is typically drawn like this, $\mu$, $\nu$, okay, and $q$, is equal to $\frac{i g_{\mu\nu}}{q^2}$—let me just write $q^2$. So this is gapless. And then $G(k)$ is equal to this, and then this is $\frac{i}{\not{k} - m}$. Okay? So $\not{k}$, to remind you, is—this is a matrix, okay? And this is like $\gamma^\mu k_\mu$. So it's a matrix. It's a $4 \times 4$ matrix of Dirac fermions.
+
+[01:13:15]
+[Lecturer]: And then we have the vertex. The vertex is something like: we have a $\mu$ coming in, and then we have here $\gamma^\mu$, and we have $k$ and $k+q$, and this thing is $-i e \gamma^\mu$. That's what we get. Okay? So this is—I just wanted to write this, as we say [Hebrew: *latzet yedei chova*, to cover the basics], because we might play around a little bit with this, okay, in the exercise.
+
+[01:13:55]
+[Lecturer]: So it's a little bit more—so there are two things that I need to mention. First of all, I wrote this in real—with real time, in real time. What makes this a little bit more complicated is the fact that these are Dirac fermions, so there is a matrix structure here, which we didn't have in the Yukawa theory; I ignored that. And the other thing is that these are vectors. So we have two complications: vectors and matrix structure for the fermions. Okay? So we'll play around in the exercise.
+
+[01:14:30]
+[Lecturer]: Now the last thing I want to cover is—
+
+[Student]: Yes? It seems like $S_A$ usually has another term.
+
+[Lecturer]: Yes. In fact, the tensor... Yeah, this $g_{\alpha\beta}$ should appear there somehow, but it appears incorrectly in my notes, so I... So what is the correct form?
+
+[Student]: So there is this...
+
+[Lecturer]: You mean the projector on the transverse component?
+
+[Student]: I'm not really sure, but it's like...
+
+[01:15:15]
+[Lecturer]: One thing I could write is this. I could write $A_\alpha$... Okay, let me try and guess. Let me try and guess. Something like $\delta_{\alpha\beta} - g_{\alpha\beta} \partial_\alpha$...
+
+[01:16:00]
+[Lecturer]: No, that doesn't... That's a mistake.
+
+[Student]: Should be—it's supposed to be the electromagnetic tensor, right? $F$...
+
+[Lecturer]: Yeah, yeah, okay, we know, okay. We know that this is like $F_{\mu\nu}$... Yeah, right. We can just write it like this.
+
+[Student]: Yes, just plug in the definition.
+
+[Lecturer]: Yeah, we can write something like $\frac{1}{16} F_{\mu\nu} F^{\mu\nu}$, where $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$. Yeah, that's also...
+
+[Student]: Okay.
+
+[01:16:50]
+[Lecturer]: Yes. That's fine. But you can—but I wanted to write it in terms of $A$, because then you can see the propagator easily. So what...
+
+[Student]: Yeah, so it's like $\partial^2 g$ minus...
+
+[Lecturer]: It's what? It's what?
+
+[Student]: $\partial^2 g$.
+
+[Lecturer]: $\partial^2 g_{\mu\nu}$. Ah, you're saying it's like this: it's something like $A_\mu$... Ah, that's what appears in my note: $g_{\mu\nu} A^\nu$, like this.
+
+[01:17:30]
+[Student]: Yeah, but also minus the term that you wanted to put.
+
+[Lecturer]: Minus... what was the—
+
+[Student]: Minus $\partial_\mu \partial_\nu$ of $A$.
+
+[Lecturer]: Minus?
+
+[Student]: Yes, $\partial_\mu \partial_\nu$.
+
+[Lecturer]: Ah, $\partial_\mu \partial_\nu$, then $A^\nu$.
+
+[Student]: Yeah, exactly.
+
+[Lecturer]: Okay, okay, good, good. Yes, yes. So what this guy is, is actually a projector. Okay, so then probably here we have a different propagator, right?
+
+[Student]: What do you mean by $\partial^2$ without an index?
+
+[Lecturer]: One moment. I get $g_{\mu\nu} - \hat{q}_\mu \hat{q}_\nu$. What?
+
+[01:18:20]
+[Student]: So there is something about Landau gauge, Feynman gauge... Then you choose it so it is like what you had.
+
+[Lecturer]: This?
+
+[Student]: Yes, it's something...
+
+[Lecturer]: That's the Landau gauge.
+
+[Student]: Is Feynman, I think.
+
+[Lecturer]: Ah, Feynman?
+
+[Student]: Yeah, it's Feynman.
+
+[Lecturer]: Good. Which is what? Remind me?
+
+[Student]: Like $\zeta = 1$, like... What do you mean "what"?
+
+[Lecturer]: No, but it's like—it's basically like saying that the longitudinal part is zero.
+
+[Student]: Oh, okay.
+
+[Lecturer]: Right? It's like—it's basically saying this.
+
+[01:19:05]
+[Student]: This is Lorenz gauge, not Feynman.
+
+[Lecturer]: This is Lorenz gauge? Lorenz gauge.
+
+[Student]: Because it's Lorentz invariant. Maybe it's the same, look...
+
+[Lecturer]: No, Lorentz invariance is like... this term here, you see, this term makes it...
+
+[Student]: Because of the d'Alembertian...
+
+[Lecturer]: Sorry, this is not Lorentz invariance; this has to do with gauge invariance. You're saying that this is Lorentz invariant. Yes, it's Lorentz invariant because it's a scalar.
+
+[Student]: Yes. It's a scalar.
+
+[Lecturer]: That's true.
+
+[Student]: And it's called...
+
+[Lecturer]: But you see, if this is true, if this is true, then these terms, they fall out.
+
+[Student]: Yes.
+
+[Lecturer]: And then you have only that term.
+
+[Student]: Yes.
+
+[01:19:50]
+[Lecturer]: Okay, so under this gauge we can write—okay, so that's what confused me in my notes: you can write something like $A_\mu \partial^2 g^{\mu\nu} A_\nu$.
+
+[Student]: What do you mean by $\partial^2$ without...
+
+[Lecturer]: $\partial^2$ is $\partial_\mu \partial^\mu$.
+
+[Student]: Ah, okay.
+
+[Lecturer]: Okay?
+
+[Student]: Sure.
+
+[Lecturer]: Okay, so thank you. Because the point is that if you look at my notes, the squared looks like $\alpha$, and I wrote it with $\alpha$ and $\beta$, and I couldn't understand what I wrote. But okay, so yeah, so we're assuming this gauge. Right? Do you concur?
+
+[Student]: Yes, yes.
+
+[Lecturer]: What?
+
+[Student]: Yes.
+
+[01:20:40]
+[Lecturer]: But so what is the additional assumption that you wanted to say about Feynman? What is this $\zeta$?
+
+[Student]: No, no, that's fine.
+
+[Lecturer]: Okay. What is the name of this gauge? Feynman or Lorenz?
+
+[Student]: Feynman gauge.
+
+[Lecturer]: Feynman gauge. I don't know, isn't it Lorenz gauge? I think...
+
+[Student]: I think... I think it's like in Lorenz gauge you can choose Feynman gauge or Landau gauge, something like that.
+
+[Lecturer]: Maybe the Lorenz gauge is only related to... I'll tell you what, maybe Lorenz gauge traditionally doesn't include the time dependence of $A$, or is it like as a four—you see, $A$ here is no longer like a three-dimensional vector, and obviously Lorentz defined the Lorenz gauge for the three-dimensional vector, so probably Feynman gauge is just the Lorenz gauge, but in a four-dimensional space.
+
+[01:21:30]
+[Student]: ChatGPT calls it like Lorenz. [Hebrew: No, it's not important, it's just a name.]
+
+[Lecturer]: Okay. Never mind.
+
+[Student]: Yes.
+
+[Lecturer]: Okay. Lorenz. Lorenz. Lorenz is with a "t"?
+
+[Student]: Yes.
+
+[Lecturer]: Okay. Good. So that's—that basically allows you to
+
+[01:22:20]
+[Lecturer]: make computations, but this theory is much more delicate than Yukawa theory because it has gauge invariance. And we know that gauge invariance has to be conserved. And it turns out to be a headache, because you can compute all sorts of diagrams and processes that will break gauge invariance. And then you can spend time saying, "Oh, maybe the theory doesn't work, maybe gauge invariance is not true, maybe it's broken." But then after a while you figure out that, you know, you forgot this diagram and that diagram, and everything conspires together to restore gauge invariance. So it's very—all this perturbation theory is much more dangerous when you have this gauge invariance. That's something to keep in mind.
+
+[01:23:10]
+[Lecturer]: And the way to properly do that—so I'm staying away from that, because as I mentioned at the beginning of the course, I'm not really an expert in quantum field theory. But we might play around with it in the exercise, okay?
+
+Now the last thing I want to talk about is disordered systems. So I want to argue that these Feynman diagrams and perturbation theory, they can help you deal also with a disorder potential.
+
+[01:23:55]
+[Lecturer]: So you could imagine, for example, a theory which is something like:
+$\bar{\psi} G_0^{-1} \psi + \sum_q u_q \rho_q \bar{\psi}_{k+q} \psi_k$.
+And this is a special type of theory, because as opposed to all the Feynman rules we had before, here we do not need to impose momentum conservation. Okay? At least not on the fermions. Also, another property is that this coupling here is not really a field. Okay? It's not a field that we're integrating over. But we're still going to add it to our diagrams in order to follow this absent momentum conservation. So we're going to allow these impurities to absorb momentum.
+
+[01:24:45]
+[Lecturer]: Now, what is this $u_q$? So the point is that we're basically assuming some disorder potential, which is a sum over some sites $j = 1$ up to $N_i$. Okay, these are the impurities in the system. And each impurity has a potential $u(r - r_j)$—so, or maybe let me write $R_j$. So this capital $R_j$ is the location of the impurity, and each one of them has a potential.
+
+[01:25:35]
+[Lecturer]: And therefore the Fourier transform, right, of $V_q$, is basically $u_q$ times $\rho_q$, where $\rho_q$ is a sum over $j = 1$ to $N_i$ of $e^{-i q \cdot R_j}$. So these phase factors shift the impurity potential to the locations where it should appear.
+
+[01:26:30]
+[Lecturer]: So now let's say we want to compute—so we can, of course, compute many things now with this theory, but let's focus on the electronic Green's function. So let's compute the electronic Green's function.
+
+[01:27:10]
+[Lecturer]: So $G(k)$ is equal to $\frac{1}{Z} \int D\bar{\psi} D\psi \, \psi(k) \bar{\psi}(k)$, then we have $\sum_{m=0}^\infty \frac{1}{m!}$, and then we have a sum over $q$ and $k$, $\left( \sum_{q,k} u_q \rho_q \bar{\psi}_{k+q} \psi_k \right)^m e^{-S_0}$. And $S_0$ is the free part of the theory. So this part is $S_0$.
+
+[01:28:05]
+[Lecturer]: So for example... So the point is that these are quadratic terms in $\psi$, so they become extremely simple. So for example, the term of order $m$ gives a diagram that looks like this. So we have $k$ incoming, and here we have the impurity, and then this continues all the way to the last impurity.
+
+[01:28:55]
+[Lecturer]: So this is something like $k, k_1, k_2, k_3$, then here we have $k_m, k_{m-1}$. And then here we have—this is basically $u(k_1 - k)$ times $\rho$. Okay? Let me call this tilde, to make the notation short, let me call this thing $\tilde{u}(q)$, okay? So then I have here $\tilde{u}(k_2 - k_1)$, and here I have $\tilde{u}$—
+
+[Student]: You already called it like $V_q$.
+
+[Lecturer]: $V_q$, yeah, whatever.
+
+[Student]: $V_q$.
+
+[Lecturer]: Okay, $V_q$. Fine. $V$, $V$, $V(k_3 - k_2)$, and this is $V(k_m - k_{m-1})$. Okay?
+
+[01:29:45]
+[Lecturer]: So this is the diagram, okay? There's not much we can do with it. It's not bringing us to any meaningful result. And the reason is because there really isn't much intelligent to say about a single realization of the disorder. Okay? Because a single realization of the disorder could be very atypical, and we need to specify exactly the locations of the impurities.
+
+[01:30:40]
+[Lecturer]: But what we can do is we can, instead of looking at $G$, we can look at the average $G$, $\langle G(k) \rangle$, which means that we divide by the volume, an integral—and take an integral—sorry, $\frac{1}{\text{Vol}^{N_i}}$—what?
+
+[Student]: Why are you treating $V_q$ like a field? It doesn't have—
+
+[Lecturer]: No, I'm not, I'm not. I'm just—I'm denoting it because—
+
+[01:31:30]
+[Lecturer]: so that's what I was saying before, that this theory doesn't have momentum conservation. Okay? But in order to follow where this lost momentum goes, I put it inside this field. But this field is, like you said, it doesn't have a Green's function of its own.
+
+[Student]: Okay.
+
+[01:32:10]
+[Lecturer]: Okay? So then I have this times $\prod_{j=1}^{N_i} d^3 R_j \, G(k)$. So I'm basically—what I'm doing is I'm averaging over these impurities. I'm assuming that every impurity has the same potential, but the positions are just randomized.
+
+[Student]: And you are averaging over all possible positions?
+
+[Lecturer]: Yes.
+
+[01:32:55]
+[Lecturer]: But this is not the only way to go. Okay? We could equally assume something about the potential itself. For example, many times what people do is they assume that the potential itself is like a Gaussian field, which is—at every location, it also has a different value, and it has some variance. It would—actually, it wouldn't modify the results at all. So you can average over position and the amplitude of the impurity, and each one of them can have a different...
+
+[01:33:45]
+[Lecturer]: So this can matter for like small details, and it's important to discuss for a moment. This kind of potential is—let's assume that we have a specific impurity in our system. Let's say, you know, we know how to grow these silicon wafers for, you know, electronics and computers or whatever, and we have a very, very typical impurity that appears a lot. I don't know, like we have a lot of argon in the cell that we're growing, and therefore we have a lot of argon impurities, and they just repeat themselves again and again and again. And then we have like a typical impurity. But then you could also have something else. Like imagine, for example, you're looking at a two-dimensional electron gas, like, I don't know, maybe graphene, and it's sitting on top of a substrate, and inside the substrate we have impurities. And these impurities are like at different distances from the surface, like some of them are close, some of them are more distant. And then the potential landscape looks more random. Okay, it's not just random positions, but it's really like, you know, some random function. And then you might want to treat it differently. So you need to think about, you know, exactly what you're doing. And this physics goes into how you perform these averages.
+
+[01:34:40]
+[Lecturer]: Okay? But you can do it—so for example, you could add to this an integral, we could add an integral like $du \, e^{-u^2/\sigma^2}$ or something like this, okay? You could average over $u$ as well, and that's just a comment. But for our purposes, this will be enough.
+
+[Student]: It's averaging over like the... like $R_j$? So you're not looking at a specific problem with specific $R_j$'s, you're averaging all of them?
+
+[Lecturer]: Yes. I'm averaging over all possible... It's like—imagine that I compute this for a specific realization, and then I compute it for another realization, and then I compute it for another realization, and so on and so forth, and then I average over all of them, all the behavior.
+
+[01:35:30]
+[Lecturer]: And there's a hidden assumption here, which is known as self-averaging: that in the limit where you have like a huge amount of these impurities and you're looking at a thermodynamic sample, then averaging over, say, space in a specific realization is equivalent to averaging over disorder realizations and stuff like that. And then you can get into a whole discussion on when this self-averaging works and when it doesn't work.
+
+[01:36:25]
+[Lecturer]: But the real, the honest truth is that right now I'm just, you know, I'm saying what—I'm doing, you know, I'm trying to make whatever general statement I can. Okay? And then you can discuss, you know, it's very interesting what can cause, you know, a real sample to deviate from self-averaging effects, right? But at least we need to understand what the average behavior would be. Okay?
+
+[Student]: Mhm.
+[Lecturer]: So now you can see that in this average, the only thing that's really affected by the averaging is this $\rho$. So let's discuss for a moment what is $\overline{\rho_q}$. So $\overline{\rho_q}$ is like $\frac{N_I}{\Omega}$ the integral $d^3 R_j$ of $e^{-i \mathbf{q} \cdot \mathbf{R}_j}$. So the way... one moment.
+
+[01:37:35]
+[Lecturer]: Okay, let me first write—so this thing gives the density of impurities times $\delta_{\mathbf{q}, 0}$, that's the first statement I wanted to—or maybe I can write $\delta_{\mathbf{q}}$. Ah, but there is one thing we want to fix here. So, yeah. So the point...
+
+[01:38:30]
+[Lecturer]: Yes. So first of all, do you have any objection to this expression? Let's see, we need to put this and then perform $N_I$ integrals like that on this sum. Now, I think the point would be that for most of these—so for each one of these expressions, you know, only one of the $R$'s appears, and then we just have—for all the other $R$'s we're just integrating over the entire space, so this cancels this power, except for one, where for that specific one we get this $\delta(\mathbf{q})$. And then we sum over—and we have $N_I$ terms like that. So we're summing over all of them and then we get $N_I / \Omega$ gives us the density. That's the claim.
+
+[01:39:25]
+[Student]: Actually, the units doesn't work. You have like volume over volume. It's unitless. Before you solved the integral, just the integral...
+[Lecturer]: It's unitless. Okay, so sorry, so this is probably like this. You're right.
+[Student]: Okay, that makes sense.
+[Lecturer]: No, but now it's still—okay, so this has to be a delta function like that, like a Kronecker delta. If we want to make it into a real delta, then probably we need to put a volume factor here. Volume—then you can ask a volume of what? I need to think about that.
+
+[01:40:25]
+[Student]: I'm not sure why we have just $\Omega$ and not $\Omega^{N_I}$.
+[Lecturer]: Just sum—let's see.
+[Student]: Oh, I see, I see, okay, I understood. Because we have $N_I$ integrals like that. Okay.
+[Lecturer]: And then—
+[Student]: When you sum $N_I$—you have a sum of $N_I$ integrals, which each integral has $N_I$ coordinates.
+[Lecturer]: Yes, yes, okay.
+
+[01:41:20]
+[Lecturer]: That's because if you open this sum up, each time a different $R_j$ takes the role of being this integral, and all the rest just gives you $\Omega$ to the power. And then you can ask about $\overline{\rho_{q_1} \rho_{q_2}}$, which you see, like we can do, so for a general like $m$-order diagram, we would have $m$ powers of this $\rho_q$. Sure. But here I'm looking at—so this is relevant to say $m = 1$, this is relevant to $m = 2$, and so on and so forth.
+
+[01:42:15]
+[Lecturer]: And here, basically we have—this is like a sum over $1/\Omega$—okay, maybe there is no $1/\Omega$ here—sum over $i, j$, $e^{-i \mathbf{q}_1 \cdot \mathbf{R}_i} e^{-i \mathbf{q}_2 \cdot \mathbf{R}_j}$, and this whole thing is barred. And then we have two types of terms. We have the first one is when $i = j$, and then we have $\overline{e^{-i (\mathbf{q}_1 + \mathbf{q}_2) \cdot \mathbf{R}_i}}$, plus $i \neq j$, and then we have—and this is barred...
+
+[01:43:10]
+[Student]: Wait, no—this is we know. We computed.
+[Lecturer]: We already computed it. Yes, good. And then the other one is just $\overline{e^{-i \mathbf{q}_1 \cdot \mathbf{R}_i} e^{-i \mathbf{q}_2 \cdot \mathbf{R}_j}}$, which you could say we also to some extent computed. Maybe I'll actually continue this all the way to the end. And then the argument is that the first term is exactly like what we already computed: it's just $N_I \delta(\mathbf{q}_1 - \mathbf{q}_2)$, right, because it's like the sum of them is zero. And then the other term is like $N_I^2 \delta_{\mathbf{q}_1, 0} \delta_{\mathbf{q}_2, 0}$.
+[Student]: Okay.
+
+[01:44:05]
+[Lecturer]: Okay? So this is how we get more and more terms. And now this allows us, for example, to calculate the second-order diagram. So for example, if I take this Green's function... Okay, so let's, you know what, let's start even before that. Let's start from the first-order diagram. So the first-order diagram which we have, which would be something like $k$, and then $k_1$, and then here we have $V$—oh, sorry, it's called $V(k_1 - k)$, right? And say we take an average over that, then it's exactly related to this sum here. And then I want to argue that what we basically have is just $V(0)$, and then here we have $k$ and here we have $k$. So this diagram gives us, if we look over there, it gives us $N_I U(0)$...
+
+[01:45:05]
+[Lecturer]: I think, I think—okay, don't be *kshuchim iti* [strict with me], but I think that we need a $1/\Omega$ here, just from the Fourier transform. Okay? I want it because I want to get $N_I / \Omega$ here.
+[Student]: Okay.
+[Lecturer]: And then $U(0)$, and what else do we get? That's it. Okay?
+
+[01:46:00]
+[Lecturer]: And that means that now we can calculate, you know, this plus that plus that, right, plus ta-ta-ta-ta-ta-ta. And now our Green's function became $\frac{1}{G_0^{-1} - \frac{N_I}{\Omega} U_0}$. And what this term tells us, this is basically just a constant. Okay?
+
+[01:46:55]
+[Lecturer]: And what this constant is giving us, it's giving us a shift in the chemical potential. And this makes perfect sense, because imagine that I put in my sample—I put many, many impurities, okay, at many different locations, and now I'm averaging over all their positions, so it's like smearing this potential. Now, if every one gives me $U_0$, then this potential is suppressed by a factor which is the density of these impurities. So instead of having a potential, say, of strength $U_0$, I get a potential of $U_0$ times the density of these impurities. So if they're very dilute, then the overall shift will be very small. Okay?
+[Student]: Yeah.
+[Lecturer]: And it's an effect that it's just like a chemical potential shift, which will mean that it's not interesting.
+
+[01:47:40]
+[Student]: Yes. Don't you have, instead, the fermionic...
+[Lecturer]: I have the fermionic propagator here. $G$... in the upper... there.
+[Student]: Ah, this one.
+[Lecturer]: This, yes.
+[Student]: Yes.
+[Lecturer]: Yeah, okay. Okay, let me answer your question. So naively, what you really have here—so let's be honest now—so in this diagram, where this is $U_0$, you have $G_0(k) U_0$—squared, times $U_0$, times $N_I$, the density of impurities, right?
+[Student]: Yes.
+
+[01:48:40]
+[Lecturer]: So that means that if I draw this plus that plus that, okay, ta-ta-ta-ta-ta-ta-ta. Then—by the way, this comes from $m = 2$, right? If I draw all of them together, then I'm going to have $G_0(k) + G_0(k)^2 U_0 + G_0^3(k)$, right?
+[Student]: Yes.
+[Lecturer]: Times $N_I$, times $U_0^2 N_I^2$, and so on.
+[Student]: Yes.
+[Lecturer]: And then when I add them up, I'm going to have $\frac{G_0(k)}{1 - G_0(k) N_I U_0}$, which is $\frac{1}{G_0^{-1}(k) - N_I U_0}$.
+[Student]: Oh, okay.
+
+[01:49:35]
+[Lecturer]: Okay? So, but the reason I wrote this so quickly is because I thought you guys are already experienced with this, because this is like the third time we're computing a self-energy. We did it for the bosons, right, in the Yukawa theory; we did it for the fermions in the Yukawa theory; and now we're doing it for fermions in a disorder potential.
+[Student]: Yes.
+[Lecturer]: Okay? And what this means is that the impurities are shifting the chemical potential. Okay? And maybe I got one of the signs wrong, I don't know. But the point is that this shift can be absorbed in the chemical potential. Because remember that the chemical potential, to begin with, is a Lagrange multiplier which we are using to fix the density. Okay? So it really has no meaning to shift the chemical potential.
+
+[01:50:30]
+[Lecturer]: Another thing which you will often encounter in the literature is that people will tell you that they're assuming that this $U_0$ is zero. Meaning that on average, the potential that each impurity generates is zero on average, just to avoid this thing. Okay? But it's an uninteresting contribution.
+
+[01:51:10]
+[Lecturer]: Now let's look at the $m = 2$ contribution. So at level $m = 2$, we basically have—so I'm writing this: so I have $k, k_1, k_2$. This one is $U(k_1 - k)$, and this is $U(k_2 - k_1)$, and I'm performing this average.
+
+[01:52:05]
+[Lecturer]: Then I basically have two types of terms: I have $(N_I / \Omega)^2 U_0 U_0$, which comes from this term here, okay, plus $N_I / \Omega$ times this term, which is a sum from, say, $k, p$, and $k$, and then I have here $U(k - p)$ and then $U(p - k)$. So what I have here is this guy: $k, p, k$. And then this gives $N_I \sum_p |U(p - k)|^2 G_0(p)$.
+
+[01:52:55]
+[Lecturer]: Okay? So now let's compute this for a Fermi liquid. So let's see what happens to a Fermi liquid when you add a disorder potential to it. Okay? Then this diagram becomes $N_I$... Okay. So now let's assume that $U(p - k) = U$. What this means is that we're thinking of a disorder potential that scatters from any $p$ to any $k$ with the same amplitude. Okay, that's the meaning of this thing. Then we get that $\Sigma(i\omega)$, which is this diagram—$k, p, k, U, U$—this thing is just $N_I U^2 \int \frac{d^3 p}{(2\pi)^3}$.
+
+[01:53:50]
+[Lecturer]: So we're doing this in $d = 3$. Okay? And notice here that this is very different from the usual Feynman diagrams. Remember that in the usual Feynman diagrams, any undetermined momenta we would integrate over—that included frequency, because we were talking about four-momenta. But here, because this field—you see, this field is static, okay?—then these sums here do not include a frequency sum. Okay, there is no frequency sum, because this is elastic scattering.
+
+[01:54:50]
+[Lecturer]: Okay, why is this true? Because this field here, it's not a field. There is no field. If we want to have a sum over frequency, it's important to have here like a propagator which we're integrating over. Okay? So if, for example, this was a dynamical field like a phonon, like the Yukawa theory, then we would also have propagators for the phonons and we would have some dynamical contribution. And as I've argued when we obtained the path integral, right, the dynamical contribution is related to quantum fluctuations.
+
+[01:55:45]
+[Lecturer]: So the fact that these impurities are just static like potentials is the reason there is no frequency sum here. And then we have $\frac{1}{i\omega + v_F(p - k_F)}$.
+
+[01:56:00]
+[Lecturer]: Then we can do the integral over all the angles, and we're left with $n_i u^2 N(0) \int_{-\infty}^{\infty} \frac{d\epsilon}{i\omega - \epsilon}$—oh, sorry, here it's minus. And here I've substituted the integral over $p$ with a density of states times an integral over $\epsilon$. And this integral is very similar to the integral we already did earlier, but now let me show you why this integral gives $\operatorname{sign}(\omega)$, or $i\pi \operatorname{sign}(\omega)$. Yes?
+
+[01:56:55]
+[Student]: You changed the sum over $p$...
+[Lecturer]: I changed the sum what?
+[Student]: Where did the integral over $p$ come from?
+[Lecturer]: No, no, so that's what I was saying. This integral has an angular part, which contributes to the density of states. So the density of states, to remind you, is like $\frac{k_F^2}{2\pi^2 v_F}$, which, for example, in a parabolic dispersion would give you $\frac{m k_F}{2\pi^2}$, right? Which is the result that we know and love for parabolic dispersion. Okay?
+[Student]: Mhm.
+[Lecturer]: And then I change the integral $dp$ with an integral $\frac{d\epsilon}{v_F}$. And that's where you got that $v_F$.
+[Student]: Yeah, I meant the previous integral, like over $p$—why are you integrating over $p$?
+
+[01:57:50]
+[Lecturer]: Why am I integrating over $p$ to begin with?
+[Student]: Yes, yes.
+[Lecturer]: Where did this integral come from?
+[Student]: Yes.
+[Lecturer]: This integral came from—let's...
+[Student]: From summing... to construct...
+[Lecturer]: So here, now imagine that I'm taking... okay, let's write this explicitly, okay?
+[Student]: It just came from the sum, that's what...
+[Lecturer]: It came from this.
+[Student]: Okay, fine.
+[Lecturer]: But now, you see, I'm going to average over $\rho$, that's going to kill, you know, the... So I have here two sums over $q$ and two sums over $k$. Okay? But after I average over $\rho$ and I average over these guys, these internal guys, I'm ending up with only this internal sum here.
+
+[01:58:40]
+[Student]: Okay. Wait, when you're changing to an integral over the energy, why are we integrating over negative energies as well, and not from zero?
+[Lecturer]: Because we're doing everything relative to the Fermi surface. So the excitations... right? If you think about this thing, it represents the energy of an excitation... right? We have something like a linear dispersion.
+[Student]: Okay.
+[Lecturer]: Here you have the Fermi surface.
+[Student]: Mhm.
+[Lecturer]: And then you have, you know, you can... I'm not talking now about conservation of particle number or whatever, but you can create a hole here, which has—sorry, you can fill a state here which has negative energy, or you can fill a state here which has positive energy.
+[Student]: Okay.
+
+[01:59:35]
+[Lecturer]: Okay? Now, if you're concerned about, for example, where the—whatchamacallit—the Pauli exclusion principle is going, then you could imagine, you know, summing over this $\omega$ would give you the distribution function, which, you know, in thermal equilibrium would fill everything below and so on and so forth. But here we're not summing over $\omega$. We're doing this per $\omega$.
+[Student]: Okay.
+[Lecturer]: Okay?
+[Student]: Okay.
+
+[02:00:30]
+[Lecturer]: Yeah, it's—okay, this is the beauty of field theory. We're computing this diagram in a field-theoretic approach, and later on, like, all these effects will be taken care of, you know, if you'll compute whatever you'll compute with this, you know, this $\omega$ will—when you sum over it—will take that into account. It's kind of like when you do a quantum sum and no one promises you that it has to be on-shell or something.
+
+[02:01:25]
+[Student]: Another question: you defined $u(p - k)$ as $u$, and then you integrated over $p$, leaving it outside the integral?
+[Lecturer]: What, what, what?
+[Student]: Up above, you defined $u(p - k)$ as $u$.
+[Lecturer]: Ah, yeah, yeah, that's the point. The point is I'm assuming that this—this is basically like assuming that each impurity is like a delta function in space, and then it has no structure in momentum space. What I'm assuming is that it scatters... I could easily put this in the integral, but then I would have to choose a specific structure. But just to get to some result in this class, let's assume that it's like a delta-function impurity.
+[Student]: Okay.
+
+[02:02:05]
+[Lecturer]: Okay, so now how do you compute such an integral? This is a very easy integral to compute, right? Because what we have is we have two situations: like if $\omega > 0$, or if $\omega < 0$, right? If $\omega > 0$... so this is like the integral over... So let's say the real part of $z$ is what we call $\epsilon$. So this is $\epsilon$, if you like, and our original integral is going along this line. Okay? And then if $\omega$—let's see—if $\omega > 0$, then we have a pole here. If $\omega < 0$, then we have a pole here, right? So this is like $i\omega$, and this is like $-i\omega$... well, it's still $i\omega$, you know, it's on the negative side. Okay?
+
+[02:03:00]
+[Lecturer]: So now what we can do is we can say, okay, you know, if this is the case, I can always complement the integral—I can make...
+[Student]: Where there isn't a pole.
+[Lecturer]: What?
+[Student]: You can complement where there isn't a pole.
+[Lecturer]: Where there isn't a pole.
+[Student]: Does it...
+[Lecturer]: What?
+[Student]: The question is, does it go to zero?
+[Lecturer]: It goes to—well, you know from Cauchy's theorem that this integral is zero, both of them.
+[Student]: I meant the integral of the half circle.
+[Lecturer]: The half circle? Okay, let's see. Let's see. So what I want to argue is that let's focus on $\omega > 0$. So then we have an integral like this, okay? $dz$ over—one over...
+
+[02:04:00]
+[Lecturer]: So let's denote this thing—let's call this $I(\omega)$, okay? So this thing, we have $i\epsilon$... oh, sorry, not this thing...
+[Student]: The $\epsilon$ integral?
+[Lecturer]: Yeah, yeah. Let's call this $I(\omega)$. So what we have—this thing is, on one hand, it's equal to zero, but on the other hand, I want to argue that it's equal to $I(\omega)$ plus this integral.
+
+[02:04:45]
+[Lecturer]: So let me write it explicitly. I actually prepared the other one, but it doesn't really matter, but you guys will help me out because you guys are sharp.
+
+[02:05:40]
+[Lecturer]: So I want to have—so I have this thing, which is $R e^{...}$ so along this contour here, $z = R e^{-i\theta}$. Do you agree? It's kind of going like that. Good? So $dz = -i d\theta \, R e^{-i\theta}$. That's agreeable?
+
+[02:06:20]
+[Lecturer]: So then this second segment is equal to the integral from $0$ to $\pi$ of $\frac{-i R e^{-i\theta} d\theta}{i\omega - R e^{-i\theta}}$—wait a second—sorry, $i\omega - R e^{-i\theta}$.
+[Student]: Where we take $R$ to infinity.
+[Lecturer]: Yes, limit... thanks. $I(\omega) + \lim_{R \to \infty}$. Okay? And now the point is that this thing is finite, right? Because in the limit where $R$ goes to infinity, this cancels with that, $e^{-i\theta}$ cancels with that, and I just get $-i\pi$. So I get that $I(\omega)$ is $i\pi$... is $i\pi$...
+[Student]: Which is independent of $\omega$. Oh, yes, independent of $\omega$.
+[Student]: It's $-i\pi$.
+[Lecturer]: It's $-i\pi$? Plus, minus?
+[Student]: It's $-i\pi$, because you switch...
+[Lecturer]: Okay. $-i\pi$. Good, thank you.
+
+[02:07:25]
+[Lecturer]: Okay? But what happens in the other case? In the other case, $\omega < 0$, you see, then $z = R e^{i\theta}$, and $dz = i d\theta \, R e^{i\theta}$. Okay? So if I plug that in, I'm going to get that $I(\omega) = i\pi$. So I conclude that $I(\omega) = -i\pi \operatorname{sign}(\omega)$. And therefore I get that $\Sigma(i\omega)$ is equal to $-i\pi n_i u^2 N(0) \operatorname{sign}(\omega)$.
+
+[02:08:30]
+[Lecturer]: Okay, and we can actually rewrite this as—so it's conventionally written as $-i \frac{\operatorname{sign}(\omega)}{2\tau}$, where $\tau = \frac{1}{2\pi n_i N(0) u^2}$.
+
+[02:09:20]
+[Lecturer]: And this is the lifetime of the fermionic quasiparticles. So what the interaction couldn't do—what the interaction couldn't do—the impurities do just like that. So they destroy the quasiparticle. Okay? So actually, disorder does destroy the Fermi surface, because we get a finite lifetime which doesn't go to zero in the limit of $\omega \to 0$.
+
+[02:10:15]
+[Student]: It's a bit weird that it appears only in the second order. I mean, putting in disorder is by definition... it does dissipation, like. It's a bit weird that it's only in the second order.
+[Lecturer]: Mhm. Why?
+[Student]: I don't know, because it's weird—by definition this is what this equation should do, and it appears only in the second-order correction after... maybe it's not weird, I don't know.
+
+[02:11:00]
+[Lecturer]: I'm trying to think about what you're saying...
+[Student]: Like, I necessarily cause them to lose momentum, they're supposed to do dissipation, and I see it only in the second-order correction.
+[Lecturer]: So the reason you only see it at second order is because we averaged. Okay? So that's what I was telling Zvi in the break: maybe we could think of a wave equation—like, maybe instead of thinking about electrons in a disordered medium, we can think about, you know, waves propagating in a random medium, like a wave equation. And then we could—maybe we could also add this to the exercise, it could be a nice exercise. Then what we're going to have is... what are we going to have? I need to think about it for a moment.
+
+[02:11:50]
+[Lecturer]: Let's try and devise that. First of all, what's the time?
+[Student]: Five minutes to six.
+[Lecturer]: Ah, no time then. Okay, so I'll try and think of an exercise, but like, I know—I don't know how to write it right now, but I know that it will amount to the same problem. So we'll have something like a wave equation, but then there's also going to be like a potential that couples linearly to these waves. So naively the equation is completely linear, but the disorder is going to be random. So position is no longer going to be a good quantum number. So you can try and do a Fourier transform and average, but then, you know, you'll have to assume something about your Green's function. And then... okay, I'll give you an exercise, this is like...
+
+[02:12:45]
+[Student]: It's a process... the average goes to zero, but in the second moment you see it.
+[Lecturer]: Yeah, it's actually Schwinger-Dyson, something like that. Schwinger-Dyson series.
+[Student]: But we always do the Dyson series, right? According to the geometric sum, right?
+[Lecturer]: Okay, that's a Dyson series, but specifically for waves propagating in a... maybe it's not called Schwinger—I don't remember. Schwinger-Dyson is like the name for a wave propagating in a random medium, and then... okay, you'll see, I'll construct an exercise. Okay?
+[Student]: Yeah.
+
+[02:13:25]
+[Student]: So this is like the average dissipation?
+[Lecturer]: Yeah, yeah, this is—again, this whole expansion, everything we did for disordered systems is a statement about the averaged correlation function. So I don't know what to say about a specific correlation function, but if I average over all correlation functions, this is the result.
+
+[02:13:55]
+[Student]: I have a question about the dissipation, like...
+[Lecturer]: Yes. By the way, it's not dissipation. The right name to give to this is dephasing, actually. Because dissipation—when we say dissipation, we usually mean loss of energy, and here all the scatterings are elastic. That's important.
+
+[02:14:40]
+[Lecturer]: So what is really happening here is dephasing. This is a dephasing time. We are asking—these are waves, okay? The electrons, in this case, the fact that these particles... I'm tired and I'm old. In this case, the fact that these particles are electrons is just a statistical fact—it's equally...

@@ -1,0 +1,764 @@
+\documentclass[11pt,a4paper,leqno]{article}
+
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{6}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=RFuHbuEmAUI}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 6: תורת גינזבורג-לנדאו בשדה מגנטי}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER + GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' יונתן רוכמן \;|\; המחלקה לפיזיקה, אוניברסיטת בר-אילן \;|\; \textenglish{25.6.2024}]{תורת גינזבורג--לנדאו בשדה מגנטי: מוליכי-על מסוג \textenglish{I} וסוג \textenglish{II}}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{אורכי האופיין ופרמטר גינזבורג--לנדאו:} מפונקציונל האנרגיה החופשית $F[\psi,\mathbf{A}]$ עולים אורך הקוהרנטיות $\xi = (2m\mu)^{-1/2}$ (סקאלת ההחלמה של פרמטר הסדר) ועומק החדירה של לונדון $\lambda = \sqrt{m V_0 / [4\pi(e^*)^2\mu]}$ (סקאלת דעיכת השדה המגנטי). יחסם חסר הממדים, $\kappa \equiv \lambda/\xi = m\sqrt{V_0}/(\sqrt{2\pi}\,e^*)$, קובע את סוג מוליך-העל.
+  \item \textbf{פוטנציאל גיבס והשדה הקריטי התרמודינמי $H_c$:} בשדה חיצוני קבוע $\mathbf{H}$ המערכת ממזערת את התמרת לז'נדר $G = F - \int d^d r\,\frac{\mathbf{H}\cdot\mathbf{B}}{4\pi}$. השוואת מצב מייסנר ($G_{\mathrm{SC}} = -V\mu^2/(2V_0)$) למצב הנורמלי ($G_{\mathrm{N}} = -VH^2/(8\pi)$) מגדירה את $H_c = \sqrt{4\pi\mu^2/V_0} = \frac{1}{\sqrt{2}}\frac{\Phi_0}{2\pi\lambda\xi}$.
+  \item \textbf{אנרגיית דופן התחום והגבול הקריטי $\kappa_c = 1/\sqrt{2}$:} ב-$H = H_c$ אנרגיית הממשק המישורי בין הפאזה הנורמלית לפאזה העל-מוליכה חיובית עבור $\kappa < 1/\sqrt{2}$ (הפרדת פאזות --- סוג \textenglish{I}, עם $\sigma_{\mathrm{dw}} \to \frac{H_c^2}{8\pi}\frac{4\sqrt{2}}{3}\xi$ בגבול $\kappa \ll 1$), שלילית עבור $\kappa > 1/\sqrt{2}$ (יצירת ממשקים ומצב מעורב --- סוג \textenglish{II}), ומתאפסת במדויק ב-$\kappa = 1/\sqrt{2}$ לפי משוואות בוגומולני.
+  \item \textbf{השדה הקריטי העליון $H_{c2}$:} ליניאריזציה של משוואת גינזבורג--לנדאו סביב $\psi \to 0$ ממפה את הבעיה לאוסצילטור הרמוני חד-ממדי בתדירות ציקלוטרון $\omega_c = e^* B / m$. תנאי רמת היסוד $\mu = \frac{1}{2}\hbar\omega_c$ מניב $H_{c2} = \frac{\Phi_0}{2\pi\xi^2} = \sqrt{2}\kappa H_c \propto (T_c - T)$, הנקודה שבה ליבות מערבולות ברדיוס $\xi$ מתחילות לחפוף.
+  \item \textbf{מערבולת אבריקוסוב והשדה הקריטי התחתון $H_{c1}$:} בגבול $\kappa \gg 1$ חדירת קוונטת שטף בודדת $\Phi_0 = hc/e^*$ נשלטת בידי משוואת לונדון המותאמת $-\lambda^2\nabla^2\mathbf{B} + \mathbf{B} = \Phi_0\delta^{(2)}(\mathbf{r})\hat{z}$, שפתרונה $B(r) = \frac{\Phi_0}{2\pi\lambda^2}K_0(r/\lambda)$. אנרגיית הקו היא $\epsilon \approx \left(\frac{\Phi_0}{4\pi\lambda}\right)^2\ln(\lambda/\xi)$, ומכאן $H_{c1} = \frac{4\pi\epsilon}{\Phi_0} \approx \frac{\Phi_0}{4\pi\lambda^2}\ln(\lambda/\xi)$, כך שמתקיימת ההיררכיה $H_{c1} < H_c < H_{c2}$ לכל $\kappa > 1/\sqrt{2}$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\footnotesize\color{black}
+\textbf{מוסכמת יחידות:} לאורך הסיכום נעשה שימוש ביחידות גאוס (\textenglish{CGS}) וביחידות טבעיות $\hbar = c = 1$ (שבהן $h = 2\pi$ וקוונטת השטף $\Phi_0 = 2\pi/e^*$), למעט במקומות שבהם הקבועים $\hbar, c$ משוחזרים במפורש לצורך הדגשת הממדים הפיזיקליים.}
+
+% ==============================================================================
+% PAGE 2: TOC + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+
+\tableofcontents
+
+\vspace{1.0em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{R{11.0cm} C{4.8cm}}
+\toprule
+\textbf{משמעות פיזיקלית ומוסכמה} & \textbf{סימון} \\
+\midrule
+פרמטר הסדר העל-מוליך המרוכב; בפאזה האחידה $|\psi|^2 = \rho_0 = \mu / V_0$ & $\psi(\mathbf{r}) = \sqrt{\rho}\,e^{i\theta}$ \\
+מסה אפקטיבית ומטען אפקטיבי של זוג קופר ($e^* = 2e$) & $m,\; e^*$ \\
+פרמטרי פונקציונל גינזבורג--לנדאו; $\mu(T) = \alpha(T_c - T)$ עם $\alpha > 0$ & $\mu,\; V_0,\; \alpha,\; T_c$ \\
+פוטנציאל וקטורי, שדה השראה מגנטית פנימי ($\mathbf{B} = \nabla\times\mathbf{A}$), שדה חיצוני ומגנטיזציה ($\mathbf{B} = \mathbf{H} + 4\pi\mathbf{M}$) & $\mathbf{A},\; \mathbf{B},\; \mathbf{H},\; \mathbf{M}$ \\
+אנרגיה חופשית של הלמהולץ ופוטנציאל גיבס ($G = F - \int d^d r\,\frac{\mathbf{H}\cdot\mathbf{B}}{4\pi}$); צפיפויותיהן $f, g$ & $F,\; G;\quad f,\; g$ \\
+אורך הקוהרנטיות (אורך ההחלמה) ועומק החדירה של לונדון & $\xi = \frac{1}{\sqrt{2m\mu}}$ \newline $\lambda = \sqrt{\frac{m V_0}{4\pi (e^*)^2 \mu}}$ \\
+פרמטר גינזבורג--לנדאו חסר הממדים; ערך קריטי $\kappa_c = 1/\sqrt{2}$ & $\kappa \equiv \frac{\lambda}{\xi} = \frac{m\sqrt{V_0}}{\sqrt{2\pi}\,e^*}$ \\
+קוונטת השטף המגנטי העל-מוליך ($\frac{hc}{2e}$ ביחידות גאוס; $\frac{2\pi}{e^*}$ עבור $\hbar=c=1$) & $\Phi_0 = \frac{hc}{e^*}$ \\
+קואורדינטה, פרמטר סדר, פוטנציאל וקטורי ושדה מגנטי חסרי ממדים בדופן התחום & $\eta = \frac{x}{\lambda},\quad f = \frac{\psi}{\sqrt{\rho_0}}$ \newline $a = \frac{A}{\lambda H_c},\quad b = a'$ \\
+צפיפות אנרגיית גיבס מוזזת ($\tilde{g} = g + \frac{H_c^2}{8\pi}$) ואנרגיית שטח ליחידת שטח של דופן התחום & $\tilde{g},\; \sigma_{\mathrm{dw}} = L\tilde{g}$ \\
+שדה קריטי תרמודינמי, שדה קריטי תחתון ושדה קריטי עליון (ושדה על-מוליכות פני שטח) & $H_c,\; H_{c1},\; H_{c2}\; (H_{c3})$ \\
+אנרגיה ליחידת אורך של קו מערבולת בודד ופונקציית בסל מותאמת מסוג שני מסדר אפס & $\epsilon,\; K_0(r/\lambda)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{יסודות תורת גינזבורג--לנדאו והתנהגות תרמודינמית בשדה מגנטי}
+
+\subsection[חזרה: פונקציונל גינזבורג--לנדאו ואורכי האופיין]{חזרה: פונקציונל גינזבורג--לנדאו, אורכי האופיין $\xi, \lambda$ והפרמטר $\kappa$\timestamp{00:00:17}}
+
+בהמשך לתיאור העל-מוליך כעל-נוזל טעון שהוצג בהרצאה הקודמת, בוחנים כעת את ההתנהגות הסטטית של מוליך-על בשדה מגנטי חיצוני במסגרת תורת גינזבורג--לנדאו (\textenglish{Ginzburg--Landau theory, GL}). בגבול הסטטי, בהזנחת תנודות תלויות-זמן ובשדה חשמלי מתאפס ($\mathbf{E} = 0$), פונקציונל האנרגיה החופשית של הלמהולץ בקרבת טמפרטורת המעבר $T_c$ נתון על ידי
+\begin{equation}
+\label{eq:gl_free_energy}
+F[\psi, \mathbf{A}] = \int d^d x \left[ \frac{1}{2m}\left|(-i\nabla - e^*\mathbf{A})\psi\right|^2 - \mu|\psi|^2 + \frac{V_0}{2}|\psi|^4 + \frac{\mathbf{B}^2}{8\pi} \right],
+\end{equation}
+כאשר $\mathbf{B} = \nabla \times \mathbf{A}$ הוא שדה ההשראה המגנטית, $e^* = 2e$ הוא מטען זוג קופר, $V_0 > 0$ מבטיח יציבות, והפוטנציאל הכימי האפקטיבי משתנה ליניארית בקרבת המעבר לפי $\mu(T) = \alpha(T_c - T)$ ($\alpha > 0$). עבור $T > T_c$ מתקיים $\mu < 0$ והמינימום היחיד הוא המצב הנורמלי $\psi = 0$; עבור $T < T_c$ מתקיים $\mu > 0$ והפאזה העל-מוליכה האחידה מקבלת ערך צפיפות שיווי משקל $\rho_0 \equiv |\psi_0|^2 = \mu / V_0$.
+
+מזעור הפונקציונל~\eqref{eq:gl_free_energy} ביחס לשדות $\psi^*$ ו-$\mathbf{A}$, כלומר $\frac{\delta F}{\delta \psi^*} = 0$ ו-$\frac{\delta F}{\delta \mathbf{A}} = 0$, מניב את זוג משוואות גינזבורג--לנדאו המצומדות:
+\begin{align}
+\label{eq:gl_psi}
+\frac{1}{2m}\left(-i\nabla - e^*\mathbf{A}\right)^2 \psi - \mu\psi + V_0 |\psi|^2 \psi &= 0, \\
+\label{eq:gl_A}
+\frac{1}{4\pi}\nabla \times \mathbf{B} = \mathbf{J} &= \frac{e^*}{2mi}\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right) - \frac{(e^*)^2}{m}|\psi|^2\mathbf{A}.
+\end{align}
+לפתרון משוואות דיפרנציאליות אלו בדגם סופי נדרשים תנאי שפה מתאימים: בממשק עם ריק או מבודד נדרש איפוס של זרם-העל הניצב לשפה, $\hat{n}\cdot(-i\nabla - e^*\mathbf{A})\psi = 0$, ואילו בממשק עם מתכת נורמלית (תנאי השפה של דה-ז'ן) מותר זרם חוצה והתנאי הוא $\hat{n}\cdot(-i\nabla - e^*\mathbf{A})\psi = \frac{i}{b}\psi$, כאשר $b$ מאפיין את איכות המגע.
+
+מתוך שתי משוואות גינזבורג--לנדאו~\eqref{eq:gl_psi}--\eqref{eq:gl_A} עולים שני אורכי אופיין יסודיים השולטים בפיזיקה של מוליך-העל. סקאלת האורך הראשונה מתקבלת מהשוואת איבר הנגזרת המרחבית לאיבר הפוטנציאל במשוואה~\eqref{eq:gl_psi} בהיעדר שדה מגנטי ($\mathbf{A} = 0$): נרמול $f = \psi/\sqrt{\rho_0}$ מביא למשוואה $\left[-\frac{1}{2m\mu}\nabla^2 - 1 + f^2\right]f = 0$, שממנה מזוהה \emph{אורך הקוהרנטיות} (או אורך ההחלמה) $\xi$. סקאלת האורך השנייה נובעת ממנגנון אנדרסון--היגס במשוואה~\eqref{eq:gl_A} עבור צפיפות אחידה $|\psi|^2 = \rho_0$ בכיול לונדון ($\nabla\theta = 0$), ונותנת את \emph{עומק החדירה של לונדון} $\lambda$, השולט בדעיכה האקספוננציאלית של שדה מגנטי בתוך הדגם.
+
+\begin{defbox}[breakable=false]{אורכי האופיין היסודיים ופרמטר גינזבורג--לנדאו $\kappa$}
+בתורת גינזבורג--לנדאו (ביחידות $\hbar = c = 1$) מוגדרים שני אורכי האופיין והיחס חסר הממדים ביניהם:
+\begin{equation}
+\label{eq:xi_lambda_kappa}
+\xi = \frac{1}{\sqrt{2m\mu}} \propto \frac{1}{\sqrt{T_c - T}}, \qquad
+\lambda = \sqrt{\frac{m}{4\pi (e^*)^2 \rho_0}} = \sqrt{\frac{m V_0}{4\pi (e^*)^2 \mu}} \propto \frac{1}{\sqrt{T_c - T}},
+\end{equation}
+\begin{equation}
+\label{eq:kappa_def}
+\kappa \equiv \frac{\lambda}{\xi} = \sqrt{\frac{m^2 V_0}{2\pi (e^*)^2}} = \frac{m\sqrt{V_0}}{\sqrt{2\pi}\,e^*}.
+\end{equation}
+\end{defbox}
+
+ראוי להדגיש כי שני האורכים $\xi(T)$ ו-$\lambda(T)$ מתבדרים באותו אקספוננט $(T_c - T)^{-1/2}$ עם ההתקרבות לטמפרטורת המעבר $T_c$, כך שיחסם $\kappa$ הוא \emph{קבוע חומרי בלתי תלוי בטמפרטורה} בתחום התקפות של תורת גינזבורג--לנדאו. בשחזור הקבועים $\hbar$ ו-$c$ מתקבלים הביטויים $\xi = \hbar / \sqrt{2m\mu}$, $\lambda = \sqrt{mc^2 V_0 / [4\pi(e^*)^2\mu]}$, ובעזרת קוונטת השטף המגנטי $\Phi_0 = hc / e^*$ (שביחידות $\hbar = c = 1$ שווה ל-$2\pi / e^*$) ניתן לרשום גם $\kappa = \frac{\Phi_0}{(2\pi)^{3/2}}\frac{m\sqrt{V_0}}{\hbar}$.
+
+\subsection[פוטנציאל גיבס בשדה מגנטי חיצוני]{הפוטנציאל התרמודינמי של גיבס בשדה מגנטי חיצוני\timestamp{00:05:48}}
+
+היחס $\kappa = \lambda/\xi$ ממיין את כל מוליכי-העל לשתי מחלקות פיזיקליות נבדלות בתגובתן לשדה מגנטי חיצוני:
+\begin{itemize}
+  \item \textbf{מוליך-על מסוג \textenglish{I} ($\kappa \ll 1$, או במדויק $\kappa < 1/\sqrt{2}$):} עומק החדירה קצר בהרבה מאורך הקוהרנטיות ($\lambda \ll \xi$). הדגם דוחה את השדה המגנטי לחלוטין באמצעות אפקט מייסנר עד לשדה קריטי אחד $H_c$, שבו מתרחש מעבר פאזה חד (מסדר ראשון) אל המצב הנורמלי.
+  \item \textbf{מוליך-על מסוג \textenglish{II} ($\kappa \gg 1$, או במדויק $\kappa > 1/\sqrt{2}$):} פרמטר הסדר מסוגל להשתנות ולהחלים על סקאלה קצרה בהרבה מסקאלת סיכוך השדה ($\xi \ll \lambda$). כתוצאה מכך, בין שדה קריטי תחתון $H_{c1}$ לשדה קריטי עליון $H_{c2}$ המערכת נכנסת ל\emph{פאזה מעורבת} (\textenglish{mixed state}), שבה השדה המגנטי חודר לדגם בצורת מערבולות מקוונטטות. כפי שיוכח בפרק~\ref{sec:domain_wall}, הנטייה להתערבב מקבילה למתח פנים שלילי בין שתי פאזות.
+\end{itemize}
+
+כאשר מופעל על הדגם שדה מגנטי חיצוני קבוע $\mathbf{H}$ (לדוגמה באמצעות סליל חיצוני המזרים זרם קבוע), השדה הפנימי $\mathbf{B}(\mathbf{r})$ אינו מוחזק קבוע אלא נקבע באופן דינמי על ידי זרמי המיסוך של מוליך-העל. לפיכך, הפוטנציאל התרמודינמי המתמזער בשיווי משקל אינו האנרגיה החופשית של הלמהולץ $F$ (המתאימה לשטף/שדה $\mathbf{B}$ מוחזק קבוע), אלא הפוטנציאל התרמודינמי של גיבס המתקבל מהתמרת לז'נדר:
+\begin{equation}
+\label{eq:gibbs_def}
+G[\psi, \mathbf{A}; \mathbf{H}] = F[\psi, \mathbf{A}] - \int d^d r\,\frac{\mathbf{H}\cdot\mathbf{B}}{4\pi}.
+\end{equation}
+אימות מיידי של בחירה זו מתקבל במצב הנורמלי ($\psi = 0$), שבו $G$ מצטמצם ל-$\int d^d r\left[\frac{\mathbf{B}^2}{8\pi} - \frac{\mathbf{H}\cdot\mathbf{B}}{4\pi}\right]$. וריאציה ביחס לשדה ההשראה $\mathbf{B}$ נותנת
+\begin{equation}
+\frac{\delta G}{\delta \mathbf{B}} = \frac{\mathbf{B}}{4\pi} - \frac{\mathbf{H}}{4\pi} = 0 \implies \mathbf{B} = \mathbf{H},
+\end{equation}
+כמתבקש בהיעדר על-מוליכות. הוספת האיבר $-\mathbf{H}\cdot\mathbf{B}/(4\pi)$ מייצגת את העבודה שמבצע מקור הזרם החיצוני כדי לשמור על $\mathbf{H}$ קבוע (באמצעות משוואת מקסוול הסטטית $\nabla\times\mathbf{H} = 0$ בהיעדר זרמים חופשיים בתוך החומר).
+
+\subsection[השדה הקריטי התרמודינמי ודיאגרמות המגנטיזציה]{השדה הקריטי התרמודינמי $H_c$ ודיאגרמות המגנטיזציה\timestamp{00:12:17}}
+
+כדי לקבוע את שיווי המשקל בין הפאזה העל-מוליכה האחידה לפאזה הנורמלית, משווים את ערך פוטנציאל גיבס~\eqref{eq:gibbs_def} בשני המצבים האחידים המועמדים (עבור דגם בנפח $V$):
+\begin{enumerate}
+  \item \textbf{מצב על-מוליך אחיד (מייסנר):} השדה המגנטי נדחה במלואו ($\mathbf{B} = 0$, $\mathbf{A} = 0$) ופרמטר הסדר מקבל את הערך האחיד $\psi = \sqrt{\rho_0} = \sqrt{\mu/V_0}$. הצבה ב-\eqref{eq:gl_free_energy} ו-\eqref{eq:gibbs_def} מניבה את אנרגיית העיבוי השלילית:
+  \begin{equation}
+  \label{eq:G_sc}
+  G_{\mathrm{SC}} = \int d^d x \left(-\mu\rho_0 + \frac{V_0}{2}\rho_0^2\right) = -V\,\frac{\mu^2}{2 V_0}.
+  \end{equation}
+  \item \textbf{מצב נורמלי אחיד:} העל-מוליכות נעלמת ($\psi = 0$) והשדה חודר באופן אחיד ($\mathbf{B} = \mathbf{H}$). מהצבה ב-\eqref{eq:gibbs_def} מתקבל
+  \begin{equation}
+  \label{eq:G_n}
+  G_{\mathrm{N}} = \int d^d x \left(\frac{H^2}{8\pi} - \frac{H^2}{4\pi}\right) = -V\,\frac{H^2}{8\pi}.
+  \end{equation}
+\end{enumerate}
+
+שני המינימומים המקומיים הללו חוצים זה את זה כאשר $G_{\mathrm{SC}} = G_{\mathrm{N}}$, כלומר $\frac{\mu^2}{2 V_0} = \frac{H^2}{8\pi}$. תנאי שוויון זה מגדיר את \emph{השדה הקריטי התרמודינמי} $H_c$.
+
+\begin{defbox}[breakable=false]{השדה הקריטי התרמודינמי $H_c$}
+השדה המגנטי שבו צפיפות האנרגיה המגנטית $H_c^2/(8\pi)$ משתווה לצפיפות אנרגיית העיבוי העל-מוליך $\mu^2/(2V_0)$ נתון על ידי
+\begin{equation}
+\label{eq:Hc_def}
+H_c = \sqrt{\frac{4\pi\mu^2}{V_0}} = \frac{1}{\sqrt{2}}\,\frac{\Phi_0}{2\pi\lambda\xi} \propto (T_c - T).
+\end{equation}
+עבור $H < H_c$ מתקיים $G_{\mathrm{SC}} < G_{\mathrm{N}}$ והמערכת מעדיפה את פאזת מייסנר; עבור $H > H_c$ מתקיים $G_{\mathrm{N}} < G_{\mathrm{SC}}$ והפאזה הנורמלית יציבה יותר ממצב מייסנר האחיד.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{אימות הזהות $H_c = \frac{1}{\sqrt{2}}\frac{\Phi_0}{2\pi\lambda\xi}$}
+נציב את הביטויים~\eqref{eq:xi_lambda_kappa} ואת $\Phi_0 = 2\pi / e^*$ (ביחידות $\hbar = c = 1$):
+\[
+\frac{1}{\sqrt{2}}\,\frac{\Phi_0}{2\pi\lambda\xi}
+= \frac{1}{\sqrt{2}\,e^*}\,\sqrt{2m\mu}\,\sqrt{\frac{4\pi (e^*)^2 \mu}{m V_0}}
+= \sqrt{\frac{4\pi\mu^2}{V_0}} = H_c.
+\]
+צורה זו מבהירה כיצד $H_c$ קשור ישירות לממוצע ההנדסי של אורכי האופיין $\lambda\xi$, ולכן תלוי ליניארית ב-$(T_c - T)$.
+\end{aibox}
+
+המגנטיזציה $\mathbf{M}$ מוגדרת ביחידות גאוס על ידי היחס $\mathbf{B} = \mathbf{H} + 4\pi\mathbf{M}$. במצב מייסנר ($\mathbf{B} = 0$) מתקבלת תגובה דיאמגנטית מושלמת, $\mathbf{M} = -\mathbf{H}/(4\pi)$ (כלומר $-4\pi M = H$), ואילו במצב הנורמלי ($\mathbf{B} = \mathbf{H}$) מתקיים $\mathbf{M} = 0$. באיור~\ref{fig:magnetization_phases} מוצגת ההשוואה בין מוליך-על מסוג \textenglish{I} למוליך-על מסוג \textenglish{II} הן במונחי השדה הפנימי $B(H)$ (סעיף \textenglish{(a)}) והן במונחי המגנטיזציה ההפוכה $-4\pi M(H)$ (סעיף \textenglish{(b)}). במוליך-על מסוג \textenglish{I}, המגנטיזציה והשדה הפנימי חווים קפיצה לא רציפה ב-$H = H_c$ --- מאפיין מובהק של מעבר פאזה מסדר ראשון (כיוון ש-$M = -\frac{1}{V}\frac{\partial G}{\partial H}$ היא הנגזרת הראשונה של פוטנציאל גיבס). במוליך-על מסוג \textenglish{II}, לעומת זאת, המגנטיזציה משתנה ברציפות: ב-$H_{c1} < H_c$ מתחילות לחדור מערבולות, וב-$H_{c2} > H_c$ המגנטיזציה מתאפסת ברציפות עם הריסת העל-מוליכות הנפחית. היות ששני סוגי המוליכים חולקים את אותה אנרגיית עיבוי במצב מייסנר ובמצב הנורמלי, השטח מתחת לעקומת $-4\pi M(H)$ זהה בשניהם ושווה ל-$\int_0^\infty (-4\pi M)\,dH = \frac{1}{2}H_c^2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_magnetization_phases.pdf}
+\end{english}
+\caption{השוואת התגובה המגנטית של מוליך-על מסוג \textenglish{I} (כחול) ומסוג \textenglish{II} (אדום) כפונקציה של השדה החיצוני המנורמל $H/H_c$. (סעיף \textenglish{(a)}) שדה ההשראה הפנימי $B(H)/H_c$: במוליך מסוג \textenglish{I} השדה מתאפס עד $H_c$ וקופץ במעבר מסדר ראשון אל הקו הנורמלי $B=H$ (אפור מנוקד), ואילו במוליך מסוג \textenglish{II} השדה מתחיל לחדור ברציפות ב-$H_{c1}$ ומתלכד עם $B=H$ ב-$H_{c2}$. (סעיף \textenglish{(b)}) המגנטיזציה $-4\pi M(H)/H_c$: השטח הכלוא תחת העקומה שווה בשני המקרים ל-$\frac{1}{2}H_c^2$ (אנרגיית העיבוי). האזור הכתום הבהיר מסמן את הפאזה המעורבת (מערבולות).}
+\label{fig:magnetization_phases}
+\end{figure}
+
+טבלה~\ref{tab:type1_vs_type2} מסכמת את ההבדלים המרכזיים בין מוליכי-על מסוג \textenglish{I} לסוג \textenglish{II}, שייגזרו באופן כמותי בפרקים הבאים.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{R{5.5cm} R{5.5cm} R{3.6cm}}
+\toprule
+\textbf{סוג \textenglish{II} ($\kappa > 1/\sqrt{2}$)} & \textbf{סוג \textenglish{I} ($\kappa < 1/\sqrt{2}$)} & \textbf{תכונה} \\
+\midrule
+שלילית ($\sigma_{\mathrm{dw}} < 0$); מעודדת ערבוב & חיובית ($\sigma_{\mathrm{dw}} > 0$); הפרדת פאזות & אנרגיית דופן התחום \\
+מייסנר ($H < H_{c1}$), מעורב ($H_{c1} < H < H_{c2}$), נורמלי ($H > H_{c2}$) & מייסנר ($H < H_c$), נורמלי ($H > H_c$) & פאזות בשדה מגנטי \\
+רציפה במגנטיזציה ב-$H_{c1}, H_{c2}$ (ללא קפיצה) & מעבר מסדר ראשון עם קפיצה ב-$M$ ב-$H_c$ & אופי המעברים \\
+חודר במערבולות אבריקוסוב של קוונטת שטף $\Phi_0$ & נדחה במלואו עד לקריסת העל-מוליכות & חדירת השדה המגנטי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין המאפיינים הפיזיקליים של מוליכי-על מסוג \textenglish{I} וסוג \textenglish{II}.}
+\label{tab:type1_vs_type2}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 2
+% ==============================================================================
+\clearpage
+
+\section{אנרגיית דופן התחום והגבול הקריטי $\kappa = 1/\sqrt{2}$}
+\label{sec:domain_wall}
+
+\subsection[גיאומטריית הממשק, תנאי השפה ופירוק פאראמגנטי--דיאמגנטי]{גיאומטריית הממשק, תנאי השפה ופירוק פאראמגנטי--דיאמגנטי\timestamp{00:21:31}}
+
+כדי להבין באופן כמותי מדוע הפרמטר $\kappa$ מפריד בין שתי התנהגויות הפוכות, ומדוע הערך הקריטי הוא דווקא $\kappa_c = 1/\sqrt{2}$, נבחן מצב של דו-קיום בין הפאזה הנורמלית לפאזה העל-מוליכה בדיוק בשדה הקריטי התרמודינמי $H = H_c$. בשדה זה לשתי הפאזות האחידות יש בדיוק אותה צפיפות אנרגיה חופשית של גיבס, $g_{\mathrm{SC}} = g_{\mathrm{N}} = -H_c^2 / (8\pi)$, ולכן ניתן למקם ממשק מישורי אינסופי (דופן תחום) במישור $x = 0$ ולחשב את אנרגיית העודף שלו ליחידת שטח.
+
+נבחר מערכת צירים קרטזית שבה השדה המגנטי מכוון לאורך ציר $z$ ומשתנה רק לאורך $x$, כלומר $\mathbf{B}(x) = B(x)\hat{z}$, ונתאים לו פוטנציאל וקטורי בכיוון $y$, $\mathbf{A}(x) = A(x)\hat{y}$, כך ש-$B(x) = \partial_x A(x)$. מכיוון שהבעיה חד-ממדית ואין בה מערבולות, ניתן לעבוד בכיול לונדון שבו פאזת פרמטר הסדר קבועה בכל המרחב ופרמטר הסדר ממשי, $\psi = \psi(x) \in \mathbb{R}$. תנאי השפה הרחק מהממשק (באינסוף) הם:
+\begin{equation}
+\label{eq:dw_bc}
+B(x) \to \begin{cases} H_c, & x \to -\infty, \\ 0, & x \to +\infty, \end{cases}
+\qquad
+\psi(x) \to \begin{cases} 0, & x \to -\infty, \\ \sqrt{\rho_0}, & x \to +\infty. \end{cases}
+\end{equation}
+הגיאומטריה המרחבית של דופן התחום וזרמי המיסוך הזורמים במקביל לממשק מודגמות באיור~\ref{fig:dw_geometry}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % Left panel: Top-down view of domain wall geometry (adapted from notes p.7)
+  \begin{scope}[shift={(0,0)}]
+    % Shaded normal (left) and SC (right) regions
+    \fill[burgundybg] (-3.2, -1.6) rectangle (0.0, 1.6);
+    \fill[navybg] (0.0, -1.6) rectangle (3.5, 1.6);
+    \draw[dashed, slate, line width=0.9pt] (0.0, -1.7) -- (0.0, 1.7);
+
+    % B-field dots (pointing out of page, +z) decaying across x=0 over scale lambda
+    \foreach \x/\r in {-2.6/0.14, -1.8/0.14, -1.0/0.14, -0.35/0.12, 0.35/0.09, 1.0/0.06, 1.65/0.035} {
+      \foreach \y in {-1.05, 0.0, 1.05} {
+        \draw[burgundy, line width=0.7pt] (\x, \y) circle (\r);
+        \fill[burgundy] (\x, \y) circle (0.032);
+      }
+    }
+
+    % Screening current arrows along +y decaying over lambda
+    \foreach \x/\len in {-0.15/0.55, 0.25/1.15, 0.72/0.85, 1.25/0.50, 1.80/0.26} {
+      \draw[-{Stealth[length=4pt,width=3pt]}, navy, line width=1.0pt] (\x, -0.75) -- (\x, -0.75+\len);
+    }
+
+    % Length scale lambda arrow
+    \draw[{Stealth[length=3.5pt,width=2.5pt]}-{Stealth[length=3.5pt,width=2.5pt]}, ochre, line width=0.95pt] (0.0, 1.38) -- (1.85, 1.38);
+    \node[lblbg=ochre, font=\small] at (0.92, 1.62) {$\lambda$};
+
+    % Length scale xi arrow
+    \draw[{Stealth[length=3.5pt,width=2.5pt]}-{Stealth[length=3.5pt,width=2.5pt]}, navy, line width=0.95pt] (-0.35, -1.38) -- (2.55, -1.38);
+    \node[lblbg=navy, font=\small] at (1.10, -1.64) {$\xi$};
+
+    % Labels
+    \node[font=\small, burgundy] at (-1.95, 2.08) {\texthebrew{פאזה נורמלית ($B = H_c$)}};
+    \node[font=\small, navy] at (1.95, 2.08) {\texthebrew{פאזה על-מוליכה ($B = 0$)}};
+    \node[lblbg=navy, font=\footnotesize] at (1.15, -0.98) {$\mathbf{J} \propto -\mathbf{A}$};
+    \node[font=\footnotesize, slate] at (0.0, -2.02) {\texthebrew{דופן תחום ($x = 0$)}};
+
+    % Coordinate axes triad
+    \draw[-{Stealth[length=3.5pt,width=2.5pt]}, black, line width=0.75pt] (2.45, 0.25) -- (3.25, 0.25) node[right, font=\footnotesize] {$x$};
+    \draw[-{Stealth[length=3.5pt,width=2.5pt]}, black, line width=0.75pt] (2.45, 0.25) -- (2.45, 1.05) node[above, font=\footnotesize] {$y$};
+    \draw[black, line width=0.7pt] (2.45, 0.25) circle (0.10);
+    \fill[black] (2.45, 0.25) circle (0.032);
+    \node[below left, font=\footnotesize] at (2.42, 0.22) {$z$};
+  \end{scope}
+
+  % Right panel: Physical meaning of sign of sigma_dw (stable vs unstable interface)
+  \begin{scope}[shift={(6.4, 0)}]
+    % Top box: sigma_dw > 0 (stable)
+    \fill[navybg] (0.0, 0.25) rectangle (3.2, 1.65);
+    \fill[burgundybg] (-1.5, 0.25) rectangle (0.0, 1.65);
+    \draw[navy, line width=1.1pt] (0.0, 0.25) .. controls (0.12, 0.65) and (-0.12, 1.20) .. (0.0, 1.65);
+    \draw[shortarrow, navy, line width=0.9pt] (0.35, 0.95) -- (0.06, 0.95);
+    \draw[shortarrow, burgundy, line width=0.9pt] (-0.35, 0.95) -- (-0.06, 0.95);
+    \node[font=\footnotesize, burgundy] at (-0.95, 1.35) {$\mathrm{N}$};
+    \node[font=\footnotesize, navy] at (1.75, 1.35) {$\mathrm{SC}$};
+    \node[font=\footnotesize, navy, align=center] at (0.85, 1.95) {\texthebrew{יציב ($\sigma_{\mathrm{dw}} > 0$): הפרדת פאזות}};
+
+    % Bottom box: sigma_dw < 0 (unstable fingering/mixing)
+    \fill[navybg] (0.0, -1.65) rectangle (3.2, -0.25);
+    \fill[burgundybg] (-1.5, -1.65) rectangle (0.0, -0.25);
+    % Fingering instability protruding into SC
+    \fill[burgundybg] (0.0, -1.45) .. controls (0.8, -1.45) and (1.1, -1.20) .. (0.35, -1.05)
+      .. controls (1.35, -0.95) and (1.30, -0.65) .. (0.25, -0.58)
+      .. controls (0.85, -0.45) and (0.75, -0.32) .. (0.0, -0.32) -- cycle;
+    \draw[burgundy, line width=1.0pt] (0.0, -1.65) -- (0.0, -1.45)
+      .. controls (0.8, -1.45) and (1.1, -1.20) .. (0.35, -1.05)
+      .. controls (1.35, -0.95) and (1.30, -0.65) .. (0.25, -0.58)
+      .. controls (0.85, -0.45) and (0.75, -0.32) .. (0.0, -0.32) -- (0.0, -0.25);
+    % Isolated flux bubble/vortex
+    \fill[burgundybg] (2.25, -0.92) circle (0.26);
+    \draw[burgundy, line width=0.95pt] (2.25, -0.92) circle (0.26);
+    \fill[burgundy] (2.25, -0.92) circle (0.045);
+    \node[font=\footnotesize, burgundy] at (-0.95, -0.55) {$\mathrm{N}$};
+    \node[font=\footnotesize, navy] at (2.75, -0.45) {$\mathrm{SC}$};
+    \node[font=\footnotesize, burgundy, align=center] at (0.85, -1.98) {\texthebrew{לא יציב ($\sigma_{\mathrm{dw}} < 0$): מצב מעורב}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מבט-על על גיאומטריית דופן התחום במישור $x=0$ ב-$H=H_c$ (שמאל): השדה המגנטי $\mathbf{B}=B(x)\hat{z}$ (עיגולים אדומים) חודר ודועך על פני אורך $\lambda$ בתוך הפאזה העל-מוליכה באמצעות זרמי מיסוך $\mathbf{J}\propto-\mathbf{A}$ (חצים כחולים בכיוון $y$), בעוד פרמטר הסדר $\psi(x)$ מחלים על פני $\xi$. מימין: המשמעות הפיזיקלית של סימן אנרגיית השטח --- הפרדת פאזות יציבה עבור $\sigma_{\mathrm{dw}}>0$ לעומת אי-יציבות ופירוק למערבולות מקוונטטות עבור $\sigma_{\mathrm{dw}}<0$.}
+\label{fig:dw_geometry}
+\end{figure}
+
+כדי למדוד אך ורק את אנרגיית העודף של הדופן (ולא את אנרגיית הנפח הזהה בשני הצדדים), מגדירים את צפיפות אנרגיית גיבס המוזזת
+\begin{equation}
+\label{eq:gtilde_def}
+\tilde{g} \equiv g + \frac{H_c^2}{8\pi}, \qquad g = \frac{G}{V},
+\end{equation}
+כך ש-$\tilde{g} \to 0$ בשני הגבולות $x \to \pm\infty$, וכל תרומה שאינה מתאפסת מרוכזת בסביבת הדופן. עבור $\mathbf{B} = B(x)\hat{z}$ ו-$\mathbf{H} = H_c\hat{z}$ מתאחדים איברי השדה המגנטי וההזזה לריבוע שלם:
+\begin{equation}
+\frac{B^2}{8\pi} - \frac{H_c B}{4\pi} + \frac{H_c^2}{8\pi} = \frac{(B - H_c)^2}{8\pi}.
+\end{equation}
+בנוסף, בפיתוח האיבר הקינטי המכויל $\frac{1}{2m}|(-i\nabla - e^*\mathbf{A})\psi|^2 = \frac{1}{2m}[(i\nabla - e^*\mathbf{A})\psi^*]\cdot[(-i\nabla - e^*\mathbf{A})\psi]$ מופיעים שני סוגי צימודים לשדה האלקטרומגנטי: האיבר המעורב הליניארי ב-$\mathbf{A}$ (המצמד את הפוטנציאל הווקטורי לאופרטור הזרם) נקרא \emph{האיבר הפאראמגנטי}, והאיבר הריבועי $\frac{(e^*)^2}{2m}\mathbf{A}^2|\psi|^2$ נקרא \emph{האיבר הדיאמגנטי}. בגיאומטריה שלנו, $\mathbf{A} = A(x)\hat{y}$ ניצב לכיוון השינוי של $\psi(x)$ (אין תלות ב-$y$ ו-$A_x = 0$), ולכן האיבר הפאראמגנטי מתאפס במדויק ונותרים רק איבר הנגזרת $(\partial_x\psi)^2$ והאיבר הדיאמגנטי. מכאן שעבור דגם באורך $L$ בכיוון $x$:
+\begin{equation}
+\label{eq:gtilde_dim}
+\tilde{g} = \frac{1}{L}\int_{-L/2}^{L/2} dx \left[ \frac{1}{2m}(\partial_x\psi)^2 + \frac{(e^*)^2}{2m}A^2\psi^2 - \mu\psi^2 + \frac{V_0}{2}\psi^4 + \frac{(B - H_c)^2}{8\pi} \right].
+\end{equation}
+אנרגיית השטח ליחידת שטח של הדופן היא $\sigma_{\mathrm{dw}} \equiv \lim_{L\to\infty} L\tilde{g}$, והיא סופית גם בגבול התרמודינמי $L \to \infty$.
+
+\subsection[הצגה חסרת-ממדים והאינטגרל הראשון]{הצגה חסרת-ממדים, משוואות גינזבורג--לנדאו והאינטגרל הראשון\timestamp{00:34:18}}
+
+כדי לחשוף את תלות המערכת בפרמטר $\kappa$ בלבד, עוברים למשתנים חסרי ממדים המנורמלים ביחס לעומק החדירה $\lambda$, לצפיפות $\sqrt{\rho_0}$ ולשדה הקריטי $H_c$:
+\begin{equation}
+\label{eq:dimless_vars}
+\eta \equiv \frac{x}{\lambda}, \qquad f(\eta) \equiv \frac{\psi(x)}{\sqrt{\rho_0}}, \qquad a(\eta) \equiv \frac{A(x)}{\lambda H_c}, \qquad b(\eta) \equiv \frac{da}{d\eta} = \frac{B(x)}{H_c}.
+\end{equation}
+באמצעות הקשרים $\rho_0 = \mu/V_0$, $H_c^2/(8\pi) = \mu^2/(2V_0)$, $\lambda^2 = m V_0 / [4\pi(e^*)^2\mu]$ ו-$\kappa = \lambda/\xi$, נכנס כל פקטור ממדי למקדם אחד $\frac{\mu^2}{2V_0} = \frac{H_c^2}{8\pi}$, והאנרגיה~\eqref{eq:gtilde_dim} מקבלת את הצורה הקומפקטית
+\begin{equation}
+\label{eq:gtilde_dimless}
+\tilde{g} = \frac{\lambda}{L}\,\frac{\mu^2}{2V_0}\int_{-L/(2\lambda)}^{L/(2\lambda)} d\eta \left[ \frac{2}{\kappa^2}(f')^2 + a^2 f^2 - 2f^2 + f^4 + (a' - 1)^2 \right],
+\end{equation}
+כאשר תג מסמן נגזרת לפי $\eta$, ותנאי השפה הם $f(-\infty) = 0, b(-\infty) = 1$ ו-$f(+\infty) = 1, b(+\infty) = 0$ (וכן $a(+\infty) = 0$).
+
+וריאציה של הפונקציונל~\eqref{eq:gtilde_dimless} לפי $f(\eta)$ ולפי $a(\eta)$ מניבה את משוואות גינזבורג--לנדאו החד-ממדיות חסרות הממדים:
+\begin{align}
+\label{eq:gl_1d_f}
+\frac{\delta \tilde{g}}{\delta f} = 0 &\implies f'' = \kappa^2\left[\left(\frac{1}{2}a^2 - 1\right)f + f^3\right], \\
+\label{eq:gl_1d_a}
+\frac{\delta \tilde{g}}{\delta a} = 0 &\implies a'' = a f^2.
+\end{align}
+למערכת משוואות אוטונומית זו קיים \emph{אינטגרל ראשון} (גודל שמור לאורך $\eta$, המקביל להמילטוניאן המכני של לגרנז'יאן בלתי תלוי ב"זמן" $\eta$):
+\begin{equation}
+\label{eq:first_integral}
+\frac{d}{d\eta}\left[\frac{2}{\kappa^2}(f')^2 + (2 - a^2)f^2 - f^4 + (a')^2\right] = 0.
+\end{equation}
+אכן, גזירה מפורשת של הביטוי בסוגריים מניבה $4f'\left[\frac{f''}{\kappa^2} - \left(\frac{1}{2}a^2 - 1\right)f - f^3\right] + 2a'\left(a'' - af^2\right) = 0$, המתאפס זהותית על פתרונות משוואות~\eqref{eq:gl_1d_f}--\eqref{eq:gl_1d_a}. את קבוע האינטגרציה קובעים בגבול $\eta \to -\infty$, שבו $f = f' = 0$ ו-$a' = b = 1$, ולכן הקבוע שווה בדיוק ל-$1$:
+\begin{equation}
+\label{eq:first_integral_const}
+\frac{2}{\kappa^2}(f')^2 + (2 - a^2)f^2 - f^4 + (a')^2 = 1.
+\end{equation}
+
+חילוץ האיבר הרביעי $f^4 = \frac{2}{\kappa^2}(f')^2 + (2 - a^2)f^2 + (a')^2 - 1$ מ-\eqref{eq:first_integral_const} והצבתו באינטגרנד של~\eqref{eq:gtilde_dimless} מבטלים את האיברים $a^2 f^2$, $-2f^2$ ואת הקבוע $+1$, ומותירים ביטוי פשוט להפליא לאנרגיית דופן התחום.
+
+\begin{defbox}[breakable=false]{שתי צורות שקולות לאנרגיית דופן התחום}
+לאורך כל פתרון של משוואות גינזבורג--לנדאו~\eqref{eq:gl_1d_f}--\eqref{eq:gl_1d_a}, אנרגיית הממשק ליחידת שטח $\sigma_{\mathrm{dw}} = L\tilde{g}$ נתונה בשתי הצורות השקולות:
+\begin{equation}
+\label{eq:sigma_dw_forms}
+\sigma_{\mathrm{dw}} = \frac{H_c^2}{8\pi}\,\lambda \int_{-\infty}^{\infty} d\eta \left[\frac{4}{\kappa^2}(f')^2 + 2a'(a' - 1)\right]
+= \frac{H_c^2}{8\pi}\,\lambda \int_{-\infty}^{\infty} d\eta \left[(a' - 1)^2 - f^4\right].
+\end{equation}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{גזירת הצורה השנייה של $\sigma_{\mathrm{dw}}$ באינטגרציה בחלקים}
+אינטגרציה בחלקים של איבר הנגזרת במקור~\eqref{eq:gtilde_dimless} נותנת
+\[
+\int_{-\infty}^{\infty} \frac{2}{\kappa^2}(f')^2\,d\eta = \left[\frac{2}{\kappa^2} f f'\right]_{-\infty}^{\infty} - \int_{-\infty}^{\infty} \frac{2}{\kappa^2} f f''\,d\eta = -\int_{-\infty}^{\infty} \left[(a^2 - 2)f^2 + 2f^4\right] d\eta,
+\]
+כאשר איבר השפה מתאפס מפני ש-$f'(+\infty) = 0$ ו-$f(-\infty) = 0$, ובצעד האחרון הוצבה משוואת גינזבורג--לנדאו~\eqref{eq:gl_1d_f}. הצבה חזרה לתוך~\eqref{eq:gtilde_dimless} מבטלת את איברי $a^2 f^2$ ו-$-2f^2$ ומניבה מיד $\int_{-\infty}^{\infty}\left[(a' - 1)^2 - f^4\right]d\eta$.
+\end{aibox}
+
+מן הצורה הראשונה במשוואה~\eqref{eq:sigma_dw_forms} מתקבל מיד היפוך הסימן הפיזיקלי בין שני הגבולות הקיצוניים:
+\begin{itemize}
+  \item \textbf{בגבול $\kappa \ll 1$:} המקדם $4/\kappa^2$ גדול מאוד והאיבר הראשון $\frac{4}{\kappa^2}(f')^2 > 0$ שולט באינטגרל, ולכן $\sigma_{\mathrm{dw}} > 0$. יצירת ממשק עולה באנרגיה, בדומה למתח פנים חיובי בין שמן למים, ולכן המערכת נמנעת מהתערבבות ומבצעת הפרדת פאזות חדה (סוג \textenglish{I}).
+  \item \textbf{בגבול $\kappa \gg 1$:} האיבר $\frac{4}{\kappa^2}(f')^2$ זניח והאינטגרל נשלט בידי $2a'(a' - 1) = 2b(b - 1)$. כיוון שהשדה המנורמל $b(\eta)$ יורד מונוטונית מ-$1$ ל-$0$, מתקיים בכל מקום $0 < b < 1$ ולכן $b(b - 1) < 0$, ומכאן $\sigma_{\mathrm{dw}} < 0$. מתח פנים שלילי מעודד פירוק למקסימום שטח ממשק (בדומה לתחליב חלבי בעזרת סבון המוריד את מתח הפנים בין שמן למים); ואולם במוליך-על התהליך נעצר בסקאלה המזערית המותרת על ידי קוונטיזציית השטף המגנטי --- מערבולות בודדות של קוונטה $\Phi_0$ (סוג \textenglish{II}).
+\end{itemize}
+
+\subsection[הגבול \textenglish{$\kappa \ll 1$}: פרופיל ההחלמה ואנרגיית הדופן]{הגבול $\kappa \ll 1$: פרופיל ההחלמה ואנרגיית הדופן\timestamp{00:54:25}}
+
+בגבול $\kappa \ll 1$ ($\lambda \ll \xi$), השדה המגנטי $b(\eta) = a'(\eta)$ דועך במהירות רבה בסביבת $\eta = 0$, בעוד פרמטר הסדר $f(\eta)$ מחלים באיטיות רבה על פני סקאלה $\Delta\eta \sim \kappa^{-1}$ (כלומר $\Delta x \sim \xi$). לפיכך, בתחום $\eta > 0$ שבו מתרחש עיקר השינוי של $f(\eta)$, ניתן להזניח את $a$ ואת $a'$ ($a \approx a' \approx 0$) באינטגרל הראשון~\eqref{eq:first_integral_const}:
+\begin{equation}
+\frac{2}{\kappa^2}(f')^2 + 2f^2 - f^4 = 1 \implies \frac{2}{\kappa^2}(f')^2 = (1 - f^2)^2.
+\end{equation}
+בחירת השורש החיובי (המתאים לעלייה של $f$ מ-$0$ ל-$1$) מובילה למשוואה הפרידה $f' = \frac{\kappa}{\sqrt{2}}(1 - f^2)$, כלומר $\frac{df}{1 - f^2} = \frac{\kappa}{\sqrt{2}}\,d\eta$, שפתרונה הקנוני עם תנאי השפה $f(0) = 0$ הוא פונקציית הטנגנס ההיפרבולי:
+\begin{equation}
+\label{eq:tanh_profile}
+f(\eta) = \tanh\!\left(\frac{\kappa\eta}{\sqrt{2}}\right) \quad \Longleftrightarrow \quad \psi(x) = \sqrt{\rho_0}\,\tanh\!\left(\frac{x}{\sqrt{2}\,\xi}\right) \qquad (x \ge 0).
+\end{equation}
+תוצאה זו ממחישה ישירות כי $\xi$ הוא אכן אורך ההחלמה (\textenglish{healing length}) שלאורכו פרמטר הסדר משתקם מ-$0$ אל ערך העיבוי המלא $\sqrt{\rho_0}$. לבדיקת עקביות ההנחה ש-$a$ דועך מהר יותר מ-$\xi$, מציבים את ההתנהגות הקרובה לראשית $f(\eta) \approx \kappa\eta / \sqrt{2}$ במשוואת השדה~\eqref{eq:gl_1d_a}:
+\begin{equation}
+\frac{a''}{a} = f^2 \approx \frac{\kappa^2\eta^2}{2} \implies \frac{A''}{A} \approx \frac{\kappa^2 x^2}{2\lambda^4} = \frac{x^2}{2\lambda^2\xi^2},
+\end{equation}
+שממנה עולה כי סקאלת דעיכת השדה בסביבת הדופן היא $\delta \sim \sqrt{\lambda\xi} = \lambda/\sqrt{\kappa} = \sqrt{\kappa}\,\xi$. בגבול $\kappa \ll 1$ מתקיים $\delta \ll \xi$, כך שההנחה על דעיכה מהירה של השדה עקבית לחלוטין.
+
+מהצבת הפרופיל~\eqref{eq:tanh_profile} בצורה הראשונה (או השנייה) של~\eqref{eq:sigma_dw_forms} על תחום ההחלמה $\eta \in [0,\infty)$ (כאשר עבור $\eta < 0$ מתקיים $f \approx 0$ ו-$a' \approx 1$, ולכן האינטגרנד מתאפס) מתקבל הערך האסימפטוטי המדויק של אנרגיית דופן התחום:
+\begin{equation}
+\label{eq:sigma_small_kappa}
+\sigma_{\mathrm{dw}} \approx \frac{H_c^2}{8\pi}\,\lambda \int_{0}^{\infty} 2\operatorname{sech}^4\!\left(\frac{\kappa\eta}{\sqrt{2}}\right) d\eta
+= \frac{H_c^2}{8\pi}\,\frac{4\sqrt{2}}{3}\,\xi = \frac{2\sqrt{2}}{3}\,\frac{\mu^2}{V_0}\,\xi > 0,
+\end{equation}
+כיוון ש-$\int_0^\infty \operatorname{sech}^4(z)\,dz = \frac{2}{3}$. אינטואיטיבית, האנרגיה החיובית נובעת משכבה ברוחב $\sim \xi$ שבה השדה המגנטי כבר סולק ($B \approx 0$) אך פרמטר הסדר עדיין מדוכא ($|\psi| < \sqrt{\rho_0}$), כך שהמערכת מפסידה אנרגיית עיבוי מבלי להרוויח אנרגיה מגנטית.
+
+\subsection[הנקודה הקריטית \textenglish{$\kappa = 1/\sqrt{2}$} והתאפסות מתח הפנים]{הנקודה הקריטית $\kappa = 1/\sqrt{2}$ וההוכחה המדויקת להתאפסות מתח הפנים\timestamp{01:07:10}}
+
+הואיל ו-$\sigma_{\mathrm{dw}}(\kappa)$ חיובית עבור $\kappa \ll 1$ ושלילית עבור $\kappa \gg 1$, קיים ערך קריטי $\kappa_c$ שבו היא חוצה את האפס ומפרידה בין מוליכי-על מסוג \textenglish{I} לסוג \textenglish{II}. ערך זה הוא בדיוק $\kappa_c = 1/\sqrt{2}$.
+
+הצבת $\kappa = 1/\sqrt{2}$ (כלומר $\frac{2}{\kappa^2} = 4$) באינטגרל הראשון~\eqref{eq:first_integral_const} וסידור מחדש של האגפים נותנים
+\begin{equation}
+\label{eq:bogomolnyi_first_int}
+4(f')^2 - a^2 f^2 = (1 - f^2)^2 - (a')^2.
+\end{equation}
+משוואה זו מתקיימת באופן מיוחד כאשר שני אגפיה מתאפסים בו-זמנית, תנאי המוביל למערכת המשוואות המצומדות מסדר ראשון (משוואות בוגומולני):
+\begin{equation}
+\label{eq:bogomolnyi_eqs}
+a' = 1 - f^2, \qquad f' = -\frac{1}{2} a f.
+\end{equation}
+שימו לב לסימן המינוס במשוואה השנייה: הואיל ו-$a(+\infty) = 0$ ו-$a' = b \ge 0$, מתקיים $a(\eta) = -\int_\eta^\infty b(\eta')\,d\eta' < 0$ לכל $\eta$ סופי, ולכן $f' = -\frac{1}{2} a f > 0$ בהתאמה מלאה לעלייה המונוטונית של $f$ מ-$0$ ל-$1$.
+
+\begin{aibox}[breakable=false]{הוכחה מלאה להתאפסות אנרגיית הדופן ב-$\kappa = 1/\sqrt{2}$ (השלמה לריבוע של בוגומולני)}
+ראשית, נוודא שכל פתרון של המערכת מסדר ראשון~\eqref{eq:bogomolnyi_eqs} מקיים את \emph{שתי} משוואות גינזבורג--לנדאו מסדר שני~\eqref{eq:gl_1d_f}--\eqref{eq:gl_1d_a} ב-$\kappa^2 = 1/2$:
+\begin{align*}
+a'' &= \frac{d}{d\eta}(1 - f^2) = -2 f f' = -2f\left(-\frac{1}{2}af\right) = a f^2, \\
+f'' &= -\frac{1}{2}(a' f + a f') = -\frac{1}{2}\left[(1 - f^2)f + a\left(-\frac{1}{2}af\right)\right] = \frac{1}{2}\left[\left(\frac{1}{2}a^2 - 1\right)f + f^3\right].
+\end{align*}
+שנית, נציב $\kappa^2 = 1/2$ ישירות בפונקציונל המקורי~\eqref{eq:gtilde_dimless} ונשלים לריבועים שלמים:
+\[
+4(f')^2 + a^2 f^2 - 2f^2 + f^4 + (a' - 1)^2 = (2f' + af)^2 + (a' - 1 + f^2)^2 - 2\frac{d}{d\eta}(a f^2).
+\]
+באינטגרציה על $\eta \in (-\infty, \infty)$ איבר הנגזרת השלמה מתאפס בגבולות: ב-$\eta \to +\infty$ מתקיים $a \to 0$ ו-$f \to 1$, וב-$\eta \to -\infty$ מתקיים $a \sim \eta$ בעוד $f$ דועכת בקצב גאוסי מהיר $f \sim e^{-\eta^2/4}$, כך ש-$af^2 \to 0$ בשני הקצוות. לפיכך:
+\[
+\sigma_{\mathrm{dw}}\!\left(\kappa = \frac{1}{\sqrt{2}}\right) = \frac{H_c^2}{8\pi}\,\lambda \int_{-\infty}^{\infty} d\eta \left[(2f' + af)^2 + (a' - 1 + f^2)^2\right] \ge 0.
+\]
+השוויון $\sigma_{\mathrm{dw}} = 0$ מתקבל במדויק על פתרון משוואות~\eqref{eq:bogomolnyi_eqs} (ובאופן שקול, בהצבת $a' = 1 - f^2$ בצורה השנייה של~\eqref{eq:sigma_dw_forms} מתקבל $(a'-1)^2 - f^4 = (-f^2)^2 - f^4 \equiv 0$).
+\end{aibox}
+
+איור~\ref{fig:domain_wall} מציג פתרון נומרי מדויק של משוואות גינזבורג--לנדאו~\eqref{eq:gl_1d_f}--\eqref{eq:gl_1d_a}: בסעיף \textenglish{(a)} משווים את פרופילי $f(\eta)$ ו-$b(\eta)$ עבור סוג \textenglish{I} ($\kappa = 0.25$) וסוג \textenglish{II} ($\kappa = 2.5$), ובסעיף \textenglish{(b)} מוצגת עקומת האנרגיה המדויקת $\sigma_{\mathrm{dw}}(\kappa)$ החוצה את האפס בדיוק ב-$\kappa_c = 1/\sqrt{2}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_domain_wall.pdf}
+\end{english}
+\caption{פתרון נומרי מדויק של משוואות דופן התחום של גינזבורג--לנדאו~\eqref{eq:gl_1d_f}--\eqref{eq:gl_1d_a} ב-$H=H_c$. (סעיף \textenglish{(a)}) פרופילי פרמטר הסדר $f(\eta)$ (קו רציף) והשדה המגנטי $b(\eta) = a'(\eta)$ (קו מקווקו) הממורכזים ב-$b(0) = 0.5$: עבור $\kappa = 0.25$ (כחול) $f$ מחלים לאט הרחק אחרי דעיכת השדה (אובדן אנרגיית עיבוי), ואילו עבור $\kappa = 2.5$ (אדום) $f$ כבר קרוב ל-$1$ באזור שבו השדה עדיין חודר (רווח אנרגטי). (סעיף \textenglish{(b)}) אנרגיית דופן התחום המנורמלת כפונקציה של $\kappa$: חציית האפס מתרחשת בדיוק בנקודה הקריטית $\kappa_c = 1/\sqrt{2}$ (נקודה כתומה).}
+\label{fig:domain_wall}
+\end{figure}
+
+% ==============================================================================
+% CHAPTER 3
+% ==============================================================================
+\clearpage
+
+\section{השדה הקריטי העליון $H_{c2}$ ומיפוי לאוסצילטור הרמוני}
+\label{sec:Hc2}
+
+\subsection[ליניאריזציה של משוואת גינזבורג--לנדאו ובחירת כיול]{ליניאריזציה של משוואת גינזבורג--לנדאו ובחירת כיול\timestamp{01:15:50}}
+
+במוליך-על מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$), המעבר מן הפאזה המעורבת אל המצב הנורמלי בשדה הקריטי העליון $H_{c2}$ הוא מעבר רציף שבו פרמטר הסדר $\psi$ דועך ברציפות לאפס. בדומה לכך, גם המעבר ב-$H_{c1}$ (בין מצב מייסנר נטול מערבולות לפאזה המעורבת) רציף במגנטיזציה, אף שאין בו שבירת סימטריה ספונטנית רגילה משום ששני צדיו על-מוליכים. בנוסף לשדות $H_{c1}$ ו-$H_{c2}$ המאפיינים את הנפח (\textenglish{bulk}), קיים בדגם בעל שפה גם שדה שלישי גבוה אף יותר, $H_{c3} > H_{c2}$, שעד אליו מתקיימת שכבת על-מוליכות דקה על פני השטח; הדיון כאן מתמקד בשדות הנפחיים.
+
+כדי לחשב את $H_{c2}$, מתקרבים אל המעבר מן הצד הנורמלי ($H > H_{c2}$, שבו $\psi = 0$ ו-$\mathbf{B} = \mathbf{H}$ אחיד) ומחפשים את השדה הגבוה ביותר שבו מופיע לראשונה פתרון לא-טריוויאלי אינפיניטסימלי $\psi \neq 0$. כיוון שבקרבת $H_{c2}$ מתקיים $|\psi| \ll \sqrt{\rho_0}$, ניתן להזניח את האיבר האי-ליניארי $V_0|\psi|^2\psi$ במשוואת גינזבורג--לנדאו~\eqref{eq:gl_psi}, וכן להזניח את תיקון המיסוך לשדה המגנטי ($\mathbf{B} \approx H_{c2}\hat{z}$). כך מתקבלת משוואת גינזבורג--לנדאו הליניארית:
+\begin{equation}
+\label{eq:gl_linearized}
+\frac{1}{2m}\left(-i\nabla - e^*\mathbf{A}\right)^2 \psi = \mu\psi.
+\end{equation}
+משוואה~\eqref{eq:gl_linearized} זהה פורמלית למשוואת שרדינגר הבלתי תלויה בזמן של חלקיק קוונטי בעל מסה $m$ ומטען $e^*$ בשדה מגנטי אחיד $\mathbf{B} = B_z \hat{z}$, כאשר הפוטנציאל הכימי $\mu$ ממלא את תפקיד הערך העצמי של האנרגיה $E$.
+
+נבחר את \emph{כיול לנדאו} $\mathbf{A} = B_z x\,\hat{y}$ (המקיים $\nabla\times\mathbf{A} = B_z\hat{z}$). בבחירה זו המערכת אינווריאנטית להזזות לאורך $y$ ו-$z$. נחפש ראשית פתרון גרעון בצורת "פס" האחיד לאורך $y$ ו-$z$, כלומר $\psi = \psi(x)$. (ניתן לבחור גם בכיול הסימטרי $\mathbf{A} = \frac{B_z}{2}(-y\hat{x} + x\hat{y})$ ולחפש גרעון מעגלי בקואורדינטות קוטביות; כפי שמובטח מאינווריאנטיות לכיול, ספקטרום הערכים העצמיים זהה.)
+
+\subsection[פתרון האוסצילטור ההרמוני וגזירת \textenglish{$H_{c2}$}]{פתרון האוסצילטור ההרמוני וגזירת $H_{c2}$\timestamp{01:26:45}}
+
+הצבת $\mathbf{A} = B_z x\,\hat{y}$ ו-$\psi = \psi(x)$ במשוואה~\eqref{eq:gl_linearized} מביאה מיד למשוואת האוסצילטור ההרמוני החד-ממדי:
+\begin{equation}
+\label{eq:ho_gl}
+\left[-\frac{1}{2m}\frac{d^2}{dx^2} + \frac{(e^*)^2 B_z^2}{2m}\,x^2\right]\psi(x) = \mu\psi(x)
+\quad \Longleftrightarrow \quad
+\left[-\frac{1}{2m}\frac{d^2}{dx^2} + \frac{m\omega_c^2}{2}\,x^2\right]\psi(x) = \mu\psi(x),
+\end{equation}
+כאשר התדירות האופיינית היא בדיוק \emph{תדירות הציקלוטרון} של זוג קופר בשדה המגנטי:
+\begin{equation}
+\label{eq:cyclotron_freq}
+\omega_c \equiv \frac{e^* B_z}{m} \qquad \left(\hebmath{ובשחזור}\; c:\; \omega_c = \frac{e^* B_z}{mc}\right).
+\end{equation}
+הערכים העצמיים של האוסצילטור ההרמוני (רמות לנדאו) הם $E_n = \left(n + \frac{1}{2}\right)\hbar\omega_c$ ($n = 0, 1, 2, \dots$). בהיעדר שדה מגנטי, על-מוליכות מופיעה ברגע ש-$\mu$ הופך חיובי ($\mu > 0$); ואולם בנוכחות שדה מגנטי, קיים פתרון קשור לא-טריוויאלי למשוואה~\eqref{eq:ho_gl} רק כאשר $\mu$ מגיע לפחות לאנרגיית רמת היסוד $E_0 = \frac{1}{2}\hbar\omega_c$:
+\begin{itemize}
+  \item עבור $H > H_{c2}$ מתקיים $\frac{1}{2}\hbar\omega_c > \mu$, ולמשוואה הליניארית אין פתרון לא-טריוויאלי --- הפאזה הנורמלית יציבה.
+  \item הפתרון העל-מוליך הראשון מגרען בדיוק כאשר השדה יורד לערך $B_z = H_{c2}$ המקיים $\mu = \frac{1}{2}\hbar\omega_c$.
+\end{itemize}
+
+\begin{defbox}[breakable=false]{השדה הקריטי העליון $H_{c2}$}
+מהתנאי $\mu = \frac{1}{2}\omega_c = \frac{e^* H_{c2}}{2m}$ (ביחידות $\hbar = c = 1$), ובעזרת $\xi^2 = \frac{1}{2m\mu}$ ו-$\Phi_0 = \frac{2\pi}{e^*}$ (ובשחזור $\hbar, c$: $\Phi_0 = \frac{hc}{e^*}$), מתקבל השדה הקריטי העליון:
+\begin{equation}
+\label{eq:Hc2_formula}
+H_{c2} = \frac{2m\mu}{e^*} = \frac{\Phi_0}{2\pi\xi^2} = \sqrt{2}\,\kappa\,H_c \propto (T_c - T).
+\end{equation}
+\end{defbox}
+
+היחס $H_{c2} / H_c = \sqrt{2}\kappa$ מאשר באופן עצמאי לחלוטין את תוצאת פרק~\ref{sec:domain_wall}: בדיוק עבור $\kappa > 1/\sqrt{2}$ מתקיים $H_{c2} > H_c$, כך שהפאזה העל-מוליכה שורדת מעבר לשדה הקריטי התרמודינמי $H_c$ ונפתחת הפאזה המעורבת! לעומת זאת, עבור $\kappa < 1/\sqrt{2}$ מתקיים $H_{c2} < H_c$, ולכן ב-$H_c$ מתרחש מעבר מסדר ראשון לפני שהשדה הספיק לרדת אל $H_{c2}$ (במקרה זה $H_{c2}$ משמש רק כגבול קירור-יתר של המצב הנורמלי).
+
+\begin{aibox}[breakable=false]{פתרון כללי בכיול לנדאו וניוון רמות לנדאו}
+עבור אנסץ כללי יותר $\psi(x,y,z) = e^{i(k_y y + k_z z)}\phi(x)$, הצבה ב-\eqref{eq:gl_linearized} נותנת
+\[
+\left[-\frac{1}{2m}\frac{d^2}{dx^2} + \frac{m\omega_c^2}{2}\left(x - x_0\right)^2 + \frac{k_z^2}{2m}\right]\phi(x) = \mu\phi(x), \qquad x_0 \equiv \frac{k_y}{e^* B_z}.
+\]
+התנאי לערך המרבי של $B_z$ דורש $k_z = 0$ (ללא מודולציה לאורך ציר השדה), בעוד הערך העצמי $E_0 = \frac{1}{2}\hbar\omega_c$ בלתי תלוי לחלוטין ב-$k_y$. זהו ניוון רמות לנדאו המאקרוסקופי: סופרפוזיציה של מצבים בעלי $k_y$ שונים (הממוקמים במרכזים $x_0$ שונים), תוך התחשבות באיבר הרביעי $V_0|\psi|^4$, היא שמולידה את סריג המערבולות המחזורי של אבריקוסוב מתחת ל-$H_{c2}$.
+\end{aibox}
+
+איור~\ref{fig:hc2_oscillator_phase} ממחיש את מנגנון גרעון העל-מוליכות באמצעות רמת היסוד של האוסצילטור ההרמוני (סעיף \textenglish{(a)}), וכן את דיאגרמת הפאזות $H\text{--}T$ של מוליך-על מסוג \textenglish{II} (סעיף \textenglish{(b)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_hc2_oscillator_phase.pdf}
+\end{english}
+\caption{(סעיף \textenglish{(a)}) האנלוגיה לאוסצילטור ההרמוני: עבור $H > H_{c2}$ (אדום) הפרבולה צרה ו-$\frac{1}{2}\hbar\omega_c > \mu$ (קו כתום מקווקו), ולכן העל-מוליכות מדוכאת; עבור $H < H_{c2}$ (כחול) הפרבולה מתרחבת ו-$\frac{1}{2}\hbar\omega_c < \mu$, כך שפרמטר הסדר מגרען. (סעיף \textenglish{(b)}) דיאגרמת הפאזות $H\text{--}T$ למוליך-על מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$), המציגה את $H_{c1}(T) < H_c(T) < H_{c2}(T)$ המתאפסים ליניארית ליד $T_c$.}
+\label{fig:hc2_oscillator_phase}
+\end{figure}
+
+\subsection[פרשנות פיזיקלית: חפיפת ליבות מערבולות]{פרשנות פיזיקלית: חפיפת ליבות מערבולות\timestamp{01:35:15}}
+
+לביטוי $H_{c2} = \frac{\Phi_0}{2\pi\xi^2}$ יש משמעות גיאומטרית שקופה: כפי שיוכח בפרק~\ref{sec:vortex}, כל מערבולת בפאזה המעורבת נושאת קוונטת שטף אחת $\Phi_0$ ובעלת ליבה נורמלית (שבה $|\psi| \to 0$) ברדיוס $\sim \xi$. בדגם בשטח $L \times L$ המכיל $N_v$ מערבולות, השטף הכולל הוא $\Phi_{\mathrm{tot}} = N_v \Phi_0 = B L^2$, ומכאן שצפיפות המערבולות $n_v$ והמרחק הממוצע $\ell$ ביניהן מקיימים
+\begin{equation}
+\label{eq:vortex_spacing}
+n_v = \frac{N_v}{L^2} = \frac{B}{\Phi_0}, \qquad \ell \sim \frac{1}{\sqrt{n_v}} = \sqrt{\frac{\Phi_0}{B}}.
+\end{equation}
+עבור $H \ll H_{c2}$ המערבולות מרוחקות זו מזו ($\ell \gg \xi$), אך עם הגדלת השדה המרחק $\ell$ מצטמצם עד שב-$H = H_{c2}$ מתקיים $\ell^2 \sim \frac{\Phi_0}{H_{c2}} = 2\pi\xi^2$, כלומר $\ell \sim \sqrt{2\pi}\,\xi \approx 2.5\,\xi$. בנקודה זו ליבות המערבולות (שקוטר כל אחת מהן הוא $\sim 2\xi$) מתחילות לחפוף, לפרמטר הסדר לא נותר מרחב להחלים בין מערבולת למערבולת, והעל-מוליכות הנפחית קורסת.
+
+% ==============================================================================
+% CHAPTER 4
+% ==============================================================================
+\clearpage
+
+\section{מערבולת אבריקוסוב והשדה הקריטי התחתון $H_{c1}$}
+\label{sec:vortex}
+
+\subsection[תנאי תרמודינמי לחדירת המערבולת הראשונה]{תנאי תרמודינמי לחדירת המערבולת הראשונה\timestamp{01:41:52}}
+
+נפנה כעת לקצה התחתון של הפאזה המעורבת במוליך-על מסוג \textenglish{II}, כלומר לקביעת השדה הקריטי התחתון $H_{c1}$ שבו חודרת לדגם המערבולת הראשונה. לשם כך נשווה את פוטנציאל גיבס של מצב מייסנר הטהור ($G_{\mathrm{SC}} = F_s$, שבו $\mathbf{B} = 0$) לזה של מצב המכיל קו מערבולת ישר יחיד באורך $L$ לאורך ציר $z$, במקביל לשדה החיצוני $\mathbf{H} = H\hat{z}$.
+
+הכנסת מערבולת יחידה כרוכה בשני אפקטים מנוגדים בפוטנציאל גיבס~\eqref{eq:gibbs_def}:
+\begin{enumerate}
+  \item \textbf{מחיר אנרגטי $L\epsilon > 0$:} הריסת העל-מוליכות בליבת המערבולת, האנרגיה הקינטית של זרמי-העל הסובבים סביבה והאנרגיה המגנטית $B^2/(8\pi)$ מוסיפות לאנרגיית הלמהולץ תרומה הפרופורציונית לאורך הקו, כאשר $\epsilon$ היא \emph{האנרגיה ליחידת אורך} (מתיחות הקו) של המערבולת.
+  \item \textbf{רווח מגנטי $-\int \frac{\mathbf{H}\cdot\mathbf{B}}{4\pi}\,d^3 r < 0$:} חדירת קוונטת שטף מגנטי $\Phi_0 = \int d^2 r\, B_z(\mathbf{r})$ דרך חתך המערבולת מקטינה את פוטנציאל גיבס בשיעור $\frac{H}{4\pi}\Phi_0 L$.
+\end{enumerate}
+לפיכך, השינוי הכולל בפוטנציאל גיבס עקב חדירת מערבולת בודדת הוא
+\begin{equation}
+\label{eq:gibbs_single_vortex}
+\Delta G \equiv G_{\text{vortex}} - F_s = L\epsilon - \int \frac{\mathbf{H}\cdot\mathbf{B}}{4\pi}\,d^3 r = L\left(\epsilon - \frac{H\Phi_0}{4\pi}\right).
+\end{equation}
+כל עוד $\Delta G > 0$, המצב ללא מערבולות (מייסנר) עדיף אנרגטית; ברגע ש-$\Delta G$ מתאפס והופך שלילי, משתלם למערכת להכניס את המערבולת הראשונה. מכאן נקבע הביטוי הכללי לשדה הקריטי התחתון:
+\begin{equation}
+\label{eq:Hc1_general}
+H_{c1} = \frac{4\pi\epsilon}{\Phi_0}.
+\end{equation}
+נותר אפוא להוכיח כי השטף המגנטי במערבולת אכן מקוונטט בכפולות של $\Phi_0$, ולחשב את האנרגיה ליחידת אורך $\epsilon$.
+
+\subsection[משוואת לונדון למערבולת בודדת וקוונטיזציית השטף]{משוואת לונדון למערבולת בודדת וקוונטיזציית השטף\timestamp{01:48:39}}
+
+נעבוד בגבול סוג \textenglish{II} קיצוני, $\kappa = \lambda/\xi \gg 1$ ($\xi \ll \lambda$). בגבול זה מתקיימת הפרדת סקאלות חדה: הליבה הנורמלית שבה $|\psi(r)|$ צונח לאפס מצומצמת לאזור זעיר $r \lesssim \xi$, ואילו השדה המגנטי $B(r)$ וזרמי המיסוך משתרעים על פני צינור רחב בהרבה ברדיוס $\lambda \gg \xi$. לפיכך, מחוץ לליבה ($r \gg \xi$, ובקירוב פורמלי $\xi \to 0$) ניתן להתייחס לאמפליטודה של פרמטר הסדר כקבועה בקירוב, $\psi(\mathbf{r}) = \sqrt{\rho_0}\,e^{i\theta(\mathbf{r})}$, ולהשאיר את כל הדינמיקה בפאזה $\theta(\mathbf{r})$ ובשדה המגנטי.
+
+חשוב להבחין כי כאן \emph{לא ניתן} לעבוד בכיול לונדון גלובלי שבו $\nabla\theta = 0$: סביב ציר המערבולת הפאזה מתלפפת סביב המעגל, ולכן לגרדיאנט $\nabla\theta$ יש סירקולציה לא-אפסית שלא ניתנת להסרה על ידי התמרת כיול חלקה. מהצבת $\psi = \sqrt{\rho_0}\,e^{i\theta}$ במשוואת מקסוול--גינזבורג--לנדאו~\eqref{eq:gl_A} מתקבלת משוואת זרם-העל
+\begin{equation}
+\label{eq:maxwell_london_vortex}
+\frac{1}{4\pi}\nabla\times\mathbf{B} = \frac{e^*\rho_0}{m}\left(\nabla\theta - e^*\mathbf{A}\right).
+\end{equation}
+נחלק את שני האגפים ב-$\frac{(e^*)^2\rho_0}{m} = \frac{1}{4\pi\lambda^2}$ ונזכור כי ביחידות $\hbar = c = 1$ מתקיים $\frac{1}{e^*} = \frac{\Phi_0}{2\pi}$. נקבל את הצורה המיידית של משוואת לונדון בנוכחות פאזה משתנה:
+\begin{equation}
+\label{eq:london_potential_form}
+\lambda^2\nabla\times\mathbf{B} + \mathbf{A} = \frac{\Phi_0}{2\pi}\nabla\theta.
+\end{equation}
+
+כעת נבצע אינטגרל מסלולי סגור סביב מסילה $\Gamma$ המקיפה את ציר המערבולת במישור $xy$ ותוחמת משטח $S$ (ראו איור~\ref{fig:vortex_schematic}). באמצעות משפט סטוקס על האיבר $\oint_\Gamma \mathbf{A}\cdot d\mathbf{l} = \int_S \mathbf{B}\cdot d\mathbf{S}$, מתקבלת זהות קוונטיזציית השטפון (\textenglish{fluxoid}):
+\begin{equation}
+\label{eq:fluxoid_quantization}
+\lambda^2\oint_\Gamma (\nabla\times\mathbf{B})\cdot d\mathbf{l} + \int_S \mathbf{B}\cdot d\mathbf{S} = \frac{\Phi_0}{2\pi}\oint_\Gamma \nabla\theta\cdot d\mathbf{l} = n\Phi_0, \qquad n \in \mathbb{Z},
+\end{equation}
+כאשר השוויון האחרון נובע מכך שפרמטר הסדר $\psi = \sqrt{\rho_0}\,e^{i\theta}$ חייב להיות חד-ערכי בהקפה מלאה, ולכן $\Delta\theta = 2\pi n$ (מספר ליפוף שלם $n$). עבור מסילה $\Gamma$ רחוקה מאוד מהליבה ($r \gg \lambda$), השדה והזרמים דועכים אקספוננציאלית כך שהאיבר הראשון מתאפס, ונותר $\Phi = \int \mathbf{B}\cdot d\mathbf{S} = n\Phi_0$ --- השטף הכולל העובר במערבולת מקוונטט במדויק בכפולות שלמות של קוונטת השטף $\Phi_0$! עבור הליפוף המזערי $n = 1$, המרת שני האיברים באגף שמאל של~\eqref{eq:fluxoid_quantization} לאינטגרלים משטחיים באמצעות משפט סטוקס נותנת
+\begin{equation}
+\int_S d\mathbf{S}\cdot\left[\lambda^2\nabla\times(\nabla\times\mathbf{B}) + \mathbf{B} - \Phi_0\delta^{(2)}(\mathbf{r})\hat{z}\right] = 0,
+\end{equation}
+כאשר $\delta^{(2)}(\mathbf{r})$ היא פונקציית דלתא דו-ממדית במישור $xy$ הממוקמת בציר המערבולת. היות שהשוויון תקף לכל משטח $S$ המכיל את הראשית (עד סקאלת הליבה $\xi \to 0$), האינטגרנד חייב להתאפס מקומית. מהזהות הווקטורית $\nabla\times(\nabla\times\mathbf{B}) = \nabla(\nabla\cdot\mathbf{B}) - \nabla^2\mathbf{B} = -\nabla^2\mathbf{B}$ (משום ש-$\nabla\cdot\mathbf{B} = 0$) מתקבלת \emph{משוואת לונדון המותאמת למערבולת בודדת}.
+
+\begin{defbox}[breakable=false]{משוואת לונדון למערבולת בודדת}
+מחוץ לליבת המערבולת ($r \gg \xi$), השדה המגנטי של מערבולת יחידה הנושאת קוונטת שטף $n = 1$ מקיים את משוואת הלמהולץ הדו-ממדית עם מקור נקודתי:
+\begin{equation}
+\label{eq:modified_london}
+-\lambda^2\nabla^2\mathbf{B} + \mathbf{B} = \Phi_0\,\delta^{(2)}(\mathbf{r})\,\hat{z}.
+\end{equation}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.98]
+  % 3D superconducting slab with a single Abrikosov vortex tube
+  % Back faces
+  \fill[navybg!65] (0,0) -- (5.4,0) -- (6.7,1.15) -- (1.3,1.15) -- cycle; % bottom
+  \fill[navybg!90] (0,0) -- (0,3.1) -- (5.4,3.1) -- (5.4,0) -- cycle; % front
+  \fill[navybg!55] (5.4,0) -- (6.7,1.15) -- (6.7,4.25) -- (5.4,3.1) -- cycle; % right
+  \fill[navybg!40] (0,3.1) -- (5.4,3.1) -- (6.7,4.25) -- (1.3,4.25) -- cycle; % top
+
+  % Slab hidden edges
+  \draw[slate!60, dashed, line width=0.65pt] (0,0) -- (1.3,1.15) -- (6.7,1.15);
+  \draw[slate!60, dashed, line width=0.65pt] (1.3,1.15) -- (1.3,4.25);
+
+  % Magnetic penetration region (radius lambda) inside slab
+  \fill[ochre!22, opacity=0.75] (2.45,0.55) -- (2.45,3.65) arc (180:360:0.90 and 0.28) -- (4.25,0.55) arc (360:180:0.90 and 0.28);
+  \draw[ochre, dashed, line width=0.8pt] (2.45,0.55) -- (2.45,3.65);
+  \draw[ochre, dashed, line width=0.8pt] (4.25,0.55) -- (4.25,3.65);
+  \draw[ochre, dashed, line width=0.8pt] (3.35,0.55) ellipse (0.90 and 0.28);
+  \draw[ochre, line width=0.85pt] (3.35,3.65) ellipse (0.90 and 0.28);
+
+  % Normal vortex core (radius xi)
+  \fill[burgundy!30] (3.13,0.55) -- (3.13,3.65) arc (180:360:0.22 and 0.08) -- (3.57,0.55) arc (360:180:0.22 and 0.08);
+  \draw[burgundy, line width=0.9pt] (3.13,0.55) -- (3.13,3.65);
+  \draw[burgundy, line width=0.9pt] (3.57,0.55) -- (3.57,3.65);
+  \fill[burgundy!55] (3.35,3.65) ellipse (0.22 and 0.08);
+  \draw[burgundy, line width=0.85pt] (3.35,3.65) ellipse (0.22 and 0.08);
+
+  % Flux lines emerging from top and entering bottom
+  \draw[-{Stealth[length=4pt,width=2.8pt]}, burgundy, line width=1.05pt] (3.35, 3.65) -- (3.35, 4.78);
+  \draw[-{Stealth[length=3.5pt,width=2.5pt]}, burgundy, line width=0.85pt] (3.24, 3.65) .. controls (3.18, 4.20) and (2.98, 4.48) .. (2.78, 4.65);
+  \draw[-{Stealth[length=3.5pt,width=2.5pt]}, burgundy, line width=0.85pt] (3.46, 3.65) .. controls (3.52, 4.20) and (3.72, 4.48) .. (3.92, 4.65);
+  \draw[burgundy, line width=0.85pt] (3.35, -0.35) -- (3.35, 0.55);
+
+  % Circulating supercurrent loop J_s around vortex on top surface & contour Gamma
+  \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, line width=1.1pt] (3.35+0.58, 3.65) arc (0:310:0.58 and 0.18);
+  \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, line width=1.0pt, densely dotted] (3.35+1.35, 3.65) arc (0:345:1.35 and 0.42);
+
+  % Visible slab edges
+  \draw[navy, line width=0.95pt] (0,0) -- (5.4,0) -- (5.4,3.1) -- (0,3.1) -- cycle;
+  \draw[navy, line width=0.95pt] (0,3.1) -- (1.3,4.25) -- (6.7,4.25) -- (5.4,3.1);
+  \draw[navy, line width=0.95pt] (5.4,0) -- (6.7,1.15) -- (6.7,4.25);
+
+  % Slab thickness L dimension
+  \draw[{Stealth[length=3.5pt,width=2.5pt]}-{Stealth[length=3.5pt,width=2.5pt]}, slate, line width=0.85pt] (7.15, 1.15) -- (7.15, 4.25);
+  \node[right, slate, font=\small] at (7.22, 2.70) {$L$};
+
+  % Labels cleanly outside overlaps
+  \node[burgundy, font=\small] at (3.35, 5.02) {$\Phi_0 = \frac{hc}{e^*}$};
+  \node[navy, font=\footnotesize] at (1.18, 3.92) {\texthebrew{מסילה $\Gamma$}};
+  \draw[shortarrow, navy, line width=0.75pt] (1.78, 3.84) -- (2.06, 3.74);
+
+  \node[navy, font=\footnotesize] at (5.38, 3.95) {$\mathbf{J}_s$};
+  \draw[shortarrow, navy, line width=0.75pt] (5.14, 3.90) -- (3.96, 3.72);
+
+  \node[burgundy, font=\footnotesize, align=right] at (-1.55, 2.20) {\texthebrew{ליבה נורמלית}\\\texthebrew{רדיוס $\xi$}};
+  \draw[shortarrow, burgundy, line width=0.8pt] (-0.55, 2.20) -- (3.08, 2.20);
+
+  \node[ochre, font=\footnotesize, align=right] at (-1.55, 1.05) {\texthebrew{אזור חדירת השדה}\\\texthebrew{רדיוס $\lambda \gg \xi$}};
+  \draw[shortarrow, ochre, line width=0.8pt] (-0.35, 1.05) -- (2.40, 1.05);
+
+  % External field arrow H
+  \draw[-{Stealth[length=4.5pt,width=3.2pt]}, slate, line width=1.1pt] (7.95, 1.80) -- (7.95, 3.55);
+  \node[right, slate, font=\small] at (8.05, 2.68) {$\mathbf{H}$};
+\end{tikzpicture}
+\end{english}
+\caption{תרשים סכמטי של מערבולת אבריקוסוב יחידה החוצה דגם על-מוליך בעובי $L$ תחת שדה חיצוני $\mathbf{H}$. השטף המקוונטט $\Phi_0$ עובר דרך ליבה נורמלית צרה ברדיוס $\xi$ (אדום) ומתפשט אל צינור מגנטי רחב יותר ברדיוס $\lambda \gg \xi$ (כתום) המוקף בזרמי-על סירקולטיביים $\mathbf{J}_s$ (כחול). אינטגרציה סביב המסילה $\Gamma$ מניבה את משוואת לונדון המותאמת~\eqref{eq:modified_london}.}
+\label{fig:vortex_schematic}
+\end{figure}
+
+\subsection[פרופיל השדה המגנטי \textenglish{$B(r)$}: פונקציית בסל \textenglish{$K_0(r/\lambda)$}]{פרופיל השדה המגנטי $B(r)$: פונקציית בסל מותאמת $K_0(r/\lambda)$\timestamp{02:06:10}}
+
+בסימטריה גלילית ($\mathbf{B} = B(r)\hat{z}$), מחוץ לראשית ($r > 0$) משוואה~\eqref{eq:modified_london} היא משוואת בסל המותאמת מסדר אפס:
+\begin{equation}
+r^2 B''(r) + r B'(r) - \frac{r^2}{\lambda^2} B(r) = 0.
+\end{equation}
+הפתרון היחיד הדועך באינסוף הוא פונקציית בסל המותאמת מסוג שני מסדר אפס, $K_0(r/\lambda)$, כאשר קבוע הנרמול נקבע מהתנהגות המקור הדלתאי בקרבת הראשית ($r \ll \lambda$): בתחום זה האיבר השני $\mathbf{B}$ זניח ביחס לאיבר $-\lambda^2\nabla^2\mathbf{B}$, ומתקבלת משוואת פואסון הדו-ממדית
+\begin{equation}
+-\frac{\lambda^2}{\Phi_0}\nabla^2 B(r) = \delta^{(2)}(\mathbf{r}).
+\end{equation}
+הואיל ופונקציית גרין של הלפלסיאן בשני ממדים היא לוגריתמית, $-\nabla^2\left(\frac{1}{2\pi}\ln\frac{\lambda}{r}\right) = \delta^{(2)}(\mathbf{r})$, מתקבל הנרמול המדויק והפתרון השלם לכל $r \gg \xi$:
+\begin{equation}
+\label{eq:vortex_B_exact}
+B(r) = \frac{\Phi_0}{2\pi\lambda^2}\,K_0\!\left(\frac{r}{\lambda}\right) \qquad (r \gg \xi).
+\end{equation}
+משתי האסימפטוטיקות הידועות של $K_0(u)$ עולים מיד שני תחומי ההתנהגות הפיזיקליים:
+\begin{equation}
+\label{eq:vortex_B_asymp}
+B(r) \approx \begin{cases}
+\dfrac{\Phi_0}{2\pi\lambda^2}\ln\!\left(\dfrac{\lambda}{r}\right), & \xi \ll r \ll \lambda, \\[10pt]
+\dfrac{\Phi_0}{\sqrt{8\pi\lambda^3 r}}\,e^{-r/\lambda}, & r \gg \lambda.
+\end{cases}
+\end{equation}
+לפיכך, השדה המגנטי מתבדר לוגריתמית בהתקרבות אל ליבת המערבולת (ונחתך ב-$r \sim \xi$, שם פרמטר הסדר צונח לאפס) ודועך אקספוננציאלית מעבר לעומק החדירה $\lambda$, כפי שמוצג בחישוב המדויק באיור~\ref{fig:vortex_profile} (סעיף \textenglish{(a)}).
+
+\subsection[אנרגיית המערבולת, \textenglish{$H_{c1}$} וסיכום השדות הקריטיים]{אנרגיית המערבולת, השדה הקריטי התחתון $H_{c1}$ וסיכום השדות הקריטיים\timestamp{02:08:50}}
+
+כעת ניתן להעריך את האנרגיה ליחידת אורך $\epsilon$ של מערבולת בודדת בגבול $\kappa = \lambda/\xi \gg 1$. מחוץ לליבה ($r \ge \xi$), האנרגיה החופשית העודפת של המערבולת מורכבת מהאנרגיה הקינטית של זרמי-העל ומאנרגיית השדה המגנטי:
+\begin{equation}
+\label{eq:vortex_F_start}
+F_{\mathrm{vortex}} = \int_{r \ge \xi} d^3 r \left[\frac{\rho_0}{2m}\left(\nabla\theta - e^*\mathbf{A}\right)^2 + \frac{\mathbf{B}^2}{8\pi}\right].
+\end{equation}
+מהצבת משוואת מקסוול~\eqref{eq:maxwell_london_vortex}, $\nabla\theta - e^*\mathbf{A} = \frac{m}{4\pi e^*\rho_0}\nabla\times\mathbf{B}$, ומהשימוש ב-$\lambda^2 = \frac{m}{4\pi(e^*)^2\rho_0}$, הופך האיבר הקינטי לצורה הפשוטה $\frac{\lambda^2}{8\pi}(\nabla\times\mathbf{B})^2$:
+\begin{equation}
+\label{eq:vortex_F_B}
+F_{\mathrm{vortex}} = \frac{1}{8\pi}\int_{r \ge \xi} d^3 r \left[\lambda^2(\nabla\times\mathbf{B})^2 + \mathbf{B}^2\right].
+\end{equation}
+
+בתחום הביניים $\xi \ll r \ll \lambda$ מתקיים $|\nabla\times\mathbf{B}| = |B'(r)| \approx \frac{\Phi_0}{2\pi\lambda^2 r}$, ולכן האיבר הראשון מתנהג כ-$1/r^2$ ושולט באופן לוגריתמי באינטגרל לעומת האיבר השני ($\sim \ln^2(\lambda/r)$) ולעומת אנרגיית הליבה ($\sim \xi^2 H_c^2$, שאינה כוללת את הלוגריתם הגדול $\ln\kappa$). באינטגרציה הגלילית על תחום השליטה $\xi \le r \le \lambda$ מתקבל
+\begin{equation}
+\label{eq:vortex_F_eval}
+F_{\mathrm{vortex}} \approx L\int_{\xi}^{\lambda} 2\pi r\,dr\,\frac{\lambda^2}{8\pi}\left(\frac{\Phi_0}{2\pi\lambda^2 r}\right)^2
+= L\,\left(\frac{\Phi_0}{4\pi\lambda}\right)^2 \ln\!\left(\frac{\lambda}{\xi}\right).
+\end{equation}
+מכאן אנרגיית הקו של מערבולת יחידה היא $\epsilon = \left(\frac{\Phi_0}{4\pi\lambda}\right)^2\ln(\lambda/\xi)$.
+
+\begin{aibox}[breakable=false]{גזירה מדויקת באינטגרציה בחלקים ואי-יציבותן של מערבולות בעלות $n \ge 2$}
+באמצעות הזהות הווקטורית $\nabla\cdot[\mathbf{B}\times(\nabla\times\mathbf{B})] = (\nabla\times\mathbf{B})^2 - \mathbf{B}\cdot[\nabla\times(\nabla\times\mathbf{B})]$ ומשוואת לונדון $\lambda^2\nabla\times(\nabla\times\mathbf{B}) + \mathbf{B} = 0$ מחוץ לליבה ($r > \xi$), ניתן לכתוב את האינטגרנד המדויק של~\eqref{eq:vortex_F_B} כדיברגנץ שלם:
+\[
+\epsilon = \frac{\lambda^2}{8\pi}\int_{r \ge \xi} d^2 r\,\nabla\cdot\left[\mathbf{B}\times(\nabla\times\mathbf{B})\right] = \frac{\lambda^2}{4}\,\xi\,B(\xi)\left(-B'(\xi)\right).
+\]
+הצבת $B(r) = \frac{\Phi_0}{2\pi\lambda^2}K_0(r/\lambda)$ מניבה $\epsilon = \left(\frac{\Phi_0}{4\pi\lambda}\right)^2 \frac{\xi}{\lambda}K_0\!\left(\frac{\xi}{\lambda}\right)K_1\!\left(\frac{\xi}{\lambda}\right)$, ובגבול $\kappa = \lambda/\xi \gg 1$ (שבו $u K_1(u) \to 1$ ו-$K_0(u) \approx \ln(1/u)$) משוחזר במדויק הביטוי $\epsilon = \left(\frac{\Phi_0}{4\pi\lambda}\right)^2\ln\kappa$ כולל תרומת $B^2$!
+
+יתר על כן, עבור מערבולת בעלת מספר ליפוף $n$ השטף הוא $n\Phi_0$, ולכן האנרגיה ליחידת אורך גדלה ריבועית: $\epsilon_n = n^2\epsilon_1$. פירוק של מערבולת $n$ ל-$n$ מערבולות נפרדות בעלות $n=1$ מוריד את האנרגיה מ-$n^2\epsilon_1$ ל-$n\epsilon_1 < n^2\epsilon_1$ (עבור אותו שטף כולל ורווח מגנטי זהה). זו הסיבה שכל מערבולת בפאזת אבריקוסוב נושאת קוונטת שטף בודדת $n = 1$ בלבד.
+\end{aibox}
+
+הצבת $\epsilon$ בנוסחה התרמודינמית~\eqref{eq:Hc1_general} נותנת סופית את השדה הקריטי התחתון, ומשלימה את שלישיית השדות הקריטיים בתורת גינזבורג--לנדאו.
+
+\begin{defbox}[breakable=false]{סיכום שלושת השדות הקריטיים בתורת גינזבורג--לנדאו ($\kappa > 1/\sqrt{2}$)}
+עבור מוליך-על מסוג \textenglish{II} ($\kappa = \lambda/\xi > 1/\sqrt{2}$), שלושת השדות הקריטיים נתונים על ידי
+\begin{equation}
+\label{eq:three_critical_fields}
+H_{c1} \approx \frac{\Phi_0}{4\pi\lambda^2}\ln\!\left(\frac{\lambda}{\xi}\right), \qquad
+H_c = \frac{1}{\sqrt{2}}\,\frac{\Phi_0}{2\pi\lambda\xi} = \sqrt{\frac{4\pi\mu^2}{V_0}}, \qquad
+H_{c2} = \frac{\Phi_0}{2\pi\xi^2}.
+\end{equation}
+מכאן נובעת ההיררכיה והתפצלותם של השדות ביחס ל-$H_c$:
+\begin{equation}
+\label{eq:critical_field_ratios}
+\frac{H_{c1}}{H_c} \approx \frac{\ln\kappa}{\sqrt{2}\,\kappa} < 1 < \sqrt{2}\,\kappa = \frac{H_{c2}}{H_c}
+\quad \Longrightarrow \quad
+H_{c1} < H_c < H_{c2}.
+\end{equation}
+\end{defbox}
+
+באיור~\ref{fig:vortex_profile} (סעיף \textenglish{(b)}) מודגמת התפצלות השדות הקריטיים כפונקציה של $\kappa$: בנקודה הקריטית $\kappa_c = 1/\sqrt{2}$ שלושת השדות מתלכדים לערך אחד ($H_{c1} = H_c = H_{c2}$), וככל ש-$\kappa$ גדל הפאזה המעורבת מתרחבת משמעותית --- $H_{c2}$ עולה ליניארית עם $\kappa$ ואילו $H_{c1}$ יורד כ-$\ln\kappa / \kappa$. טבלה~\ref{tab:critical_fields_summary} מרכזת את התכונות המרכזיות של שלושת השדות.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_vortex_profile.pdf}
+\end{english}
+\caption{(סעיף \textenglish{(a)}) המבנה הרדיאלי של מערבולת אבריקוסוב עבור $\kappa = 10$ ($\xi = 0.1\lambda$): השדה המגנטי המדויק $B(r)/B_0 = K_0(r/\lambda)$ (כחול, כאשר $B_0 = \Phi_0/(2\pi\lambda^2)$) בהשוואה לקירוב הלוגריתמי $\ln(\lambda/r)$ (כתום מקווקו) ולדעיכה האקספוננציאלית (אפור מנוקד), לצד החלמת פרמטר הסדר $|\psi(r)|/\sqrt{\rho_0}$ (אדום) מחוץ לליבה הצרה $r \lesssim \xi$. (סעיף \textenglish{(b)}) התפצלות השדות הקריטיים המנורמלים $H_{c2}/H_c$ (כחול) ו-$H_{c1}/H_c$ (אדום --- פתרון מלא הכולל תרומת ליבה; כתום מנוקד --- קירוב לוגריתמי מוביל $\ln\kappa/(\sqrt{2}\kappa)$) מעבר לנקודת האיחוד $\kappa_c = 1/\sqrt{2}$.}
+\label{fig:vortex_profile}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{R{4.5cm} C{2.6cm} C{3.4cm} C{4.0cm}}
+\toprule
+\textbf{משמעות פיזיקלית} & \textbf{יחס ל-$H_c$} & \textbf{תלות ב-$T$ ליד $T_c$} & \textbf{ביטוי בתורת \textenglish{GL}} \\
+\midrule
+חדירת המערבולת הראשונה ($\Phi_0$) & $\approx \frac{\ln\kappa}{\sqrt{2}\kappa}$ & $\propto (T_c - T)$ & $H_{c1} \approx \frac{\Phi_0}{4\pi\lambda^2}\ln\!\left(\frac{\lambda}{\xi}\right)$ \\
+שוויון אנרגיית העיבוי לאנרגיה מגנטית & $1$ & $\propto (T_c - T)$ & $H_c = \frac{1}{\sqrt{2}}\frac{\Phi_0}{2\pi\lambda\xi} = \sqrt{\frac{4\pi\mu^2}{V_0}}$ \\
+חפיפת ליבות מערבולות; קריסת על-מוליכות נפחית & $\sqrt{2}\kappa$ & $\propto (T_c - T)$ & $H_{c2} = \frac{\Phi_0}{2\pi\xi^2}$ \\
+\bottomrule
+\end{tabular}
+\caption{סיכום השדות הקריטיים בתורת גינזבורג--לנדאו עבור מוליכי-על מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$).}
+\label{tab:critical_fields_summary}
+\end{table}
+
+\begin{rulebox}[breakable=false]{כללי אצבע לסיווג מוליך-על בשדה מגנטי}
+\begin{itemize}
+  \item חשבו את פרמטר גינזבורג--לנדאו $\kappa = \lambda/\xi$: אם $\kappa < 1/\sqrt{2}$ המוליך הוא מסוג \textenglish{I} (מעבר מסדר ראשון ב-$H_c$); אם $\kappa > 1/\sqrt{2}$ המוליך הוא מסוג \textenglish{II} (פאזה מעורבת בין $H_{c1}$ ל-$H_{c2}$).
+  \item ליד $T_c$, כל שלושת השדות הקריטיים מתאפסים ליניארית כ-$(T_c - T)$, ואילו יחסיהם $H_{c2}/H_c = \sqrt{2}\kappa$ ו-$H_{c1}/H_c \approx \ln\kappa/(\sqrt{2}\kappa)$ כמעט בלתי תלויים בטמפרטורה.
+  \item במוליך-על מסוג \textenglish{II} קיצוני ($\kappa \gg 1$), השדה הקריטי העליון $H_{c2}$ יכול לעלות בסדרי גודל על $H_c$, עובדה המאפשרת יישומים במגנטים על-מוליכים רבי-עוצמה.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

@@ -1,0 +1,922 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{9}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=8qHHkEaaWjA}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 9: צפיפות מצבים וחום סגולי ב-BCS וגזירת תורת גינצבורג–לנדאו (גורקוב)}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: COVER + GLANCE
+% ============================================================
+\thispagestyle{empty}
+
+\makelectureheader[פרופ' יונתן רוכמן \;|\; אוניברסיטת בר-אילן \;|\; \textenglish{16.7.2024}]{צפיפות מצבים וחום סגולי בתורת \textenglish{BCS} וגזירת תורת גינצבורג--לנדאו (גורקוב)}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{צפיפות המצבים הקוואזי-חלקיקית ושיאי הקוהרנטיות:} עבור דיספרסיית בוגוליובוב $E_{\mathbf{k}} = \sqrt{[v_F(k - k_F)]^2 + |\Delta|^2}$ מתקבלת צפיפות מצבי עירורים $\nu_{\mathrm{qp}}(\varepsilon) = 2N(0)\frac{\varepsilon}{\sqrt{\varepsilon^2 - |\Delta|^2}}\theta(\varepsilon - |\Delta|)$ וצפיפות מצבים חד-חלקיקית סימטרית $\nu_{\mathrm{el}}(\varepsilon) = N(0)\frac{|\varepsilon|}{\sqrt{\varepsilon^2 - |\Delta|^2}}\theta(|\varepsilon| - |\Delta|)$. ההתבדרות השורשית ב-$\varepsilon = \pm|\Delta|$ נובעת מכך שהמינימום שוכן על כדור פרמי (בעיה אפקטיבית חד-ממדית), ונמרחת בניסוי ל"שיאי קוהרנטיות" עקב טמפרטורה סופית, אי-סדר שובר זוגות או אי-אחידות ב-$T_c$.
+  \item \textbf{החום הסגולי והקפיצה האוניברסלית ב-$T_c$:} מאנטרופיית גז פרמיונים חופשי של בוגוליובונים מתקבל $c_v = \frac{2}{L^3}\sum_{\mathbf{k}}\frac{\operatorname{sech}^2(E_{\mathbf{k}}/2T)}{4T^2}\bigl[E_{\mathbf{k}}^2 - \frac{T}{2}\frac{\partial(\Delta^2)}{\partial T}\bigr]$. בגבול $T \ll T_c$ החום הסגולי דועך מעריכית, $c_v \simeq 2\sqrt{2\pi}\,N(0)\,\Delta(\Delta/T)^{3/2}e^{-\Delta/T}$; מעל $T_c$ הוא לינארי כבמתכת נורמלית, $c_v^+ = \gamma T_c$ עם מקדם זומרפלד $\gamma = \frac{2\pi^2}{3}N(0)$; ובמעבר $T \to T_c^-$ מופיעה קפיצה אוניברסלית חדת-מדידה $\frac{c_v^- - c_v^+}{\gamma T_c} = \frac{12}{7\zeta(3)} \approx 1.43$.
+  \item \textbf{טרנספורמציית האברד--סטרטונוביץ' ומרחב נמבו:} פירוק מדויק של אינטראקציית המגע המושכת $S_{\mathrm{int}} = -V\int_0^\beta d\tau\int d^d x\,\bar{c}_\uparrow\bar{c}_\downarrow c_\downarrow c_\uparrow$ בערוץ הזיווג הסינגלטי באמצעות השדה הבוזוני המשתנה $\Delta(\tau,\mathbf{r})$ מביא לפעולה ריבועית בספינורי נמבו $\Psi = (c_\uparrow,\bar{c}_\downarrow)^T$. אינטגרציה גאוסיאנית על הפרמיונים מניבה את הפעולה הבוזונית המדויקת $S[\bar{\Delta},\Delta] = \int_0^\beta d\tau\int d^d x\,\frac{|\Delta|^2}{V} - \operatorname{Tr}\ln\mathcal{G}^{-1}$, שנקודת האוכף האחידה שלה משחזרת את משוואת הפער של \textenglish{BCS}.
+  \item \textbf{פיתוח $\operatorname{Tr}\ln$ וגזירת מקדמי גינצבורג--לנדאו ($r, u, \frac{1}{2\eta}$):} פיתוח $-\operatorname{Tr}\ln(\idop + \mathcal{G}_0\hat{\Delta}) = \sum_{n=1}^\infty \frac{1}{2n}\operatorname{Tr}[(\mathcal{G}_0\hat{\Delta})^{2n}]$ (חזקות אי-זוגיות מתאפסות מאינווריאנטיות כיול) מניב דיאגרמת בועה ($n=2$) ודיאגרמת תיבה ($n=4$). חישוב סכומי מצובארה בקרבת $T_c$ נותן $r(T) \approx N(0)\bigl(\frac{T}{T_c} - 1\bigr)$, $u = \frac{7N(0)\zeta(3)}{8\pi^2 T_c^2}$ (וסוגר את השיפוע $|\Delta(T)|^2 = \frac{8\pi^2}{7\zeta(3)}T_c(T_c - T)$ ששימש לחישוב הקפיצה ב-$c_v$) וכן $\frac{1}{2\eta} = \frac{7\zeta(3)v_F^2 N(0)}{48\pi^2 T_c^2}$.
+  \item \textbf{אורך הקוהרנטיות והמיפוי של גורקוב בין $\Delta$ ל-$\psi$:} מיחס איבר הגרדיאנט ואיבר המסה מתקבל אורך הקוהרנטיות בקרבת $T_c$, $\xi^2(T) = -\frac{1}{2\eta r(T)} = \frac{7\zeta(3)v_F^2}{48\pi^2 T_c(T_c - T)} = \frac{v_F^2}{6|\Delta(T)|^2}$. השוואת האיבר הקינטי $\frac{1}{2\eta}|(-i\nabla - e_*\mathbf{A})\Delta|^2$ לנרמול הקנוני של שדה גינצבורג--לנדאו $\frac{1}{2m_*}|(-i\nabla - e_*\mathbf{A})\psi|^2$ ($m_* = 2m$) מניבה את יחס גורקוב (\textenglish{1959}): $\frac{|\psi|^2}{|\Delta|^2} = \frac{2m}{\eta} = \frac{7\zeta(3)}{8\pi^2}\frac{n}{T_c^2}$.
+\end{itemize}
+\end{glancebox}
+
+% ============================================================
+% PAGE 2: TOC + NOTATION TABLE
+% ============================================================
+\clearpage
+\thispagestyle{plain}
+
+\tableofcontents
+
+\vspace{0.35em}
+\section*{טבלת סימונים ומוסכמות}
+
+נשמרות היחידות הטבעיות $\hbar = 1$ ו-$k_B = 1$, וכן יחידות גאוסיאניות לאלקטרומגנטיות ($c = 1$). הנפח התלת-ממדי מסומן ב-$L^3$, ו-$N(0) = \frac{k_F^2}{2\pi^2 v_F}$ מציין את צפיפות המצבים \textbf{לכיוון ספין אחד} על משטח פרמי.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{R{11.5cm} R{4.3cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+מהירות פרמי, תנע פרמי, תדירות דביי וגבול תנע תואם $k_D = \omega_D / v_F$ & $v_F,\; k_F,\; \omega_D,\; k_D$ \\
+אנרגיה חד-חלקיקית ביחס לאנרגיית פרמי $\xi_{\mathbf{k}} = \frac{k^2}{2m} - \mu \approx v_F(k - k_F)$ & $\xi_{\mathbf{k}}$ \\
+צפיפות מצבים נורמלית לספין אחד $N(0) = \frac{k_F^2}{2\pi^2 v_F}$, קבוע צימוד $\lambda = N(0)V$ וצפיפות אלקטרונים $n = \frac{k_F^3}{3\pi^2}$ & $N(0),\; \lambda,\; n$ \\
+פרמטר הפער העל-מוליך (ושדה האברד--סטרטונוביץ' המשתנה $\Delta(\tau,\mathbf{r})$) ודיספרסיית בוגוליובוב & $\Delta,\; E_{\mathbf{k}} = \sqrt{\xi_{\mathbf{k}}^2 + |\Delta|^2}$ \\
+צפיפות מצבי עירורי בוגוליובוב ($\varepsilon > 0$) וצפיפות מצבים חד-חלקיקית סימטרית (מנהור) & $\nu_{\mathrm{qp}}(\varepsilon),\; \nu_{\mathrm{el}}(\varepsilon)$ \\
+התפלגות פרמי--דיראק $n_{\mathrm{FD}}(E) = (e^{E/T}+1)^{-1}$, אנטרופיה וחום סגולי ליחידת נפח $c_v = C_v / L^3$ & $n_{\mathrm{FD}},\; S,\; c_v$ \\
+מקדם זומרפלד $\gamma = \frac{2\pi^2}{3}N(0)$, קבוע אוילר--מסקרוני $\gamma_E \approx 0.5772$ ופונקציית זטא $\zeta(3) \approx 1.202$ & $\gamma,\; \gamma_E,\; \zeta(3)$ \\
+מטען ומסת אלקטרון ($e, m$), מטען ומסת זוג קופר ($e_* = 2e$, $m_* = 2m$) וארבע-פוטנציאל & $e,\; m,\; e_*,\; m_*,\; A_\mu$ \\
+ספינור נמבו $\Psi = (c_\uparrow, \bar{c}_\downarrow)^T$, מטריצת פער $\hat{\Delta} = \begin{psmallmatrix}0 & -\Delta \\ -\bar{\Delta} & 0\end{psmallmatrix}$ ופונקציית גרין של גורקוב & $\Psi,\; \hat{\Delta},\; \mathcal{G},\; \mathcal{G}_0$ \\
+תדירות מצובארה פרמיונית $\omega_n = (2n+1)\pi T$ ובוזונית $\Omega_m = 2m\pi T$; ארבע-תנע $k = (i\omega_n,\mathbf{k})$, $q = (i\Omega_m,\mathbf{q})$ & $\omega_n,\; \Omega_m,\; k,\; q$ \\
+פונקציות גרין חופשיות לאלקטרונים $G_e(k) = (-i\omega_n + \xi_{\mathbf{k}})^{-1}$ ולחורים $G_h(k) = (-i\omega_n - \xi_{\mathbf{k}})^{-1}$ & $G_e(k),\; G_h(k)$ \\
+מקדמי גינצבורג--לנדאו במונחי $\Delta$, אורך קוהרנטיות $\xi(T)$ ושדה גינצבורג--לנדאו המנורמל & $r(T),\; u,\; \frac{1}{2\eta},\; \xi(T),\; \psi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% CHAPTER 1: BCS DENSITY OF STATES & COHERENCE PEAKS
+% ============================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{צפיפות המצבים הקוואזי-חלקיקית ושיאי הקוהרנטיות בתורת \textenglish{BCS}}
+\label{sec:bcs-dos}
+
+\subsection[חזרה על עיקרי תורת BCS וחישוב צפיפות המצבים]{חזרה על עיקרי תורת \textenglish{BCS} וחישוב צפיפות המצבים\timestamp{00:00:25}}
+
+נקודת המוצא המיקרוסקופית לתיאור על-מוליך קונבנציונלי היא המילטוניאן \textenglish{BCS}, המתאר פרמיונים בקרבת משטח פרמי (בטווח אנרגיה $|\xi_{\mathbf{k}}| \le \omega_D$) המקיימים אינטראקציית משיכה אפקטיבית בערוץ הזיווג:
+\begin{equation}
+\label{eq:bcs-hamiltonian}
+H_{\mathrm{BCS}} = \sum_{\mathbf{k},\sigma} v_F(k - k_F)\, c^\dagger_{\mathbf{k}\sigma} c_{\mathbf{k}\sigma}
+- \frac{V}{L^3}\sum_{\mathbf{k},\mathbf{p}} c^\dagger_{\mathbf{k}\uparrow} c^\dagger_{-\mathbf{k}\downarrow} c_{-\mathbf{p}\downarrow} c_{\mathbf{p}\uparrow}.
+\end{equation}
+במסגרת קירוב השדה הממוצע וטרנספורמציית בוגוליובוב מתקבל המילטוניאן אלכסוני במונחי אופרטורי עירור קוואזי-חלקיקיים פרמיוניים $\alpha_{\mathbf{k}}, \beta_{\mathbf{k}}$:
+\begin{equation}
+\label{eq:bcs-mf}
+H_{\mathrm{MF}} = \sum_{\mathbf{k}} E_{\mathbf{k}}\bigl(\alpha^\dagger_{\mathbf{k}}\alpha_{\mathbf{k}} + \beta^\dagger_{\mathbf{k}}\beta_{\mathbf{k}}\bigr) + E_{\mathrm{GS}},
+\qquad
+E_{\mathbf{k}} = \sqrt{\bigl[v_F(k - k_F)\bigr]^2 + |\Delta|^2}.
+\end{equation}
+בגבול הצימוד החלש ($\lambda \equiv N(0)V \ll 1$, כאשר $N(0) = \frac{k_F^2}{2\pi^2 v_F}$ היא צפיפות המצבים לספין אחד בתלת-ממד), פתרון משוואת העקביות העצמית מניב את פער האנרגיה באפס מוחלט, את הטמפרטורה הקריטית ואת צפיפות אנרגיית העיבוי השלילית (המבטיחה את יציבות המצב העל-מוליך ביחס למצב הנורמלי):
+\begin{equation}
+\label{eq:bcs-recap}
+\Delta(0) = 2\omega_D e^{-1/\lambda}, \qquad
+T_c = 2\omega_D \frac{e^{\gamma_E}}{\pi} e^{-1/\lambda} = \frac{e^{\gamma_E}}{\pi}\Delta(0), \qquad
+\frac{E_{\mathrm{GS}} - E_N}{L^3} = -\frac{|\Delta|^2 N(0)}{2},
+\end{equation}
+כאשר $\gamma_E \approx 0.5772$ הוא קבוע אוילר--מסקרוני, כך שמתקבל היחס האוניברסלי $\Delta(0)/T_c = \pi e^{-\gamma_E} \approx 1.764$ (או $2\Delta(0)/T_c \approx 3.53$).
+
+כדי לחשב תכונות תרמודינמיות ותגובות ניסיוניות (כגון זרמי מנהור וחום סגולי), נחשב את צפיפות המצבים של עירורי בוגוליובוב (ליחידת נפח ולענף עירור יחיד):
+\begin{equation}
+\label{eq:dos-def}
+\nu_{\mathrm{qp}}(\varepsilon) \equiv \frac{1}{L^3}\sum_{\mathbf{k}} \delta(\varepsilon - E_{\mathbf{k}})
+= \int \frac{d^3 k}{(2\pi)^3}\,\delta\!\left(\varepsilon - \sqrt{\bigl[v_F(k - k_F)\bigr]^2 + |\Delta|^2}\right).
+\end{equation}
+היות שהאינטגרנד איזוטרופי ומרוכז בקליפה דקה סביב משטח פרמי ($|v_F(k-k_F)| \le \omega_D \ll \varepsilon_F$), מבצעים אינטגרציה על הזווית המרחבית ($4\pi$), מציבים $k^2 \approx k_F^2$ ועוברים למשתנה האנרגיה הנורמלי $x \equiv v_F(k - k_F)$ עם יעקוביאן $dk = dx / v_F$:
+\begin{equation}
+\label{eq:dos-step1}
+\nu_{\mathrm{qp}}(\varepsilon) = \underbrace{\frac{4\pi}{(2\pi)^3}\frac{k_F^2}{v_F}}_{=\,N(0)} \int_{-\omega_D}^{\omega_D} dx\,\delta\!\left(\varepsilon - \sqrt{x^2 + |\Delta|^2}\right)
+= 2N(0)\int_0^{\omega_D} dx\,\delta\!\left(\varepsilon - \sqrt{x^2 + |\Delta|^2}\right),
+\end{equation}
+כאשר הגורם $2$ נובע מכך שהפונקציה $\sqrt{x^2 + |\Delta|^2}$ זוגית ב-$x$ (מצבים אלקטרוניים מעל משטח פרמי, $x > 0$, ומצבי חורים מתחתיו, $x < 0$, מתמפים שניהם לאותה אנרגיית עירור חיובית). עבור $\varepsilon < |\Delta|$ אין כל $x$ ממשי המאפס את הארגומנט של פונקציית הדלתא, ולכן הצפיפות מתאפסת זהותית בתוך הפער. עבור $\varepsilon > |\Delta|$ (ועד לקיטעון $\sqrt{\omega_D^2 + |\Delta|^2}$), נשתמש בכלל פונקציית הדלתא של פונקציה, $\delta(g(x)) = \delta(x - x_0)/|g'(x_0)|$, כאשר $g(x) = \varepsilon - \sqrt{x^2 + |\Delta|^2}$, השורש החיובי הוא $x_0 = \sqrt{\varepsilon^2 - |\Delta|^2}$, והנגזרת היא $|g'(x)| = x/\sqrt{x^2 + |\Delta|^2}$:
+\begin{equation}
+\label{eq:dos-step2}
+\nu_{\mathrm{qp}}(\varepsilon) = 2N(0)\int_0^{\omega_D} dx\,\frac{\delta\!\bigl(x - \sqrt{\varepsilon^2 - |\Delta|^2}\bigr)}{x/\sqrt{x^2 + |\Delta|^2}}\,\theta(\varepsilon - |\Delta|)
+= 2N(0)\frac{\varepsilon}{\sqrt{\varepsilon^2 - |\Delta|^2}}\,\theta(\varepsilon - |\Delta|).
+\end{equation}
+
+בהקשר של ניסויי מנהור (\textenglish{STM / tunneling spectroscopy}) מודדים את צפיפות המצבים החד-חלקיקית (האלקטרונית) $\nu_{\mathrm{el}}(\varepsilon)$ עבור אנרגיות חיוביות ושליליות ביחס לרמת פרמי. התוצאה המלאה לשתי ההגדרות מסוכמת בתיבה הבאה.
+
+\begin{defbox}[breakable=false]{צפיפות המצבים בעל-מוליך \textenglish{BCS}}
+צפיפות מצבי עירורי בוגוליובוב ($\varepsilon > 0$, לענף ספין יחיד) וצפיפות המצבים החד-חלקיקית הסימטרית (לספין אחד, $\varepsilon \in (-\infty,\infty)$) נתונות בהתאמה על-ידי:
+\begin{equation}
+\label{eq:bcs-dos-summary}
+\nu_{\mathrm{qp}}(\varepsilon) = 2N(0)\frac{\varepsilon}{\sqrt{\varepsilon^2 - |\Delta|^2}}\,\theta(\varepsilon - |\Delta|),
+\qquad
+\nu_{\mathrm{el}}(\varepsilon) = N(0)\frac{|\varepsilon|}{\sqrt{\varepsilon^2 - |\Delta|^2}}\,\theta(|\varepsilon| - |\Delta|).
+\end{equation}
+עבור $|\varepsilon| \gg |\Delta|$ מתכנסת צפיפות המצבים החד-חלקיקית חזרה לערך המתכתי הנורמלי $\nu_{\mathrm{el}}(\varepsilon)/N(0) \to 1$, בעוד שבשפת הפער $\varepsilon \to \pm|\Delta|$ מופיעה התבדרות שורשית הפוכה, $\nu_{\mathrm{el}}(\varepsilon) \propto (|\varepsilon| - |\Delta|)^{-1/2}$.
+\end{defbox}
+
+הפער בגורם $2$ בין $\nu_{\mathrm{qp}}(\varepsilon)$ לבין $\nu_{\mathrm{el}}(\varepsilon)$ נובע מהאופן שבו משקלי הקוהרנטיות של בוגוליובוב מפצלים את ספקטרום האלקטרון בין ענף העירור החיובי והשלילי, כמפורט להלן.
+
+\begin{aibox}[breakable=false]{הקשר בין צפיפות מצבי העירורים $\nu_{\mathrm{qp}}(\varepsilon)$ לצפיפות המצבים החד-חלקיקית $\nu_{\mathrm{el}}(\varepsilon)$}
+בטרנספורמציית בוגוליובוב, האופרטור האלקטרוני $c_{\mathbf{k}\uparrow} = u_{\mathbf{k}}\alpha_{\mathbf{k}} + v_{\mathbf{k}}\beta^\dagger_{-\mathbf{k}}$ משלב יצירת עירור באנרגיה $+E_{\mathbf{k}}$ במשקל $u_{\mathbf{k}}^2 = \frac{1}{2}(1 + \xi_{\mathbf{k}}/E_{\mathbf{k}})$ והשמדת עירור (מצב מאוכלס באנרגיה $-E_{\mathbf{k}}$) במשקל $v_{\mathbf{k}}^2 = \frac{1}{2}(1 - \xi_{\mathbf{k}}/E_{\mathbf{k}})$. לכן צפיפות המצבים הספקטרלית החד-חלקיקית לספין אחד היא:
+\[
+\nu_{\mathrm{el}}(\varepsilon) = \frac{1}{L^3}\sum_{\mathbf{k}}\Bigl[u_{\mathbf{k}}^2\,\delta(\varepsilon - E_{\mathbf{k}}) + v_{\mathbf{k}}^2\,\delta(\varepsilon + E_{\mathbf{k}})\Bigr].
+\]
+במעבר לאינטגרל על $\xi_{\mathbf{k}} \in [-\omega_D,\omega_D]$, החלק האי-זוגי $\pm\xi_{\mathbf{k}}/(2E_{\mathbf{k}})$ מתאפס באינטגרציה הסימטרית, ונותר בדיוק מחצית המשקל בכל סימן של $\varepsilon$:
+\[
+\nu_{\mathrm{el}}(\varepsilon) = \frac{1}{2}\bigl[\nu_{\mathrm{qp}}(\varepsilon) + \nu_{\mathrm{qp}}(-\varepsilon)\bigr] = N(0)\frac{|\varepsilon|}{\sqrt{\varepsilon^2 - |\Delta|^2}}\,\theta(|\varepsilon| - |\Delta|).
+\]
+בכך נשמר המספר הכולל של מצבים: המצבים שנדחקו מתוך תחום הפער $|\varepsilon| < |\Delta|$ אינם נעלמים אלא נערמים סביב השפות $\varepsilon = \pm|\Delta|$ ויוצרים את ההתבדרות השורשית.
+\end{aibox}
+
+\subsection[מקור ההתבדרות השורשית, השוואה לממדים שונים ומריחת שיאי הקוהרנטיות]{מקור ההתבדרות השורשית, השוואה לממדים שונים ומריחת שיאי הקוהרנטיות\timestamp{00:12:24}}
+
+על פניו מפתיע שבעל-מוליך תלת-ממדי מופיעה בתחתית פס העירורים ($E_{\mathbf{k}} \to |\Delta|$) התבדרות מהצורה $(E - |\Delta|)^{-1/2}$, האופיינית בדרך-כלל למערכת \textbf{חד-ממדית}. כדי להבין את מקורה הגיאומטרי, נשווה את התנהגות צפיפות המצבים סמוך לתחתית פס פרבולי רגיל $E(\mathbf{k}) = k^2/(2m)$ בממדים $d = 1, 2, 3$:
+\begin{itemize}
+  \item \textbf{בממד אחד ($d=1$):} המצבים ב-$k$ פזורים באופן אחיד, אך עקב עקמומיות הפרבולה ($dE/dk \to 0$ בתחתית), חלון אנרגיה צר $\delta E$ בקרבת $E = 0$ לוכד הרבה יותר מצבים מאשר חלון בעל אותו רוחב באנרגיה גבוהה יותר (איור~\ref{fig:bcs-dos}, סעיף \textenglish{(b)}). מכאן מתקבלת התבדרות שורשית $\nu_{1\mathrm{D}}(E) \propto E^{-1/2}$.
+  \item \textbf{בממדים גבוהים ($d = 2, 3$):} כאשר עולים באנרגיה מעל מינימום נקודתי ב-$k = 0$, רדיוס משטח השווה-אנרגיה $k \propto E^{1/2}$ גדל, ושטח הקליפה גדל כ-$k^{d-1} \propto E^{(d-1)/2}$. גידול מרחב הפאזה הזה מקזז את הדילול בנגזרת $dk/dE \propto E^{-1/2}$: בדו-ממד מתקבל קיזוז מדויק וצפיפות מצבים קבועה ($\nu_{2\mathrm{D}}(E) = \mathrm{const}$), ובתלת-ממד הגידול המרחבי גובר כך שצפיפות המצבים מתאפסת בתחתית הפס כ-$\nu_{3\mathrm{D}}(E) \propto E^{1/2}$.
+\end{itemize}
+
+בעל-מוליך \textenglish{BCS} תלת-ממדי, לעומת זאת, המינימום של דיספרסיית בוגוליובוב $E_{\mathbf{k}} = \sqrt{[v_F(k - k_F)]^2 + |\Delta|^2}$ אינו שוכן בנקודה בודדת $\mathbf{k} = 0$, אלא על \textbf{כדור פרמי שלם} בעל רדיוס סופי $k = k_F$. משום כך, בעלייה קטנה באנרגיה מעל $|\Delta|$, שטח הקליפה $4\pi k^2 \approx 4\pi k_F^2$ כמעט אינו משתנה, וכל התלות באנרגיה נקבעת אך ורק מן הקואורדינטה הרדיאלית $k - k_F$ — כלומר הבעיה מצטמצמת אפקטיבית לפס פרבולי \textbf{חד-ממדי} סביב $k_F$, ומכאן ההתבדרות השורשית.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_bcs_dos.pdf}
+\end{english}
+\caption{צפיפות המצבים בעל-מוליך \textenglish{BCS} והמקור הגיאומטרי להתבדרות בתחתית הפס. \textenglish{(a)} צפיפות המצבים החד-חלקיקית המנורמלת $\nu_{\mathrm{el}}(\varepsilon)/N(0)$: בעקום הכחול תוצאת \textenglish{BCS} האידיאלית בעלת פער ספקטרלי קשיח ברוחב $2|\Delta|$ (אזור כתום) והתבדרות שורשית ב-$\varepsilon = \pm|\Delta|$ המתכנסת ל-$1$ באנרגיות גבוהות (קו אפור מקווקו); בעקום האדום מריחת ההתבדרות לשיאי קוהרנטיות סופיים עקב גורמי הרחבה (טמפרטורה או אי-סדר שובר זוגות). \textenglish{(b)} דגימה אחידה בתנע $k$ סביב משטח פרמי המוטלת על הדיספרסיה $E_{\mathbf{k}}$: חלון אנרגיה $\delta E$ צמוד למינימום לוכד מצבים רבים (נקודות כתומות) לעומת אותו רוחב חלון באנרגיה גבוהה יותר (נקודות אדומות).}
+\label{fig:bcs-dos}
+\end{figure}
+
+תופעה זו של סינגולריות בצפיפות המצבים המוכתבת מגיאומטריית אקסטרמום הדיספרסיה מופיעה במערכות פיזיקליות מגוונות, כמפורט בטבלה~\ref{tab:dos-singularities}. מבחינה פיזיקלית, התבדרות חדה בצפיפות המצבים מעידה בדרך-כלל על רגישות קיצונית לאינטראקציות והפרעות קטנות (כדוגמת אי-יציבויות במערכות עם סינגולריות ואן-הובה או בצימוד ספין--מסילה מסוג רשבה). במקרה של קוואזי-חלקיקי בוגוליובוב, לעומת זאת, האינטראקציה השיורית ביניהם חלשה מאוד, ומעבר לכך קשה להביאם למשטר של גז פרמי מנוון: העירור הטבעי שלהם הוא תרמי ($T \ll \Delta$), כך שצפיפותם דלילה מאוד והם מתנהגים כגז קלאסי דליל ולא כגז מנוון בעל משטח פרמי משלו.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{6.3cm} R{4.6cm} R{4.6cm}}
+\toprule
+\textbf{פיזיקה והקשר} & \textbf{התנהגות $\nu(E)$ בקרבת $E_0$} & \textbf{מערכת וגיאומטריית האקסטרמום} \\
+\midrule
+הצטברות מצבים בתחתית פס חד-ממדי & $\nu(E) \propto (E - E_0)^{-1/2}$ & פרבולה ב-$1\mathrm{D}$ (מינימום נקודתי) \\
+קיזוז מדויק בין $k$ ל-$dk/dE$ & $\nu(E) = \mathrm{const}$ & פרבולה ב-$2\mathrm{D}$ (מינימום נקודתי) \\
+נפח הקליפה $4\pi k^2$ שואף לאפס & $\nu(E) \propto (E - E_0)^{1/2}$ & פרבולה ב-$3\mathrm{D}$ (מינימום נקודתי) \\
+עקמומיות הפוכה בשני צירים ניצבים & $\nu(E) \propto \ln|E - E_0|^{-1}$ & נקודת אוכף ואן-הובה ב-$2\mathrm{D}$ \\
+מינימום על מעגל ($2\mathrm{D}$ רשבה) או כדור פרמי ($3\mathrm{D}$ \textenglish{BCS}) & $\nu(E) \propto (E - E_0)^{-1/2}$ & אקסטרמום על יריעה בקו-ממד $1$ \\
+\bottomrule
+\end{tabular}
+\caption{השוואת ההתנהגות האסימפטוטית של צפיפות המצבים $\nu(E)$ בקרבת נקודת קיצון או אוכף $E_0$ בהתאם לממד המערכת וגיאומטריית הדיספרסיה.}
+\label{tab:dos-singularities}
+\end{table}
+
+במדידות ניסיוניות של צפיפות המצבים (כגון ספקטרוסקופיית מנהור), ההתבדרות האידיאלית לעולם אינה מתקבלת כאינסופית, אלא נמרחת לשני שיאים חדים וסופיים המכונים \textbf{שיאי קוהרנטיות} (\textenglish{coherence peaks}), כפי שמודגם בעקום האדום באיור~\ref{fig:bcs-dos} (סעיף \textenglish{(a)}). שלושה מנגנונים מרכזיים אחראים למריחה זו:
+\begin{enumerate}
+  \item \textbf{טמפרטורה סופית:} הרחבה תרמית של התפלגות פרמי--דיראק במדידת המוליכות הדיפרנציאלית ממלאת חלקית את המצבים בתוך הפער ומקהה את השיאים.
+  \item \textbf{אי-סדר שובר זוגות (\textenglish{pair-breaking disorder}):} במסגרת תורת אבריקוסוב--גורקוב (למשל בנוכחות זיהומים מגנטיים), פרמטר הפער המוכלל $D(\varepsilon)$ רוכש חלק מדומה, וצפיפות המצבים מקבלת את הצורה המרוחה $\nu_{\mathrm{el}}(\varepsilon)/N(0) = \operatorname{Re}\bigl[\varepsilon/\sqrt{\varepsilon^2 - D^2(\varepsilon)}\bigr]$.
+  \item \textbf{אי-אחידות מרחבית בדגם:} שינויים מקומיים של $T_c$ ושל $\Delta(\mathbf{r})$ לאורך הדגם ממצעים על פערים שונים וממרחים את שיאי הקוהרנטיות.
+\end{enumerate}
+
+% ============================================================
+% CHAPTER 2: SPECIFIC HEAT IN BCS THEORY & PHASE TRANSITION
+% ============================================================
+\clearpage
+
+\section{החום הסגולי בתורת \textenglish{BCS} ואופי מעבר הפאזה העל-מוליך}
+\label{sec:bcs-cv}
+
+\subsection[האנטרופיה והחום הסגולי של עירורי בוגוליובוב]{האנטרופיה והחום הסגולי של עירורי בוגוליובוב\timestamp{00:19:05}}
+
+אחת הראיות הניסיוניות הבולטות ביותר לעל-מוליכות — לצד צניחת ההתנגדות לאפס ואפקט מייסנר — היא החתימה האופיינית בחום הסגולי האלקטרוני בנפח קבוע, $C_v = T\frac{\partial S}{\partial T} = -T\frac{\partial^2 F}{\partial T^2}$. היתרון הגדול של תיאור הקוואזי-חלקיקים הוא שעירורי בוגוליובוב ($\alpha_{\mathbf{k}}, \beta_{\mathbf{k}}$) מתנהגים כגז חופשי של שני סוגי פרמיונים בעלי אנרגיה $E_{\mathbf{k}}(T) = \sqrt{\xi_{\mathbf{k}}^2 + |\Delta(T)|^2}$ ופוטנציאל כימי אפסי (מספר העירורים אינו נשמר).
+
+האנרגיה החופשית של גז פרמיונים חופשי משני מינים היא $F_{\mathrm{qp}} = -2T\sum_{\mathbf{k}}\ln\bigl(1 + e^{-E_{\mathbf{k}}/T}\bigr)$. גזירה לפי הטמפרטורה (כאשר שומרים על העובדה ש-$\Delta(T)$ נקבע מתנאי אקסטרמום $\frac{\partial F}{\partial \Delta} = 0$, כך שהנגזרת העקיפה דרך $\Delta(T)$ מתאפסת ב-$S = -\frac{\partial F}{\partial T}$) והצבת הזהויות $\frac{E}{T} = \ln\frac{1 - n_{\mathrm{FD}}(E)}{n_{\mathrm{FD}}(E)}$ ו-$\ln(1 + e^{-E/T}) = -\ln\bigl(1 - n_{\mathrm{FD}}(E)\bigr)$ נותנות את האנטרופיה הסטנדרטית של גז פרמיונים:
+\begin{equation}
+\label{eq:bcs-entropy}
+S = -2\sum_{\mathbf{k}}\Bigl[\bigl(1 - n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr)\ln\bigl(1 - n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr) + n_{\mathrm{FD}}(E_{\mathbf{k}})\ln n_{\mathrm{FD}}(E_{\mathbf{k}})\Bigr].
+\end{equation}
+עתה נגזור את~\eqref{eq:bcs-entropy} לפי $T$ כדי לקבל את החום הסגולי $C_v = T\frac{\partial S}{\partial T}$. בנגזרת זו הפער $\Delta(T)$ תלוי במפורש בטמפרטורה, ולכן יש לכלול את נגזרתו:
+\begin{equation}
+\label{eq:cv-deriv-step}
+C_v = T\frac{\partial S}{\partial T}
+= -2T\sum_{\mathbf{k}}\ln\!\left(\frac{n_{\mathrm{FD}}(E_{\mathbf{k}})}{1 - n_{\mathrm{FD}}(E_{\mathbf{k}})}\right)\frac{\partial n_{\mathrm{FD}}(E_{\mathbf{k}})}{\partial T}
+= 2\sum_{\mathbf{k}} E_{\mathbf{k}}\frac{\partial n_{\mathrm{FD}}(E_{\mathbf{k}})}{\partial T}.
+\end{equation}
+היות ש-$\frac{\partial n_{\mathrm{FD}}(E)}{\partial (E/T)} = -\frac{1}{4}\operatorname{sech}^2\!\bigl(\frac{E}{2T}\bigr)$, מתקבל מכלל השרשרת:
+\begin{equation}
+\label{eq:dnfd-dt}
+\frac{\partial n_{\mathrm{FD}}(E_{\mathbf{k}})}{\partial T}
+= -\frac{1}{4}\operatorname{sech}^2\!\left(\frac{E_{\mathbf{k}}}{2T}\right)\left(\frac{1}{T}\frac{\partial E_{\mathbf{k}}}{\partial T} - \frac{E_{\mathbf{k}}}{T^2}\right)
+= \frac{\operatorname{sech}^2(E_{\mathbf{k}}/2T)}{4T^2}\left(E_{\mathbf{k}} - T\frac{\partial E_{\mathbf{k}}}{\partial \Delta}\frac{\partial \Delta}{\partial T}\right).
+\end{equation}
+באמצעות $\frac{\partial E_{\mathbf{k}}}{\partial \Delta} = \frac{\Delta}{E_{\mathbf{k}}}$, כך ש-$E_{\mathbf{k}}\frac{\partial E_{\mathbf{k}}}{\partial \Delta}\frac{\partial \Delta}{\partial T} = \Delta\frac{\partial \Delta}{\partial T} = \frac{1}{2}\frac{\partial(\Delta^2)}{\partial T}$, מתקבלת נוסחת החום הסגולי המדויקת (כאן ובשאר הפרק נסמן ב-$c_v \equiv C_v / L^3$ את החום הסגולי ליחידת נפח).
+
+\begin{defbox}[breakable=false]{החום הסגולי האלקטרוני בתורת \textenglish{BCS}}
+החום הסגולי ליחידת נפח של על-מוליך \textenglish{BCS} בכל טמפרטורה $T$ נתון על-ידי:
+\begin{equation}
+\label{eq:bcs-cv-exact}
+c_v(T) = \frac{2}{L^3}\sum_{\mathbf{k}}\frac{\operatorname{sech}^2(E_{\mathbf{k}}/2T)}{4T^2}\left[E_{\mathbf{k}}^2 - \frac{T}{2}\frac{\partial}{\partial T}\bigl(\Delta^2(T)\bigr)\right],
+\end{equation}
+כאשר $\Delta(T)$ נקבע מפתרון משוואת הפער בטמפרטורה $T$: הוא שטוח וכמעט קבוע עבור $T \ll T_c$, ויורד לאפס כשורש ריבועי $\Delta(T) \propto \sqrt{T_c - T}$ בהתקרב ל-$T_c^-$ (איור~\ref{fig:bcs-cv}, סעיף \textenglish{(a)}).
+\end{defbox}
+
+\subsection[גבול הטמפרטורות הנמוכות והגבול הנורמלי מעל הטמפרטורה הקריטית]{גבול הטמפרטורות הנמוכות ($T \ll T_c$) והגבול הנורמלי ($T > T_c$)\timestamp{00:22:25}}
+
+נבחן תחילה את שתי הקצוות שבהם הנגזרת $\frac{\partial(\Delta^2)}{\partial T}$ מתאפסת או זניחה.
+
+\paragraph{גבול הטמפרטורות הנמוכות ($T \ll T_c$):}
+בטמפרטורות נמוכות מאוד הפער $\Delta(T)$ כמעט קבוע ושווה ל-$\Delta(0)$, כך שהאיבר השני בסוגריים של~\eqref{eq:bcs-cv-exact} זניח. נעבור מאינטגרל על $\mathbf{k}$ לאינטגרל על אנרגיית העירור $\varepsilon = E_{\mathbf{k}} \in [\Delta, \sqrt{\omega_D^2 + \Delta^2}]$ באמצעות צפיפות מצבי העירורים $\nu_{\mathrm{qp}}(\varepsilon)$ מ-\eqref{eq:bcs-dos-summary}:
+\begin{equation}
+\label{eq:cv-lowT-int}
+c_v(T) \simeq 2\int_{\Delta}^{\sqrt{\omega_D^2+\Delta^2}} d\varepsilon\,\frac{\operatorname{sech}^2(\varepsilon/2T)}{4T^2}\,\varepsilon^2\,\nu_{\mathrm{qp}}(\varepsilon)
+= \frac{N(0)}{T^2}\int_{\Delta}^{\sqrt{\omega_D^2+\Delta^2}} d\varepsilon\,\operatorname{sech}^2\!\left(\frac{\varepsilon}{2T}\right)\frac{\varepsilon^3}{\sqrt{\varepsilon^2 - \Delta^2}}.
+\end{equation}
+מאחר ש-$\varepsilon \ge \Delta \gg T$, מתקיים $\operatorname{sech}^2(\varepsilon/2T) \simeq 4e^{-\varepsilon/T}$, והאינטגרנד דועך מעריכית מעבר לחלון צר ברוחב $T$ מעל $\Delta$. ביצוע האינטגרציה האסימפטוטית מניב דעיכה מעריכית מופעלת תרמית:
+\begin{equation}
+\label{eq:cv-lowT-result}
+c_v(T) \simeq 4N(0)\frac{\Delta^3}{T^2}\sqrt{\frac{\pi T}{2\Delta}}\,e^{-\Delta/T}
+= 2\sqrt{2\pi}\,N(0)\,\Delta\left(\frac{\Delta}{T}\right)^{3/2} e^{-\Delta/T}.
+\end{equation}
+הדעיכה המעריכית $e^{-\Delta/T}$ משקפת את קיומו של פער אנרגיה קשיח בספקטרום העירורים: בטמפרטורות $T \ll \Delta$ רק הזנב האקספוננציאלי של התפלגות בולצמן מאכלס קוואזי-חלקיקים ותורם לאנטרופיה.
+
+\begin{aibox}[breakable=false]{גזירה מפורטת של האינטגרל האסימפטוטי ב-$T \ll T_c$}
+בהצבת $\operatorname{sech}^2(\varepsilon/2T) = \frac{4e^{-\varepsilon/T}}{(1 + e^{-\varepsilon/T})^2} \simeq 4e^{-\varepsilon/T}$ והרחבת הגבול העליון לאינסוף (כי $\omega_D \gg \Delta \gg T$) מקבלים מ-\eqref{eq:cv-lowT-int}:
+\[
+c_v(T) \simeq \frac{4N(0)}{T^2}\int_{\Delta}^{\infty} d\varepsilon\,\frac{\varepsilon^3 e^{-\varepsilon/T}}{\sqrt{\varepsilon^2 - \Delta^2}}.
+\]
+נבצע החלפת משתנה $\varepsilon = \Delta + Ty$ ($y \ge 0$, $d\varepsilon = T\,dy$). עבור $T \ll \Delta$ מתקיים $\varepsilon^3 \approx \Delta^3$ ו-$\varepsilon^2 - \Delta^2 = Ty(2\Delta + Ty) \approx 2\Delta T y$, ולכן:
+\[
+c_v(T) \simeq \frac{4N(0)\Delta^3}{T^2}\,e^{-\Delta/T}\int_0^\infty \frac{T\,dy}{\sqrt{2\Delta T y}}\,e^{-y}
+= \frac{4N(0)\Delta^3}{T^2}\sqrt{\frac{T}{2\Delta}}\,\Gamma\!\left(\frac{1}{2}\right) e^{-\Delta/T}.
+\]
+מהערך $\Gamma(1/2) = \sqrt{\pi}$ מתקבל מיד~\eqref{eq:cv-lowT-result}. בחלוקה ב-$\gamma T_c = \frac{2\pi^2}{3}N(0)T_c$ מתקבל הביטוי חסר הממדים $\frac{c_v(T)}{\gamma T_c} \simeq \frac{3\sqrt{2}}{\pi^{3/2}}\frac{\Delta(0)}{T_c}\bigl(\frac{\Delta(0)}{T}\bigr)^{3/2}e^{-\Delta(0)/T} \approx 1.34\,\bigl(\frac{\Delta(0)}{T}\bigr)^{3/2}e^{-\Delta(0)/T}$.
+\end{aibox}
+
+\paragraph{המצב הנורמלי מעל $T_c$ ($c_v^+$):}
+עבור $T \gtrsim T_c$ הפער מתאפס זהותית, $\Delta(T) = 0$ ו-$\frac{\partial(\Delta^2)}{\partial T} = 0$, כך ש-$E_{\mathbf{k}} = |\xi_{\mathbf{k}}|$. בהחלפת משתנים $x \equiv \xi_{\mathbf{k}}/T_c$ ובשימוש בגבול הצימוד החלש $\omega_D \gg T_c$ (המאפשר להרחיב את גבולות האינטגרציה ל-$(-\infty,\infty)$) מקבלים:
+\begin{equation}
+\label{eq:cv-plus}
+c_v^+ = 2N(0) T_c \int_{-\omega_D/T_c}^{\omega_D/T_c} dx\,\frac{x^2}{4}\operatorname{sech}^2\!\left(\frac{x}{2}\right)
+\simeq 2N(0) T_c \cdot \frac{\pi^2}{3} = \gamma T_c,
+\qquad
+\gamma \equiv \frac{2\pi^2}{3}N(0),
+\end{equation}
+כאשר השתמשנו בערך האינטגרל הסטנדרטי $\int_{-\infty}^\infty \frac{x^2}{4}\operatorname{sech}^2(x/2)\,dx = \frac{\pi^2}{3}$ (וכזכור, $2N(0)$ היא צפיפות המצבים הכוללת לשני כיווני הספין). הקבוע $\gamma$ נקרא \textbf{מקדם זומרפלד} (\textenglish{Sommerfeld coefficient}, ויש להבדילו מקבוע אוילר $\gamma_E$).
+
+התלות הלינארית $c_v = \gamma T$ היא תכונה מאפיינת של פרמיונים במתכת (או בנוזל פרמי): הסיבה היסודית לכך אינה עצם הסטטיסטיקה הפרמיונית כשלעצמה, אלא קיומו של משטח פרמי המבטיח צפיפות מצבים \textbf{קבועה} באנרגיות נמוכות, כך שמספר העירורים התרמיים גדל כ-$T$ ואנרגייתם הממוצעת גדלה כ-$T$ ($U \propto T^2 \implies c_v \propto T$). לשם השוואה, עירורים בוזוניים אקוסטיים כגון פונונים בגביש תלת-ממדי מניבים תרומה קובית $c_v^{\mathrm{ph}} \propto T^3$, עובדה המאפשרת בניסוי להפריד בבירור בין תרומת האלקטרונים לתרומת הסריג.
+
+\subsection[הקפיצה האוניברסלית בחום הסגולי ואופי מעבר הפאזה]{הקפיצה האוניברסלית בחום הסגולי ב-$T_c$ ואופי מעבר הפאזה\timestamp{00:31:45}}
+
+עתה נרד אל מתחת לטמפרטורה הקריטית, $T \to T_c^-$. בקרבת $T_c$ הפער $\Delta(T)$ עצמו שואף לאפס, כך שהאיבר הראשון ב-\eqref{eq:bcs-cv-exact} מתכנס לערך הנורמלי $c_v^+$. ואולם, מאחר ש-$\Delta(T) \propto \sqrt{T_c - T}$, הרי שריבוע הפער $\Delta^2(T)$ יורד ל-$0$ \textbf{באופן לינארי} ב-$T_c - T$, ולכן הנגזרת $\left.\frac{\partial(\Delta^2)}{\partial T}\right|_{T_c^-}$ שואפת לגבול \textbf{סופי ושלילי}! כפי שייגזר באופן מיקרוסקופי מלא בפרק~\ref{sec:gl-params} (משוואה~\eqref{eq:gorkov-delta2}), שיפוע זה נתון במדויק על-ידי:
+\begin{equation}
+\label{eq:slope-preview}
+\Delta^2(T) \simeq \frac{8\pi^2}{7\zeta(3)}\,T_c(T_c - T)
+\quad\Longrightarrow\quad
+\left.\frac{\partial(\Delta^2)}{\partial T}\right|_{T_c^-} = -\frac{8\pi^2}{7\zeta(3)}\,T_c.
+\end{equation}
+בהצבה לתוך האיבר השני ב-\eqref{eq:bcs-cv-exact} (כאשר שוב $\omega_D \gg T_c$ ו-$x = \xi/T_c$):
+\begin{equation}
+\label{eq:cv-minus-diff}
+c_v^- - c_v^+
+= -2N(0)\int_{-\omega_D}^{\omega_D} d\xi\,\frac{\operatorname{sech}^2(\xi/2T_c)}{8T_c}\left.\frac{\partial(\Delta^2)}{\partial T}\right|_{T_c^-}
+= -2N(0)\left.\frac{\partial(\Delta^2)}{\partial T}\right|_{T_c^-} \underbrace{\int_{-\infty}^{\infty} \frac{dx}{8}\operatorname{sech}^2\!\left(\frac{x}{2}\right)}_{=\,1/2}.
+\end{equation}
+(האינטגרל מיידי מההצבה $u = x/2$: $\int_{-\infty}^\infty \frac{dx}{8}\operatorname{sech}^2(x/2) = \frac{1}{4}[\tanh u]_{-\infty}^\infty = \frac{1}{2}$.) בהצבת השיפוע מ-\eqref{eq:slope-preview} והבעת התוצאה במונחי מקדם זומרפלד $\gamma = \frac{2\pi^2}{3}N(0)$ מתקבלת הקפיצה האוניברסלית המפורסמת בחום הסגולי:
+\begin{equation}
+\label{eq:cv-jump}
+\Delta c_v \equiv c_v^- - c_v^+ = \frac{8\pi^2}{7\zeta(3)}N(0)T_c = \frac{12}{7\zeta(3)}\,\gamma T_c \approx 1.43\,\gamma T_c.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_bcs_specific_heat.pdf}
+\end{english}
+\caption{פתרון נומרי מדויק של התרמודינמיקה של תורת \textenglish{BCS} בגבול הצימוד החלש. \textenglish{(a)} תלות הפער המנורמל $\Delta(T)/\Delta(0)$ (כחול) וריבועו $[\Delta(T)/\Delta(0)]^2$ (אדום) בטמפרטורה; הקו הכתום המקווקו ממחיש את השיפוע הלינארי המדויק $-\frac{d(\Delta^2)}{dT}\big|_{T_c^-} = \frac{8\pi^2}{7\zeta(3)}T_c$. \textenglish{(b)} החום הסגולי המנורמל $C_v/(\gamma T)$ (כחול): קבוע ושווה ל-$1$ במצב הנורמלי ($T > T_c$), קופץ בחדות בשיעור $\frac{12}{7\zeta(3)} \approx 1.43$ ב-$T = T_c$, ודועך מעריכית ב-$T \ll T_c$ בהתאמה לאסימפטוטיקה $e^{-\Delta/T}$ (אדום מקווקו).}
+\label{fig:bcs-cv}
+\end{figure}
+
+\begin{defbox}[breakable=false]{שני ניבויים אוניברסליים של תורת \textenglish{BCS} וגבול תקפותם}
+מתורת \textenglish{BCS} בגבול הצימוד החלש נובעים שני יחסים חסרי-פרמטרים הניתנים לבדיקה ניסיונית ישירה בכל מתכת על-מוליכה:
+\begin{equation}
+\label{eq:bcs-universal-ratios}
+\frac{T_c}{\Delta(0)} = \frac{e^{\gamma_E}}{\pi} \approx 0.567 \quad \left(\frac{2\Delta(0)}{T_c} \approx 3.53\right),
+\qquad
+\frac{\Delta C_v}{\gamma T_c} = \frac{C_v^- - C_v^+}{C_v^+} = \frac{12}{7\zeta(3)} \approx 1.43.
+\end{equation}
+עבור רוב המתכות הקונבנציונליות (\textenglish{Al, Sn, Zn} ועוד) ההתאמה לניסוי מרשימה בדיוקה. לעומת זאת, במשפחות של על-מוליכים בלתי-קונבנציונליים (כגון קופרטים בטמפרטורות גבוהות או על-מוליכים בעלי צימוד חזק) ערכים אלה נשברים באופן ניכר, ומסמנים שהמודל המיקרוסקופי חורג מתורת \textenglish{BCS} הפשוטה.
+\end{defbox}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{R{6.1cm} R{5.4cm} R{4.0cm}}
+\toprule
+\textbf{מקור פיזיקלי} & \textbf{התנהגות $c_v(T)$} & \textbf{משטר טמפרטורה / מערכת} \\
+\midrule
+הפעלה תרמית מעל פער קשיח $\Delta(0)$ & $2\sqrt{2\pi}\,N(0)\,\Delta\bigl(\frac{\Delta}{T}\bigr)^{3/2} e^{-\Delta/T}$ & על-מוליך, $T \ll T_c$ \\
+אי-רציפות בשיפוע $\frac{d(\Delta^2)}{dT}$ של פרמטר הפער & $c_v^- = \bigl(1 + \frac{12}{7\zeta(3)}\bigr)\gamma T_c \approx 2.43\,\gamma T_c$ & על-מוליך, $T \to T_c^-$ \\
+צפיפות מצבים קבועה על משטח פרמי & $c_v^+ = \gamma T,\quad \gamma = \frac{2\pi^2}{3}N(0)$ & מתכת נורמלית, $T > T_c$ \\
+עירורים בוזוניים חסרי פער עם $\omega \propto q$ & $c_v^{\mathrm{ph}} \propto T^3$ & פונונים בגביש $3\mathrm{D}$ \\
+\bottomrule
+\end{tabular}
+\caption{השוואת התנהגות החום הסגולי האלקטרוני במשטרי הטמפרטורה השונים של על-מוליך \textenglish{BCS} לעומת תרומת הפונונים בגביש.}
+\label{tab:cv-regimes}
+\end{table}
+
+\paragraph{הערה על סיווג מעבר הפאזה העל-מוליך.}
+אף שקפיצה בחום הסגולי נראית במבט ראשון כסימן קלאסי למעבר פאזה, יש לדייק בסיווגה (כמפורט בכלל הבא).
+
+\begin{rulebox}[breakable=false]{מדוע מעבר הפאזה העל-מוליך אינו מעבר מסדר ראשון (ועדין גם מסדר שני)}
+\begin{itemize}
+  \item \textbf{לא סדר ראשון:} במעבר פאזה מסדר ראשון (כגון נוזל--גז), לפוטנציאל התרמודינמי יש שפיץ, ולכן לנגזרת ה\textbf{ראשונה} שלו יש קפיצה (קפיצה באנטרופיה, כלומר חום כמוס, או קפיצה בנפח). כאן הקפיצה מופיעה בחום הסגולי, שהוא נגזרת \textbf{שנייה} ($C_v = -T\frac{\partial^2 F}{\partial T^2}$) — בדומה לתורת שדה ממוצע של מעבר מסדר שני.
+  \item \textbf{עדינות מעבר למסגרת גינצבורג--לנדאו סטנדרטית:} בעל-נוזל נייטרלי נשברת סימטריית $U(1)$ גלובלית והחום הסגולי מציג סינגולריות חדה (נקודת $\lambda$). לעומת זאת, בעל-מוליך טעון קיימת אינווריאנטיות כיול מקומית ומנגנון אנדרסון--היגס מונע שבירת סימטריה ספונטנית עם פרמטר סדר מקומי; במובן זה המעבר מבחין בין שתי פאזות בעלות אותה סימטריה (מעבר בעל אופי טופולוגי), כאשר הקפיצה החדה בחום הסגולי נובעת משחרור דרגות החופש הפרמיוניות של זוגות קופר מעבר לדינמיקת העיבוי הבוזוני הטעון.
+\end{itemize}
+\end{rulebox}
+
+% ============================================================
+% CHAPTER 3: HUBBARD-STRATONOVICH, NAMBU SPACE & EFFECTIVE ACTION
+% ============================================================
+\clearpage
+
+\section{טרנספורמציית האברד--סטרטונוביץ', מרחב נמבו והפעולה האפקטיבית של גורקוב}
+\label{sec:hs-nambu}
+
+\subsection[הגשר בין תורת BCS לתורת גינצבורג--לנדאו וטרנספורמציית האברד--סטרטונוביץ']{הגשר בין תורת \textenglish{BCS} לתורת גינצבורג--לנדאו וטרנספורמציית האברד--סטרטונוביץ'\timestamp{01:11:29}}
+
+תורת העל-מוליכות ניצבת על שני עמודי תווך: מן הצד האחד \textbf{תורת גינצבורג--לנדאו} הפנומנולוגית, המתארת את העיבוי הבוזוני, עומק החדירה $\lambda$, אורך הקוהרנטיות $\xi$, שדות קריטיים, מערבולות ואפקט ג'וזפסון באמצעות פרמטרים פנומנולוגיים; ומן הצד השני \textbf{תורת \textenglish{BCS}} המיקרוסקופית, המתארת פרמיונים, עירורי בוגוליובוב, פער ספקטרלי $\Delta$ וחום סגולי במונחי $N(0), v_F, V, \omega_D$. בעבודה הקלאסית של לב גורקוב (\textenglish{1959}) נבנה הגשר המדויק ביניהן באמצעות פורמליזם אינטגרל המסלולים.
+
+נתחיל מפעולת הזמן המדומה (האוקלידית) של פרמיונים טעונים (שדות גרסמן $c_\sigma(\tau,\mathbf{r}), \bar{c}_\sigma(\tau,\mathbf{r})$ עם מטען $e = e_*/2$ ומסה $m = m_*/2$) בנוכחות ארבע-פוטנציאל אלקטרומגנטי חיצוני $A_\mu = (\phi, \mathbf{A})$ ואינטראקציית מגע מושכת מקומית (המוגבלת במשתמע מתחת לקיטעון דביי $\omega_D$):
+\begin{align}
+\label{eq:micro-action}
+S[\bar{c}, c, A_\mu] &= S_0[\bar{c}, c, A_\mu] + S_{\mathrm{int}}[\bar{c}, c], \\
+S_0[\bar{c}, c, A_\mu] &= \int_0^\beta d\tau \int d^d x \sum_{\sigma=\uparrow,\downarrow} \bar{c}_\sigma \left(\partial_\tau + i e \phi + \frac{(-i\nabla - e\mathbf{A})^2}{2m} - \mu\right) c_\sigma, \\
+S_{\mathrm{int}}[\bar{c}, c] &= -V \int_0^\beta d\tau \int d^d x\,\bar{c}_\uparrow \bar{c}_\downarrow c_\downarrow c_\uparrow,
+\end{align}
+כך שפונקציית החלוקה נתונה באינטגרל השדות $Z = \int \mathcal{D}[\bar{c}, c]\,e^{-S_0[\bar{c}, c] - S_{\mathrm{int}}[\bar{c}, c]}$. הסימן החיובי של $V > 0$ (כלומר $+V$ במעריך של $e^{-S_{\mathrm{int}}}$) מבטא אינטראקציית \textbf{משיכה} והוא הכרחי להתכנסות האינטגרל הגאוסיאני להלן.
+
+הקושי באינטגרציה ישירה על הפרמיונים נובע מכך ש-$S_{\mathrm{int}}$ הוא מסדר רביעי בשדות. \textbf{טרנספורמציית האברד--סטרטונוביץ'} (\textenglish{Hubbard--Stratonovich}) ממירה פעולה רביעית בפרמיונים לפעולה \textbf{ריבועית} בפרמיונים, במחיר הוספת שדה בוזוני עזר מורכב $\Delta(\tau,\mathbf{r})$ שהפרמיונים מצומדים אליו — בדומה לאופן שבו אינטראקציית קולון בין אלקטרונים ב-\textenglish{QED} מוחלפת בצימוד ריבועי לשדה כיול. בניגוד לקירוב שדה ממוצע, זוהי \textbf{זהות מתמטית מדויקת} המבוססת על השלמה לריבוע של אינטגרל גאוסיאני.
+
+\begin{defbox}[breakable=false]{טרנספורמציית האברד--סטרטונוביץ' בערוץ הזיווג הסינגלטי}
+עבור אינטראקציה מושכת ($V > 0$), מתקיימת הזהות המדויקת:
+\begin{equation}
+\label{eq:hs-identity}
+\begin{aligned}
+e^{-S_{\mathrm{int}}}
+&= \exp\!\left(V\int_0^\beta d\tau\int d^d x\,\bar{c}_\uparrow \bar{c}_\downarrow c_\downarrow c_\uparrow\right) \\
+&= \frac{1}{Z_\Delta}\int \mathcal{D}[\bar{\Delta}, \Delta]\,
+\exp\!\left(\int_0^\beta d\tau\int d^d x\left[-\frac{|\Delta|^2}{V} + \Delta\,\bar{c}_\uparrow \bar{c}_\downarrow + \bar{\Delta}\,c_\downarrow c_\uparrow\right]\right),
+\end{aligned}
+\end{equation}
+כאשר $Z_\Delta \equiv \int \mathcal{D}[\bar{\Delta},\Delta]\,\exp\!\bigl(-\int_0^\beta d\tau\int d^d x\,\frac{|\Delta|^2}{V}\bigr)$. ההוכחה מיידית מהשלמה לריבוע במעריך:
+\begin{equation}
+\label{eq:hs-square}
+-\frac{|\Delta|^2}{V} + \Delta\,\bar{c}_\uparrow \bar{c}_\downarrow + \bar{\Delta}\,c_\downarrow c_\uparrow
+= -\bigl(\bar{\Delta} - V\bar{c}_\uparrow \bar{c}_\downarrow\bigr)V^{-1}\bigl(\Delta - V c_\downarrow c_\uparrow\bigr)
++ V\,\bar{c}_\uparrow \bar{c}_\downarrow c_\downarrow c_\uparrow.
+\end{equation}
+הסטת משתנה האינטגרציה $\Delta \to \Delta + V c_\downarrow c_\uparrow$ (ו-$\bar{\Delta} \to \bar{\Delta} + V \bar{c}_\uparrow \bar{c}_\downarrow$) מבטלת את קבוע הנרמול $Z_\Delta$ ומשחזרת במדויק את אגף שמאל של~\eqref{eq:hs-identity}.
+\end{defbox}
+
+ראוי להדגיש כי הטרנספורמציה עצמה מדויקת ללא כל קירוב, אך \textbf{בחירת ערוץ הפירוק} (\textenglish{decoupling channel}) היא שלב מכריע כאשר עוברים לאחר מכן לפיתוח סביב נקודת אוכף. ניתן לפרק את אותה אינטראקציה גם בערוץ הצפיפות או בערוץ המגנטי (באמצעות שדה מגנטיזציה $\mathbf{M}\cdot \bar{c}\boldsymbol{\sigma}c$), וכל הפירוקים שקולים ברמה המדויקת; אולם כדי שנקודת האוכף של השדה הבוזוני תלכוד את האי-יציבות העל-מוליכה ותשאיר תנודות קטנות סביבה, יש לבחור בערוץ הזיווג העל-מוליך (\textenglish{Cooper / BCS channel}).
+
+\subsection[הצגה במרחב נמבו ופונקציית גרין של גורקוב]{הצגה במרחב נמבו ופונקציית גרין של גורקוב\timestamp{01:22:20}}
+
+מהצבת~\eqref{eq:hs-identity} ב-$Z = \int \mathcal{D}[\bar{c},c]\,e^{-S_0 - S_{\mathrm{int}}}$ מתקבלת פעולה משותפת לפרמיונים ולשדה הבוזוני $\Delta(\tau,\mathbf{r})$:
+\begin{equation}
+\label{eq:action-coupled}
+\begin{aligned}
+S[\bar{c}, c, \bar{\Delta}, \Delta] = \int_0^\beta d\tau \int d^d x \Bigg[&\frac{|\Delta|^2}{V} + \sum_{\sigma}\bar{c}_\sigma\left(\partial_\tau + ie\phi + \frac{(-i\nabla - e\mathbf{A})^2}{2m} - \mu\right)c_\sigma \\
+&- \Delta\,\bar{c}_\uparrow \bar{c}_\downarrow - \bar{\Delta}\,c_\downarrow c_\uparrow\Bigg].
+\end{aligned}
+\end{equation}
+היות שכל האיברים הפועלים על השדות הפרמיוניים הם כעת ריבועיים, ניתן לקבצם בצורה קומפקטית במרחב חלקיק--חור, המכונה \textbf{מרחב נמבו} (\textenglish{Nambu space}), באמצעות הגדרת \textbf{ספינור נמבו} הדו-רכיבי:
+\begin{equation}
+\label{eq:nambu-spinor}
+\Psi \equiv \begin{pmatrix} c_\uparrow \\ \bar{c}_\downarrow \end{pmatrix},
+\qquad
+\bar{\Psi} \equiv \begin{pmatrix} \bar{c}_\uparrow & c_\downarrow \end{pmatrix}.
+\end{equation}
+כך הפעולה~\eqref{eq:action-coupled} מקבלת את הצורה המטריצית:
+\begin{equation}
+\label{eq:nambu-action}
+S[\bar{\Psi}, \Psi, \bar{\Delta}, \Delta] = \int_0^\beta d\tau \int d^d x \left[\frac{|\Delta|^2}{V} + \bar{\Psi}\,\mathcal{G}^{-1}\,\Psi\right],
+\qquad
+\mathcal{G}^{-1} = \begin{pmatrix} G_e^{-1} & -\Delta(\tau,\mathbf{r}) \\ -\bar{\Delta}(\tau,\mathbf{r}) & G_h^{-1} \end{pmatrix},
+\end{equation}
+כאשר האופרטורים האלכסוניים ההפוכים של האלקטרונים (ספין מעלה) ושל החורים (ספין מטה) הם:
+\begin{equation}
+\label{eq:Ge-Gh-real}
+G_e^{-1} = \partial_\tau + ie\phi + \frac{(-i\nabla - e\mathbf{A})^2}{2m} - \mu,
+\qquad
+G_h^{-1} = \partial_\tau - ie\phi - \frac{(i\nabla - e\mathbf{A})^2}{2m} + \mu.
+\end{equation}
+
+\begin{aibox}[breakable=false]{גזירת בלוק החורים $G_h^{-1}$ באמצעות אנטי-קומוטטיביות גרסמן ואינטגרציה בחלקים}
+רכיב הספין מטה בפעולה החופשית $S_0$ הוא $\int_0^\beta d\tau\int d^d x\,\bar{c}_\downarrow\bigl(\partial_\tau + ie\phi + \frac{(-i\nabla - e\mathbf{A})^2}{2m} - \mu\bigr)c_\downarrow$. כדי לכתבו בסדר ההפוך $c_\downarrow\, G_h^{-1}\,\bar{c}_\downarrow$ מבצעים אינטגרציה בחלקים והחלפת סדר של שני משתני גרסמן (המכפילה ב-$-1$):
+\begin{itemize}
+  \item \textbf{נגזרת הזמן:} $\int d\tau\,\bar{c}_\downarrow \partial_\tau c_\downarrow = -\int d\tau\,(\partial_\tau \bar{c}_\downarrow)c_\downarrow = +\int d\tau\,c_\downarrow \partial_\tau \bar{c}_\downarrow$ (שני סימני מינוס מתבטלים).
+  \item \textbf{הפוטנציאל הסקלרי והכימי:} החלפת גרסמן בלבד הופכת את הסימן: $\bar{c}_\downarrow(ie\phi - \mu)c_\downarrow = c_\downarrow(-ie\phi + \mu)\bar{c}_\downarrow$.
+  \item \textbf{האיבר הקינטי:} שִׁחְלוּף האופרטור $-i\nabla - e\mathbf{A}$ באינטגרציה בחלקים הופך את סימן הגרדיאנט ל-$+i\nabla - e\mathbf{A}$, והחלפת גרסמן מוסיפה סימן מינוס כולל:
+  \[
+  \int d^d x\,\bar{c}_\downarrow\frac{(-i\nabla - e\mathbf{A})^2}{2m}c_\downarrow
+  = \int d^d x\left[\frac{(i\nabla - e\mathbf{A})^2}{2m}\bar{c}_\downarrow\right]c_\downarrow
+  = -\int d^d x\,c_\downarrow\frac{(i\nabla - e\mathbf{A})^2}{2m}\bar{c}_\downarrow.
+  \]
+\end{itemize}
+לפיכך מתקבל במדויק $G_h^{-1}$ ב-\eqref{eq:Ge-Gh-real} (תוך השמטת קבוע אינסופי שאינו תלוי ב-$\Delta$, ושימת לב לכך ש-$(i\nabla - e\mathbf{A})^2 = (-i\nabla + e\mathbf{A})^2$, כלומר לחור מטען הפוך $-e$ ופיזור אנרגיה הפוך $-\xi_{\mathbf{k}}$).
+\end{aibox}
+
+המטריצה ההופכית $\mathcal{G}$ המוגדרת ממשוואת גורקוב במרחב הממשי,
+\begin{equation}
+\label{eq:gorkov-eq}
+\begin{pmatrix} G_e^{-1} & -\Delta \\ -\bar{\Delta} & G_h^{-1} \end{pmatrix}
+\begin{pmatrix} G_e(\tau,\mathbf{r};\tau',\mathbf{r}') & F(\tau,\mathbf{r};\tau',\mathbf{r}') \\ \bar{F}(\tau,\mathbf{r};\tau',\mathbf{r}') & G_h(\tau,\mathbf{r};\tau',\mathbf{r}') \end{pmatrix}
+= \begin{pmatrix} \delta(\tau-\tau')\delta(\mathbf{r}-\mathbf{r}') & 0 \\ 0 & \delta(\tau-\tau')\delta(\mathbf{r}-\mathbf{r}') \end{pmatrix},
+\end{equation}
+נקראת \textbf{פונקציית גרין של גורקוב}, ורכיביה הלא-אלכסוניים $F, \bar{F}$ הם פונקציות גרין האנומליות (המתארות קורלציות זיווג).
+
+\begin{rulebox}[breakable=false]{זיווג סינגלטי לעומת זיווג טריפלטי במרחב נמבו}
+הצימוד המקומי $c_\downarrow c_\uparrow = \frac{1}{2}(c_\downarrow c_\uparrow - c_\uparrow c_\downarrow)$ (מאנטי-קומוטטיביות פרמיונית באותה נקודה) הוא בהכרח \textbf{זיווג סינגלטי} (גל-$s$), ורק עבורו מצטמצמת הבעיה לספינור נמבו $2\times 2$ ללא יתירות. כדי לתאר \textbf{זיווג טריפלטי} (או מערכות עם צימוד ספין--מסילה) יש להרחיב את ספינור נמבו לממד $4$: $\Psi_4 = (c_\uparrow, \bar{c}_\uparrow, c_\downarrow, \bar{c}_\downarrow)^T$. הרחבה זו יוצרת ספירה כפולה (יתירות חלקיק--חור), כך שבתוצאת האינטגרציה הפרמיונית יש להחליף את הדטרמיננטה ב\textbf{פפיאן} (\textenglish{Pfaffian}), המשמש שורש ריבועי מוכלל של הדטרמיננטה.
+\end{rulebox}
+
+בהיעדר שדות אלקטרומגנטיים חיצוניים ($\mathbf{A} = 0$, $\phi = 0$), קיימת אינווריאנטיות להזזות במרחב ובזמן המדומה, ונוח לעבור למרחב התנע--תדירות באמצעות התמרת פורייה $c_\sigma(\tau,\mathbf{r}) = \frac{1}{\sqrt{\beta L^3}}\sum_k e^{-i\omega_n\tau + i\mathbf{k}\cdot\mathbf{r}}\,c_{k\sigma}$ (כאשר $k \equiv (i\omega_n, \mathbf{k})$ הוא ארבע-תנע פרמיוני עם $\omega_n = (2n+1)\pi T$, ו-$q \equiv (i\Omega_m, \mathbf{q})$ ארבע-תנע בוזוני עם $\Omega_m = 2m\pi T$). אזי $\mathcal{G}^{-1}$ הופכת למטריצה במרחב נמבו \textbf{ובמרחב ארבע-התנע} $k, k'$:
+\begin{equation}
+\label{eq:Ginv-fourier}
+\mathcal{G}^{-1}_{k,k'} = \begin{pmatrix}
+\bigl(-i\omega_n + \xi_{\mathbf{k}}\bigr)\delta_{k,k'} & -\Delta(k - k') \\
+-\bar{\Delta}(k' - k) & \bigl(-i\omega_n - \xi_{\mathbf{k}}\bigr)\delta_{k,k'}
+\end{pmatrix}
+\equiv \bigl(\mathcal{G}_0^{-1}\bigr)_{k,k'} + \hat{\Delta}_{k,k'},
+\end{equation}
+כאשר $\xi_{\mathbf{k}} = \frac{k^2}{2m} - \mu \approx v_F(k - k_F)$. הבלוק החופשי $\mathcal{G}_0^{-1}$ אלכסוני לחלוטין הן במרחב נמבו והן בארבע-התנע:
+\begin{equation}
+\label{eq:Ge-Gh-fourier}
+G_e^{-1}(k) = -i\omega_n + \xi_{\mathbf{k}},
+\qquad
+G_h^{-1}(k + q) = -i(\omega_n + \Omega_m) - \xi_{\mathbf{k}+\mathbf{q}},
+\end{equation}
+ואילו הרכיבים הלא-אלכסוניים $\Delta(q)$ ו-$\bar{\Delta}(q)$ מדלגים בין ארבע-תנעים בהפרש $q$ (כלומר איברים מסוג $\delta_{k, k'+q}$ ו-$\delta_{k, k'-q}$).
+
+\subsection[אינטגרציה על הפרמיונים, הפעולה הבוזונית האפקטיבית ומשוואת הפער]{אינטגרציה על הפרמיונים, הפעולה הבוזונית האפקטיבית ומשוואת הפער\timestamp{01:33:15}}
+
+מאחר שהפעולה~\eqref{eq:nambu-action} היא ריבועית בספינורי גרסמן $\bar{\Psi}, \Psi$, ניתן לבצע את האינטגרציה הפרמיונית \textbf{באופן מדויק} בעזרת הזהות הגאוסיאנית $\int \mathcal{D}[\bar{\Psi},\Psi]\,e^{-\bar{\Psi}\mathcal{G}^{-1}\Psi} = \det(\mathcal{G}^{-1})$:
+\begin{equation}
+\label{eq:Z-det}
+Z = \frac{1}{Z_\Delta}\int \mathcal{D}[\bar{\Delta}, \Delta]\,\det\!\bigl(\mathcal{G}^{-1}[\bar{\Delta},\Delta,A_\mu]\bigr)\,\exp\!\left(-\int_0^\beta d\tau \int d^d x\,\frac{|\Delta|^2}{V}\right).
+\end{equation}
+כדי להעלות את הדטרמיננטה חזרה אל המעריך כפעולה בוזונית אפקטיבית, נשתמש בזהות המטריצות היסודית $\ln\det\hat{A} = \operatorname{Tr}\ln\hat{A}$ (כאשר אגף שמאל הוא הלוגריתם של הסקלר $\det\hat{A}$, ואילו אגף ימין הוא העקבה של מטריצת הלוגריתם המוגדרת באמצעות טור טיילור $\ln\hat{A} = \ln\bigl(\idop + (\hat{A}-\idop)\bigr) = \sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}(\hat{A}-\idop)^n$).
+
+\begin{defbox}[breakable=false]{הפעולה הבוזונית המדויקת של גורקוב}
+לאחר אינטגרציה מדויקת על דרגות החופש הפרמיוניות, פונקציית החלוקה מקבלת את הצורה $Z = \frac{1}{Z_\Delta}\int\mathcal{D}[\bar{\Delta},\Delta]\,e^{-S[\bar{\Delta},\Delta,A_\mu]}$, עם הפעולה האפקטיבית לשדה הזיווג המשתנה $\Delta(\tau,\mathbf{r})$:
+\begin{equation}
+\label{eq:eff-action}
+S[\bar{\Delta}, \Delta, A_\mu] = \int_0^\beta d\tau \int d^d x\,\frac{|\Delta|^2}{V} - \operatorname{Tr}\ln\mathcal{G}^{-1}[\bar{\Delta}, \Delta, A_\mu],
+\end{equation}
+כאשר העקבה $\operatorname{Tr}$ פועלת על \textbf{כל} המרחבים: מרחב נמבו ($2\times 2$), תנע $\mathbf{k}$ ותדירויות מצובארה $\omega_n$.
+\end{defbox}
+
+יש לשים לב לשתי נקודות עקרוניות: ראשית, ב-\eqref{eq:eff-action} השדה $\Delta(\tau,\mathbf{r})$ הוא שדה קוונטי משתנה שעליו מתבצעת אינטגרציה פונקציונלית, ואינו פרמטר סדר קבוע; רק בנקודת האוכף שלו הוא מזדהה עם פער \textenglish{BCS}. שנית, פעולה זו עדיין מדויקת ומכילה את מלוא המידע הפרמיוני המיקרוסקופי — ולכן היא אי-לינארית ולא-מקומית בסדר אינסופי ב-$\Delta$.
+
+המטרה שלנו בקרבת $T_c$ (כאשר $\Delta$ קטן ומשתנה לאט במרחב ובזמן) היא לפתח את~\eqref{eq:eff-action} לצורת פעולת גינצבורג--לנדאו מקומית במונחי $\Delta$:
+\begin{equation}
+\label{eq:gl-target}
+\begin{aligned}
+S_{\mathrm{GL}}[\bar{\Delta}, \Delta, A_\mu] = \int_0^\beta d\tau \int d^d x\Bigg[&c\,\bar{\Delta}(\partial_\tau + i e_* \phi)\Delta + \frac{1}{2\eta}\bigl|(-i\nabla - e_*\mathbf{A})\Delta\bigr|^2 \\
+&+ r(T)|\Delta|^2 + \frac{u}{2}|\Delta|^4 + \dots\Bigg].
+\end{aligned}
+\end{equation}
+נשים לב להבדל היחידות המכוון בין~\eqref{eq:gl-target} לבין פעולת גינצבורג--לנדאו הסטנדרטית במונחי $\psi$: לשדה $\Delta$ יש יחידות של \textbf{אנרגיה} (כפי שנראה מהופעתו ב-$\mathcal{G}^{-1}$), ואילו לפרמטר הסדר $\psi$ של גינצבורג--לנדאו יש יחידות של שורש צפיפות ($[\psi] = L^{-3/2}$). הקשר המדויק בין $\Delta$ ל-$\psi$ ייגזר בסוף פרק~\ref{sec:gl-params}.
+
+טרם הפיתוח בקרבת $T_c$, נבדוק כיצד נקודת האוכף האחידה של הפעולה המדויקת~\eqref{eq:eff-action} משחזרת מיד את משוואת הפער של \textenglish{BCS} בכל טמפרטורה, כמפורט להלן ובאיור~\ref{fig:gorkov-roadmap}.
+
+\begin{aibox}[breakable=false]{שחזור משוואת הפער של \textenglish{BCS} מנקודת האוכף האחידה}
+עבור תצורה אחידה בזמן ובמרחב ($\Delta(q) = \Delta\,\delta_{q,0}$, $A_\mu = 0$), וריאציה של~\eqref{eq:eff-action} לפי $\bar{\Delta}$ מניבה באמצעות $\delta\operatorname{Tr}\ln\mathcal{G}^{-1} = \operatorname{Tr}\bigl(\mathcal{G}\,\delta\mathcal{G}^{-1}\bigr)$:
+\[
+\frac{\delta S}{\delta\bar{\Delta}} = \beta L^3\,\frac{\Delta}{V} - \operatorname{Tr}\!\left[\mathcal{G}\,\frac{\partial\mathcal{G}^{-1}}{\partial\bar{\Delta}}\right] = 0.
+\]
+המטריצה ההופכית של $\mathcal{G}^{-1}(k) = \begin{psmallmatrix}-i\omega_n + \xi_{\mathbf{k}} & -\Delta \\ -\bar{\Delta} & -i\omega_n - \xi_{\mathbf{k}}\end{psmallmatrix}$ היא:
+\[
+\mathcal{G}(k) = \frac{1}{-\bigl(\omega_n^2 + \xi_{\mathbf{k}}^2 + |\Delta|^2\bigr)}
+\begin{pmatrix} -i\omega_n - \xi_{\mathbf{k}} & \Delta \\ \bar{\Delta} & -i\omega_n + \xi_{\mathbf{k}} \end{pmatrix},
+\qquad
+\frac{\partial\mathcal{G}^{-1}}{\partial\bar{\Delta}} = \begin{pmatrix} 0 & 0 \\ -1 & 0 \end{pmatrix}.
+\]
+מכפלת המטריצות והעקבה בוחרות את האיבר $(1,2)$ של $\mathcal{G}$ בסימן מינוס, כך שמתקבלת משוואת הפער במונחי סכום מצובארה:
+\[
+\frac{\Delta}{V} = \frac{T}{L^3}\sum_{\omega_n, \mathbf{k}} \frac{\Delta}{\omega_n^2 + \xi_{\mathbf{k}}^2 + |\Delta|^2}
+= \frac{1}{L^3}\sum_{\mathbf{k}} \frac{\Delta}{2E_{\mathbf{k}}}\tanh\!\left(\frac{E_{\mathbf{k}}}{2T}\right),
+\]
+הזהה בדיוק למשוואת העקביות העצמית של \textenglish{BCS} שנגזרה בפורמליזם ההמילטוניאני (באמצעות סכום מצובארה $T\sum_{\omega_n}(\omega_n^2 + E^2)^{-1} = \frac{\tanh(E/2T)}{2E}$).
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=navy, fill=navybg, rounded corners=2.5pt, line width=0.8pt,
+              align=center, inner sep=4.5pt, minimum height=1.18cm},
+  branchbox/.style={draw=burgundy, fill=burgundybg, rounded corners=2.5pt, line width=0.8pt,
+              align=center, inner sep=4.5pt, minimum height=1.08cm},
+  exactbox/.style={draw=ochre, fill=ochrebg, rounded corners=2.5pt, line width=0.85pt,
+              align=center, inner sep=4.5pt, minimum height=1.18cm},
+  arr/.style={-{Stealth[length=5pt,width=3.8pt]}, line width=0.95pt, color=navy},
+  barr/.style={-{Stealth[length=5pt,width=3.8pt]}, line width=0.95pt, color=burgundy}
+]
+  % Top row: exact pipeline with generous horizontal gaps for arrow labels
+  \node[box, minimum width=3.55cm] (bcs) at (0, 2.75) {%
+    \texthebrew{\textbf{פעולת \textenglish{BCS} המיקרוסקופית}}\\
+    {\footnotesize $S_0[\bar{c},c] - V\!\int \bar{c}_\uparrow\bar{c}_\downarrow c_\downarrow c_\uparrow$}};
+
+  \node[box, minimum width=3.55cm] (hs) at (5.35, 2.75) {%
+    \texthebrew{\textbf{האברד--סטרטונוביץ' + נמבו}}\\
+    {\footnotesize $\int\!\bigl[\frac{|\Delta|^2}{V} + \bar{\Psi}\mathcal{G}^{-1}\Psi\bigr]$}};
+
+  \node[exactbox, minimum width=3.75cm] (eff) at (11.25, 2.75) {%
+    \texthebrew{\textbf{הפעולה הבוזונית המדויקת}}\\
+    {\footnotesize $S[\bar{\Delta},\Delta] = \int\frac{|\Delta|^2}{V} - \operatorname{Tr}\ln\mathcal{G}^{-1}$}};
+
+  \draw[arr] (bcs.east) -- node[above, font=\scriptsize, color=slate, yshift=1pt] {\texthebrew{מדויק}} (hs.west);
+  \draw[arr] (hs.east) -- node[above, font=\scriptsize, color=slate, align=center, yshift=1pt] {\texthebrew{אינטגרציה}\\[-1pt]\texthebrew{על $\Psi$}} (eff.west);
+
+  % Bottom row: two branches from exact action
+  \node[branchbox, minimum width=5.5cm] (saddle) at (3.0, 0.0) {%
+    \texthebrew{\textbf{נקודת אוכף אחידה} ($\frac{\delta S}{\delta\bar{\Delta}} = 0$)}\\
+    {\footnotesize \texthebrew{משוואת הפער של \textenglish{BCS} לכל $T$}}};
+
+  \node[branchbox, minimum width=6.1cm] (gl) at (10.35, 0.0) {%
+    \texthebrew{\textbf{פיתוח ב-$\Delta$ וב-$q$ בקרבת $T_c$}}\\
+    {\footnotesize \texthebrew{תורת גינצבורג--לנדאו ($r, u, \frac{1}{2\eta}, \xi$) ומיפוי $\psi \leftrightarrow \Delta$}}};
+
+  \draw[barr] (eff.south) -- ++(0, -0.55) -| node[pos=0.75, right, font=\scriptsize, color=slate, xshift=3pt] {\texthebrew{טור $\operatorname{Tr}[(\mathcal{G}_0\hat{\Delta})^{2n}]$}} (gl.north);
+  \draw[barr] (eff.south) -- ++(0, -0.55) -- (3.0, 1.61) node[midway, below, font=\scriptsize, color=slate, yshift=-1pt] {$\Delta(q) = \Delta\,\delta_{q,0}$} -- (saddle.north);
+\end{tikzpicture}
+\end{english}
+\caption{מפת הדרכים של גזירת גורקוב: המעבר מפעולת \textenglish{BCS} הרביעית בפרמיונים אל הפעולה הבוזונית המדויקת~\eqref{eq:eff-action} (שורה עליונה, בתיבות כחולות וכתומה) הוא מדויק לחלוטין. ממנה מסתעפים (תיבות אדומות) הן שחזור משוואת הפער של \textenglish{BCS} בנקודת האוכף האחידה והן הפיתוח הפרטורבטיבי בקרבת $T_c$ המניב את פרמטרי גינצבורג--לנדאו.}
+\label{fig:gorkov-roadmap}
+\end{figure}
+
+% ============================================================
+% CHAPTER 4: TR LN EXPANSION & MICROSCOPIC GL PARAMETERS
+% ============================================================
+\clearpage
+
+\section{פיתוח $\operatorname{Tr}\ln$ וגזירת פרמטרי גינצבורג--לנדאו בקרבת $T_c$}
+\label{sec:gl-params}
+
+\subsection[הפיתוח בחזקות השדה ודיאגרמות פיינמן לסדר שני ורביעי]{הפיתוח בחזקות $\hat{\Delta}$ ודיאגרמות פיינמן לסדר שני ורביעי\timestamp{01:47:01}}
+
+בקרבת הטמפרטורה הקריטית $T_c$, פרמטר הפער $\Delta$ קטן וניתן לפתח את איבר הלוגריתם ב-\eqref{eq:eff-action} בטור חזקות. נפריד את $\mathcal{G}^{-1} = \mathcal{G}_0^{-1} + \hat{\Delta}$ באמצעות הוצאת הגורם החופשי $\mathcal{G}_0^{-1}$:
+\begin{equation}
+\label{eq:trln-split}
+\operatorname{Tr}\ln\mathcal{G}^{-1}
+= \operatorname{Tr}\ln\!\Bigl[\mathcal{G}_0^{-1}\bigl(\idop + \mathcal{G}_0\hat{\Delta}\bigr)\Bigr]
+= \operatorname{Tr}\ln\mathcal{G}_0^{-1} + \operatorname{Tr}\ln\bigl(\idop + \mathcal{G}_0\hat{\Delta}\bigr),
+\end{equation}
+כאשר האיבר הראשון, $S_0^{\mathrm{eff}} \equiv -\operatorname{Tr}\ln\mathcal{G}_0^{-1} = -\ln Z_N$, הוא הפעולה של גז הפרמיונים הנורמלי ללא אינטראקציה ואינו תלוי ב-$\Delta$. את האיבר השני מפתחים בטור לוגריתמי:
+\begin{equation}
+\label{eq:trln-series}
+-\operatorname{Tr}\ln\bigl(\idop + \mathcal{G}_0\hat{\Delta}\bigr)
+= -\sum_{m=1}^{\infty} \frac{(-1)^{m+1}}{m}\operatorname{Tr}\!\left[\bigl(\mathcal{G}_0\hat{\Delta}\bigr)^m\right]
+= \sum_{n=1}^{\infty} \frac{1}{2n}\operatorname{Tr}\!\left[\bigl(\mathcal{G}_0\hat{\Delta}\bigr)^{2n}\right].
+\end{equation}
+במעבר האחרון השתמשנו בעובדה ש\textbf{כל החזקות האי-זוגיות מתאפסות זהותית}: המטריצה $\mathcal{G}_0 = \operatorname{diag}(G_e, G_h)$ היא אלכסונית במרחב נמבו ואילו $\hat{\Delta} = \begin{psmallmatrix}0 & -\Delta \\ -\bar{\Delta} & 0\end{psmallmatrix}$ היא אנטי-אלכסונית טהורה; לכן כל מכפלה אי-זוגית $(\mathcal{G}_0\hat{\Delta})^{2n+1}$ היא אנטי-אלכסונית ועקבתה אפס. מבחינה פיזיקלית, התאפסות החזקות האי-זוגיות הכרחית משימור מטען ומאינווריאנטיות לסיבוב פאזה $U(1)$ ($\Delta \to e^{i\alpha}\Delta$), המתירה רק מכפלות מאוזנות של $\Delta$ ו-$\bar{\Delta}$. לפיכך מלוא תוספת הפעולה $\delta S \equiv S - S_0^{\mathrm{eff}}$ מסתכמת בטור הזוגי:
+\begin{equation}
+\label{eq:delta-S-series}
+\delta S[\bar{\Delta}, \Delta] = \int_0^\beta d\tau \int d^d x\,\frac{|\Delta|^2}{V} + \sum_{n=1}^{\infty} \frac{1}{2n}\operatorname{Tr}\!\left[\bigl(\mathcal{G}_0\hat{\Delta}\bigr)^{2n}\right].
+\end{equation}
+
+כעת נחשב במפורש את שני הסדרים הראשונים ($2n = 2$ ו-$2n = 4$) במרחב פורייה (בהיעדר שדות $A_\mu$). המכפלה הבסיסית היא:
+\begin{equation}
+\label{eq:G0-Delta-mat}
+\bigl(\mathcal{G}_0\hat{\Delta}\bigr)_{k_1, k_2}
+= \begin{pmatrix} 0 & -G_e(k_1)\,\Delta(k_1 - k_2) \\ -G_h(k_1)\,\bar{\Delta}(k_2 - k_1) & 0 \end{pmatrix}.
+\end{equation}
+בהעלאה בריבוע מתקבלת מטריצה אלכסונית ששני אברי האלכסון שלה שווים לאחר שינוי שמות אינדקסים בסכום, כך שעקבת נמבו תורמת גורם $2$ המבטל את $\frac{1}{2}$:
+\begin{equation}
+\label{eq:S2-trace}
+\frac{1}{2}\operatorname{Tr}\!\left[\bigl(\mathcal{G}_0\hat{\Delta}\bigr)^2\right]
+= \sum_{q}\left(\frac{T}{L^3}\sum_{k} G_e(k)\,G_h(k + q)\right)|\Delta(q)|^2,
+\end{equation}
+ומכאן החלק הריבועי המלא של הפעולה הוא (כאשר $\Delta(q)$ מנורמל כך ש-$\int_0^\beta d\tau\int d^3 x\,|\Delta|^2 = \sum_q |\Delta(q)|^2$):
+\begin{equation}
+\label{eq:S2-full}
+S_2 = \sum_{q}\left[\frac{1}{V} + \frac{T}{L^3}\sum_{k} G_e(k)\,G_h(k + q)\right]|\Delta(q)|^2.
+\end{equation}
+את המקדם $P(q) \equiv \frac{T}{L^3}\sum_k G_e(k)\,G_h(k + q)$ (המכונה סוספטיביליות הזיווג או בועת הזוגות) ניתן לייצג כדיאגרמת פיינמן בעלת לולאה אחת (איור~\ref{fig:feynman-diagrams}, סעיף \textenglish{(a)}): שדה נכנס $\Delta(q)$ מתפרק לאלקטרון $G_e(k)$ ולחור $G_h(k+q)$, השבים ומתאחדים לשדה יוצא $\bar{\Delta}(q)$. פיתוח $P(q)$ בחזקות $q = (i\Omega_m, \mathbf{q})$ מניב את איבר המסה $r$ (ב-$q = 0$), את איבר הנגזרת הזמנית $c$ (בסדר $i\Omega_m$) ואת איבר הגרדיאנט $\frac{1}{2\eta}$ (בסדר $\mathbf{q}^2$).
+
+באופן אנלוגי, עבור האיבר הרביעי ($2n = 4$), עקבת נמבו מניבה שוב גורם $2$ כך ש-$\frac{2}{4} = \frac{1}{2}$, ומתקבלת דיאגרמת תיבה בעלת ארבע רגליים חיצוניות השומרות על ארבע-תנע (איור~\ref{fig:feynman-diagrams}, סעיף \textenglish{(b)}):
+\begin{align}
+\label{eq:S4-full}
+S_4 &= \frac{1}{4}\operatorname{Tr}\!\left[\bigl(\mathcal{G}_0\hat{\Delta}\bigr)^4\right] \nonumber \\
+&= \frac{1}{2}\frac{T}{L^3}\sum_{q_1, q_2, q_3}\left(\frac{T}{L^3}\sum_{k} G_e(k)\,G_h(k - q_1)\,G_e(k - q_1 + q_2)\,G_h(k - q_1 + q_2 - q_3)\right) \nonumber \\
+&\quad \times \Delta(q_1)\,\bar{\Delta}(q_2)\,\Delta(q_3)\,\bar{\Delta}(q_1 - q_2 + q_3).
+\end{align}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  font=\small,
+  elec/.style={draw=navy, line width=1.15pt},
+  hole/.style={draw=burgundy, dashed, line width=1.15pt},
+  pair/.style={draw=ochre, decorate, decoration={snake, amplitude=1.6pt, segment length=5.5pt}, line width=1.05pt},
+  arr/.style={-{Stealth[length=4.5pt,width=3.5pt]}},
+  vtx/.style={fill=black, circle, inner sep=1.3pt}
+]
+  % ---------------- Panel (a): n=2 Bubble ----------------
+  \node[font=\small\bfseries] at (2.4, 2.75) {\texthebrew{בועת זוגות ($\mathrm{a}$): סדר ריבועי $S_2$}};
+
+  \coordinate (L) at (1.1, 0.7);
+  \coordinate (R) at (3.7, 0.7);
+
+  % External wavy lines
+  \draw[pair] (0.0, 0.7) -- (L);
+  \draw[pair] (R) -- (4.8, 0.7);
+  \node[ochre, above] at (0.55, 0.85) {$\Delta(q)$};
+  \node[ochre, above] at (4.25, 0.85) {$\bar{\Delta}(q)$};
+
+  % Electron upper arc (solid navy)
+  \draw[elec] (L) to[out=65, in=115] (R);
+  \draw[arr, navy] (2.32, 1.44) -- (2.52, 1.44);
+  \node[navy, above] at (2.4, 1.50) {$G_e(k)$};
+
+  % Hole lower arc (dashed burgundy)
+  \draw[hole] (R) to[out=-115, in=-65] (L);
+  \draw[arr, burgundy] (2.48, -0.04) -- (2.28, -0.04);
+  \node[burgundy, below] at (2.4, -0.10) {$G_h(k + q)$};
+
+  \node[vtx] at (L) {};
+  \node[vtx] at (R) {};
+
+  % Legend under Panel (a) with generous separation
+  \draw[elec] (-0.1, -1.15) -- (0.6, -1.15);
+  \node[right, font=\footnotesize, navy] at (0.68, -1.15) {\texthebrew{אלקטרון $G_e$}};
+  \draw[hole] (3.05, -1.15) -- (3.75, -1.15);
+  \node[right, font=\footnotesize, burgundy] at (3.83, -1.15) {\texthebrew{חור $G_h$}};
+
+  % ---------------- Panel (b): n=4 Box ----------------
+  \node[font=\small\bfseries] at (10.3, 2.75) {\texthebrew{דיאגרמת תיבה ($\mathrm{b}$): סדר רביעי $S_4$}};
+
+  \coordinate (BL) at (8.7, -0.05);
+  \coordinate (TL) at (8.7, 1.45);
+  \coordinate (TR) at (11.9, 1.45);
+  \coordinate (BR) at (11.9, -0.05);
+
+  % Bottom: BR -> BL (elec, k)
+  \draw[elec] (BR) -- (BL);
+  \draw[arr, navy] (10.40, -0.05) -- (10.18, -0.05);
+  \node[navy, below] at (10.3, -0.12) {$G_e(k)$};
+
+  % Left: BL -> TL (hole, k - q1)
+  \draw[hole] (BL) -- (TL);
+  \draw[arr, burgundy] (8.7, 0.62) -- (8.7, 0.84);
+  \node[burgundy, left] at (8.58, 0.70) {$G_h(k - q_1)$};
+
+  % Top: TL -> TR (elec, k - q1 + q2)
+  \draw[elec] (TL) -- (TR);
+  \draw[arr, navy] (10.20, 1.45) -- (10.42, 1.45);
+  \node[navy, above] at (10.3, 1.52) {$G_e(k - q_1 + q_2)$};
+
+  % Right: TR -> BR (hole, k - q1 + q2 - q3)
+  \draw[hole] (TR) -- (BR);
+  \draw[arr, burgundy] (11.9, 0.78) -- (11.9, 0.56);
+  \node[burgundy, right] at (12.02, 0.70) {$G_h(k - q_1 + q_2 - q_3)$};
+
+  % External wavy legs at corners with clear spacing below title
+  \draw[pair] (BL) -- ++(-0.80, -0.58) node[below left, ochre, inner sep=1pt] {$\Delta(q_1)$};
+  \draw[pair] (TL) -- ++(-0.80, 0.52) node[above left, ochre, inner sep=1pt] {$\bar{\Delta}(q_2)$};
+  \draw[pair] (TR) -- ++(0.80, 0.52) node[above right, ochre, inner sep=1pt] {$\Delta(q_3)$};
+  \draw[pair] (BR) -- ++(0.80, -0.58) node[below right, ochre, inner sep=1pt] {$\bar{\Delta}(q_1 - q_2 + q_3)$};
+
+  \node[vtx] at (BL) {};
+  \node[vtx] at (TL) {};
+  \node[vtx] at (TR) {};
+  \node[vtx] at (BR) {};
+\end{tikzpicture}
+\end{english}
+\caption{דיאגרמות פיינמן מפיתוח $\operatorname{Tr}\ln(\idop + \mathcal{G}_0\hat{\Delta})$. קווים כחולים רציפים מייצגים פרופגטורים של אלקטרונים $G_e$, קווים אדומים מקווקווים מייצגים חורים $G_h$, וקווים כתומים גליים מייצגים את שדה הזיווג החיצוני $\Delta, \bar{\Delta}$. \textenglish{(a)} בועת הזוגות לסדר ריבועי ($n=2$) הקובעת את $r(T)$, את $c$ ואת $\frac{1}{2\eta}$. \textenglish{(b)} דיאגרמת התיבה לסדר רביעי ($n=4$) הקובעת בגבול $q_i = 0$ את מקדם האינטראקציה $u$.}
+\label{fig:feynman-diagrams}
+\end{figure}
+
+\subsection[חישוב המקדמים הסטטיים וסגירת הקפיצה בחום הסגולי]{חישוב המקדמים הסטטיים $r(T)$ ו-$u$ וסגירת הקפיצה בחום הסגולי\timestamp{02:03:20}}
+
+כעת נחשב במפורש את מקדם המסה $r(T)$ ואת מקדם הרביעית $u$ בגבול ההומוגני והסטטי ($q = 0$), ונסגור את המעגל התיאורטי עם שיפוע $\Delta^2(T)$ ששימש בפרק~\ref{sec:bcs-cv}.
+
+\paragraph{1. מקדם המסה $r(T)$.}
+מהשוואת~\eqref{eq:S2-full} ב-$q = 0$ אל הפעולה~\eqref{eq:gl-target} מתקבל:
+\begin{equation}
+\label{eq:r-start}
+r(T) = \frac{1}{V} + \frac{T}{L^3}\sum_{k} G_e(k)\,G_h(k)
+= \frac{1}{V} + T\frac{k_F^2}{2\pi^2}\sum_{\omega_n}\int_{-k_D}^{k_D} dk\,\frac{1}{-i\omega_n + v_F k}\,\frac{1}{-i\omega_n - v_F k},
+\end{equation}
+כאשר כאן $k$ מייצג את הסטייה הרדיאלית $k - k_F$ סביב משטח פרמי, ו-$k_D = \omega_D / v_F$. נעבור לאינטגרציה על $\varepsilon = v_F k \in [-\omega_D, \omega_D]$ (כך ש-$\frac{k_F^2}{2\pi^2 v_F} = N(0)$) ונפרק לשברים חלקיים:
+\begin{equation}
+\label{eq:matsubara-partial-frac}
+T\sum_{\omega_n} \frac{1}{(-i\omega_n + \varepsilon)(-i\omega_n - \varepsilon)}
+= -\frac{T}{2\varepsilon}\sum_{\omega_n}\left(\frac{1}{-i\omega_n + \varepsilon} - \frac{1}{-i\omega_n - \varepsilon}\right).
+\end{equation}
+בשימוש בסכום מצובארה הפרמיוני הסטנדרטי $T\sum_{\omega_n} \frac{e^{i\omega_n 0^+}}{-i\omega_n + \varepsilon} = -n_{\mathrm{FD}}(\varepsilon)$ (או בהצבת $n_{\mathrm{FD}}(-\varepsilon) - n_{\mathrm{FD}}(\varepsilon) = \tanh\frac{\varepsilon}{2T}$), מתקבל:
+\begin{equation}
+\label{eq:matsubara-tanh}
+T\sum_{\omega_n} \frac{1}{(-i\omega_n + \varepsilon)(-i\omega_n - \varepsilon)}
+= -T\sum_{\omega_n}\frac{1}{\omega_n^2 + \varepsilon^2}
+= -\frac{1}{2\varepsilon}\Bigl[n_{\mathrm{FD}}(-\varepsilon) - n_{\mathrm{FD}}(\varepsilon)\Bigr]
+= -\frac{\tanh(\varepsilon/2T)}{2\varepsilon}.
+\end{equation}
+(שימו לב לסימן השלילי: הוא נובע מ-$G_e(k)G_h(k) = -(\omega_n^2 + \varepsilon^2)^{-1} < 0$ וגורם להתאפסות $r(T)$ בטמפרטורה $T_c$.) מאינטגרציה זוגית על $[-\omega_D, \omega_D] \to 2\int_0^{\omega_D}$ נקבל:
+\begin{equation}
+\label{eq:r-exact}
+r(T) = \frac{1}{V} - N(0)\int_0^{\omega_D} d\varepsilon\,\frac{\tanh(\varepsilon/2T)}{\varepsilon}
+= N(0)\left[\frac{1}{\lambda} - \int_0^{\omega_D} d\varepsilon\,\frac{\tanh(\varepsilon/2T)}{\varepsilon}\right].
+\end{equation}
+בדיוק ב-$T = T_c$, הביטוי בסוגריים מתאפס — זוהי משוואת הגדרת $T_c$ של \textenglish{BCS}! לכן פיתוח טיילור לסדר ראשון ב-$\delta T = T - T_c$ מניב את התנהגות לנדאו המפורסמת:
+\begin{equation}
+\label{eq:r-near-Tc}
+r(T) \approx N(0)\left(\frac{T}{T_c} - 1\right).
+\end{equation}
+
+\begin{aibox}[breakable=false]{הוכחת המקדם המדויק בנגזרת $r'(T_c)$}
+נגזור את~\eqref{eq:r-exact} לפי הטמפרטורה ונעריך ב-$T = T_c$:
+\[
+\left.\frac{dr}{dT}\right|_{T_c}
+= -N(0)\int_0^{\omega_D} \frac{d\varepsilon}{\varepsilon}\operatorname{sech}^2\!\left(\frac{\varepsilon}{2T_c}\right)\left(-\frac{\varepsilon}{2T_c^2}\right)
+= \frac{N(0)}{T_c}\int_0^{\omega_D/T_c} \frac{dx}{2}\operatorname{sech}^2\!\left(\frac{x}{2}\right).
+\]
+בגבול הצימוד החלש $\omega_D/T_c \gg 1$ ערך האינטגרל הוא $\bigl[\tanh(x/2)\bigr]_0^\infty = 1$, ולכן $\left.\frac{dr}{dT}\right|_{T_c} = \frac{N(0)}{T_c}$, ומכאן $r(T) = r'(T_c)(T - T_c) + O(\delta T^2) = N(0)\bigl(\frac{T}{T_c} - 1\bigr)$ באופן מדויק, בלי כל מקדם נומרי נוסף.
+\end{aibox}
+
+\paragraph{2. מקדם האיבר הרביעי $u$.}
+בהשוואת~\eqref{eq:S4-full} בגבול $q_i = 0$ לאיבר $\frac{u}{2}|\Delta|^4$ בפעולת גינצבורג--לנדאו~\eqref{eq:gl-target} (תוך הצבת $T = T_c$, שכן $u > 0$ אינו משנה סימן במעבר), מקבלים:
+\begin{equation}
+\label{eq:u-start}
+\begin{aligned}
+u &= \frac{T_c}{L^3}\sum_{k} G_e^2(k)\,G_h^2(k)
+= T_c N(0)\,v_F \sum_{\omega_n}\int_{-k_D}^{k_D} \frac{dk}{\bigl[\omega_n^2 + (v_F k)^2\bigr]^2} \\
+&\simeq T_c N(0)\sum_{\omega_n}\int_{-\infty}^{\infty} \frac{d\varepsilon}{\bigl(\omega_n^2 + \varepsilon^2\bigr)^2}.
+\end{aligned}
+\end{equation}
+כאן האינטגרנד מתכנס מהר כ-$\varepsilon^{-4}$, ולכן ניתן לשלוח את הקיטעון $\omega_D \to \infty$ (בניגוד ל-$r(T)$ המתבדר לוגריתמית ב-\textenglish{UV}). האינטגרל על $\varepsilon$ הוא $\int_{-\infty}^\infty \frac{d\varepsilon}{(\omega_n^2 + \varepsilon^2)^2} = \frac{\pi}{2|\omega_n|^3}$ (מיידי מהצבה טריגונומטרית $\varepsilon = |\omega_n|\tan\theta$ או משפט השארית). בהצבת תדירויות מצובארה הפרמיוניות $\omega_n = 2\pi T_c\bigl(n + \frac{1}{2}\bigr)$ מתקבל:
+\begin{equation}
+\label{eq:u-sum}
+u = \frac{\pi}{2}T_c N(0)\frac{1}{(2\pi T_c)^3}\sum_{n=-\infty}^{\infty}\frac{1}{\bigl|n + \tfrac{1}{2}\bigr|^3}.
+\end{equation}
+באמצעות ערך הסכום המדויק $\sum_{n=-\infty}^{\infty} \bigl|n + \frac{1}{2}\bigr|^{-3} = 14\zeta(3)$ (המוכח בתיבה הבאה) מקבלים את הביטוי המיקרוסקופי ל-$u$:
+\begin{equation}
+\label{eq:u-result}
+u = \frac{\pi N(0) T_c}{2}\cdot\frac{14\zeta(3)}{8\pi^3 T_c^3} = \frac{7 N(0)\zeta(3)}{8\pi^2 T_c^2}.
+\end{equation}
+
+\begin{aibox}[breakable=false]{הוכחה אלמנטרית של סכום מצובארה $\sum_{n=-\infty}^{\infty} |n + \frac{1}{2}|^{-3} = 14\zeta(3)$}
+מאחר שהסכום זוגי סביב $n = -1/2$ (האיבר $n = -1 - m$ שווה לאיבר $n = m$), מתקיים:
+\[
+\sum_{n=-\infty}^{\infty}\frac{1}{\bigl|n + \tfrac{1}{2}\bigr|^3}
+= 2\sum_{n=0}^{\infty}\frac{1}{\bigl(n + \tfrac{1}{2}\bigr)^3}
+= 16\sum_{n=0}^{\infty}\frac{1}{(2n + 1)^3}
+= 16\left(1 + \frac{1}{3^3} + \frac{1}{5^3} + \dots\right).
+\]
+נשלים את סכום האיברים האי-זוגיים לסכום המלא $\zeta(3) = \sum_{m=1}^\infty m^{-3}$ ונחסיר את האיברים הזוגיים:
+\[
+\sum_{n=0}^{\infty}\frac{1}{(2n+1)^3}
+= \sum_{m=1}^{\infty}\frac{1}{m^3} - \sum_{m=1}^{\infty}\frac{1}{(2m)^3}
+= \left(1 - \frac{1}{2^3}\right)\zeta(3) = \frac{7}{8}\zeta(3).
+\]
+הכפלה ב-$16$ נותנת $16 \cdot \frac{7}{8}\zeta(3) = 14\zeta(3)$ — וזהו המקור הישיר להופעת הקבוע $\zeta(3)$ בכל גדלי התרמודינמיקה של \textenglish{BCS} בקרבת $T_c$ (כגון קפיצת החום הסגולי).
+\end{aibox}
+
+\paragraph{3. סגירת מעגל: ערך הפער מתחת ל-$T_c$ והקפיצה בחום הסגולי.}
+עבור תצורה אחידה, צפיפות האנרגיה החופשית היא $f(|\Delta|) = r(T)|\Delta|^2 + \frac{u}{2}|\Delta|^4$ (איור~\ref{fig:gl-potential-xi}, סעיף \textenglish{(a)}). עבור $T > T_c$ מתקיים $r(T) > 0$ והמינימום היחיד הוא $\Delta = 0$; עבור $T < T_c$ הופך $r(T)$ לשלילי והמינימום מופיע ב-$|\Delta|^2 = -r(T)/u$:
+\begin{equation}
+\label{eq:gorkov-delta2}
+|\Delta(T)|^2 = -\frac{r(T)}{u}
+= -\frac{N(0)\bigl(\frac{T}{T_c} - 1\bigr)}{\frac{7 N(0)\zeta(3)}{8\pi^2 T_c^2}}
+= \frac{8\pi^2}{7\zeta(3)}\,T_c(T_c - T).
+\end{equation}
+גורם צפיפות המצבים $N(0)$ מצטמצם במלואו, ומתקבל מיד השיפוע האוניברסלי $-\left.\frac{\partial(\Delta^2)}{\partial T}\right|_{T_c^-} = \frac{8\pi^2}{7\zeta(3)}T_c$ שהובא במשוואה~\eqref{eq:slope-preview} והשלים את הוכחת הקפיצה האוניברסלית $\frac{\Delta C_v}{\gamma T_c} = \frac{12}{7\zeta(3)} \approx 1.43$ בפרק~\ref{sec:bcs-cv}.
+
+\subsection[איבר הגרדיאנט, אורך הקוהרנטיות והמיפוי של גורקוב]{איבר הגרדיאנט $\frac{1}{2\eta}$, אורך הקוהרנטיות $\xi(T)$ והמיפוי של גורקוב בין $\Delta$ ל-$\psi$\timestamp{02:21:00}}
+
+כדי לחלץ את קשיחות הגרדיאנט $\frac{1}{2\eta}$ בפעולת גינצבורג--לנדאו~\eqref{eq:gl-target}, נפתח את סוספטיביליות הזיווג הסטטית $P(0, \mathbf{q}) = \frac{T}{L^3}\sum_k G_e(k)\,G_h(k + q)$ לסדר שני בתנע המרחבי $\mathbf{q}$. בקרבת משטח פרמי:
+\begin{equation}
+\label{eq:xi-kq}
+\xi_{\mathbf{k}+\mathbf{q}} = \frac{(\mathbf{k} + \mathbf{q})^2}{2m} - \mu \approx \xi_{\mathbf{k}} + \frac{\mathbf{k}\cdot\mathbf{q}}{m} \approx \xi_{\mathbf{k}} + v_F q\cos\theta,
+\end{equation}
+כאשר $\theta$ היא הזווית בין $\mathbf{k}$ ל-$\mathbf{q}$. במעבר לאינטגרציה על האנרגיה ועל הזווית הקוטבית ($\frac{1}{2}\int_{-1}^{1} d(\cos\theta)$):
+\begin{equation}
+\label{eq:Pq-integral}
+P(0, \mathbf{q}) = \frac{T N(0)}{2}\sum_{\omega_n}\int_{-\omega_D}^{\omega_D} d\varepsilon \int_{-1}^{1} d(\cos\theta)\,
+\frac{1}{-i\omega_n + \varepsilon}\,\frac{1}{-i\omega_n - \varepsilon - v_F q\cos\theta}.
+\end{equation}
+נפתח את פרופגטור החורים בסדר שני ב-$\delta \equiv v_F q\cos\theta$:
+\begin{equation}
+\label{eq:Gh-expand}
+\frac{1}{(-i\omega_n - \varepsilon) - \delta}
+= \frac{1}{-i\omega_n - \varepsilon} + \frac{\delta}{(-i\omega_n - \varepsilon)^2} + \frac{\delta^2}{(-i\omega_n - \varepsilon)^3} + O(\delta^3).
+\end{equation}
+האיבר הלינארי ב-$\cos\theta$ מתאפס במיצוע הזוויתי, ואילו האיבר הריבועי מניב $\frac{1}{2}\int_{-1}^1 \cos^2\theta\,d(\cos\theta) = \frac{1}{3}$. מכאן מקדם ה-$q^2$ בפעולה $S_2$ (שהוא $\frac{1}{2\eta}$) נתון ב-$T = T_c$ על-ידי:
+\begin{equation}
+\label{eq:eta-integral}
+\frac{1}{2\eta} = \left.\frac{1}{2}\frac{\partial^2 P(0,\mathbf{q})}{\partial q^2}\right|_{q=0}
+= \frac{N(0) v_F^2}{3}\,T_c\sum_{\omega_n}\int_{-\omega_D}^{\omega_D} d\varepsilon\,\frac{1}{-i\omega_n + \varepsilon}\,\frac{1}{(-i\omega_n - \varepsilon)^3}.
+\end{equation}
+כמו במקרה של $u$, האינטגרל מתכנס כ-$\varepsilon^{-4}$ וניתן להרחיבו ל-$(-\infty,\infty)$. האינטגרציה על $\varepsilon$ (המפורטת בתיבה להלן) נותנת $\frac{\pi}{4|\omega_n|^3}$, והצבת $\omega_n = 2\pi T_c(n + \frac{1}{2})$ עם $\sum_n |n + \frac{1}{2}|^{-3} = 14\zeta(3)$ מניבה:
+\begin{equation}
+\label{eq:eta-result}
+\frac{1}{2\eta}
+= \frac{\pi N(0) v_F^2}{12}\cdot\frac{1}{8\pi^3 T_c^2}\sum_{n=-\infty}^{\infty}\frac{1}{\bigl|n + \tfrac{1}{2}\bigr|^3}
+= \frac{7\zeta(3)\,v_F^2 N(0)}{48\pi^2 T_c^2}.
+\end{equation}
+
+\begin{aibox}[breakable=false]{חישוב האינטגרל המרוכב באיבר הגרדיאנט}
+נחשב את האינטגרל $I(\omega) = \int_{-\infty}^{\infty} \frac{d\varepsilon}{(-i\omega + \varepsilon)(-i\omega - \varepsilon)^3}$ בשיטת השאריות. לאינטגרנד קוטב פשוט ב-$\varepsilon = +i\omega$ וקוטב משולש ב-$\varepsilon = -i\omega$. עבור $\omega > 0$ נסגור את המסילה בחצי המישור העליון, הכולל אך ורק את הקוטב הפשוט $\varepsilon = +i\omega$:
+\[
+I(\omega) = 2\pi i\,\operatorname{Res}_{\varepsilon = i\omega}\!\left[\frac{1}{(\varepsilon - i\omega)(-i\omega - \varepsilon)^3}\right]
+= \frac{2\pi i}{(-2i\omega)^3} = \frac{2\pi i}{8i\omega^3} = \frac{\pi}{4\omega^3}.
+\]
+עבור $\omega < 0$ הקוטב הפשוט שוכן בחצי המישור התחתון; סגירה במגמה שלילית ($-2\pi i$) הופכת את הסימן ומניבה $\frac{-\pi}{4\omega^3} = \frac{\pi}{4|\omega|^3}$. לכן לכל $\omega_n$ מתקיים $I(\omega_n) = \frac{\pi}{4|\omega_n|^3} > 0$, ומכאן מובטחת חיוביות איבר הגרדיאנט $\frac{1}{2\eta} > 0$.
+\end{aibox}
+
+מהיחס בין מקדם הגרדיאנט $\frac{1}{2\eta}$ לבין $|r(T)| = -r(T) = N(0)\bigl(1 - \frac{T}{T_c}\bigr)$ מתקבל מיד הביטוי המיקרוסקופי ל\textbf{אורך הקוהרנטיות של גינצבורג--לנדאו} בקרבת $T_c$ (איור~\ref{fig:gl-potential-xi}, סעיף \textenglish{(b)}):
+\begin{equation}
+\label{eq:xi-gorkov}
+\xi^2(T) = -\frac{1}{2\eta\,r(T)}
+= \frac{7\zeta(3)\,v_F^2 N(0)}{48\pi^2 T_c^2}\cdot\frac{1}{N(0)(1 - T/T_c)}
+= \frac{7\zeta(3)\,v_F^2}{48\pi^2\,T_c(T_c - T)}
+= \frac{v_F^2}{6\,|\Delta(T)|^2},
+\end{equation}
+כאשר בשוויון האחרון הצבנו את~\eqref{eq:gorkov-delta2}. אכן ל-$v_F^2/|\Delta|^2$ ממדים של שטח ($\mathrm{length}^2$ ביחידות $\hbar = 1$), ואורך הקוהרנטיות מתבדר כ-$(T_c - T)^{-1/2}$ בהתקרב ל-$T_c$ (ובמונחי אורך הקוהרנטיות באפס מוחלט $\xi_0 \equiv \frac{v_F}{\pi\Delta(0)}$ מתקיים $\xi(T) \approx 0.74\,\xi_0(1 - T/T_c)^{-1/2}$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_gl_potential_xi.pdf}
+\end{english}
+\caption{הפוטנציאל האפקטיבי ואורך הקוהרנטיות הנגזרים מיקרוסקופית בתורת גורקוב. \textenglish{(a)} צפיפות הפוטנציאל $f(\Delta)/[N(0)T_c^2] = (T/T_c - 1)\tilde{\Delta}^2 + \frac{7\zeta(3)}{16\pi^2}\tilde{\Delta}^4$ מעל $T_c$ (אפור, $r>0$), ב-$T_c$ (כתום מקווקו, $r=0$) ומתחת ל-$T_c$ (כחול, $r<0$), עם מינימומים סימטריים ב-$\pm\sqrt{-r/u}$ (נקודות אדומות). \textenglish{(b)} התבדרות אורך הקוהרנטיות המנורמל $\xi(T)/\xi_0 \approx 0.74(1 - T/T_c)^{-1/2}$ (כחול) בהתקרב ל-$T_c$ (קו אדום מקווקו), ביחס לסקאלת ה-\textenglish{BCS} הבסיסית $\xi_0 = \frac{v_F}{\pi\Delta(0)}$ (קו אפור מנוקד).}
+\label{fig:gl-potential-xi}
+\end{figure}
+
+לבסוף, נמפה את שדה הזיווג $\Delta$ (בעל יחידות אנרגיה) אל \textbf{שדה גינצבורג--לנדאו הקנוני} $\psi$ (בעל יחידות של שורש צפיפות). לשם כך דורשים שאיבר הגרדיאנט המכויל של $\Delta$ ישתווה לאיבר הקינטי הקנוני של זוגות קופר בעלי מסה $m_* = 2m$ ומטען $e_* = 2e$:
+\begin{equation}
+\label{eq:gorkov-norm-def}
+\frac{1}{2\eta}\bigl|(-i\nabla - e_*\mathbf{A})\Delta\bigr|^2
+= \frac{1}{2m_*}\bigl|(-i\nabla - e_*\mathbf{A})\psi\bigr|^2
+= \frac{1}{4m}\bigl|(-i\nabla - e_*\mathbf{A})\psi\bigr|^2.
+\end{equation}
+בגז אלקטרונים תלת-ממדי בעל צפיפות כוללת $n = \frac{k_F^3}{3\pi^2}$ (לשני כיווני הספין), צפיפות המצבים $N(0) = \frac{m k_F}{2\pi^2}$ ומהירות פרמי $v_F = \frac{k_F}{m}$ מקיימות את הזהות $m v_F^2 N(0) = \frac{k_F^3}{2\pi^2} = \frac{3}{2}n$. בהצבה לתוך~\eqref{eq:gorkov-norm-def} ובשימוש ב-\eqref{eq:eta-result} מתקבלת תוצאתו המפורסמת של גורקוב (\textenglish{Sov.\ Phys.\ JETP \textbf{36}, 1918 (1959), Eq.\ 15}):
+
+\begin{defbox}[breakable=false]{המיפוי של גורקוב בין פרמטר הפער $\Delta$ לשדה גינצבורג--לנדאו $\psi$}
+הקשר המדויק בין פרמטר הסדר הפנומנולוגי $\psi$ של תורת גינצבורג--לנדאו (בנרמול $m_* = 2m$) לבין פער האנרגיה המיקרוסקופי $\Delta$ של תורת \textenglish{BCS} בקרבת $T_c$ הוא:
+\begin{equation}
+\label{eq:gorkov-eq15}
+\frac{|\psi|^2}{|\Delta|^2}
+= \frac{2m}{\eta}
+= 4m\cdot\frac{7\zeta(3)\,v_F^2 N(0)}{48\pi^2 T_c^2}
+= \frac{7\zeta(3)}{8\pi^2}\frac{n}{T_c^2}.
+\end{equation}
+בכך מושלם המעבר מן התיאוריה המיקרוסקופית אל התיאוריה הפנומנולוגית: צפיפות העיבוי $|\psi|^2 = \frac{7\zeta(3)}{8\pi^2}\frac{n}{T_c^2}|\Delta(T)|^2 = n\bigl(1 - \frac{T}{T_c}\bigr)$ (כלומר צפיפות זוגות קופר $|\psi|^2/2$ או צפיפות העל-נוזל $\rho_s \propto 1 - T/T_c$) מתקבלת ישירות מפרמטרי המתכת הנורמלית.
+\end{defbox}
+
+טבלה~\ref{tab:gorkov-dictionary} מרכזת את מילון ההתאמה המלא בין פרמטרי תורת גינצבורג--לנדאו לבין ביטוייהם המיקרוסקופיים מתורת \textenglish{BCS} בקרבת $T_c$.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{R{6.1cm} R{5.6cm} R{3.8cm}}
+\toprule
+\textbf{תפקיד פיזיקלי / מקור בגזירה} & \textbf{ביטוי מיקרוסקופי (מתורת \textenglish{BCS})} & \textbf{פרמטר גינצבורג--לנדאו} \\
+\midrule
+החלפת סימן ב-$T_c$ (בועת $n=2$ ב-$q=0$) & $N(0)\!\left(\dfrac{T}{T_c} - 1\right)$ & $r(T)$ \\
+ייצוב הפוטנציאל (תיבת $n=4$ ב-$q_i=0$) & $\dfrac{7 N(0)\zeta(3)}{8\pi^2 T_c^2}$ & $u$ \\
+קשיחות מרחבית (פיתוח $q^2$ של בועת $n=2$) & $\dfrac{7\zeta(3)\,v_F^2 N(0)}{48\pi^2 T_c^2}$ & $\dfrac{1}{2\eta}$ \\
+ערך הפער בשיווי משקל מתחת ל-$T_c$ & $\dfrac{8\pi^2}{7\zeta(3)}\,T_c(T_c - T)$ & $|\Delta(T)|^2 = -\dfrac{r(T)}{u}$ \\
+סקאלת ההשתנות המרחבית של הפער & $\dfrac{7\zeta(3)\,v_F^2}{48\pi^2 T_c(T_c - T)} = \dfrac{v_F^2}{6|\Delta(T)|^2}$ & $\xi^2(T) = -\dfrac{1}{2\eta r(T)}$ \\
+נרמול קנוני $\frac{1}{2\eta}|\nabla\Delta|^2 = \frac{1}{4m}|\nabla\psi|^2$ & $\dfrac{7\zeta(3)}{8\pi^2}\dfrac{n}{T_c^2}$ & $\dfrac{|\psi|^2}{|\Delta|^2} = \dfrac{2m}{\eta}$ \\
+\bottomrule
+\end{tabular}
+\caption{מילון ההתאמה של גורקוב בין פרמטרי פעולת גינצבורג--לנדאו~\eqref{eq:gl-target} לבין הפרמטרים המיקרוסקופיים של תורת \textenglish{BCS} בקרבת הטמפרטורה הקריטית $T_c$.}
+\label{tab:gorkov-dictionary}
+\end{table}
+
+הגזירה המיקרוסקופית של תורת גינצבורג--לנדאו תקפה בתחום תנאים מוגדר היטב, כמסוכם להלן.
+
+\begin{rulebox}[breakable=false]{תנאי התקפות של גזירת גורקוב בקרבת $T_c$}
+\begin{itemize}
+  \item \textbf{קרבה לטמפרטורה הקריטית ושינוי איטי:} הפיתוח בחזקות $\hat{\Delta}$ ובגרדיאנטים ($q$) דורש $|\Delta(T)| \ll T_c$ (כלומר $|T - T_c| \ll T_c$) והשתנות מרחבית איטית בקנה-מידה של אורך הקוהרנטיות ($q\xi(T) \ll 1$).
+  \item \textbf{גבול הצימוד החלש וזיווג סינגלטי:} האינטראקציה המושכת $V > 0$ פועלת בקליפה $|\xi_{\mathbf{k}}| \le \omega_D$ עם $\omega_D \gg T_c$, ובערוץ הסינגלטי האיזוטרופי (גל-$s$). במגבלת תנאים אלה מצטמצמים הפרמטרים המיקרוסקופיים לתוצאות אוניברסליות הניתנות להשוואה ישירה עם הניסוי.
+  \item \textbf{משמעות הפרמטרים בשדה גינצבורג--לנדאו:} הפרמטרים $m, e, \mu$ בפעולה המיקרוסקופית~\eqref{eq:micro-action} שייכים לאלקטרון הבודד, ואילו בפעולת גינצבורג--לנדאו הקנונית מופיעים פרמטרי זוג קופר ($m_* = 2m$, $e_* = 2e$) ושדה מנורמל $\psi$ שצפיפותו $|\psi|^2 = n(1 - T/T_c)$ נקבעת ממשוואת גורקוב~\eqref{eq:gorkov-eq15}.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

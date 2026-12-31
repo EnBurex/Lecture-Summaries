@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{1}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=p4P75XMXeIc}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 1: מפת הדרכים של הקורס, מומנט דיפול מגנטי וניסוי שטרן–גרלך}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{12.10.2026}]{מפת הדרכים של הקורס, מומנט דיפול מגנטי וניסוי שטרן--גרלך}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{מפת הדרכים של תורת הקוונטים \textenglish{2}:} מעבר ממערכות אידיאליות פתירות (בור פוטנציאל, אוסילטור הרמוני ואטום מימן בסיסי) למערכות פיזיקליות מציאותיות בעזרת שלושה עמודי תווך: (1) חיבור תנע זוויתי, מערכות מרובות חלקיקים, פרמיונים/בוזונים ושזירה קוונטית; (2) שיטות קירוב (תורת הפרעות בלתי תלויה ותלויה בזמן, קירוב אדיאבטי, קירוב פתאומי וקירוב \textenglish{WKB}); (3) תורת הפיזור הקוונטי.
+  \item \textbf{מגבלות המודל הפשוט של אטום המימן:} אטום המימן האידיאלי אינו מסביר את פיצול המבנה הדק (צימוד ספין--מסילה, \textenglish{spin--orbit coupling} המסיר ניוון ב-$l=1$), את המבנה העל-דק (אינטראקציית ספין--ספין עם הגרעין המפצלת את מצב היסוד), ואת רוחב הקווים הספקטרליים וזמן החיים הסופי של מצבים מעוררים.
+  \item \textbf{קשר קלאסי בין תנע זוויתי למומנט מגנטי ומגנטון בוהר:} עבור מטען $q$ בעל מסה $m$ הנע בלולאת זרם מעגלית מתקבל היחס הכללי $\vec{\mu} = \frac{q}{2m}\vec{L}$. מקוונטוט התנע הזוויתי במנות יסודיות של $\hbar$ נובעת יחידת המומנט המגנטי היסודית --- מגנטון בוהר $\mu_B = \frac{e\hbar}{2m_e} \approx 9.274 \times 10^{-24}\,\mathrm{J/T}$.
+  \item \textbf{מומנט מכני ואנרגיה פוטנציאלית בשדה אחיד:} הן עבור דיפול חשמלי $\vec{p} = q\vec{r}$ והן עבור לולאת זרם $\vec{\mu} = I\vec{a}$, הכוח השקול בשדה אחיד מתאפס אך פועל מומנט מכני זהה בצורתו, $\vec{\tau}_E = \vec{p}\times\vec{E}$ ו-$\vec{\tau}_B = \vec{\mu}\times\vec{B}$, המוביל לאנרגיות הפוטנציאליות $U_E = -\vec{p}\cdot\vec{E}$ ו-$U_B = -\vec{\mu}\cdot\vec{B}$.
+  \item \textbf{כוח בשדה לא-אחיד וניסוי שטרן--גרלך:} בגרדיאנט שדה מגנטי פועל כוח נטו $\vec{F} = \nabla(\vec{\mu}\cdot\vec{B})$, ובפרט $F_z = \mu_z \frac{\partial B_z}{\partial z}$. בניגוד לתחזית הקלאסית של התפלגות רציפה בתחום $[-\mu,\mu]$, אלומת אטומי כסף מתפצלת בדיוק לשתי אלומות בדידות ($50\%$--$50\%$). מדידה עוקבת לאורך ציר $x$ על האלומה העליונה (שבה $\mu_z > 0$) אינה נותנת אפס אלא מפצלת שוב ל-$50\%$--$50\%$, וחושפת הן את קיום הספין ($s = \frac{1}{2}$, פיצול זוגי) והן את אי-ההתיישבות בין רכיבי התנע הזוויתי.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.1cm} R{4.6cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+המילטוניאן בלתי מופרע (פתיר אנליטית) והפרעה (קבועה או תלויה בזמן) & $H_0,\; V,\; V(t)$ \\
+תנע זוויתי אורביטלי ($\vec{r}\times\vec{p}$), ספין ותנע זוויתי כולל ($\vec{L}+\vec{S}$) & $\vec{L},\; \vec{S},\; \vec{J}$ \\
+מספרים קוונטיים של תנע זוויתי אורביטלי והטלו, ופונקציות הרמוניות כדוריות & $l,\; m,\; Y_l^m$ \\
+קבוע פלאנק המצומצם (יחידת תנע זוויתי יסודית) & $\hbar$ \\
+מטען ומסת חלקיק, מטען יסודי ($e > 0$) ומסת האלקטרון & $q,\; m,\; e,\; m_e$ \\
+מומנט דיפול מגנטי של לולאת זרם בעלת זרם $I$ ווקטור שטח $\vec{a} = a\hat{n}$ & $\vec{\mu} = I\vec{a} = \frac{q}{2m}\vec{L}$ \\
+מגנטון בוהר ($\approx 9.274 \times 10^{-24}\,\mathrm{J/T} \approx 5.788 \times 10^{-5}\,\mathrm{eV/T}$) & $\mu_B = \frac{e\hbar}{2m_e}$ \\
+מומנט דיפול חשמלי של זוג מטענים $\pm q$ במרחק וקטורי $\vec{r}$ (מ-$-q$ אל $+q$) & $\vec{p} = q\vec{r}$ \\
+שדה חשמלי חיצוני ושדה מגנטי חיצוני & $\vec{E},\; \vec{B}$ \\
+מומנט מכני (מומנט כוח) הפועל על דיפול חשמלי או מגנטי & $\vec{\tau} = \vec{r}\times\vec{F}$ \\
+אנרגיה פוטנציאלית של דיפול חשמלי ומגנטי בשדה חיצוני & $U_E = -\vec{p}\cdot\vec{E},\; U_B = -\vec{\mu}\cdot\vec{B}$ \\
+כוח לורנץ הפועל על מטען $q$ במהירות $\vec{v}$ ועל אלמנט זרם $I\,d\vec{l}$ & $\vec{F} = q\vec{v}\times\vec{B}$\newline $d\vec{F} = I\,d\vec{l}\times\vec{B}$ \\
+כוח נטו הפועל על דיפול מגנטי בשדה לא-אחיד לאורך ציר $z$ & $F_z = \mu_z \frac{\partial B_z}{\partial z}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: Course Roadmap
+% ==============================================================================
+\section{מפת הדרכים של תורת הקוונטים \textenglish{2}: מגבולות המודל האידיאלי לקירובים ופיזור}
+
+\subsection[מגבלות המודלים הפתירים והמבנה האמיתי של אטום המימן]{מגבלות המודלים הפתירים והמבנה האמיתי של אטום המימן\timestamp{00:10:50}}
+
+קורס המבוא בתורת הקוונטים מקנה את השפה, העקרונות והפורמליזם הבסיסי באמצעות מספר קטן של מערכות פתירות אנליטית: חלקיק יחיד בבור פוטנציאל, אוסילטור הרמוני חד-ממדי ואטום המימן האידיאלי (אלקטרון יחיד ופרוטון ללא דרגות חופש פנימיות). בדומה למעבר ממכניקה ניוטונית בסיסית למכניקה אנליטית, תפקידה של תורת הקוונטים \textenglish{2} הוא לספק את הכלים התיאורטיים שבעזרתם ניגשים למערכות פיזיקליות אמיתיות שאינן ניתנות לפתרון מדויק.
+
+אפילו המערכת הפשוטה ביותר בטבע --- אטום המימן האמיתי --- מציגה תופעות ניסיוניות מהותיות שהמודל הקולומבי הבסיסי אינו מסביר:
+\begin{itemize}
+  \item \textbf{ספין ומומנט מגנטי פנימי:} האלקטרון מתואר כחלקיק נקודתי, אך נושא בכל זאת תנע זוויתי פנימי (ספין, $\vec{S}$) ומומנט מגנטי נלווה. באנלוגיה קלאסית חלקית, כדור טעון המסתובב סביב צירו יוצר לולאת זרם ומומנט מגנטי; באופן דומה גם לגרעין האטום קיימים ספין ומומנט מגנטי.
+  \item \textbf{המבנה הדק (\textenglish{Fine Structure}) וצימוד ספין--מסילה:} תנועתו האורביטלית של האלקטרון סביב הגרעין שקולה ללולאת זרם היוצרת שדה מגנטי פנימי. ספין האלקטרון חש שדה זה דרך צימוד ספין--מסילה (\textenglish{spin-orbit coupling}), המפצל רמות שהיו מנוונות במודל הבסיסי (כגון רמות $l=1$ באטום המימן).
+  \item \textbf{המבנה העל-דק (\textenglish{Hyperfine Structure}):} האינטראקציה המגנטית בין ספין האלקטרון לבין ספין הגרעין (אינטראקציית ספין--ספין) יוצרת פיצול זעיר נוסף, המפצל אפילו את מצב היסוד של אטום המימן לשתי תת-רמות קרובות מאוד.
+  \item \textbf{זמן חיים סופי ורוחב קווים ספקטרליים:} במודל הסטטי של אטום המימן, כל רמה היא מצב עצמי של ההמילטוניאן $H_0$ ולכן זמן חייה אינסופי. במציאות, קווי פליטה בספקטרוסקופיה הם בעלי רוחב סופי ומצבים מעוררים דועכים באופן ספונטני --- תופעה הדורשת הכללת האינטראקציה של האטום עם השדה האלקטרומגנטי.
+\end{itemize}
+
+הכללת כל האינטראקציות הללו (גם כאשר מזניחים בבטחה את האינטראקציות הגרעיניות החזקה והחלשה בשל טווחן הקצר המוגבל לתוך הגרעין) מניבה המילטוניאן שאין לו פתרון אנליטי סגור. הדבר בולט עוד יותר במעבר לאטום ההליום ($Z=2$, שני אלקטרונים ושני פרוטונים), שבו דחיית קולון ההדדית בין האלקטרונים שוללת פתרון מדויק עקרונית. מבחינה פיזיקלית, "פתרון" של מערכת אטומית פירושו היכולת לחזות תוצאות ניסוי --- כגון תדרי מעברים ספקטרליים ורוחבי קווים --- ולכן כל תיאוריה פיזיקלית ממשית נשענת על שרשרת מבוקרת של קירובים.
+
+\subsection[שיטות קירוב במכניקה קוונטית]{שיטות קירוב במכניקה קוונטית\timestamp{00:20:55}}
+
+בניית קירובים מבוקרים היא ליבת העבודה הפיזיקלית: זיהוי הגורמים שניתן להזניח (כגון ממדי חלקיקים קטנים בהרבה מסקאלת הבעיה או התנגדות אוויר במערכות שבהן אינה דומיננטית) לעומת הגורמים הדורשים טיפול מסודר כתיקונים. מרכז הכובד של הקורס מוקדש לארבע משפחות של שיטות קירוב במכניקה קוונטית, המסוכמות בטבלה~\ref{tab:approx_methods}.
+
+\begin{table}[htbp]
+\centering
+\caption{סקירת ארבע שיטות הקירוב המרכזיות בתורת הקוונטים \textenglish{2} ותחומי תקפותן.}
+\label{tab:approx_methods}
+\begin{tabular}{R{4.6cm} R{4.3cm} R{2.9cm} R{3.0cm}}
+\toprule
+\textbf{דוגמאות פיזיקליות אופייניות} & \textbf{תנאי תקפות ועיקרון מנחה} & \textbf{אופי ההפרעה / המשטר} & \textbf{שיטת הקירוב} \\
+\midrule
+צימוד ספין--מסילה, מבנה על-דק, שדה חשמלי/מגנטי חיצוני קבוע או מתנדנד (אור) & המילטוניאן $H = H_0 + V$ (או $V(t)$), פיתוח דמוי טור טיילור סביב פתרון $H_0$ ועצירה בסדר הראשון שאינו מתאפס & הפרעה "קטנה" (בלתי תלויה או תלויה בזמן) & תורת ההפרעות\newline\textenglish{(Perturbation Theory)} \\
+\addlinespace[4pt]
+קיצור איטי של חוט מטוטלת; שינוי איטי בצימוד של אוסילטורים מצומדים או קיר בור פוטנציאל & שינוי איטי ביחס לתדירויות הטבעיות; המערכת עוקבת אחר המצב העצמי הרגעי שלה & הפרעה איטית בזמן & קירוב אדיאבטי\newline\textenglish{(Adiabatic)} \\
+\addlinespace[4pt]
+הזזה מיידית של קיר בור אינסופי ומציאת הסתברות האכלוס במצבים העצמיים החדשים & שינוי מהיר בהרבה מזמן התגובה; פונקציית הגל אינה מספיקה להשתנות בזמן המעבר & הפרעה מיידית / קצרה בזמן & קירוב פתאומי\newline\textenglish{(Sudden)} \\
+\addlinespace[4pt]
+פוטנציאלים חלקים באנרגיות גבוהות, מנהור קוונטי וחיבור לגבול הקלאסי & זניחת איברים קטנים במשוואת שרדינגר באנרגיות גבוהות לקבלת מרשם פתרון כללי & גבול סמי-קלאסי / אנרגיות גבוהות & קירוב \textenglish{WKB}\newline(ונצל--קרמרס--ברילואן) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+בעבודה עם תורת ההפרעות חשוב עיקרון מעשי בסיסי: כאשר מפרקים את ההמילטוניאן ל-$H = H_0 + V$, שבו $H_0$ הוא המילטוניאן "טוב" (פתיר במלואו) ו-$V$ היא הפרעה קטנה, תיקון הסדר הראשון שאינו מתאפס אמור לספק את עיקר האפקט הפיזיקלי, והסדרים הגבוהים משמשים לעידון בלבד. אם יש צורך לפתח את הטור לסדרים גבוהים מאוד כדי להתקרב לתוצאה, הדבר מעיד על בחירת פירוק $H_0$ או קירוב שאינו מתאים למשטר הפיזיקלי. בדומה לכך, גם במערכות תלויות בזמן שבהן $H(t)$ קשה לפתרון כללי, שני קצוות הסקאלה הזמנית פשוטים במיוחד: בקירוב האדיאבטי למערכת יש די זמן להסתגל לשינוי ולהישאר במוד העצמי שלה (תוך השתנות רציפה של התדר), ואילו בקירוב הפתאומי למערכת אין כל זמן להגיב ולכן מצבה מיד לאחר השינוי זהה למצבה לפניו ומתפרק על בסיס המצבים העצמיים החדשים.
+
+\subsection[סימטריה, שימור, חיבור תנע זוויתי ותורת הפיזור]{סימטריה, שימור, חיבור תנע זוויתי ותורת הפיזור\timestamp{00:40:50}}
+
+לפני העיסוק בשיטות הקירוב, הפרק הפותח של הקורס מוקדש ל\textbf{חיבור תנע זוויתי} ולמערכות בעלות כמה דרגות חופש או כמה חלקיקים. חשיבותו של נושא זה נובעת ישירות מן הקשר היסודי בין סימטריות לחוקי שימור (משפט נתר):
+\begin{itemize}
+  \item סימטריה להזזות במרחב $\Longleftrightarrow$ שימור תנע קווי ($\vec{p}$).
+  \item סימטריה להזזות בזמן $\Longleftrightarrow$ שימור אנרגיה ($E$).
+  \item סימטריה לסיבובים במרחב $\Longleftrightarrow$ שימור תנע זוויתי כולל ($\vec{J}$).
+\end{itemize}
+
+בהמילטוניאן של אטום מבודד אין כיוון מועדף במרחב --- האינטראקציות תלויות רק במיקומים ובזוויות היחסיים בין הגרעין לאלקטרון --- ולכן המערכת אינווריאנטית לסיבובים והתנע הזוויתי הכולל נשמר. כל עוד מטפלים רק בתנע זוויתי יחיד (התנע האורביטלי $\vec{L}$), הוא עצמו נשמר. אולם כאשר לאלקטרון יש גם ספין $\vec{S}$ וקיים צימוד בין $\vec{L}$ ל-$\vec{S}$, אף אחד מהם אינו נשמר בנפרד, ורק סכומם
+\begin{equation}
+  \vec{J} = \vec{L} + \vec{S}
+  \label{eq:total_J_intro}
+\end{equation}
+נשמר. במכניקה קלאסית חיבור תנעים זוויתיים (כגון התנע האורביטלי של כדור הארץ סביב השמש והספין העצמי שלו הנטוי בזווית של כ-$23.5^\circ$) הוא חיבור וקטורים רגיל. במכניקה קוונטית, לעומת זאת, התנעים הזוויתיים הם אופרטורים הפועלים על מרחבי מצבים שונים, וחיבורם מוביל לתיאור מערכות מרובות חלקיקים, לסימטריזציה של פרמיונים ובוזונים, ולתופעת השזירה הקוונטית (\textenglish{entanglement}).
+
+העמוד השלישי של הקורס הוא \textbf{תורת הפיזור הקוונטי} (\textenglish{Quantum Scattering Theory}), המתארת חלקיקים חופשיים המתקרבים זה לזה, מקיימים אינטראקציה לזמן מוגבל באזור קרבה (לרוב במרחב האמיתי, ולעיתים אף בקרבה במרחב התנע \textenglish{$k$-space} עבור חלקיקים הנעים באותו כיוון), ונפרדים שוב כחלקיקים חופשיים. זהו המנגנון המרכזי הן בניסויי פיזיקת חלקיקים באנרגיות גבוהות (חקירת המבנה הפנימי של גרעינים וחלקיקים באמצעות התנגשויות) והן בהתנגשויות קוונטיות בגזים אטומיים קרים מאוד באנרגיות נמוכות.
+
+% ==============================================================================
+% Chapter 2: Classical Analysis of Angular Momentum & Magnetic Dipole
+% ==============================================================================
+\clearpage
+\section{ניתוח קלאסי: תנע זוויתי, מומנט דיפול מגנטי ואינטראקציה עם שדה חיצוני}
+
+\subsection[הקשר בין תנע זוויתי למומנט דיפול מגנטי ומגנטון בוהר]{הקשר בין תנע זוויתי למומנט דיפול מגנטי ומגנטון בוהר\timestamp{01:08:40}}
+
+אפשר לפתח את תורת התנע הזוויתי הקוונטי מתוך גישה מתמטית טהורה --- החל מהגדרת האופרטור $\vec{L} = \vec{r}\times\vec{p}$ או מתוך הצגות בלתי פריקות של חבורת הסיבובים \textenglish{SO(3)}. עם זאת, הגישה הפיזיקלית הישירה ביותר לחקירת התנע הזוויתי הקוונטי נשענת על האופן שבו הוא נמדד בניסוי: באמצעות הקשר ההדוק בינו לבין \textbf{מומנט הדיפול המגנטי} והאינטראקציה שלו עם שדה מגנטי חיצוני. כדי לזהות מה מפתיע וחדש בתוצאה הקוונטית, נבצע תחילה ניתוח קלאסי מלא.
+
+נתבונן בחלקיק נקודתי בעל מטען $q$ ומסה $m$ הנע בתנועה מעגלית אחידה ברדיוס $r$ ובמהירות $v$, כמתואר באיור~\ref{fig:dipole_geometry} (סעיף \textenglish{(a)}). תנועה זו מגדירה לולאת זרם מעגלית בעלת זמן מחזור $T$, זרם ממוצע $I$ ושטח $\vec{a} = a\hat{n}$ (כאשר $\hat{n}$ הוא וקטור היחידה הנורמלי למישור הלולאה לפי כלל יד ימין בכיוון תנועת המטען):
+\begin{equation}
+  T = \frac{2\pi r}{v}, \qquad I = \frac{q}{T} = \frac{qv}{2\pi r}, \qquad \vec{a} = \pi r^2 \hat{n}.
+  \label{eq:loop_basics}
+\end{equation}
+מומנט הדיפול המגנטי הקלאסי של לולאת הזרם מוגדר כ-$\vec{\mu} = I\vec{a} = I a \hat{n}$. הצבת הגדלים מ-\eqref{eq:loop_basics} וכפל וחילוק במסה $m$ מניבים:
+\begin{equation}
+  \vec{\mu} = \frac{qv}{2\pi r}\cdot \pi r^2 \hat{n} = \frac{q\,mvr}{2m}\hat{n} = \frac{q|\vec{L}|}{2m}\hat{n},
+  \label{eq:mu_loop_derivation}
+\end{equation}
+מאחר שגודלו של התנע הזוויתי האורביטלי $\vec{L} = \vec{r}\times\vec{p}$ בתנועה מעגלית הוא $|\vec{L}| = mvr$, וכיוונו לפי כלל יד ימין זהה בדיוק לנורמל $\hat{n}$. מכאן מתקבל הקשר הווקטורי הכללי בין מומנט הדיפול המגנטי לתנע הזוויתי האורביטלי.
+
+\begin{defbox}[breakable=false]{הקשר הגירומגנטי הקלאסי ומגנטון בוהר}
+עבור חלקיק טעון (או כל התפלגות מטען בעלת יחס מטען-למסה אחיד $q/m$), מומנט הדיפול המגנטי האורביטלי פרופורציוני ישירות לתנע הזוויתי:
+\begin{equation}
+  \vec{\mu} = \frac{q}{2m}\vec{L}.
+  \label{eq:mu_L_relation}
+\end{equation}
+מכיוון שהתנע הזוויתי הקוונטי מקוונטט במנות יסודיות של $\hbar$, מוגדרת יחידת המומנט המגנטי היסודית עבור אלקטרון (בעל מטען $q = -e$ ומסה $m_e$), המכונה \textbf{מגנטון בוהר}:
+\begin{equation}
+  \mu_B = \frac{e\hbar}{2m_e} \approx 9.274 \times 10^{-24}\,\mathrm{J/T} \approx 5.788 \times 10^{-5}\,\mathrm{eV/T}.
+  \label{eq:bohr_magneton}
+\end{equation}
+\end{defbox}
+
+ראוי לציין שתי תכונות חשובות של \eqref{eq:mu_L_relation}: ראשית, הקשר אינו מוגבל לתנועה מעגלית של מטען נקודתי בודד. כל התפלגות מטען נעה (שבה יחס $q/m$ קבוע) ניתנת לפירוק לאוסף אלמנטי מטען $dq$ בעלי תנע זוויתי $d\vec{L}$; סכימה ליניארית על כל האלמנטים משמרת בדיוק את היחס $\vec{\mu} = \frac{q}{2m}\vec{L}$. שנית, עבור האלקטרון שמטענו שלילי ($q = -e < 0$), המומנט המגנטי האורביטלי פונה \textbf{הפוך} לכיוון התנע הזוויתי, כלומר $\vec{\mu}_L = -\frac{e}{2m_e}\vec{L} = -\frac{\mu_B}{\hbar}\vec{L}$, בעוד מגנטון בוהר $\mu_B > 0$ מוגדר כגודל חיובי המורכב מקבועים יסודיים בלבד.
+
+\begin{aibox}[breakable=false]{דיוק בקוונטוט התנע הזוויתי האורביטלי}
+מתוך פתרון הפונקציות ההרמוניות הכדוריות $Y_l^m$ באטום המימן, סקאלת התנע הזוויתי היא אכן $\hbar$: הערכים העצמיים של הרכיב לאורך ציר $z$ הם $L_z = m\hbar$ (עבור $m = -l, \dots, +l$), וגודלו המדויק של וקטור התנע הזוויתי הוא $|\vec{L}| = \hbar\sqrt{l(l+1)}$. לפיכך רכיב המומנט המגנטי האורביטלי של אלקטרון מקבל ערכים בדידים $\mu_{L,z} = -m\mu_B$, המדגימים מדוע $\mu_B$ היא היחידה הטבעית למדידת מומנטים מגנטיים אטומיים.
+\end{aibox}
+
+\subsection[אנרגיה ומומנט מכני של דיפול חשמלי בשדה אחיד]{אנרגיה ומומנט מכני של דיפול חשמלי בשדה אחיד\timestamp{01:22:18}}
+
+כדי לבחון כיצד מגיב מומנט דיפול מגנטי לשדה מגנטי חיצוני, מועיל לפתוח באנלוגיה הפשוטה יותר של \textbf{דיפול חשמלי} בשדה חשמלי חיצוני אחיד $\vec{E}$. דיפול חשמלי מורכב מזוג מטענים $-q$ ו-$+q$ המופרדים בווקטור $\vec{r}$ (המכוון מ-$-q$ אל $+q$), ומומנט הדיפול החשמלי מוגדר כ-$\vec{p} = q\vec{r}$ (ראו איור~\ref{fig:dipole_geometry}, סעיף \textenglish{(b)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % ---- Panel (a): Magnetic current loop ----
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries\small, navy] at (0, 2.55) {\texthebrew{(a) לולאת זרם ומומנט מגנטי בשדה $\vec{B}$}};
+
+    % Tilted circular loop in perspective
+    \draw[navy, line width=1.2pt] (0,0) ellipse (1.65cm and 0.62cm);
+    % Direction of current / velocity
+    \draw[->, navy, line width=1.1pt] (1.15, -0.44) arc (-45:-22:1.65cm and 0.62cm);
+    % Charge q on rim
+    \fill[burgundy] (1.35, -0.35) circle (2.2pt);
+    \node[below right, burgundy, font=\small] at (1.36, -0.38) {$q$};
+    % Radius r
+    \draw[->, slate, line width=0.9pt] (0,0) -- (1.30, -0.34);
+    \node[below, slate, font=\small] at (0.62, -0.20) {$\vec{r}$};
+    % Velocity tangent vector
+    \draw[->, burgundy, line width=1.1pt] (1.35, -0.35) -- (2.05, 0.02);
+    \node[right, burgundy, font=\small] at (2.05, 0.04) {$\vec{v}$};
+
+    % Normal / mu / L vector (vertical along loop normal)
+    \draw[->, navy, line width=1.4pt] (0,0) -- (0, 1.98);
+    \node[left, navy, font=\small] at (-0.08, 1.80) {$\vec{\mu} \parallel \vec{L}\; (q>0)$};
+    \node[left, slate, font=\footnotesize] at (-0.08, 1.12) {$\hat{n}$};
+
+    % External B field tilted at angle theta
+    \draw[->, ochre, line width=1.3pt] (0,0) -- (1.15, 1.65);
+    \node[right, ochre, font=\small] at (1.18, 1.68) {$\vec{B}$};
+
+    % Angle arc between n and B
+    \draw[slate, line width=0.8pt] (0, 0.85) arc (90:55.1:0.85);
+    \node[slate, font=\footnotesize] at (0.28, 0.98) {$\theta$};
+
+    % Area label
+    \node[slate, font=\footnotesize] at (-0.88, -0.04) {$a = \pi r^2$};
+  \end{scope}
+
+  % Divider line
+  \draw[slate!40, dashed, line width=0.7pt] (3.25, -1.25) -- (3.25, 2.75);
+
+  % ---- Panel (b): Electric dipole in uniform E ----
+  \begin{scope}[shift={(6.4, 0.25)}]
+    \node[font=\bfseries\small, navy] at (0.35, 2.30) {\texthebrew{(b) דיפול חשמלי בשדה אחיד $\vec{E}$}};
+
+    % Uniform E field lines in background (completely clear of labels)
+    \foreach \x in {-1.85, -1.10, 2.55} {
+      \draw[->, ochre!55, line width=0.8pt] (\x, -1.35) -- (\x, 1.72);
+    }
+    \node[left, ochre, font=\small] at (-1.88, 1.48) {$\vec{E}$};
+
+    % Dipole axis from -q to +q at angle theta from vertical
+    \coordinate (qm) at (-0.45, -0.75);
+    \coordinate (qp) at (0.75, 0.58);
+    \draw[navy, line width=1.4pt, ->] (qm) -- (qp);
+    \node[lblbg=navy, font=\small] at (0.32, -0.22) {$\vec{p} = q\vec{r}$};
+
+    % Charges
+    \fill[navy] (qm) circle (2.6pt);
+    \fill[burgundy] (qp) circle (2.6pt);
+    \node[left, navy, font=\small] at (-0.52, -0.78) {$-q$};
+    \node[right, burgundy, font=\small] at (0.84, 0.54) {$+q$};
+
+    % Forces on charges
+    \draw[->, burgundy, line width=1.2pt] (qp) -- ++(0, 0.95) node[right, font=\small] {$\vec{F}_+ = q\vec{E}$};
+    \draw[->, navy, line width=1.2pt] (qm) -- ++(0, -0.82) node[right, font=\small] {$\vec{F}_- = -q\vec{E}$};
+
+    % Vertical reference and angle theta at center
+    \coordinate (mid) at (0.15, -0.085);
+    \draw[slate, dashed, line width=0.8pt] (mid) -- (0.15, 1.32);
+    \draw[slate, line width=0.8pt] (0.15, 0.58) arc (90:48:0.66);
+    \node[slate, font=\footnotesize] at (0.37, 0.72) {$\theta$};
+
+    % Rotation sense arrow (cleanly in open space to the right, clear of +q and field lines)
+    \draw[->, burgundy, line width=0.95pt] (1.30, -0.42) arc (-22:22:0.95);
+    \node[right, burgundy, font=\footnotesize, align=center] at (1.38, -0.06) {\texthebrew{מומנט}\\\texthebrew{מחזיר}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{הגאומטריה של דיפול מגנטי וחשמלי בשדה חיצוני אחיד: \textenglish{(a)} מטען $q$ הנע בלולאה מעגלית ברדיוס $r$ יוצר מומנט מגנטי $\vec{\mu} = \frac{q}{2m}\vec{L}$ לאורך הנורמל $\hat{n}$ הנטוי בזווית $\theta$ ביחס ל-$\vec{B}$; \textenglish{(b)} דיפול חשמלי $\vec{p}=q\vec{r}$ בשדה אחיד $\vec{E}$ חווה כוח שקול אפס אך מומנט מכני מחזיר $\vec{\tau} = \vec{p}\times\vec{E}$ המיישר אותו עם השדה.}
+\label{fig:dipole_geometry}
+\end{figure}
+
+בשדה חשמלי אחיד $\vec{E}$, הכוחות על שני המטענים שווים בגודלם והפוכים בכיוונם: $\vec{F}_+ = +q\vec{E}$ ו-$\vec{F}_- = -q\vec{E}$. לכן \textbf{הכוח השקול מתאפס} ($\vec{F}_{\mathrm{net}} = 0$) ומרכז המסה של הדיפול אינו מואץ במרחב. עם זאת, צמד הכוחות מפעיל על הדיפול \textbf{מומנט מכני} (מומנט כוח, \textenglish{torque}) סביב מרכזו:
+\begin{equation}
+  \vec{\tau}_E = \frac{\vec{r}}{2}\times(q\vec{E}) + \left(-\frac{\vec{r}}{2}\right)\times(-q\vec{E}) = \vec{r}\times(q\vec{E}) = \vec{p}\times\vec{E}.
+  \label{eq:electric_torque}
+\end{equation}
+גודל המומנט הוא $\tau_E = pE\sin\theta$, והוא פועל להקטנת הזווית $\theta$ (כלומר ליישור $\vec{p}$ במקביל ל-$\vec{E}$), ולכן רכיבו בכיוון גידול $\theta$ הוא $\tau_\theta = -pE\sin\theta$.
+
+כאשר מסובבים את הדיפול בזווית אינפיניטסימלית $d\theta$ (כל מטען עובר קשת $\frac{r}{2}\,d\theta$, כך שסך תרומת שני המטענים שקול לתזוזה $dl = r\,d\theta$), העבודה שמבצע השדה החשמלי היא $dW_E = \tau_\theta\,d\theta = -qEr\sin\theta\,d\theta = -pE\sin\theta\,d\theta$. מאחר ששינוי האנרגיה הפוטנציאלית של שדה משמר הוא $dU_E = -dW_E$, מתקבל באינטגרציה (בבחירת $U_E(\pi/2) = 0$ כרמת ייחוס):
+\begin{equation}
+  U_E(\theta) = \int_{\pi/2}^{\theta} pE\sin\theta'\,d\theta' = -pE\cos\theta = -\vec{p}\cdot\vec{E}.
+  \label{eq:electric_energy}
+\end{equation}
+מינימום האנרגיה הפוטנציאלית מתקבל ב-$\theta = 0$ ($U_E = -pE$), כלומר כאשר הדיפול מיושר \textbf{במקביל} לשדה החיצוני ($\vec{p}\parallel\vec{E}$), ואילו $\theta = \pi$ ($U_E = +pE$, יישור אנטי-מקביל) הוא מצב של שיווי משקל לא יציב.
+
+\subsection[מומנט מכני ואנרגיה של דיפול מגנטי בשדה אחיד]{מומנט מכני ואנרגיה של דיפול מגנטי בשדה אחיד\timestamp{01:32:34}}
+
+נעבור כעת לחישוב המומנט והאנרגיה של לולאת זרם (דיפול מגנטי) בשדה מגנטי חיצוני אחיד $\vec{B}$. כאן הכוח הבסיסי אינו כוח קולון אלא \textbf{כוח לורנץ}, $\vec{F} = q\vec{v}\times\vec{B}$. עבור אלמנט מטען $dq$ הנע לאורך אלמנט קשת $d\vec{l}$ של הטבעת בזמן $dt$, המהירות היא $\vec{v} = d\vec{l}/dt$ והיחס $dq/dt = I$ הוא הזרם בטבעת, ולכן אלמנט הכוח הפועל על מקטע אורך $d\vec{l} = r\,d\theta\,\hat{\theta}$ הוא:
+\begin{equation}
+  d\vec{F} = dq\,\frac{d\vec{l}}{dt}\times\vec{B} = I\,d\vec{l}\times\vec{B} = I r\,d\theta\,(\hat{\theta}\times\vec{B}).
+  \label{eq:lorentz_element}
+\end{equation}
+מאחר שהשדה $\vec{B}$ אחיד והלולאה סגורה ($\oint d\vec{l} = \vec{0}$), גם כאן \textbf{הכוח השקול על הטבעת מתאפס} ($\vec{F}_{\mathrm{net}} = I(\oint d\vec{l})\times\vec{B} = \vec{0}$). לעומת זאת, אלמנטי הכוח מפעילים מומנט מכני כולל סביב מרכז הטבעת, המסובב אותה עד שמישורה מאונך לשדה המגנטי (כלומר $\hat{n}\parallel\vec{B}$).
+
+נחשב את המומנט הכולל $\vec{\tau}_B = \oint \vec{r}\times d\vec{F}$ במדויק. נציב את \eqref{eq:lorentz_element} ונשתמש בזהות המכפלה הווקטורית המשולשת $\vec{A}\times(\vec{C}\times\vec{D}) = (\vec{A}\cdot\vec{D})\vec{C} - (\vec{A}\cdot\vec{C})\vec{D}$ יחד עם הניצבות $\hat{r}\cdot\hat{\theta} = 0$:
+\begin{equation}
+  d\vec{\tau}_B = \vec{r}\times d\vec{F} = I r^2 d\theta\,\big[\hat{r}\times(\hat{\theta}\times\vec{B})\big] = I r^2 d\theta\,(\hat{r}\cdot\vec{B})\,\hat{\theta}.
+  \label{eq:magnetic_torque_element}
+\end{equation}
+כדי לבצע את האינטגרציה על הלולאה $\theta \in [0, 2\pi]$, נבחר מערכת צירים הצמודה לטבעת כך שמישור הטבעת הוא מישור $x'y'$, הנורמל הוא $\hat{n} = \hat{z}'$, והשדה האחיד מפורק לרכיב במישור הטבעת ולרכיב ניצב לה: $\vec{B} = B_\perp \hat{x}' + B_\parallel \hat{z}'$ (כאשר $B_\perp = B\sin\alpha$ ו-$\alpha$ היא הזווית בין $\hat{n}$ ל-$\vec{B}$). בקואורדינטות פולריות $\hat{r} = \cos\theta\,\hat{x}' + \sin\theta\,\hat{y}'$ ו-$\hat{\theta} = -\sin\theta\,\hat{x}' + \cos\theta\,\hat{y}'$, כך ש-$\hat{r}\cdot\vec{B} = B_\perp \cos\theta$. באינטגרציה על מעגל שלם נקבל:
+\begin{equation}
+  \vec{\tau}_B = I r^2 B_\perp \int_{0}^{2\pi} \cos\theta\,(-\sin\theta\,\hat{x}' + \cos\theta\,\hat{y}')\,d\theta = I r^2 B_\perp \left(0\cdot\hat{x}' + \pi\cdot\hat{y}'\right) = (I\pi r^2)\,B_\perp \hat{y}'.
+  \label{eq:magnetic_torque_integral}
+\end{equation}
+מצד שני, מאחר ש-$\vec{\mu} = (I\pi r^2)\hat{z}'$, המכפלה הווקטורית $\vec{\mu}\times\vec{B} = (I\pi r^2)\hat{z}'\times(B_\perp\hat{x}' + B_\parallel\hat{z}') = (I\pi r^2)B_\perp\hat{y}'$, ומתקבלת הזהות המדויקת:
+\begin{equation}
+  \vec{\tau}_B = \vec{\mu}\times\vec{B}.
+  \label{eq:magnetic_torque}
+\end{equation}
+
+למרות שכוח לורנץ שונה מהותית מהכוח האלקטרוסטטי, תוצאת המומנט המכני \eqref{eq:magnetic_torque} זהה לחלוטין במבנה שלה לתוצאה החשמלית \eqref{eq:electric_torque}. מכאן נובע באופן מיידי, מאותו חישוב עבודה בדיוק, שגם האנרגיה הפוטנציאלית של דיפול מגנטי בשדה אחיד מקבלת את אותה צורה מתמטית:
+\begin{equation}
+  U_B(\theta) = -\vec{\mu}\cdot\vec{B} = -\mu B \cos\theta.
+  \label{eq:magnetic_energy}
+\end{equation}
+התלות הזוויתית של האנרגיה הפוטנציאלית ושל המומנט המחזיר מוצגת באיור~\ref{fig:dipole_energy_torque}, והקבלה מלאה בין הדיפול החשמלי למגנטי מסוכמת בטבלה~\ref{tab:dipole_comparison}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_dipole_energy_torque.pdf}
+\end{english}
+\caption{האינטראקציה של דיפול מגנטי $\vec{\mu}$ עם שדה חיצוני אחיד $\vec{B}$ כפונקציה של הזווית $\theta$ ביניהם: \textenglish{(a)} האנרגיה הפוטנציאלית המנורמלת $U_B(\theta)/(\mu B) = -\cos\theta$ (כחול), בעלת מינימום יציב ביישור מקביל ($\theta=0$) ומקסימום לא יציב ביישור אנטי-מקביל ($\theta=\pi$); \textenglish{(b)} המומנט המכני המחזיר $\tau_\theta(\theta)/(\mu B) = -\sin\theta$ (אדום), המקבל את עוצמתו המקסימלית כאשר הדיפול ניצב לשדה ($\theta=\pi/2$).}
+\label{fig:dipole_energy_torque}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין דיפול חשמלי לדיפול מגנטי בשדה חיצוני אחיד ולא-אחיד.}
+\label{tab:dipole_comparison}
+\begin{tabular}{R{5.5cm} R{5.5cm} R{4.5cm}}
+\toprule
+\textbf{דיפול מגנטי ($\vec{\mu}$)} & \textbf{דיפול חשמלי ($\vec{p}$)} & \textbf{תכונה פיזיקלית} \\
+\midrule
+$\vec{\mu} = I\vec{a} = \frac{q}{2m}\vec{L}$ & $\vec{p} = q\vec{r}$ (מ-$-q$ אל $+q$) & הגדרת מומנט הדיפול \\
+$\vec{F}_{\mathrm{net}} = I\big(\oint d\vec{l}\big)\times\vec{B} = \vec{0}$ & $\vec{F}_{\mathrm{net}} = q\vec{E} - q\vec{E} = \vec{0}$ & כוח שקול בשדה אחיד \\
+$\vec{\tau}_B = \vec{\mu}\times\vec{B}$ & $\vec{\tau}_E = \vec{p}\times\vec{E}$ & מומנט מכני בשדה אחיד \\
+$U_B = -\vec{\mu}\cdot\vec{B}$ & $U_E = -\vec{p}\cdot\vec{E}$ & אנרגיה פוטנציאלית \\
+$\vec{F} = \nabla(\vec{\mu}\cdot\vec{B})$ (בפרט $F_z = \mu_z\frac{\partial B_z}{\partial z}$) & $\vec{F} = \nabla(\vec{p}\cdot\vec{E}) = (\vec{p}\cdot\nabla)\vec{E}$ & כוח שקול בשדה לא-אחיד \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% Chapter 3: Inhomogeneous Field & Stern-Gerlach Experiment
+% ==============================================================================
+\clearpage
+\section{דיפול בשדה לא-אחיד וניסוי שטרן--גרלך}
+
+\subsection[כוח נטו על דיפול בשדה מגנטי משתנה במרחב]{כוח נטו על דיפול בשדה מגנטי משתנה במרחב\timestamp{01:48:10}}
+
+בשדה מגנטי אחיד, דיפול מגנטי חווה מומנט סיבוב בלבד ואינו סוטה ממסלולו. עבור אטומים מיקרוסקופיים אין דרך ישירה לצפות בסיבוב המומנט המגנטי הפנימי, ולכן כדי למדוד מומנט מגנטי אטומי יש להפוך אותו ל\textbf{כוח קווי} המסיט את האטום במרחב. הדבר מושג באמצעות \textbf{שדה מגנטי לא-אחיד} (בעל גרדיאנט מרחבי).
+
+אינטואיציה מיידית לכך מתקבלת מדיפול חשמלי בשדה משתנה במרחב: מאחר ששני המטענים $+q$ ו-$-q$ נמצאים בנקודות סמוכות אך שונות, עוצמת השדה על אחד המטענים שונה מעט מזו שעל משנהו. שני הכוחות אינם מבטלים עוד זה את זה במלואם, וההפרש הפרופורציוני לנגזרת המרחבית של השדה יוצר כוח שקול הדוחף את הדיפול לאזור השדה החזק או החלש (בהתאם לכיוונו).
+
+באופן פורמלי, מאחר שהאנרגיה הפוטנציאלית היא $U_B = -\vec{\mu}\cdot\vec{B}$, הכוח הפועל על דיפול קבוע $\vec{\mu}$ בשדה מגנטי משתנה במרחב נתון על ידי הגרדיאנט השלילי של האנרגיה הפוטנציאלית:
+\begin{equation}
+  \vec{F} = -\nabla U_B = \nabla(\vec{\mu}\cdot\vec{B}).
+  \label{eq:force_grad_mu_B}
+\end{equation}
+ברכיבים קרטזיים, עבור $\vec{\mu}$ קבוע, מתקיים $F_i = \frac{\partial}{\partial x_i}(\mu_x B_x + \mu_y B_y + \mu_z B_z) = \sum_{j} \mu_j \frac{\partial B_j}{\partial x_i}$. בפרט, באזור מגנטי שבו השדה המוביל מכוון לאורך ציר $z$ ומשתנה בעוצמתו לאורך ציר זה, $\vec{B} \approx B_z(z)\hat{z}$ (כגון קרבה לקוטב מגנט חד שבו השדה חזק יותר ונחלש עם ההתרחקות ממנו), מתקבל הכוח המסיט לאורך ציר $z$:
+
+\begin{defbox}[breakable=false]{הכוח על דיפול מגנטי בגרדיאנט שדה (\textenglish{Stern--Gerlach Force})}
+במגנט בעל שדה עיקרי לאורך ציר $z$ וגרדיאנט $\frac{\partial B_z}{\partial z} \neq 0$, פועל על אטום בעל רכיב מומנט מגנטי $\mu_z$ כוח קווי בכיוון $z$:
+\begin{equation}
+  F_z = \mu_z \frac{\partial B_z}{\partial z}.
+  \label{eq:sg_force}
+\end{equation}
+מידת ההסטה האנכית של האטום ביציאה מאזור השדה פרופורציונית ישירות ל-$\mu_z$, וכך המערכת משמשת כמכשיר מדידה לרכיב המומנט המגנטי לאורך ציר השדה.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{משוואת מקסוול $\nabla\cdot\vec{B}=0$ ורכיבים רוחביים במגנט אמיתי}
+שדה חד-רכיבי טהור מהצורה $\vec{B} = B_z(z)\hat{z}$ עם $\frac{\partial B_z}{\partial z} \neq 0$ אינו יכול להתקיים בדיוק במציאות, שכן הוא מפר את חוק גאוס למגנטיות $\nabla\cdot\vec{B} = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} = 0$. במגנט שטרן--גרלך ממשי קיים בהכרח גם גרדיאנט רוחבי, למשל $\frac{\partial B_x}{\partial x} = -\frac{\partial B_z}{\partial z}$ (עבור מערכת בעלת סימטריה לאורך ציר התנועה $y$). למרות זאת, הנוסחה \eqref{eq:sg_force} נשארת מדויקת להפליא: השדה המנחה החזק $B_z\hat{z}$ גורם למומנט המגנטי לבצע נקיפה (\textenglish{Larmor precession}) מהירה סביב ציר $z$, כך שרכיבי $\mu_x$ ו-$\mu_y$ מתמצעים לאפס במהלך מעבר האטום במגנט, ורק ההסטה האנכית $F_z = \mu_z\frac{\partial B_z}{\partial z}$ מצטברת נטו.
+\end{aibox}
+
+\subsection[התחזית הקלאסית לעומת תוצאת ניסוי שטרן--גרלך]{התחזית הקלאסית לעומת תוצאת ניסוי שטרן--גרלך\timestamp{01:54:56}}
+
+בניסוי שטרן--גרלך (1922) שיגרו אלומה מקולמטת של אטומי כסף ($\mathrm{Ag}$) דרך אזור של שדה מגנטי לא-אחיד המכוון לאורך ציר $z$, ומדדו את התפלגות פגיעות האטומים על מסך קולט. כיוון שאטומי הכסף מגיעים מתנור חם ללא כל הכוונה מוקדמת, כיוון המומנט המגנטי שלהם אקראי ואיזוטרופי לחלוטין במרחב.
+
+\textbf{התחזית הקלאסית:} אם גודל המומנט המגנטי של כל אטום הוא $\mu$ וכיוונו $\theta$ ביחס לציר $z$ מפולג באופן איזוטרופי על פני הספירה (אלמנט זווית מרחבית $d\Omega = 2\pi\sin\theta\,d\theta = -2\pi\,d(\cos\theta)$), אז ההיטל $\mu_z = \mu\cos\theta$ מקבל באופן רציף את כל הערכים בתחום $[-\mu, +\mu]$ בהתפלגות אחידה:
+\begin{equation}
+  P_{\mathrm{cl}}(\mu_z) = \frac{1}{2\mu}, \qquad -\mu \leq \mu_z \leq +\mu.
+  \label{eq:classical_dist}
+\end{equation}
+אטומים שמומנטיהם מכוונים מעלה ($\mu_z = +\mu$) יוסטו בחוזקה כלפי מעלה; אטומים שמומנטיהם במישור $xy$ ($\mu_z = 0$) ימשיכו ישר ללא סטייה; ואטומים שמומנטיהם מכוונים מטה ($\mu_z = -\mu$) יוסטו כלפי מטה. התוצאה הצפויה קלאסית היא אפוא \textbf{רצועה רציפה} אחת על המסך בין $-z_{\max}$ ל-$+z_{\max}$ (ראו איור~\ref{fig:stern_gerlach_dist}, סעיף \textenglish{(a)}).
+
+\textbf{התוצאה הניסיונית:} בפועל לא התקבלה כל התפלגות רציפה --- ויתרה מכך, לא הגיע אף אטום למרכז המסך ($\mu_z = 0$). האלומה התפצלה לשני כתמים חדים ובדידים בלבד ($50\%$ מעלה ו-$50\%$ מטה), התואמים אך ורק לשני ערכי הקיצון $\mu_z = +\mu_B$ ו-$\mu_z = -\mu_B$, כמתואר באיור~\ref{fig:stern_gerlach_dist} (סעיף \textenglish{(b)}). תוצאה זו מדגימה באופן ישיר \textbf{קוונטוט מרחבי} (\textenglish{space quantization}): למדידת רכיב המומנט המגנטי (ולפיכך התנע הזוויתי) יש אוסף בדיד בלבד של ערכים אפשריים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_stern_gerlach_dist.pdf}
+\end{english}
+\caption{השוואת התפלגות הפגיעה על המסך בניסוי שטרן--גרלך: \textenglish{(a)} התחזית הקלאסית עבור אלומה איזוטרופית מניבה צפיפות אחידה ורציפה $P_{\mathrm{cl}}(\mu_z) = \frac{1}{2\mu}$ בתחום $[-\mu,+\mu]$ (כחול); \textenglish{(b)} התצפית הקוונטית חושפת שתי אלומות בדידות בלבד בערכי הקיצון $\pm\mu$ במשקל שווה של $50\%$ כל אחת (אדום), ללא כל פגיעות באזור המרכזי (כתום בהיר).}
+\label{fig:stern_gerlach_dist}
+\end{figure}
+
+\begin{aibox}[breakable=false]{מדוע נבחרו דווקא אטומי כסף ($\mathrm{Ag}$)?}
+לאטום כסף ($Z=47$) יש $46$ אלקטרונים המאכלסים קליפות סגורות לחלוטין שבהן סך התנע הזוויתי האורביטלי והספיני מתאפס ($L=0,\; S=0$). האלקטרון ה-$47$ היחיד יושב באורביטל \textenglish{$5s$}, שלו תנע זוויתי אורביטלי אפס ($l=0$). משום כך אין לאטום הכסף תרומה אורביטלית למומנט המגנטי, וכל הסטתו במגנט שטרן--גרלך נובעת אך ורק מן הספין הפנימי של אלקטרון הערכיות הבודד ($s = \frac{1}{2}$).
+\end{aibox}
+
+\subsection[מדידות שטרן--גרלך עוקבות, אי-קומוטטיביות ותעלומת הפיצול הזוגי]{מדידות שטרן--גרלך עוקבות, אי-קומוטטיביות ותעלומת הפיצול הזוגי\timestamp{01:57:38}}
+
+ההפתעה הקוונטית מעמיקה עוד יותר כאשר מבצעים \textbf{מדידות עוקבות}: בוחרים את האלומה העליונה בלבד שיצאה ממגנט $\mathrm{SG}_z$ (שבה לכל האטומים נמדד ערך מקסימלי $\mu_z = +\mu_B$), חוסמים את האלומה התחתונה, ומעבירים את האלומה הנבחרת דרך מגנט שטרן--גרלך שני.
+
+\begin{enumerate}
+  \item \textbf{מגנט שני בכיוון $z$ ($\mathrm{SG}_z \to \mathrm{SG}_z$):} כל האטומים ממשיכים להיות מוסטים מעלה ($100\%$ באלומה העליונה) ואין כל פיצול מחדש. תוצאה זו עקבית עם אינטואיציה של מדידה חוזרת של אותו גודל פיזיקלי.
+  \item \textbf{מגנט שני בכיוון ניצב $x$ ($\mathrm{SG}_z \to \mathrm{SG}_x$):} על פי התמונה הקלאסית, מאחר שגודל הווקטור $\mu$ קבוע ונמדד ש-$100\%$ ממנו פונה לאורך $+z$, הרי שבהכרח $\mu_x = \mu_y = 0$. לכן במעבר דרך שדה לא-אחיד לאורך ציר $x$ לא אמור לפעול על האטומים שום כוח, והאלומה צפויה להמשיך ישר ללא הסטה (הקו המקווקו באיור~\ref{fig:stern_gerlach_setup}). אולם בפועל מתרחש דבר בלתי אפשרי קלאסית: האלומה \textbf{מתפצלת שוב ל-$50\%$--$50\%$} לשתי אלומות בדידות בעלות ערכי הקיצון $+\mu_x$ ו-$-\mu_x$, ללא אף אטום במרכז (כך שרק הממוצע $\langle \mu_x \rangle = 0$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Oven / Source
+  \draw[navy, fill=navybg, line width=1pt, rounded corners=2pt] (-0.3, -0.55) rectangle (1.25, 0.55);
+  \node[navy, font=\footnotesize\bfseries, align=center] at (0.48, 0.0) {\texthebrew{תנור}\\\texthebrew{אטומי \textenglish{Ag}}};
+
+  % Incoming beam
+  \draw[->, navy, line width=1.2pt] (1.25, 0) -- (2.55, 0);
+
+  % First SG_z box
+  \draw[navy, fill=navybg, line width=1.1pt, rounded corners=2pt] (2.6, -1.05) rectangle (4.65, 1.05);
+  \node[navy, font=\small\bfseries, align=center] at (3.62, 0.25) {$\mathrm{SG}_z$};
+  \node[slate, font=\scriptsize, align=center] at (3.62, -0.45) {\texthebrew{שדה משתנה}\\\texthebrew{בכיוון $z$}};
+  % Field arrow cleanly above box
+  \draw[->, ochre, line width=1pt] (3.15, 1.18) -- (3.15, 1.82);
+  \node[ochre, font=\scriptsize, right] at (3.22, 1.50) {$\vec{B} = B_z(z)\hat{z}$};
+
+  % Splitting after SG_z
+  % Classical smear hint (faint vertical bar)
+  \draw[slate!40, line width=3.5pt, line cap=round] (6.15, -0.88) -- (6.15, 0.88);
+  % Quantum two beams
+  \draw[burgundy, line width=1.25pt] (4.65, 0.0) .. controls (5.2, 0.45) .. (6.15, 0.88);
+  \draw[burgundy, line width=1.25pt] (4.65, 0.0) .. controls (5.2, -0.45) .. (6.15, -0.88);
+  % Beam blocker on lower beam
+  \draw[slate, fill=slate!35, line width=0.9pt] (6.15, -1.25) rectangle (6.40, -0.45);
+  \node[below, slate, font=\scriptsize] at (6.28, -1.30) {\texthebrew{חסימה ($-\mu_z$)}};
+  % Upper beam continues
+  \fill[burgundy] (6.15, 0.88) circle (2.2pt);
+  \draw[->, burgundy, line width=1.25pt] (6.15, 0.88) -- (7.65, 0.88);
+  \node[above, burgundy, font=\footnotesize] at (6.90, 0.94) {$+\mu_z$};
+
+  % Second SG_x box
+  \draw[navy, fill=navybg, line width=1.1pt, rounded corners=2pt] (7.70, -0.15) rectangle (9.80, 1.90);
+  \node[navy, font=\small\bfseries, align=center] at (8.75, 1.15) {$\mathrm{SG}_x$};
+  \node[slate, font=\scriptsize, align=center] at (8.75, 0.42) {\texthebrew{שדה משתנה}\\\texthebrew{בכיוון $x$}};
+
+  % Classical expectation (straight dashed)
+  \draw[->, slate, dashed, line width=1pt] (9.80, 0.88) -- (12.10, 0.88);
+  \node[right, slate, font=\scriptsize, align=center] at (12.15, 0.88) {\texthebrew{תחזית קלאסית}\\\texthebrew{($\mu_x = 0$)}};
+
+  % Actual quantum 50-50 split in x
+  \draw[->, burgundy, line width=1.25pt] (9.80, 0.88) .. controls (10.55, 1.32) .. (12.00, 1.78);
+  \draw[->, burgundy, line width=1.25pt] (9.80, 0.88) .. controls (10.55, 0.44) .. (12.00, -0.02);
+  \fill[burgundy] (12.00, 1.78) circle (2.2pt);
+  \fill[burgundy] (12.00, -0.02) circle (2.2pt);
+  \node[right, burgundy, font=\footnotesize] at (12.10, 1.78) {$+\mu_x\; (50\%)$};
+  \node[right, burgundy, font=\footnotesize] at (12.10, -0.02) {$-\mu_x\; (50\%)$};
+\end{tikzpicture}
+\end{english}
+\caption{מערכת שטרן--גרלך עוקבת ($\mathrm{SG}_z \to \mathrm{SG}_x$): המגנט הראשון מפצל את אלומת אטומי הכסף לשני מצבים בדידים $\pm\mu_z$ בלבד (בניגוד לפס הרציף הקלאסי המסומן באפור). לאחר חסימת האלומה התחתונה, העברת האלומה העליונה (שבה $\mu_z > 0$) דרך מגנט ניצב $\mathrm{SG}_x$ אינה מותירה אותה בקו ישר ($\mu_x=0$, קו אפור מקווקו) אלא מפצלת אותה מחדש ל-$50\%$--$50\%$ בערכי הקיצון $\pm\mu_x$ (אדום).}
+\label{fig:stern_gerlach_setup}
+\end{figure}
+
+ניסוי שטרן--גרלך מציב אפוא שתי חידות קוונטיות יסודיות המהוות את נקודת המוצא לניתוח האלגברי של התנע הזוויתי הקוונטי בהמשך הקורס:
+\begin{enumerate}
+  \item \textbf{תעלומת הפיצול הזוגי (מקור הספין):} מתוך הפונקציות ההרמוניות הכדוריות $Y_l^m$ המוכרות מתנע זוויתי אורביטלי, מספר הרמות עבור כל $l$ שלם הוא $2l+1$ --- תמיד מספר \textbf{אי-זוגי} ($1$ עבור $l=0$, $3$ עבור $l=1$, $5$ עבור $l=2$, וכן הלאה). פיצול לשתי רמות (ובניסויים אחרים גם ל-$4$ או $6$ רמות) אינו יכול לנבוע מתנע זוויתי אורביטלי, וחושף קיום של תנע זוויתי \textbf{חצי-שלם} --- ספין $s = \frac{1}{2}$ (ובאופן כללי $j = \frac{1}{2}, \frac{3}{2}, \frac{5}{2}, \dots$).
+  \item \textbf{היעלמות הערכים הבינוניים ואי-ההתיישבות של רכיבים ניצבים:} מדוע מצב שבו $\mu_z$ מוגדר במדויק ($\mu_z = +\mu_B$) אינו מתאפס לאורך ציר $x$, אלא נמדד בהכרח באחד מערכי הקיצון $\pm\mu_B$ בהסתברות שווה? התשובה טמונה בעובדה שרכיבי התנע הזוויתי הקוונטי אינם מתחלפים ($[J_x, J_z] \neq 0$), כך שמצב עצמי של $J_z$ הוא סופרפוזיציה שוות-משקל של המצבים העצמיים של $J_x$, ולא וקטור קלאסי בעל שלוש קואורדינטות מוגדרות בו-זמנית.
+\end{enumerate}
+
+\begin{rulebox}[breakable=false]{תובנות מפתח לקראת הפורמליזם של תנע זוויתי קוונטי}
+\begin{itemize}
+  \item כל תנע זוויתי של מטען מייצר מומנט מגנטי $\vec{\mu} \propto \vec{J}$, הניתן למדידה ישירה דרך ההסטה $F_z = \mu_z \frac{\partial B_z}{\partial z}$ במגנט לא-אחיד.
+  \item הפיצול הדו-רמתי של אטומי כסף מוכיח שהתנע הזוויתי הקוונטי כולל גם ערכים חצי-שלמים ($s=\frac{1}{2}$, המניבים $2s+1=2$ מצבים) מעבר לתנע הזוויתי האורביטלי השלם ($2l+1$ מצבים אי-זוגיים).
+  \item במדידות עוקבות בצירים ניצבים ($\mathrm{SG}_z \to \mathrm{SG}_x$), ידיעת רכיב אחד אינה מאפסת את הרכיבים האחרים אלא מותירה סופרפוזיציה קוונטית --- ביטוי ישיר לאי-קומוטטיביות של רכיבי התנע הזוויתי.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

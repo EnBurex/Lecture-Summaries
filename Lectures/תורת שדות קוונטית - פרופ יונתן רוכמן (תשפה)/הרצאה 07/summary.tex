@@ -1,0 +1,854 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{7}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=yAe0tfWM60A}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 7: טרנספורמציית האברד-סטרטונוביץ', בוזוניזציה, תורת RPA לפלזמונים ומבוא לתורת התגובה הלינארית}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  fermion/.style={
+    thick, draw=navy,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt,width=4pt]}}}
+  },
+  fermionrev/.style={
+    thick, draw=navy,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrowreversed{Stealth[length=5pt,width=4pt]}}}
+  },
+  coulomb/.style={thick, draw=burgundy, decorate, decoration={snake, amplitude=1.6pt, segment length=5.2pt}},
+  dcoulomb/.style={thick, double, double distance=1.3pt, draw=burgundy, decorate, decoration={snake, amplitude=1.4pt, segment length=5.5pt}},
+  vtx/.style={circle, fill=black, inner sep=1.45pt},
+  bigvtx/.style={circle, fill=burgundy, inner sep=2.2pt}
+}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.12cm}
+  {\rule{\textwidth}{1.6pt}}\\[0.50em]
+  {\Large תורת שדות קוונטית}\\[0.32em]
+  {\LARGE\bfseries הרצאה 7: טרנספורמציית האברד--סטרטונוביץ', בוזוניזציה,\\[0.14em] תורת \textenglish{RPA} לפלזמונים ומבוא לתורת התגובה הלינארית}\\[0.50em]
+  {\normalsize פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 29.5.2025}\\[0.40em]
+  {\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.16cm}
+
+\begin{glancebox}
+  \begin{itemize}\setlength{\itemsep}{1.8pt}\setlength{\parskip}{0pt}
+    \item \textbf{טרנספורמציית האברד--סטרטונוביץ' (\textenglish{HS}) ובעיית הסימן:} הכנסת אינטגרל גאוסי על שדה עזר בוזוני $\phi_q$ והזזתו מפרקות אינטראקציית קולון ($V_{\vec{q}} = \frac{4\pi e^2}{\varepsilon q^2}$) לתורת יוקאווה סטטית שבה $V_{\vec{q}}$ הוא הפרופגטור החשוף של $\phi$. כדי לשמר התכנסות באינטראקציה \textbf{דוחה}, הצימוד $\phi$--$\psi$ מחייב פקטור $i$, מה שהופך את הפעולה למרוכבת ויוצר את \textbf{בעיית הסימן} המונעת דגימת \textenglish{QMC} ישירה.
+    \item \textbf{בוזוניזציה מדויקת, בחירת הערוץ ונקודת האוכף:} אינטגרציה מדויקת על הפרמיונים ($\bar{\psi}\hat{\mathcal{G}}^{-1}\psi$ עם $\hat{\mathcal{G}}^{-1}=\hat{G}_0^{-1}-\hat{\Phi}$) מניבה פעולה בוזונית טהורה ומדויקת:
+    \[
+      S_{\mathrm{HS}}[\phi] = \frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}} - \operatorname{tr}\ln\hat{\mathcal{G}}^{-1}\,.
+    \]
+    הפעולה אינה תלויה בבחירת ערוץ הפירוק (צפיפות, ספין/שחלוף או \textenglish{BCS}), אך \textbf{נקודת האוכף} ודיוק קירוב התנודות תלויים בה בחריפות. התנאי $\frac{\delta S_{\mathrm{HS}}}{\delta\phi_q} = 0$ משחזר את \textbf{משוואת פואסון העקבית-עצמית}.
+    \item \textbf{תנודות גאוסיות, \textenglish{RPA} ואי-יציבות סטונר:} פיתוח $\operatorname{tr}\ln(\hat{G}_0^{-1}-\hat{\Phi})$ לסדר ריבועי סביב $\phi_{\mathrm{SP}} = 0$ מניב
+    \[
+      S_{\mathrm{HS}}^{(2)}[\phi] = \frac{e^2}{2L^3 T}\sum_q \left[\frac{1}{V_{\vec{q}}} + \Pi(q)\right]|\phi_q|^2
+      \quad\Longrightarrow\quad
+      V_{\mathrm{RPA}}(q) = \frac{V_{\vec{q}}}{1 + V_{\vec{q}}\,\Pi(q)}\,,
+    \]
+    כך שקירוב \textenglish{RPA} שקול לתנודות גאוסיות סביב האוכף. בערוץ הספין הצימוד ממשי והמכנה הופך ל-$1 - U\Pi(q)$ (\textbf{אי-יציבות סטונר} ב-$U N(0)=1$). הקירוב מבוקר בגבול \textenglish{large-$N$}, בצימוד חלש ($r_s \ll 1$), עם פער אנרגטי, או בתנאי מיגדל.
+    \item \textbf{מיסוך תומאס--פרמי, פלזמונים ומנגנון אנדרסון--היגס:} שתי המגבלות של $\Pi(i\Omega_m,\vec{q})$ מפיקות מיסוך תומאס--פרמי ($v_F q \gg |\Omega_m|$) ומוד פלזמון בעל פער אנרגטי ($v_F q \ll |\Omega_m|$):
+    \[
+      V_{\mathrm{RPA}}(0,\vec{q}) = \frac{4\pi e^2}{\varepsilon(q^2 + q_{\mathrm{TF}}^2)}\,,
+      \qquad
+      V_{\mathrm{RPA}}^R(\omega,\vec{q}) = \frac{4\pi e^2}{\varepsilon q^2}\!\left(1 - \frac{\omega_p^2}{\omega_p^2 - (\omega + i0^+)^2}\right)\,,
+    \]
+    עם $\omega_p^2 = \frac{4\pi e^2 N(0) v_F^2}{3\varepsilon}$. הפער $\omega_p > 0$ ב-$q\to 0$ מדגים גרסה חלקית (לא-קוהרנטית) של מנגנון אנדרסון--היגס במתכות, לעומת אפקט מייסנר המלא בעל-מוליכים.
+    \item \textbf{מבוא לתורת התגובה הלינארית ותמונת האינטראקציה:} לפיצול $\hat{H}(t) = \hat{H}_0 + \hat{V}(t)$ עם אילוץ חיצוני $\hat{V}(t) = -\int dx\,f(x,t)\hat{\phi}(x)$ מוגדרת פונקציית התגובה $\chi(t-t';x-x')$. נבחנת תמונת האינטראקציה $\hat{O}_I(t)=e^{i\hat{H}_0 t}\hat{O}e^{-i\hat{H}_0 t}$ ו-$|\psi_I(t)\rangle = e^{i\hat{H}_0 t}\hat{U}_S(t,0)|\psi(0)\rangle$, ומוכחת שמירה מדויקת של ערכי התצפית ללא הנחת חילופיות.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה ממשיך את פיתוח תורת ההפרעות הדיאגרמטית מהרצאות~\textenglish{5}--\textenglish{6}: ממבנה מודל יוקאווה ויציבות נוזל פרמי אל הגזירה הפונקציונלית המדויקת של בוזוניזציית האברד--סטרטונוביץ' ותורת \textenglish{RPA} לאינטראקציית קולון, ופותח את המעבר אל תורת התגובה הלינארית בזמן ממשי.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\vspace{0.35cm}
+
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{11.6cm} >{\centering\arraybackslash}p{4.2cm}}
+\toprule
+\textbf{משמעות פיזיקלית / מתמטית} & \textbf{סימון} \\
+\midrule
+ארבע-תנע פרמיוני $k=(i\omega_n,\vec{k})$ (עם $\omega_n = (2n+1)\pi T$) וארבע-תנע בוזוני $q=(i\Omega_m,\vec{q})$ (עם $\Omega_m = 2m\pi T$). & $k,\, q$ \\
+נפח המערכת בתלת-ממד ($V=L^3$), טמפרטורה $T = \beta^{-1}$ (ביחידות $k_B=1$, $\hbar=1$). & $L^3,\, T,\, \beta$ \\
+פוטנציאל קולון החשוף במרחב התנע בתלת-ממד בתווך בעל קבוע דיאלקטרי $\varepsilon$: $V_{\vec{q}} = \frac{4\pi e^2}{\varepsilon q^2}$ (התמרת פורייה של $\frac{e^2}{\varepsilon r}$). & $V_{\vec{q}},\, \varepsilon$ \\
+שדות גרסמן פרמיוניים $\bar{\psi}_{k\sigma},\psi_{k\sigma}$ וצפיפות המטען במרחב התנע $\rho_q = \sum_{k,\sigma}\bar{\psi}_{k+q,\sigma}\psi_{k,\sigma}$. & $\bar{\psi}_{k\sigma},\, \psi_{k\sigma},\, \rho_q$ \\
+שדה עזר בוזוני של האברד--סטרטונוביץ' המקיים $\phi_{-q} = \phi_q^*$, ומטריצת הצימוד הלא-אלכסונית $\hat{\Phi}_{pk} = \frac{ie}{L^3}\phi_{k-p}$. & $\phi_q,\, \hat{\Phi}$ \\
+מטריצת פרופגטור פרמיוני חופשי $(\hat{G}_0^{-1})_{pk} = G_0^{-1}(k)\delta_{pk}$ ומטריצת הפרופגטור המלא בנוכחות שדה העזר $\hat{\mathcal{G}}^{-1} = \hat{G}_0^{-1} - \hat{\Phi}$. & $\hat{G}_0,\, \hat{\mathcal{G}}$ \\
+הפעולה הבוזונית המדויקת של האברד--סטרטונוביץ' $S_{\mathrm{HS}}[\phi]$ והרחבתה הגאוסית לסדר שני $S_{\mathrm{HS}}^{(2)}[\phi]$. & $S_{\mathrm{HS}}[\phi],\, S_{\mathrm{HS}}^{(2)}[\phi]$ \\
+בועת הקיטוב הפרמיונית $\Pi(q) = -\frac{T}{L^3}\sum_{k,\sigma} G_0(k)G_0(k+q)$, צפיפות המצבים על משטח פרמי $N(0)$ ומהירות פרמי $v_F$. & $\Pi(q),\, N(0),\, v_F$ \\
+וקטור גל המיסוך של תומאס--פרמי $q_{\mathrm{TF}} = \sqrt{\frac{4\pi e^2}{\varepsilon}N(0)}$ ותדירות הפלזמה $\omega_p = \sqrt{\frac{4\pi e^2 N(0)v_F^2}{3\varepsilon}}$. & $q_{\mathrm{TF}},\, \omega_p$ \\
+אינטראקציית \textenglish{RPA} הממוסכת בזמן מדומה $V_{\mathrm{RPA}}(q)$ והמשכתה האנליטית המושהית לתדירות ממשית $V_{\mathrm{RPA}}^R(\omega,\vec{q})$. & $V_{\mathrm{RPA}}(q),\, V_{\mathrm{RPA}}^R(\omega,\vec{q})$ \\
+המילטוניאן בלתי-תלוי בזמן $\hat{H}_0$, הפרעת אילוץ חיצונית $\hat{V}(t) = -\int dx\,f(x,t)\hat{\phi}(x)$ ופונקציית התגובה הלינארית $\chi(t-t';x-x')$. & $\hat{H}_0,\, \hat{V}(t),\, f,\, \chi$ \\
+אופרטור ומצב בתמונת האינטראקציה: $\hat{O}_I(t) = e^{i\hat{H}_0 t}\hat{O}e^{-i\hat{H}_0 t}$ ו-$|\psi_I(t)\rangle = e^{i\hat{H}_0 t}\hat{U}_S(t,0)|\psi(0)\rangle$. & $\hat{O}_I(t),\, |\psi_I(t)\rangle$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+
+\section{טרנספורמציית האברד--סטרטונוביץ' ובעיית הסימן}
+
+\subsection[מוטיבציה: מתורת יוקאווה מסיבית לאינטראקציית פרמיונים]{מוטיבציה: מתורת יוקאווה מסיבית לאינטראקציית פרמיונים\timestamp{00:00:36}{36}}
+
+בהרצאה הקודמת נחקרה תורת יוקאווה שבה פרמיונים מצומדים לבוזון בעל מסה סופית $\tilde{m}$, והתקבל כי קצב הדעיכה של האלקטרונים על משטח פרמי מתנהג כ-$\Gamma(\omega) = -\operatorname{Im}\Sigma^R(\omega,\vec{k}_F) \propto \omega^2$, בהתאם לטיעון לנדאו ליציבות נוזל פרמי. הנימוק הפיזיקלי לקשר זה נשען על כך שפרופגטור של בוזון מסיבי במרחב התנע,
+\begin{equation}
+  D_0(0,\vec{q}) = \frac{1}{c^2 q^2 + m^2}\,,
+  \label{eq:massive_boson_prop}
+\end{equation}
+עובר בהתמרת פורייה למרחב הממשי לפוטנציאל דועך אקספוננציאלית (פוטנציאל יוקאווה), כלומר לתיווך של \textbf{אינטראקציה מקומית קצרת-טווח} בין הפרמיונים.
+
+כדי להפוך אינטואיציה זו לקשר מתמטי מדויק, נבחן את הכיוון ההפוך: נתחיל מתורה של פרמיונים המקיימים ביניהם אינטראקציה ארבע-פרמיונית ישירה ללא שום שדה בוזוני, ונמיר אותה באופן מדויק לתורת יוקאווה באמצעות \textbf{טרנספורמציית האברד--סטרטונוביץ'} (\textenglish{Hubbard--Stratonovich}, ובקיצור \textenglish{HS}). בפיזיקה של אנרגיות גבוהות תהליך זה מכונה \textbf{בוזוניזציה} (\textenglish{bosonization}), משום שהוא מתחיל בפעולה פרמיונית טהורה ומסתיים (לאחר אינטגרציה על הפרמיונים) בפעולה בוזונית טהורה. יש להבחין בין מונח זה לבין בוזוניזציה חד-ממדית בפיזיקה של חומר מעובה (נוזל לאטינג'ר), שבה ממצים ישירות את הקוואזי-חלקיקים הקולקטיביים בממד אחד.
+
+\subsection[פירוק אינטראקציית קולון באמצעות שדה עזר בוזוני]{פירוק אינטראקציית קולון באמצעות שדה עזר בוזוני\timestamp{00:03:35}{215}}
+
+נתבונן בגז אלקטרונים תלת-ממדי בנפח $L^3$ ובטמפרטורה $T = \beta^{-1}$, המקיים אינטראקציית דחייה קולונית מיידית. הפעולה האוקלידית של המערכת במרחב ארבע-התנע היא:
+\begin{equation}
+  S[\bar{\psi},\psi] = \sum_{k,\sigma} \bar{\psi}_{k\sigma} G_0^{-1}(k) \psi_{k\sigma}
+  + \frac{T}{2L^3}\sum_{k,k',q}\sum_{\sigma,\sigma'} \bar{\psi}_{k+q,\sigma}\bar{\psi}_{k'-q,\sigma'}\, V_{\vec{q}}\, \psi_{k',\sigma'}\psi_{k,\sigma}\,,
+  \label{eq:coulomb_fermion_action}
+\end{equation}
+כאשר הסיכום על $k = (i\omega_n,\vec{k})$ ועל $q = (i\Omega_m,\vec{q})$ כולל הן תדירויות מצוברה והן וקטורי תנע, ופוטנציאל האינטראקציה אינו תלוי בתדירות (אינטראקציה מיידית) ונתון בתלת-ממד על ידי התמרת פורייה של $\frac{e^2}{\varepsilon r}$:
+\begin{equation}
+  V_{\vec{q}} = \frac{4\pi e^2}{\varepsilon q^2} > 0\,.
+  \label{eq:bare_coulomb}
+\end{equation}
+לשם פשטות הכתיבה נשמיט במרבית השלבים הבאים את אינדקסי הספין $\sigma,\sigma'$ (שהסיכום עליהם מכניס פקטור ניוון של $2$ בצפיפות המצבים $N(0)$ ובבועת הקיטוב), ונגדיר את אופרטור צפיפות האלקטרונים במרחב ארבע-התנע:
+\begin{equation}
+  \rho_q \equiv \sum_{k,\sigma} \bar{\psi}_{k+q,\sigma}\psi_{k,\sigma}\,, \qquad \rho_q^* = \rho_{-q}\,.
+  \label{eq:density_def}
+\end{equation}
+פונקציית החלוקה נתונה על ידי האינטגרל הפונקציונלי
+\begin{equation}
+  Z = \int \mathcal{D}[\bar{\psi},\psi]\, e^{-S[\bar{\psi},\psi]}\,.
+  \label{eq:partition_func}
+\end{equation}
+
+הרעיון המרכזי של טרנספורמציית האברד--סטרטונוביץ' הוא לכפול את $Z$ במספר $1$ הכתוב כאינטגרל גאוסי על שדה עזר בוזוני ממשי במרחב המקום (כך ש-$\phi_{-q} = \phi_q^*$ במרחב התנע), כאשר קבוע הנרמול של הגאוסיאן נבלע במידת האינטגרציה $\mathcal{D}[\phi]$:
+\begin{equation}
+  1 = \int \mathcal{D}[\phi]\,\exp\!\left[-\frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}}\right]\,.
+  \label{eq:hs_unity}
+\end{equation}
+כעת נבצע הזזה לינארית של משתנה האינטגרציה הבוזוני (יעקוביאן ההזזה שווה ל-$1$):
+\begin{equation}
+  \phi_q \longrightarrow \phi_q - \frac{iT}{e}\,V_{\vec{q}}\,\rho_q\,,
+  \qquad
+  \phi_{-q} \longrightarrow \phi_{-q} - \frac{iT}{e}\,V_{\vec{q}}\,\rho_{-q}\,,
+  \label{eq:hs_shift}
+\end{equation}
+תוך שימוש בזוגיות $V_{-\vec{q}} = V_{\vec{q}}$. נציב את ההזזה~\eqref{eq:hs_shift} בזהות~\eqref{eq:hs_unity} ונפתח את הסוגריים במעריך:
+\begin{align}
+  1 &= \int \mathcal{D}[\phi]\,\exp\!\left[-\frac{e^2}{2L^3 T}\sum_q \frac{1}{V_{\vec{q}}}
+       \left(\phi_q - \frac{iT}{e}V_{\vec{q}}\rho_q\right)\!
+       \left(\phi_{-q} - \frac{iT}{e}V_{\vec{q}}\rho_{-q}\right)\right] \nonumber \\
+    &= \int \mathcal{D}[\phi]\,\exp\!\left[-\frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}}
+       + \frac{ie}{L^3}\sum_q \rho_q\phi_{-q}
+       + \frac{T}{2L^3}\sum_q V_{\vec{q}}\,\rho_q\rho_{-q}\right]\,.
+  \label{eq:hs_expanded}
+\end{align}
+באיבר הצולב, שני המכפלות $\phi_q\rho_{-q}$ ו-$\phi_{-q}\rho_q$ זהות תחת החלפת אינדקס הסיכום $q\to -q$, ולכן הן מבטלות את הפקטור $\frac{1}{2}$; כמו כן $T/T=1$, $V_{\vec{q}}/V_{\vec{q}}=1$ ו-$e^2/e=e$. באיבר הריבועי ב-$\rho$, המכפלה $(-i)^2 = -1$ הופכת את הסימן המינוס החיצוני לפלוס: $+\frac{T}{2L^3}\sum_q V_{\vec{q}}\rho_q\rho_{-q}$. מאחר שגורם זה אינו תלוי ב-$\phi$, ניתן להוציאו מחוץ לאינטגרל על $\phi$ ולהעבירו לאגף שמאל:
+
+\begin{defbox}{זהות האברד--סטרטונוביץ' ופעולת יוקאווה הסטטית}
+האינטראקציה הארבע-פרמיונית מתפרקת בדיוק לאינטגרל פונקציונלי על שדה עזר בוזוני $\phi$:
+\begin{align}
+  &\exp\!\left[-\frac{T}{2L^3}\sum_{k,k',q} \bar{\psi}_{k+q}\bar{\psi}_{k'-q}\, V_{\vec{q}}\, \psi_{k'}\psi_k\right] \nonumber \\
+  &\qquad = \int \mathcal{D}[\phi]\,\exp\!\left[-\frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}}
+    + \frac{ie}{L^3}\sum_{k,q} \bar{\psi}_{k+q}\psi_k\,\phi_{-q}\right]\,.
+  \label{eq:hs_identity}
+\end{align}
+הצבת~\eqref{eq:hs_identity} בפונקציית החלוקה~\eqref{eq:partition_func} נותנת $Z = \int \mathcal{D}[\bar{\psi},\psi,\phi]\,e^{-S[\bar{\psi},\psi,\phi]}$ עם פעולת יוקאווה סטטית:
+\begin{equation}
+  S[\bar{\psi},\psi,\phi]
+  = \sum_k \bar{\psi}_k G_0^{-1}(k)\psi_k
+  + \frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}}
+  - \frac{ie}{L^3}\sum_{k,q} \bar{\psi}_{k+q}\psi_k\,\phi_{-q}\,.
+  \label{eq:yukawa_static_action}
+\end{equation}
+\end{defbox}
+
+\begin{aibox}{דיוק סימנים: סדר גרסמני וסימטריית שיקוף $\phi \to -\phi$}
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{סדר שדות גרסמן:} הזזת $\psi_{k,\sigma}$ שמאלה מעבר לשני שדות גרסמן ($\psi_{k',\sigma'}$ ו-$\bar{\psi}_{k'-q,\sigma'}$) תורמת $(-1)^2 = +1$, כך ש-$\bar{\psi}_{k+q,\sigma}\bar{\psi}_{k'-q,\sigma'}\psi_{k',\sigma'}\psi_{k,\sigma} = \bar{\psi}_{k+q,\sigma}\psi_{k,\sigma}\,\bar{\psi}_{k'-q,\sigma'}\psi_{k',\sigma'}$ (עד כדי הזזת פוטנציאל כימי זניחה מסידור נורמלי).
+  \item \textbf{בחירת הסימן בהזזה:} הזזה הפוכה ($\phi_q \to \phi_q + \frac{iT}{e}V_{\vec{q}}\rho_q$) הופכת את סימן הצימוד מ-$-ie/L^3$ ל-$+ie/L^3$. בזכות סימטריית האינטגרל תחת $\phi \to -\phi$, שתי הבחירות שקולות לחלוטין (וריאציית $S_{\mathrm{HS}}$ וריבוע הצימוד $(\pm ie)^2 = -e^2$), וההזזה~\eqref{eq:hs_shift} מתאימה ישירות ל-$\hat{\mathcal{G}}^{-1} = \hat{G}_0^{-1} - \hat{\Phi}$.
+\end{enumerate}
+\end{aibox}
+
+בפעולה~\eqref{eq:yukawa_static_action} האיבר הריבועי ב-$\phi$ קובע כי $V_{\vec{q}}$ הוא \textbf{הפרופגטור החשוף של שדה העזר $\phi$} (עד כדי $e^2/(L^3 T)$), כך שכל אינטראקציה ארבע-פרמיונית מתפרשת כאינטראקציית יוקאווה המתווכת על ידי בוזון עזר עם צמתי צימוד $\sim ie$ (איור~\ref{fig:hs_decoupling}).
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.86]
+  % Left: 4-fermion contact/Coulomb vertex
+  \draw[fermion] (-3.2,-1.1) -- (-2.1,0.0);
+  \draw[fermion] (-2.1,0.0) -- (-1.0,-1.1);
+  \draw[fermion] (-3.2,1.1) -- (-2.1,0.0);
+  \draw[fermion] (-2.1,0.0) -- (-1.0,1.1);
+  \node[bigvtx] at (-2.1,0.0) {};
+  \node[font=\footnotesize, anchor=east] at (-3.25,-1.1) {$k$};
+  \node[font=\footnotesize, anchor=west] at (-0.95,-1.1) {$k+q$};
+  \node[font=\footnotesize, anchor=east] at (-3.25,1.1) {$k'$};
+  \node[font=\footnotesize, anchor=west] at (-0.95,1.1) {$k'-q$};
+  \node[font=\footnotesize, text=burgundy, anchor=north] at (-2.1,-0.32) {$V_{\vec{q}}$};
+
+  % Transition arrow
+  \draw[-{Stealth[length=7pt,width=5pt]}, thick, slate] (-0.25,0.0) -- (1.15,0.0);
+  \node[font=\footnotesize, text=slate, anchor=south] at (0.45,0.12) {HS};
+
+  % Right: Boson-mediated Yukawa diagram
+  \draw[fermion] (1.9,-1.25) -- (3.0,-0.65);
+  \draw[fermion] (3.0,-0.65) -- (4.1,-1.25);
+  \draw[fermion] (1.9,1.25) -- (3.0,0.65);
+  \draw[fermion] (3.0,0.65) -- (4.1,1.25);
+  \draw[coulomb] (3.0,-0.65) -- (3.0,0.65);
+  \node[vtx] at (3.0,-0.65) {};
+  \node[vtx] at (3.0,0.65) {};
+  \node[font=\footnotesize, anchor=east] at (1.85,-1.25) {$k$};
+  \node[font=\footnotesize, anchor=west] at (4.15,-1.25) {$k+q$};
+  \node[font=\footnotesize, anchor=east] at (1.85,1.25) {$k'$};
+  \node[font=\footnotesize, anchor=west] at (4.15,1.25) {$k'-q$};
+  \node[font=\footnotesize, text=burgundy, anchor=west] at (3.16,0.0) {$\phi_q \; (V_{\vec{q}})$};
+  \node[font=\scriptsize, text=navy, anchor=north] at (3.0,-0.78) {$ie$};
+  \node[font=\scriptsize, text=navy, anchor=south] at (3.0,0.78) {$ie$};
+\end{tikzpicture}
+\end{english}
+\caption{פירוק האברד--סטרטונוביץ' של אינטראקציה ארבע-פרמיונית (משמאל) לאינטראקציית יוקאווה המתווכת על ידי שדה העזר הבוזוני $\phi_q$ בעל הפרופגטור החשוף $V_{\vec{q}}$ וצמתי הצימוד המדומים $ie$ (מימין).}
+\label{fig:hs_decoupling}
+\end{figure}
+
+\subsection[הצימוד המדומה, פעולה מרוכבת ובעיית הסימן]{הצימוד המדומה, פעולה מרוכבת ובעיית הסימן\timestamp{00:20:55}{1255}}
+
+מהפעולה~\eqref{eq:yukawa_static_action} עולות שתי תובנות עמוקות:
+
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \textbf{שדה "קלאסי" לכאורה הרוכש דינמיקה מהפרמיונים:} מכיוון שפוטנציאל קולון $V_{\vec{q}}$ אינו תלוי בתדירות $\Omega_m$, לאיבר החופשי של $\phi$ אין נגזרת זמנית --- ברמה החשופה שדה העזר הוא \textbf{סטטי} (או "קלאסי נאיבית"). עם זאת, כפי שנראה בפרק~3, הצימוד לפרמיונים מלביש את $\phi$ בבועת הקיטוב $\Pi(i\Omega_m,\vec{q})$ ומקנה לו דינמיקה קוונטית עשירה (למשל פלזמונים).
+  \item \textbf{מקור הפקטור $i$ ובעיית הסימן (\textenglish{Sign Problem}):} האיבר הריבועי במעריך~\eqref{eq:hs_unity} \textbf{חייב} להופיע עם סימן מינוס ($-\frac{e^2}{2L^3 T}\sum_q |\phi_q|^2/V_{\vec{q}}$) כדי שהאינטגרל הגאוסי על $\phi$ יתכנס. משום ש-$V_{\vec{q}} > 0$ (אינטראקציה \textbf{דוחה}), השלמת הריבוע שמשחזרת את הסימן $-\frac{T}{2L^3}V_{\vec{q}}\rho_q\rho_{-q}$ ב-$e^{-S}$ מחייבת הכנסת פקטור $i$ בהזזה~\eqref{eq:hs_shift}, כך ש-$-(i)^2 = +1$.
+\end{enumerate}
+
+הסוגיה המהותית אינה עצם הופעתו של $i$ בצומת בודד, אלא העובדה ש\textbf{הפעולה הכוללת נעשית מרוכבת}. מאחר ש-$\rho_q^* = \rho_{-q}$ ו-$\phi_q^* = \phi_{-q}$, הסכום $\sum_q \rho_q\phi_{-q}$ הוא ממשי לחלוטין:
+\begin{equation}
+  \left(\sum_q \rho_q \phi_{-q}\right)^* = \sum_q \rho_{-q}\phi_q = \sum_q \rho_q \phi_{-q} \in \mathbb{R}\,,
+\end{equation}
+ולכן איבר הצימוד $-\frac{ie}{L^3}\sum_q \rho_q\phi_{-q}$ הוא \textbf{מדומה טהור}. לעומת זאת, לו הייתה האינטראקציה \textbf{מושכת} ($V_{\vec{q}} < 0$), לא היה צורך בפקטור $i$ בהזזה והפעולה המתקבלת לאחר אינטגרציית הפרמיונים הייתה ממשית.
+
+להבדל זה השלכה מרחיקת לכת על סימולציות נומריות של מערכות רב-גופיות: פרמיונים קשים לסימולציה ישירה משום שהם משתני גרסמן אנטי-חילופיים, בעוד שאחרי בוזוניזציה נותר אינטגרל על שדה בוזוני מספרי $\phi$. כאשר הפעולה הבוזונית ממשית ($S_{\mathrm{HS}}[\phi]\in\mathbb{R}$), המשקל $e^{-S_{\mathrm{HS}}[\phi]}$ חיובי וניתן לפרשו כ\textbf{התפלגות הסתברות} בולצמנית ולאמוד את האינטגרל ביעילות באמצעות אלגוריתם מטרופוליס ו\textbf{מונטה-קרלו קוונטי (\textenglish{QMC})}. לעומת זאת, באינטראקציה דוחה הפעולה מרוכבת והמשקל $e^{-S_{\mathrm{HS}}[\phi]}$ הוא \textbf{אוסצילטורי} (מתנדנד בסימנו ובפאזתו); דגימה אקראית קורסת בשל ביטולים אקספוננציאליים בין תרומות בעלות פאזות מנוגדות. תופעה זו נקראת \textbf{בעיית הסימן}, והיא נחשבת לאחת הבעיות הפתוחות העמוקות בפיזיקה של חומר מעובה ותורת השדות (טבלה~\ref{tab:sign_problem}).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{אינטראקציה מושכת ($V_{\vec{q}} < 0$)} & \textbf{אינטראקציה דוחה ($V_{\vec{q}} > 0$)} & \textbf{מאפיין} \\
+\midrule
+הזזה ממשית (ללא פקטור $i$) & הזזה מדומה ($\mp\frac{iT}{e}V_{\vec{q}}\rho_q$) לשם התכנסות & מבנה הזזת \textenglish{HS} \\
+ממשית ($S_{\mathrm{HS}}[\phi] \in \mathbb{R}$) & מרוכבת ($S_{\mathrm{HS}}^* \neq S_{\mathrm{HS}}$, צימוד מדומה) & אופי הפעולה הבוזונית \\
+משקל הסתברות חיובי (דמוי בולצמן/גיבס) & משקל מתנדנד (אינטגרל אוסצילטורי) & המשקל $e^{-S_{\mathrm{HS}}[\phi]}$ \\
+ללא בעיית סימן; פתיר ב-\textenglish{QMC} קלאסי & קיימת \textbf{בעיית הסימן}; \textenglish{QMC} נאיבי נכשל & סימולציה נומרית \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין פירוק האברד--סטרטונוביץ' בערוץ הצפיפות עבור אינטראקציה דוחה לעומת אינטראקציה מושכת.}
+\label{tab:sign_problem}
+\end{table}
+
+\begin{rulebox}{תובנה מרכזית: משמעותה הפיזיקלית של בעיית הסימן}
+מערכות קוונטיות ללא בעיית סימן ניתנות למיפוי מדויק לבעיית מכניקה סטטיסטית קלאסית עם משקלי הסתברות חיוביים. דווקא הפאזות הקוונטיות המעניינות ביותר של מערכות אלקטרונים דוחות --- כגון נוזלי ספין, סדר טופולוגי ומתכות לא-פרמי --- שוכנות במשטר שבו הפעולה מרוכבת ובעיית הסימן אינה ניתנת לביטול פשוט.
+\end{rulebox}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{בוזוניזציה מדויקת, בחירת ערוץ הפירוק ומשוואת נקודת האוכף}
+
+\subsection[אינטגרציה של הפרמיונים והזהות $\ln\det = \operatorname{tr}\ln$]{אינטגרציה של הפרמיונים והזהות $\ln\det = \operatorname{tr}\ln$\timestamp{00:33:15}{1995}}
+
+הפעולה~\eqref{eq:yukawa_static_action} היא כעת \textbf{ריבועית} בשדות הפרמיוניים $\bar{\psi},\psi$, ולכן ניתן לבצע עליהם את האינטגרל הגרסמני במדויק. נכתוב את הפעולה בצורה מטריצית במרחב ארבע-התנע:
+\begin{equation}
+  S[\bar{\psi},\psi,\phi] = S_0[\phi] + \sum_{k,p} \bar{\psi}_p \bigl[\hat{\mathcal{G}}^{-1}\bigr]_{pk} \psi_k\,,
+  \qquad
+  S_0[\phi] \equiv \frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}}\,,
+  \label{eq:matrix_action}
+\end{equation}
+כאשר איברי המטריצה $\hat{\mathcal{G}}^{-1}$ מוגדרים כסכום של מטריצה אלכסונית (החלק החופשי) ומטריצה לא-אלכסונית מסוג טפליץ (\textenglish{Toeplitz matrix}, התלויה רק בהפרש האינדקסים $k-p$):
+\begin{equation}
+  \bigl[\hat{\mathcal{G}}^{-1}\bigr]_{pk} = \underbrace{G_0^{-1}(k)\,\delta_{pk}}_{[\hat{G}_0^{-1}]_{pk}}
+  - \underbrace{\frac{ie}{L^3}\,\phi_{k-p}}_{[\hat{\Phi}]_{pk}}\,,
+  \qquad\text{\beginR כלומר \endR}\qquad
+  \hat{\mathcal{G}}^{-1} = \hat{G}_0^{-1} - \hat{\Phi}\,.
+  \label{eq:Ginv_matrix}
+\end{equation}
+באמצעות אינטגרציה גאוסית של משתני גרסמן, $\int \mathcal{D}[\bar{\psi},\psi]\,\exp(-\bar{\psi}\hat{\mathcal{G}}^{-1}\psi) = \det\hat{\mathcal{G}}^{-1}$, פונקציית החלוקה הופכת ל:
+\begin{equation}
+  Z = \int \mathcal{D}[\phi]\,\bigl(\det\hat{\mathcal{G}}^{-1}\bigr)\,e^{-S_0[\phi]}
+    = \int \mathcal{D}[\phi]\,\exp\!\left(-S_0[\phi] + \ln\det\hat{\mathcal{G}}^{-1}\right)\,.
+  \label{eq:Z_det}
+\end{equation}
+
+כאן $\ln\det\hat{\mathcal{G}}^{-1}$ הוא לוגריתם של \textbf{מספר}. כדי להפוך אותו לאופרטור שניתן לפתחו בטור חזקות, נשתמש בזהות היסודית עבור מטריצה $\hat{A}$ בעלת ערכים עצמיים $\{\lambda_j\}$ ומטריצת לכסון $\hat{U}$ ($\hat{U}^\dagger \hat{A} \hat{U} = \operatorname{diag}(\lambda_1,\lambda_2,\dots)$):
+\begin{equation}
+  \ln\det\hat{A}
+  = \ln\!\left(\prod_j \lambda_j\right)
+  = \sum_j \ln\lambda_j
+  = \operatorname{tr}\!\begin{pmatrix}\ln\lambda_1 & & \\ & \ln\lambda_2 & \\ & & \ddots\end{pmatrix}
+  = \operatorname{tr}\!\left(\hat{U}\,\operatorname{diag}(\ln\lambda_j)\,\hat{U}^\dagger\right)
+  = \operatorname{tr}\ln\hat{A}\,.
+  \label{eq:lndet_trln}
+\end{equation}
+במעבר האחרון, $\ln\hat{A}$ הוא \textbf{לוגריתם של מטריצה} המוגדר באמצעות טור החזקות שלו, $\ln(\idop + \hat{X}) = \sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}\hat{X}^n$; בכל איבר בטור נכנסות מטריצות הלכסון $\hat{U},\hat{U}^\dagger$ בזכות מחזוריות העקבה ($\operatorname{tr}(\hat{U}\hat{D}^n\hat{U}^\dagger)=\operatorname{tr}\hat{D}^n$).
+
+\begin{defbox}{הפעולה הבוזונית המדויקת של האברד--סטרטונוביץ'}
+לאחר אינטגרציה מדויקת של השדות הפרמיוניים מתקבלת פונקציית חלוקה בוזונית טהורה \mbox{$Z = \int \mathcal{D}[\phi]\,e^{-S_{\mathrm{HS}}[\phi]}$}, שבה הפעולה היא:
+\begin{equation}
+  S_{\mathrm{HS}}[\phi]
+  = \frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}} - \operatorname{tr}\ln\hat{\mathcal{G}}^{-1}
+  = \frac{e^2}{2L^3 T}\sum_q \frac{|\phi_q|^2}{V_{\vec{q}}} - \operatorname{tr}\ln\!\left(\hat{G}_0^{-1} - \hat{\Phi}\right)\,.
+  \label{eq:S_HS_exact}
+\end{equation}
+\end{defbox}
+
+הפעולה~\eqref{eq:S_HS_exact} היא \textbf{מדויקת לחלוטין} --- לא הוזנח בה אף איבר ואף סטטיסטיקה קוונטית. כל המידע על הפרמיונים, עקרון פאולי ואינטראקציותיהם אצור בתוך האיבר הלא-מקומי והלא-לינארי $-\operatorname{tr}\ln(\hat{G}_0^{-1}-\hat{\Phi})$. ראוי להדגיש את ההבדל העקרוני בין בוזוניזציה מדויקת זו לבין הופעתם של פונונים בוזוניים בגביש המורכב מיונים פרמיוניים (כגון אטומי ליתיום): בגביש מוצק, היונים כבדים ומקובעים לאתרי הסריג בגלל אינטראקציה חזקה הממקמת אותם במרחב, כך שהם לעולם אינם מחליפים מקום וסטטיסטיקת פרמי שלהם נעשית חסרת משמעות מעשית (התנהגות סמי-קלאסית). אם הגביש יימס והיונים יוכלו להתחלף, אופיים הפרמיוני יחזור להיות קריטי. לעומת זאת, הפעולה $S_{\mathrm{HS}}[\phi]$ תקפה בכל משטר --- מהגז החופשי דרך משטר הצימוד הביניים המעניין ועד לצימוד חזק --- ומדגימה כי תאוריה מיקרוסקופית פרמיונית יכולה להיות מיוצגת במדויק על ידי דרגות חופש בוזוניות (והפוך, תאוריות בוזוניות מיקרוסקופיות יכולות להניב פרמיונים מגיחים באנרגיות נמוכות).
+
+\subsection[בחירת ערוץ הפירוק: צפיפות, מגנטיות ועל-מוליכות]{בחירת ערוץ הפירוק: צפיפות, מגנטיות ועל-מוליכות\timestamp{00:49:10}{2950}}
+
+אף שהפעולה המדויקת~\eqref{eq:S_HS_exact} מכילה את כל הפיזיקה של המערכת (כולל פיזיקת ספין ומגנטיות), הדרך שבה פורקה האינטראקציה הארבע-פרמיונית \textbf{אינה יחידה}. ניתן לשכתב את אותו איבר ארבע-פרמיוני במספר ערוצים שקולים אלגברית, ולפרק כל אחד מהם באמצעות שדה עזר בוזוני אחר:
+
+\begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{ערוץ הצפיפות (מטען):} פירוק סביב $\rho_q = \sum_{k,\sigma}\bar{\psi}_{k+q,\sigma}\psi_{k,\sigma}$ באמצעות שדה סקלרי $\phi_q$. ערוץ זה טבעי לתיאור מיסוך אלקטרוסטטי, פלזמונים וגלי צפיפות מטען.
+  \item \textbf{ערוץ הספין (שחלוף / מגנטיות):} שימוש בזהות פירץ (\textenglish{Fierz}) לכתיבת האינטראקציה הדוחה במונחי אופרטור המגנטיזציה $\vec{S}_q = \sum_{k,\alpha,\beta}\bar{\psi}_{k+q,\alpha}\vec{\sigma}_{\alpha\beta}\psi_{k,\beta}$. אינטראקציית השחלוף הפרומגנטית היא \textbf{מושכת} בערוץ הספין ($-U\,\vec{S}_q\cdot\vec{S}_{-q}$ עם $U>0$), משום שיישור ספינים מקביל מונע משני אלקטרונים להיות באותו מקום ומקטין את אנרגיית הדחייה. לכן פירוק \textenglish{HS} בשדה וקטורי $\vec{M}_q$ אינו דורש פקטור $i$, והפעולה אינה מפתחת צימוד מדומה בערוץ זה.
+  \item \textbf{ערוץ הזיווג (על-מוליכות / \textenglish{BCS}):} עבור אינטראקציה מושכת, פירוק האיבר $\bar{\psi}\bar{\psi}\psi\psi$ בערוץ זוגות קופר באמצעות שדה עזר מרוכב $\Delta_q \sim \sum_k \psi_{-k+q,\downarrow}\psi_{k,\uparrow}$ מניב משוואת נקודת אוכף הזהה בדיוק ל\textbf{משוואת הפער העקבית-עצמית של \textenglish{BCS}}.
+\end{itemize}
+
+הלקח החישובי חיוני: ברמה המדויקת של $\operatorname{tr}\ln\hat{\mathcal{G}}^{-1}$, כל הערוצים שקולים. אולם ברגע שמבצעים \textbf{קירוב נקודת אוכף ותנודות גאוסיות}, בחירת הערוץ קובעת אם נקודת האוכף מתארת היטב את הפאזה הפיזיקלית או שמא התנודות סביבה מתבדרות. כך למשל, אם מערכת אלקטרונים מפתחת אי-יציבות פרומגנטית או על-מוליכה, קשה ביותר לחלץ אותה מקירוב אוכף בערוץ הצפיפות, בעוד שבערוץ המתאים (מגנטי או \textenglish{BCS}) האי-יציבות ופרמטר הסדר מופיעים באופן ישיר כבר ברמת האוכף והתנודות הריבועיות (טבלה~\ref{tab:hs_channels}).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{4.3cm} >{\raggedleft\arraybackslash}p{3.9cm} >{\raggedleft\arraybackslash}p{3.6cm} >{\raggedleft\arraybackslash}p{3.2cm}}
+\toprule
+\textbf{פיזיקה טבעית בנקודת האוכף} & \textbf{אופי הצימוד} & \textbf{שדה עזר וצימוד} & \textbf{ערוץ הפירוק} \\
+\midrule
+משוואת פואסון, מיסוך תומאס--פרמי ופלזמונים & מדומה ($ie$) לדחייה & סקלרי $\phi_q \leftrightarrow \rho_{-q}$ & צפיפות (מטען) \\
+אי-יציבות סטונר ופרומגנטיות & ממשי (שחלוף מושך) & וקטורי $\vec{M}_q \leftrightarrow \vec{S}_{-q}$ & ספין (שחלוף) \\
+משוואת הפער של \textenglish{BCS} ועל-מוליכות & ממשי (לאינטראקציה מושכת) & מרוכב $\Delta_q \leftrightarrow \psi\psi$ & זיווג (\textenglish{BCS}) \\
+\bottomrule
+\end{tabular}
+\caption{השוואת שלושת ערוצי הפירוק העיקריים של טרנספורמציית האברד--סטרטונוביץ' והפאזות הנחשפות בהם.}
+\label{tab:hs_channels}
+\end{table}
+
+\subsection[משוואת נקודת האוכף כמשוואת פואסון עקבית-עצמית]{משוואת נקודת האוכף כמשוואת פואסון עקבית-עצמית\timestamp{00:53:20}{3200}}
+
+כדי להתקדם מן הפעולה המדויקת~\eqref{eq:S_HS_exact} לחישוב מפורש בערוץ הצפיפות, מחפשים את \textbf{נקודת האוכף} $\phi_{\mathrm{SP}}$ המאפסת את הנגזרת הפונקציונלית הראשונה $\frac{\delta S_{\mathrm{HS}}}{\delta\phi_q} = 0$, ולאחר מכן מרחיבים בתנודות סביבה.
+
+נחשב בזהירות את הנגזרת של שני אברי $S_{\mathrm{HS}}[\phi]$ ביחס ל-$\phi_q$. באיבר הראשון $S_0[\phi] = \frac{e^2}{2L^3 T}\sum_{q'}\frac{\phi_{q'}\phi_{-q'}}{V_{\vec{q}'}}$, התרומה מגיעה הן מ-$q'=q$ והן מ-$q'=-q$ (שני הגורמים מתלכדים ומבטלים את הפקטור $\frac{1}{2}$):
+\begin{equation}
+  \frac{\delta S_0[\phi]}{\delta\phi_q}
+  = \frac{e^2}{L^3 T}\,\frac{\phi_{-q}}{V_{\vec{q}}}
+  = \frac{\varepsilon q^2}{4\pi T L^3}\,\phi_{-q}\,.
+  \label{eq:dS0_dphi}
+\end{equation}
+באיבר השני $-\operatorname{tr}\ln\hat{\mathcal{G}}^{-1}$, נשתמש בכלל הגזירה המטריצי $\delta(\operatorname{tr}\ln\hat{A}) = \operatorname{tr}(\hat{A}^{-1}\delta\hat{A})$:
+\begin{equation}
+  \frac{\delta}{\delta\phi_q}\!\left(-\operatorname{tr}\ln\hat{\mathcal{G}}^{-1}\right)
+  = -\operatorname{tr}\!\left(\hat{\mathcal{G}}\,\frac{\delta\hat{\mathcal{G}}^{-1}}{\delta\phi_q}\right)
+  = +\frac{ie}{L^3}\operatorname{tr}\!\left(\hat{\mathcal{G}}\,\hat{\delta}_q\right)\,,
+  \label{eq:dtrln_dphi}
+\end{equation}
+כאשר $\hat{\delta}_q$ היא מטריצת ההזזה המוגדרת לפי $\frac{\delta\hat{\Phi}_{pk}}{\delta\phi_q} = \frac{ie}{L^3}\delta_{k-p,\,q} \equiv \frac{ie}{L^3}(\hat{\delta}_q)_{pk}$. כתיבת העקבה במפורש נותנת:
+\begin{equation}
+  \operatorname{tr}\!\left(\hat{\mathcal{G}}\,\hat{\delta}_q\right)
+  = \sum_{k,p} \mathcal{G}_{kp}\,(\hat{\delta}_q)_{pk}
+  = \sum_{k,p} \mathcal{G}_{kp}\,\delta_{k-p,\,q}
+  = \sum_k \mathcal{G}_{k,\,k-q}
+  = \sum_k \mathcal{G}_{k+q,\,k}\,.
+  \label{eq:tr_G_delta}
+\end{equation}
+השוואת הנגזרת הכוללת לאפס מניבה את משוואת נקודת האוכף:
+\begin{equation}
+  \frac{\delta S_{\mathrm{HS}}}{\delta\phi_q}
+  = \frac{\varepsilon q^2}{4\pi T L^3}\,\phi_{-q} + \frac{ie}{L^3}\sum_k \mathcal{G}_{k+q,\,k}[\phi] = 0\,.
+  \label{eq:saddle_point_poisson}
+\end{equation}
+
+\begin{aibox}{זיהוי משוואת נקודת האוכף כמשוואת פואסון העקבית-עצמית}
+נכפול את משוואה~\eqref{eq:saddle_point_poisson} ב-$4\pi T L^3/\varepsilon$ ונגדיר את הפוטנציאל האלקטרוסטטי הפיזיקלי $\varphi_{-q} \equiv -i\phi_{-q}$ (זכרו כי השינוי המדומה ב-$\hat{\Phi}$ משמעו שנקודת האוכף הפיזיקלית יושבת על הציר המדומה $\phi_{\mathrm{SP}} = i\varphi_{\mathrm{SP}}$). מכיוון ש-$\frac{T}{L^3}\sum_k \mathcal{G}_{k+q,k}[\phi]$ הוא ערך התצפית של צפיפות האלקטרונים $\langle \rho_{-q}\rangle_{\varphi}$ בנוכחות הפוטנציאל $\varphi$, מתקבל:
+\[
+  q^2 \varphi_{-q} = \frac{4\pi e}{\varepsilon}\,\langle \rho_{-q}\rangle_{\varphi}
+  \quad\Longleftrightarrow\quad
+  -\nabla^2 \varphi(\vec{r}) = \frac{4\pi e}{\varepsilon}\,n_e[\varphi](\vec{r})\,.
+\]
+זוהי בדיוק \textbf{משוואת פואסון העקבית-עצמית} (משוואת הארטרי): הפוטנציאל $\varphi$ נקבע מתוך צפיפות המטען $n_e[\varphi]$, אך צפיפות זו עצמה מחושבת מתוך פרופגטור האלקטרונים המלא $\hat{\mathcal{G}}[\varphi]$ שכבר כולל את השפעת $\varphi$ --- כלומר המשוואה כוללת באופן אוטומטי את תגובת המיסוך העצמית של האלקטרונים.
+\end{aibox}
+
+במתכת הומוגנית וניטרלית חשמלית (כאשר מטען הרקע החיובי של היונים מאזן בדיוק את צפיפות האלקטרונים הממוצעת $n_e$, כך שהרכיב $q=0$ של הפוטנציאל מתבטל), פתרון נקודת האוכף האחיד הוא $\phi_{\mathrm{SP}} = 0$. כדי לחקור את התנודות סביב $\phi_{\mathrm{SP}} = 0$, נפרק את האיבר הלוגריתמי באמצעות $\hat{G}_0^{-1} - \hat{\Phi} = \hat{G}_0^{-1}(\idop - \hat{G}_0\hat{\Phi})$ וניעזר בפיתוח הטיילור $-\ln(\idop - \hat{X}) = \sum_{n=1}^\infty \frac{1}{n}\hat{X}^n$:
+\begin{align}
+  -\operatorname{tr}\ln\hat{\mathcal{G}}^{-1}
+  &= -\operatorname{tr}\ln\hat{G}_0^{-1} - \operatorname{tr}\ln\!\left(\idop - \hat{G}_0\hat{\Phi}\right) \nonumber \\
+  &= \underbrace{-\operatorname{tr}\ln\hat{G}_0^{-1}}_{S_F}
+   + \operatorname{tr}\!\left(\hat{G}_0\hat{\Phi}\right)
+   + \frac{1}{2}\operatorname{tr}\!\left(\hat{G}_0\hat{\Phi}\hat{G}_0\hat{\Phi}\right)
+   + \frac{1}{3}\operatorname{tr}\!\left(\hat{G}_0\hat{\Phi}\hat{G}_0\hat{\Phi}\hat{G}_0\hat{\Phi}\right) + \cdots\,.
+  \label{eq:trln_expansion}
+\end{align}
+האיבר האפסי $S_F \equiv -\operatorname{tr}\ln\hat{G}_0^{-1}$ הוא האנרגיה החופשית של גז הפרמיונים ללא אינטראקציות (כפי שחושב בשיטת מצוברה בהרצאות הקודמות). האיבר הלינארי הוא טריוויאלי:
+\begin{equation}
+  \operatorname{tr}\!\left(\hat{G}_0\hat{\Phi}\right)
+  = \sum_{k,p} [\hat{G}_0]_{kp}\hat{\Phi}_{pk}
+  = \sum_k G_0(k)\,\hat{\Phi}_{kk}
+  = \frac{ie}{L^3}\sum_k G_0(k)\,\phi_0
+  = \frac{ie}{T}\,n_e\,\phi_0\,,
+  \label{eq:first_order_term}
+\end{equation}
+והוא מתאר את האנרגיה הפוטנציאלית של צפיפות האלקטרונים האחידה $n_e$ בפוטנציאל קבוע $\phi_0$, המתבטלת מול מטען הרקע החיובי של היונים. לפיכך האיבר הלא-טריוויאלי הראשון בתנודות הוא האיבר הריבועי.
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{תנודות גאוסיות, קירוב \textenglish{RPA} ופלזמונים}
+
+\subsection[הרחבה לסדר שני ושקילות לתורת \textenglish{RPA}]{הרחבה לסדר שני ושקילות לתורת \textenglish{RPA}\timestamp{01:02:00}{3720}}
+
+נחשב כעת במפורש את התרומה הריבועית $\frac{1}{2}\operatorname{tr}(\hat{G}_0\hat{\Phi}\hat{G}_0\hat{\Phi})$ שבפיתוח~\eqref{eq:trln_expansion}. נרשום את מכפלת המטריצות לפי אינדקסים ונשתמש באלכסוניות של $\hat{G}_0$ ($[\hat{G}_0]_{ab} = G_0(a)\delta_{ab}$) ובמבנה הטפליץ של $\hat{\Phi}$ ($\hat{\Phi}_{ab} = \frac{ie}{L^3}\phi_{b-a}$):
+\begin{align}
+  \frac{1}{2}\operatorname{tr}\!\left(\hat{G}_0\hat{\Phi}\hat{G}_0\hat{\Phi}\right)
+  &= \frac{1}{2}\sum_{a,b,c,d,\sigma} [\hat{G}_0]_{ab}\,\hat{\Phi}_{bc}\,[\hat{G}_0]_{cd}\,\hat{\Phi}_{da} \nonumber \\
+  &= \frac{1}{2}\sum_{a,c,\sigma} G_0(a)\,\hat{\Phi}_{ac}\,G_0(c)\,\hat{\Phi}_{ca}
+   = \frac{1}{2}\left(\frac{ie}{L^3}\right)^2 \sum_{a,c,\sigma} G_0(a)\,G_0(c)\,\phi_{c-a}\,\phi_{a-c}\,.
+  \label{eq:second_order_trace}
+\end{align}
+נסמן $a = k$ ו-$c = k + q$, כך ש-$\phi_{c-a}\phi_{a-c} = \phi_q\phi_{-q} = |\phi_q|^2$ ו-$(ie)^2 = -e^2$:
+\begin{equation}
+  \frac{1}{2}\operatorname{tr}\!\left(\hat{G}_0\hat{\Phi}\hat{G}_0\hat{\Phi}\right)
+  = -\frac{e^2}{2L^6}\sum_q \left(\sum_{k,\sigma} G_0(k)\,G_0(k+q)\right)|\phi_q|^2
+  = +\frac{e^2}{2L^3 T}\sum_q \Pi(q)\,|\phi_q|^2\,,
+  \label{eq:second_order_bubble}
+\end{equation}
+כאשר זיהינו בדיוק את \textbf{בועת הקיטוב הפרמיונית} שהוגדרה וחושבה בהרצאה~\textenglish{5} (הכוללת את הסימן המינוס של לולאה פרמיונית סגורה וחיובית על ציר מצוברה):
+\begin{equation}
+  \Pi(q) \equiv -\frac{T}{L^3}\sum_{k,\sigma} G_0(k)\,G_0(k+q) > 0\,.
+  \label{eq:bubble_def}
+\end{equation}
+
+איחוד התרומה~\eqref{eq:second_order_bubble} עם האיבר החשוף $S_0[\phi]$ נותן את הפעולה הגאוסית לסדר שני בשדה העזר:
+
+\begin{defbox}{הפעולה הגאוסית והאינטראקציה הממוסכת בקירוב \textenglish{RPA}}
+קטימת הפיתוח~\eqref{eq:trln_expansion} בסדר הריבועי (הזנחת איברי $\phi^3, \phi^4, \dots$) מניבה פעולה גאוסית טהורה:
+\begin{equation}
+  S_{\mathrm{HS}}^{(2)}[\phi] = \frac{e^2}{2L^3 T}\sum_q \left[\frac{1}{V_{\vec{q}}} + \Pi(q)\right]|\phi_q|^2\,.
+  \label{eq:S_HS_quad}
+\end{equation}
+מכאן שהפרופגטור (הקורלטור הדו-נקודתי) של שדה העזר --- המתפרש כ\textbf{אינטראקציה האפקטיבית הממוסכת} בין האלקטרונים --- הוא בדיוק סכום הטור הגיאומטרי של \textenglish{RPA}:
+\begin{equation}
+  V_{\mathrm{RPA}}(q)
+  \equiv \frac{e^2}{L^3 T}\bigl\langle |\phi_q|^2 \bigr\rangle_{(2)}
+  = \frac{1}{V_{\vec{q}}^{-1} + \Pi(q)}
+  = \frac{V_{\vec{q}}}{1 + V_{\vec{q}}\,\Pi(q)}\,.
+  \label{eq:V_RPA}
+\end{equation}
+\end{defbox}
+
+תוצאה זו חושפת תובנה מבנית עמוקה: פיתוח הפונקציונל הבוזוני $\operatorname{tr}\ln\hat{\mathcal{G}}^{-1}$ \textbf{עד סדר שני בלבד} ב-$\phi$ שקול באופן מלא לסיכום הטור ההפרעתי האינסופי של כל דיאגרמות השרשרת של בועות קיטוב (איור~\ref{fig:rpa_series}). המשמעות הפיזיקלית של קירוב \textenglish{RPA} היא אפוא \textbf{קירוב גאוסי (הרמוני / סמי-קלאסי) של תנודות שדה העזר סביב נקודת האוכף}, בדיוק כשם שפיתוח אנרגיית גביש עד סדר הרמוני מפיק פונונים חופשיים.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % Left: dressed RPA propagator
+  \draw[dcoulomb] (0.0,0.0) -- (1.45,0.0);
+  \node[font=\footnotesize, anchor=north] at (0.72,-0.16) {$V_{\mathrm{RPA}}(q)$};
+  \node at (1.85,0.0) {$=$};
+
+  % Bare
+  \draw[coulomb] (2.25,0.0) -- (3.35,0.0);
+  \node at (3.75,0.0) {$-$};
+
+  % 1 bubble
+  \draw[coulomb] (4.15,0.0) -- (4.90,0.0);
+  \draw[fermion] (4.90,0.0) arc[start angle=180, end angle=0, radius=0.40];
+  \draw[fermion] (5.70,0.0) arc[start angle=0, end angle=-180, radius=0.40];
+  \node[vtx] at (4.90,0.0) {};
+  \node[vtx] at (5.70,0.0) {};
+  \draw[coulomb] (5.70,0.0) -- (6.45,0.0);
+  \node at (6.85,0.0) {$+$};
+
+  % 2 bubbles
+  \draw[coulomb] (7.25,0.0) -- (7.95,0.0);
+  \draw[fermion] (7.95,0.0) arc[start angle=180, end angle=0, radius=0.38];
+  \draw[fermion] (8.71,0.0) arc[start angle=0, end angle=-180, radius=0.38];
+  \node[vtx] at (7.95,0.0) {};
+  \node[vtx] at (8.71,0.0) {};
+  \draw[coulomb] (8.71,0.0) -- (9.41,0.0);
+  \draw[fermion] (9.41,0.0) arc[start angle=180, end angle=0, radius=0.38];
+  \draw[fermion] (10.17,0.0) arc[start angle=0, end angle=-180, radius=0.38];
+  \node[vtx] at (9.41,0.0) {};
+  \node[vtx] at (10.17,0.0) {};
+  \draw[coulomb] (10.17,0.0) -- (10.87,0.0);
+  \node at (11.35,0.0) {$-\;\cdots$};
+\end{tikzpicture}
+\end{english}
+\caption{השקילות בין הקורלטור הגאוסי של שדה האברד--סטרטונוביץ' $V_{\mathrm{RPA}}(q) = \frac{V_{\vec{q}}}{1 + V_{\vec{q}}\Pi(q)}$ לבין סיכום הטור הגיאומטרי האינסופי של בועות קיטוב (לכל לולאה פרמיונית סגורה פקטור $-1$ לצד $\Pi(q)>0$).}
+\label{fig:rpa_series}
+\end{figure}
+
+\paragraph{השוואה לערוץ הספין ואי-יציבות סטונר:}
+אם חוזרים על אותו פיתוח גאוסי בערוץ המגנטי (שבו אינטראקציית השחלוף $U>0$ היא מושכת ולכן הצימוד לשדה המגנטיזציה $\vec{M}$ הוא \textbf{ממשי} ללא $i$), הריבוע של הצימוד נותן $+1$ במקום $(ie)^2 = -e^2$, ולכן סימן בועת הקיטוב במכנה מתהפך:
+\begin{equation}
+  V_{\mathrm{RPA}}^{(\mathrm{spin})}(q) = \frac{U}{1 - U\,\Pi(q)}\,,
+  \qquad
+  S_{\mathrm{eff}}(\vec{M}) \simeq \frac{1}{2}\bigl(U^{-1} - N(0)\bigr)|\vec{M}|^2 + \frac{b}{4}|\vec{M}|^4\,.
+  \label{eq:stoner_instability}
+\end{equation}
+בעוד שבערוץ המטען המכנה $1 + V_{\vec{q}}\Pi(q) > 1$ תמיד חיובי ומחליש את הדחייה (\textbf{מיסוך}), בערוץ הספין המסה הריבועית $U^{-1} - N(0)$ מתאפסת כאשר $U N(0) = 1$ ונעשית שלילית עבור $U N(0) > 1$. בנקודה זו הפוטנציאל האפקטיבי $S_{\mathrm{eff}}(M)$ עובר מבור בודד ב-$M=0$ (פאזה פאראמגנטית) לבור כפול עם מינימום $\pm M_{\mathrm{SP}} \neq 0$ --- זוהי \textbf{אי-יציבות סטונר (\textenglish{Stoner instability})} למעבר לפאזה פרומגנטית (איור~\ref{fig:stoner_potential}).
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.96\textwidth]{figures/fig_stoner_potential.pdf}
+\end{english}
+\caption{השוואת תוצאות הקירוב הגאוסי בערוץ המטען ובערוץ הספין. סעיף~\textenglish{(a)}: הפוטנציאל האפקטיבי של שדה המגנטיזציה $S_{\mathrm{eff}}(M) = \frac{1}{2}(U^{-1}-N(0))M^2 + \frac{b}{4}M^4$ במעבר דרך סף סטונר $U N(0)=1$ מפאזה פאראמגנטית לבור כפול פרומגנטי. סעיף~\textenglish{(b)}: מקדם התגובה הסטטי ב-\textenglish{RPA} --- מיסוך מונוטוני בערוץ המטען $(1+g)^{-1}$ לעומת התבדרות בערוץ הספין $(1-g)^{-1}$ עם התקרבות ל-$g=U N(0)\to 1$.}
+\label{fig:stoner_potential}
+\end{figure}
+
+\subsection[משטרי התקפות של קירוב \textenglish{RPA}]{משטרי התקפות של קירוב \textenglish{RPA}\timestamp{01:18:20}{4700}}
+
+מכיוון שקירוב \textenglish{RPA} מזניח את האיברים הלא-גאוסיים ($\phi^3, \phi^4, \dots$) בפעולת האברד--סטרטונוביץ', הוא תקף ומבוקר כל עוד תנודות השדה $\phi$ סביב נקודת האוכף חלשות. קיימים ארבעה משטרים פיזיקליים מרכזיים שבהם תנאי זה מתקיים:
+
+\begin{enumerate}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{גבול \textenglish{large-$N$}:} כאשר קיימים $N \gg 1$ זנים (\textenglish{flavors}) של פרמיונים המצומדים לאותו שדה בוזוני (תוך סקיילינג קבוע של $N V_{\vec{q}}$), כל בועת קיטוב מוגברת בפקטור $N$, ואילו איברי התנודות מסדר גבוה ותיקוני הצומת מדוכאים בחזקות של $1/N$. בגבול $N\to\infty$ קירוב \textenglish{RPA} נעשה \textbf{מדויק}.
+  \item \textbf{גבול הצימוד החלש ($r_s \ll 1$):} כאשר הפרמטר חסר-הממדים המקביל לקבוע המבנה הדק על משטח פרמי (היחס בין אנרגיית קולון לאנרגיה הקינטית) קטן מאוד:
+  \begin{equation}
+    r_s \sim \frac{e^2}{4\pi\varepsilon\hbar v_F} \ll 1\,.
+    \label{eq:weak_coupling_rs}
+  \end{equation}
+  (נציין כי בגז אלקטרונים, $v_F \propto n^{1/3}$, כך שגבול הצימוד החלש $r_s \ll 1$ הוא דווקא גבול \textbf{הצפיפות הגבוהה}.)
+  \item \textbf{פרמיונים בעלי פער אנרגטי (\textenglish{gapped fermions}):} כאשר לספקטרום הפרמיוני יש פער אנרגטי סופי (מבודד או מוליך למחצה), השפעות המשוב (\textenglish{feedback}) באיברי סדר גבוה אינן יכולות להתבדר או לפתח סינגולריות אינפרה-אדומה (\textenglish{IR}), ולכן הקירוב מבוקר היטב.
+  \item \textbf{תנאי מיגדל (\textenglish{Migdal's theorem}) לבוזונים איטיים:} כאשר הבוזון המתווך איטי ביחס לאלקטרונים (כגון פונונים אקוסטיים, שבהם $\omega_D \ll E_F$), תיקון הצומת מדוכא משמעותית ביחס לצומת החשוף (איור~\ref{fig:migdal_vertex}), ולכן מותר להזניח צמתי חצייה ולהסתפק בהלבשת בועות. תנאי זה נשבר בחומרים בעלי צפיפות אלקטרונים נמוכה מאוד (כגון $\mathrm{SrTiO}_3$ מאולח, שבו $E_F \sim 1\,\mathrm{meV} \ll \omega_D \sim 100\,\mathrm{meV}$).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % Numerator: 1-loop vertex correction
+  \draw[coulomb] (0.0,1.05) -- (0.85,1.05);
+  \draw[fermion] (0.85,1.05) -- (1.75,1.65);
+  \draw[fermion] (1.75,0.45) -- (0.85,1.05);
+  \draw[coulomb] (1.42,1.43) -- (1.42,0.67);
+  \node[vtx] at (0.85,1.05) {};
+  \node[vtx] at (1.42,1.43) {};
+  \node[vtx] at (1.42,0.67) {};
+
+  % Fraction bar
+  \draw[thick, slate] (-0.1,0.12) -- (1.95,0.12);
+
+  % Denominator: bare vertex
+  \draw[coulomb] (0.15,-0.75) -- (0.95,-0.75);
+  \draw[fermion] (0.95,-0.75) -- (1.75,-0.25);
+  \draw[fermion] (1.75,-1.25) -- (0.95,-0.75);
+  \node[vtx] at (0.95,-0.75) {};
+
+  % << 1 label
+  \node[font=\large, anchor=west] at (2.15,0.12) {$\ll\; 1 \qquad (\omega_D \ll E_F)$};
+\end{tikzpicture}
+\end{english}
+\caption{תנאי מיגדל לתקפות קירוב \textenglish{RPA} ללא תיקוני צומת: היחס בין דיאגרמת תיקון הצומת בלולאה אחת לבין הצומת החשוף קטן מאוד כאשר הבוזון המתווך איטי ביחס לאנרגיית פרמי.}
+\label{fig:migdal_vertex}
+\end{figure}
+
+\subsection[מיסוך תומאס--פרמי, תדירות הפלזמה ומנגנון אנדרסון--היגס]{מיסוך תומאס--פרמי, תדירות הפלזמה ומנגנון אנדרסון--היגס\timestamp{01:20:25}{4825}}
+
+נבחן כעת את ההשלכות הפיזיקליות של אינטראקציית \textenglish{RPA}~\eqref{eq:V_RPA} עבור אינטראקציית קולון התלת-ממדית $V_{\vec{q}} = \frac{4\pi e^2}{\varepsilon q^2}$. נזכור מהרצאה~\textenglish{5} את הביטוי המדויק של בועת הקיטוב (פונקציית לינדהרד) בתלת-ממד בגבול $T\to 0$ ו-$q \ll k_F$:
+\begin{equation}
+  \Pi(i\Omega_m,\vec{q})
+  = N(0)\!\left[1 - \frac{i\Omega_m}{2v_F q}\ln\!\left(\frac{i\Omega_m + v_F q}{i\Omega_m - v_F q}\right)\right]
+  = N(0)\!\left[1 - \frac{|\Omega_m|}{v_F q}\arctan\!\left(\frac{v_F q}{|\Omega_m|}\right)\right]\,.
+  \label{eq:lindhard_3d}
+\end{equation}
+לפונקציה זו שני משטרים אסימפטוטיים מנוגדים לחלוטין (הנובעים מאי-חילופיות הגבולות $\Omega_m \to 0$ ו-$q \to 0$):
+\begin{equation}
+  \Pi(i\Omega_m,\vec{q}) \simeq
+  \begin{cases}
+    N(0)\!\left(1 - \dfrac{\pi}{2}\dfrac{|\Omega_m|}{v_F q}\right)\,, & v_F q \gg |\Omega_m| \quad\text{\beginR (גבול סטטי / ריסון לנדאו)\endR}\,, \\[10pt]
+    N(0)\,\dfrac{v_F^2 q^2}{3\Omega_m^2}\,, & v_F q \ll |\Omega_m| \quad\text{\beginR (גבול דינמי / אורך גל ארוך)\endR}\,.
+  \end{cases}
+  \label{eq:lindhard_limits}
+\end{equation}
+הצבת שני גבולות אלו בנוסחת \textenglish{RPA}~\eqref{eq:V_RPA} מפיקה מיידית, ללא הנחות פנומנולוגיות נוספות, שתי תופעות יסודיות בפיזיקה של מתכות:
+
+\paragraph{1. הגבול הסטטי ($v_F q \gg |\Omega_m|$) --- מיסוך תומאס--פרמי:}
+כאשר $\Pi(0,\vec{q}) \simeq N(0)$, הגדרת וקטור גל המיסוך $q_{\mathrm{TF}}^2 \equiv \frac{4\pi e^2}{\varepsilon}N(0)$ נותנת:
+\begin{equation}
+  V_{\mathrm{RPA}}(0,\vec{q})
+  = \frac{4\pi e^2}{\varepsilon\bigl(q^2 + q_{\mathrm{TF}}^2\bigr)}
+  \quad\xrightarrow{\;\text{\beginR התמרת פורייה למרחב הממשי\endR}\;}\quad
+  V_{\mathrm{RPA}}(r) = \frac{e^2}{\varepsilon r}\,e^{-q_{\mathrm{TF}} r}\,.
+  \label{eq:thomas_fermi}
+\end{equation}
+ענן האלקטרונים הנייד נדחה מסביב לכל מטען בוחן ומותיר מאחוריו עודף מטען יונים חיובי הממסך את השדה ארוך-הטווח. כך אינטראקציית קולון ($1/r$) הופכת במתכת לאינטראקציית יוקאווה קצרת-טווח הדועכת אקספוננציאלית באורך המיסוך $r_{\mathrm{TF}} = q_{\mathrm{TF}}^{-1}$ (איור~\ref{fig:coulomb_rpa_regimes}, סעיף~\textenglish{(a)}). תוצאה זו סוגרת את המעגל שנפתח בתחילת ההרצאה ומבהירה מדוע אלקטרונים במתכת מקיימים אפקטיבית אינטראקציה מקומית המקיימת את טיעון יציבות נוזל פרמי.
+
+\paragraph{2. הגבול הדינמי ($v_F q \ll |\Omega_m|$) --- תדירות הפלזמה והפלזמון:}
+כאשר $\Pi(i\Omega_m,\vec{q}) \simeq N(0)\frac{v_F^2 q^2}{3\Omega_m^2}$, הפקטור $q^2$ של בועת הקיטוב \textbf{מצטמצם בדיוק} עם ה-$1/q^2$ הסינגולרי של פוטנציאל קולון! מתקבל:
+\begin{equation}
+  V_{\mathrm{RPA}}(i\Omega_m,\vec{q})
+  = \frac{4\pi e^2}{\varepsilon\!\left(q^2 + \frac{4\pi e^2 N(0) v_F^2}{3\varepsilon\,\Omega_m^2}\,q^2\right)}
+  = \frac{4\pi e^2}{\varepsilon q^2}\,\frac{\Omega_m^2}{\Omega_m^2 + \omega_p^2}
+  = \frac{4\pi e^2}{\varepsilon q^2}\!\left(1 - \frac{\omega_p^2}{\omega_p^2 + \Omega_m^2}\right)\,,
+  \label{eq:plasmon_matsubara}
+\end{equation}
+כאשר \textbf{תדירות הפלזמה} מוגדרת על ידי:
+\begin{equation}
+  \omega_p^2 \equiv \frac{4\pi e^2 N(0) v_F^2}{3\varepsilon} = \frac{4\pi n e^2}{\varepsilon m}\,.
+  \label{eq:plasma_freq}
+\end{equation}
+השוויון השני נובע ישירות מקשרי גז פרמי תלת-ממדי (עם ניוון ספין $2$): $N(0) = \frac{m k_F}{\pi^2}$, $v_F = \frac{k_F}{m}$ ו-$n = \frac{k_F^3}{3\pi^2}$, כך ש-$\frac{N(0)v_F^2}{3} = \frac{k_F^3}{3\pi^2 m} = \frac{n}{m}$.
+
+נבצע כעת המשכה אנליטית לציר התדירויות הממשי $i\Omega_m \to \omega + i0^+$ (ולכן $\Omega_m^2 = -(i\Omega_m)^2 \to -(\omega + i0^+)^2$):
+\begin{equation}
+  V_{\mathrm{RPA}}^R(\omega,\vec{q})
+  = \frac{4\pi e^2}{\varepsilon q^2}\!\left(1 - \frac{\omega_p^2}{\omega_p^2 - (\omega + i0^+)^2}\right)
+  = \frac{4\pi e^2}{\varepsilon q^2}\,\frac{\omega^2}{(\omega + i0^+)^2 - \omega_p^2}\,.
+  \label{eq:plasmon_retarded}
+\end{equation}
+הפרופגטור של שדה העזר $\phi$ מפתח \textbf{קוטב חד} בתדירות ממשית סופית $\omega = \pm\omega_p$ גם בגבול $q \to 0$! זהו \textbf{הפלזמון} --- מוד תנודה קולקטיבי אורכי של צפיפות האלקטרונים. שמירה על התיקון הבא בפיתוח לינדהרד ($O((v_F q/\omega)^4)$) מניבה את יחס הנפיצה התלת-ממדי $\omega_{\mathrm{pl}}(q) \simeq \sqrt{\omega_p^2 + \frac{3}{5}v_F^2 q^2}$, הנשאר מעל רצף עירורי חלקיק--חור ($\omega > v_F q$) ולכן אינו סובל מריסון לנדאו באורכי גל ארוכים (איור~\ref{fig:coulomb_rpa_regimes}, סעיף~\textenglish{(b)}). יתרה מכך, מתחת ל-$\omega_p$ האיבר הפלזמוני תורם חלק מושך אפקטיבי (בדומה לפונונים מתחת ל-$\omega_D$), בעוד שמעל $\omega_p$ נותרת הדחייה הקולונית החשופה.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.98\textwidth]{figures/fig_coulomb_rpa_regimes.pdf}
+\end{english}
+\caption{שני המשטרים של אינטראקציית קולון בקירוב \textenglish{RPA} בתלת-ממד. סעיף~\textenglish{(a)}: דעיכה אקספוננציאלית של הפוטנציאל הממוסך (תומאס--פרמי) במרחב הממשי ביחס לפוטנציאל קולון החשוף בגבול הסטטי ($v_F q \gg \omega$). סעיף~\textenglish{(b)}: הפתרון הנומרי המדויק של משוואת הפלזמון $1+V_{\vec{q}}\operatorname{Re}\Pi^R(\omega,\vec{q})=0$ במישור $(\omega,q)$ מעל רצף עירורי חלקיק--חור המוצלל (אזור ריסון לנדאו), לצד הקירוב האנליטי $\sqrt{\omega_p^2 + \frac{3}{5}v_F^2 q^2}$ והפער הסופי $\omega_p$ ב-$q=0$.}
+\label{fig:coulomb_rpa_regimes}
+\end{figure}
+
+\begin{aibox}{אימות פיתוח לינדהרד ומקדם $\frac{3}{5}$ בנפיצת הפלזמון}
+בגבול הדינמי $s \equiv \frac{\omega}{v_F q} \gg 1$ (מחוץ לרצף חלקיק--חור, כך ש-$\operatorname{Im}\Pi^R = 0$), נפתח את הפונקציה~\eqref{eq:lindhard_3d} על הציר הממשי באמצעות $\ln\frac{s+1}{s-1} = 2\bigl(\frac{1}{s} + \frac{1}{3s^3} + \frac{1}{5s^5} + \cdots\bigr)$:
+\[
+  \operatorname{Re}\Pi^R(\omega,\vec{q})
+  = N(0)\!\left[1 - \frac{s}{2}\cdot 2\!\left(\frac{1}{s} + \frac{1}{3s^3} + \frac{1}{5s^5} + \cdots\right)\right]
+  = -N(0)\!\left(\frac{v_F^2 q^2}{3\omega^2} + \frac{v_F^4 q^4}{5\omega^4} + \cdots\right)\,.
+\]
+הצבת פיתוח זה בתנאי הקוטב $1 + V_{\vec{q}}\operatorname{Re}\Pi^R(\omega,\vec{q}) = 0$ (כאשר $V_{\vec{q}}N(0) = \frac{3\omega_p^2}{v_F^2 q^2}$) נותנת:
+\[
+  1 - \frac{\omega_p^2}{\omega^2}\!\left(1 + \frac{3}{5}\frac{v_F^2 q^2}{\omega^2}\right) \simeq 0
+  \quad\Longrightarrow\quad
+  \omega^2 \simeq \omega_p^2 + \frac{3}{5}v_F^2 q^2\,.
+\]
+\end{aibox}
+
+\paragraph{התמונה הפיזיקלית: מודל הקבל וייחודיות האינטראקציה ארוכת-הטווח:}
+מדוע הפלזמון שומר על תדירות סופית $\omega_p > 0$ גם בגבול $q = 2\pi/L \to 0$ (הגבול התרמודינמי $L\to\infty$)? אם מזיזים את ענן האלקטרונים כולו במרחק $u$ ביחס לרקע היונים החיובי, מצטברים על שני קצוות הדגם מטענים משטחיים מנוגדים $+\sigma$ ו-$-\sigma$ (איור~\ref{fig:plasmon_capacitor}). המערכת מתנהגת כ\textbf{קבל לוחות מקבילים}: השדה החשמלי האחיד $E = 4\pi\sigma/\varepsilon$ הפועל על כל אלקטרון \textbf{אינו תלוי בגודל הדגם $L$}, ולכן יוצר כוח מחזיר קבוע ותנודה הרמונית בתדירות $\omega_p$ שאינה מתאפסת כש-$L\to\infty$. בגלים בעלי $q$ סופי מתקבל גל צפיפות אורכי של אזורים דחוסים ($-$) ודלילים ($+$) הפועלים כשרשרת קבלים. תכונה זו (פער אנרגטי ב-$q=0$) ייחודית לאינטראקציה \textbf{ארוכת-הטווח} $V_{\vec{q}} \propto 1/q^2$: אילו הייתה האינטראקציה קצרת-טווח ($V_{\vec{q}} \to \mathrm{const}$), המוד הקולקטיבי היה חסר פער (קול אפס, $\omega \propto q$).
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.90]
+  % Left panel: Displaced slab (q -> 0 capacitor picture)
+  % Ionic background (fixed)
+  \fill[burgundy!10] (0.0,0.0) rectangle (3.4,1.9);
+  \draw[thick, burgundy] (0.0,0.0) rectangle (3.4,1.9);
+  % Electron cloud (displaced right by 0.45)
+  \fill[navy!14] (0.45,0.0) rectangle (3.85,1.9);
+  \draw[thick, navy, dashed] (0.45,0.0) rectangle (3.85,1.9);
+
+  % Surface charges
+  \foreach \y in {0.35, 0.95, 1.55} {
+    \node[font=\footnotesize\bfseries, text=burgundy] at (0.22,\y) {$+$};
+    \node[font=\footnotesize\bfseries, text=navy] at (3.63,\y) {$-$};
+  }
+  \node[font=\footnotesize, text=burgundy, anchor=south] at (0.22,1.96) {$+\sigma$};
+  \node[font=\footnotesize, text=navy, anchor=south] at (3.63,1.96) {$-\sigma$};
+
+  % Restoring electric field arrows
+  \draw[-{Stealth[length=5pt,width=4pt]}, thick, ochre] (1.15,0.95) -- (2.75,0.95);
+  \node[font=\footnotesize, text=ochre, anchor=south] at (1.95,1.02) {$\vec{E}_{\mathrm{restoring}}$};
+
+  % L dimension
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, slate] (0.0,-0.32) -- (3.4,-0.32);
+  \node[font=\footnotesize, text=slate, anchor=north] at (1.7,-0.36) {$L \;\;(q \sim 2\pi/L \to 0)$};
+  \node[font=\footnotesize\bfseries, anchor=south] at (1.92,2.42) {(a) Uniform displacement ($q\to 0$)};
+
+  % Right panel: Longitudinal density wave at finite q
+  \draw[thick, slate] (6.1,0.95) -- (11.7,0.95);
+  \draw[thick, navy, smooth, samples=80, domain=6.2:11.6]
+    plot (\x, {0.95 + 0.65*sin(deg(2*pi*(\x-6.2)/2.7))});
+  \node[font=\footnotesize, text=navy, anchor=south] at (6.87,1.64) {$-\delta\rho$};
+  \node[font=\footnotesize, text=burgundy, anchor=north] at (8.22,0.26) {$+\delta\rho$};
+  \node[font=\footnotesize, text=navy, anchor=south] at (9.57,1.64) {$-\delta\rho$};
+  \node[font=\footnotesize, text=burgundy, anchor=north] at (10.92,0.26) {$+\delta\rho$};
+
+  % Electric field between crests and troughs
+  \draw[-{Stealth[length=4.5pt,width=3.5pt]}, thick, ochre] (8.05,0.95) -- (7.05,0.95);
+  \draw[-{Stealth[length=4.5pt,width=3.5pt]}, thick, ochre] (8.40,0.95) -- (9.40,0.95);
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, slate] (6.87,-0.32) -- (9.57,-0.32);
+  \node[font=\footnotesize, text=slate, anchor=north] at (8.22,-0.36) {$\lambda = 2\pi/q$};
+  \node[font=\footnotesize\bfseries, anchor=south] at (8.9,2.42) {(b) Longitudinal density wave (finite $q$)};
+\end{tikzpicture}
+\end{english}
+\caption{התמונה הפיזיקלית של הפלזמון בתלת-ממד. סעיף~\textenglish{(a)}: הזזת ענן האלקטרונים ביחס לרקע היונים יוצרת קבל עם מטענים משטחיים $\pm\sigma$ וכוח מחזיר שאינו תלוי באורך $L$, המבטיח פער תדירות סופי $\omega_p > 0$ גם ב-$q\to 0$. סעיף~\textenglish{(b)}: באורך גל סופי מתקבל גל צפיפות אורכי שבו שדות חשמליים פנימיים פועלים כשרשרת קבלים.}
+\label{fig:plasmon_capacitor}
+\end{figure}
+
+\paragraph{הקשר למנגנון אנדרסון--היגס ולאפקט מייסנר:}
+שדה הפוטנציאל $\phi$ אינו אלא הגבול הסטטי של רכיב הזמן של שדה הכיול האלקטרומגנטי (הפוטון). בריק, סימטריית הכיול (זהות וורד) מבטיחה שהפוטון נותר חסר מסה. הפיכת הפוטנציאל $\phi$ למוד מסיבי בעל פער אנרגטי $\omega_p$ (ומסה מרחבית $q_{\mathrm{TF}}$ בגבול הסטטי) מהווה ביטוי חלקי של \textbf{מנגנון אנדרסון--היגס}: בתוך מתכת, "עיבוי" של צפיפות מטען חשמלי מקנה לפוטון מסה, ולכן גלים אלקטרומגנטיים בתדירויות $\omega < \omega_p$ אינם יכולים לחדור למתכת ומוחזרים ממנה (זו הסיבה שמתכות מבריקות).
+
+עם זאת, קיים הבדל עדין ועקרוני בין מתכת נורמלית לעל-מוליך (טבלה~\ref{tab:anderson_higgs}): במתכת נורמלית המטען החשמלי קיים במצב \textbf{לא-קוהרנטי} (ללא שבירת סימטריית כיול גלובלית של פאזה), ולכן המתכת דוחה שדות חשמליים סטטיים (מיסוך תומאס--פרמי) וקרינה אלקטרומגנטית בכל תדירות סופית $\omega < \omega_p$, אך \textbf{שדה מגנטי סטטי} עדיין חודר לתוכה. רק כאשר זוגות קופר עוברים עיבוי קוהרנטי בעל-מוליך, כל רכיבי שדה הכיול רוכשים מסה ומתקבל \textbf{אפקט מייסנר} המלא הדוחה גם שדה מגנטי סטטי.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{על-מוליך (עיבוי זוגות קופר)} & \textbf{מתכת נורמלית (פלזמונים)} & \textbf{תגובה לשדה אלקטרומגנטי} \\
+\midrule
+ממוסך (תומאס--פרמי, אורך $q_{\mathrm{TF}}^{-1}$) & ממוסך (תומאס--פרמי, אורך $q_{\mathrm{TF}}^{-1}$) & שדה חשמלי סטטי ($\omega=0$) \\
+נדחה מתחת לתדירות הפלזמה ($\omega < \omega_p$) & נדחה מתחת לתדירות הפלזמה ($\omega < \omega_p$) & גל אלקטרומגנטי ($\omega > 0$) \\
+נדחה במלואו (\textbf{אפקט מייסנר}, אורך לונדון) & \textbf{חודר} (עיבוי מטען בלתי-קוהרנטי) & שדה מגנטי סטטי ($\omega=0$) \\
+מנגנון אנדרסון--היגס מלא (קוהרנטי) & פער אורכי/פלזמוני חלקי בלבד & סיווג מנגנון הכיול \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין מיסוך שדות אלקטרומגנטיים במתכת נורמלית (באמצעות פלזמונים ותומאס--פרמי) לבין על-מוליך (מנגנון אנדרסון--היגס המלא ואפקט מייסנר).}
+\label{tab:anderson_higgs}
+\end{table}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{מבוא לתורת התגובה הלינארית ותמונת האינטראקציה}
+
+\subsection[הגדרת בעיית התגובה הלינארית ודוגמאות ניסיוניות]{הגדרת בעיית התגובה הלינארית ודוגמאות ניסיוניות\timestamp{01:49:05}{6545}}
+
+עד כה פותחו כלי האינטגרל הפונקציונלי ותורת ההפרעות הדיאגרמטית לחישוב פונקציות קורלציה בזמן מדומה (מרחב מצוברה). כדי לגשר באופן קפדני בין גדלים אלו לבין גדלים מדידים בניסוי בזמן ממשי, נפנה ל\textbf{תורת התגובה הלינארית} (\textenglish{Linear Response Theory}) בפורמליזם ההמילטוניאני.
+
+נתבונן במערכת קוונטית המתוארת על ידי ההמילטוניאן הכולל:
+\begin{equation}
+  \hat{H}(t) = \hat{H}_0 + \hat{V}(t)\,,
+  \label{eq:lr_hamiltonian}
+\end{equation}
+כאשר $\hat{H}_0$ הוא החלק \textbf{הבלתי-תלוי בזמן} של המערכת (חשוב להדגיש ש-$\hat{H}_0$ יכול לכלול אינטראקציות פנימיות מורכבות, ולא חייב להיות חופשי; כדוגמה פשוטה ניתן לחשוב על השרשרת ההרמונית החד-ממדית מהרצאה~\textenglish{1}: $\hat{H}_0 = \int_0^L dx\bigl[\frac{\hat{\Pi}^2}{2M} + \frac{k a^2}{2}(\partial_x\hat{\phi})^2\bigr]$). האיבר השני $\hat{V}(t)$ הוא \textbf{האילוץ החיצוני} (\textenglish{drive / probe}) השובר את סימטריית ההזזה בזמן (מעבר לשבירת היפוך זמן בלבד) ומצמד שדה קלאסי ידוע $f(x,t)$ לאופרטור שדה קוונטי $\hat{\phi}(x)$ של המערכת:
+\begin{equation}
+  \hat{V}(t) = -\int_0^L dx\, f(x,t)\,\hat{\phi}(x)\,.
+  \label{eq:lr_drive}
+\end{equation}
+
+מטרתנו היא לחשב את השינוי בערך התצפית הקוונטי (או התרמי סביב שיווי משקל) של האופרטור $\hat{\phi}(x)$ בתגובה לאילוץ החלש $f(x,t)$:
+\begin{equation}
+  \delta\phi(x,t) \equiv \langle \hat{\phi}(x,t) \rangle - \langle \hat{\phi}(x,t) \rangle_0\,,
+  \label{eq:lr_delta_phi}
+\end{equation}
+כאשר $\langle \hat{\phi}(x,t)\rangle_0$ הוא ערך התצפית בהיעדר האילוץ (המתאפס במרבית התורות הסימטריות). חשוב להבחין בבירור בין שלושת סוגי האובייקטים המופיעים כאן: $\hat{\phi}(x)$ הוא אופרטור קוונטי, $f(x,t)$ הוא שדה אילוץ קלאסי חיצוני, ו-$\delta\phi(x,t)$ הוא מספר קלאסי (ערך תצפית). ברמה הלינארית ב-$f$, ובהנחת אינווריאנטיות להזזה במרחב ובזמן של המערכת הבלתי-מופרעת $\hat{H}_0$, ניתן לכתוב את התגובה כקונבולוציה:
+
+\begin{defbox}{הגדרת פונקציית התגובה הלינארית $\chi$}
+הקשר הלינארי בין האילוץ החיצוני $f(x',t')$ לשינוי בערך התצפית $\delta\phi(x,t)$ מגדיר את \textbf{פונקציית התגובה הלינארית} (או הסוספטיביליות) $\chi(t-t'; x-x')$:
+\begin{equation}
+  \delta\phi(x,t) = \int_{-\infty}^{\infty} dt' \int_0^L dx'\, \chi(t - t';\, x - x')\, f(x', t')\,.
+  \label{eq:lr_def}
+\end{equation}
+\end{defbox}
+
+תבנית זו מאחדת כמעט את כל הניסויים הספקטרוסקופיים והטרנספורט בפיזיקה של חומר מעובה (טבלה~\ref{tab:lr_probes}): כל מדידה ניסיונית מפעילה שדה חיצוני חלש ומודדת את התגובה של אופרטור מצומד, כך שחישוב תאורטי של $\chi$ מאפשר ניבוי כמותי ישיר לפאזות חומר שונות.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{4.6cm} >{\raggedleft\arraybackslash}p{3.9cm} >{\raggedleft\arraybackslash}p{3.9cm} >{\raggedleft\arraybackslash}p{2.9cm}}
+\toprule
+\textbf{פונקציית התגובה הנמדדת} & \textbf{אופרטור התגובה $\hat{\phi}$} & \textbf{שדה האילוץ $f$} & \textbf{ניסוי / גלאי} \\
+\midrule
+מוליכות אופטית / תגובת זרם--זרם & זרם אלקטרונים $\hat{\mathbf{J}}$ & פוטנציאל וקטורי $\mathbf{A}(x,t)$ & קרינה אלקטרומגנטית \\
+מוליכות חשמלית $\sigma(\omega)$ & צפיפות זרם $\hat{\mathbf{J}}$ & שדה חשמלי $\mathbf{E}(t)$ / מתח & מדידת הולכה \\
+רגישות צפיפות (מקדם מבנה דינמי) & צפיפות מטען $\hat{\rho}$ & פוטנציאל אלקטרוסטטי / קרני \textenglish{X} & פיזור קרני \textenglish{X} \\
+סוספטיביליות מגנטית $\chi_m(\omega,\vec{q})$ & מגנטיזציה $\hat{\mathbf{M}}$ & שדה מגנטי $\mathbf{B}(x,t)$ & מגנטומטריה / רמאן \\
+\bottomrule
+\end{tabular}
+\caption{דוגמאות ניסיוניות מרכזיות הממופות לתבנית התגובה הלינארית~\eqref{eq:lr_def}.}
+\label{tab:lr_probes}
+\end{table}
+
+\subsection[תמונת שרדינגר, תמונת הייזנברג ותמונת האינטראקציה]{תמונת שרדינגר, תמונת הייזנברג ותמונת האינטראקציה\timestamp{01:58:15}{7095}}
+
+כדי לפתח ביטוי הפרעתי מבוקר עבור $\delta\phi(x,t)$ בסדר ראשון ב-$\hat{V}(t)$, נסקור תחילה את שתי התמונות המוכרות של ההתפתחות בזמן (ביחידות $\hbar = 1$):
+
+\begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{תמונת שרדינגר:} האופרטורים קבועים בזמן והמצבים מתפתחים לפי
+  \begin{equation}
+    O(t) = \langle \psi(t) | \hat{O} | \psi(t) \rangle\,,
+    \qquad
+    |\psi(t)\rangle = \hat{U}_S(t,0)|\psi(0)\rangle\,,
+    \label{eq:schrodinger_pic}
+  \end{equation}
+  כאשר עבור המילטוניאן בלתי-תלוי בזמן $\hat{U}_S(t,0) = e^{-i\hat{H}t}$, ואילו עבור $\hat{H}(t)$ תלוי-זמן $\hat{U}_S(t,0)$ הוא אופרטור ההתפתחות הזמנית האוניטרי הכללי המקיים $i\partial_t\hat{U}_S(t,0) = \hat{H}(t)\hat{U}_S(t,0)$ ו-$\hat{U}_S(0,0)=\idop$.
+  \item \textbf{תמונת הייזנברג:} המצבים קבועים בזמן ($|\psi\rangle = |\psi(0)\rangle$) והאופרטורים מתפתחים לפי
+  \begin{equation}
+    O(t) = \langle \psi | \hat{O}_H(t) | \psi \rangle\,,
+    \qquad
+    \hat{O}_H(t) = \hat{U}_S^\dagger(t,0)\,\hat{O}(0)\,\hat{U}_S(t,0)\,.
+    \label{eq:heisenberg_pic}
+  \end{equation}
+\end{itemize}
+
+לצורך תורת הפרעות תלוית-זמן ב-$\hat{V}(t)$, שתי תמונות אלו אינן נוחות במלואן משום שהן מערבות יחדיו את $\hat{H}_0$ ואת $\hat{V}(t)$ באותו אופרטור התפתחות. לכן מגדירים תמונת ביניים היברידית --- \textbf{תמונת האינטראקציה} (\mbox{\textenglish{Interaction Picture}}) --- שבה \textbf{האופרטורים מתפתחים רק תחת $\hat{H}_0$ הבלתי-מופרע}, ואילו \textbf{פונקציות הגל נושאות את יתרת ההתפתחות}:
+
+\begin{defbox}{הגדרת תמונת האינטראקציה}
+עבור הפיצול $\hat{H}(t) = \hat{H}_0 + \hat{V}(t)$ (עם $\hat{H}_0$ בלתי-תלוי בזמן ואופרטור התפתחות מלא $\hat{U}_S(t,0)$), מגדירים את האופרטור ואת המצב בתמונת האינטראקציה על ידי:
+\begin{equation}
+  \hat{O}_I(t) \equiv e^{i\hat{H}_0 t}\,\hat{O}\,e^{-i\hat{H}_0 t}\,,
+  \qquad
+  |\psi_I(t)\rangle \equiv e^{i\hat{H}_0 t}\,\hat{U}_S(t,0)\,|\psi(0)\rangle\,.
+  \label{eq:interaction_pic}
+\end{equation}
+(במקרה הסטטי כותבים בקיצור $|\psi_I(t)\rangle = e^{i\hat{H}_0 t}e^{-i\hat{H}t}|\psi(0)\rangle$, ובמקרה תלוי-הזמן $e^{-i\hat{H}t}$ מייצג את אופרטור ההתפתחות המלא $\hat{U}_S(t,0)$.)
+\end{defbox}
+
+\paragraph{הוכחה מדויקת של שמירת ערכי התצפית:}
+נקודה עדינה שיש לחדד היא שהשוויון בין ערכי התצפית בתמונת האינטראקציה לבין אלו שבתמונות שרדינגר והייזנברג \textbf{אינו דורש שום קירוב, אינו מניח ש-$[\hat{H}_0,\hat{V}]=0$, ואינו נזקק לנוסחת בייקר--קמפבל--האוסדורף (\textenglish{BCH})}. הדבר מתקיים זהותית ישירות מן ההגדרה~\eqref{eq:interaction_pic}, משום ששני הגורמים הסמוכים $e^{-i\hat{H}_0 t}e^{i\hat{H}_0 t} = \idop$ מבטלים זה את זה במדויק (בניגוד לקירובים כגון \textenglish{rotating-wave approximation}):
+\begin{align}
+  \langle \psi_I(t) | \hat{O}_I(t) | \psi_I(t) \rangle
+  &= \langle \psi(0) | \hat{U}_S^\dagger(t,0)\,
+     \underbrace{e^{-i\hat{H}_0 t}\,e^{i\hat{H}_0 t}}_{\idop}\,
+     \hat{O}(0)\,
+     \underbrace{e^{-i\hat{H}_0 t}\,e^{i\hat{H}_0 t}}_{\idop}\,
+     \hat{U}_S(t,0) | \psi(0) \rangle \nonumber \\
+  &= \langle \psi(t) | \hat{O}(0) | \psi(t) \rangle\,.
+  \label{eq:interaction_expectation_exact}
+\end{align}
+
+טבלה~\ref{tab:pictures_compare} מסכמת את ההבדלים המבניים בין שלוש התמונות.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{4.3cm} >{\raggedleft\arraybackslash}p{4.0cm} >{\raggedleft\arraybackslash}p{4.8cm} >{\raggedleft\arraybackslash}p{2.3cm}}
+\toprule
+\textbf{שימוש עיקרי} & \textbf{התפתחות האופרטור} & \textbf{התפתחות המצב} & \textbf{תמונה} \\
+\midrule
+פתרון משוואת שרדינגר למצבים & $\hat{O}_S = \hat{O}(0)$ (קבוע) & $|\psi(t)\rangle = \hat{U}_S(t,0)|\psi(0)\rangle$ & שרדינגר \\
+משוואות תנועה של אופרטורים & $\hat{O}_H(t) = \hat{U}_S^\dagger\hat{O}\hat{U}_S$ & $|\psi_H\rangle = |\psi(0)\rangle$ (קבוע) & הייזנברג \\
+תורת הפרעות תלוית-זמן ותגובה לינארית & $\hat{O}_I(t) = e^{i\hat{H}_0 t}\hat{O}e^{-i\hat{H}_0 t}$ & $|\psi_I(t)\rangle = e^{i\hat{H}_0 t}\hat{U}_S(t,0)|\psi(0)\rangle$ & אינטראקציה \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין שלוש התמונות הקוונטיות (ביחידות $\hbar=1$); כולן מניבות ערכי תצפית זהים במדויק.}
+\label{tab:pictures_compare}
+\end{table}
+
+\begin{rulebox}{הצעד הבא: התפתחות $|\psi_I(t)\rangle$ תחת $\hat{V}_I(t)$ בלבד}
+אף שבהגדרה~\eqref{eq:interaction_pic} מופיעים הן $\hat{H}_0$ והן ההמילטוניאן המלא $\hat{H}(t)$, גזירה לפי הזמן של $|\psi_I(t)\rangle$ תבטל את התרומה המפורשת של $\hat{H}_0$ ותותיר משוואת תנועה הנשלטת \textbf{אך ורק על ידי ההפרעה $\hat{V}_I(t)$}. פיתוח משוואה זו לסדר ראשון ב-$\hat{V}_I$ יניב בהרצאה הבאה את נוסחת קובו (\textenglish{Kubo}), את הקשר בין דיסיפציה ל-$\chi''(\omega)$, את משפט הפלקטואציה--דיסיפציה ואת יחסי קרמרס--קרוניג.
+\end{rulebox}
+
+\end{document}

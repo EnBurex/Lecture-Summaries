@@ -1,0 +1,706 @@
+[00:00:00]
+[Lecturer]: Let me remind you where we were. We were talking about linear response theory, which is a nice place to apply all the techniques that we've learned in perturbation theory and field theory.
+
+[00:00:35]
+[Lecturer]: We said that we imagine a Hamiltonian that is time-dependent, and consists of $\hat{H}_0$, which is time-independent, plus a perturbation $\hat{V}$ which depends on time. And this $\hat{V}(t)$ has the structure $\int dx \, \dots$ there is some spatial integral—I don't have to think about a spatial integral, by the way—but if we're talking about field theory, then we might as well have a spatial index. For everything we're going to do, it doesn't really matter. And this $\hat{\phi}$ here is our field.
+
+[00:01:25]
+[Lecturer]: So for example, if you really want to imagine something, you can imagine that $\hat{H}_0$ is some integral $dx$ over maybe some $\hat{\pi}^2 / (2m)$ plus $m c^2 / 2 (\nabla \hat{\phi})^2$, a free harmonic field, but it doesn't have to be. And these are like operators.
+
+[00:02:05]
+[Lecturer]: And then we said that our goal is to compute the average of some $\delta \hat{\phi}$, which is $\hat{\phi}$ minus its average without the perturbation, which would be some integral $\int dt' dx' \, \chi(t-t', x-x') f(x', t')$. That's our goal. Our goal is to obtain this $\chi$, which is like a Green's function, if you like, for this specific drive.
+
+[00:02:55]
+[Student]: Yes, what is the "linear" in linear response? Is it linear in $f$ or in $\phi$?
+
+[Lecturer]: Yeah, you're asking what are we linearizing in?
+
+[Student]: Yes.
+
+[Lecturer]: We're linearizing—first of all, you'll see it in a moment—we're linearizing in $V$ or $f$.
+
+[Student]: Okay.
+
+[Lecturer]: I don't know what exactly it means to linearize in $\phi$. We'll see.
+
+[00:03:25]
+[Lecturer]: So then, I reminded you that we have, you know, the Schrödinger picture, the Heisenberg picture, and the interaction picture. And the idea is something like this. So we have wave function evolution... so we have something like $t$... you know what, hold on, let me make this table clear. Let's write it like this: Schrödinger, Heisenberg, and interaction.
+
+[00:04:45]
+[Lecturer]: So here we have two things. One of them is the evolution. So we have that $|\psi(t)\rangle$ in Schrödinger is something like $\mathcal{T} \exp[-i \int_0^t dt' \, \hat{H}(t')] |\psi(0)\rangle$, right? And the operators are just constants.
+
+[00:05:15]
+[Lecturer]: The Heisenberg picture is exactly the opposite: $|\psi(t)\rangle$ is just $|\psi\rangle$, it's just the state. The operator $\hat{O}(t)$ is something like... right? Where this is the time-ordering operator.
+
+[00:06:00]
+[Lecturer]: And then the last picture, which is the one we're going to use, is where $\hat{O}_I(t)$, the operators, are evolved only with the free part of the Hamiltonian, which means $e^{i\hat{H}_0 t} \hat{O} e^{-i\hat{H}_0 t}$.
+
+[00:06:35]
+[Lecturer]: And the wave function is evolved by something quite complicated, and we can write it like this: $|\psi_I(t)\rangle = e^{i\hat{H}_0 t} \mathcal{T} e^{-i \int_0^t dt' \, \hat{H}(t')} |\psi(0)\rangle$. Okay?
+
+[00:07:10]
+[Lecturer]: These are our different pictures. And what I was about to argue when we finished the previous class was that in this interaction picture, you actually evolve the wave function only using $\hat{V}$. And now we're going to see that. So what I want to argue basically...
+
+[00:07:45]
+[Lecturer]: So let's look at this thing. Let's look at $\frac{d}{dt} |\psi_I(t)\rangle$. So if I apply this on this wave function here, so this is basically $\frac{d}{dt} \left( e^{i\hat{H}_0 t} \mathcal{T} e^{-i \int_0^t dt' \, \hat{H}(t')} |\psi(0)\rangle \right)$. Okay? Now this operator here, it acts once on this thing and once on this thing. Assuming nothing here commutes, this gives $i e^{i\hat{H}_0 t} \hat{H}_0$—so I assume that $\hat{H}_0$ commutes with itself, that's a reasonable assumption, and therefore I can move $\hat{H}_0$ to the right instead of left—and then I have this...
+
+[00:09:15]
+[Lecturer]: Okay? Now I can stick here $e^{-i\hat{H}_0 t} e^{i\hat{H}_0 t}$ because this is just the identity matrix. But you see that then—okay, and this thing is just $\hat{V}(t)$, okay? So what you see here is that basically what we're doing with these operators here is we're evolving this $\hat{\phi}$. Instead of being just $\hat{\phi}$ the operator, it becomes now $\hat{\phi}$ in the interaction picture.
+
+[00:10:05]
+[Lecturer]: Actually, this is not a very accurate description, because when we write $\hat{\phi}(t)$ in this way, it's as if we decided that we're working in the Heisenberg picture. If we're in the Schrödinger picture, then this operator is not changing. So that's a matter of choice. This thing here should be taken with caution.
+
+[00:10:30]
+[Lecturer]: But now we're only evolving it with $\hat{H}_0$, so what we get is basically $-i \hat{V}_I(t)$, which is the perturbation in the interaction picture. And then here we're left with $e^{i\hat{H}_0 t} \mathcal{T} e^{-i \int_0^t dt' \, \hat{H}(t')}$—oh, I forgot the $\mathcal{T}$ here, $\mathcal{T}$, we have this $\mathcal{T}$—and notice that when the derivative acts on this guy, it just takes down $\hat{H}$. That's another point. And this acts on $|\psi(0)\rangle$, but this guy is exactly $|\psi_I(t)\rangle$.
+
+[00:11:30]
+[Student]: $\hat{V}$ interaction is just $\hat{V}$, right?
+
+[Lecturer]: $\hat{V}$ interaction is just $\hat{V}$? No. What do you mean by that?
+
+[Student]: You wrote $\hat{V}_I$.
+
+[Lecturer]: $\hat{V}_I$ is when you evolve $\hat{V}$ with $\hat{H}_0$. So let me write, let me add this. So this guy is $e^{i\hat{H}_0 t} \hat{V}(t) e^{-i\hat{H}_0 t}$. Now the point is that $\hat{V}$ has time dependence coming from this guy, okay? But now we're also evolving—by the way, there's also something super confusing that I did here, because the $t$...
+
+[00:12:40]
+[Lecturer]: Yeah, kind of $\hat{V}$... okay, I could have done everything in the Schrödinger picture, for example. In the Schrödinger picture, this would have just been a fixed operator, and then this would depend on time and do whatever, okay? But here I'm dividing, and then I could also do it with the Heisenberg picture, and then these two would be fixed at the same time, given that I evolve this thing. But now I'm kind of half, you know, I'm doing it halfway. So the point is that this $t$ is indeed that $t$ over there, but it's only evolved with the free part. And that exactly gives this guy, this guy becomes $\hat{\phi}_I$. That's basically $\hat{V}_I$.
+
+[00:13:50]
+[Lecturer]: So let's see... okay, so the end result that we get is that $\frac{d}{dt} |\psi_I(t)\rangle = -i \hat{V}_I(t) |\psi_I(t)\rangle$. And that's this surprising result. So what it means is that in the interaction picture, we evolve the wave function just with $\hat{V}$. The special thing—you could say, "Okay, but that doesn't make any sense, because that would be the case if your Hamiltonian would just be $\hat{V}$, right? Exactly the same." But no, this is not just $\hat{V}$, this is $\hat{V}$ in the interaction picture. That's the difference. That's where the free part of the Hamiltonian is hiding. Okay?
+
+[00:14:55]
+[Lecturer]: Yeah, good. Okay, so now the next step is to write the evolution operator. So we can look also at $\frac{d}{dt}$...
+
+[00:15:15]
+[Student]: This is true even if $|\psi\rangle$ is not an eigenstate of the Hamiltonian?
+
+[Lecturer]: $|\psi\rangle$ is not—this has nothing to do with eigenstates.
+
+[Student]: If I multiply by $i$ and $\hbar$, it's an eigenstate of the Hamiltonian.
+
+[Lecturer]: First of all, it's already—okay, it's already... first of all, which Hamiltonian? A Hamiltonian which is $\hat{V}_I$. But first of all, I don't know what eigenstate means for a time-dependent Hamiltonian.
+
+[00:16:00]
+[Student]: The Schrödinger equation, if I write the time-dependent Schrödinger equation, $-i\hbar \frac{\partial}{\partial t} |\psi\rangle$ is equal to $\hat{H} |\psi\rangle$. Like, I don't know what... if I multiply by $i\hbar$ this equation, it's exactly what is written here.
+
+[Lecturer]: Yes.
+
+[Student]: So why is it necessarily an eigenstate?
+
+[Lecturer]: No, no, first of all, again: what is an eigenstate for a time-dependent Hamiltonian?
+
+[Student]: If I act with the Hamiltonian on the wave function, it gives some number times the wave function.
+
+[Lecturer]: No, no, no. $\frac{d}{dt}$... First of all, the relation here—it doesn't matter if the $i$ is here or here, and $\hbar$ is $1$. We don't care about that. But this relation, okay, has nothing to do with eigenvalues. If it would be an eigenfunction, that would imply that this is just $-i E |\psi\rangle$.
+
+[00:17:05]
+[Student]: Yes.
+
+[Lecturer]: That's the point. And this, by the way...
+
+[Student]: This is only true if it's adiabatic?
+
+[Lecturer]: Well, no, no. So this can be a time-independent Hamiltonian, and then you can diagonalize it and have eigenenergies. If you're in the adiabatic limit, then you can make an approximation about these energy states which are like $E(t)$.
+
+[Student]: Yes.
+
+[Lecturer]: That's an approximation. That's not exact. Okay?
+
+[00:17:45]
+[Lecturer]: So what is this? Okay, to shorten notations—I don't know why I didn't do this earlier—let me define $\hat{U}(t)$ as $e^{i\hat{H}_0 t}$ times this $\mathcal{T} e^{-i \int_0^t dt' \, \hat{H}(t')}$. And then I want to look at this guy. And I want to claim that as we've seen before, for exactly the same reason as over there, this is going to be equal to $-i \hat{V}_I(t) \hat{U}(t)$. Okay?
+
+[00:18:45]
+[Lecturer]: And what this implies—so we can do an integral on both sides, right? And therefore we can write on this side we get $\hat{U}(t) - \hat{I}$, say the identity, assuming that, you know, at time $t = 0$ there is no evolution, is equal to this $-i$ an integral, let's call it $\int_0^t dt_1 \, \hat{V}_I(t_1) \hat{U}(t_1)$. Or in other words, we get this self-consistency equation that this is equal to $\hat{I} - i \int_0^t dt_1 \, \hat{V}_I(t_1) \hat{U}(t_1)$.
+
+[00:21:00]
+[Lecturer]: Now we can just plug this equation into itself, and we get that this thing is equal to the identity, $-i \int_0^t dt_1 \, \hat{V}_I(t_1)$, $-\int_0^t dt_1 \int_0^{t_1} dt_2 \, \hat{V}_I(t_1) \hat{V}_I(t_2) \hat{U}(t_2)$, right?
+
+[00:22:45]
+[Lecturer]: And then I can continue this again and again and again. And then there is this well-known idea that if we look at this expression here, basically we're integrating over $t_2$ and $t_1$, and the point is that $t_1$, right, is always larger than $t_2$. So that means that basically we're integrating over this... oh, sorry, not this, like this.
+
+[00:24:10]
+[Lecturer]: We're integrating over this region, right? And that gives us, you know, half. And if we'll go to the cube, we'll get $1/6$, and so on and so forth in the region, and this exactly gives us... So we could, you know, add these other terms, and what we get is, basically, we can convert these into these factorial terms, and integrate over $t_1$ and $t_2$ over the entire plane, but then just make sure to time-order. Because if they don't commute at different times, then it means that whatever is here is always later than what's here. That's important. And that's how you get this time-ordering thing, if you forgot. So this becomes $e$ with a minus $i$ integral up to $t$ of $dt'\,\hat{V}_I(t')$.
+
+[00:25:15]
+So that's our evolution operator. That's all I wanted.
+
+[Student]: Is it some sort of transfer matrix?
+
+[Lecturer]: Transfer matrix?
+
+[Student]: Like, each process appears in one of the... all these possible variations.
+
+[Lecturer]: Transfer matrix... I'm not sure I want to call this a transfer matrix, but... maybe. I'll have to get back to you, I think. I think it's much simpler and much more fundamental than a transfer matrix. Okay.
+
+[00:26:05]
+Okay, good. So now that we have this, I want to do a perturbative... And here is where the linear assumption is going to come in. Up to now, everything we did is exact. So let's assume for a moment that the average of $\hat{\phi}$ under its own Hamiltonian is zero. Then $\delta\phi$ is just equal to $\langle\hat{\phi}(t)\rangle$. Then this thing is basically like asking what is $\langle\psi_I(t)|\hat{\phi}_I(t)|\psi_I(t)\rangle$.
+
+[00:27:05]
+And then we can use... Okay, and then this thing is equal to $\langle\psi(0)|\hat{U}^\dagger(t)\hat{\phi}_I(t)\hat{U}(t)|\psi(0)\rangle$. But then we can use this relation. Basically, all I really need to linear order is these two terms here. So what I can write is that this thing is equal to... sorry, this is approximately... Okay, here is the linearity coming in. I'm going to write this as $1 + i\int_0^t dt'\,\hat{V}_I(t')$ times $\hat{\phi}_I(t)$ times $1 - i\int_0^t dt'\,\hat{V}_I(t')$, sandwiched between $\langle\psi(0)|$ and $|\psi(0)\rangle$.
+
+[00:28:15]
+And now, okay, so there are a few terms here. What we get—I'm continuing it here—so I get basically $\langle\psi(0)|\hat{\phi}_I(t)|\psi(0)\rangle$. That's the first term. And then to linear order, I get $+i$, which are the mixed terms. So this is when this multiplies that multiplies this, or when this multiplies this multiplies that. So it won't surprise you that what we get is an integral up to $t$, $dt'$, $\langle\psi(0)|[\hat{V}_I(t'), \hat{\phi}_I(t)]|\psi(0)\rangle$, and then more terms.
+
+[00:29:15]
+So that means that $\langle\hat{\phi}(t)\rangle - \langle\hat{\phi}_I(t)\rangle$ is equal to... Ah! Yeah, minus... $-i$ the integral up to $t$, $dt'$, integral $dx'$, $\langle[\hat{\phi}_I(x,t), \hat{\phi}_I(x',t')]\rangle f(x',t')$...
+
+[00:30:10]
+So what I did is I plugged in $\hat{V}$ here. $\hat{V}_I$, in fact, $\hat{V}_I$. And if I look at this expression and I compare...
+
+[Student]: Is there a minus sign?
+
+[Lecturer]: No. No, there's a minus here. This is a typical minus sign because we want a positive response, right? If there's a plus there, then when you apply the field in a certain direction, then—let's say these are spins, for example—you'll have $\mathbf{B}\cdot\mathbf{M}$, right?
+
+[Student]: Mhm.
+
+[Lecturer]: Then you apply a magnetic field and all the spins go opposite.
+
+[Student]: Okay.
+
+[Lecturer]: So, and you know this, you know when you derive, for example, the energy of a dipole in an electric field or a magnetic dipole in a magnetic field, then there's a minus sign. Okay, so that's why we typically write this minus. It just makes sense for a positive response. But it doesn't have to be; it could have easily the opposite sign. It's completely arbitrary. Okay? So if I look at this expression, it looks exactly like what I wanted. Okay? So I now have an expression for my susceptibility.
+
+[00:31:20]
+And what you can see—one moment, okay, let me write the susceptibility, then I'll take a question—then we find from here that $\chi(x-x', t-t') = i\theta(t-t')$... probably with a minus sign... minus... the expectation value of the commutator of the fields evolved in the interaction picture: $-i\theta(t-t')\langle[\hat{\phi}_I(x,t), \hat{\phi}_I(x',t')]\rangle$.
+
+[00:32:10]
+Okay, so this is a very simple and generic expression, which overall makes sense, that the linear response is a property of the system, the dynamics of the system that's controlled only by the free part of the Hamiltonian. That's basically the definition of it being linear. Yes?
+
+[Student]: You have the average of $\hat{\phi}$ in the interaction picture right there... I have the average of $\hat{\phi}$ in the interaction... in the middle of the equation, you have the average of $\hat{\phi}$ minus, no, in the middle...
+
+[Lecturer]: Ah, this.
+
+[Student]: Yes. So you have the average of $\hat{\phi}$ and then minus the average of $\hat{\phi}$ in the interaction picture?
+
+[Lecturer]: No, no, this... okay. This is the real expectation value.
+
+[Student]: Yes, okay.
+
+[Lecturer]: This is the expectation value assuming only the free part of the evolution, right? Because, okay, let's look here. Look here: how do operators evolve under the interaction picture? They evolve only with the free part.
+
+[Student]: Yes.
+
+[Lecturer]: Okay? So that means that this part I could interpret it, you know, in the Schrödinger picture I could act on the wave functions, and you would see that here the wave functions are evolved kind of with the full Hamiltonian in this term, and here they're evolved only with the free part. It's not non-interacting, by the way; it can very well be interacting. It's just important for us that it's not... yeah, it's not time-dependent. It's not the probe field. Okay?
+
+[00:33:45]
+[Student]: Although it depends on time.
+
+[Lecturer]: It can depend on time, because... why can it depend on time? That's a good question. Now you're asking whether it will depend on time. That depends on the state and on the... like, the initial conditions of the state and the operator that we're looking at. Okay? It can have some dynamics. If these are, for example, eigenstates, if you're evolving in an eigenstate, then it won't depend on time. But let's say you're not, you know, you start not from an eigenstate, then it can oscillate.
+
+[Student]: Yes.
+
+[Lecturer]: Okay, for example, if this is like a coherent state, then you can see it oscillates in a harmonic oscillator or something. It doesn't mean... the fact that it's a time-independent Hamiltonian doesn't mean that the dynamics... like, it can't have dynamics. Okay? How are we with time?
+
+[00:34:50]
+Okay, so let me make a few comments and then we'll go for a break. So the first comment I already mentioned is that the expectation value here is the expectation value with respect to some initial state, okay? And this initial state can be anything. We will typically focus on expectation values, you know, where $\langle\psi(0)|\hat{O}|\psi(0)\rangle$ is actually something like $\frac{1}{Z}\operatorname{Tr}(e^{-\beta\hat{H}}\hat{O})$, okay? Something like that, which... divided by some $1/Z$, which is actually not even... it's kind of like a mixed state. So we can even think of thermal states. You can kind of do whatever you want.
+
+[00:35:55]
+The second comment is that you can see here that I wrote $\chi$ as a function of $t-t'$ and $x-x'$. Okay? That reflects, as you've already learned, that there is a symmetry. Okay, so there's symmetry for translations in time and space. If there is no such symmetry, then it doesn't obey this relation, and then the situation is more complicated. In particular, we're going to use quite heavily the fact that we can transform this relation to Fourier space, right? And this you know from the convolution theorem, that basically $\delta\phi(\omega, q)$ is just going to be, in this case, $\chi(\omega, q)\tilde{f}(\omega, q)$. Okay, and this relation is only useful or relevant if we have this symmetry. So that's another comment to make.
+
+[00:37:00]
+And then the... okay.
+
+[Student]: Because only then momentum conservation is valid.
+
+[Lecturer]: What?
+
+[Student]: Only then momentum conservation exists.
+
+[Lecturer]: That's true, that's true, but it's just that if you don't have these translational invariances, then this kernel, this Green's function, susceptibility, or whatever other name you want to call it—propagator—is not a function of a single parameter in each one of them, but two. And then this relation no longer holds, like it becomes more complicated. So of course you can generalize to those situations, but you need to apply caution. Because I'm teaching you, I'm commenting that you should notice this.
+
+[00:37:55]
+Yeah, and the last thing I think I've already commented is that this $\chi$, it doesn't depend on the drive in any way. It's a property of the equilibrium system. And that's one of the reasons—on one hand, you know, you could say that this is like... if you went to the seminar we had today, I don't think any of you did. Ah, you did! Which is a pity. But if you went, then Ilia was talking about non-equilibrium systems. And on one hand you can say that this is kind of boring—linear response is boring because it's just equilibrium physics. If you go beyond that, you can see more general, like you can see phenomena that doesn't... like there's a richer, let's put it this way, there's a richer space of phenomena you might expect in non-equilibrium systems as compared to equilibrium systems.
+
+[00:39:05]
+But the power of this implies that if we're in the linear regime of a probe, then we can extract a lot of information about the system. And when we start investigating a system, it's always best to start from the simplest things. The simplest things you can extract from the linear response—basically it's telling us that in the linear response, the probe is observing... it's probing the system. It's a probe, okay? It's not invasive. It's basically telling us something about the system itself, about its excitations, and not something about... not something that is probe-dependent. Okay?
+
+[00:39:50]
+Yeah, so I propose that we go on a break, an earlier one this time, and come back at four and five minutes. Sounds reasonable?
+
+[Student]: So that means that the Berry curvature and anything doesn't come into play at all, right? Here, in linear response?
+
+[Lecturer]: The Berry curvature?
+
+[Student]: Yeah, all the...
+
+[Lecturer]: A Berry curvature can come into play. As you know, for example, the Chern number is a linear response, right? So no, I wouldn't say. But if you're talking about Berry curvature of the field itself, like the field—like Ilia was talking—the field induces some trajectory which causes some Berry curvature, then yeah, that won't. Okay?
+
+[Student]: Thanks.
+
+[00:42:00]
+[Break]
+
+[00:44:50]
+[Lecturer]: Now we're going to talk about dissipation. Dissipation of energy. So the field that we apply is driving the system. The question is, how much energy is being pumped into the system? Okay? To do that, we're going to look at the expectation value of the Hamiltonian, which is the energy basically, and see how it changes with time.
+
+[00:45:30]
+So we want to say that the power is $dE/dt = \frac{d}{dt}\langle\hat{H}\rangle$. And this is equal to $\int dx\,\langle\dot{\hat{H}}(x,t)\rangle$... $\dot{f}(x,t)\langle\hat{\phi}\rangle$.
+
+[00:46:30]
+And now... This is the Schrödinger picture. This is Schrödinger. That's a good question. Yeah, because naively, okay. First of all, it shouldn't depend on the picture. That's first. It is true that in principle this expectation value also depends on time. Ask why don't I take the derivative of that as well? And there is a good answer to that, which I don't recall right now for that one moment. Let me see if I can remember.
+
+[00:47:40]
+Okay, let's continue with what I have and get back to this question later. So we ask: why not take the derivative of $\hat{\phi}$? This $\hat{\phi}$ is... this expectation value is also time-dependent. In fact, what I want to do is I want to plug this in linear response theory.
+
+[Student]: So this is a minus?
+
+[Lecturer]: What?
+
+[Student]: The $V$ comes with a minus?
+
+[Lecturer]: Ah, minus. So then this guy is $-\int dx\,\dot{f}(x,t)\langle\hat{\phi}(x,t)\rangle$...
+
+[00:48:20]
+[Lecturer]: So then this guy is minus the integral $dx$. You could put a minus sign here, then it's like asking how much energy is being pumped into the system or how much energy is coming out of the system. Yeah.
+
+[00:49:00]
+[Lecturer]: So the change in the energy of the system would be how much energy is pumped. So, yeah, so one thing...
+
+[00:49:45]
+[Lecturer]: Yeah, I have to remind myself. There is this question of whether $\frac{d}{dt} \langle H \rangle$ is equal to the expectation value of $\frac{\partial H}{\partial t}$. So, basically what we wrote here is like the expectation value of $\frac{\partial H}{\partial t}$.
+
+[Student]: Isn't it because $H$ commutes with itself, and then you can use Ehrenfest's theorem?
+
+[Lecturer]: So you want to say that $\dot{H}$ goes like $[H, H]$, which is zero.
+
+[Student]: Plus... I mean...
+
+[Lecturer]: Ah, plus $\frac{\partial H}{\partial t}$... up to that, up to those...
+
+[00:50:30]
+[Lecturer]: Ah, right, right. That's the partial derivative, $\frac{\partial H}{\partial t}$. Yes, yes, yes, yes. There is like $i\hbar$... Ah, right, right, that's a good point. That's a good point. So basically, this... Right. So that's probably the answer.
+
+[00:51:10]
+[Lecturer]: So, yeah, so maybe let's write that properly. We're saying basically that this guy is equal to $\langle \frac{\partial H}{\partial t} \rangle$, and therefore, then we have what we said: we have $-\int dx \, \dot{f}(x,t) \langle \phi(x,t) \rangle$. Now, for the expectation value of $\phi$, we can use this expression. We have basically $\phi_I$... sorry, we have an integral $\int dx \, \dot{f}(x,t) \langle \phi_I(t) \rangle$...
+
+[00:52:00]
+[Lecturer]: ...minus the integral $dx'$, integral $dt$... oh, sorry, $dx$... minus the integral $dx$, the integral $dx'$, the integral $dt'$, $\dot{f}(x,t) \chi(x-x', t-t') f(x', t')$.
+
+[00:52:55]
+[Student]: So why does it say that we don't differentiate with respect to $\phi$? Okay, partial derivative of $H$.
+
+[Lecturer]: So let's say we want to take... So in this picture, you can either... you can take this derivative either within the Schrödinger picture or the Heisenberg picture. So when we write this, we're talking about the Heisenberg picture.
+
+[00:53:30]
+[Student]: Okay, and then you say the expectation value does not depend on $t$?
+
+[Lecturer]: Yeah, okay. So now we're left with this thing.
+
+[Student]: Ah, then it's just using Ehrenfest.
+
+[Lecturer]: Just what?
+
+[Student]: So what does Ehrenfest tell us? If you want to take the time derivative of any operator, you need to... when you want to take the expectation value, you need to take the commutator with the Hamiltonian plus the partial derivative.
+
+[00:54:15]
+[Lecturer]: Right.
+
+[Student]: Just with $i\hbar$.
+
+[Lecturer]: So basically what you're saying is that $\frac{dH}{dt}$ is equal to this—sorry, this is $i$—$i[H, H]$, which is zero, plus $\frac{\partial H}{\partial t}$. Now $\frac{\partial H}{\partial t}$ in our case...
+
+[Student]: That's what you wrote.
+
+[Lecturer]: Yeah, but that's not clear to me because now we're talking about the Heisenberg picture. It is true that we're thinking about $H$ in the Heisenberg picture, but in the Heisenberg picture $H$ itself...
+
+[00:55:05]
+[Lecturer]: Okay, I'll have to clear this argument better, but from what I recall, when you take—like the definition of this partial derivative is only the explicit dependence of $H$ on time. This is what it means. It's not the internal dependence of $H$, right?
+
+[00:55:45]
+[Lecturer]: But that's something I'll have to clear. I don't remember it from the top of my head. Okay? So if you believe that... so that, okay, that's like a star (asterisk) for me, okay, I have to clear that away next lecture, okay?
+
+[00:56:15]
+[Lecturer]: Um, but putting that aside, then here, okay, here this is already not exact, this is an approximation, right? Because this is like linear response. Okay? Now we're going to make a definition. So I define $\chi''(r, \tau)$ as... so this is like $x - x'$, $t - t'$, sorry, I switch their places sometimes. So I define this $\chi''$ to be $\frac{1}{2} \langle [\phi_I(x,t), \phi_I(x',t')] \rangle$.
+
+[00:57:10]
+[Lecturer]: Okay? So this is just without the theta function. So here you can see the definition of $\chi$, here you can see the definition of $\chi''$. So that implies that $\chi(r, \tau) = -2i \theta(\tau) \chi''(r, \tau)$. So that's something we're going to use later, that's a definition. Okay, and we'll see in a moment how it helps us.
+
+[00:57:50]
+[Lecturer]: Now on top of this, let's assume a monochromatic drive. So I assume that $f(t)$ is something like $\frac{1}{2} (f_\omega e^{i\omega t} + f_\omega^* e^{-i\omega t})$, and I neglect the spatial dependence. So that implies that this second part here, you see here, is basically an integral from $-\infty$ to $\infty$ $dt'$, $\dot{f}(t) \chi(t-t') f(t')$. This I can rewrite as...
+
+[00:59:10]
+[Lecturer]: ...this guy is $-\frac{\omega}{2}$ the integral from $-\infty$ up to $t$ $dt'$. So this guy, you see, it gives me this $\omega$ factor and the $i$, but this $i$ I'm going to absorb in this definition here. So, and the theta function made the integral from $-\infty$ up to $t$. So I get $(f_\omega e^{i\omega t} - f_\omega^* e^{-i\omega t})$—and the minus here is because we took the time derivative—then I have $\chi''(t-t')$, and here I have $(f_\omega e^{i\omega t'} + f_\omega^* e^{-i\omega t'})$.
+
+[01:00:10]
+[Lecturer]: Okay? Now I can open up all these expressions and I get two types of terms. I get terms that are like $f_\omega^2 e^{i\omega(t+t')} - (f_\omega^*)^2 e^{-i\omega(t+t')}$, and then I have the cross terms: $+ 2i \sin(\omega(t-t')) f_\omega f_\omega^*$.
+
+[01:01:25]
+[Lecturer]: Now, okay... Ah, and I forgot... and then this whole thing is multiplied by $\chi''(t-t')$.
+
+[01:02:10]
+[Student]: When you take the derivative, shouldn't you have an $i$ somewhere?
+
+[Lecturer]: This derivative?
+
+[Student]: Yes.
+
+[Lecturer]: Yeah, but you see this definition I made here? So I switched here from $\chi$ to $\chi''$, meaning I absorbed this $i$.
+
+[Student]: Okay.
+
+[01:03:00]
+[Lecturer]: So now what I want to argue is let's say I write $P_{\text{avg}}$ as the integral $\frac{\omega}{2\pi} \int_0^{2\pi/\omega} dt \, P(t)$. So I average it over a cycle. Okay? And what I want to argue is that because everything is periodic here, then these terms, they must vanish under this average. The reason would be because it would be like saying that... shifting both $t$ and $t'$ is like starting the... right, basically there is some time $t$ at which I am observing the system, and there is this time $t'$ at which the force acts. So if I shift them together, you know, and look at the same quantity, I don't expect it to depend. This is a physical assumption. So I want to argue that this part actually averages out.
+
+[01:04:30]
+[Lecturer]: So it would be like writing integral... so I have something like $\frac{\omega}{2\pi} \int_0^{2\pi/\omega} dt \int_{-\infty}^t dt'$ of whatever I have there, which is like $-\frac{\omega}{2}$... I have $2i \sin(\omega(t-t')) f(\omega) f(\omega)^* \chi''(t-t')$.
+
+[01:05:30]
+[Student]: What happened to the $\dot{f} \langle \phi_I \rangle$ term?
+
+[Lecturer]: $\dot{f}$... No, no, ah, ah, right. So, yeah, I'm assuming that this also vanishes under this average. Because, okay, why? Because this is like the free part...
+
+[01:06:30]
+[Lecturer]: Yeah, that's... okay, so I don't know, what?
+
+[Student]: Can't you see it from the equations?
+
+[Lecturer]: You can probably see it from the equations. Let's see first of all if I have something written down here.
+
+[01:07:35]
+[Lecturer]: Yeah, I'm certain that you can show that it vanishes because the free part of the Hamiltonian... how can I see this?
+
+[01:08:25]
+[Lecturer]: So let's say I plug in this relation here, okay, then it's $\phi_I$... There is in principle some... like remember that this is evolving under the free part of the Hamiltonian, right? Which could have, you know, all sorts of frequencies related to the internal dynamics of the system. But the chances that it would have a frequency that exactly matches this frequency would be... so yeah, you might get some delta function. I need to think about that. But in the general case, assuming that there is no resonance or anything like that, it would just average out to zero.
+
+[01:09:40]
+[Student]: Just like what happened to the cross terms?
+
+[Lecturer]: Well, you could... okay, that's what I was trying to say, like $\phi$ could have, you know, I could write it also as some frequency-dependent thing, and then if it's exactly resonant with something it might give a response. I don't think that's very interesting. So basically what it means is that only $\phi(\omega=0)$ gives you a response. That's a good question. So that's another thing for me to clear out next lecture.
+
+[01:10:40]
+[Lecturer]: But okay, but let's see what we have here. So first of all, let's see I did everything properly. Okay, so now... what did I want to say now?
+
+[01:11:25]
+[Student]: Can I ask?
+
+[Lecturer]: Yes, yes, yes.
+
+[Student]: Even if the power is zero... I mean the average is zero, it doesn't mean you do not pump energy into the system. Even if I want to check the voltage on the wall, I check the RMS of the voltage, not the average. If the average is zero, it doesn't mean that there is no physics to take into account.
+
+[Lecturer]: No, I think, okay, the question is what are we looking at here. That's actually not true because if you're looking at the power of the total system you have, and half of the time it's positive and half of the time it's negative, it means that half of the time it's absorbing energy and half of the time it's emitting energy.
+
+[01:12:30]
+[Student]: Right.
+[Lecturer]: So, if you—like, of course you're right that, you know, if you're, say you're driving a system, and, um, and this happens to you, then you will feel that you're pumping in energy all the time, because it's not going to lose energy exactly back into your drive, right? It's going to lose it to some environment. Or at least it could. Um, but that's... yeah, but actually that, that would require—let me think about that—that would require, uh, some sort of conversion to some other degrees of freedom. I don't think...
+
+[01:13:45]
+[Lecturer]: Yeah. Yeah, here we're just looking at the overall power, the amount—so we're looking technically at the absorption of the system itself. And if the system itself has, you know, the average of $P$ is zero, it means the system is not heating on average, for example. Okay?
+[Student]: No, I can't understand it, because it's not—it's not purposeful. Let's say the power grid. I mean, if I take a Fluke and connect it to the wall, it's power, right? It's heat, but the average power of the wall is zero. If when I take a Fluke and connect it, it calculates the RMS.
+[Lecturer]: No, if you—if you—if you look at the power in—so let's take a light bulb, for example, like the old-school light bulb or a resistor. Then first of all, you need to acknowledge the fact that there is a heating process, and then there's the, like, the steady state. So in the heating process where it starts to heat up, then the power is—is, um, is not zero.
+
+[01:15:10]
+[Lecturer]: The power is, uh, you know, it's $I \times V$. So you get, you know, despite the fact that the current is oscillating back and forth, power is—you know, you're pumping power into it all the time. It's not zero. And that's why we—we pay, uh, we pay money.
+[Student]: Okay.
+[Lecturer]: Um, but it is true that you—you know, like there is some truth in what you're saying, because we're going to see it in a moment. Um, okay, but—but just to conclude, okay, so now...
+
+[01:16:30]
+[Lecturer]: Something is missing in my argumentation. What did I want to say? I made a mess of this. Okay. I want to look only at this part, okay? So, basically, this was to argue that these terms fall out on average, so they don't contribute anything on average. They're there, they oscillate, okay, but they don't contribute anything on average. But if I look only at this part, um, which is the part that doesn't average out, then I can write that minus the integral from $-\infty$ to $t$ $dt'$ of $-\frac{\omega}{2} \cdot 2 i \sin(\omega(t - t')) f(\omega) f(\omega)^* \chi''(t - t')$.
+
+[01:18:10]
+[Lecturer]: We can change the variables to be an integral from $0$ to $\infty$ $d\tau$, where $\tau$ is again $t - t'$. Um, $\frac{\omega}{2} e^{i\omega\tau}$... Oh, sorry. Let's not jump ahead of ourselves. Uh, this is an integral from $0$ to $\infty$ $d\tau \sin(\omega\tau)$, here we have $-\frac{\omega}{2}$... [sighs] Sorry.
+
+[01:19:40]
+[Lecturer]: Zero to infinity $d\tau$, $\frac{\omega}{2}$—ah, the $2$ and the $\omega$ cancel, so let's just write $\omega$. Then we have $i \sin(\omega\tau) \chi''(\tau) f(\omega) f(\omega)^*$. Okay. Now, um...
+[Student]: How did you make... wait.
+[Lecturer]: How did I make what?
+[Student]: Why is it from $0$ to $\infty$?
+[Lecturer]: Ah, because I changed variables. The integral is no longer over $t'$; it's an integral over $\tau$, which is the difference. Okay?
+[Student]: Okay, so...
+[Lecturer]: Uh, it's a minus—supposed to be minus? No, no, no, it's fine. Okay. Um, now what I want to argue—okay, so this thing I can open up into an integral from $0$ to $\infty$ $d\tau \frac{\omega}{2}$, and then I have $e^{i\omega\tau} \chi''(\tau) - e^{-i\omega\tau} \chi''(\tau)$.
+
+[01:21:15]
+[Lecturer]: Okay? Now I want to argue that $\chi(\tau)$ is equal to $-\chi(-\tau)$. And how do you see that? You see it from this commutation relation. Okay? So that means that I can—okay, let me continue here—it means that I can rewrite this thing as minus an integral from $-\infty$ to $\infty$ $\frac{\omega}{2} e^{i\omega\tau} \chi''(\omega) f(\omega) f(\omega)^*$.
+[Student]: Don't you have over $2$ from the sine?
+[Lecturer]: Uh, yeah, $\frac{\omega}{2}$. That's—
+[Student]: No, but this was already there.
+[Lecturer]: No, no, no, no, it wasn't. It wasn't, because I had—I had a $2$ because of the two terms. Okay. So, uh... Oh, sorry, this is $\tau$. $\tau$.
+
+[01:22:35]
+[Lecturer]: So now I can just perform the integral over $d\tau$, and then this thing becomes $-\frac{\omega}{2} f^*(\omega) f(\omega) \chi''(\omega)$. So the claim is—okay, so now, okay, so what does this mean? It means that the power has—so overall I can write that the power has some oscillatory part plus a part... okay, oscillatory part, which is uninteresting, plus this thing. It's like $-\frac{\omega}{2} f^*(\omega) f(\omega) \chi''(\omega)$. That's the end result. So what is this telling us? It's telling us that whatever this $\chi''$ is—which is this correlation function—it's actually the Fourier transform of this correlation function, is what dictates how much dissipation is in the system.
+
+[01:23:45]
+[Student]: This is after you perform also the second part, right?
+[Lecturer]: No, no. So yeah, so this is—okay, so here I cheated a little bit. So this—this argument was just to argue why I'm neglecting these terms. But when I wrote this, I wrote an expression only for this part, and that's why, you know, if you really look at $P$, there's an oscillatory part. Okay? Um, but the constant term, which is, you know, the damping that's always occurring, is basically proportional to the field squared, okay, which is kind of related, I think, to what you were trying to say before, times this $\chi''$. And in a moment we'll see that $\chi''$ is in fact the imaginary part of $\chi(\omega)$, okay? So basically what I want to argue is that $\chi''$ is the imaginary—okay, in frequency space.
+
+[01:24:50]
+[Lecturer]: Okay, and this is important: it is the imaginary part of $\chi(\omega)$, where $\chi(\omega)$ is the Fourier transform of this guy. Okay? So in real space and time they have this relation, but in Fourier space they have this relation. I didn't show this, right? But it shows you—but this is a very important relationship between the imaginary part of the Fourier transform of the response function and dissipation. Okay, that's the first connection that we make. And you see that the larger this $\chi''$ is, the larger—we're going to have more and more dissipation, and you can already feel—now our next step is going to be the Fluctuation-Dissipation Theorem, but you can see that this is indeed like a fluctuation. So you can already smell this Fluctuation-Dissipation Theorem: the stronger the fluctuations are, the more dissipation we're going to have in the system. But let's make this connection formal.
+
+[01:25:45]
+[Lecturer]: And I need to reply like these two... So just to review, I need to clear why this is the derivative of $H$, why only this term, and up there we had another issue which was... um, what was that issue? I don't remember. I'll look it up in the notes. Okay.
+[Student]: I think it was about the second part of the power.
+[Lecturer]: Second part—ah, the... you mean the linear term?
+[Student]: Yes.
+[Lecturer]: Ah, right, right. How to show that it vanishes, right, right. Talking about... yeah. Not that it vanishes, but it basically doesn't contribute a constant term. It contributes maybe at most an oscillatory term. Okay, so now we're going to talk about fluctuations.
+
+[01:26:25]
+[Lecturer]: So we define the structure factor $S$ as the expectation value of $\delta\phi(x, t) \delta\phi(x', t')$, okay, which is by definition, um, the variance, okay? This is basically—and this $\delta\phi$ is not... Yeah, okay, so what do I mean here? So now this average—this average is assumed to be thermal. So I promised you before that we can use any expectation value we want, uh, but in this specific case we're going to think about a thermal average. So what we get is $\frac{1}{Z} \text{Tr}(e^{-\beta H} \delta\phi(x, t) \delta\phi(x', t'))$. Okay, this guy is equal to $\frac{1}{Z} \text{Tr}$...
+
+[01:27:45]
+[Student]: Is this $H$ with the interaction, or is there...
+[Lecturer]: Yeah, that's a good question. No, well, everything we're going to consider is going to be within linear response, so, uh... okay, you can't even define, uh, yeah, I should write here $H_0$. You can't even define, uh, thermal equilibrium if you're out of equilibrium.
+[Student]: Yes.
+[Lecturer]: So let's say no. Most definitely not. So the only effect of the field is coming in these fluctuations. So this thing we can write $\delta\phi$... In fact, I would even say more than that. I would say that right now, uh, this $\delta\phi$ here, I want to think about it as $\phi - \langle \phi \rangle$, okay? Um, and everything—everything here is computed within equilibrium.
+
+[01:29:00]
+[Lecturer]: So the—the motivation for that is exactly the expressions that we had. I wiped them off the board by now, but, you know, using this response theory—yeah, that's a good point—so using this response theory we saw that the response, the linear response, depends only on equilibrium expectation values. So now everything I'm saying about fluctuations is in this equilibrium. Okay? So there is no field.
+[Student]: Even though the system is outside of equilibrium?
+[Lecturer]: No field. No, no, no, no, no, it's more than that. It's more than that. Right now I'm talking about fluctuations. Fluctuations—
+[Student]: No external field.
+[Lecturer]: No external field. Okay?
+
+[01:30:30]
+[Lecturer]: So this thing is like $e^{\beta H_0} e^{-\beta H_0} \delta\phi$...
+[Student]: This comes from the fact that the susceptibility is not dependent on the field, right?
+[Lecturer]: This comes from the fact that the susceptibility—yes, yes, yes. Well, you know, this motivates us to discuss for a moment the fluctuations in the ground state, because we saw that the fluctuations in the ground state are related to, um, uh, are related to the response. Okay? And now I want to make that connection formal.
+[Student]: Okay.
+[Lecturer]: So you could write here $I$, okay, if you want. But we're really thinking about fluctuations in an equilibrium system. So that's why I'm omitting this $I$, but if it helps you, you know...
+[Student]: But basically the susceptibility can depend on the field, right?
+[Lecturer]: Oh yes, but that won't be within linear response. That would be beyond linear response. Most definitely it can. It can and it will, right?
+
+[01:32:00]
+[Student]: But why can't I treat it with linear response even though it's supposed to be... If I think let's say on thermal conduction, so $\kappa$ is dependent on the temperature, which is the field.
+[Lecturer]: No. First of all, that's not the field; the field is the gradient.
+[Student]: Okay, yes, but...
+[Lecturer]: But that's the same.
+[Student]: No, it's not. Why not?
+[Lecturer]: It's not the same, because you're treating—you're linearizing... First of all, thermal transport is extremely delicate. The gradient of temperature is not exactly a field in the full sense of the word. It's not—it's not like your Hamiltonian has a term like I wrote, where you have, you know, a gradient of temperature coupled to some field, okay? So that's—that's complication number one. But on top of that, you are thinking of the gradient of temperature as a field, and then you're expanding in gradient of temperature. And everything you're calculating—if you calculate thermal conductivity—is equilibrium expectation values.
+
+[01:33:30]
+[Lecturer]: Okay? So, um, so Tzvika, just to fill you in, all of these fields that we wrote, if you feel comfortable, you can denote them with an $I$, because we're evolving everything just with the free Hamiltonian. Okay? Right now we're talking about fluctuations in equilibrium, and I want to connect it to these response functions. Okay? But because this is the no-field situation, I can even omit the $I$; it has no meaning. Okay, so now I wrote this thing...
+[Student]: What do you mean by no field? No interaction—no, uh...
+[Lecturer]: So, in the beginning of this class, we wrote $H$ as $H_0$ plus some $V$.
+[Student]: Yes.
+[Lecturer]: Now I'm thinking of a system without $V$. I don't care about $V$. $V$ doesn't exist. I'm talking about a system at thermal equilibrium.
+[Student]: Oh, okay.
+[Lecturer]: Okay? Okay. I'm just going to make statements about the fluctuations of this system and how they're related to the response of the system.
+[Student]: So here $\delta\phi$ is like something...
+[Lecturer]: Yes, exactly. That's what I wrote here: $\delta\phi$ is really the deviation from the expectation value. So if $\phi$ has some expectation value, I don't want to take that into account; I want only the fluctuations. So this—this thing really gives me the fluctuations. This is like spatial-temporal fluctuations, okay?
+
+[01:35:00]
+[Lecturer]: And then... and then I can write that this thing is $\frac{1}{Z} \text{Tr}(\delta\phi(x, t + i\beta) e^{-\beta H_0} \delta\phi(x', t'))$. Now I can use the cyclic property of the trace, so this thing is equal to $\frac{1}{Z} \text{Tr}(e^{-\beta H_0} \delta\phi(x', t') \delta\phi(x, t + i\beta))$, which is nothing but the expectation value of $\delta\phi(x', t') \delta\phi(x, t + i\beta)$.
+
+[01:36:05]
+[Lecturer]: So what this is telling me is that the expectation value of $(x, t)$ and then $(x', t')$ is related to the expectation value of $(x', t')$ and $(x, t)$ with this shift of $i\beta$. Okay? So, um...
+
+[01:36:40]
+[Lecturer]: ...$x$ and $t$ with this shift of $i\beta$. Okay? So, um... So that implies that $S(x - x', \omega)$, which is equal to the integral $\int_{-\infty}^{\infty} dt \, e^{i\omega t}$... Uh, wait a second. Yes, good. Okay, good. Um, uh... Okay, let's call this $\tau$. $\tau$. Uh, $S(x - x', \tau)$.
+
+[01:37:30]
+[Lecturer]: Um, this we can uh switch $x$... So, so this thing is going to be equal to the integral $\int_{-\infty}^{\infty} d\tau \, e^{i\omega\tau}$, and then we have $S(x' - x, -\tau - i\beta)$. Right? Because, because this is like $t' - t$. That's... Okay? And now we can— we can make a change of variables.
+
+[01:38:20]
+[Lecturer]: Okay, so let's say we call this guy $\tilde{\tau}$ or something. Okay, and um you allow me to shift the integral slightly. Like, you don't... you're not going to be... you're not going to care about that. This is equal to $e^{\beta\omega}$ times the integral from $-\infty$ to $\infty$ of $d\tilde{\tau} \, e^{i\omega\tilde{\tau}} S(x' - x, \tilde{\tau})$, which is $e^{\beta\omega} S(x' - x, -\omega)$.
+
+[01:39:10]
+[Lecturer]: Um, uh, wait a second. Sorry, let's— let's call this minus. We shifted the $x$ and $x'$ on purpose.
+[Student]: What? You started with $x - x'$ and...
+[Lecturer]: Yes, yes, of course! Because look at this relation. This versus what I started.
+[Student]: Ah, okay.
+[Lecturer]: Right? I switched. So that leads me...
+
+[01:40:00]
+[Lecturer]: ...to the relationship, which is basically some sort of uh detailed balance, that $S(x - x', \omega) = e^{\beta\omega} S(x' - x, -\omega)$ at thermal equilibrium. And now we can use the definition— now use the definition of $\chi''$ to write $\chi''(x - x', \omega)$... What's going on with the crows? It's closed.
+
+[01:41:40]
+[Lecturer]: You know that uh my cat, he's uh— he's like a, this vicious bird killer. It's really annoying because he always brings us these dead gifts, yeah. Gifts. Yeah. By the way, a horrible thing is that like I had a lot of cats in my life, also a few dogs, but uh most of them would just, you know, they would kill something, play with it, and, you know, that's it.
+[Student]: Right.
+[Lecturer]: But this guy, he really eats them. Like he's... So it looks like um... looks like uh The Godfather or something. You have this... this thing like uh completely dismantled in front of our front door.
+
+[01:42:30]
+[Lecturer]: And the funny story is that actually I had this neighbor who uh... like I had a— I had a crazy neighbor, still have this crazy neighbor, who decided that he is going to fight the pigeons that are pooping on his uh, I don't know, like his uh— *machsan*, how do you say, like his shed. So uh they would sit on the window uh like the— the bottom of the window uh, how do you call it, the uh ledge, window ledge or something.
+[Student]: Okay, yeah.
+[Lecturer]: And— and he didn't have access to that, because there was a window, like a closed window.
+[Student]: Uh-huh.
+[Lecturer]: So he broke the bottom of the window and started sticking all sorts of objects to prevent them from sitting, which was completely stupid because some of the objects he took was just like uh, you know what you have on top of the gas stove?
+[Student]: Mhm.
+[Lecturer]: Like these black things... And that's like perfect for them to stand on. It's like, "More room for us!"
+
+[01:43:30]
+[Lecturer]: But he still thought— so he would tie these things, like old person. And I told him, "Look, you can't do this. This is dangerous. There's kids walking around, you know, this could easily fall on one of their heads." He says, "No, no, no, no." I said, "Look, if you're not going to take it off, I'm going to take it off." And then he got really angry and he took it off, and he decided that from now on, I am to blame for all the bird shit he gets. So one day we were uh, you know, we were traveling, and uh— and my neighbor sent me a picture that he took all of the bird shit and just spilled it on our door.
+
+[01:44:15]
+[Lecturer]: And that's that, you know, I managed somehow, you know, today I— I got him under control. That's— that's like a different story. Then the funny thing is then our cat started dismantling birds in front. The first time she came back and saw a beheaded pigeon on our— on our front door, she was like, "Oh my god! The neighbor went like next level! He's like totally uh Godfather!" And I'm like, "No, no, no, I wish it was the neighbor, I wish it was the neighbor." Yeah, so that's my uh stupid cat.
+
+[01:44:50]
+[Lecturer]: But why am I telling you this? Because every time he goes on the roof, like the pigeons are stupid, they just...
+[Student]: Right.
+[Lecturer]: But the— the crows, they go like wild, they start warning each other. And you know it from like a mile away because you can hear them. So I think there's like a cat somewhere on the roof probably or they're trying to warn each other.
+[Student]: Right.
+[Lecturer]: Huh? Yeah.
+
+[01:45:20]
+[Lecturer]: So anyways, uh this you can just uh use the relation that we had before, um uh uh because it's a commutation relation. Okay? And now using uh uh this relationship that we just found, you find $\frac{1}{2} (1 - e^{\beta\omega}) S(x - x', \omega)$. So this is what is known as the fluctuation-dissipation theorem, this relationship. And it's a very deep uh relationship because it tells us that— so first of all, it works only in thermal equilibrium, um uh fluctuations that are very weak, close to equilibrium, um and it tells us— uh what does it tell us? It tells us, so first of all it shows us— it now makes the connection between this um uh structure factor which quantifies spatial and temporal fluctuations in frequency space, and...
+
+[01:46:30]
+[Lecturer]: ...the dissipative part of the um uh response function. So, and that's a very like deep connection because if you think about it for a moment, it tells you that if there's a lot of fluctuation in a certain, you know, frequency, okay? It means that the system can absorb a lot of energy there. It's very soft. So like the system is very soft, and therefore it can absorb a lot of energy. And that's the connection between fluctuation and dissipation.
+
+[01:47:10]
+[Lecturer]: And this term, uh what it basically tells us is that um there is some relationship— like temperature uh can cause transitions, you know, back, which counter the— the behavior, and this is this term here. So in the limit where you take— um, wait a second, did I get that right? No, sorry, this is with a minus.
+[Student]: Yeah.
+[Lecturer]: Otherwise it would be insane. Um, yeah, maybe did I get the previous one right? So, yeah, so the point is that, you see, these are like excitations at frequency $\omega$, this is at $-\omega$. So uh the relationship between these two terms is like absorption and emission.
+
+[01:48:00]
+[Lecturer]: So once the system is at a finite temperature, it can also emit. And therefore the balance uh between the power that you put into the system and how much it heats up is kind of uh taken out of uh balance by temperature. So in the limit where you have uh a lot of thermal fluctuations, say you take $\beta$ to— to zero, which is like taking temperature to infinity, then the system is no longer absorbing any energy, it's going wild. Um, that— that's what this is telling you. Um, that's another uh important consequence.
+
+[01:48:45]
+[Lecturer]: And then the last thing is that it turns out that this is somehow related— uh and this is like some deep connection— to the second law of thermodynamics. Because it implies in some sense that um if you dissipate, like uh it's telling us that dissipation inside the system, which is like heating, is going to fluctuations. And fluctuations imply an enhancement in entropy, because you have more fluctuations, more entropy. So it kind of— the fact that this relationship exists implies kind of close to equilibrium that you can't, you know, enhance uh uh the amount of fluctuations but extract energy, or something like that. So there's a— a relationship between entropy and um and uh and work. Okay, so...
+
+[01:49:45]
+[Student]: Can I ask a question?
+[Lecturer]: Yes.
+[Student]: So in the— when we defined $\chi$...
+[Lecturer]: $\chi''$.
+[Student]: Yeah, $\chi''$, with the commutator of $\phi$ in the interaction... but here you have like commutator of $\delta\phi$ not interacting...
+[Lecturer]: Yeah, but they're— they're the same thing.
+[Student]: Uh...
+[Lecturer]: Again, again. So let's focus. If we have a finite drive, then the interaction picture for operators implies that you evolve them only with the free part of the Hamiltonian, in this sense. Okay? So that would be the same evolution you would get in the system at equilibrium if there wasn't a drive.
+[Student]: So why here we have a $\delta$?
+[Lecturer]: You're asking... I don't understand the question.
+[Student]: Then you had the commutator of $\phi$, here you have a commutator of $\delta\phi$. Maybe it cancels...
+
+[01:50:45]
+[Lecturer]: Uh...
+[Student]: Maybe, I don't know, maybe it cancels in the commutator...
+[Lecturer]: Okay, so um... so you're saying, okay, so let— let's go back.
+[Student]: I think maybe it just cancels...
+[Lecturer]: No, no, no, it's fine, it's fine. It's a good question. So you want to say that the way we defined $\chi$...
+
+[01:51:20]
+[Lecturer]: ...was $\frac{1}{2}$ commutator of $\phi_i(x, t)$ and $\phi_j(x', t')$. And you're saying uh this is not $\delta\phi_i$, but $\phi_i$.
+[Student]: I think when we wrote it, we assumed that the expectation value of $\phi$ is zero, therefore $\delta\phi$ equals to $\phi$.
+[Lecturer]: Yeah, uh okay, hold on, one moment, one moment. I think it's not a problem. Uh, I think it's not a problem because this is a commutator. So if these guys would have some expectation value, it would fall out of the commutator. So um you see this relationship here? If I would write it in full, so I— I can Fourier... Okay, so let's say I write something like $\delta\phi$, now in real space, of $(x, t)$, okay? Um, minus $\delta\phi$... Sorry.
+
+[01:52:20]
+[Lecturer]: I write something like this. See, I write something like $\delta\phi(x, t) \delta\phi(x', t') - \delta\phi(x', t') \delta\phi(x, t)$. I want to argue that this thing— so this thing has um a couple of uh different types of terms, but— so let's start. When we take the expectation value over all of them, they're all numbers, so they commute, and then you get zero. Okay? Now uh there is the term that gives you this, which is what you want. And then there are the mixed terms. So what do we have with the mixed terms?
+[Student]: It also goes to zero because it commutes, like the average...
+[Lecturer]: Yes. Yeah, yeah, exactly. So overall we get the same. So the— the point is that it's a commutation relation. Okay. Good.
+
+[01:53:30]
+[Lecturer]: So now the last thing I want to discuss— how am I with time? Okay. So the last thing I want to discuss is the analytic properties of the response function.
+
+[01:54:00]
+[Lecturer]: So the statement is this: we state that $\chi(t < 0)$ is— is, sorry, $\chi(\tau < 0) = 0$ by definition. By the way, I didn't even mention this, but this is causality, right?
+[Student]: Yes.
+[Lecturer]: So the question is what does this— what does this causality imply for $\chi(\omega)$? Right? So I know that $\chi(\tau < 0)$, which is equal to zero, is the integral from $-\infty$ to $\infty$ $\frac{d\omega}{2\pi} \chi(\omega) e^{-i\omega\tau}$. Okay?
+
+[01:55:00]
+[Lecturer]: But if I, you know, imagine that I think of a complex plane, where this is the real part of $z$, is like $\omega$, and this is the imaginary axis of $z$. Okay? Then if $\tau$ is negative, uh then um— and I'm performing this integral, okay? And I know that this integral should give me zero.
+[Student]: Right.
+[Lecturer]: Um, so what I claim is that I can complete this integral, like I can add this segment to the integral, when I take...
+
+[01:56:00]
+[Lecturer]: So, okay. So, let's call this segment 1 and this segment 2. So, this is basically segment 1. But I want to argue that segment 2 is also zero because $\tau$ is negative. So, if $z$ develops a term that is also like $i$, you know... So, okay, let me write what I want to write, and then we can argue about it.
+
+[01:56:45]
+[Lecturer]: So I want to argue that this thing is also equal to an integral $\int \frac{dz}{2\pi} \chi(z) e^{-i z \tau}$. Okay? And then if $z$ develops a positive imaginary part, this thing is exponentially decaying. Okay? So it implies that—now, and that would kill this segment, this arc.
+
+[Student]: So you can take the radius to infinity.
+
+[Lecturer]: Yeah, I'm taking the radius to infinity. So what that tells me is that in this entire regime, okay, there are no poles.
+
+[Student]: Mhm.
+
+[Lecturer]: So that means that $\chi(z)$ is analytic in the upper half-plane.
+
+[01:57:40]
+[Lecturer]: Okay? So this is basically the crucial analytic property of $\chi$, which is a result of causality. And we can exploit that in many different ways, including showing that $\chi''$ is the imaginary part of $\chi(\omega)$.
+
+[Student]: $\chi$ is like the Fourier transform of $\chi(t)$? Right?
+
+[Lecturer]: $\chi(z)$?
+
+[Student]: Yes.
+
+[Lecturer]: It's the analytic continuation of the Fourier transform.
+
+[01:58:25]
+[Lecturer]: Good. So now... Okay, so let's... So what we want to say is...
+
+[01:59:35]
+[Lecturer]: So I want to define a function. Comment about analytic functions. So I want to use the following definition: that $f(\omega)$ is equal to $\frac{1}{i\pi} \int_{-\infty}^{\infty} \frac{\rho(\omega')}{\omega' - \omega \mp i\epsilon} d\omega'$.
+
+[02:00:50]
+[Student]: Can I ask a question?
+
+[Lecturer]: Yes.
+
+[Student]: About the last comment?
+
+[Lecturer]: Yes.
+
+[Student]: If the integral is zero, maybe there are two poles that cancel each other or something like that, because it's a sum over the poles. It doesn't necessarily mean that there are no poles, right?
+
+[02:01:25]
+[Lecturer]: Let's see. So you're saying, what if $\chi(z)$ has two simple poles of equal weight?
+
+[Student]: Yes, with opposite signs.
+
+[Lecturer]: Wait a second. But the integral that we're performing is not over $\chi(z)$, but $\chi(z) e^{-i z \tau}$.
+
+[Student]: Okay.
+
+[Lecturer]: So let's try and analyze what you're saying. Let's assume that the residue... So basically you're asking what is the residue, okay, of this $\chi(z) e^{-i z \tau}$, okay, at $z = z_0$, where this $\chi(z)$ has some pole.
+
+[Student]: Mhm.
+
+[02:02:15]
+[Lecturer]: So that would be the limit as $z \to z_0$ of $(z - z_0) \chi(z) e^{-i z \tau}$. So this might have a residue, but then we have this phase factor. So...
+
+[Student]: But I think his claim, like, there is a non-analytic function with zero integral on this contour.
+
+[Lecturer]: Even with that phase factor?
+
+[Student]: I don't think so.
+
+[Lecturer]: Okay. For sure, okay. For sure, you know, if you're thinking about an integral $\int \frac{dz}{2\pi}$ of some function $f(z)$, okay, and that's zero, no one promises you—and this is this thing—no one promises you that $f(z)$ is analytic.
+
+[Student]: Okay, that's the question.
+
+[Lecturer]: Right?
+
+[Student]: Yes.
+
+[Lecturer]: But here I have this phase factor.
+
+[Student]: Okay, why? Why does this promise me that?
+
+[02:03:15]
+[Lecturer]: Okay, because—so let's—because then what I'm going to get is I'm going to get $\chi$... let me call it $R_\chi(z_0) e^{-i z_0 \tau}$. Okay? Now let's assume I have two of those; they need to cancel each other.
+
+[Student]: But if $\chi$ has a phase also that cancels out, like, this phase, so we can have...
+
+[Lecturer]: $\chi$ has a phase...
+
+[Student]: Like, if $\chi$ is the $f$ you wrote there times a phase, then it cancels...
+
+[Lecturer]: No, but if $\chi$ has that phase for cancellation, then I would argue that the integral doesn't go to zero anymore when...
+
+[Student]: Yes, you're right.
+
+[Lecturer]: Okay.
+
+[02:04:15]
+[Lecturer]: Yeah, but maybe, okay. Maybe we should sharpen... I wonder if I wrote that. I think I have a more elegant argument here, let's see. So, moreover, we may look at the direct Fourier transform. As $z \to \infty$... as $z \to \infty$, since it's finite and the Fourier transform exists, it decays exponentially to zero as $z \to \infty$ in the upper half-plane.
+
+[02:05:50]
+[Lecturer]: Okay, let's continue next week. What we have left to do in linear response theory is: I want to show you a Kramers-Kronig relation that these... Because of this analyticity, you know that analytic functions have a special relationship between the real and imaginary part. And this is a very useful way. So many times people would do absorption experiments and infer, you know, something about the non-dissipative part of the response function, or vice versa, do a reflectivity experiment and infer something about absorption, and so on and so forth. So this is a very powerful experimental tool. That's called the Kramers-Kronig relation.
+
+[02:06:50]
+[Lecturer]: That's one thing, but the only challenge is that it requires us to know the entire frequency dependence of $\chi(\omega)$, and typically in an experiment or in a calculation you would only have a finite range of frequencies. That's one thing. Then we're also going to talk about another crucial thing, very crucial for our course, is to make a connection between Matsubara response functions—I mean response functions—so, you know, the calculation of Matsubara response functions can be done here on this imaginary axis, and how we can relate that to real-frequency response functions.
+
+[02:07:35]
+[Lecturer]: Let's see if I have any other... I don't remember if there's anything else. And then we'll move to the next part of the course, which I don't even think I've decided yet. We said maybe renormalization group, right? Let's do RG. Okay? Good.
+
+[02:08:05]
+[Lecturer]: Have a nice weekend, and somehow I survived another lecture.
+
+[Student]: [Speaking in Hebrew] Wait, there are functions where the integral over the upper half-plane gives zero, but they are not analytic.
+
+[Lecturer]: [Speaking in Hebrew] That's obvious.
+
+[Student]: [Speaking in Hebrew] No, even with the phase, like with the $e^{-i z \tau}$, that are not analytic in the upper half-plane. Yes, that there is some function $\chi(z) e^{-i z t}$...
+
+[Lecturer]: [Speaking in Hebrew] Does he have an example?
+
+[Student]: [Speaking in Hebrew] So he gave an example that I haven't had time to check yet if it's right or not.
+
+[Lecturer]: [Speaking in Hebrew] Okay. Maybe he's right, but he claims there is. That's very basic theory, I'll also check. Okay.

@@ -1,0 +1,716 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{1}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=eND8MGPWPoY}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 1: מוטיבציה, שדות קלאסיים וקוונטיזציה של שדה קליין-גורדון}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.15cm}
+  {\color{navy}\rule{\textwidth}{1.6pt}}\\[0.55em]
+  {\Large\color{navy} תורת שדות קוונטית}\\[0.35em]
+  {\LARGE\bfseries\color{navy} הרצאה 1: מוטיבציה, שדות קלאסיים וקוונטיזציה של שדה קליין--גורדון}\\[0.55em]
+  {\normalsize\color{slate} פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 20.3.2025}\\[0.45em]
+  {\color{navy}\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.45cm}
+
+\begin{glancebox}
+  \begin{itemize}
+    \item \textbf{כשל הסיבתיות במכניקת קוונטים חד-חלקיקית:} הפרופגטור של חלקיק חופשי לא יחסותי ($H = \hat{p}^2/2m$), המתקבל מסיבוב ויק $\tau = it$ למשוואת הדיפוזיה עם $D = \hbar/(2m)$, אינו מתאפס בשום מרחק סופי. גם החלפת יחס הנפיצה ליחסותי $E_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$ יוצרת קונוס אור אך משאירה זליגה מעריכית מחוץ לקונוס האור:
+    \[
+      K(\vec{x},t;\vec{x}',t') \sim \exp\!\left(-m\sqrt{|\vec{x}-\vec{x}'|^2 - (t-t')^2}\right), \qquad |\vec{x}-\vec{x}'| > |t-t'|.
+    \]
+    \item \textbf{פורמליזם לגרנז'יאני, משפט נתר וטנזור אנרגיה--תנע:} עקרון הפעולה הסטציונרית $\delta S/\delta\varphi = 0$ מניב את משוואות אוילר--לגרנז' $\partial_\mu\!\left[\partial\mathcal{L}/\partial(\partial_\mu\varphi)\right] = \partial\mathcal{L}/\partial\varphi$. כל סימטריה רציפה ($\Delta\mathcal{L} = \partial_\mu J^\mu$) מולידה זרם שמור $j^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\Delta\varphi - J^\mu$ המקיים $\partial_\mu j^\mu = 0$: סימטריית פאזה $U(1)$ נותנת את זרם המטען/ההסתברות, והזזות במרחב--זמן נותנות את טנזור האנרגיה--תנע $T^\mu{}_\nu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\partial_\nu\varphi - \delta^\mu{}_\nu\mathcal{L}$.
+    \item \textbf{קוונטיזציה קנונית של שדה קליין--גורדון:} קידום השדה והתנע הצמוד $\pi = \partial\mathcal{L}/\partial\dot{\varphi}$ לאופרטורים המקיימים $[\varphi(\vec{x}), \pi(\vec{y})] = i\delta^{(3)}(\vec{x}-\vec{y})$ ולכסון במרחב התנע הופכים את השדה לאוסף מתנדים הרמוניים בלתי תלויים בתדירות $\omega_{\vec{p}} = \sqrt{c^2\vec{p}^2 + \omega_0^2}$:
+    \[
+      H = \int\frac{d^3p}{(2\pi)^3}\,\omega_{\vec{p}}\!\left(a^\dagger_{\vec{p}} a_{\vec{p}} + \frac{1}{2}[a_{\vec{p}}, a^\dagger_{\vec{p}}]\right), \qquad \vec{P} = \int\frac{d^3p}{(2\pi)^3}\,\vec{p}\,a^\dagger_{\vec{p}} a_{\vec{p}}\,.
+    \]
+    העירורים הקוונטיים $a^\dagger_{\vec{p}}$ הם החלקיקים של התורה (פוטונים, פונונים או בוזונים סקלריים).
+    \item \textbf{נרמול אינווריאנטי לורנץ:} מכיוון שמדד התנע התלת-ממדי משתנה תחת בוסט לורנץ לפי $\delta^{(3)}(\vec{p}-\vec{q}) = (E'/E)\delta^{(3)}(\vec{p}'-\vec{q}')$, מגדירים מצבים חד-חלקיקיים מנורמלים לורנץ-אינווריאנטית $|\vec{p}\rangle = \sqrt{2\omega_{\vec{p}}}\,a^\dagger_{\vec{p}}|0\rangle$, כך שמתקיים $\langle\vec{p}|\vec{q}\rangle = 2\omega_{\vec{p}}(2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})$.
+    \item \textbf{פתרון בעיית הסיבתיות באמצעות יחס החילוף:} פונקציית הקורלציה הדו-נקודתית $D(x-y) = \langle 0|\varphi(x)\varphi(y)|0\rangle$ דועכת מעריכית אך נותרת שונה מאפס מחוץ לקונוס האור. אולם השפעה סיבתית בין מדידות נשלטת על ידי הקומוטטור:
+    \[
+      [\varphi(x), \varphi(y)] = D(x-y) - D(y-x) = 0 \qquad \forall\,(x-y)^2 < 0\,,
+    \]
+    המתאפס זהותית במרווחים דמויי-מרחב כתוצאה מאינווריאנטיות לורנץ ומהתאבכות הורסת בין התפשטות חלקיק לאנטי-חלקיק.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize\color{slate} מסמך זה מניח את היסודות הפורמליים והפיזיקליים של תורת שדות קוונטית יחסותית דרך השדה הסקלרי החופשי (קליין--גורדון).}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\vspace{0.30cm}
+
+\section*{טבלת סימונים ומוסכמות}
+\vspace{0.02cm}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{} p{12.2cm} >{$}c<{$} @{}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרות} & \multicolumn{1}{c@{}}{\textbf{סימון}} \\
+\midrule
+ארבע-מיקום $x^\mu = (t,\vec{x})$ וארבע-נגזרת $\partial_\mu = (\partial_t, \nabla)$ ביחידות טבעיות $\hbar = c = 1$; מטריקה $\eta_{\mu\nu} = \mathrm{diag}(1,-1,-1,-1)$. & x^\mu,\,\partial_\mu,\,\eta_{\mu\nu} \\
+ארבע-תנע על מעטפת המסה $p^\mu = (\omega_{\vec{p}}, \vec{p})$ עם מכפלה פנימית $p\cdot x = p_\mu x^\mu = \omega_{\vec{p}} t - \vec{p}\cdot\vec{x}$. & p^\mu,\, p\cdot x \\
+פרופגטור (אמפליטודת מעבר) חד-חלקיקי $\langle\vec{x}|e^{-iH(t-t')/\hbar}|\vec{x}'\rangle$; זמן מדומה (אוקלידי) $\tau = it$ ומקדם דיפוזיה $D = \hbar/(2m)$. & K(\vec{x},t;\vec{x}',t'),\, \tau,\, D \\
+הפעולה $S = \int L(t)\,dt = \int d^4x\,\mathcal{L}$, הלגרנז'יאן $L$ וצפיפות הלגרנז'יאן $\mathcal{L}(\varphi, \partial_\mu\varphi)$. & S,\, L,\, \mathcal{L} \\
+שדה סקלרי (ממשי או מרוכב) וצפיפות התנע הקנוני הצמוד $\pi(\vec{x},t) = \partial\mathcal{L}/\partial\dot{\varphi}$. & \varphi(x),\, \pi(x) \\
+פרמטרי מודל הפונון האופטי / קליין--גורדון: צפיפות מסה $\rho$, מהירות גלים $c$ ותדירות פער $\omega_0$ (או מסה $m$). & \rho,\, c,\, \omega_0,\, m \\
+זרם נתר השמור ($\partial_\mu j^\mu = 0$) ואיבר השפה המתלווה לווריאציית הסימטריה ($\Delta\mathcal{L} = \partial_\mu J^\mu$). & j^\mu,\, J^\mu \\
+טנזור האנרגיה--תנע הקנוני $T^\mu{}_\nu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\partial_\nu\varphi - \delta^\mu{}_\nu\mathcal{L}$; רכיביו $T^{00} = \mathcal{H}$ ו-$T^{0i} = -\pi\partial_i\varphi$. & T^\mu{}_\nu,\, \mathcal{H} \\
+יחס הנפיצה של מוד בעל תנע $\vec{p}$: $\omega_{\vec{p}} = \sqrt{c^2\vec{p}^2 + \omega_0^2}$ (וב-$c=1, \omega_0=m$: $\omega_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$). & \omega_{\vec{p}},\, E_{\vec{p}} \\
+אופרטורי השמדה ויצירה של מוד בעל תנע $\vec{p}$, המקיימים $[a_{\vec{p}}, a^\dagger_{\vec{p}'}] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{p}')$. & a_{\vec{p}},\, a^\dagger_{\vec{p}} \\
+מצב הוואקום ($a_{\vec{p}}|0\rangle = 0$) ומצב חד-חלקיקי מנורמל לורנץ-אינווריאנטית $|\vec{p}\rangle = \sqrt{2\omega_{\vec{p}}}\,a^\dagger_{\vec{p}}|0\rangle$. & |0\rangle,\, |\vec{p}\rangle \\
+האופרטור ההמילטוניאני $H = \int d^3x\,\mathcal{H}$ ואופרטור התנע הכולל $\vec{P} = -\int d^3x\,\pi\nabla\varphi$. & H,\, \vec{P} \\
+מטריצת טרנספורמציית לורנץ והאופרטור האוניטרי המממש אותה במרחב הילברט: $U(\Lambda)|\vec{p}\rangle = |\Lambda\vec{p}\rangle$. & \Lambda,\, U(\Lambda) \\
+פונקציית הקורלציה הדו-נקודתית (פונקציית וייטמן): $D(x-y) = \langle 0|\varphi(x)\varphi(y)|0\rangle$. & D(x-y) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+
+\section{מוטיבציה לתורת שדות קוונטית ובעיית הסיבתיות היחסותית}
+\label{sec:motivation}
+
+\subsection[משדות קלאסיים לשדות קוונטיים]{משדות קלאסיים לשדות קוונטיים\timestamp{00:09:20}{560}}
+
+תורת שדות קוונטית (\textenglish{Quantum Field Theory, QFT}) היא באופן מהותי הפעלת עקרונות מכניקת הקוונטים לתיאור הדינמיקה של שדות קלאסיים, ממש כשם שמכניקת הקוונטים הסטנדרטית מתארת את הדינמיקה של חלקיקים בדידים באמצעות קוונטיזציה של קואורדינטות המיקום והתנע הקנוניים $(q_i, p_i)$.
+
+תיאור מערכות פיזיקליות במונחי שדות הוא כלי עוצמתי ביותר כבר בפיזיקה הקלאסית: הידרודינמיקה, אלקטרודינמיקה ואופטיקה קלאסית, תופעות גלים, דיפוזיה, אלסטיות, גבישים נוזליים וכבידה --- בכולן לא ניתן או לא מעשי לתאר את המערכת כאוסף חלקיקים נקודתיים, והמעבר לשדות רציפים חושף מבנה מתמטי ופיזיקלי אחיד. השאיפה הטבעית היא ליהנות מאותה עוצמה גם במשטרים שבהם החומר והעירורים הם קוונטיים (כלומר מפגינים תופעות חסרות מקבילה קלאסית, כגון קוונטיזציה של פונונים באלסטיות, תופעות קוונטיות בגלים ושאלת הכבידה הקוונטית).
+
+מעבר למוטיבציה הכללית הזו, קיימת בעיה קונקרטית ומחייבת שהתגלתה כבר בראשית ימיה של מכניקת הקוונטים: \textbf{בניית תורה קוונטית יחסותית המכבדת את עקרון הסיבתיות}. משוואת שרדינגר היא לא יחסותית בעליל, אך כפי שיתברר להלן, גם ניסיון תמים "לתקן" את יחס הנפיצה במסגרת תורה חד-חלקיקית נכשל בשמירה על סיבתיות. כישלון זה הוא שמאלץ אותנו לנטוש את תמונת החלקיק היחיד ולעבור לתורת שדות קוונטית.
+
+\subsection[הפרופגטור של חלקיק חופשי וסיבוב ויק]{הפרופגטור של חלקיק חופשי וסיבוב ויק\timestamp{00:15:45}{945}}
+
+כדי לכמת את בעיית הסיבתיות, נתבונן בחלקיק חופשי לא יחסותי בעל המילטוניאן $H = \hat{\vec{p}}^2 / (2m)$ ב-$d$ ממדי מרחב. \textbf{הפרופגטור} (אמפליטודת המעבר) של החלקיק ממיקום $\vec{x}'$ בזמן $t'$ למיקום $\vec{x}$ בזמן $t$ מוגדר על ידי:
+\begin{equation}
+  K(\vec{x}, t; \vec{x}', t') = \langle \vec{x} | e^{-\frac{i}{\hbar} H (t - t')} | \vec{x}' \rangle\,.
+  \label{eq:nr_propagator_def}
+\end{equation}
+גודל זה הוא אמפליטודת הסתברות מרוכבת, כך ש-$|K(\vec{x},t;\vec{x}',t')|^2$ פרופורציוני לצפיפות ההסתברות למדוד את החלקיק ב-$\vec{x}$ בזמן $t$ אם הוכן במצב ממוקם ב-$\vec{x}'$ בזמן $t'$.
+
+ניתן לחשב את משוואה~\eqref{eq:nr_propagator_def} בכמה שיטות שקולות --- באמצעות אינטגרל מסלול, התמרת פורייה במרחב התנע, או \textbf{סיבוב ויק (\textenglish{Wick rotation})} המקשר בין משוואת שרדינגר למשוואת הדיפוזיה. הפרופגטור $K(\vec{x},t;\vec{x}',t')$ הוא פונקציית גרין של משוואת שרדינגר החופשית:
+\begin{equation}
+  \left(i\hbar \partial_t + \frac{\hbar^2}{2m}\nabla^2\right)\psi(\vec{x}, t) = 0\,.
+  \label{eq:free_schrodinger}
+\end{equation}
+נבצע המשכה אנליטית לזמן מדומה (זמן אוקלידי) $\tau = i t$, כך ש-$\partial_t = i\partial_\tau$ ומכאן $i\hbar\partial_t = -\hbar\partial_\tau$. בחלוקה ב-$(-\hbar)$ הופכת משוואה~\eqref{eq:free_schrodinger} בדיוק למשוואת הדיפוזיה הקלאסית:
+\begin{equation}
+  \left(\partial_\tau - D\nabla^2\right)\rho(\vec{x}, \tau) = 0\,, \qquad D \equiv \frac{\hbar}{2m}\,.
+  \label{eq:diffusion_eq}
+\end{equation}
+גרעין הדיפוזיה הידוע ב-$d$ ממדי מרחב (הפתרון לתנאי התחלה $\delta^{(d)}(\vec{x}-\vec{x}')$ ב-$\tau = \tau'$) הוא גאוסיאן:
+\begin{equation}
+  G_{\mathrm{diff}}(\vec{x}-\vec{x}', \tau-\tau') = \left(\frac{1}{\sqrt{4\pi D(\tau - \tau')}}\right)^d \exp\!\left[-\frac{(\vec{x}-\vec{x}')^2}{4D(\tau-\tau')}\right].
+  \label{eq:diffusion_kernel}
+\end{equation}
+נמשיך את משוואה~\eqref{eq:diffusion_kernel} אנליטית חזרה לזמן ממשי על ידי ההצבה $\tau - \tau' = i(t - t')$ ו-$D = \hbar/(2m)$: המכנה בפקטור הנרמול הופך ל-$4\pi D\tau = 2\pi i \hbar(t-t')/m$, ואילו המעריך הופך ל-$-\frac{m(\vec{x}-\vec{x}')^2}{2i\hbar(t-t')} = +i\frac{m(\vec{x}-\vec{x}')^2}{2\hbar(t-t')}$. מכאן מתקבל הפרופגטור המדויק של חלקיק חופשי לא יחסותי:
+
+\begin{defbox}{הפרופגטור של חלקיק חופשי לא יחסותי (ב-$d$ ממדים)}
+\begin{equation}
+  K(\vec{x}, t; \vec{x}', t') = \left(\frac{m}{2\pi i \hbar (t - t')}\right)^{d/2} \exp\!\left[i\,\frac{m(\vec{x}-\vec{x}')^2}{2\hbar(t-t')}\right].
+  \label{eq:nr_propagator_exact}
+\end{equation}
+\end{defbox}
+
+דרך ישירה נוספת לקבל את משוואה~\eqref{eq:nr_propagator_exact} היא הכנסת מערכת שלמה של מצבי תנע (או וקטור גל $\vec{k} = \vec{p}/\hbar$):
+\begin{equation}
+  K(\vec{x}, t; \vec{x}', t') = \int \frac{d^d k}{(2\pi)^d}\, e^{i\vec{k}\cdot(\vec{x}-\vec{x}')}\, e^{-i\frac{\hbar k^2}{2m}(t-t')}\,,
+  \label{eq:nr_propagator_fourier}
+\end{equation}
+שהיא אינטגרל גאוסי מרוכב המניב את משוואה~\eqref{eq:nr_propagator_exact} בדיוק.
+
+\begin{aibox}{השלמה: גזירת הפרופגטור בפורמליזם אינטגרל המסלול}
+פירוק אופרטור ההתפתחות ל-$N$ צעדי זמן אינפיניטסימליים $\Delta t = (t-t')/N$, כלומר $e^{-iH(t-t')/\hbar} = \left(e^{-i\frac{\hat{p}^2}{2m\hbar}\Delta t}\right)^N$, והחדרת $N-1$ פירוקי יחידה $\int d^d x_j\,|\vec{x}_j\rangle\langle\vec{x}_j| = \idop$ (ועוד $N$ פירוקי יחידה במרחב התנע) מובילים לייצוג אינטגרל המסלול החד-חלקיקי:
+\begin{align*}
+  K(\vec{x},t;\vec{x}',t') &= \int_{\vec{x}(t')=\vec{x}'}^{\vec{x}(t)=\vec{x}} \mathcal{D}[\vec{x}]\,\exp\!\left(\frac{i}{\hbar}\int_{t'}^{t} dt''\,\frac{m\dot{\vec{x}}^2}{2}\right) \\
+  &= \lim_{N\to\infty}\left(\frac{Nm}{2\pi i\hbar(t-t')}\right)^{dN/2} \int_{-\infty}^{\infty}\!\left(\prod_{j=1}^{N-1} d^d x_j\right) \exp\!\left[\frac{im}{2\hbar}\sum_{j=1}^{N}\frac{(\vec{x}_j - \vec{x}_{j-1})^2}{\Delta t}\right].
+\end{align*}
+האינטגרלים על $\vec{x}_1, \dots, \vec{x}_{N-1}$ הם אינטגרלים גאוסיים ברצף המתכנסים בדיוק אל משוואה~\eqref{eq:nr_propagator_exact}, ובדיקת הצבת משוואה~\eqref{eq:nr_propagator_exact} במשוואת שרדינגר~\eqref{eq:free_schrodinger} מאשרת שהיא מאפסת את האופרטור לכל $t > t'$.
+\end{aibox}
+
+המשמעות הפיזיקלית של משוואה~\eqref{eq:nr_propagator_exact} ברורה ומטרידה מבחינה יחסותית: לכל $t > t'$ קצר ככל שיהיה, אמפליטודת ההסתברות $K(\vec{x},t;\vec{x}',t')$ שונה מאפס בכל נקודה במרחב, כולל במרחקים שרירותיים $|\vec{x}-\vec{x}'| > c(t-t')$. לפיכך החלקיק יכול להתפשט במהירות העולה על מהירות האור, בסתירה גלויה לסיבתיות יחסותית.
+
+\subsection[ניסיון התיקון באמצעות יחס נפיצה יחסותי וכישלונו]{ניסיון התיקון באמצעות יחס נפיצה יחסותי וכישלונו\timestamp{00:28:40}{1720}}
+
+בתצוגת פורייה~\eqref{eq:nr_propagator_fourier}, מהירות ההתפשטות האינסופית נראית קשורה ליחס הנפיצה הלא יחסותי $E(\vec{p}) = \vec{p}^2/(2m)$ שמהירות החבורה שלו $v_g = p/m$ אינה חסומה. הצעה טבעית ראשונה היא להחליף את ההמילטוניאן החד-חלקיקי ביחס הנפיצה היחסותי $H = \sqrt{\hat{\vec{p}}^2 + m^2}$ (ביחידות טבעיות $\hbar = c = 1$, או במפורש $E_{\vec{p}} = \sqrt{c^2\vec{p}^2 + m^2c^4}$):
+\begin{equation}
+  K_{\mathrm{rel}}(\vec{x},t;\vec{x}',t') = \langle\vec{x}|e^{-i\sqrt{\hat{\vec{p}}^2+m^2}(t-t')}|\vec{x}'\rangle = \int \frac{d^3p}{(2\pi)^3}\, e^{i\vec{p}\cdot(\vec{x}-\vec{x}') - i\sqrt{\vec{p}^2+m^2}(t-t')}\,.
+  \label{eq:rel_qm_propagator}
+\end{equation}
+(הגבול חסר המסה הוא $E_{\vec{p}} = |\vec{p}|$.) החלפה זו אכן יוצרת \textbf{קונוס אור (\textenglish{light cone})} במרחב--זמן, $|\vec{x}-\vec{x}'| = c|t-t'|$, כמודגם באיור~\ref{fig:lightcone}: בתוך קונוס האור (מרווחים דמויי-זמן, $|\vec{x}-\vec{x}'| < c|t-t'|$) הפרופגטור מתנודד, ואילו מחוץ לקונוס האור (מרווחים דמויי-מרחב, $|\vec{x}-\vec{x}'| > c|t-t'|$) הוא דועך מעריכית:
+\begin{equation}
+  K_{\mathrm{rel}}(\vec{x},t;\vec{x}',t') \sim \exp\!\left(-m\sqrt{|\vec{x}-\vec{x}'|^2 - (t-t')^2}\right), \qquad |\vec{x}-\vec{x}'| > |t-t'|\,.
+  \label{eq:rel_qm_spacelike}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.08]
+  % Shaded regions (symmetric light cone: |x| = |ct| from -2.6 to +2.6)
+  \fill[navy!10] (0,0) -- (2.6,2.6) -- (-2.6,2.6) -- cycle;
+  \fill[navy!10] (0,0) -- (2.6,-2.6) -- (-2.6,-2.6) -- cycle;
+  \fill[ochre!10] (0,0) -- (2.6,2.6) -- (4.1,2.6) -- (4.1,-2.6) -- (2.6,-2.6) -- cycle;
+  \fill[ochre!10] (0,0) -- (-2.6,2.6) -- (-4.1,2.6) -- (-4.1,-2.6) -- (-2.6,-2.6) -- cycle;
+
+  % Axes
+  \draw[-{Stealth[length=2.4mm]}, thick, slate] (-4.2,0) -- (4.3,0) node[right, black] {$|\vec{x}-\vec{x}'|$};
+  \draw[-{Stealth[length=2.4mm]}, thick, slate] (0,-2.75) -- (0,2.95) node[above, black] {$c(t-t')$};
+
+  % Light cone lines
+  \draw[burgundy, very thick, dashed] (-2.6,-2.6) -- (2.6,2.6);
+  \draw[burgundy, very thick, dashed] (-2.6,2.6) -- (2.6,-2.6);
+
+  % Light-cone label
+  \node[burgundy, font=\footnotesize, fill=white, inner sep=1.5pt] at (3.05,2.22) {$|\vec{x}-\vec{x}'| = c|t-t'|$};
+
+  % Region labels
+  \node[navy, font=\footnotesize\bfseries, align=center] at (0,2.05) {Timelike (Inside Cone)\\Oscillatory propagation};
+  \node[navy, font=\footnotesize\bfseries] at (0,-2.08) {Past Light Cone};
+  \node[ochre!85!black, font=\footnotesize\bfseries, align=center] at (2.95,0.68) {Spacelike\\Exponential decay};
+  \node[ochre!85!black, font=\footnotesize, fill=white, inner sep=1.5pt] at (2.95,-0.55) {$\sim e^{-m\sqrt{r^2 - (\Delta t)^2}}$};
+  \node[ochre!85!black, font=\footnotesize\bfseries, align=center] at (-2.85,0.58) {Spacelike\\(Outside Cone)};
+
+  % Origin marker
+  \fill[navy] (0,0) circle (2.2pt);
+\end{tikzpicture}
+\end{english}
+\caption{מבנה קונוס האור עבור הפרופגטור היחסותי החד-חלקיקי~\eqref{eq:rel_qm_propagator}. בתוך קונוס האור (כחול) הפרופגטור מתנודד, ואילו מחוץ לקונוס האור (כתום) קיימת דעיכה מעריכית $\sim \exp(-m\sqrt{r^2 - \Delta t^2})$ על סקאלת אורך גל קומפטון $m^{-1}$, אך האמפליטודה נותרת שונה מאפס ולכן הסיבתיות עדיין מופרת.}
+\label{fig:lightcone}
+\end{figure}
+
+\begin{aibox}{השלמה: הערכת נקודת האוכף במרווח דמוי-מרחב}
+במעבר לקואורדינטות כדוריות במרחב התנע, עם $r = |\vec{x}-\vec{x}'|$ ו-$\Delta t = t - t'$, האינטגרל הזוויתי במשוואה~\eqref{eq:rel_qm_propagator} נותן:
+\[
+  K_{\mathrm{rel}}(r,\Delta t) = \frac{1}{2\pi^2 r} \int_0^\infty dp\, p\sin(pr)\, e^{-i\Delta t\sqrt{p^2+m^2}}
+  = \frac{1}{4\pi^2 i r}\int_{-\infty}^{\infty} dp\, p\, e^{i\left(pr - \Delta t\sqrt{p^2+m^2}\right)}.
+\]
+כאשר $r > |\Delta t|$ (מרווח דמוי-מרחב), נקודת האוכף של הפאזה $\Phi(p) = i\left(pr - \Delta t\sqrt{p^2+m^2}\right)$ מקיימת $\Phi'(p_s) = 0$, כלומר:
+\[
+  r = \Delta t\,\frac{p_s}{\sqrt{p_s^2 + m^2}} \implies p_s^2(r^2 - \Delta t^2) = -m^2 r^2 \implies p_s = i\,\frac{m r}{\sqrt{r^2 - \Delta t^2}}\,.
+\]
+בבחירת הענף האנליטי המתאים $\sqrt{p_s^2+m^2} = i\,\frac{m\Delta t}{\sqrt{r^2 - \Delta t^2}}$ (המקיים $p_s/\sqrt{p_s^2+m^2} = r/\Delta t$), מתקבל ערך הפאזה בנקודת האוכף:
+\[
+  \Phi(p_s) = i\,p_s r - i\,\Delta t\sqrt{p_s^2+m^2} = -\frac{m(r^2 - \Delta t^2)}{\sqrt{r^2 - \Delta t^2}} = -m\sqrt{r^2 - \Delta t^2}\,,
+\]
+ומכאן הדעיכה המעריכית~\eqref{eq:rel_qm_spacelike}.
+\end{aibox}
+
+אף שזנב זה קטן מעריכית במרחקים הגדולים מאורך גל קומפטון $\hbar/(mc)$, ההסתברות למצוא את החלקיק מחוץ לקונוס האור נותרת \textbf{סופית ושונה מאפס}. מכאן נובעת מסקנה עקרונית: תורת קוונטים יחסותית של חלקיק יחיד אינה יכולה להיות סיבתית. תורת שדות קוונטית פותרת בעיה זו בשני מרכיבים המשלימים זה את זה (שיוכחו בפרק~\ref{sec:causality}):
+\begin{enumerate}
+  \item השאלה הפיזיקלית הנכונה לסיבתיות היא האם מדידות בשני מאורעות מופרדים דמויי-מרחב יכולות להשפיע זו על זו, כלומר האם אופרטורי השדה מתחלפים: $[\varphi(x), \varphi(y)] = 0$ לכל $(x-y)^2 < 0$.
+  \item התאפסות זו נובעת מקיומו של אנטי-חלקיק (עירור בעל אותה מסה המתקדם בכיוון ההפוך), כך שאמפליטודת התפשטות חלקיק מ-$y$ ל-$x$ מתבטלת בדיוק מול אמפליטודת התפשטות אנטי-חלקיק מ-$x$ ל-$y$ מחוץ לקונוס האור.
+\end{enumerate}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{יסודות תורת השדות הקלאסית ומשפט נתר}
+\label{sec:classical_ft}
+
+\subsection[הפורמליזם הלגרנז'יאני ומשוואות אוילר--לגרנז']{הפורמליזם הלגרנז'יאני ומשוואות אוילר--לגרנז'\timestamp{00:32:55}{1975}}
+
+במכניקה אנליטית של מערכות רציפות מתארים מערכת פיזיקלית באמצעות פונקציונל סקלרי הנקרא \textbf{הפעולה (\textenglish{action})}:
+\begin{equation}
+  S[\varphi] = \int dt\, L(t) = \int d^{d+1}x\,\mathcal{L}\bigl(\varphi(x), \partial_\mu\varphi(x)\bigr)\,,
+  \label{eq:action_def}
+\end{equation}
+כאשר $L(t) = \int d^d x\,\mathcal{L}(t, \vec{x})$ הוא הלגרנז'יאן ו-$\mathcal{L}$ היא \textbf{צפיפות הלגרנז'יאן}. במרחב--זמן ארבע-ממדי ($d=3$) נסמן $d^4x = dt\,d^3x$ ו-$\partial_\mu = (\partial_t, \nabla)$ (כאן ובמשך הפיתוח הקלאסי נשמור תחילה על המהירות $c$ וצפיפות המסה $\rho$ במפורש, ובהמשך נעבור ליחידות טבעיות).
+
+משוואות התנועה הקלאסיות נקבעות מעקרון הפעולה הסטציונרית $\delta S = 0$. עבור וריאציה אינפיניטסימלית של השדה $\varphi(x) \to \varphi(x) + \delta\varphi(x)$ (המובילה ל-$\delta(\partial_\mu\varphi) = \partial_\mu(\delta\varphi)$):
+\begin{align}
+  \delta S &= \int d^4x \left[\frac{\partial\mathcal{L}}{\partial\varphi}\,\delta\varphi + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\,\partial_\mu(\delta\varphi)\right] \nonumber \\
+  &= \int d^4x \left[\frac{\partial\mathcal{L}}{\partial\varphi} - \partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\right)\right]\delta\varphi + \int_{\partial\Omega} d^3 x_\mu \left[\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\,\delta\varphi\right],
+  \label{eq:action_variation}
+\end{align}
+כאשר במעבר לשורה השנייה בוצעה אינטגרציה בחלקים (באמצעות משפט גאוס במרחב--זמן) המפרידה בין איבר נפח (פנים התחום) לאיבר שפה על $\partial\Omega$. בהנחה שאיברי השפה מתאפסים (למשל $\delta\varphi|_{\partial\Omega} = 0$), הדרישה $\delta S / \delta\varphi = 0$ לכל וריאציה שרירותית $\delta\varphi$ בפנים התחום מניבה את \textbf{משוואות אוילר--לגרנז' לשדות}:
+
+\begin{defbox}{משוואת אוילר--לגרנז' עבור שדה סקלרי $\varphi(x)$}
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial\varphi} = \partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\right).
+  \label{eq:euler_lagrange}
+\end{equation}
+\end{defbox}
+
+\paragraph{דוגמה מרכזית: שדה קליין--גורדון ופונון אופטי ארוך-גל.}
+נתבונן בצפיפות הלגרנז'יאן הריבועית של שדה סקלרי ממשי $\varphi(x)$:
+\begin{equation}
+  \mathcal{L} = \frac{\rho}{2}\left[\dot{\varphi}^2 - c^2(\nabla\varphi)^2 - \omega_0^2\varphi^2\right].
+  \label{eq:kg_lagrangian_phonon}
+\end{equation}
+תורה זו גנרית ביותר: בפיזיקת אנרגיות גבוהות (לאחר קביעת $\rho=1, c=1, \omega_0 = m$) זוהי \textbf{תורת שדה קליין--גורדון} של בוזון סקלרי מסיבי; ובפיזיקת חומר מעובה היא מתארת במדויק פונון אופטי אורכי בגביש קובי בקרבת מרכז אזור ברילואן (אורכי גל ארוכים), שבו $\rho$ היא צפיפות המסה, $c$ היא מהירות הגלים האופיינית ו-$\omega_0$ היא תדירות הפער האופטי במרכז האזור (המשחקת את תפקיד המסה).
+
+אם נגדיר מטריקה אלכסונית $g^{\mu\nu} = \mathrm{diag}(1, -c^2, -c^2, -c^2)$ (כך ש-$\partial^\mu\varphi = g^{\mu\nu}\partial_\nu\varphi = (\dot{\varphi}, -c^2\nabla\varphi)$), ניתן לכתוב $\dot{\varphi}^2 - c^2(\nabla\varphi)^2 = \partial_\mu\varphi\,\partial^\mu\varphi$, ומכאן:
+\[
+  \frac{\partial\mathcal{L}}{\partial\varphi} = -\rho\omega_0^2\varphi\,, \qquad \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)} = \rho\,\partial^\mu\varphi\,.
+\]
+הצבה במשוואת אוילר--לגרנז'~\eqref{eq:euler_lagrange} נותנת את \textbf{משוואת קליין--גורדון}:
+\begin{equation}
+  \rho\left(\partial_t^2 - c^2\nabla^2 + \omega_0^2\right)\varphi = 0 \quad \Longleftrightarrow \quad \left(\partial_\mu\partial^\mu + \omega_0^2\right)\varphi = 0\,.
+  \label{eq:kg_eom}
+\end{equation}
+
+\subsection[משפט נתר: סימטריות רציפות וזרמים שמורים]{משפט נתר: סימטריות רציפות וזרמים שמורים\timestamp{00:45:35}{2735}}
+
+\textbf{משפט נתר (\textenglish{Noether's theorem})} מקשר בין כל \textbf{סימטריה רציפה} של הפעולה לבין \textbf{זרם שמור} ($\partial_\mu j^\mu = 0$) ומטען שמור בזמן. נתבונן בטרנספורמציה רציפה אינפיניטסימלית בעלת פרמטר קטן $\alpha$ המשנה את השדה לפי:
+\begin{equation}
+  \varphi(x) \longrightarrow \varphi'(x) = \varphi(x) + \alpha\,\Delta\varphi(x)\,.
+  \label{eq:infinitesimal_sym}
+\end{equation}
+(הטרנספורמציה יכולה להיות פנימית --- פעולה ישירה על רכיבי השדה --- או לנבוע מטרנספורמציית קואורדינטות $x^\mu \to x'^\mu = x^\mu - \alpha^\mu$, שגם היא משרה שינוי $\Delta\varphi(x)$.) תחת הטרנספורמציה משתנה צפיפות הלגרנז'יאן לפי $\mathcal{L}(x) \to \mathcal{L}'(x) = \mathcal{L}(x) + \alpha\,\Delta\mathcal{L}(x)$.
+
+הטרנספורמציה~\eqref{eq:infinitesimal_sym} היא \textbf{סימטריה} של משוואות התנועה אם ורק אם שינוי הלגרנז'יאן הוא לכל היותר \textbf{נגזרת שלמה (איבר שפה)}:
+\begin{equation}
+  \Delta\mathcal{L}(x) = \partial_\mu J^\mu(x)\,,
+  \label{eq:sym_condition}
+\end{equation}
+משום שעל פי משפט גאוס, אינטגרל על דיברגנץ $\int d^4x\,\partial_\mu J^\mu$ תורם לפעולה רק איבר שפה ואינו משנה את משוואות אוילר--לגרנז'.
+
+מאידך, נחשב ישירות את הווריאציה $\alpha\,\Delta\mathcal{L}$ מתוך השינוי $\alpha\,\Delta\varphi$ של השדה, באמצעות כלל השרשרת ואינטגרציה בחלקים אלגברית (זהות לייבניץ):
+\begin{align}
+  \alpha\,\Delta\mathcal{L} &= \frac{\partial\mathcal{L}}{\partial\varphi}(\alpha\,\Delta\varphi) + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\,\partial_\mu(\alpha\,\Delta\varphi) \nonumber \\
+  &= \alpha\underbrace{\left[\frac{\partial\mathcal{L}}{\partial\varphi} - \partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\right)\right]}_{=\,0\text{ (אוילר--לגרנז')}}\Delta\varphi + \alpha\,\partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\,\Delta\varphi\right).
+  \label{eq:noether_direct_var}
+\end{align}
+לאורך מסלולי הפתרון הקלאסיים ("על קליפת התנועה", \textenglish{on-shell}) הסוגר הראשון מתאפס לפי משוואת אוילר--לגרנז'~\eqref{eq:euler_lagrange}. בהשוואת~\eqref{eq:noether_direct_var} עם תנאי הסימטריה~\eqref{eq:sym_condition} וצמצום $\alpha$, מתקבל $\partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\Delta\varphi - J^\mu\right) = 0$.
+
+\begin{defbox}{משפט נתר: הזרם השמור והמטען השמור}
+לכל סימטריה רציפה $\varphi \to \varphi + \alpha\Delta\varphi$ המקיימת $\Delta\mathcal{L} = \partial_\mu J^\mu$ קיים ארבע-זרם שמור (\textbf{זרם נתר}):
+\begin{equation}
+  j^\mu(x) = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\,\Delta\varphi - J^\mu(x)\,, \qquad \partial_\mu j^\mu(x) = 0\,.
+  \label{eq:noether_current}
+\end{equation}
+עבור מערכת מרובת שדות $\{\varphi_a\}$ סוכמים על כל הרכיבים: $j^\mu = \sum_a \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi_a)}\Delta\varphi_a - J^\mu$. מתוך משוואת הרציפות $\partial_t j^0 + \nabla\cdot\vec{j} = 0$ (ובהתאפסות השטף באינסוף) נובע ש\textbf{מטען נתר} $Q \equiv \int d^3x\,j^0(\vec{x},t)$ שמור בזמן: $dQ/dt = 0$.
+\end{defbox}
+
+\subsection[דוגמאות: סימטריית פאזה \textenglish{$U(1)$} וטנזור אנרגיה--תנע]{דוגמאות: סימטריית פאזה \textenglish{$U(1)$} וטנזור אנרגיה--תנע\timestamp{00:56:55}{3415}}
+
+\paragraph{דוגמה 1: שדה סקלרי מרוכב וסימטריית פאזה גלובלית \textenglish{$U(1)$}.}
+נתבונן בשדה סקלרי מרוכב $\varphi = (\varphi_1 + i\varphi_2)/\sqrt{2}$ (השקול לשני שדות ממשיים סימטריים בעלי אותה מסה), בעל צפיפות לגרנז'יאן (ב-$\rho=1, c=1, \omega_0 = m$):
+\begin{equation}
+  \mathcal{L} = |\partial_\mu\varphi|^2 - m^2|\varphi|^2 = (\partial_\mu\varphi^*)(\partial^\mu\varphi) - m^2\varphi^*\varphi\,.
+  \label{eq:complex_kg_lagrangian}
+\end{equation}
+התורה אינווריאנטית תחת הזזת פאזה גלובלית קבועה ($\alpha = \mathrm{const}$):
+\[
+  \varphi(x) \longrightarrow e^{i\alpha}\varphi(x) \approx \varphi(x) + i\alpha\varphi(x)\,, \qquad \varphi^*(x) \longrightarrow e^{-i\alpha}\varphi^*(x) \approx \varphi^*(x) - i\alpha\varphi^*(x)\,.
+\]
+כאן שני השדות הבלתי תלויים הם $\varphi$ ו-$\varphi^*$, עם $\Delta\varphi = i\varphi$, $\Delta\varphi^* = -i\varphi^*$, וצפיפות הלגרנז'יאן אינה משתנה כלל: $\Delta\mathcal{L} = 0$ (כלומר $J^\mu = 0$). נגזרות הלגרנז'יאן הן $\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)} = \partial^\mu\varphi^*$ ו-$\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi^*)} = \partial^\mu\varphi$. הצבה בנוסחת נתר~\eqref{eq:noether_current} מניבה:
+\begin{equation}
+  j^\mu = (\partial^\mu\varphi^*)(i\varphi) + (\partial^\mu\varphi)(-i\varphi^*) = i\left(\varphi\,\partial^\mu\varphi^* - \varphi^*\,\partial^\mu\varphi\right).
+  \label{eq:u1_noether_current}
+\end{equation}
+סימטריה גלובלית זו של פאזה רציפה היא יסוד מרכזי בתורת השדות: שבירה ספונטנית שלה עומדת בבסיס תופעות של עיבוי בוז--איינשטיין ועל-נוזליות, וכיול שלה ($\alpha \to \alpha(x)$) מוביל לאלקטרודינמיקה סקלרית ולמנגנון היגס.
+
+\begin{aibox}{הבהרה: צפיפות מטען מול צפיפות הסתברות בתורת קליין--גורדון}
+עבור גל מישורי $\varphi(x) \propto e^{i(\vec{p}\cdot\vec{x} - \omega t)}$ (עם $\partial^\mu = (\partial_t, -\nabla)$), חישוב ישיר של רכיבי משוואה~\eqref{eq:u1_noether_current} נותן:
+\[
+  j^0 = i(\varphi\dot{\varphi}^* - \varphi^*\dot{\varphi}) = -2\omega|\varphi|^2\,, \qquad \vec{j} = i(\varphi^*\nabla\varphi - \varphi\nabla\varphi^*) = -2\vec{p}|\varphi|^2\,,
+\]
+כך שמתקיים $\vec{j}/j^0 = \vec{p}/\omega = \vec{v}$ (מהירות החבורה היחסותית) ומשוואת הרציפות $\partial_t j^0 + \nabla\cdot\vec{j} = 0$. בניגוד למשוואת שרדינגר (שבה הצפיפות $\rho = |\psi|^2 \ge 0$ חיובית מוגדרת), כאן $j^0$ מחליף סימן עבור תדירויות שליליות $\omega \to -\omega$. לפיכך $j^\mu$ מתפרש בתורת השדות הקוונטית כ\textbf{זרם מטען שמור} (מספר החלקיקים פחות מספר האנטי-חלקיקים), ולא כצפיפות הסתברות חד-חלקיקית. (היפוך סימן כולל $\alpha \to -\alpha$ מגדיר $j^\mu = i(\varphi^*\partial^\mu\varphi - \varphi\partial^\mu\varphi^*)$ כך ש-$j^0 > 0$ לחלקיקים.)
+\end{aibox}
+
+\textbf{דוגמה 2: אינווריאנטיות להזזות במרחב--זמן וטנזור האנרגיה--תנע.}
+תורת קליין--גורדון אינה תלויה מפורשות בקואורדינטות $x^\mu$, ולכן היא אינווריאנטית תחת הזזה אינפיניטסימלית של מערכת הצירים:
+\begin{equation}
+  x^\mu \longrightarrow x'^\mu = x^\mu - \alpha^\mu\,.
+  \label{eq:translation_coord}
+\end{equation}
+כפי שממחיש איור~\ref{fig:translation}, נקודה פיזיקלית ששיעוריה במערכת הישנה הם $(x_0, y_0)$ מקבלת במערכת המוזזת ב-$-\vec{\alpha}$ את השיעורים $(x_0 + \alpha^x, y_0 + \alpha^y)$. לכן השדה המועתק בנקודה $x^\mu$ מקיים:
+\begin{equation}
+  \varphi'(x^\mu) = \varphi(x^\mu + \alpha^\mu) \approx \varphi(x^\mu) + \alpha^\nu\partial_\nu\varphi(x^\mu) \implies \alpha\,\Delta\varphi = \alpha^\nu\partial_\nu\varphi\,.
+  \label{eq:translation_field}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0]
+  % Old axes (black/navy)
+  \draw[-{Stealth[length=2.3mm]}, thick, navy] (0,0) -- (3.4,0) node[right] {$x$};
+  \draw[-{Stealth[length=2.3mm]}, thick, navy] (0,0) -- (0,2.7) node[above] {$y$};
+
+  % New shifted axes (ochre/blue-teal -> ochre)
+  \draw[-{Stealth[length=2.3mm]}, thick, ochre] (-1.2,-0.75) -- (2.6,-0.75) node[right] {$x'$};
+  \draw[-{Stealth[length=2.3mm]}, thick, ochre] (-1.2,-0.75) -- (-1.2,2.2) node[above] {$y'$};
+
+  % Shift vector -alpha
+  \draw[-{Stealth[length=2.3mm]}, very thick, burgundy] (0,0) -- (-1.2,-0.75);
+  \node[burgundy, font=\small, fill=white, inner sep=1pt] at (-0.68,-0.12) {$-\vec{\alpha}$};
+
+  % Physical point P
+  \fill[navy] (1.6,1.45) circle (2.5pt) node[above right, black, font=\small] {$P$};
+
+  % Projections onto old axes
+  \draw[dashed, slate, thin] (1.6,1.45) -- (1.6,0) node[below right, navy, font=\footnotesize] {$x_0$};
+  \draw[dashed, slate, thin] (1.6,1.45) -- (0,1.45) node[above left, navy, font=\footnotesize, fill=white, inner sep=1pt] {$y_0$};
+
+  % Projections onto new axes
+  \draw[dotted, ochre, thick] (1.6,0) -- (1.6,-0.75) node[below, ochre!90!black, font=\footnotesize] {$x_0 + \alpha^x$};
+  \draw[dotted, ochre, thick] (0,1.45) -- (-1.2,1.45) node[left, ochre!90!black, font=\footnotesize] {$y_0 + \alpha^y$};
+\end{tikzpicture}
+\end{english}
+\caption{הזזת מערכת צירים $x'^\mu = x^\mu - \alpha^\mu$ (הראשית מוזזת ב-$-\vec{\alpha}$): אותה נקודה פיזיקלית $P$ מקבלת קואורדינטות חדשות $(x_0 + \alpha^x, y_0 + \alpha^y)$, ולכן ערך השדה בנקודה בעלת תווית $x^\mu$ משתנה ל-$\varphi'(x^\mu) = \varphi(x^\mu + \alpha^\mu) \approx \varphi(x^\mu) + \alpha^\nu\partial_\nu\varphi$.}
+\label{fig:translation}
+\end{figure}
+
+בניגוד לדוגמה הקודמת, כאן $\Delta\mathcal{L} \neq 0$: מאחר ש-$\mathcal{L}(x)$ היא פונקציה סקלרית של המיקום במרחב--זמן (דרך השדה ונגזרותיו), היא עוברת טרנספורמציה זהה לזו של $\varphi$:
+\begin{equation}
+  \mathcal{L}(x) \longrightarrow \mathcal{L}(x + \alpha) \approx \mathcal{L}(x) + \alpha^\nu\partial_\nu\mathcal{L} = \mathcal{L}(x) + \alpha^\nu\partial_\mu\!\left(\delta^\mu{}_\nu\mathcal{L}\right),
+  \label{eq:translation_lagrangian}
+\end{equation}
+כך שאיבר השפה של נתר אינו מתאפס אלא שווה ל-$J^\mu = \alpha^\nu\delta^\mu{}_\nu\mathcal{L}$ (לכל פרמטר $\alpha^\nu$). בהצבה בזהות נתר~\eqref{eq:noether_direct_var} ובהוצאת הפרמטר השרירותי $\alpha^\nu$ והנגזרת $\partial_\mu$ מחוץ לסוגריים, מתקבל:
+\[
+  \alpha^\nu\,\partial_\mu\!\left(\frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\,\partial_\nu\varphi - \delta^\mu{}_\nu\mathcal{L}\right) = 0\,.
+\]
+מאחר שארבעת הפרמטרים $\alpha^\nu$ בלתי תלויים, מתקבלים ארבעה זרמים שמורים המאוגדים ב\textbf{טנזור האנרגיה--תנע הקנוני}:
+
+\begin{defbox}{טנזור האנרגיה--תנע הקנוני וחוקי שימור האנרגיה והתנע}
+\begin{equation}
+  T^\mu{}_\nu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\,\partial_\nu\varphi - \delta^\mu{}_\nu\mathcal{L}\,, \qquad \partial_\mu T^\mu{}_\nu = 0\,.
+  \label{eq:energy_momentum_tensor}
+\end{equation}
+הרכיב הזמני--זמני הוא \textbf{צפיפות האנרגיה (צפיפות ההמילטוניאן)}:
+\begin{equation}
+  T^{00} = T^0{}_0 = \frac{\partial\mathcal{L}}{\partial\dot{\varphi}}\,\dot{\varphi} - \mathcal{L} = \pi\dot{\varphi} - \mathcal{L} = \mathcal{H}\,,
+  \label{eq:T00}
+\end{equation}
+והרכיבים המעורבים (בהעלאת האינדקס המרחבי עם $\eta^{ij} = -\delta^{ij}$) נותנים את \textbf{צפיפות התנע המרחבי} והתנע הכולל השמור:
+\begin{equation}
+  T^{0i} = -T^0{}_i = -\pi\,\partial_i\varphi\,, \qquad \vec{P} = \int d^3x\,T^{0i}\hat{e}_i = -\int d^3x\,\pi(\vec{x})\,\nabla\varphi(\vec{x})\,.
+  \label{eq:T0i_momentum}
+\end{equation}
+\end{defbox}
+
+\subsection[הפורמליזם ההמילטוניאני לשדות]{הפורמליזם ההמילטוניאני לשדות\timestamp{01:18:35}{4715}}
+
+אף שהפורמליזם הלגרנז'יאני מבליט באופן טבעי את אינווריאנטיות לורנץ, הפורמליזם ההמילטוניאני הכרחי לביצוע קוונטיזציה קנונית ולזיהוי הספקטרום. בדומה למכניקה קלאסית, עוברים מהלגרנז'יאן להמילטוניאן באמצעות טרנספורם לז'נדר שבו התלות ב-$\dot{\varphi}$ מוחלפת בתלות ב\textbf{צפיפות התנע הקנוני הצמוד}:
+\begin{equation}
+  \pi(\vec{x}, t) \equiv \frac{\partial\mathcal{L}}{\partial\dot{\varphi}(\vec{x}, t)}\,, \qquad \frac{\delta H}{\delta\dot{\varphi}} = 0\,.
+  \label{eq:conjugate_momentum}
+\end{equation}
+ההמילטוניאן הכולל מתקבל מאינטגרציה מרחבית בלבד (ללא אינטגרל על הזמן):
+\begin{equation}
+  H = \int d^3x\,\mathcal{H}(\vec{x},t) = \int d^3x\left[\pi(\vec{x},t)\dot{\varphi}(\vec{x},t) - \mathcal{L}\right].
+  \label{eq:hamiltonian_def}
+\end{equation}
+עבור לגרנז'יאן הפונון האופטי / קליין--גורדון~\eqref{eq:kg_lagrangian_phonon} מקבלים $\pi = \partial\mathcal{L}/\partial\dot{\varphi} = \rho\dot{\varphi} \implies \dot{\varphi} = \pi/\rho$. הצבה ב-$\mathcal{H} = \pi\dot{\varphi} - \mathcal{L}$ נותנת:
+\[
+  \mathcal{H} = \frac{\pi^2}{\rho} - \frac{\rho}{2}\left[\frac{\pi^2}{\rho^2} - c^2(\nabla\varphi)^2 - \omega_0^2\varphi^2\right],
+\]
+ולאחר כינוס האיברים מתקבלת צפיפות האנרגיה החיובית-מוגדרת:
+\begin{equation}
+  \mathcal{H} = \frac{\pi^2}{2\rho} + \frac{\rho}{2}\left[c^2(\nabla\varphi)^2 + \omega_0^2\varphi^2\right].
+  \label{eq:kg_hamiltonian_density}
+\end{equation}
+טבלה~\ref{tab:particle_vs_field} מסכמת את ההקבלה המבנית בין מכניקת חלקיקים קלאסית לתורת שדות קלאסית.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{} p{5.5cm} p{5.5cm} p{3.8cm} @{}}
+\toprule
+\textbf{תורת שדות קלאסית} & \textbf{מכניקת חלקיקים בדידים} & \textbf{תכונה / מושג} \\
+\midrule
+שדה רציף $\varphi(\vec{x},t)$ ($\vec{x}$ הוא אינדקס רציף) & קואורדינטות $q_i(t)$ ($i=1,\dots,N$) & דרגות חופש \\
+$S = \int dt \int d^3x\,\mathcal{L}(\varphi,\partial_\mu\varphi)$ & $S = \int dt\,L(q_i, \dot{q}_i)$ & פעולה ולגרנז'יאן \\
+$\dfrac{\partial\mathcal{L}}{\partial\varphi} = \partial_\mu\!\left(\dfrac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\right)$ & $\dfrac{\partial L}{\partial q_i} = \dfrac{d}{dt}\!\left(\dfrac{\partial L}{\partial\dot{q}_i}\right)$ & משוואות אוילר--לגרנז' \\
+$\pi(\vec{x},t) = \dfrac{\partial\mathcal{L}}{\partial\dot{\varphi}(\vec{x},t)}$ & $p_i(t) = \dfrac{\partial L}{\partial\dot{q}_i(t)}$ & תנע קנוני צמוד \\
+$H = \int d^3x\left[\pi\dot{\varphi} - \mathcal{L}\right]$ & $H = \sum_i p_i\dot{q}_i - L$ & המילטוניאן \\
+$\partial_\mu j^\mu = 0,\; Q = \int d^3x\,j^0$ & $dQ/dt = 0$ & שימור לפי נתר \\
+\bottomrule
+\end{tabular}
+\caption{הקבלה מבנית בין הפורמליזם האנליטי של חלקיקים בדידים לבין תורת שדות קלאסית.}
+\label{tab:particle_vs_field}
+\end{table}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{קוונטיזציה קנונית של שדה קליין--גורדון ואינווריאנטיות לורנץ}
+\label{sec:quantization}
+
+\subsection[יחסי חילוף קנוניים ולכסון ההמילטוניאן במרחב התנע]{יחסי חילוף קנוניים ולכסון ההמילטוניאן במרחב התנע\timestamp{01:22:30}{4950}}
+
+במכניקת קוונטים של מערכת חלקיקים, קוונטיזציה קנונית מתבצעת על ידי הפיכת המיקומים והתנעים לאופרטורים המקיימים (ביחידות $\hbar = 1$):
+\[
+  [x_j, p_\ell] = i\delta_{j\ell}\,, \qquad [x_j, x_\ell] = [p_j, p_\ell] = 0\,.
+\]
+בהכללה ישירה לשדה קלאסי (שבו המיקום המרחבי $\vec{x}$ ממלא את תפקיד האינדקס הבדיד $j$), מקדמים את $\varphi(\vec{x})$ ו-$\pi(\vec{x})$ לאופרטורים הרמיטיים המקיימים \textbf{יחסי חילוף קנוניים בשווה-זמן}:
+
+\begin{defbox}{יחסי החילוף הקנוניים לשדה סקלרי ממשי ($\hbar = 1$)}
+\begin{equation}
+  [\varphi(\vec{x}), \pi(\vec{y})] = i\delta^{(3)}(\vec{x}-\vec{y})\,, \qquad [\varphi(\vec{x}), \varphi(\vec{y})] = [\pi(\vec{x}), \pi(\vec{y})] = 0\,.
+  \label{eq:canonical_ccr}
+\end{equation}
+\end{defbox}
+
+בכך הופך ההמילטוניאן של קליין--גורדון~\eqref{eq:kg_hamiltonian_density},
+\begin{equation}
+  H = \int d^3x\left[\frac{\pi^2}{2\rho} + \frac{\rho}{2}\left(c^2(\nabla\varphi)^2 + \omega_0^2\varphi^2\right)\right],
+  \label{eq:kg_H_realspace}
+\end{equation}
+לאופרטור הרמיטי. כדי ללכסן את $H$ נעבור למרחב התנע באמצעות התמרת פורייה:
+\begin{equation}
+  \varphi(\vec{x}) = \int \frac{d^3p}{(2\pi)^3}\, e^{i\vec{p}\cdot\vec{x}}\,\varphi_{\vec{p}}\,, \qquad \pi(\vec{x}) = \int \frac{d^3p}{(2\pi)^3}\, e^{i\vec{p}\cdot\vec{x}}\,\pi_{\vec{p}}\,,
+  \label{eq:fourier_modes}
+\end{equation}
+כאשר ההרמיטיות של $\varphi(\vec{x})$ ו-$\pi(\vec{x})$ גוררת $\varphi^\dagger_{\vec{p}} = \varphi_{-\vec{p}}$ ו-$\pi^\dagger_{\vec{p}} = \pi_{-\vec{p}}$. בהצבה במשוואה~\eqref{eq:kg_H_realspace} ושימוש ב-$\int d^3x\,e^{i(\vec{p}+\vec{q})\cdot\vec{x}} = (2\pi)^3\delta^{(3)}(\vec{p}+\vec{q})$ (ובכך ש-$\nabla\varphi \leftrightarrow i\vec{p}\,\varphi_{\vec{p}}$), מתקבל המילטוניאן של אוסף בלתי מצומד של מתנדים הרמוניים במרחב התנע:
+\begin{equation}
+  H = \int \frac{d^3p}{(2\pi)^3}\left[\frac{|\pi_{\vec{p}}|^2}{2\rho} + \frac{\rho\omega_{\vec{p}}^2}{2}|\varphi_{\vec{p}}|^2\right], \qquad \omega_{\vec{p}} \equiv \sqrt{c^2\vec{p}^2 + \omega_0^2}\,,
+  \label{eq:H_momentum_space}
+\end{equation}
+כאשר $|\varphi_{\vec{p}}|^2 \equiv \varphi^\dagger_{\vec{p}}\varphi_{\vec{p}} = \varphi_{-\vec{p}}\varphi_{\vec{p}}$ ובאופן דומה עבור $\pi_{\vec{p}}$.
+
+\begin{aibox}{תמונה פיזיקלית: ממתנדי איינשטיין מקומיים למודים עצמיים במרחב התנע}
+במרחב הממשי~\eqref{eq:kg_H_realspace}, אילו היה $c = 0$, ההמילטוניאן היה מתאר אוסף צפוף ובלתי מצומד של מתנדים הרמוניים מקומיים (בדומה למודל איינשטיין של פונונים) שכולם מתנודדים באותה תדירות $\omega_0$. האיבר $\frac{\rho}{2}c^2(\nabla\varphi)^2$ מייצג \textbf{קשיחות מרחבית} (כמו קפיצים המקשרים בין מסות שכנות או ממברנה אלסטית): נגזרות מרחביות חדות עולות באנרגיה פוטנציאלית ולכן מצמדות בין נקודות סמוכות. התמרת פורייה למרחב התנע מלכסנת את הצימוד המרחבי הזה ומפרידה את השדה לאינסוף מתנדים הרמוניים בלתי תלויים בתדירויות התלויות בתנע $\omega_{\vec{p}} = \sqrt{c^2\vec{p}^2 + \omega_0^2}$.
+\end{aibox}
+
+איור~\ref{fig:dispersion} מציג את יחס הנפיצה $\omega(p)$ ואת מהירות החבורה $v_g(p) = d\omega/dp$: בתנעים נמוכים ($cp \ll \omega_0$) הנפיצה פרבולית $\omega(p) \approx \omega_0 + \frac{c^2p^2}{2\omega_0}$ ומתלכדת עם הגבול הלא יחסותי, ואילו בתנעים גבוהים ($cp \gg \omega_0$) היא מתקרבת אסימפטוטית לקונוס האור $\omega(p) \approx c|p|$ ומהירות החבורה רוויה אל חסם הסיבתיות $v_g \to c$.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_dispersion.pdf}
+\end{english}
+\caption{(א) יחס הנפיצה של שדה קליין--גורדון / פונון אופטי $\omega(p)/\omega_0 = \sqrt{1+(cp/\omega_0)^2}$ (כחול) בהשוואה לאסימפטוטה חסרת המסה $c|p|/\omega_0$ (אפור מקווקו) ולקירוב הפרבולי הלא יחסותי $1+\frac{1}{2}(cp/\omega_0)^2$ (בורדו מנוקד). (ב) מהירות החבורה היחסותית $v_g(p)/c$ הרוויה אל המהירות הקריטית $c$, לעומת המהירות הלא יחסותית הגדלה לינארית ללא חסם.}
+\label{fig:dispersion}
+\end{figure}
+
+\subsection[אופרטורי סולם, אנרגיית נקודת האפס ופרשנות החלקיקים]{אופרטורי סולם, אנרגיית נקודת האפס ופרשנות החלקיקים\timestamp{01:27:25}{5245}}
+
+כעת נציג לכל מוד $\vec{p}$ אופרטורי השמדה ויצירה (אופרטורי סולם) $a_{\vec{p}}, a^\dagger_{\vec{p}}$. באופן כללי (תוך שמירת $\rho$ במפורש):
+\begin{equation}
+  \varphi_{\vec{p}} = \frac{1}{\sqrt{2\rho\omega_{\vec{p}}}}\left(a_{\vec{p}} + a^\dagger_{-\vec{p}}\right), \qquad
+  \pi_{\vec{p}} = \sqrt{\frac{\rho\omega_{\vec{p}}}{2}}\,\frac{a_{\vec{p}} - a^\dagger_{-\vec{p}}}{i} = -i\sqrt{\frac{\rho\omega_{\vec{p}}}{2}}\left(a_{\vec{p}} - a^\dagger_{-\vec{p}}\right).
+  \label{eq:ladder_defs}
+\end{equation}
+מכאן ואילך נעבור למוסכמה היחסותית הקנונית $\rho = 1$, $c = 1$, $\hbar = 1$ ו-$\omega_0 = m$, כך ש-$\omega_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$. קל לוודא שהגדרות~\eqref{eq:ladder_defs} מקיימות אוטומטית את תנאי ההרמיטיות $\varphi^\dagger_{\vec{p}} = \varphi_{-\vec{p}}$ ו-$\pi^\dagger_{\vec{p}} = \pi_{-\vec{p}}$, ושקולות לאלגברת החילוף הבוזונית של המתנד ההרמוני:
+\begin{equation}
+  [a_{\vec{p}}, a^\dagger_{\vec{p}'}] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{p}')\,, \qquad [a_{\vec{p}}, a_{\vec{p}'}] = [a^\dagger_{\vec{p}}, a^\dagger_{\vec{p}'}] = 0\,.
+  \label{eq:ladder_ccr}
+\end{equation}
+
+הצבת משוואה~\eqref{eq:ladder_defs} בהמילטוניאן~\eqref{eq:H_momentum_space} מבטלת את כל האיברים הלא אלכסוניים ($a_{\vec{p}} a_{-\vec{p}}$ ו-$a^\dagger_{\vec{p}} a^\dagger_{-\vec{p}}$) ומניבה (לאחר שינוי משתנה $\vec{p} \to -\vec{p}$ בחלק מהאינטגרל):
+\begin{equation}
+  H = \int\frac{d^3p}{(2\pi)^3}\,\frac{\omega_{\vec{p}}}{2}\left(a^\dagger_{\vec{p}} a_{\vec{p}} + a_{\vec{p}} a^\dagger_{\vec{p}}\right)
+  = \int\frac{d^3p}{(2\pi)^3}\,\omega_{\vec{p}}\left(a^\dagger_{\vec{p}} a_{\vec{p}} + \frac{1}{2}[a_{\vec{p}}, a^\dagger_{\vec{p}}]\right).
+  \label{eq:H_diagonalized}
+\end{equation}
+האיבר השני בסוגריים, $\frac{1}{2}\int\frac{d^3p}{(2\pi)^3}\,\omega_{\vec{p}}\,(2\pi)^3\delta^{(3)}(0)$, הוא \textbf{אנרגיית נקודת האפס} של אינסוף מתנדים הרמוניים במרחב אינסופי: היא מתבדרת כפליים (הן עקב הנפח האינסופי $(2\pi)^3\delta^{(3)}(0) = V$ והן עקב האינטגרל האולטרה-סגול $\int d^3p\,\omega_{\vec{p}}$). אולם בהיעדר כבידה זהו קבוע אדיטיבי שאינו משפיע על הפרשי אנרגיה או על משוואות התנועה. הפעלת \textbf{סידור נורמלי (\textenglish{normal ordering})}, המסומן $:H:$ ומעביר כל $a^\dagger$ שמאלה מכל $a$ (כלומר חיסור ערך התצפית בוואקום $\langle 0|H|0\rangle$), משאירה את ההמילטוניאן הסופי:
+\begin{equation}
+  H = \int\frac{d^3p}{(2\pi)^3}\,\omega_{\vec{p}}\,a^\dagger_{\vec{p}} a_{\vec{p}}\,.
+  \label{eq:H_normal_ordered}
+\end{equation}
+
+באופן מקביל, בהצבת~\eqref{eq:fourier_modes} ו-\eqref{eq:ladder_defs} באופרטור התנע הכולל~\eqref{eq:T0i_momentum} שהתקבל ממשפט נתר (האיבר האי-זוגי $\vec{p}\,\delta^{(3)}(0)$ מתאפס באינטגרציה סימטרית על $\vec{p}$), מתקבל:
+\begin{equation}
+  \vec{P} = -\int d^3x\,\pi(\vec{x})\,\nabla\varphi(\vec{x}) = \int\frac{d^3p}{(2\pi)^3}\,\vec{p}\,a^\dagger_{\vec{p}} a_{\vec{p}}\,.
+  \label{eq:P_normal_ordered}
+\end{equation}
+
+מתוך משוואות~\eqref{eq:H_normal_ordered}--\eqref{eq:P_normal_ordered} נובעים יחסי החילוף $[H, a^\dagger_{\vec{p}}] = \omega_{\vec{p}}\,a^\dagger_{\vec{p}}$ ו-$[\vec{P}, a^\dagger_{\vec{p}}] = \vec{p}\,a^\dagger_{\vec{p}}$. לכן $a^\dagger_{\vec{p}}$ מוסיף למערכת מנה בדידה של אנרגיה $\omega_{\vec{p}}$ ותנע $\vec{p}$. \textbf{עירורים בדידים אלו של השדה הקוונטי הם החלקיקים} (פוטונים בשדה האלקטרומגנטי, פונונים בגביש, ובוזונים סקלריים בשדה קליין--גורדון). חשוב להדגיש כי מצבי עצמיים אלו של תנע אינם "כדורים נקודתיים" במרחב הממשי, אלא גלים משתרעים בכל המרחב בעלי תנע ואנרגיה מוגדרים היטב.
+
+\subsection[נרמול אינווריאנטי לורנץ של מצבים חד-חלקיקיים]{נרמול אינווריאנטי לורנץ של מצבים חד-חלקיקיים\timestamp{01:35:35}{5735}}
+
+\textbf{מצב הוואקום} $|0\rangle$ מוגדר כמצב בעל האנרגיה הנמוכה ביותר המתאפס תחת כל אופרטורי ההשמדה: $a_{\vec{p}}|0\rangle = 0$ לכל $\vec{p}$, ומנורמל לפי $\langle 0|0\rangle = 1$. במבט ראשון נראה טבעי להגדיר מצב חד-חלקיקי בעל תנע $\vec{p}$ באמצעות $|\vec{p}\rangle_{\mathrm{naive}} = a^\dagger_{\vec{p}}|0\rangle$, מה שהיה נותן מכפלה פנימית:
+\[
+  {}_{\mathrm{naive}}\langle\vec{q}|\vec{p}\rangle_{\mathrm{naive}} = \langle 0|a_{\vec{q}} a^\dagger_{\vec{p}}|0\rangle = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\,.
+\]
+אולם נרמול זה \textbf{אינו אינווריאנטי לורנץ}, משום שבוסט לורנץ מכווץ נפח מרחבי (ומעוות את מרחב התנע התלת-ממדי).
+
+נבדוק במדויק כיצד משתנה $\delta^{(3)}(\vec{p}-\vec{q})$ תחת בוסט לורנץ לאורך ציר $z$ במהירות יחסית $\beta = v/c$ עם פקטור לורנץ $\gamma = (1-\beta^2)^{-1/2}$ (ביחידות $c=1$, $E = \omega_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$):
+\begin{equation}
+  p'_1 = p_1\,, \qquad p'_2 = p_2\,, \qquad p'_3 = \gamma(p_3 + \beta E)\,, \qquad E' = \gamma(E + \beta p_3)\,.
+  \label{eq:lorentz_boost_p}
+\end{equation}
+נחשב את היעקוביאן של הטרנספורמציה $\vec{p} \mapsto \vec{p}'$ על מעטפת המסה $\partial E/\partial p_3 = p_3/E$:
+\begin{equation}
+  \left|\det\frac{\partial\vec{p}'}{\partial\vec{p}}\right| = \frac{\partial p'_3}{\partial p_3} = \gamma\left(1 + \beta\frac{\partial E}{\partial p_3}\right) = \gamma\left(1 + \beta\frac{p_3}{E}\right) = \frac{\gamma(E + \beta p_3)}{E} = \frac{E'}{E} = \frac{\omega_{\vec{p}'}}{\omega_{\vec{p}}}\,.
+  \label{eq:lorentz_jacobian}
+\end{equation}
+מכלל שינוי המשתנים של פונקציית דלתא, $\delta^{(3)}(\vec{p}'-\vec{q}') = \delta^{(3)}(\vec{p}-\vec{q}) / |\det(\partial\vec{p}'/\partial\vec{p})|$, מתקבלות מיד שתי זהויות לורנץ-אינווריאנטיות בסיסיות:
+\begin{align}
+  \delta^{(3)}(\vec{p}-\vec{q}) &= \frac{\omega_{\vec{p}'}}{\omega_{\vec{p}}}\,\delta^{(3)}(\vec{p}'-\vec{q}') \;\Longrightarrow\; 2\omega_{\vec{p}}\,\delta^{(3)}(\vec{p}-\vec{q}) = 2\omega_{\vec{p}'}\,\delta^{(3)}(\vec{p}'-\vec{q}')\,, \nonumber \\
+  \frac{d^3p}{(2\pi)^3}\,\frac{1}{2\omega_{\vec{p}}} &= \frac{d^3p'}{(2\pi)^3}\,\frac{1}{2\omega_{\vec{p}'}}\,.
+  \label{eq:lorentz_invariant_measure}
+\end{align}
+לפיכך, הכפלת המצב בפקטור $\sqrt{2\omega_{\vec{p}}}$ מייצרת נרמול קוואריאנטי מלא:
+
+\begin{defbox}{נרמול לורנץ-אינווריאנטי של מצבים חד-חלקיקיים והצגת לורנץ}
+\begin{align}
+  |\vec{p}\rangle &\equiv \sqrt{2\omega_{\vec{p}}}\,a^\dagger_{\vec{p}}|0\rangle\,, \qquad
+  \langle\vec{p}|\vec{q}\rangle = 2\omega_{\vec{p}}\,(2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\,, \label{eq:rel_state_norm} \\
+  \idop_{1\text{-}\mathrm{part}} &= \int\frac{d^3p}{(2\pi)^3}\,\frac{1}{2\omega_{\vec{p}}}\,|\vec{p}\rangle\langle\vec{p}|\,, \qquad
+  U(\Lambda)|\vec{p}\rangle = |\Lambda\vec{p}\rangle\,, \qquad
+  U(\Lambda)a^\dagger_{\vec{p}}U^\dagger(\Lambda) = \sqrt{\frac{\omega_{\Lambda\vec{p}}}{\omega_{\vec{p}}}}\,a^\dagger_{\Lambda\vec{p}}\,. \label{eq:lorentz_unitary}
+\end{align}
+\end{defbox}
+
+הגורם $2$ במכנה (וב-$\sqrt{2\omega_{\vec{p}}}$) מוסכם לפי המקובל בתורת שדות קוונטית משום שהוא נובע טבעית מאינטגרציה על פונקציית דלתא של מעטפת המסה: $\int\frac{d^4p}{(2\pi)^4}\,(2\pi)\delta(p^2 - m^2)\Theta(p^0) = \int\frac{d^3p}{(2\pi)^3}\frac{1}{2\omega_{\vec{p}}}$.
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{התפתחות בזמן, פונקציות קורלציה ופתרון בעיית הסיבתיות}
+\label{sec:causality}
+
+\subsection[התפתחות בזמן בתמונת הייזנברג והרחבת השדה]{התפתחות בזמן בתמונת הייזנברג והרחבת השדה\timestamp{01:44:30}{6270}}
+
+נבחן תחילה כיצד פועל אופרטור השדה בזמן $t = 0$,
+\[
+  \varphi(\vec{x}) = \int\frac{d^3p}{(2\pi)^3}\,e^{i\vec{p}\cdot\vec{x}}\,\varphi_{\vec{p}} = \int\frac{d^3p}{(2\pi)^3}\,\frac{e^{i\vec{p}\cdot\vec{x}}}{\sqrt{2\omega_{\vec{p}}}}\left(a_{\vec{p}} + a^\dagger_{-\vec{p}}\right),
+\]
+על מצב הוואקום $|0\rangle$. מאחר ש-$a_{\vec{p}}|0\rangle = 0$ ו-$a^\dagger_{-\vec{p}}|0\rangle = \frac{1}{\sqrt{2\omega_{-\vec{p}}}}|-\vec{p}\rangle$ (עם $\omega_{-\vec{p}} = \omega_{\vec{p}}$), שינוי המשתנה $\vec{p} \to -\vec{p}$ נותן:
+\begin{equation}
+  \varphi(\vec{x})|0\rangle = \int\frac{d^3p}{(2\pi)^3}\,\frac{e^{-i\vec{p}\cdot\vec{x}}}{2\omega_{\vec{p}}}\,|\vec{p}\rangle\,, \qquad \langle 0|\varphi(\vec{x})|\vec{p}\rangle = e^{i\vec{p}\cdot\vec{x}}\,.
+  \label{eq:phi_on_vac}
+\end{equation}
+זוהי בדיוק פונקציית הגל המישורית של חלקיק בעל תנע $\vec{p}$ במיקום $\vec{x}$; בכך מקבל אופרטור השדה $\varphi(\vec{x})$ פרשנות ישירה כיוצר מצב חד-חלקיקי הממוקם בנקודה $\vec{x}$.
+
+נעבור כעת לתמונת הייזנברג כדי לעקוב אחר ההתפתחות בזמן של השדה:
+\begin{equation}
+  \varphi(\vec{x}, t) = e^{iHt}\,\varphi(\vec{x})\,e^{-iHt}\,.
+  \label{eq:heisenberg_phi}
+\end{equation}
+לשם כך נשתמש בזהויות ההתפתחות של אופרטורי הסולם תחת ההמילטוניאן החופשי~\eqref{eq:H_normal_ordered}:
+\begin{equation}
+  e^{iHt}\,a_{\vec{p}}\,e^{-iHt} = e^{-i\omega_{\vec{p}} t}\,a_{\vec{p}}\,, \qquad e^{iHt}\,a^\dagger_{\vec{p}}\,e^{-iHt} = e^{+i\omega_{\vec{p}} t}\,a^\dagger_{\vec{p}}\,.
+  \label{eq:ladder_time_evol}
+\end{equation}
+הצבת~\eqref{eq:ladder_time_evol} ב-$\varphi(\vec{x})$ (והחלפת $\vec{p} \to -\vec{p}$ באיבר היצירה $a^\dagger_{-\vec{p}}$) מניבה את \textbf{הפיתוח המלא והקוואריאנטי של שדה קליין--גורדון החופשי}:
+
+\begin{defbox}{אופרטור שדה קליין--גורדון החופשי בתמונת הייזנברג}
+\begin{equation}
+  \varphi(x) = \varphi(\vec{x}, t) = \int\frac{d^3p}{(2\pi)^3}\,\frac{1}{\sqrt{2\omega_{\vec{p}}}}\left(a_{\vec{p}}\,e^{-i p\cdot x} + a^\dagger_{\vec{p}}\,e^{+i p\cdot x}\right),
+  \label{eq:kg_field_heisenberg}
+\end{equation}
+כאשר $p\cdot x = p_\mu x^\mu = \omega_{\vec{p}} t - \vec{p}\cdot\vec{x}$ (עם $p_0 = \omega_{\vec{p}}$ ו-$p_j = -p^j$).
+\end{defbox}
+
+\begin{aibox}{השלמה: הוכחת ההתפתחות בזמן וטרנספורמציית ההזזה במרחב--זמן}
+על פי משוואת הייזנברג $i\frac{d}{dt}a_{\vec{p}}(t) = [a_{\vec{p}}(t), H]$, ומכיוון ש-$[a_{\vec{p}}, H] = \omega_{\vec{p}} a_{\vec{p}}$ (מתוך $[a_{\vec{p}}, a^\dagger_{\vec{q}} a_{\vec{q}}] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})a_{\vec{q}}$), מתקבלת המשוואה הדיפרנציאלית $\dot{a}_{\vec{p}}(t) = -i\omega_{\vec{p}} a_{\vec{p}}(t)$, שפתרונה המיידי הוא $a_{\vec{p}}(t) = e^{-i\omega_{\vec{p}} t} a_{\vec{p}}$ (ובצמוד הרמיטי $a^\dagger_{\vec{p}}(t) = e^{i\omega_{\vec{p}} t} a^\dagger_{\vec{p}}$). באופן זהה, באמצעות אופרטור התנע הכולל $\vec{P}$ ממשוואה~\eqref{eq:P_normal_ordered} מתקיים $[a_{\vec{p}}, \vec{P}] = \vec{p}\,a_{\vec{p}}$, ומכאן $e^{-i\vec{P}\cdot\vec{x}} a_{\vec{p}} e^{i\vec{P}\cdot\vec{x}} = e^{i\vec{p}\cdot\vec{x}} a_{\vec{p}}$. שילוב שתי הפעולות (שכן $[H, \vec{P}] = 0$) מוכיח את זהות ההזזה הקוואריאנטית במרחב--זמן:
+\[
+  \varphi(\vec{x}, t) = e^{i(Ht - \vec{P}\cdot\vec{x})}\,\varphi(\vec{0}, 0)\,e^{-i(Ht - \vec{P}\cdot\vec{x})} = e^{i P_\mu x^\mu}\,\varphi(0)\,e^{-i P_\mu x^\mu}\,.
+\]
+\end{aibox}
+
+\subsection[פונקציית הקורלציה הדו-נקודתית \textenglish{$D(x-y)$} והתנהגותה מחוץ לקונוס האור]{פונקציית הקורלציה הדו-נקודתית \textenglish{$D(x-y)$} והתנהגותה מחוץ לקונוס האור\timestamp{01:52:10}{6730}}
+
+נבחן כעת את \textbf{פונקציית הקורלציה הדו-נקודתית} (פונקציית וייטמן / אמפליטודת התפשטות של עירור מהמאורע $y$ למאורע $x$):
+\begin{equation}
+  D(x - y) \equiv \langle 0 | \varphi(x)\,\varphi(y) | 0 \rangle\,.
+  \label{eq:wightman_def}
+\end{equation}
+בהצבת פיתוח השדה~\eqref{eq:kg_field_heisenberg} ושימוש ב-$a_{\vec{p}}|0\rangle = 0$, $\langle 0|a^\dagger_{\vec{p}} = 0$ ו-$\langle 0|a_{\vec{p}} a^\dagger_{\vec{q}}|0\rangle = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})$, שורד רק האיבר $a_{\vec{p}} a^\dagger_{\vec{q}}$ ומתקבל:
+\begin{equation}
+  D(x - y) = \int\frac{d^3p}{(2\pi)^3}\,\frac{1}{2\omega_{\vec{p}}}\,e^{-i p_\mu(x^\mu - y^\mu)}\,.
+  \label{eq:wightman_integral}
+\end{equation}
+ביטוי זה הוא \textbf{אינווריאנטי לורנץ באופן גלוי}: הן מדד האינטגרציה $\frac{d^3p}{(2\pi)^3 2\omega_{\vec{p}}}$ (משוואה~\eqref{eq:lorentz_invariant_measure}) והן המכפלה הסקלרית $p_\mu(x^\mu - y^\mu)$ אינם משתנים תחת טרנספורמציות לורנץ אורתוכרוניות $\Lambda$. יתרה מזו, $D(x-y) = \langle 0|\varphi(x)\varphi(y)|0\rangle$ הוא האנלוג השדה-קוונטי הישיר של הפרופגטור $K(\vec{x},x^0;\vec{y},y^0)$ שנדון בפרק~\ref{sec:motivation}.
+
+כדי לבדוק האם $D(x-y)$ מתאפס מחוץ לקונוס האור, ניקח את הגבול דמוי-המרחב הטהור $x^0 - y^0 = t - t' = 0$ עם מרחק מרחבי $r = |\vec{x} - \vec{y}| > 0$:
+\begin{align}
+  D(0, \vec{r}) &= \int\frac{d^3p}{(2\pi)^3}\,\frac{1}{2\omega_{\vec{p}}}\,e^{i\vec{p}\cdot\vec{r}}
+  = \frac{2\pi}{(2\pi)^3}\int_0^\infty dp\,\frac{p^2}{\sqrt{p^2+m^2}}\,\frac{\sin(pr)}{pr} \nonumber \\
+  &= \frac{-i}{2(2\pi)^2 r}\int_{-\infty}^{\infty} dp\,\frac{p\,e^{ipr}}{\sqrt{p^2+m^2}}
+  = \frac{m}{4\pi^2 r}\,K_1(mr)
+  \;\underset{mr \gg 1}{\sim}\; \frac{1}{4\pi^2}\sqrt{\frac{\pi m}{2r^3}}\,e^{-mr}\,,
+  \label{eq:wightman_spacelike}
+\end{align}
+כאשר $K_1$ היא פונקציית בסל המתוקנת מהסוג השני. (איור~\ref{fig:causality_correlator}א משווה את הערך המדויק ואת הדעיכה המעריכית האסימפטוטית.)
+
+\begin{aibox}{השלמה: חישוב האינטגרל הדו-נקודתי באמצעות חיתוך ענף במישור המרוכב}
+לפונקציה $\frac{p\,e^{ipr}}{\sqrt{p^2+m^2}}$ יש נקודות הסתעפות על הציר המדומה ב-$p = \pm i m$. מאחר ש-$r > 0$, הפקטור $e^{ipr}$ דועך אקספוננציאלית בחצי המישור העליון $\mathrm{Im}\,p > 0$, ולכן ניתן לעוות את מסלול האינטגרציה מהציר הממשי לעטיפת חיתוך הענף לאורך $[im, i\infty)$. בהצבה $p = i\kappa$ ($\kappa \ge m$) מקבלים משני צדי החיתוך הפרש סימן בשורש $\sqrt{p^2+m^2} = \pm i\sqrt{\kappa^2-m^2}$, ומתקבל האינטגרל הממשי המתכנס במהירות:
+\[
+  D(0, \vec{r}) = \frac{1}{4\pi^2 r}\int_m^\infty d\kappa\,\frac{\kappa\,e^{-\kappa r}}{\sqrt{\kappa^2 - m^2}} = \frac{m}{4\pi^2 r}\,K_1(mr)\,.
+\]
+בגבול $mr \gg 1$ התרומה העיקרית מגיעה מקרבת $\kappa = m + \delta\kappa$ ($\delta\kappa \sim r^{-1}$), שבה $\frac{\kappa}{\sqrt{\kappa^2-m^2}} \approx \sqrt{\frac{m}{2\delta\kappa}}$, ואינטגרל גאמא $\int_0^\infty (\delta\kappa)^{-1/2}e^{-r\delta\kappa}d(\delta\kappa) = \sqrt{\pi/r}$ נותן בדיוק $\frac{1}{4\pi^2}\sqrt{\frac{\pi m}{2r^3}}\,e^{-mr}$.
+\end{aibox}
+
+לכאורה אנו ניצבים בפני אותה סתירה לסיבתיות: פונקציית הקורלציה $D(x-y)$ נותרת שונה מאפס מחוץ לקונוס האור! אולם עתה נראה כיצד מנגנון תורת השדות פותר סתירה זו לחלוטין.
+
+\subsection[פתרון בעיית הסיבתיות באמצעות יחס החילוף של השדות]{פתרון בעיית הסיבתיות באמצעות יחס החילוף של השדות\timestamp{01:55:20}{6920}}
+
+קורלציה לא-אפסית בוואקום בין שני מיקומים מופרדים דמויי-מרחב אינה מהווה הפרה של סיבתיות (השדות בוואקום שזורים מרחבית על סקאלת $m^{-1}$). המבחן הפיזיקלי האמיתי לסיבתיות קוונטית הוא האם \textbf{מדידה} (או הפרעה מקומית) במאורע $y$ יכולה להשפיע על תוצאת מדידה במאורע $x$ כאשר $(x-y)^2 < 0$. במכניקת הקוונטים, שני גדלים מדידים אינם משפיעים זה על זה אם ורק אם אופרטורי השדה שלהם \textbf{מתחלפים}: $[\varphi(x), \varphi(y)] = 0$.
+
+נחשב ישירות את הקומוטטור של השדה החופשי~\eqref{eq:kg_field_heisenberg} בשני מאורעות כלליים $x$ ו-$y$:
+\begin{align}
+  [\varphi(x), \varphi(y)] &= \int\frac{d^3p}{(2\pi)^3}\frac{d^3q}{(2\pi)^3}\frac{1}{\sqrt{4\omega_{\vec{p}}\omega_{\vec{q}}}}\left([a_{\vec{p}}, a^\dagger_{\vec{q}}]e^{-ip\cdot x + iq\cdot y} + [a^\dagger_{\vec{p}}, a_{\vec{q}}]e^{ip\cdot x - iq\cdot y}\right) \nonumber \\
+  &= \int\frac{d^3p}{(2\pi)^3}\,\frac{1}{2\omega_{\vec{p}}}\left(e^{-ip\cdot(x-y)} - e^{+ip\cdot(x-y)}\right) = D(x-y) - D(y-x)\,.
+  \label{eq:commutator_D}
+\end{align}
+נשים לב כי עבור שדה חופשי הקומוטטור הוא \textbf{מספר רגיל (\textenglish{c-number})} (פרופורציוני לאופרטור היחידה), ולכן הוא שווה בדיוק לערך התצפית שלו בוואקום: $[\varphi(x), \varphi(y)] = \langle 0|[\varphi(x), \varphi(y)]|0\rangle = D(x-y) - D(y-x)$.
+
+עתה מתגלה כוחה של אינווריאנטיות לורנץ:
+\begin{itemize}
+  \item \textbf{מרווח דמוי-מרחב, $(x-y)^2 < 0$:} ניתן תמיד לבצע בוסט לורנץ רציף אל מערכת שבה שני המאורעות מתרחשים בו-זמנית ($x'^0 - y'^0 = 0$), ולאחר מכן לבצע סיבוב מרחבי רציף ב-$180^\circ$ ההופך את הווקטור המרחבי $\vec{x}'-\vec{y}' \mapsto -(\vec{x}'-\vec{y}')$. כלומר קיימת טרנספורמציית לורנץ רציפה המעבירה את $(x-y) \mapsto -(x-y)$. מאחר ש-$D(x-y)$ אינווריאנטית לורנץ, נובע מיד ש-$D(x-y) = D(y-x)$, ולכן:
+  \begin{equation}
+    [\varphi(x), \varphi(y)] = D(x-y) - D(y-x) \equiv 0 \qquad \forall\,(x-y)^2 < 0\,.
+    \label{eq:microcausality}
+  \end{equation}
+  \item \textbf{מרווח דמוי-זמן, $(x-y)^2 > 0$:} אף טרנספורמציית לורנץ אורתוכרונית רציפה אינה יכולה להפוך את סימן הפרש הזמנים $x^0 - y^0$. במערכת שבה $\vec{x} = \vec{y}$ ו-$\Delta t = t - t' \neq 0$, מתקבל $[\varphi(\vec{0}, t), \varphi(\vec{0}, t')] = -\frac{i}{2\pi^2}\int_0^\infty dp\,\frac{p^2\sin(\omega_p\Delta t)}{\omega_p} \neq 0$ (ובאופן כללי בתוך קונוס האור, החלק הרגולרי של $i[\varphi(t,\vec{r}),\varphi(0,\vec{0})]$ ניתן על ידי $-\frac{m}{4\pi s}J_1(ms)$ עם $s=\sqrt{t^2-r^2}$, בנוסף לסינגולריות $\frac{1}{2\pi}\mathrm{sgn}(t)\delta(t^2-r^2)$ על קונוס האור). לכן מדידות מופרדות דמויות-זמן אכן יכולות להשפיע זו על זו!
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_causality_correlator.pdf}
+\end{english}
+\caption{הניגוד המכריע בין קורלציה לסיבתיות בשדה קליין--גורדון: (א) פונקציית הקורלציה הדו-נקודתית בשווה-זמן $D(0,r)/m^2 = K_1(mr)/(4\pi^2 mr)$ (כחול) והאסימפטוטיקה שלה (בורדו מקווקו) נותרות שונות מאפס ודועכות מעריכית מחוץ לקונוס האור. (ב) הקומוטטור הסיבתי $i[\varphi(t,\vec{r}),\varphi(0,\vec{0})]/m^2$ בזמן קבוע $mt = 4$: בתוך קונוס האור ($mr < 4$) מתקבלות תנודות בסל $-\frac{J_1(m\sqrt{t^2-r^2})}{4\pi m\sqrt{t^2-r^2}}$, על קונוס האור ($mr=4$) קיימת סינגולריות דלתא, ומחוץ לקונוס האור ($mr > 4$) הקומוטטור מתאפס \textbf{זהותית}.}
+\label{fig:causality_correlator}
+\end{figure}
+
+\begin{defbox}{עקרון המיקרו-סיבתיות ופרשנות האנטי-חלקיקים}
+בתורת שדות קוונטית יחסותית נשמרת הסיבתיות באמצעות תנאי המיקרו-סיבתיות $[\varphi(x), \varphi(y)] = 0$ לכל $(x-y)^2 < 0$. ההתבטלות המדויקת $D(x-y) - D(y-x) = 0$ מתפרשת פיזיקלית כ\textbf{התאבכות הורסת} בין שני תהליכים קוונטיים בלתי ניתנים להבחנה מחוץ לקונוס האור (שבהם סדר הזמנים תלוי מערכת ייחוס): התפשטות חלקיק מ-$y$ ל-$x$ והתפשטות אנטי-חלקיק בעל אותה מסה מ-$x$ ל-$y$. בשדה סקלרי ממשי החלקיק הוא האנטי-חלקיק של עצמו; בשדה סקלרי מרוכב ($\varphi \neq \varphi^\dagger$) דרישת הסיבתיות $[\varphi(x),\varphi^\dagger(y)] = 0$ מחייבת את קיומו של אנטי-חלקיק מובחן בעל מסה זהה ומטען הפוך.
+\end{defbox}
+
+\newpage
+טבלה~\ref{tab:causality_comparison} מסכמת את ההתפתחות הרעיונית שנפרשה לאורך ההרצאה בין שלוש המסגרות התאורטיות.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{} p{4.7cm} p{4.6cm} p{2.9cm} p{2.7cm} @{}}
+\toprule
+\textbf{סטטוס הסיבתיות} & \textbf{התנהגות מחוץ לקונוס האור} & \textbf{יחס נפיצה} & \textbf{מסגרת תאורטית} \\
+\midrule
+מופרת לחלוטין (התפשטות מיידית) & $|K| = \left(\frac{m}{2\pi\hbar|\Delta t|}\right)^{d/2}$ אחידה במרחב & $E_p = \dfrac{\vec{p}^2}{2m}$ & מכניקת קוונטים לא יחסותית \\
+מופרת (הסתברות סופית מחוץ לקונוס) & דעיכה מעריכית ($\propto e^{-m\sqrt{r^2-\Delta t^2}}$) & $E_p = \sqrt{\vec{p}^2 + m^2}$ & תורה יחסותית חד-חלקיקית \\
+\textbf{נשמרת במדויק}\newline ($[\varphi(x),\varphi(y)] \equiv 0$) & $D(x-y) \neq 0$, אך\newline $D(x-y)-D(y-x) \equiv 0$ & $\omega_p = \sqrt{\vec{p}^2 + m^2}$ & תורת שדות קוונטית (קליין--גורדון) \\
+\bottomrule
+\end{tabular}
+\caption{השוואת מבנה הנפיצה ושימור הסיבתיות בין מכניקת קוונטים חד-חלקיקית (לא יחסותית ויחסותית) לבין תורת שדות קוונטית.}
+\label{tab:causality_comparison}
+\end{table}
+
+\begin{rulebox}{תרגילי ביסוס והעמקה מרכזיים}
+להטמעה מלאה של הפורמליזם שהוצג בהרצאה, מומלץ לוודא בחישוב עצמאי את התוצאות הבאות:
+\begin{enumerate}
+  \item גזירת הפרופגטור החופשי~\eqref{eq:nr_propagator_exact} הן מחישוב אינטגרל המסלול החד-חלקיקי (פירוק ל-$N$ פרוסות זמן) והן באמצעות סיבוב ויק מהדיפוזיה.
+  \item אימות הערכת נקודת האוכף של הפרופגטור היחסותי החד-חלקיקי~\eqref{eq:rel_qm_spacelike} במרווח דמוי-מרחב.
+  \item הוכחת חוק הטרנספורמציה האוניטרית $U(\Lambda)a^\dagger_{\vec{p}}U^\dagger(\Lambda) = \sqrt{\omega_{\Lambda\vec{p}}/\omega_{\vec{p}}}\,a^\dagger_{\Lambda\vec{p}}$ וזהות ההזזה במרחב--זמן $\varphi(\vec{x},t) = e^{i(Ht-\vec{P}\cdot\vec{x})}\varphi(0,0)e^{-i(Ht-\vec{P}\cdot\vec{x})}$.
+  \item חישוב $[\varphi(x), \varphi^\dagger(y)]$ עבור שדה קליין--גורדון מרוכב והראיית תפקידם של חלקיק ואנטי-חלקיק בביטול הקומוטטור לכל $(x-y)^2 < 0$.
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

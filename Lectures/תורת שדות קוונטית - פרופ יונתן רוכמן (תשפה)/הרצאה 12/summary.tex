@@ -1,0 +1,1036 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{12}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=djVVda-iUrg}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 12: חבורת הרנורמליזציה לפרמיונים אינטראקטיביים, אי-יציבות BCS ותורת נוזל פרמי}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  fermion/.style={
+    navy, thick,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt,width=3pt]}}}
+  },
+  fermionred/.style={
+    burgundy, thick,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt,width=3pt]}}}
+  },
+  fermionrev/.style={
+    navy, thick,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt,width=3pt,reversed]}}}
+  },
+  boson/.style={
+    ochre, thick, dashed
+  }
+}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.10cm}
+  {\rule{\textwidth}{1.6pt}}\\[0.48em]
+  {\Large תורת שדות קוונטית}\\[0.30em]
+  {\LARGE\bfseries הרצאה 12: חבורת הרנורמליזציה של פרמיונים אינטראקטיביים,\\[0.14em] אי-יציבות \textenglish{BCS} ותורת נוזל פרמי}\\[0.48em]
+  {\normalsize פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 2.7.2025}\\[0.38em]
+  {\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.06cm}
+
+\begin{glancebox}
+  {\setlength{\abovedisplayskip}{3.5pt}\setlength{\belowdisplayskip}{3.5pt}
+  \begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{המשכה אנליטית של פונקציות מטסוברה:} חישובים תרמיים נוחים במרחב האוקלידי נטול התהודות, אך כדי להימנע מהמשכה אנליטית של פונקציות לא-אנליטיות כגון $\operatorname{sgn}(\omega)$, יש לשמור על קטיעה סופית $\Lambda$, לבצע המשכה אנליטית $i\omega \to \omega + i\eta$ אל הציר הממשי בחצי המישור העליון, ורק לאחר מכן להשאיף $\Lambda \to \infty$.
+    \item \textbf{אילוץ קליפת התנע, קטיעה רכה ושלושת ערוצי הפיזור:} בגישת שנקר לפרמיונים סביב משטח פרמי ($|k_j| \ll \Lambda \ll k_F$), אילוץ הקליפה $\Theta(\Lambda - |k_4|)$ אינו נשמר תחת מתיחה $k' = bk$ בשל קביעות $k_F$. החלפתו בקטיעה רכה $e^{-|k_4|/\Lambda} \approx e^{-\frac{k_F}{\Lambda}||\vec{\Delta}| - 1|}$ (עם $\vec{\Delta} = \hat{n}_1 + \hat{n}_2 - \hat{n}_3$) מדכאת אקספוננציאלית כל תהליך שבו $|\vec{\Delta}| \neq 1$, ומותירה שלושה ערוצים בלבד: \textbf{פיזור ישיר}, \textbf{פיזור חילוף} וערוץ \textbf{\textenglish{BCS}}.
+    \item \textbf{שוליות ברמת העץ בכל ממד $d \ge 2$:} מאחר שרק הרכיב הרדיאלי $k$ והתדירות $\omega$ נמתחים ($k' = bk$, $\omega' = b\omega$, כלומר $z=1$) בעוד הזוויות אינן משתנות, שדה הפרמיונים משנה קנה מידה כ-$\psi = b^{3/2}\psi'$ ($\eta_\psi = 3/2$). פקטורי המתיחה מתבטלים במדויק באינטראקציה הארבע-פרמיונית ($b^{-6}\cdot(b^{3/2})^4 = 1$), כך ש-$F(\theta)$ ו-$V(\theta)$ שוליים ברמת העץ בכל ממד $d \ge 2$.
+    \item \textbf{זרימת \textenglish{RG} בלולאה אחת בערוץ \textenglish{BCS} ומוליכות-על:} פירוק להרמוניות זוויתיות אי-זוגיות $V(\theta) = \sum_{m\in\mathrm{odd}} V_m e^{im\theta}$ מנתק את הערוצים ומניב:
+    \[
+      \frac{dV_m}{dl} = -\frac{V_m^2}{4\pi v_F}\,,
+      \qquad
+      V_m(l) = \frac{V_m(0)}{1 + \frac{V_m(0)}{4\pi v_F}\ln\!\left(\frac{\Lambda_0}{\Lambda_f}\right)}\,.
+    \]
+    אינטראקציה דוחה ($V_m(0) > 0$) דועכת לוגריתמית לאפס, ואילו אינטראקציה מושכת ($V_m(0) < 0$) מתבדרת בסקאלה סופית וקובעת את אורך הקוהרנטיות $\xi \sim a\,e^{4\pi v_F/|V_m(0)|}$ ואת הטמפרטורה הקריטית $T_c \sim \omega_D\,e^{-4\pi v_F/|V_m(0)|}$.
+    \item \textbf{נוזל פרמי של לנדאו ומנגנון קון--לטינג'ר:} בלולאה אחת עבור הפיזור הקדמי $F$, שני הקטבים של $[G_0(\omega,k)]^2$ מצויים באותו צד של הציר הממשי ולכן $\delta F = 0$ --- תוצאה המתקיימת לכל סדר ומבססת את \textbf{תורת נוזל פרמי של לנדאו} כנקודת שבת יציבה בצימוד חלש. עם זאת, אי-האנליטיות של בועת הקיטוב $\Pi$ ב-$q = 2k_F$ מניבה דעיכה אלגברית מחליפת-סימן בהרמוניות $m$ הגוברת על הדעיכה האקספוננציאלית של הדחייה החשופה $U_m$, ומובילה בהכרח למשיכה ולמוליכות-על בהרמוניות זוויתיות גבוהות (\textbf{מנגנון קון--לטינג'ר}).
+  \end{itemize}}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה חותם את הקורס ומפתח את ניתוח חבורת הרנורמליזציה המלא של פרמיונים אינטראקטיביים סביב משטח פרמי, מהיבטים קינמטיים ורמת העץ ועד לרנורמליזציה בלולאה אחת, תורת נוזל פרמי ומנגנון קון--לטינג'ר.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}%
+\setlength{\cftbeforesecskip}{1.5pt}%
+\setlength{\cftbeforesubsecskip}{0pt}%
+\small\tableofcontents}
+
+\vspace{0.20cm}
+
+\section*{טבלת סימונים ומוסכמות}
+
+\vspace{-0.15cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{11.5cm} >{\centering\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{משמעות פיזיקלית / מתמטית} & \textbf{סימון} \\
+\midrule
+תדירות מטסוברה $\omega$ על הציר המדומה, משתנה מרוכב $z$ להמשכה אנליטית $i\omega \to z = \omega + i\eta$ ($\eta \to 0^+$), וצפיפות המצבים $\nu$ באנרגיית פרמי. & $\omega,\; z,\; \eta,\; \nu$ \\
+רדיוס משטח פרמי $k_F$, אנרגיית פרמי $\varepsilon_F$, מהירות פרמי $v_F$, ותנע יחסי למשטח פרמי $k = |\vec{p}| - k_F \in [-\Lambda,\Lambda]$ בהיררכיה $|k_j| \ll \Lambda \ll k_F$. & $k_F,\; \varepsilon_F,\; v_F,\; k,\; \Lambda$ \\
+וקטורי תנע בקליפת פרמי $\vec{p}_j = (k_F + k_j)\hat{n}(\theta_j)$ עם וקטור יחידה $\hat{n}_j \equiv \hat{n}(\theta_j)$, ווקטור הכיוונים המוכלל $\vec{\Delta} \equiv \hat{n}_1 + \hat{n}_2 - \hat{n}_3$. & $\vec{p}_j,\; \hat{n}_j,\; \theta_j,\; \vec{\Delta}$ \\
+שדות גרסמן פרמיוניים $\bar{\psi},\psi$, פונקציית גרין החופשית $G_0(\omega,k) = (i\omega - v_F k)^{-1}$, פקטור המתיחה $b = e^l$, המעריך הדינמי $z=1$ וממד הסקאלינג של השדה $\eta_\psi = 3/2$. & $\bar{\psi},\, \psi,\; G_0,\; b=e^l,\; \eta_\psi$ \\
+פונקציית אינטראקציה כללית $u(4,3,2,1)$, אמפליטודת הפיזור הקדמי $F(\theta_{12})$ (ערוצים ישיר וחילוף), ואמפליטודת הצימוד הקוואזי-זוגי $V(\theta_{14})$ (ערוץ \textenglish{BCS}). & $u,\; F(\theta),\; V(\theta)$ \\
+הרמוניות זוויתיות של ערוץ \textenglish{BCS} (אי-זוגיות לפרמיונים חסרי ספין) $V(\theta) = \sum_{m\in\mathrm{odd}} V_m e^{im\theta}$, הצימוד חסר-הממד $\tilde{V}_m = V_m/(4\pi v_F)$, ופרמטרי לנדאו $F_m$. & $V_m,\; \tilde{V}_m,\; F_m$ \\
+סקאלות מוליכות-העל: סקאלת ההתבדרות $l^* = 4\pi v_F/|V_m(0)|$, קטיעת סריג $a \sim \Lambda_0^{-1}$, אורך הקוהרנטיות $\xi$, תדירות דביי $\omega_D$, וטמפרטורת המעבר $T_c$. & $l^*,\; a,\; \xi,\; \omega_D,\; T_c$ \\
+אנרגיה חופשית של נוזל פרמי $\mathcal{F}$, תנודת אכלוס הקוואזי-חלקיקים $\delta n_{\vec{k}} = c^\dagger_{\vec{k}}c_{\vec{k}} - \langle c^\dagger_{\vec{k}}c_{\vec{k}}\rangle$, ושארית הקוואזי-חלקיק $Z$. & $\mathcal{F},\; \delta n_{\vec{k}},\; Z$ \\
+אינטראקציה חשופה דוחה קצרת-טווח $U$ (עם הרמוניות $U_m$) ובועת הקיטוב האלקטרונית $\Pi(\vec{q})$ (עם הרמוניות $\Pi_m$) במנגנון קון--לטינג'ר. & $U,\, U_m,\; \Pi,\, \Pi_m$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+\section{המשכה אנליטית של פונקציות מטסוברה וניסוח \textenglish{RG} סביב משטח פרמי}
+
+לפני שנשלים את פיתוח חבורת הרנורמליזציה (\textenglish{RG}) של פרמיונים אינטראקטיביים שהוצג בסוף הרצאה~11, נברר נקודה מתודולוגית יסודית הנוגעת לשימוש בתדירויות מטסוברה ובהמשכה אנליטית לציר הממשי, ולאחר מכן נחזור בקצרה על מבנה ה-\textenglish{RG} הווילסוני והסיבה המהותית לקיומה של קליפת התנע סביב משטח פרמי.
+
+\subsection[המשכה אנליטית של פונקציות תגובה ממרחב מטסוברה לציר הממשי]{המשכה אנליטית של פונקציות תגובה ממרחב מטסוברה לציר הממשי\timestamp{00:01:55}{115}}
+
+בחישוב פונקציות תגובה ואנרגיות עצמיות בתורת שדות תרמית, מקובל לעבוד ב\textbf{מרחב מטסוברה} האוקלידי לאורך הציר המדומה ($z = i\omega_n$), שבו המכנים אינם מתאפסים ולכן נעלמות תהודות וסינגולריות על מסלול האינטגרציה --- יתרון דרמטי הן בחישובים אנליטיים והן בשיטות נומריות כגון מונטה-קרלו קוונטי (\textenglish{QMC}), משוואות אליאשברג ו-\textenglish{DMFT}. כדי לחלץ גדלים פיזיקליים סיבתיים (פונקציית התגובה המעוכבת, \textenglish{retarded}, שחייבת להיות אנליטית בכל חצי המישור העליון $\operatorname{Im} z > 0$), נדרשת \textbf{המשכה אנליטית} מן הציר המדומה העליון למטה אל הציר הממשי (בדומה לסיבוב ויק בתוספת הסטה זעירה $\eta \to 0^+$):
+\begin{equation}
+  i\omega \;\longrightarrow\; z = \omega + i\eta\,, \qquad \eta \to 0^+\,.
+  \label{eq:analytic-continuation-rule}
+\end{equation}
+
+כאשר משאיפים קטיעת אנרגיה לאינסוף מוקדם מדי, עלול להיווצר פרדוקס לכאורה: פונקציית תגובה במרחב מטסוברה עשויה להתקבל כפונקציה \textbf{לא-אנליטית} של $\omega$. דוגמה אופיינית היא אינטגרל צפיפות המצבים על פונקציית גרין הפרמיונית עם קטיעה סימטרית $[-\Lambda, \Lambda]$:
+\begin{equation}
+  \nu \int_{-\Lambda}^{\Lambda} \frac{d\varepsilon}{i\omega - \varepsilon}
+  \;=\; \nu\,\ln\!\left(\frac{i\omega + \Lambda}{i\omega - \Lambda}\right)
+  \;\xrightarrow{\;\Lambda \to \infty\;}\; -i\pi\nu\,\operatorname{sgn}(\omega)\,.
+  \label{eq:matsubara-sgn-integral}
+\end{equation}
+בגבול $\Lambda \to \infty$ הפונקציה $\operatorname{sgn}(\omega)$ אינה אנליטית ב-$\omega = 0$, וההוראה הנפוצה להחליף $\operatorname{sgn}(\omega) \to +1$ בעת ההמשכה האנליטית נראית שרירותית. הפתרון הקפדני הוא \textbf{סדר גבולות נכון}: משאירים את הקטיעה $\Lambda$ סופית, מבצעים את ההמשכה האנליטית $i\omega \to z = \omega + i\eta$ של הפונקציה האנליטית בחצי המישור העליון (שחתך הענף שלה מוגבל לקטע $[-\Lambda, \Lambda]$ שעל הציר הממשי בלבד, איור~\ref{fig:analytic-continuation}), ורק לאחר מכן משאיפים $\Lambda \to \infty$:
+\begin{equation}
+  \nu\,\ln\!\left(\frac{\omega + i\eta + \Lambda}{\omega + i\eta - \Lambda}\right)
+  \;=\; \nu\,\ln\!\left|\frac{\Lambda + \omega}{\Lambda - \omega}\right| - i\pi\nu
+  \;\xrightarrow{\;\Lambda \to \infty\;}\; -i\pi\nu\,,
+  \qquad |\omega| < \Lambda\,.
+  \label{eq:analytic-continuation-finite-cutoff}
+\end{equation}
+מאחר שהמשכה זו יוצאת מהחלק העליון של הציר המדומה ($\omega_n > 0$) ונעה כולו בתוך חצי המישור העליון האנליטי עד מעל לחתך הענף, מתקבל באופן טבעי ועקבי המעבר $\operatorname{sgn}(\omega_n) \to +1$ עבור כל $\omega$ ממשי.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=1.02]
+      % Shaded analytic upper half-plane
+      \fill[navybg, opacity=0.75] (-3.8,0) rectangle (3.8,2.65);
+      % Axes
+      \draw[-{Stealth[length=4.5pt,width=3.2pt]}, slate, thick] (-3.8,0) -- (3.9,0) node[right, black] {$\mathrm{Re}\,z$};
+      \draw[-{Stealth[length=4.5pt,width=3.2pt]}, slate, thick] (0,-1.55) -- (0,2.75) node[above, black] {$\mathrm{Im}\,z$};
+
+      % Branch cut [-Lambda, Lambda] on real axis
+      \draw[burgundy, line width=2.2pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.4pt}] (-2.3,0) -- (2.3,0);
+      \fill[burgundy] (-2.3,0) circle (2.2pt) node[below=4pt, burgundy] {$-\Lambda$};
+      \fill[burgundy] (2.3,0) circle (2.2pt) node[below=4pt, burgundy] {$+\Lambda$};
+
+      % Matsubara frequency points on imaginary axis
+      \foreach \y in {0.42, 0.84, 1.26, 1.68, 2.10} {
+        \draw[navy, thick] (-0.08,\y) -- (0.08,\y);
+        \fill[navy] (0,\y) circle (1.7pt);
+      }
+      \foreach \y in {-0.42, -0.84, -1.26} {
+        \draw[slate, thick] (-0.08,\y) -- (0.08,\y);
+        \fill[slate] (0,\y) circle (1.5pt);
+      }
+      \node[navy, left, font=\small] at (-0.15, 1.90) {$i\omega_n\;(\omega_n > 0)$};
+      \node[slate, left, font=\small] at (-0.15, -0.88) {$i\omega_n\;(\omega_n < 0)$};
+
+      % Retarded evaluation point omega + i eta
+      \fill[ochre] (1.35, 0.22) circle (2.3pt);
+      \node[ochre, right=3pt, font=\small] at (1.42, 0.34) {$\omega + i\eta$};
+
+      % Analytic continuation arc staying strictly in UHP
+      \draw[-{Stealth[length=5pt,width=3.5pt]}, ochre, very thick]
+        (0.16, 1.55) to[out=-5, in=105] (1.32, 0.32);
+      \node[ochre, font=\small, align=center] at (1.95, 1.50) {Analytic continuation\\$i\omega \to \omega + i\eta$};
+
+      % UHP label
+      \node[navy, font=\footnotesize] at (-2.45, 2.25) {Analytic region ($\mathrm{Im}\,z > 0$)};
+      \node[burgundy, font=\footnotesize] at (0.0, -0.45) [fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt] {Branch cut};
+    \end{tikzpicture}
+  \end{english}
+  \caption{המשכה אנליטית במישור התדירות המרוכבת $z$. תדירויות מטסוברה החיוביות $i\omega_n$ (כחול) מונחות על הציר המדומה העליון, וחתך הענף של $\ln\frac{z+\Lambda}{z-\Lambda}$ נמתח לאורך הקטע $[-\Lambda,\Lambda]$ שעל הציר הממשי (אדום). המשכה אנליטית סיבתית (חץ כתום) נעה מטה אל $\omega + i\eta$ תוך הישארות מלאה בתוך חצי המישור העליון האנליטי.}
+  \label{fig:analytic-continuation}
+\end{figure}
+
+\newpage
+\begin{rulebox}{יחידות ההמשכה האנליטית וזהירות בסימון $f(i\omega)$}
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{יחידות מול דגימה סופית:} משפט ההמשכה האנליטית מבטיח כי דגימה של פונקציה אנליטית ב\textbf{אינסוף} נקודות מטסוברה (המצטופפות לרצף בגבול $T \to 0$) קובעת באופן יחיד את הפונקציה המרוכבת. לעומת זאת, בחישובים נומריים על רשת \textbf{סופית} של תדירויות מטסוברה, ההמשכה האנליטית אינה יחידה ומהווה בעיה הפוכה בלתי-יציבה (\textenglish{ill-posed}).
+  \item \textbf{מלכודת הסימן בפרופגטור בוזוני:} הכתיב $G(i\omega, \vec{k}) = (i\omega - \varepsilon_{\vec{k}})^{-1}$ מציג את הפונקציה ישירות כפונקציה של $z = i\omega$. ואולם בפרופגטור בוזוני אוקלידי $D(i\omega, \vec{q}) = (\omega^2 + c^2 q^2)^{-1}$, יש לזכור כי $\omega^2 = -(i\omega)^2 = -z^2$, כך שההמשכה $i\omega \to z = \omega + i\eta$ מעבירה את המכנה אל $-z^2 + c^2 q^2 = -(\omega + i\eta)^2 + c^2 q^2$.
+\end{enumerate}
+\end{rulebox}
+
+\subsection[חזרה על \textenglish{RG} וילסוני והאתגר של צפיפות סופית בפרמיונים]{חזרה על \textenglish{RG} וילסוני והאתגר של צפיפות סופית בפרמיונים\timestamp{00:13:20}{800}}
+
+כזכור מניתוח תורת $\phi^4$ בהרצאות~10--11, הליך ה-\textenglish{RG} הווילסוני עבור פעולה $S = S_0 + S_I$ בעלת קטיעה $\Lambda$ מבוסס על שלושה צעדים מחזוריים: (1) הפרדת השדות לאופנים מהירים בקליפה דקה $\Lambda/b < |\vec{k}| < \Lambda$ ולאופנים איטיים $|\vec{k}| < \Lambda/b$ (עם $b = e^{dl} > 1$); (2) אינטגרציה על האופנים המהירים באמצעות פיתוח הקומולנטים לקבלת פעולה אפקטיבית לפני מתיחה,
+\begin{equation}
+  S'_s = S_0^s + S_I^{ss} - \ln\!\left\langle e^{-S_I^{sf}}\right\rangle_{0}\,,
+  \label{eq:wilson-cumulant}
+\end{equation}
+כאשר התוחלת $\langle\cdot\rangle_0$ מחושבת ביחס לפעולה החופשית של האופנים המהירים בלבד; ו-(3) מתיחה מחדש של התנעים והשדות לשחזור הקטיעה המקורית $\Lambda$, כך שהפעולה חוזרת לאותה צורה מבנית וניתן לקרוא ממנה את משוואות הזרימה של הפרמטרים.
+
+בתורה בוזונית ממשית כגון $\phi^4$ (המתארת למשל פונונים או פוטונים, שבה השדה $\phi \sim a + a^\dagger$ אינו משמר מספר חלקיקים), ניתן למתוח את מרחב התנע מן הראשית $\vec{k}' = b\vec{k}$ ללא קושי פיזיקלי, מאחר שאין במערכת צפיפות חלקיקים שמורה. לעומת זאת, במערכות פרמיוניות בצפיפות סופית (וכן בבוזונים בצפיפות שמורה), עקרון האיסור של פאולי מאכלס ים פרמי עד לאנרגיית פרמי $\varepsilon_F$, ו\textbf{משפט לטינג'ר} קובע שנפח משטח פרמי (רדיוס $k_F$) קבוע לחלוטין על-ידי צפיפות החלקיקים. מתיחה וילסונית נאיבית סביב הראשית הייתה מנפחת את $k_F \to b k_F$ ומשנה את צפיפות המערכת; יתר על כן, קטיעה מעל משטח פרמי בלבד לא הייתה מטפלת באופן סימטרי בחלקיקים מעל $\varepsilon_F$ ובחורים מתחת ל-$\varepsilon_F$.
+
+הפתרון (\textbf{גישת שנקר}, שהוצגה בסוף הרצאה~11) הוא להגדיר קטיעת תנע דקה $\Lambda \ll k_F$ \textbf{ביחס למשטח פרמי עצמו}, הכוללת קליפה סימטרית $k_F - \Lambda < |\vec{p}| < k_F + \Lambda$ בעובי $2\Lambda$ המכילה הן חלקיקים ($k > 0$) והן חורים ($k < 0$). במתכת טיפוסית אנרגיית פרמי היא מסדר $\varepsilon_F \sim 10^5\,\mathrm{K}$, ולכן קיימים סדרי גודל רבים מתחת ל-$\varepsilon_F$ שבהם הקטיעה מקיימת $\Lambda \ll k_F$ ועדיין מכסה את כל הפיזיקה באנרגיות ובטמפרטורות נמוכות. הפעולה האפקטיבית ב-$d=2$ עבור פרמיונים חסרי ספין (במוסכמת ספיגת הגורם $k_F$ בנירמול השדות, או שקול לכך בעבודה ביחידות שבהן $k_F$ נספג במדד הזוויתי) היא $S = S_0 + S_I$, עם הפעולה החופשית הלינארית סביב משטח פרמי:
+\begin{equation}
+  S_0 = \int_{-\infty}^{\infty}\frac{d\omega}{2\pi} \int_{-\Lambda}^{\Lambda}\frac{dk}{2\pi} \int_{0}^{2\pi}\frac{d\theta}{2\pi}\;\bar{\psi}(\omega, k, \theta)\,\big(i\omega - v_F k\big)\,\psi(\omega, k, \theta)\,,
+  \label{eq:S0-fermions}
+\end{equation}
+והאינטראקציה הארבע-פרמיונית הכללית ביותר (עם גורם הסימטריה הנוח $\frac{1}{(2!)^2}$):
+\begin{equation}
+  S_I = \frac{1}{(2!)^2} \left(\prod_{j=1}^{3} \int_{-\infty}^{\infty}\frac{d\omega_j}{2\pi} \int_{-\Lambda}^{\Lambda}\frac{dk_j}{2\pi} \int_{0}^{2\pi}\frac{d\theta_j}{2\pi}\right) \Theta\big(\Lambda - |k_4|\big)\,u(4, 3, 2, 1)\,\bar{\psi}(4)\bar{\psi}(3)\psi(2)\psi(1)\,,
+  \label{eq:SI-fermions}
+\end{equation}
+כאשר $\psi(j) \equiv \psi(\omega_j, k_j, \theta_j)$, והתדירות והתנע הרביעיים נקבעים משימור אנרגיה ותנע: $\omega_4 = \omega_1 + \omega_2 - \omega_3$ ו-$\vec{p}_4 = \vec{p}_1 + \vec{p}_2 - \vec{p}_3$. כפי שנראה מיד בפרק הבא, פונקציית המדרגה $\Theta(\Lambda - |k_4|)$ היא המפתח למבנה האוניברסלי של הפיזיקה הפרמיונית.
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{אילוץ קליפת התנע, שלושת ערוצי הפיזור וקטיעה רכה}
+
+בניגוד לבוזונים שבהם ניתן לפתח את האינטראקציה בטור חזקות סביב $\vec{k} = 0$ ולהשליך איברים לא-רלוונטיים, בפרמיונים התלות הזוויתית על משטח פרמי אינה נעלמת תחת מתיחה. הפרק הנוכחי מראה כיצד האילוץ הגאומטרי של הקליפה הדקה ממיין את אינסוף תהליכי הפיזור האפשריים ומצמצם אותם, בגבול האסימפטוטי $\Lambda/k_F \to 0$, לשלושה ערוצים בלבד.
+
+\subsection[בעיית המתיחה של פונקציית המדרגה $\Theta(\Lambda - |k_4|)$]{בעיית המתיחה של פונקציית המדרגה $\Theta(\Lambda - |k_4|)$\timestamp{00:28:15}{1695}}
+
+נרשום כל אחד מארבעת התנעים בקליפה בקואורדינטות קוטביות סביב משטח פרמי:
+\begin{equation}
+  \vec{p}_j = (k_F + k_j)\,\hat{n}(\theta_j)\,, \qquad k_j \in [-\Lambda, \Lambda]\,, \qquad \hat{n}_j \equiv \hat{n}(\theta_j) = (\cos\theta_j, \sin\theta_j)\,.
+  \label{eq:pj-decomp}
+\end{equation}
+מכיוון שהתורה האפקטיבית~\eqref{eq:SI-fermions} מוגדרת רק בתוך קליפת התנע (לאחר שכל המצבים שמחוץ לקליפה כבר שולבו החוצה אינטגרלית), על \textbf{כל ארבעת התנעים} להימצא בתוך הטבעת $|k_j| \le \Lambda$. משימור התנע $\vec{p}_4 = \vec{p}_1 + \vec{p}_2 - \vec{p}_3$, הרכיב הרדיאלי של החלקיק הרביעי אינו משתנה עצמאי אלא פונקציה מפורשת של שלושת הראשונים ושל $k_F$:
+\begin{equation}
+  k_4(k_1, k_2, k_3, k_F) \;=\; \big|\vec{p}_1 + \vec{p}_2 - \vec{p}_3\big| - k_F \;=\; \big|k_F\,\vec{\Delta} + k_1\hat{n}_1 + k_2\hat{n}_2 - k_3\hat{n}_3\big| - k_F\,,
+  \label{eq:k4-exact}
+\end{equation}
+כאשר הגדרנו את וקטור הכיוונים (סכום של שלושה וקטורי יחידה):
+\begin{equation}
+  \vec{\Delta} \;\equiv\; \hat{n}_1 + \hat{n}_2 - \hat{n}_3\,, \qquad 0 \le |\vec{\Delta}| \le 3\,.
+  \label{eq:Delta-def}
+\end{equation}
+אף ש-$k_1, k_2, k_3$ קטנים מאוד ($|k_j| \le \Lambda \ll k_F$), הווקטור $k_F\vec{\Delta}$ יכול להגיע בקלות לגודל עד $3k_F$ (למשל כאשר $\hat{n}_1 = \hat{n}_2 = -\hat{n}_3$), ואז $k_4 \approx 2k_F \gg \Lambda$ חורג הרחק מחוץ לקליפת פרמי. תפקידה של פונקציית המדרגה $\Theta(\Lambda - |k_4|)$ ב-\eqref{eq:SI-fermions} הוא לפסול קונפיגורציות אלה ולאלץ את $\vec{p}_4$ להישאר בתוך הקליפה.
+
+אולם פונקציית המדרגה יוצרת לכאורה משבר בטרנספורמציית ה-\textenglish{RG}: לאחר אינטגרציה על האופנים המהירים הקטיעה קטנה אל $\Lambda \to \Lambda/b$, ולאחר מתיחה רדיאלית $k'_j = b k_j$ ($j = 1, 2, 3$) מקבלים
+\begin{equation}
+  \Theta\big(\Lambda - |k_4|\big)
+  \;\longrightarrow\;
+  \Theta\!\left(\frac{\Lambda}{b} - |k_4|\right)
+  \;=\; \Theta\big(\Lambda - b\,|k_4|\big)
+  \;=\; \Theta\!\Big(\Lambda - \big|k_4(k'_1, k'_2, k'_3, b k_F)\big|\Big)\,.
+  \label{eq:theta-rescaling-problem}
+\end{equation}
+הגורם $b$ נספג כהלכה ב-$k_1, k_2, k_3$ (ההופכים ל-$k'_1, k'_2, k'_3$), אך בה בעת הוא \textbf{מכפיל גם את $k_F$ ל-$b k_F$}! מאחר ש-$k_F$ אינו משתנה אינטגרציה אלא פרמטר קבוע הקובע את צפיפות החלקיקים, הפעולה אינה חוזרת לצורתה המקורית לאחר המתיחה --- הטרנספורמציה ממפה מתכת בצפיפות אחת למתכת בצפיפות אחרת ואינה מגדירה מיפוי סגור במרחב הפרמטרים.
+
+\subsection[התנאי $|\vec{\Delta}| = 1$ ושלושת ערוצי הפיזור על משטח פרמי]{התנאי $|\vec{\Delta}| = 1$ ושלושת ערוצי הפיזור על משטח פרמי\timestamp{00:45:10}{2710}}
+
+הבעיה ב-\eqref{eq:theta-rescaling-problem} נעלמת כאשר ההתאמה בין ארבעת התנעים מקיימת את התנאי הגאומטרי $|\vec{\Delta}| = 1$ בהיררכיית הסקאלות
+\begin{equation}
+  |k_j| \;\ll\; \Lambda \;\ll\; k_F\,.
+  \label{eq:scale-hierarchy}
+\end{equation}
+במצב זה האיבר הדומיננטי $k_F(|\vec{\Delta}| - 1)$ מתאפס במדויק, ונותר רק $k_4 = O(k_j) \ll \Lambda$, כך שפונקציית המדרגה שווה ל-$1$ באופן טריוויאלי לפני המתיחה ואחריה. ב-$d = 2$ קיימים בדיוק \textbf{שלושה ערוצי פיזור} המקיימים $|\vec{\Delta}| = 1$:
+\begin{align}
+  \theta_1 &= \theta_4 \quad \big(\text{\beginR ומכאן\endR}\;\theta_2 = \theta_3\big)\,,
+  &&\text{\beginR\textenglish{(I)}\; פיזור ישיר (\textenglish{Direct}):\endR} \label{eq:channel-direct} \\
+  \theta_1 &= \theta_3 \quad \big(\text{\beginR ומכאן\endR}\;\theta_2 = \theta_4\big)\,,
+  &&\text{\beginR\textenglish{(II)}\; פיזור חילוף (\textenglish{Exchange}):\endR} \label{eq:channel-exchange} \\
+  \theta_1 &= \theta_2 + \pi \quad \big(\text{\beginR ומכאן\endR}\;\theta_3 = \theta_4 + \pi\big)\,,
+  &&\text{\beginR\textenglish{(III)}\; ערוץ \textenglish{BCS} (זוגות קופר):\endR} \label{eq:channel-bcs}
+\end{align}
+בכל אחד מהערוצים, קביעת השוויון הראשון קובעת אוטומטית את השני מתוך שימור התנע על משטח פרמי.
+
+\begin{aibox}{הוכחה אלגברית כי $|\vec{\Delta}| = 1$ מניב ב-$d = 2$ את שלושת הערוצים בלבד}
+נכתוב $|\vec{\Delta}|^2 = |\hat{n}_1 + \hat{n}_2 - \hat{n}_3|^2 = 1$. נסמן $\vec{P}_0 \equiv \hat{n}_1 + \hat{n}_2$; מכיוון ש-$|\hat{n}_3|^2 = 1$, המשוואה מצטמצמת ל-
+\[
+  |\vec{P}_0|^2 - 2\vec{P}_0\cdot\hat{n}_3 + 1 = 1 \quad \Longleftrightarrow \quad |\vec{P}_0|^2 = 2\,\vec{P}_0\cdot\hat{n}_3\,.
+\]
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{מקרה א' ($\vec{P}_0 = \vec{0}$):} אזי $\hat{n}_1 = -\hat{n}_2$ ($\theta_1 = \theta_2 + \pi$), והמשוואה $0 = 0$ מתקיימת \textbf{לכל} וקטור יחידה $\hat{n}_3$, בעוד $\hat{n}_4 = \vec{\Delta} = -\hat{n}_3$ ($\theta_4 = \theta_3 + \pi$). זהו \textbf{ערוץ \textenglish{BCS}}~\eqref{eq:channel-bcs}, המאפשר זווית פיזור שרירותית $\theta_{13} = \theta_1 - \theta_3$.
+  \item \textbf{מקרה ב' ($\vec{P}_0 \neq \vec{0}$):} הווקטורים $\hat{n}_1,\hat{n}_2$ מונחים סימטרית סביב כיוון $\vec{P}_0$ בזוויות $\pm\alpha$, כך ש-$|\vec{P}_0| = 2\cos\alpha > 0$. נסמן ב-$\gamma$ את הזווית בין $\hat{n}_3$ ל-$\vec{P}_0$; אזי $2\cos\alpha = 2\cos\gamma \implies \gamma = \pm\alpha$. במישור ($d = 2$) קיימים שני וקטורי יחידה בלבד בזווית $\pm\alpha$ מ-$\vec{P}_0$: או $\hat{n}_3 = \hat{n}_2$ (ואז $\hat{n}_4 = \hat{n}_1$, \textbf{פיזור ישיר}), או $\hat{n}_3 = \hat{n}_1$ (ואז $\hat{n}_4 = \hat{n}_2$, \textbf{פיזור חילוף}).
+\end{itemize}
+\end{aibox}
+
+איור~\ref{fig:three-channels} ממחיש את שלושת הערוצים על מעגל פרמי ואת הקשר שלהם לדיאגרמות האינטראקציה המתווכת (התואמות לערוצי הארטרי, פוק וצימוד זוגות). חשוב להדגיש כי הצמצום לשלושת הערוצים הללו \textbf{אינו נובע מסימטריה} (כגון $O(3)$ או סימטריית ספין), אלא הוא \textbf{אילוץ קינמטי} טהור של משטח פרמי מממד $d - 1$. בפרמיוני דיראק או בפיזיקת אנרגיות גבוהות (צפיפות אפס), שבהם המצבים הנמוכים מרוכזים בנקודה $\vec{p} = 0$, תנעי הפיזור יכולים להצביע לכל כיוון ללא אילוץ זוויתי כזה.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=0.92]
+      % ===== Panel (I): Direct =====
+      \begin{scope}[xshift=-4.7cm]
+        % Mediated diagram above (symmetric around y = 0)
+        \begin{scope}[yshift=2.25cm, scale=0.72]
+          \draw[fermion] (-1.2, 0.55) -- (-0.45, 0.0);
+          \draw[fermion] (-0.45, 0.0) -- (-1.2, -0.55);
+          \draw[boson] (-0.45, 0.0) -- (0.45, 0.0);
+          \draw[fermion] (1.2, 0.55) -- (0.45, 0.0);
+          \draw[fermion] (0.45, 0.0) -- (1.2, -0.55);
+          \node[font=\scriptsize, navy, left] at (-1.2, 0.55) {$1$};
+          \node[font=\scriptsize, burgundy, left] at (-1.2, -0.55) {$4$};
+          \node[font=\scriptsize, navy, right] at (1.2, 0.55) {$2$};
+          \node[font=\scriptsize, burgundy, right] at (1.2, -0.55) {$3$};
+        \end{scope}
+        % Fermi circle
+        \draw[thick, slate] (0,0) circle (1.25cm);
+        \fill[black] (0,0) circle (1.4pt);
+        % Vectors n1, n4 near +45 deg; n2, n3 near -45 deg
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, thick] (0,0) -- (48:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, burgundy, thick] (0,0) -- (40:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, thick] (0,0) -- (-48:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, burgundy, thick] (0,0) -- (-40:1.25cm);
+        % Small scattering arcs
+        \draw[-{Stealth[length=3pt,width=2.2pt]}, ochre, thick] (50:1.38cm) arc (50:38:1.38cm);
+        \draw[-{Stealth[length=3pt,width=2.2pt]}, ochre, thick] (-50:1.38cm) arc (-50:-38:1.38cm);
+        % Labels
+        \node[navy, font=\footnotesize] at (55:1.58cm) {$\hat{n}_1$};
+        \node[burgundy, font=\footnotesize] at (32:1.58cm) {$\hat{n}_4$};
+        \node[navy, font=\footnotesize] at (-56:1.58cm) {$\hat{n}_2$};
+        \node[burgundy, font=\footnotesize] at (-31:1.58cm) {$\hat{n}_3$};
+        \node[navy, font=\small\bfseries] at (0,-1.88) {(I) Direct};
+        \node[slate, font=\scriptsize] at (0,-2.22) {$\theta_1=\theta_4,\;\theta_2=\theta_3$};
+      \end{scope}
+
+      % ===== Panel (II): Exchange =====
+      \begin{scope}[xshift=0cm]
+        % Mediated diagram above (symmetric around y = 0)
+        \begin{scope}[yshift=2.25cm, scale=0.72]
+          \draw[fermion] (-1.2, 0.55) -- (-0.45, 0.0);
+          \draw[fermion] (0.45, 0.0) -- (-1.2, -0.55);
+          \draw[boson] (-0.45, 0.0) -- (0.45, 0.0);
+          \draw[fermion] (1.2, 0.55) -- (0.45, 0.0);
+          \draw[fermion] (-0.45, 0.0) -- (1.2, -0.55);
+          \node[font=\scriptsize, navy, left] at (-1.2, 0.55) {$1$};
+          \node[font=\scriptsize, burgundy, left] at (-1.2, -0.55) {$4$};
+          \node[font=\scriptsize, navy, right] at (1.2, 0.55) {$2$};
+          \node[font=\scriptsize, burgundy, right] at (1.2, -0.55) {$3$};
+        \end{scope}
+        % Fermi circle
+        \draw[thick, slate] (0,0) circle (1.25cm);
+        \fill[black] (0,0) circle (1.4pt);
+        % Vectors n1, n3 near +45 deg; n2, n4 near -45 deg
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, thick] (0,0) -- (48:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, burgundy, thick] (0,0) -- (40:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, thick] (0,0) -- (-48:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, burgundy, thick] (0,0) -- (-40:1.25cm);
+        % Exchange curved arrows kept clear of inner labels
+        \draw[-{Stealth[length=3.5pt,width=2.4pt]}, ochre, thick] (44:1.40cm) to[out=-22, in=22] (-38:1.40cm);
+        \draw[-{Stealth[length=3.5pt,width=2.4pt]}, ochre, thick] (-44:1.66cm) to[out=22, in=-22] (38:1.66cm);
+        % Labels placed cleanly without arc collisions
+        \node[navy, font=\footnotesize] at (62:1.54cm) {$\hat{n}_1$};
+        \node[burgundy, font=\footnotesize, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt] at (22:0.96cm) {$\hat{n}_3$};
+        \node[navy, font=\footnotesize] at (-62:1.54cm) {$\hat{n}_2$};
+        \node[burgundy, font=\footnotesize, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt] at (-22:0.96cm) {$\hat{n}_4$};
+        \node[navy, font=\small\bfseries] at (0,-1.88) {(II) Exchange};
+        \node[slate, font=\scriptsize] at (0,-2.22) {$\theta_1=\theta_3,\;\theta_2=\theta_4$};
+      \end{scope}
+
+      % ===== Panel (III): BCS =====
+      \begin{scope}[xshift=4.7cm]
+        % Cooper ladder diagram above
+        \begin{scope}[yshift=2.25cm, scale=0.72]
+          \draw[fermion] (-1.2, 0.45) -- (0, 0.45);
+          \draw[fermion] (0, 0.45) -- (1.2, 0.45);
+          \draw[fermion] (-1.2, -0.45) -- (0, -0.45);
+          \draw[fermion] (0, -0.45) -- (1.2, -0.45);
+          \draw[boson] (0, 0.45) -- (0, -0.45);
+          \node[font=\scriptsize, navy, left] at (-1.2, 0.45) {$1$};
+          \node[font=\scriptsize, navy, left] at (-1.2, -0.45) {$2$};
+          \node[font=\scriptsize, burgundy, right] at (1.2, 0.45) {$3$};
+          \node[font=\scriptsize, burgundy, right] at (1.2, -0.45) {$4$};
+        \end{scope}
+        % Fermi circle
+        \draw[thick, slate] (0,0) circle (1.25cm);
+        \fill[black] (0,0) circle (1.4pt);
+        % Antipodal pairs (1,2) and (3,4)
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, thick] (0,0) -- (105:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, navy, thick] (0,0) -- (-75:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, burgundy, thick] (0,0) -- (28:1.25cm);
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, burgundy, thick] (0,0) -- (-152:1.25cm);
+        % Scattering arcs
+        \draw[-{Stealth[length=3.5pt,width=2.4pt]}, ochre, thick] (100:1.42cm) arc (100:34:1.42cm);
+        \draw[-{Stealth[length=3.5pt,width=2.4pt]}, ochre, thick] (-80:1.42cm) arc (-80:-146:1.42cm);
+        % Labels
+        \node[navy, font=\footnotesize] at (112:1.54cm) {$\hat{n}_1$};
+        \node[navy, font=\footnotesize] at (-62:1.52cm) {$\hat{n}_2$};
+        \node[burgundy, font=\footnotesize] at (26:1.56cm) {$\hat{n}_3$};
+        \node[burgundy, font=\footnotesize] at (-154:1.56cm) {$\hat{n}_4$};
+        \node[navy, font=\small\bfseries] at (0,-1.88) {(III) BCS (Cooper)};
+        \node[slate, font=\scriptsize] at (0,-2.22) {$\theta_1=\theta_2+\pi,\;\theta_3=\theta_4+\pi$};
+      \end{scope}
+    \end{tikzpicture}
+  \end{english}
+  \caption{שלושת ערוצי הפיזור השורדים על משטח פרמי הדו-ממדי בגבול $\Lambda/k_F \to 0$ (כחול: תנעים נכנסים $1,2$; אדום: תנעים יוצאים $3,4$; כתום: מסלולי הפיזור ובוזון מתווך סכמטי מעל כל מעגל). בערוצים הישיר והחילוף (I, II) הזוויות קבועות בקירוב, ואילו בערוץ \textenglish{BCS} (III) זוג אנטיפודי יכול להתפזר לכל זווית יחסית על מעגל פרמי.}
+  \label{fig:three-channels}
+\end{figure}
+
+המחשה גאומטרית מיידית להתכווצות מרחב הפאזה מתקבלת מהגדרת התנע הכולל $\vec{P} \equiv \vec{p}_1 + \vec{p}_2 = \vec{p}_3 + \vec{p}_4$ ומשרטוט שתי קליפות תנע זהות בעובי $2\Lambda$ שמרכזיהן מוסטים זה מזה בווקטור $\vec{P}$ (איור~\ref{fig:intersecting-shells}). עבור תנע כולל גנרי $\vec{P} \neq 0$, שתי הקליפות נחתכות בשני מעוינים עקומים זעירים בלבד (ששטחם פרופורציוני ל-$\Lambda^2 / \sin\theta_{12}$); בגבול $\Lambda/k_F \to 0$ מתכווץ כל אחד מהם לנקודה בודדת, הכופה $\theta_3 = \theta_1, \theta_4 = \theta_2$ או $\theta_3 = \theta_2, \theta_4 = \theta_1$. לעומת זאת, עבור $\vec{P} = \vec{0}$ (זוגות אנטיפודיים בערוץ \textenglish{BCS}) מתלכדות שתי הקליפות במלואן לכל היקף מעגל פרמי, ונפתח מרחב פאזה זוויתי מלא של $2\pi$.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_intersecting_shells.pdf}
+  \end{english}
+  \caption{המחשה גאומטרית של אילוץ מרחב הפאזה באמצעות חיתוך שתי קליפות תנע בעובי $2\Lambda$ סביב מעגל פרמי (קו אדום). (סעיף \textenglish{(a)}) עבור תנע כולל $\vec{P} = \vec{p}_1 + \vec{p}_2 \neq 0$ (חץ ירוק; וקטורי התנע הבודדים בשחור), שתי הטבעות נחתכות רק בשני כתמים כתומים זעירים המתכווצים לשתי נקודות בגבול $\Lambda/k_F \to 0$, מה שמותיר פיזור ישיר וחילוף בלבד. (סעיף \textenglish{(b)}) עבור $\vec{P} = \vec{0}$ (ערוץ \textenglish{BCS}), שתי הקליפות מתלכדות במלואן (טבעת כתומה) ומאפשרות פיזור זוגות אנטיפודיים לכל זווית יחסית $\theta_{13}$.}
+  \label{fig:intersecting-shells}
+\end{figure}
+
+\subsection[ניסוח פורמלי באמצעות קטיעה רכה $e^{-|k_4|/\Lambda}$]{ניסוח פורמלי באמצעות קטיעה רכה $e^{-|k_4|/\Lambda}$\timestamp{01:04:45}{3885}}
+
+כדי לעגן את צמצום הערוצים כטיעון \textenglish{RG} מדויק ולא רק כטיעון קינמטי, מחליפים את הקטיעה החדה בפונקציית מדרגה ב\textbf{קטיעה רכה} (\textenglish{soft cutoff}) חלקה:
+\begin{equation}
+  \Theta\big(\Lambda - |k_4|\big) \;\longrightarrow\; \exp\!\left(-\frac{|k_4|}{\Lambda}\right)\,.
+  \label{eq:soft-cutoff-def}
+\end{equation}
+בהיררכיית הסקאלות~\eqref{eq:scale-hierarchy} ($|k_j| \ll \Lambda \ll k_F$), הזנחת איברי $O(k_j)$ בתוך~\eqref{eq:k4-exact} (המוצדקת אסימפטוטית בגבול $\Lambda/k_F \to 0$) נותנת
+\begin{equation}
+  k_4 \;\approx\; k_F\big(|\vec{\Delta}| - 1\big) \quad \Longrightarrow \quad \exp\!\left(-\frac{|k_4|}{\Lambda}\right) \;\approx\; \exp\!\left(-\frac{k_F}{\Lambda}\,\big||\vec{\Delta}| - 1\big|\right)\,.
+  \label{eq:soft-cutoff-approx}
+\end{equation}
+כעת נבחן כיצד משתנה גורם הקטיעה הרכה תחת טרנספורמציית ה-\textenglish{RG} $\Lambda \to \Lambda/b$ ומתיחת $k'_j = b k_j$, $\omega'_j = b\omega_j$:
+\begin{equation}
+  \exp\!\left(-\frac{b k_F}{\Lambda}\,\big||\vec{\Delta}| - 1\big|\right)
+  \;=\;
+  \underbrace{\exp\!\left(-\frac{k_F}{\Lambda}\,\big||\vec{\Delta}| - 1\big|\right)}_{\text{\beginR משחזר את מבנה הקטיעה המקורי\endR}}
+  \cdot
+  \exp\!\left(-(b - 1)\,\frac{k_F}{\Lambda}\,\big||\vec{\Delta}| - 1\big|\right)\,.
+  \label{eq:soft-cutoff-factorization}
+\end{equation}
+הגורם הראשון משחזר במדויק את צורת הקטיעה המקורית במדד האינטגרציה, ואילו הגורם השני נספג במלואו בהגדרת קבוע הצימוד המרונרמל (לאחר קיזוז גורמי הסקאלינג של השדות והמדד, שיוכח בפרק הבא כי מכפלתם היא $1$):
+\begin{equation}
+  u'(k', \omega', \theta) \;=\; \exp\!\left(-(b - 1)\,\frac{k_F}{\Lambda}\,\big||\vec{\Delta}| - 1\big|\right)\, u\!\left(\frac{k'}{b},\, \frac{\omega'}{b},\, \theta\right)\,.
+  \label{eq:soft-cutoff-u-flow}
+\end{equation}
+עבור צעד אינפיניטסימלי $b = e^{dl} \approx 1 + dl$, משוואת הזרימה ברמת העץ היא $\frac{du}{dl} = -\frac{k_F}{\Lambda}\big||\vec{\Delta}| - 1\big|\,u$. מכיוון ש-$\frac{k_F}{\Lambda} \gg 1$, \textbf{כל ערוץ פיזור המקיים $|\vec{\Delta}| \neq 1$ הוא בלתי-רלוונטי באופן קיצוני} ודועך לאפס בקצב אקספוננציאלי מהיר ביותר תחת ה-\textenglish{RG}. התוצאות האוניברסליות באנרגיות נמוכות אינן תלויות בבחירת הקטיעה (חדה או רכה), והערוצים היחידים השורדים את הזרימה הם שלושת הערוצים שבהם $|\vec{\Delta}| = 1$.
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{ניתוח \textenglish{RG} ברמת העץ ורנורמליזציה בלולאה אחת של ערוץ \textenglish{BCS}}
+
+לאחר שביססנו כי רק הערוצים בעלי $|\vec{\Delta}| = 1$ שורדים בגבול האסימפטוטי $\Lambda/k_F \to 0$, נבצע כעת את חישוב חבורת הרנורמליזציה באופן שיטתי: תחילה ברמת העץ (\textenglish{tree level}) לקביעת ממדי הסקאלינג, ולאחר מכן בלולאה אחת (\textenglish{one-loop}) עבור ערוץ \textenglish{BCS}.
+
+\subsection[סקאלינג ברמת העץ ושוליות האינטראקציה בכל ממד $d \ge 2$]{סקאלינג ברמת העץ (\textenglish{Tree-Level RG}) ושוליות האינטראקציה בכל ממד $d \ge 2$\timestamp{01:16:00}{4560}}
+
+נפצל את קליפת התנע סביב משטח פרמי לשני תחומים (איור~\ref{fig:fast-slow-shell}): \textbf{אופנים איטיים} בטבעת הפנימית $|k| < \Lambda/b$ ו\textbf{אופנים מהירים} בשתי טבעות דקות חיצוניות $\Lambda/b < |k| < \Lambda$ (מעל ומתחת למשטח פרמי).
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=0.95]
+      % Outer fast ring (kF + Lambda/b .. kF + Lambda)
+      \fill[navy!24, even odd rule] (0,0) circle (2.25cm) (0,0) circle (1.92cm);
+      % Inner fast ring (kF - Lambda .. kF - Lambda/b)
+      \fill[navy!24, even odd rule] (0,0) circle (1.28cm) (0,0) circle (0.95cm);
+      % Slow ring (kF - Lambda/b .. kF + Lambda/b)
+      \fill[ochre!14, even odd rule] (0,0) circle (1.92cm) (0,0) circle (1.28cm);
+
+      % Boundary circles
+      \draw[navy, thick] (0,0) circle (2.25cm);
+      \draw[navy, thick] (0,0) circle (0.95cm);
+      \draw[ochre, thick] (0,0) circle (1.92cm);
+      \draw[ochre, thick] (0,0) circle (1.28cm);
+      % Fermi surface
+      \draw[burgundy, very thick, dashed] (0,0) circle (1.60cm);
+
+      % Origin and k_F radius (k_F label placed cleanly near origin inside the empty inner disk)
+      \fill[black] (0,0) circle (1.6pt);
+      \draw[-{Stealth[length=4.2pt,width=2.8pt]}, burgundy, thick] (0,0) -- (112:1.60cm);
+      \node[burgundy, font=\small] at (136:0.52cm) {$k_F$};
+
+      % Thickness callouts
+      \draw[{Stealth[length=3.5pt,width=2.3pt]}-{Stealth[length=3.5pt,width=2.3pt]}, navy, thick]
+        (25:0.95cm) -- (25:2.25cm);
+      \node[navy, font=\footnotesize, right=2pt] at (25:2.28cm) {$2\Lambda$};
+
+      \draw[{Stealth[length=3.5pt,width=2.3pt]}-{Stealth[length=3.5pt,width=2.3pt]}, ochre, thick]
+        (58:1.28cm) -- (58:1.92cm);
+      \node[ochre, font=\footnotesize, above right] at (58:2.15cm) {$2\Lambda/b$};
+
+      % Fast / Slow mode callouts (each arrow lands squarely in the middle of its band)
+      \draw[-{Stealth[length=3.8pt,width=2.5pt]}, navy, thick] (2.95, -0.35) -- (2.08, -0.35);
+      \node[navy, font=\small, right, align=left] at (2.98, -0.35) {Fast modes\\$\Lambda/b < |k| < \Lambda$};
+
+      \draw[-{Stealth[length=3.8pt,width=2.5pt]}, ochre, thick] (-2.85, 0.95) -- (152:1.76cm);
+      \node[ochre, font=\small, left, align=right] at (-2.88, 1.00) {Slow modes\\$|k| < \Lambda/b$};
+
+      \draw[-{Stealth[length=3.8pt,width=2.5pt]}, burgundy, thick] (-2.85, -0.85) -- (202:1.60cm);
+      \node[burgundy, font=\small, left] at (-2.88, -0.88) {Fermi surface ($k=0$)};
+    \end{tikzpicture}
+  \end{english}
+  \caption{חלוקת קליפת התנע של שנקר לאופנים איטיים $|k| < \Lambda/b$ (טבעת כתומה) המקיפים את משטח פרמי $k = 0$ (קו אדום מקווקו), ולאופנים מהירים $\Lambda/b < |k| < \Lambda$ (שתי טבעות כחולות) המשולבים החוצה בכל צעד \textenglish{RG}.}
+  \label{fig:fast-slow-shell}
+\end{figure}
+
+נתחיל מנקודת השבת הגאוסית החופשית $S_0$ ב-\eqref{eq:S0-fermions}. לאחר אינטגרציה על האופנים המהירים נותרת הפעולה האיטית $S_0^s$ בתחום $|k| < \Lambda/b$. נבצע את טרנספורמציית המתיחה:
+\begin{equation}
+  k' = b\,k\,, \qquad \omega' = b^z\,\omega \quad (z = 1)\,, \qquad \theta' = \theta\,,
+  \label{eq:fermion-rescaling-vars}
+\end{equation}
+כאשר $z = 1$ הוא \textbf{המעריך הקריטי הדינמי} (\textenglish{dynamical critical exponent}), הקובע כי התדירות $\omega$ והתנע הרדיאלי $k$ נמתחים באותו יחס בשל הדיספרסיה הלינארית $i\omega - v_F k$. נשים לב כי הזווית $\theta$ \textbf{אינה נמתחת כלל}. בהצבת~\eqref{eq:fermion-rescaling-vars} ב-$S_0^s$ מקבלים
+\begin{equation}
+  S_0^s \;=\; \int_{-\infty}^{\infty}\frac{d\omega'}{2\pi}\frac{1}{b} \int_{-\Lambda}^{\Lambda}\frac{dk'}{2\pi}\frac{1}{b} \int_{0}^{2\pi}\frac{d\theta}{2\pi}\;\bar{\psi}\!\left(\frac{\omega'}{b},\frac{k'}{b},\theta\right)\,\frac{1}{b}\big(i\omega' - v_F k'\big)\,\psi\!\left(\frac{\omega'}{b},\frac{k'}{b},\theta\right)\,.
+  \label{eq:S0-rescaled}
+\end{equation}
+מצטבר פקטור כולל של $b^{-3}$ (אחד מ-$d\omega$, אחד מ-$dk$, ואחד מן הגרעין $i\omega - v_F k$). כדי להשאיר את $S_0$ אינווריאנטי כנקודת שבת, מגדירים את מתיחת השדה הפרמיוני באמצעות ממד הסקאלינג $\eta_\psi = 3/2$:
+\begin{equation}
+  \psi(\omega, k, \theta) \;=\; b^{3/2}\,\psi'(\omega', k', \theta)
+  \qquad \Longleftrightarrow \qquad
+  \psi'(\omega', k', \theta) \;=\; b^{-3/2}\,\psi\!\left(\frac{\omega'}{b},\frac{k'}{b},\theta\right)\,.
+  \label{eq:psi-rescaling}
+\end{equation}
+
+כעת נעבור לאיבר האינטראקציה האיטי $S_I^{ss}$ (רמת העץ). עבור \textbf{פרמיונים חסרי ספין}, פיזור ישיר (I) ופיזור חילוף (II) ממפים זה לזה תחת החלפת שני הפרמיונים היוצאים ($\bar{\psi}_4\bar{\psi}_3 = -\bar{\psi}_3\bar{\psi}_4$):
+\begin{equation}
+  u(\theta_4=\theta_1;\,\theta_3=\theta_2) = F(\theta_1,\theta_2) = F(\theta_{12})\,,
+  \qquad
+  u(\theta_4=\theta_2;\,\theta_3=\theta_1) = -F(\theta_{12})\,,
+  \label{eq:F-channel-def}
+\end{equation}
+ואילו ערוץ \textenglish{BCS} (III) מוגדר באמצעות האמפליטודה
+\begin{equation}
+  u(\theta_1 = \theta_2 + \pi;\,\theta_4 = \theta_3 + \pi) = V(\theta_1, \theta_4) = V(\theta_{14})\,,
+  \label{eq:V-channel-def}
+\end{equation}
+כאשר עקב סימטריית הסיבוב של משטח פרמי המעגלי, $F$ ו-$V$ תלויים רק בזווית היחסית ($\theta_{12} = \theta_1 - \theta_2$ בפיזור קדמי, ו-$\theta_{14} = \theta_1 - \theta_4$ או $\theta_{13} = \theta_1 - \theta_3$ בערוץ \textenglish{BCS}), ואילו זווית מרכז הכובד $\phi = (\theta_1 + \theta_2)/2$ (או $(\theta_1 + \theta_3)/2$) משולבת באינטגרציה הזוויתית השנייה. לפיכך, לאחר הזנחת התלות הלא-רלוונטית של $F,V$ ב-$k$ וב-$\omega$, הפעולה האינטראקטיבית ברמת העץ נרשמת כ-
+\begin{align}
+  S_I^{ss} \;=\; \frac{1}{(2!)^2} \left(\prod_{j=1}^{3} \int_{-\Lambda/b}^{\Lambda/b}\frac{dk_j}{2\pi} \int_{-\infty}^{\infty}\frac{d\omega_j}{2\pi}\right) \int_{0}^{2\pi}\frac{d\theta\,d\phi}{(2\pi)^2} \Big[F(\theta)\,\bar{\psi}_4\bar{\psi}_3\psi_2\psi_1\big|_{\mathrm{dir/ex}} + V(\theta)\,\bar{\psi}_4\bar{\psi}_3\psi_2\psi_1\big|_{\mathrm{BCS}}\Big]\,.
+  \label{eq:SI-ss-before}
+\end{align}
+בהצבת משתני המתיחה~\eqref{eq:fermion-rescaling-vars} ו-\eqref{eq:psi-rescaling}, שלוש האינטגרציות על $(k_j, \omega_j)$ תורמות פקטור $b^{-6}$, שתי האינטגרציות הזוויתיות $(d\theta, d\phi)$ אינן תורמות כל חזקה של $b$, וארבעת השדות הפרמיוניים תורמים פקטור $\big(b^{3/2}\big)^4 = b^{+6}$:
+\begin{equation}
+  b^{-6}\cdot\big(b^{3/2}\big)^4 \;=\; b^{0} \;=\; 1
+  \quad \Longrightarrow \quad
+  \frac{dF}{dl} = 0 + O(F^2, V^2)\,,
+  \qquad
+  \frac{dV}{dl} = 0 + O(F^2, V^2)\,.
+  \label{eq:tree-level-marginal}
+\end{equation}
+
+\begin{defbox}{שוליות אוניברסלית של האינטראקציה הארבע-פרמיונית בכל ממד $d \ge 2$}
+בניגוד לתורת $\phi^4$ הבוזונית שבה הממד המרחבי $d$ קובע את רלוונטיות הצימוד $u$ (מעבר חד ב-$d=4$), בפרמיונים סביב משטח פרמי רק הרכיב הרדיאלי $k$ נמתח, בעוד כל $d - 1$ הקואורדינטות הזוויתיות שעל משטח פרמי אינן משתנות תחת מתיחה. משום כך ספירת החזקות $b^{-6}\cdot(b^{3/2})^4 = 1$ מתקיימת \textbf{בכל ממד מרחבי $d \ge 2$}: הן ערוץ הפיזור הקדמי $F(\theta)$ והן ערוץ \textenglish{BCS} $V(\theta)$ הם \textbf{שוליים (\textenglish{marginal})} ברמת העץ.
+\end{defbox}
+
+כזכור מניתוח \textenglish{RG} כללי עבור צימוד $J$ (עם $b = e^l$): כאשר $\frac{dJ}{dl} > 0$ הצימוד \textbf{רלוונטי} וזורם הרחק מנקודת השבת; כאשר $\frac{dJ}{dl} < 0$ הצימוד \textbf{בלתי-רלוונטי} ודועך לאפס; וכאשר $\frac{dJ}{dl} = 0$ ברמת העץ הצימוד \textbf{שולי}, כך שגורלו הפיזיקלי (האם הוא הופך לשולי-רלוונטי, שולי-לא-רלוונטי, או נותר שולי במדויק) נקבע אך ורק על-ידי תיקוני הלולאות ב-\eqref{eq:wilson-cumulant}.
+
+\begin{aibox}{מדוע אינטראקציות מרובות-פרמיונים ותלות ב-$(k,\omega)$ הן בלתי-רלוונטיות?}
+ספירת החזקות ברמת העץ מבהירה מיידית את מבנה הפעולה האפקטיבית באנרגיות נמוכות:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{אינטראקציה של $2n$ פרמיונים $(\bar{\psi}\psi)^n$:} לאחר שימור תנע ותדירות ישנם $2n - 1$ זוגות אינטגרציה $(dk_j\,d\omega_j)$ התורמים $b^{-2(2n-1)}$, ו-$2n$ שדות התורמים $(b^{3/2})^{2n} = b^{3n}$. המכפלה היא $b^{3n - 4n + 2} = b^{2 - n}$: עבור $n = 1$ (הסטת פוטנציאל כימי $\delta\mu\,\bar{\psi}\psi$) מתקבל $b^{+1}$ (רלוונטי --- כי שינוי $\mu$ מזיז את $k_F$, ולכן מתקנים אותו כך שנפח משטח פרמי יישמר לפי משפט לטינג'ר); עבור $n = 2$ מתקבל $b^0$ (שולי); ועבור כל $n \ge 3$ (6 פרמיונים ומעלה) מתקבל $b^{2-n} < 1$ (\textbf{בלתי-רלוונטי}).
+  \item \textbf{תלות של $u$ ב-$k$ וב-$\omega$:} פיתוח טיילור של $u(\omega, k, \theta)$ בחזקות של $\omega/b$ או $k/b$ מוסיף פקטור $b^{-1}$ לכל חזקה, ולכן כל הנגזרות לפי תנע ותדירות הן בלתי-רלוונטיות וניתן להציב $k_j = \omega_j = 0$ בתוך $F$ ו-$V$.
+\end{itemize}
+\end{aibox}
+
+\subsection[אנטי-סימטריית פאולי, התכווצויות ויק ופקטור הסימטריה בלולאה אחת]{אנטי-סימטריית פאולי, התכווצויות ויק ופקטור הסימטריה בלולאה אחת\timestamp{01:29:15}{5355}}
+
+כדי לקבוע אם ערוץ \textenglish{BCS} $V(\theta)$ הוא רלוונטי או בלתי-רלוונטי, נחשב את התיקון הלא-טריוויאלי הראשון מתוך פיתוח הקומולנטים~\eqref{eq:wilson-cumulant} --- כלומר האיבר מסדר שני $-\frac{1}{2}\big\langle (S_I^{sf})^2 \big\rangle_{0,c}$ (תיקון לולאה אחת; חיבורים פנימיים בתוך אותו קודקוד מתקזזים כזכור על-ידי הלוגריתם בפיתוח הקומולנטים).
+
+תחילה נבחין בתכונת סימטריה חשובה של $V(\theta)$ עבור פרמיונים חסרי ספין: בערוץ \textenglish{BCS} התנעים אנטיפודיים ($\theta_2 = \theta_1 + \pi$ ו-$\theta_3 = \theta_4 + \pi$), כך שהזווית היחסית $\theta_{13} = \theta_1 - \theta_3$ קשורה ל-$\theta_{14} = \theta_1 - \theta_4$ דרך הזזה ב-$\pi$. אם מחליפים את תוויות שני הפרמיונים היוצאים $3 \leftrightarrow 4$ ומסדרים מחדש את שדות הגרסמן ($\bar{\psi}_3\bar{\psi}_4 = -\bar{\psi}_4\bar{\psi}_3$), עקרון האיסור של פאולי מחייב שרק החלק האנטי-סימטרי של $V$ ישרוד באינטגרל:
+\begin{equation}
+  V(\theta_{13}) \;=\; V(\theta_{14} + \pi) \;=\; -V(\theta_{14})\,.
+  \label{eq:V-pauli-antisym}
+\end{equation}
+תכונה זו מונעת ביטול בין התכווצויות ויק שונות בדיאגרמת הלולאה האחת (איור~\ref{fig:bcs-one-loop} (סעיף \textenglish{(a)})). נתבונן במכפלת שני קודקודי \textenglish{BCS}:
+\begin{equation}
+  \Big\langle V(\theta_{14})\,V(\theta_{67})\;\bar{\psi}_4\bar{\psi}_3\,\psi_2\psi_1\,\bar{\psi}_8\bar{\psi}_7\,\psi_6\psi_5 \Big\rangle_0\,,
+  \label{eq:bcs-wick-start}
+\end{equation}
+כאשר הרגליים החיצוניות האיטיות הן הזוגות האנטיפודיים $(5, 6)$ הנכנסים ו-$(3, 4)$ היוצאים, ואילו ארבעת השדות הפנימיים $(1, 2, 7, 8)$ הם האופנים המהירים שאנו מכווצים. קיימות שתי דרכים לכווץ את השדות הפנימיים בין שני הקודקודים:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{כיווץ ישיר:} $\delta_{18}\delta_{27}$ --- כלומר $\langle\psi_1\bar{\psi}_8\rangle_0\langle\psi_2\bar{\psi}_7\rangle_0$, ללא החלפות פרמיונים, המניב את המכפלה $V(\theta_{14})V(\theta_{62})$.
+  \item \textbf{כיווץ מוצלב:} $\delta_{17}\delta_{28}$ --- כלומר החלפה אחת של $\bar{\psi}_7$ ו-$\bar{\psi}_8$ המוסיפה סימן מינוס פרמיוני, לצד המכפלה $V(\theta_{14})V(\theta_{61})$.
+\end{enumerate}
+אולם מאחר ש-$1$ ו-$2$ אנטיפודיים ($\theta_{62} = \theta_{61} + \pi$), האנטי-סימטריה~\eqref{eq:V-pauli-antisym} קובעת $V(\theta_{61}) = -V(\theta_{62})$, כך שהסימן המינוס מהחלפת שדות הגרסמן \textbf{מתקזז במדויק} עם הסימן המינוס של $V$, ושתי ההתכווצויות תורמות תרומה זהה לחלוטין עם אותו סימן!
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=1.0]
+      % ===== Panel (a): One-loop BCS diagram =====
+      \begin{scope}[xshift=-3.6cm]
+        % External incoming legs (slow): 6 (bottom-left), 5 (bottom-right)
+        \draw[fermion] (-1.05, -1.65) -- (0, -0.85);
+        \draw[fermion] (1.05, -1.65) -- (0, -0.85);
+        \node[navy, font=\small, left] at (-1.05, -1.65) {$6\;(\mathrm{slow})$};
+        \node[navy, font=\small, right] at (1.05, -1.65) {$5\;(\mathrm{slow})$};
+
+        % Internal fast loop (both arrows UP -> particle-particle!)
+        \draw[fermionred] (0, -0.85) .. controls (-0.82, -0.25) and (-0.82, 0.25) .. (0, 0.85);
+        \draw[fermionred] (0, -0.85) .. controls (0.82, -0.25) and (0.82, 0.25) .. (0, 0.85);
+        \node[burgundy, font=\scriptsize, left] at (-0.68, 0.0) {$(\omega, k, \phi)$};
+        \node[burgundy, font=\scriptsize, right] at (0.68, 0.0) {$(-\omega, k, \phi+\pi)$};
+
+        % External outgoing legs (slow): 4 (top-left), 3 (top-right)
+        \draw[fermion] (0, 0.85) -- (-1.05, 1.65);
+        \draw[fermion] (0, 0.85) -- (1.05, 1.65);
+        \node[navy, font=\small, left] at (-1.05, 1.65) {$4\;(\mathrm{slow})$};
+        \node[navy, font=\small, right] at (1.05, 1.65) {$3\;(\mathrm{slow})$};
+
+        % Vertices
+        \fill[ochre] (0, -0.85) circle (3.2pt);
+        \fill[ochre] (0, 0.85) circle (3.2pt);
+        \node[ochre, font=\scriptsize, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0, -1.42) {$V(\theta_5-\phi)$};
+        \node[ochre, font=\scriptsize, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0, 1.42) {$V(\phi-\theta_3)$};
+
+        \node[navy, font=\small\bfseries] at (0, -2.28) {(a) One-loop BCS diagram};
+      \end{scope}
+
+      % ===== Panel (b): 1D RG flow line for V_m =====
+      \begin{scope}[xshift=3.45cm, yshift=-0.1cm]
+        % Flow axis
+        \draw[-{Stealth[length=5pt,width=3.4pt]}, slate, very thick] (-3.25, 0) -- (3.25, 0) node[right, black] {$V_m$};
+        % Fixed point at V_m = 0
+        \fill[navy] (0,0) circle (3.6pt);
+        \node[navy, font=\footnotesize, below=7pt] at (0,0) {$V_m = 0$};
+        \node[navy, font=\footnotesize, align=center] at (0, 1.28) {Fermi Liquid\\fixed point};
+        \draw[-{Stealth[length=3.5pt,width=2.4pt]}, navy, thin] (0, 0.90) -- (0, 0.16);
+
+        % Attractive flow arrows (left of 0, pointing left toward -infty)
+        \foreach \x in {-0.70, -1.45, -2.20, -2.85} {
+          \draw[-{Stealth[length=4.5pt,width=3.2pt]}, burgundy, very thick] (\x+0.25, 0) -- (\x-0.18, 0);
+        }
+        % Repulsive flow arrows (right of 0, pointing left toward 0)
+        \foreach \x in {0.70, 1.45, 2.20, 2.80} {
+          \draw[-{Stealth[length=4.5pt,width=3.2pt]}, navy, very thick] (\x+0.18, 0) -- (\x-0.25, 0);
+        }
+
+        % Regime labels placed well clear of central fixed point labels
+        \node[burgundy, font=\footnotesize\bfseries, align=center] at (-1.95, 0.42) {Attraction ($V_m < 0$)};
+        \node[burgundy, font=\scriptsize, align=center] at (-1.95, -0.92) {Marginally relevant\\(BCS instability $\to -\infty$)};
+        \node[navy, font=\footnotesize\bfseries, align=center] at (1.95, 0.42) {Repulsion ($V_m > 0$)};
+        \node[navy, font=\scriptsize, align=center] at (1.95, -0.92) {Marginally irrelevant\\(flows logarithmically to $0$)};
+
+        \node[navy, font=\small\bfseries] at (0, -2.18) {(b) 1D RG flow of each harmonic $V_m$};
+      \end{scope}
+    \end{tikzpicture}
+  \end{english}
+  \caption{(סעיף \textenglish{(a)}) דיאגרמת הלולאה האחת בערוץ \textenglish{BCS} (ערוץ חלקיק--חלקיק): שני פרמיונים איטיים אנטיפודיים $(5,6)$ מתפזרים דרך זוג מהיר פנימי $(1,2)$ בעל שני חיצים מקבילים אל הזוג האיטי היוצא $(3,4)$. (סעיף \textenglish{(b)}) קו זרימת ה-\textenglish{RG} החד-ממדי של כל הרמוניה זוויתית $V_m$: דחייה ($V_m > 0$, כחול) זורמת אל נקודת השבת של נוזל פרמי $V_m = 0$, ואילו משיכה ($V_m < 0$, אדום) בורחת אל $-\infty$ ומחוללת אי-יציבות \textenglish{BCS}.}
+  \label{fig:bcs-one-loop}
+\end{figure}
+
+משום שכל ההתכווצויות תורמות באותו סימן, ניתן לספור את \textbf{פקטור הסימטריה} הקומבינטורי ישירות:
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item מן האיבר השני בפיתוח הקומולנטים מגיע פקטור $\frac{1}{2!}$, ומשני קודקודי האינטראקציה ב-\eqref{eq:SI-fermions} מגיע פקטור $\frac{1}{(2!)^2}\cdot\frac{1}{(2!)^2} = \frac{1}{(2!)^4} = \frac{1}{16}$.
+  \item לחיבור הרגל הנכנסת הראשונה יש $4$ אפשרויות (בחירת אחד משני הקודקודים ובחירת אחת משתי רגלי הכניסה שבו); הרגל הנכנסת השנייה מוכרחה להתחבר לרגל הכניסה הנותרת באותו קודקוד ($1$ אפשרות); לחיבור הרגל היוצאת הראשונה לקודקוד השני יש $2$ אפשרויות (ולשנייה $1$); ולסגירת שתי הרגליים הפנימיות המהירות בין הקודקודים יש $2$ אפשרויות.
+\end{itemize}
+סך כל ההתכווצויות הוא $4 \cdot 2 \cdot 2 = 16$, ולפיכך פקטור הסימטריה של דיאגרמת \textenglish{BCS} בלולאה אחת הוא:
+\begin{equation}
+  S_{\mathrm{BCS}} \;=\; \frac{1}{2}\cdot\frac{1}{(2!)^4}\cdot (4 \cdot 2 \cdot 2) \;=\; \frac{1}{2}\,.
+  \label{eq:bcs-sym-factor}
+\end{equation}
+
+\subsection[פירוק להרמוניות זוויתיות, זרימת \textenglish{RG} ואי-יציבות \textenglish{BCS}]{פירוק להרמוניות זוויתיות, זרימת \textenglish{RG} ואי-יציבות \textenglish{BCS}\timestamp{01:42:20}{6140}}
+
+בהזנחת התנעים והתדירויות האיטיים החיצוניים (המציבים את הרגליים החיצוניות על משטח פרמי, $k_{\mathrm{ext}} = 0$, $\omega_{\mathrm{ext}} = 0$), שני הקווים המהירים הפנימיים בערוץ \textenglish{BCS} הם אנטיפודיים לחלוטין: אם לאחד תנע $\vec{p} = (k_F + k)\hat{n}(\phi)$ ותדירות $\omega$, לשני תנע $-\vec{p} = (k_F + k)\hat{n}(\phi + \pi)$ ותדירות $-\omega$. נשים לב בזהירות לעובדה קינמטית מכרעת: מאחר ש-$|-\vec{p}| = |\vec{p}| = k_F + k$, \textbf{לשני הפרמיונים בלולאה אותו תנע רדיאלי $+k$} (כלומר אותה אנרגיה $\varepsilon(-\vec{p}) - \varepsilon_F = +v_F k$), בעוד תדירויות מטסוברה שלהם הפוכות בסימנן ($\omega$ ו-$-\omega$)! לפיכך מכפלת שני הפרופגטורים היא חיובית מוחלטת:
+\begin{equation}
+  G_0(\omega, k)\,G_0(-\omega, k)
+  \;=\; \frac{1}{i\omega - v_F k}\cdot\frac{1}{-i\omega - v_F k}
+  \;=\; \frac{1}{\omega^2 + (v_F k)^2} \;>\; 0\,.
+  \label{eq:bcs-propagator-product}
+\end{equation}
+עם הסימן המינוס מהסדר השני בפיתוח הקומולנטים ($-\frac{1}{2}\langle S_I^2\rangle_{0,c}$) ופקטור הסימטריה~\eqref{eq:bcs-sym-factor}, התיקון בלולאה אחת לאינטראקציה הוא
+\begin{equation}
+  \delta V(\theta_{53}) \;=\; -\frac{1}{2} \int_{-\infty}^{\infty}\frac{d\omega}{2\pi} \int_{\frac{\Lambda}{b} < |k| < \Lambda}\frac{dk}{2\pi} \int_{0}^{2\pi}\frac{d\phi}{2\pi}\; V(\theta_5 - \phi)\,V(\phi - \theta_3)\,G_0(\omega, k)\,G_0(-\omega, k)\,.
+  \label{eq:dV-integral}
+\end{equation}
+
+כדי לפתור את הקונבולוציה הזוויתית ב-\eqref{eq:dV-integral}, נפרק את $V(\theta)$ לטור פורייה של \textbf{הרמוניות זוויתיות} (ב-$d=3$ הפירוק המקביל הוא בהרמוניות ספריות). עקב האנטי-סימטריה~\eqref{eq:V-pauli-antisym}, $V(\theta + \pi) = -V(\theta)$, שורדים רק אינדקסי תנע זוויתי \textbf{אי-זוגיים} ($m = \pm 1, \pm 3, \dots$ עבור פרמיונים חסרי ספין; בסימטריית שיקוף $V(\theta)=V(-\theta)$ המקדמים $V_m$ ממשיים):
+\begin{equation}
+  V(\theta) = \sum_{m \in \mathrm{odd}} V_m\,e^{im\theta}
+  \quad \Longrightarrow \quad
+  \int_{0}^{2\pi}\frac{d\phi}{2\pi}\,V(\theta_5 - \phi)\,V(\phi - \theta_3)
+  \;=\; \sum_{m \in \mathrm{odd}} V_m^2\,e^{im\theta_{53}}\,.
+  \label{eq:V-harmonic-conv}
+\end{equation}
+הודות לשימור התנע הזוויתי על משטח פרמי עגול, \textbf{כל הרמוניה $V_m$ מתנתקת משאר ההרמוניות וזורמת באופן עצמאי}. כעת נחשב את אינטגרל התדירות והקליפה הרדיאלית (תוך ניצול זוגיות האינטגרנד ב-$k$, כך ש-$\int_{\Lambda/b < |k| < \Lambda} dk = 2\int_{\Lambda/b}^{\Lambda} dk$):
+\begin{align}
+  \delta V_m
+  &= -\frac{V_m^2}{2}\cdot 2 \int_{\Lambda/b}^{\Lambda}\frac{dk}{2\pi} \underbrace{\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\,\frac{1}{\omega^2 + (v_F k)^2}}_{\frac{1}{2 v_F k}}
+  \;=\; -\frac{V_m^2}{4\pi v_F} \int_{\Lambda/b}^{\Lambda}\frac{dk}{k}
+  \;=\; -\frac{V_m^2}{4\pi v_F}\,\ln b\,.
+  \label{eq:dVm-eval}
+\end{align}
+מכיוון ש-$b = e^{dl} \implies \ln b = dl$, מתקבלת משוואת זרימת ה-\textenglish{RG} המפורסמת של ערוץ \textenglish{BCS} והפתרון האנליטי המדויק שלה:
+
+\begin{defbox}{משוואת ה-\textenglish{RG} של ערוץ \textenglish{BCS} ואי-יציבות קופר}
+כל הרמוניה זוויתית $V_m$ של אינטראקציית \textenglish{BCS} מצייתת בלולאה אחת למשוואת הזרימה:
+\begin{equation}
+  \frac{dV_m}{dl} \;=\; -\frac{V_m^2}{4\pi v_F}\,,
+  \qquad
+  l = \ln b = \ln\!\left(\frac{\Lambda_0}{\Lambda_f}\right)\,.
+  \label{eq:bcs-rg-ode}
+\end{equation}
+באינטגרציה ישירה מן הקטיעה ההתחלתית $\Lambda_0$ ($l = 0$) אל הקטיעה הסופית $\Lambda_f$ מתקבל הפתרון המדויק (המוכר גם כ\textbf{לוגריתם של טולמצ'ב}, \textenglish{Tolmachev log}):
+\begin{equation}
+  \frac{dV_m}{V_m^2} = -\frac{dl}{4\pi v_F}
+  \;\;\Longrightarrow\;\;
+  V_m(l) \;=\; \frac{V_m(0)}{1 + \dfrac{V_m(0)}{4\pi v_F}\ln\!\left(\dfrac{\Lambda_0}{\Lambda_f}\right)}\,.
+  \label{eq:bcs-rg-solution}
+\end{equation}
+בסימון הצימוד חסר-הממד $\tilde{V}_m(l) \equiv \frac{V_m(l)}{4\pi v_F}$ נרשם הפתרון בפשטות כ-$\tilde{V}_m(l) = \frac{\tilde{V}_m(0)}{1 + \tilde{V}_m(0)\,l}$.
+\end{defbox}
+
+משוואה~\eqref{eq:bcs-rg-ode} היא אותה משוואת זרימה לוגריתמית המופיעה באפקט קונדו (\textenglish{Kondo problem}) ובחופש אסימפטוטי בכרומודינמיקה קוונטית (\textenglish{QCD}), והיא חושפת אסימטריה דרמטית לפי סימן האינטראקציה ההתחלתית (איור~\ref{fig:bcs-one-loop} (סעיף \textenglish{(b)}) ואיור~\ref{fig:bcs-rg-flow} (סעיף \textenglish{(a)})):
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{אינטראקציה דוחה ($V_m(0) > 0$):} המכנה ב-\eqref{eq:bcs-rg-solution} גדל מונוטונית עם $l$, ולכן הצימוד דועך לוגריתמית לאפס (\textbf{שולי-לא-רלוונטי}, \textenglish{marginally irrelevant}). המערכת זורמת לנקודת השבת של נוזל פרמי ($V_m = 0$).
+  \item \textbf{אינטראקציה מושכת ($V_m(0) < 0$):} גם משיכה חלשה כרצוננו גדלה בערכה המוחלט תחת ה-\textenglish{RG} (\textbf{שולי-רלוונטי}, \textenglish{marginally relevant}), עד שהמכנה מתאפס ו-$V_m(l)$ \textbf{מתבדר אל $-\infty$} בסקאלה סופית $l^* = \frac{4\pi v_F}{|V_m(0)|}$. זוהי \textbf{אי-יציבות \textenglish{BCS}} המובילה להיווצרות זוגות קופר ומוליכות-על.
+\end{itemize}
+
+\subsection[אורך הקוהרנטיות $\xi$ וטמפרטורת המעבר $T_c$ של מוליך-על]{אורך הקוהרנטיות $\xi$ וטמפרטורת המעבר $T_c$ של מוליך-על\timestamp{01:54:15}{6855}}
+
+הסקאלה שבה המכנה ב-\eqref{eq:bcs-rg-solution} מתאפס וההפרעה החלשה עוברת למשטר צימוד חזק קובעת ישירות את הסקאלות הפיזיקליות המקרוסקופיות של הפאזה העל-מוליכה (בדומה לעצירת הזרימה שהניבה את $\xi$ בתורת $\phi^4$ בהרצאה~11). עבור $V_m(0) < 0$, תנאי ההתבדרות הוא
+\begin{equation}
+  1 - \frac{|V_m(0)|}{4\pi v_F}\,\ln\!\left(\frac{\Lambda_0}{\Lambda_f}\right) = 0
+  \quad \Longleftrightarrow \quad
+  \ln\!\left(\frac{\Lambda_0}{\Lambda_f}\right) = \frac{4\pi v_F}{|V_m(0)|} = \frac{1}{|\tilde{V}_m(0)|}\,.
+  \label{eq:bcs-divergence-cond}
+\end{equation}
+למשוואה זו שני פירושים פיזיקליים מיידיים:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{סקאלת אורך --- אורך הקוהרנטיות $\xi$:} נזהה את קטיעת התנע המיקרוסקופית ההתחלתית עם הסקאלה האטומית $\Lambda_0 \sim 1/a$ ואת הקטיעה הסופית שבה מתפתחת אי-היציבות עם סקאלת האורך המקרוסקופית $\Lambda_f \sim 1/\xi$. אזי $\Lambda_0/\Lambda_f = \xi/a$, ומ-\eqref{eq:bcs-divergence-cond} נובע מיידית
+  \begin{equation}
+    \xi \;\sim\; a\,\exp\!\left(\frac{4\pi v_F}{|V_m(0)|}\right) \;=\; a\,e^{1/|\tilde{V}_m(0)|}\,.
+    \label{eq:bcs-coherence-length}
+  \end{equation}
+  תוצאה זו קובעת את \textbf{אורך הקוהרנטיות של מוליך-העל}: דגם סופי קטן מ-$\xi$ עוצר את זרימת ה-\textenglish{RG} לפני שהצימוד מתבדר, ולכן נדרש דגם גדול מ-$\xi$ כדי לצפות במוליכות-על מבוססת.
+  \item \textbf{סקאלת אנרגיה --- טמפרטורת המעבר $T_c$:} מאחר שהמעריך הדינמי הוא $z = 1$, תנע ואנרגיה נמתחים באופן זהה ($E \sim v_F k$). באינטראקציה מושכת המתווכת על-ידי פונונים, קטיעת האנרגיה העליונה היא תדירות דביי ($v_F\Lambda_0 \sim \omega_D$) והטמפרטורה קוטעת את הזרימה מלמטה ($v_F\Lambda_f \sim T_c$). הצבה ב-\eqref{eq:bcs-divergence-cond} משחזרת ללא כל מאמץ את \textbf{נוסחת \textenglish{BCS} הלא-הפרעתית} לטמפרטורה הקריטית (איור~\ref{fig:bcs-rg-flow} (סעיף \textenglish{(b)})):
+  \begin{equation}
+    T_c \;\sim\; \omega_D\,\exp\!\left(-\frac{4\pi v_F}{|V_m(0)|}\right) \;=\; \omega_D\,e^{-1/|\tilde{V}_m(0)|}\,.
+    \label{eq:bcs-Tc}
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_bcs_rg_flow.pdf}
+  \end{english}
+  \caption{פתרון זרימת ה-\textenglish{RG} בלולאה אחת בערוץ \textenglish{BCS}. (סעיף \textenglish{(a)}) התפתחות הצימוד חסר-הממד $\tilde{V}_m(l) = V_m(l)/(4\pi v_F)$ כפונקציה של $l = \ln(\Lambda_0/\Lambda)$: צימודים דוחים (כחול) דועכים לוגריתמית לנקודת השבת $\tilde{V}_m = 0$, ואילו צימודים מושכים (אדום וכתום) מתבדרים באסימפטוטה אנכית בסקאלה $l^* = 1/|\tilde{V}_m(0)|$. (סעיף \textenglish{(b)}) הטמפרטורה הקריטית $T_c/\omega_D = a/\xi = e^{-1/|\tilde{V}_m(0)|}$ המדגימה סינגולריות עיקרית ב-$|\tilde{V}_m(0)| \to 0$ (כל נגזרות טיילור מתאפסות, ולכן $T_c$ אינו נגיש בתורת הפרעות סופית).}
+  \label{fig:bcs-rg-flow}
+\end{figure}
+
+\begin{rulebox}{הערה מתודולוגית על קטיעת "רצועה" (\textenglish{Strip RG})}
+בניגוד ל-\textenglish{RG} בתורת $\phi^4$ שבו הקטיעה הייתה ספירה סימטרית במרחב התנע האוקלידי, כאן האינטגרציה על התדירות היא לאורך כל הישר $\omega \in (-\infty,\infty)$ ורק התנע הרדיאלי $k$ נקטע בקליפה $[-\Lambda, \Lambda]$ (קטיעת "רצועה", \textenglish{strip RG}). אף ששיטות קטיעה שונות עשויות לשנות קבועים לא-אוניברסליים, הזיהוי $z = 1$ מבטיח שסקאלת התדירות והאנרגיה זורמת בדיוק כמו סקאלת התנע $\Lambda$, ולכן קטיעה תרמית $\Lambda_f \sim T_c/v_F$ מול $\Lambda_0 \sim \omega_D/v_F$ מפיקה את אותו אקספוננט אוניברסלי~\eqref{eq:bcs-Tc}.
+\end{rulebox}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{רנורמליזציה של ערוץ הפיזור הקדמי $F$ ותורת נוזל פרמי של לנדאו}
+
+לאחר שראינו כי ערוץ \textenglish{BCS} מפתח זרימה לוגריתמית ואי-יציבות למוליכות-על, נבדוק מה קורה לערוץ הפיזור הקדמי $F(\theta)$ בלולאה אחת ומעבר לה. התוצאה מספקת את ההצדקה המיקרוסקופית העמוקה ביותר לתורת נוזל פרמי הפנומנולוגית של לנדאו.
+
+\subsection[התאפסות תיקון הלולאה האחת לערוץ $F$ ושוליות לכל סדר]{התאפסות תיקון הלולאה האחת לערוץ $F$ ושוליות לכל סדר\timestamp{02:01:20}{7280}}
+
+נבחן את תיקון הלולאה האחת (מסדר שני בפיתוח הקומולנטים) לאינטראקציית הפיזור הקדמי $F(\theta_{51})$ בין שני פרמיונים איטיים בכיוונים $\theta_1 = \theta_4$ ו-$\theta_5 = \theta_8$. בדומה ל-\eqref{eq:bcs-wick-start}, אנו מכווצים את התוחלת
+\begin{equation}
+  \Big\langle F(\theta_{12})\,F(\theta_{65})\;\bar{\psi}_4\bar{\psi}_3\,\psi_2\psi_1\,\bar{\psi}_8\bar{\psi}_7\,\psi_6\psi_5 \Big\rangle_0\,,
+  \label{eq:F-wick-start}
+\end{equation}
+כאשר כעת הרגליים החיצוניות הן $(1,4)$ בצד שמאל ו-$(5,8)$ בצד ימין, ואילו ההתכווצויות הפנימיות הן $\delta_{36}\delta_{27}$ --- כלומר לולאת \textbf{חלקיק--חור} שבה שני חצי הפרופגטורים המהירים מצביעים בכיוונים \textbf{מנוגדים} (איור~\ref{fig:F-loop-poles} (סעיף \textenglish{(a)})).
+
+ספירת פקטור הסימטריה עבור דיאגרמה זו נותנת $4 \cdot 2^3 = 32$ אפשרויות חיבור (לרגל נכנסת 1 יש $4$ אפשרויות, לרגל יוצאת 4 באותו קודקוד $2$, לרגל נכנסת 5 בקודקוד השני $2$, לרגל יוצאת 8 בקודקוד השני $2$, ודרך אחת יחידה לסגירת לולאת החלקיק--חור המכוונת), המחולקות ב-$2\cdot(2!)^4 = 32$, ולכן פקטור הסימטריה הוא $S_F = \frac{4\cdot 2^3}{2(2!)^4} = 1$.
+
+מכיוון שהעברת התנע והתדירות החיצונית בין 1 ל-4 מתאפסת על משטח פרמי ($\vec{p}_4 - \vec{p}_1 \to 0$, $\omega_4 - \omega_1 \to 0$), שימור התנע בכל קודקוד מחייב ששני קווי הלולאה הפנימיים יישאו את \textbf{אותו תנע ואותה תדירות בדיוק} $(\omega, k, \phi)$! לפיכך תיקון הלולאה האחת לערוץ הפיזור הקדמי פרופורציוני לאינטגרל
+\begin{equation}
+  \delta F(\theta_{51}) \;=\; -\int_{-\infty}^{\infty}\frac{d\omega}{2\pi} \int_{\frac{\Lambda}{b} < |k| < \Lambda}\frac{dk}{2\pi} \int_{0}^{2\pi}\frac{d\phi}{2\pi}\; F(\theta_5 - \phi)\,F(\phi - \theta_1)\,\big[G_0(\omega, k)\big]^2\,.
+  \label{eq:dF-integral}
+\end{equation}
+כעת מתגלה ההבדל הקריטי בין ערוץ $F$ לבין ערוץ \textenglish{BCS} (איור~\ref{fig:F-loop-poles} (סעיף \textenglish{(b)})): באינטגרל התדירות של~\eqref{eq:dF-integral},
+\begin{equation}
+  \int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\,\big[G_0(\omega, k)\big]^2
+  \;=\; \int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\,\frac{1}{(i\omega - v_F k)^2}
+  \;=\; \left.\frac{i}{2\pi\,(i\omega - v_F k)}\right|_{-\infty}^{\infty}
+  \;=\; 0\,,
+  \label{eq:dF-vanishes}
+\end{equation}
+\textbf{שני הקטבים של $[G_0(\omega, k)]^2$ מצויים באותו צד של הציר הממשי} (קוטב כפול ב-$\omega = -i v_F k$, בחצי המישור התחתון עבור $k > 0$ ובחצי המישור העליון עבור $k < 0$). סגירת מסלול קושי בחצי המישור הריק מקטבים (כאשר הדעיכה כ-$1/\omega^2$ מאפסת את הקשת באינסוף) מניבה \textbf{אפס זהותי}!
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=0.88]
+      % ===== Panel (a): One-loop F (particle-hole) diagram =====
+      \begin{scope}[xshift=-5.4cm]
+        \draw[fermion] (-1.45, -1.00) -- (-0.80, 0.0);
+        \draw[fermion] (-0.80, 0.0) -- (-1.45, 1.00);
+        \draw[fermion] (1.45, -1.00) -- (0.80, 0.0);
+        \draw[fermion] (0.80, 0.0) -- (1.45, 1.00);
+        % Internal particle-hole loop (opposite directions!)
+        \draw[fermionred] (-0.80, 0.0) .. controls (-0.32, 0.70) and (0.32, 0.70) .. (0.80, 0.0);
+        \draw[fermionred] (0.80, 0.0) .. controls (0.32, -0.70) and (-0.32, -0.70) .. (-0.80, 0.0);
+        % Vertices
+        \fill[ochre] (-0.80, 0.0) circle (3.0pt);
+        \fill[ochre] (0.80, 0.0) circle (3.0pt);
+        % Labels
+        \node[navy, font=\small, left] at (-1.45, -1.00) {$1$};
+        \node[navy, font=\small, left] at (-1.45, 1.00) {$4$};
+        \node[navy, font=\small, right] at (1.45, -1.00) {$5$};
+        \node[navy, font=\small, right] at (1.45, 1.00) {$8$};
+        \node[burgundy, font=\scriptsize, above=2pt] at (0, 0.54) {$(\omega, k, \phi)$};
+        \node[burgundy, font=\scriptsize, below=2pt] at (0, -0.54) {$(\omega, k, \phi)$};
+        \node[navy, font=\footnotesize\bfseries, align=center] at (0, -1.85) {(a) Forward loop\\(particle--hole, $G_0^2$)};
+      \end{scope}
+
+      % ===== Panel (b): BCS poles (opposite sides) =====
+      \begin{scope}[xshift=-0.1cm]
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, slate, thick] (-1.6, 0) -- (1.65, 0) node[right, black, font=\scriptsize] {$\mathrm{Re}\,\omega$};
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, slate, thick] (0, -1.35) -- (0, 1.55) node[above, black, font=\scriptsize] {$\mathrm{Im}\,\omega$};
+        % Upper semicircle contour
+        \draw[ochre, thick, dashed, postaction={decorate}, decoration={markings, mark=at position 0.35 with {\arrow{Stealth[length=4pt,width=2.8pt]}}}]
+          (1.30, 0) arc (0:180:1.30);
+        % Two poles on opposite sides: +i v_F k and -i v_F k
+        \node[burgundy, font=\bfseries] at (0, 0.62) {$\times$};
+        \node[burgundy, font=\bfseries] at (0, -0.62) {$\times$};
+        \node[burgundy, font=\scriptsize, right=3pt, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] at (0.04, 0.56) {$+i v_F k$};
+        \node[burgundy, font=\scriptsize, right=3pt] at (0.04, -0.62) {$-i v_F k$};
+        \node[burgundy, font=\scriptsize, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0, -1.16) {$\int d\omega \neq 0\;\;(\propto 1/(v_F |k|))$};
+        \node[navy, font=\footnotesize\bfseries, align=center] at (0, -1.85) {(b) BCS: opposite poles\\$G_0(\omega,k)G_0(-\omega,k)$};
+      \end{scope}
+
+      % ===== Panel (c): F poles (same side) =====
+      \begin{scope}[xshift=5.2cm]
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, slate, thick] (-1.6, 0) -- (1.65, 0) node[right, black, font=\scriptsize] {$\mathrm{Re}\,\omega$};
+        \draw[-{Stealth[length=4pt,width=2.8pt]}, slate, thick] (0, -1.35) -- (0, 1.55) node[above, black, font=\scriptsize] {$\mathrm{Im}\,\omega$};
+        % Upper semicircle contour enclosing NO poles!
+        \draw[navy, thick, dashed, postaction={decorate}, decoration={markings, mark=at position 0.35 with {\arrow{Stealth[length=4pt,width=2.8pt]}}}]
+          (1.30, 0) arc (0:180:1.30);
+        % Double pole in LHP (for k > 0)
+        \node[navy, font=\bfseries] at (-0.08, -0.62) {$\times$};
+        \node[navy, font=\bfseries] at (0.08, -0.62) {$\times$};
+        \node[navy, font=\scriptsize, right=4pt] at (0.10, -0.62) {$-i v_F k$ (double)};
+        \node[navy, font=\scriptsize, align=center, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0, 0.54) {No poles\\enclosed!};
+        \node[navy, font=\scriptsize, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (0, -1.16) {$\int d\omega = 0$};
+        \node[navy, font=\footnotesize\bfseries, align=center] at (0, -1.85) {(c) Forward $F$: same side\\$[G_0(\omega,k)]^2$ ($k > 0$)};
+      \end{scope}
+    \end{tikzpicture}
+  \end{english}
+  \caption{(סעיף \textenglish{(a)}) דיאגרמת הלולאה האחת לערוץ הפיזור הקדמי $F$ (לולאת חלקיק--חור עם חיצים מנוגדים הנושאים אותו תנע ותדירות). (סעיף \textenglish{(b)}) בערוץ \textenglish{BCS} שני הקטבים $\omega = \pm i v_F k$ מצויים משני צדי הציר הממשי ולכן סגירת המסלול מניבה שארית לא-מתאפסת ותיקון לוגריתמי. (סעיף \textenglish{(c)}) בערוץ $F$ שני הקטבים מתלכדים באותו צד ($\omega = -i v_F k$ עבור $k > 0$), ולכן סגירת המסלול בחצי המישור העליון אינה לוכדת שום קוטב והאינטגרל מתאפס זהותית.}
+  \label{fig:F-loop-poles}
+\end{figure}
+
+התוצאה המתקבלת היא אפוא $\frac{dF}{dl} = 0 + O(F^3)$ בלולאה אחת. יתר על כן, מאחר שכל תהליך פיזור קדמי שומר על שוויון תנעי הקווים המהירים בכל תת-דיאגרמה ומשאיר את כל הקטבים באותו חצי מישור (בעוד ערוצים בעלי העברת תנע סופית מדוכאים גאומטרית כ-$\Lambda/k_F$), מתקבלת תוצאה כללית מרחיקת לכת: \textbf{אינטראקציית הפיזור הקדמי $F(\theta)$ נותרת שולית במדויק לכל סדר בתורת ההפרעות}, כלומר $\frac{dF}{dl} = 0$.
+
+\begin{aibox}{מדוע בועת הקיטוב הסטטית $\Pi(\vec{q}, 0)$ אינה מתאפסת בעוד תיקון ה-\textenglish{RG} מתאפס?}
+דיאגרמת הלולאה באיור~\ref{fig:F-loop-poles} (סעיף \textenglish{(a)}) זהה מבנית לבועת הקיטוב האלקטרונית $\Pi(\vec{q}, \Omega=0)$, שאינה מתאפסת אלא שווה בגבול $\vec{q} \to 0$ למינוס צפיפות המצבים $-\rho_F$. מקור ההבדל הוא \textbf{תחום האינטגרציה}:
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item בבועת הקיטוב הפיזיקלית $\Pi(\vec{q}, 0)$ האינטגרציה כוללת את האנרגיות הנמוכות $|k| \lesssim |\vec{q}|$ הסמוכות ממש למשטח פרמי; שם קיים סהרון דק שבו $\varepsilon_{\vec{p}} < \varepsilon_F < \varepsilon_{\vec{p}+\vec{q}}$, כך שלשני הפרופגטורים קטבים ב\textbf{צדדים מנוגדים} של הציר הממשי והתרומה אינה אפס.
+  \item לעומת זאת, בצעד ה-\textenglish{RG} משלבים רק את \textbf{קליפת התנע המהירה} $\Lambda/b < |k| < \Lambda$, שבה התנעים החיצוניים מקיימים $|\vec{q}| \ll \Lambda/b$. לכן ל-$k$ ול-$k + \vec{q}\cdot\hat{n}$ אותו סימן בדיוק בכל הקליפה, שני הקטבים תמיד באותו חצי מישור, והתרומה היא אפס מדויק.
+  \item באשר לשתי דיאגרמות הלולאה האחת הנוספות האפשריות עבור $F$ (ערוץ חילוף חלקיק--חור ודיאגרמת \textenglish{BCS} התורמת ל-$F$), עבור זוויות חיצוניות גנריות $\theta_1 \neq \theta_2, \theta_2+\pi$ שימור התנע מצמצם את תחום הזווית הפנימית $\phi$ לרוחב זעיר $\Delta\phi \sim \Lambda/k_F$ (בדיוק כמו בחיתוך הקליפות שבאיור~\ref{fig:intersecting-shells}), ולכן תרומתן מדוכאת כ-$O(\Lambda/k_F) \to 0$.
+\end{itemize}
+\end{aibox}
+
+\subsection[נקודת השבת של נוזל פרמי של לנדאו ויציבות בצימוד חלש מול חזק]{נקודת השבת של נוזל פרמי של לנדאו ויציבות בצימוד חלש מול חזק\timestamp{02:06:50}{7610}}
+
+העובדה כי אינסוף פונקציות הפיזור הקדמי $F(\theta)$ אינן זורמות כלל תחת חבורת הרנורמליזציה פירושה שהנקודה החופשית $S_0$ אינה נקודת שבת מבודדת, אלא מוקפת ביריעה רציפה אינסוף-ממדית של נקודות שבת המוגדרות על-ידי הפעולה האפקטיבית $S_0 + S_F$. יריעת נקודות שבת זו היא בדיוק \textbf{תורת נוזל פרמי של לנדאו} (\textenglish{Landau Fermi liquid theory}).
+
+לנדאו ניסח באופן פנומנולוגי את האנרגיה החופשית $\mathcal{F}$ של קוואזי-חלקיקים סביב משטח פרמי כפונקציונל של תנודות האכלוס במרחב התנע $\delta n_{\vec{k}} = c^\dagger_{\vec{k}}c_{\vec{k}} - \langle c^\dagger_{\vec{k}}c_{\vec{k}}\rangle$:
+\begin{equation}
+  \mathcal{F} \;=\; \sum_{\vec{k}} (\varepsilon_{\vec{k}} - \mu)\,\delta n_{\vec{k}} \;+\; \frac{1}{2}\sum_{\vec{k},\vec{k}'} F(\vec{k}, \vec{k}')\,\delta n_{\vec{k}}\,\delta n_{\vec{k}'}\,,
+  \qquad
+  F(\vec{k}, \vec{k}') \;=\; \sum_{m=-\infty}^{\infty} F_m\,e^{im\theta_{\vec{k},\vec{k}'}}\,.
+  \label{eq:landau-fl-free-energy}
+\end{equation}
+איבר האינטראקציה $\delta n_{\vec{k}}\,\delta n_{\vec{k}'} \sim (\bar{\psi}_{\vec{k}}\psi_{\vec{k}})(\bar{\psi}_{\vec{k}'}\psi_{\vec{k}'})$ הוא בדיוק איבר הפיזור הקדמי שבו התנעים הנכנסים והיוצאים באים בזוגות זהים ($\vec{p}_4 = \vec{p}_1 = \vec{k}$, $\vec{p}_3 = \vec{p}_2 = \vec{k}'$). ניתוח ה-\textenglish{RG} של שנקר מוכיח מדוע דווקא אינסוף \textbf{פרמטרי לנדאו} $\{F_m\}$ הם החלק ההכרחי והמינימלי של התורה האוניברסלית באנרגיות נמוכות. בסיכום כולל, נקודת השבת של נוזל פרמי נקבעת במלואה על-ידי ארבעה מרכיבים:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{גאומטריית משטח פרמי ($k_F$):} קבועה על-ידי צפיפות החלקיקים (משפט לטינג'ר).
+  \item \textbf{מהירות פרמי $v_F$ (או המסה האפקטיבית $m^* = k_F/v_F$):} קובעת את שיפוע הדיספרסיה הלינארית של הקוואזי-חלקיקים.
+  \item \textbf{שארית הקוואזי-חלקיק $Z \in (0,1]$:} החפיפה בין מצב הקוואזי-חלקיק המולבש לבין אלקטרון חשוף בוואקום (אינה מופיעה ישירות ב-\eqref{eq:landau-fl-free-energy}, אך מופיעה ברנורמליזציית השדה של פונקציית גרין).
+  \item \textbf{אינסוף פרמטרי לנדאו $\{F_m\}$:} אמפליטודות הפיזור הקדמי, השוליות לכל סדר.
+\end{enumerate}
+
+טבלה~\ref{tab:F-vs-V} מסכמת את ההבדלים המבניים והפיזיקליים בין ערוץ הפיזור הקדמי $F$ לבין ערוץ \textenglish{BCS} $V$.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{3.8cm}}
+\toprule
+\textbf{ערוץ \textenglish{BCS} ($V(\theta_{14})$)} & \textbf{ערוץ הפיזור הקדמי ($F(\theta_{12})$)} & \textbf{מאפיין} \\
+\midrule
+זוגות אנטיפודיים: $\theta_1 = \theta_2 + \pi$, $\theta_3 = \theta_4 + \pi$ ($\vec{P} = 0$) & פיזור ישיר/חילוף: $\theta_4 = \theta_1$, $\theta_3 = \theta_2$ ($\vec{q} = 0$) & קינמטיקה על משטח פרמי \\
+שולי ($\frac{dV}{dl} = 0$) בכל $d \ge 2$ & שולי ($\frac{dF}{dl} = 0$) בכל $d \ge 2$ & זרימה ברמת העץ \\
+לולאת חלקיק--חלקיק: $G_0(\omega,k)G_0(-\omega,k)$ (קטבים משני צדי הציר הממשי) & לולאת חלקיק--חור: $[G_0(\omega,k)]^2$ (קטבים באותו צד של הציר הממשי) & מבנה הלולאה האחת \\
+$\frac{dV_m}{dl} = -\frac{V_m^2}{4\pi v_F}$ (רלוונטי למשיכה, לא-רלוונטי לדחייה) & $\frac{dF_m}{dl} = 0$ (שולי במדויק לכל סדר) & משוואת זרימה בלולאות \\
+אי-יציבות למוליכות-על ($T_c \sim \omega_D e^{-4\pi v_F/|V_m|}$) & מגדיר את יריעת נקודת השבת של נוזל פרמי של לנדאו & משמעות פיזיקלית \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין ערוץ הפיזור הקדמי $F$ לבין ערוץ \textenglish{BCS} $V$ בחבורת הרנורמליזציה של פרמיונים אינטראקטיביים ($d \ge 2$).}
+\label{tab:F-vs-V}
+\end{table}
+
+\begin{rulebox}{יציבות נוזל פרמי: צימוד חלש מול צימוד חזק}
+ניתוח ה-\textenglish{RG} מניח צימודים חלשים (אינטגרציה על האופנים המהירים תחת הפעולה הגאוסית). \textbf{בגבול הצימוד החלש}, נוזל פרמי יציב לכל הפרעה שהיא \textbf{מלבד} אינטראקציה מושכת בערוץ \textenglish{BCS} ($V_m < 0$). לעומת זאת, \textbf{בצימוד חזק} (כאשר פרמטרי לנדאו $F_m$ גדולים ושליליים ומפרים את תנאי היציבות $1 + \rho_F F_m > 0$), עלולות להופיע אי-יציבויות נוספות שאינן נלכדות בהפרעה חלשה, כגון \textbf{אי-יציבות סטונר} (פרומגנטיות), \textbf{אי-יציבות פומרנצ'וק} (עיוות ספונטני של משטח פרמי) ו\textbf{גלי צפיפות מטען} (\textenglish{CDW}).
+\end{rulebox}
+
+% ==================== CHAPTER 5 ====================
+\clearpage
+\section{מנגנון קון--לטינג'ר ואי-יציבותה האוניברסלית של המתכת ב-$T=0$}
+
+על פניו, התוצאה שהגענו אליה בפרקים~3--4 משאירה מקום למתכת יציבה לחלוטין בטמפרטורת האפס: אם האינטראקציה המיקרוסקופית בין אלקטרונים היא דחייה קולונית טהורה ($V_m(0) > 0$ בכל הערוצים, ללא תיווך פונונים), ערוץ \textenglish{BCS} דועך לוגריתמית לאפס ונוזל פרמי שורד עד $T = 0$. אולם בשנת~1965 הראו \textenglish{W.\ Kohn} ו-\textenglish{J.\ M.\ Luttinger} כי מסקנה נאיבית זו שגויה: מיסוך דינמי אלקטרוני מייצר \textbf{בהכרח} משיכה בערוצי תנע זוויתי גבוהים, והופך את נוזל פרמי הנקי לבלתי-יציב באופן אוניברסלי.
+
+\subsection[אי-אנליטיות של בועת הקיטוב $\Pi$ והתאבכות דיאגרמות מסדר שני]{אי-אנליטיות של בועת הקיטוב $\Pi$ והתאבכות דיאגרמות מסדר שני\timestamp{02:12:15}{7935}}
+
+כאשר מפתחים את האינטראקציה האפקטיבית בערוץ \textenglish{BCS} מעבר לסדר ראשון באינטראקציה החשופה הדוחה $U$ (שהיא התנאי ההתחלתי $V_{\mathrm{eff}}(0)$ לפני זרימת ה-\textenglish{RG} בקליפה הדקה), יש לצרף לאינטראקציה החשופה $U$ את תיקוני הסדר השני המערבים את בועת הקיטוב האלקטרונית $\Pi$, כלומר $V_{\mathrm{eff}} = U + \delta V^{(2)} + \cdots$ (איור~\ref{fig:kl-diagrams}).
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=0.82]
+      % Effective vertex on LHS
+      \begin{scope}[xshift=-6.8cm]
+        \draw[fermion] (-0.95, 0.72) -- (0, 0.0);
+        \draw[fermion] (-0.95, -0.72) -- (0, 0.0);
+        \draw[fermion] (0, 0.0) -- (0.95, 0.72);
+        \draw[fermion] (0, 0.0) -- (0.95, -0.72);
+        \fill[navybg] (0, 0) circle (0.38cm);
+        \draw[navy, thick] (0, 0) circle (0.38cm);
+        \node[navy, font=\scriptsize\bfseries] at (0,0) {$V_{\mathrm{eff}}$};
+        \node[black, font=\normalsize] at (1.38, 0) {$=$};
+      \end{scope}
+
+      % Diagram 1: Bare U
+      \begin{scope}[xshift=-4.0cm]
+        \draw[fermion] (-0.95, 0.72) -- (-0.42, 0.0);
+        \draw[fermion] (-0.42, 0.0) -- (-0.95, -0.72);
+        \draw[boson] (-0.42, 0.0) -- (0.42, 0.0);
+        \draw[fermion] (0.95, 0.72) -- (0.42, 0.0);
+        \draw[fermion] (0.42, 0.0) -- (0.95, -0.72);
+        \node[slate, font=\scriptsize] at (0, -1.08) {(1) Bare $U$};
+        \node[black, font=\normalsize] at (1.35, 0) {$+$};
+      \end{scope}
+
+      % Diagram 2: RPA bubble (crossed out for contact U)
+      \begin{scope}[xshift=-1.1cm]
+        \draw[fermion] (-1.15, 0.72) -- (-0.75, 0.0);
+        \draw[fermion] (-0.75, 0.0) -- (-1.15, -0.72);
+        \draw[boson] (-0.75, 0.0) -- (-0.30, 0.0);
+        \draw[navy, thick] (0.0, 0.0) circle (0.30cm);
+        \draw[boson] (0.30, 0.0) -- (0.75, 0.0);
+        \draw[fermion] (1.15, 0.72) -- (0.75, 0.0);
+        \draw[fermion] (0.75, 0.0) -- (1.15, -0.72);
+        % Cross-out X
+        \draw[burgundy, very thick, opacity=0.75] (-0.85, -0.68) -- (0.85, 0.68);
+        \draw[burgundy, very thick, opacity=0.75] (-0.85, 0.68) -- (0.85, -0.68);
+        \node[slate, font=\scriptsize] at (0, -1.08) {(2) RPA bubble};
+        \node[black, font=\normalsize] at (1.50, 0) {$+$};
+      \end{scope}
+
+      % Diagram 3: Vertex correction left (crossed out)
+      \begin{scope}[xshift=1.9cm]
+        \draw[fermion] (-1.05, 0.72) -- (-0.52, 0.36);
+        \draw[fermion] (-0.52, 0.36) -- (-0.15, 0.0);
+        \draw[fermion] (-0.15, 0.0) -- (-0.52, -0.36);
+        \draw[fermion] (-0.52, -0.36) -- (-1.05, -0.72);
+        \draw[boson] (-0.52, 0.36) -- (-0.52, -0.36);
+        \draw[boson] (-0.15, 0.0) -- (0.52, 0.0);
+        \draw[fermion] (1.05, 0.72) -- (0.52, 0.0);
+        \draw[fermion] (0.52, 0.0) -- (1.05, -0.72);
+        % Cross-out X
+        \draw[burgundy, very thick, opacity=0.75] (-0.82, -0.68) -- (0.82, 0.68);
+        \draw[burgundy, very thick, opacity=0.75] (-0.82, 0.68) -- (0.82, -0.68);
+        \node[slate, font=\scriptsize] at (0, -1.08) {(3) Vertex (L)};
+        \node[black, font=\normalsize] at (1.42, 0) {$+$};
+      \end{scope}
+
+      % Diagram 4: Vertex correction right (crossed out)
+      \begin{scope}[xshift=4.8cm]
+        \draw[fermion] (-1.05, 0.72) -- (-0.52, 0.0);
+        \draw[fermion] (-0.52, 0.0) -- (-1.05, -0.72);
+        \draw[boson] (-0.52, 0.0) -- (0.15, 0.0);
+        \draw[fermion] (1.05, 0.72) -- (0.52, 0.36);
+        \draw[fermion] (0.52, 0.36) -- (0.15, 0.0);
+        \draw[fermion] (0.15, 0.0) -- (0.52, -0.36);
+        \draw[fermion] (0.52, -0.36) -- (1.05, -0.72);
+        \draw[boson] (0.52, 0.36) -- (0.52, -0.36);
+        % Cross-out X
+        \draw[burgundy, very thick, opacity=0.75] (-0.82, -0.68) -- (0.82, 0.68);
+        \draw[burgundy, very thick, opacity=0.75] (-0.82, 0.68) -- (0.82, -0.68);
+        \node[slate, font=\scriptsize] at (0, -1.08) {(4) Vertex (R)};
+      \end{scope}
+
+      % Second row: surviving crossed particle-hole (Kohn-Luttinger) diagram!
+      \begin{scope}[yshift=-2.65cm, xshift=0.0cm]
+        \node[black, font=\normalsize] at (-2.45, 0) {$+$};
+        % Box around surviving KL diagram
+        \draw[navy, thick, rounded corners=3pt, fill=navybg, fill opacity=0.55] (-1.85, -0.95) rectangle (1.85, 0.95);
+        % Crossed particle-hole (exchange) diagram
+        \draw[fermion] (-1.35, 0.72) -- (-0.55, 0.45);
+        \draw[fermion] (-0.55, 0.45) -- (0.55, -0.45);
+        \draw[fermion] (0.55, -0.45) -- (1.35, -0.72);
+        \draw[fermion] (1.35, 0.72) -- (0.55, 0.45);
+        \draw[fermion] (0.55, 0.45) -- (-0.55, -0.45);
+        \draw[fermion] (-0.55, -0.45) -- (-1.35, -0.72);
+        \draw[boson] (-0.55, 0.45) -- (0.55, 0.45);
+        \draw[boson] (-0.55, -0.45) -- (0.55, -0.45);
+        \node[navy, font=\scriptsize\bfseries] at (0, -1.30) {(5) Crossed KL diagram (survives)};
+        \node[black, font=\normalsize] at (2.55, 0) {$+\;\cdots$};
+      \end{scope}
+    \end{tikzpicture}
+  \end{english}
+  \caption{פיתוח האינטראקציה האפקטיבית בערוץ \textenglish{BCS} עד סדר שני באינטראקציה הדוחה החשופה $U$ (קווים כתומים מקווקווים). עבור אינטראקציית מגע קצרת-טווח, דיאגרמת בועת \textenglish{RPA} (2) ושני תיקוני הקודקוד (3, 4) מקזזים זה את זה (איקסים אדומים), ונותרת דיאגרמת החילוף המוצלבת של קון--לטינג'ר (5) התורמת איבר מסדר $+U^2\Pi$ בעל אי-אנליטיות ב-$q = 2k_F$.}
+  \label{fig:kl-diagrams}
+\end{figure}
+
+עבור אינטראקציית מגע מקומית (חסרת תלות בתנע $q$), שלוש דיאגרמות המיסוך הישירות --- בועת \textenglish{RPA} (2) ושני תיקוני הקודקוד (3, 4) --- מקזזות זו את זו במדויק (עבור פרמיוני ספין-$1/2$, הבועה תורמת פקטור $-2$ מסכום הספין ומסימן הלולאה הפרמיונית, בעוד שני תיקוני הקודקוד תורמים $+1 + 1 = +2$), ונותרת אך ורק \textbf{דיאגרמת החילוף המוצלבת} (5), המכניסה את בועת הקיטוב הסטטית $\Pi(\vec{q})$ בסימן חיובי מסדר $U^2\Pi$ (כאשר עבור אינטראקציה בעלת טווח סופי קטן, תלות חלשה ב-$q$ שוברת חלקית את הקיזוז אך משמרת את התרומה הסינגולרית).
+
+התכונה המכרעת של בועת הקיטוב האלקטרונית $\Pi(\vec{q})$ במתכת היא היותה \textbf{פונקציה לא-אנליטית} של התנע המועבר $q$ בנקודה $q = 2k_F$ (קוטר משטח פרמי, תופעה המכונה \textbf{אנומליית קון}). מאחר שמשטח פרמי הוא גבול חד בין מצבים מאוכלסים לריקים בטמפרטורת האפס, תגובת המיסוך האלקטרוני אינה יכולה להיות חלקה ב-$q = 2k_F$; למשל בשלושה ממדים מתאפיינת פונקציית לינדהארד בסינגולריות לוגריתמית מהצורה $(q - 2k_F)\ln|q - 2k_F|$ (היוצרת תנודות פרידל במרחב הממשי).
+
+\subsection[דעיכה אקספוננציאלית מול דעיכה אלגברית בהרמוניות זוויתיות וגורל המתכת ב-$T=0$]{דעיכה אקספוננציאלית מול דעיכה אלגברית בהרמוניות זוויתיות וגורל המתכת ב-$T=0$\timestamp{02:13:40}{8020}}
+
+כעת נתרגם את ההבדל בין אנליטיות לאי-אנליטיות למרחב ההרמוניות הזוויתיות $m$ שעל משטח פרמי, שבהן זורמת משוואת ה-\textenglish{RG}~\eqref{eq:bcs-rg-ode}. משפט יסודי באנליזת פורייה קובע את קצב דעיכת מקדמי פורייה של פונקציה מחזורית לפי מידת החלקות שלה:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{האינטראקציה הדוחה החשופה $U(\theta)$:} אינטראקציה קצרת-טווח בעלת טווח סופי היא פונקציה חלקה ואנליטית של הזווית $\theta$ על מעגל פרמי, ולכן מקדמי פורייה שלה \textbf{דועכים אקספוננציאלית} עם מספר התנע הזוויתי $m$:
+  \begin{equation}
+    U_m \;\sim\; e^{-\alpha |m|}\,, \qquad \alpha > 0\,.
+    \label{eq:Um-exp-decay}
+  \end{equation}
+  \item \textbf{תיקון המיסוך הלא-אנליטי $U^2\Pi(\theta)$:} עקב האי-אנליטיות של $\Pi(q)$ ב-$q = 2k_F$, מקדמי פורייה הזוויתיים שלה $\Pi_m$ \textbf{דועכים אלגברית בלבד} (לפי חוק חזקה, למשל $|\Pi_m| \sim m^{-3}$ או $m^{-4}$), ויתרה מזו --- הם מופיעים עם \textbf{סימנים מתחלפים} ($+, -, +, -, \dots$) או רכיבים שליליים מובטחים!
+\end{itemize}
+
+מכיוון שכל דעיכה אלגברית מנצחת בהכרח כל דעיכה אקספוננציאלית עבור $m$ גדול מספיק, קיים בהכרח מספר תנע זוויתי קריטי $m_c$ שמעליו תיקון המיסוך הלא-אנליטי גובר על הדחייה החשופה (איור~\ref{fig:kohn-luttinger}):
+\begin{equation}
+  V_m(0) \;=\; U_m + \delta V_m^{(\mathrm{KL})} \;<\; 0 \qquad \text{\beginR עבור הרמוניות גבוהות\endR}\;\; m \ge m_c\,.
+  \label{eq:kl-attraction}
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_kohn_luttinger.pdf}
+  \end{english}
+  \caption{המחשה כמותית של מנגנון קון--לטינג'ר באמצעות השוואה מדויקת בין פוטנציאל דחייה חלק וקצר-טווח $U(\theta) = [1 + 1.2(1 - \cos\theta)]^{-1}$ לבין תיקון מיסוך מבועת לינדהארד התלת-ממדית הלא-אנליטית ב-$q = 2k_F|\sin(\theta/2)|$. (סעיף \textenglish{(a)}) בגרף סמי-לוגריתמי הדחייה החשופה $|U_m|$ (כחול) דועכת אקספוננציאלית בקו ישר, ואילו ההרמוניות $|g\,\Pi_m|$ (אדום) דועכות אלגברית כ-$m^{-3}$ וחוצות אותה ב-$m_c$ (אזור כתום). (סעיף \textenglish{(b)}) הצימוד הכולל $V_m(0) = U_m + g\,\Pi_m$: מעל $m_c$ ההחלפה בסימן מייצרת בהכרח ערוצים מושכים ($V_8, V_{10}, \dots < 0$, אדום) הזורמים לאי-יציבות \textenglish{BCS}.}
+  \label{fig:kohn-luttinger}
+\end{figure}
+
+חיבור שלושת הנדבכים של ההרצאה --- \textbf{תורת נוזל פרמי של לנדאו} (שוליות מדויקת של $F$), \textbf{זרימת ה-\textenglish{RG} בערוץ \textenglish{BCS}} (אי-יציבות לכל משיכה חלשה כרצוננו), ו\textbf{מנגנון קון--לטינג'ר} (קיום משיכה בלתי-נמנעת בהרמוניה זוויתית גבוהה גם עבור דחייה טהורה) --- מוביל למסקנה עמוקה ומפתיעה:
+
+\begin{defbox}{אי-היציבות האוניברסלית של נוזל פרמי נקי ב-$T = 0$}
+בגבול הצימוד החלש, כל נוזל פרמי נקי בעל סימטריית היפוך זמן מפתח בהכרח משיכה אפקטיבית בערוץ תנע זוויתי גבוה $m \ge m_c$ עקב אי-האנליטיות של בועת הקיטוב ב-$2k_F$. מרגע ש-$V_m(0) < 0$, זרימת ה-\textenglish{RG}~\eqref{eq:bcs-rg-solution} מבטיחה מעבר למוליכות-על (לא-קונבנציונלית, בעלת תנע זוויתי גבוה) בטמפרטורה סופית $T_c \sim \omega_0\,e^{-4\pi v_F/|V_m(0)|} > 0$ --- גם בהיעדר מוחלט של פונונים או מנגנון משיכה חשוף.
+\end{defbox}
+
+במבט רחב, מוליכות-על --- שנראתה עם גילויה כתופעה חריגה ומפתיעה --- מתגלה מנקודת המבט של חבורת הרנורמליזציה כ\textbf{גורל הכמעט בלתי-נמנע} של אלקטרונים אינטראקטיביים במתכת בטמפרטורה נמוכה מספיק (הדרך היחידה לערער את יציבותו של נוזל פרמי בצימוד חלש). עובדה זו מותירה שאלה מושגית פתוחה בפיזיקת החומר המעובה: האם "מתכת בטמפרטורת האפס" ללא שבירת סימטריית היפוך זמן וללא אי-סדר היא בכלל פאזה קיימת בטבע, או שמא כל נוזל פרמי נדון בסופו של דבר לקרוס למצב מוליך-על ב-$T \to 0$.
+
+\end{document}

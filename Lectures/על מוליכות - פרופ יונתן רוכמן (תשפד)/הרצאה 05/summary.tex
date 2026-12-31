@@ -1,0 +1,844 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{5}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=VPs0fRAgtD4}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 5: מודל XY המכויל, מנגנון אנדרסון–היגס, אפקט מייסנר ומבוא לתורת גינצבורג–לנדאו}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: COVER + GLANCE
+% ============================================================
+\thispagestyle{empty}
+
+\makelectureheader[פרופ' יונתן רוכמן \;|\; אוניברסיטת בר-אילן \;|\; \textenglish{18.6.2024}]{מודל \textenglish{XY} המכויל, מנגנון אנדרסון--היגס, אפקט מייסנר ותורת גינצבורג--לנדאו}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{מגדל המצבים וכשל שבירת הסימטריה בממד אחד:} אף שספקטרום הרוטור האחיד ($\Delta E_n \sim L^{-d}$) וספקטרום גלי הפאזה המרחביים ($\Delta E_{\mathrm{sound}} \sim 1/L$) נמשכים שניהם לאינסוף וחופפים באנרגיה גבוהה, בניית מצב ממוקם בפאזה $\Phi(\theta) \propto e^{-(\theta-\theta_0)^2/(2\Delta\theta^2)}$ דורשת מספר הולך וגדל של מצבי תנע זוויתי מתחת לפער המרחבי ($n_{\max} \sim L^{(d-1)/2} \to \infty$ ב-$d>1$, לעומת מספר סופי וקבוע ב-$d=1$).
+  \item \textbf{מודל \textenglish{XY} המכויל והיעדר שבירת סימטריה:} הצבת $\psi = \sqrt{\rho_0+\delta\rho}\,e^{i\theta}$ בפעולת העל-נוזל הטעון ואינטגרציה על תנודות אופן היגס $\delta\rho$ מניבות את מודל \textenglish{XY} המכויל בזמן ממשי, $\tilde{S}_{XY}[\theta,A_\mu] = \int dt\,d^d x \bigl[\frac{1}{2V_0}(\partial_t\theta + e_*\phi)^2 - \frac{\rho_0}{2m^*}(\nabla\theta - e_*\mathbf{A})^2 + \frac{1}{8\pi}(\mathbf{E}^2 - \mathbf{B}^2)\bigr]$, ומזהות ישירות את צפיפות המטען והעל-זרם האינוריאנטיים לכיול $\delta\rho = -\frac{1}{V_0}(\partial_t\theta + e_*\phi)$ ו-$\mathbf{J} = \frac{e_*\rho_0}{m^*}(\nabla\theta - e_*\mathbf{A})$.
+  \item \textbf{מנגנון אנדרסון--היגס וספקטרום הפוטון המסיבי:} בכיול לונדון ($\theta = \mathrm{const}$ עבור תצורות חלקות ללא מערבולות), אינטגרציה על הפוטנציאל הסקלרי המסיבי $\phi$ ופירוק למקרינים $P^\parallel_{jl}(\hat{\mathbf{q}}) = \hat{q}_j\hat{q}_l$ ו-$P^\perp_{jl}(\hat{\mathbf{q}}) = \delta_{jl} - \hat{q}_j\hat{q}_l$ מניבים שלושה אופנים מסיביים בעלי פער פלזמה $\omega_p = \sqrt{4\pi e_*^2\rho_0/m^*}$: אופן אורכי יחיד $\omega_q^\parallel \approx \sqrt{\omega_p^2 + c_s^2 q^2}$ (אופן גולדסטון שנבלע בשדה הכיול) ושני אופנים רוחביים $\omega_q^\perp = \sqrt{\omega_p^2 + c^2 q^2}$.
+  \item \textbf{משוואת לונדון ואפקט מייסנר:} נקודת האוכף של הסקטור הרוחבי בגבול הסטטי מניבה $\nabla\times\mathbf{B} = -\frac{1}{\lambda^2}\mathbf{A}_\perp$ עם עומק החדירה של לונדון $\lambda = \frac{c}{\omega_p} = \sqrt{\frac{m^* c^2}{4\pi e_*^2\rho_0}}$, את משוואת לונדון $\mathbf{J} = -\frac{c}{4\pi\lambda^2}\mathbf{A}_\perp$, ואת משוואת המיסוך $\nabla^2\mathbf{B} = \frac{1}{\lambda^2}\mathbf{B}$ המביאה לדעיכה מעריכית $B_z(x) = B_0 e^{-x/\lambda}$ באמצעות זרמי שפה ללא דיסיפציה.
+  \item \textbf{תורת גינצבורג--לנדאו, אורך הקוהרנטיות והפרמטר $\kappa$:} נקודת האוכף הסטטית והאנרגיה החופשית $F[\psi,\mathbf{A}]$ עם $\mu(T) = \alpha(T_c - T)$ מגדירות את אורך הקוהרנטיות $\xi(T) = \frac{1}{\sqrt{2m^*\mu}} \propto (T_c - T)^{-1/2}$ ואת היחס הבלתי תלוי בטמפרטורה $\kappa \equiv \frac{\lambda}{\xi} = \frac{\Phi_0}{(2\pi)^{3/2}} m^*\sqrt{V_0}$ (עם קוונטת השטף $\Phi_0 = \frac{hc}{e_*} = \frac{2\pi c}{e_*}$), המפריד בין על-מוליך מסוג \textenglish{I} ($\kappa < 1/\sqrt{2}$, אפקט מייסנר מלא) לעל-מוליך מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$, מצב מעורב של מערבולות אבריקוסוב ונעילה קוונטית).
+\end{itemize}
+\end{glancebox}
+
+% ============================================================
+% PAGE 2: TOC + NOTATION TABLE
+% ============================================================
+\clearpage
+\thispagestyle{plain}
+
+\tableofcontents
+
+\vspace{0.35em}
+\section*{טבלת סימונים ומוסכמות}
+
+נשמרות היחידות הטבעיות $\hbar = 1$ (ולכן $h = 2\pi$) ו-$k_B = 1$, וכן יחידות גאוסיאניות לאלקטרומגנטיות ($c = 1$ בחלקים הפורמליים, ו-$c$ משוחזר במפורש במשוואת לונדון, בעומק החדירה $\lambda$ ובקוונטת השטף $\Phi_0$). מוסכמות ההרצאה הקודמת נותרות בעינן: $\rho_0 = \mu/V_0$, $c_s = \sqrt{\rho_0 V_0/m^*}$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{11.5cm} R{4.3cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+שדה העל-מוליך (פרמטר הסדר) בהצגה קוטבית $\psi = \sqrt{\rho_0 + \delta\rho}\,e^{i\theta}$, וצפיפות העיבוי $\rho_0 = \mu/V_0$ & $\psi,\; \rho_0,\; \delta\rho,\; \theta$ \\
+מטען זוג קופר ($e_* = 2e$), מסה אפקטיבית ($m^* \approx 2m_e$) ועוצמת אינטראקציית המגע & $e_*,\; m^*,\; V_0$ \\
+נפח המערכת ($\Omega \sim L^d$), מומנט התמד של הרוטור ($I = \Omega/V_0$) ורמות מגדל המצבים & $\Omega,\; I,\; E_n = \frac{n^2}{2I}$ \\
+ארבע-פוטנציאל $A^\mu = (\phi,\mathbf{A})$, $A_\mu = (\phi,-\mathbf{A})$, פוטנציאל אוקלידי $\phi_E = -i\phi$ וטנזור השדה & $A_\mu,\; \phi,\; \mathbf{A},\; F_{\mu\nu}$ \\
+שדות אלקטרומגנטיים בזמן ממשי ($\mathbf{E} = -\nabla\phi - \partial_t\mathbf{A}$, $\mathbf{B} = \nabla\times\mathbf{A}$) ושדה עזר מגנטי $\mathbf{H} = \mathbf{B} - 4\pi\mathbf{M}$ & $\mathbf{E},\; \mathbf{B},\; \mathbf{H},\; \mathbf{M}$ \\
+צפיפות זרם חשמלי אינווריאנטית לכיול והפעולה האפקטיבית של מודל \textenglish{XY} המכויל & $\mathbf{J},\; S_{XY},\; \tilde{S}_{XY}$ \\
+מקרינים אורכי ורוחבי ביחס לכיוון וקטור הגל $\hat{\mathbf{q}}$ ורכיבי הפוטנציאל הווקטורי המוטלים & $P^\parallel_{jl},\; P^\perp_{jl},\; \mathbf{A}_{\mathbf{q}}^\parallel,\; \mathbf{A}_{\mathbf{q}}^\perp$ \\
+תדירות הפלזמה של העיבוי ($\sqrt{4\pi e_*^2\rho_0/m^*}$), ענף אורכי וענפים רוחביים & $\omega_p,\; \omega_{\mathbf{q}}^\parallel,\; \omega_{\mathbf{q}}^\perp$ \\
+עומק החדירה המגנטי של לונדון $\lambda = c/\omega_p = \sqrt{m^* c^2/(4\pi e_*^2\rho_0)}$ & $\lambda$ \\
+אנרגיה חופשית של גינצבורג--לנדאו, מקדם פנומנולוגי $\mu(T) = \alpha(T_c - T)$ וטמפרטורה קריטית & $F[\psi,\mathbf{A}],\; \mu(T),\; \alpha,\; T_c$ \\
+וקטור נורמל לשפה, אורך אקסטרפולציה בממשק על-מוליך--מתכת (דה-ז'ן) ופונקציית גל מנורמלת & $\hat{\mathbf{n}},\; b,\; f = \psi/\sqrt{\rho_0}$ \\
+אורך הקוהרנטיות (אורך הריפוי) $\xi = (2m^*\mu)^{-1/2}$, קוונטת השטף $\Phi_0 = hc/e_*$ ופרמטר גינצבורג--לנדאו & $\xi,\; \Phi_0,\; \kappa = \lambda/\xi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% CHAPTER 1: 1D SSB REFINEMENT, LOCAL GAUGE THEORY & GAUGED XY MODEL
+% ============================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{שבירת סימטריה בממד אחד, תורת הכיול המקומית ומודל \textenglish{XY} המכויל}
+\label{sec:gauged-xy}
+
+\subsection[מגדל המצבים של אנדרסון וכשל שבירת הסימטריה בממד אחד]{מגדל המצבים של אנדרסון וכשל שבירת הסימטריה בממד אחד\timestamp{00:03:50}}
+
+בהמשך לפיתוח מודל \textenglish{XY} של על-נוזל נייטרלי מהפעולה האוקלידית $S = \int_0^\beta d\tau \int d^d x \bigl[\bar\psi\partial_\tau\psi + \frac{1}{2m}|\nabla\psi|^2 - \mu|\psi|^2 + \frac{V_0}{2}|\psi|^4\bigr]$ עבור $\mu > 0$, הצבת $\psi = \sqrt{\rho_0 + \delta\rho}\,e^{i\theta}$ ($\rho_0 = \mu/V_0$) ואינטגרציה על אופן המשרעת המסיבי $\delta\rho$ (אופן היגס) מניבות את הפעולה האפקטיבית לאופן הפאזה חסר-הפער $\theta$ (אופן גולדסטון):
+\begin{equation}
+\label{eq:neutral-xy}
+S_{XY}[\theta] = \int_0^\beta d\tau \int d^d x \left[ \frac{1}{2V_0}(\partial_\tau\theta)^2 + \frac{\rho_0}{2m}(\nabla\theta)^2 \right],
+\end{equation}
+שבה המקדם $\frac{\rho_0}{m}$ מייצג את קשיחות הפאזה (אנלוגי לאלסטיות) ו-$\frac{1}{V_0}$ את הדחיסות (סוספטיביליות המטען). במערכת קוונטית סופית, הגבלת הניתוח לאופן המרחבי האחיד ($\nabla\theta = 0$) מצמצמת את~\eqref{eq:neutral-xy} לפעולת רוטור קוונטי (חרוז הנע על טבעת מחזורית $\theta \in [0,2\pi)$):
+\begin{equation}
+\label{eq:rotor-action}
+S_{\mathrm{rotor}}[\theta] = \int_0^\beta d\tau\,\frac{\Omega}{2V_0}\dot{\theta}^2
+\;\implies\;
+E_n = \frac{n^2}{2I}, \qquad I = \frac{\Omega}{V_0} \propto L^d, \qquad n \in \mathbb{Z},
+\end{equation}
+כאשר $\Omega \sim L^d$ הוא נפח טיפת העל-נוזל. תוספת שדה זעיר שובר-סימטריה $\delta S \sim \alpha(\theta - \theta_0)^2$ ממקמת את פונקציית הגל סביב $\theta_0$ כגאוסיאן של אוסצילטור הרמוני, $\Phi(\theta) \propto \frac{1}{\sqrt{2\pi\Delta\theta^2}}\exp\bigl[-\frac{(\theta-\theta_0)^2}{2\Delta\theta^2}\bigr]$, שרוחבו $\Delta\theta$ שואף לאפס ככל שמומנט ההתמד המאקרוסקופי $I$ גדל.
+
+יש לחדד נקודה עקרונית בהשוואת שני סקטורי העירורים במערכת סופית: הסקטור האחיד (מגדל המצבים של אנדרסון, עם מרווחים $\Delta E_{\mathrm{rotor}} \sim I^{-1} \sim L^{-d}$) והסקטור של גלי הפאזה המרחביים (גלי קול אורכיים, שהתדירות הנמוכה ביותר שלהם בעירור תנודתי במערכת בגודל $L$ קצובה כ-$\Delta E_{\mathrm{sound}} \sim c_s/L \propto L^{-1}$). \textbf{שני הסקטורים נמשכים עד אינסוף וחופפים זה לזה באנרגיות גבוהות}; לכן הדרישה $L^{-d} \ll L^{-1}$ אינה נובעת מכך ש"כל מגדל המצבים שוכן מתחת לפער הקול", אלא מהדרישה של \textbf{אנליזת פורייה}: כדי לבנות חבילת גלים חדה ושוברת-סימטריה במרחב הזווית $\theta$ ($\Delta\theta \to 0$), נדרשת סופרפוזיציה של \textbf{אינסוף מצבי תנע זוויתי $n$} המשתייכים למרחב האנרגיה הנמוכה \textbf{לפני} שמגיעים לעירור המרחבי הראשון ומתחילים להתערבב עם תנודות מרחביות.
+
+\begin{defbox}[breakable=false]{תנאי הממד להיווצרות מגדל מצבים שובר-סימטריה}
+מספר מצבי הרוטור $n_{\max}$ המצויים מתחת לפער העירור המרחבי הראשון $\Delta E_{\mathrm{sound}} \sim L^{-1}$ נקבע מהשוואת $E_{n_{\max}} \sim n_{\max}^2 / L^d \sim L^{-1}$:
+\begin{equation}
+\label{eq:nmax-scaling}
+n_{\max}(L) \sim L^{(d-1)/2}.
+\end{equation}
+\begin{itemize}
+  \item \textbf{בממד $d > 1$:} כאשר $L \to \infty$ מתקיים $n_{\max}(L) \to \infty$, ולכן ניתן לבנות מתוך מצבי האנרגיה הנמוכה חבילת גלים חדה $\Delta\theta \to 0$ ללא ערבוב עם גלי קול מרחביים — שבירת הסימטריה הספונטנית מתבססת בגבול התרמודינמי.
+  \item \textbf{בממד $d = 1$:} שתי הסקאלות דועכות יחד כ-$L^{-1}$, ולכן $n_{\max} = O(1)$ נותר סופי ובלתי תלוי ב-$L$. לא ניתן לצבור די מצבי רוטור כדי למקם את הפאזה בטרם מתערבבים גלי הפאזה המרחביים — ביטוי ישיר לרגישות של שבירת סימטריה רציפה בממד אחד.
+\end{itemize}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.90, >=Stealth]
+  % ---- Left panel: d > 1 ----
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries, text=navy] at (2.95, 4.35) {\texthebrew{ממד $d > 1$ (הפרדת סקאלות)}};
+    % E = 0 reference baseline
+    \draw[slate!55, thin] (-0.50, 0) -- (5.85, 0);
+    \node[left, font=\scriptsize, text=slate] at (-0.50, 0) {$E=0$};
+    % Energy axis (generous left clearance for brace + n_max label)
+    \draw[->, thick, slate] (-0.35, 0) -- (-0.35, 3.85) node[above, text=black, font=\small] {$E$};
+
+    % Shaded pure-rotor window below first spatial mode (y = 1.25)
+    \fill[navy, opacity=0.08] (2.02, 0.0) rectangle (3.22, 1.25);
+
+    % Rotor tower (dense, quadratic spacing E_n ~ n^2 / L^d)
+    \foreach \n in {0,1,2,3,4,5,6,7,8,9,10} {
+      \pgfmathsetmacro{\y}{0.028*(\n)*(\n)}
+      \draw[navy, line width=0.9pt] (2.10, \y) -- (3.14, \y);
+    }
+    \node[navy] at (2.62, 3.30) {$\vdots$};
+
+    % Curly brace on LEFT of shaded pure-rotor window (navy, completely clear of E axis)
+    \draw[decorate, decoration={brace, amplitude=4.5pt, raise=2pt}, navy, thick]
+      (2.00, 0.02) -- (2.00, 1.23)
+      node[midway, left=6pt, font=\scriptsize, text=navy, align=center]
+      {$n_{\max} \to \infty$\\$\sim L^{(d-1)/2}$};
+
+    % Rotor level spacing arrow on RIGHT of rotor column (navy)
+    \draw[<->, shortarrow, navy] (3.32, 0.0) -- (3.32, 0.28);
+    \node[right, font=\scriptsize, text=navy] at (3.34, 0.14) {$\sim L^{-d}$};
+
+    % Spatial sound modes (k = 1, sqrt(2), sqrt(3), 2, sqrt(5) -> gaps ~ 1/L)
+    \foreach \ys in {1.25, 1.77, 2.17, 2.50, 2.80} {
+      \draw[ochre, line width=1.1pt] (4.45, \ys) -- (5.50, \ys);
+    }
+    \node[ochre] at (4.98, 3.30) {$\vdots$};
+    % Dashed reference line at first spatial gap
+    \draw[dashed, slate!75, thin] (3.14, 1.25) -- (4.45, 1.25);
+    % Spatial gap arrow on RIGHT of spatial column (ochre)
+    \draw[<->, shortarrow, ochre] (5.67, 0.0) -- (5.67, 1.25);
+    \node[right, font=\scriptsize, text=ochre] at (5.70, 0.62) {$\sim \frac{1}{L}$};
+
+    % Column labels + scaling laws
+    \node[font=\footnotesize, text=navy, align=center] at (2.62, -0.52) {\texthebrew{מגדל הרוטור}\\$E_n \propto n^2/L^d$};
+    \node[font=\footnotesize, text=ochre, align=center] at (4.98, -0.52) {\texthebrew{גלי פאזה מרחביים}\\$\omega_{\mathbf{k}} \propto 1/L$};
+  \end{scope}
+
+  % Divider
+  \draw[dashed, slate!55, thin] (6.85, -0.95) -- (6.85, 4.45);
+
+  % ---- Right panel: d = 1 ----
+  \begin{scope}[shift={(8.15,0)}]
+    \node[font=\bfseries, text=burgundy] at (2.85, 4.35) {\texthebrew{ממד $d = 1$ (ערבוב סקאלות)}};
+    % E = 0 reference baseline
+    \draw[slate!55, thin] (-0.15, 0) -- (5.55, 0);
+    \node[left, font=\scriptsize, text=slate] at (-0.15, 0) {$E=0$};
+    % Energy axis
+    \draw[->, thick, slate] (0.0, 0) -- (0.0, 3.85) node[above, text=black, font=\small] {$E$};
+
+    % Shaded window below first spatial mode (y = 0.65)
+    \fill[burgundy, opacity=0.08] (1.62, 0.0) rectangle (2.88, 0.65);
+
+    % Rotor tower (same scale ~ 1/L: E_n = 0.36 n^2)
+    \foreach \n in {0,1,2,3} {
+      \pgfmathsetmacro{\y}{0.36*(\n)*(\n)}
+      \draw[navy, line width=1.0pt] (1.70, \y) -- (2.80, \y);
+    }
+    \node[navy] at (2.25, 3.65) {$\vdots$};
+
+    % Rotor gap arrow on LEFT of rotor column (navy)
+    \draw[<->, shortarrow, navy] (1.50, 0.0) -- (1.50, 0.36);
+    \node[left, font=\scriptsize, text=navy] at (1.46, 0.18) {$\sim \frac{1}{L}$};
+
+    % Spatial sound modes (linear spacing ~ 1/L)
+    \foreach \k in {1,2,3,4,5} {
+      \pgfmathsetmacro{\ys}{0.65*(\k)}
+      \draw[ochre, line width=1.1pt] (4.05, \ys) -- (5.15, \ys);
+    }
+    \node[ochre] at (4.60, 3.65) {$\vdots$};
+    % Dashed reference line at first spatial gap
+    \draw[dashed, slate!75, thin] (2.80, 0.65) -- (4.05, 0.65);
+    % Spatial gap arrow on RIGHT of spatial column (ochre)
+    \draw[<->, shortarrow, ochre] (5.32, 0.0) -- (5.32, 0.65);
+    \node[right, font=\scriptsize, text=ochre] at (5.34, 0.32) {$\sim \frac{1}{L}$};
+
+    % Clean callout in open whitespace pointing directly to the few rotor levels below y = 0.65
+    \node[font=\scriptsize, text=burgundy, align=center] (d1note) at (1.85, 2.35)
+      {\texthebrew{מספר סופי של מצבים}\\\texthebrew{מתחת לפער המרחבי}};
+    \draw[->, burgundy, line width=0.85pt, shortarrow]
+      (d1note.east) .. controls (3.35, 2.10) and (3.35, 0.72) .. (2.92, 0.40);
+
+    % Column labels + scaling laws
+    \node[font=\footnotesize, text=navy, align=center] at (2.25, -0.52) {\texthebrew{מגדל הרוטור}\\$E_n \propto n^2/L$};
+    \node[font=\footnotesize, text=ochre, align=center] at (4.60, -0.52) {\texthebrew{גלי פאזה מרחביים}\\$\omega_k \propto 1/L$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{השוואה בין ספקטרום מגדל המצבים של הרוטור (כחול, מרווח ריבועי $E_n \propto n^2/L^d$) לבין גלי הפאזה המרחביים (כתום, סקאלה לינארית מסדר $1/L$). בממד $d>1$ (משמאל) המרווח $\sim L^{-d}$ זעיר לעומת הפער המרחבי $\Delta E_{\mathrm{sound}} \sim 1/L$ — ולכן מצטברים $n_{\max} \sim L^{(d-1)/2} \to \infty$ מצבי תנע זוויתי מתחת לפער המרחבי ומאפשרים בניית מצב ממוקם בפאזה; בממד $d=1$ (מימין) שתי הסקאלות מתנהגות יחד כ-$1/L$ ומתרחש ערבוב מיידי עם תנודות מרחביות.}
+\label{fig:tower-1d-vs-hd}
+\end{figure}
+
+\subsection[העל-מוליך כעל-נוזל טעון, משוואות מקסוול והזרם האינווריאנטי]{העל-מוליך כעל-נוזל טעון, משוואות מקסוול והזרם האינווריאנטי\timestamp{00:18:21}}
+
+מנקודת מבט פנומנולוגית של תורת שדות, \textbf{על-מוליך הוא על-נוזל טעון}: נושאי העיבוי (בהמשך הקורס — זוגות קופר) נושאים מטען אפקטיבי $e_* = 2e$ ומסה אפקטיבית $m^* \approx 2m_e$, ולכן מצומדים מינימלית לשדה כיול אלקטרומגנטי דינמי $A^\mu = (\phi, \mathbf{A})$ (ובאינדקס תחתון $A_\mu = (\phi, -\mathbf{A})$) באמצעות נגזרות קווריאנטיות. הפעולה המלאה בזמן ממשי היא:
+\begin{equation}
+\label{eq:charged-sf-real}
+\begin{aligned}
+\tilde{S}[\bar\psi,\psi,\phi,\mathbf{A}]
+= \int dt \int d^d x \Biggl\{&
+\bar\psi\bigl(i\partial_t - e_*\phi + \mu\bigr)\psi
+- \frac{1}{2m^*}\bigl|(-i\nabla - e_*\mathbf{A})\psi\bigr|^2 \\
+&- \frac{V_0}{2}|\psi|^4
++ \frac{1}{8\pi}\bigl(\mathbf{E}^2 - \mathbf{B}^2\bigr)
+\Biggr\}.
+\end{aligned}
+\end{equation}
+חלק השדה האלקטרומגנטי החופשי ניתן לכתיבה קווריאנטית באמצעות טנזור השדה $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$:
+\begin{equation}
+\label{eq:em-action}
+S_{\mathrm{EM}} = \int dt \int d^d x\,\frac{1}{8\pi}\bigl(\mathbf{E}^2 - \mathbf{B}^2\bigr)
+= -\frac{1}{16\pi}\int dt \int d^d x\,F_{\mu\nu}F^{\mu\nu},
+\end{equation}
+כאשר ההגדרות $\mathbf{B} = \nabla\times\mathbf{A}$ ו-$\mathbf{E} = -\nabla\phi - \partial_t\mathbf{A}$ מקיימות \textbf{באופן זהותי} את שתי משוואות מקסוול ההומוגניות ($\nabla\cdot\mathbf{B} = 0$ וחוק פאראדיי $\nabla\times\mathbf{E} = -\partial_t\mathbf{B}$). לעומתן, שתי משוואות מקסוול הלא-הומוגניות מתקבלות כמשוואות \textbf{נקודת האוכף} של הפעולה המצומדת~\eqref{eq:charged-sf-real}:
+\begin{align}
+\label{eq:maxwell-saddle-phi}
+\frac{\delta\tilde{S}}{\delta\phi} = 0 &\;\implies\; \nabla\cdot\mathbf{E} = 4\pi e_*\,\rho, \qquad \rho = \bar\psi\psi, \\
+\label{eq:maxwell-saddle-A}
+\frac{\delta\tilde{S}}{\delta\mathbf{A}} = 0 &\;\implies\; \nabla\times\mathbf{B} = \frac{\partial\mathbf{E}}{\partial t} + 4\pi\mathbf{J},
+\end{align}
+כאשר צפיפות הזרם החשמלי $\mathbf{J}$ היא סכום זרם ההסתברות הפרמגנטי והאיבר הדיאמגנטי:
+\begin{equation}
+\label{eq:current-gauge-inv}
+\mathbf{J} = -\frac{i e_*}{2m^*}\bigl(\bar\psi\nabla\psi - (\nabla\bar\psi)\psi\bigr) - \frac{e_*^2}{m^*}\,\rho\,\mathbf{A}.
+\end{equation}
+כל גודל מדיד במעבדה (כגון הצפיפות $\rho$ והזרם $\mathbf{J}$) חייב להיות \textbf{אינווריאנטי לכיול מקומי}: תחת טרנספורמציה מקומית
+\begin{equation}
+\label{eq:local-gauge-transf}
+\begin{aligned}
+\psi &\to e^{i\chi(\mathbf{x},t)}\psi, \qquad &
+\bar\psi &\to e^{-i\chi(\mathbf{x},t)}\bar\psi, \\
+\phi &\to \phi - \frac{1}{e_*}\partial_t\chi, \qquad &
+\mathbf{A} &\to \mathbf{A} + \frac{1}{e_*}\nabla\chi
+\qquad \Bigl(A_\mu \to A_\mu - \frac{1}{e_*}\partial_\mu\chi\Bigr),
+\end{aligned}
+\end{equation}
+הפעולה $\tilde{S}[\bar\psi,\psi,A_\mu]$ נשמרת במדויק, והתוספת הנובעת מהנגזרות בחלק הפרמגנטי של $\mathbf{J}$ מתקזזת בדיוק מול השינוי של האיבר הדיאמגנטי $-\frac{e_*^2}{m^*}\rho\mathbf{A}$. בניגוד לסימטריית \textenglish{$U(1)$} גלובלית ($\chi = \mathrm{const}$) הנשברת ספונטנית בעל-נוזל נייטרלי, \textbf{סימטריית כיול מקומית היא יתירות תיאורית ואינה נשברת לעולם}: בחירת פאזה $\theta$ מסוימת חסרת משמעות פיזיקלית עצמאית משום שתמיד ניתן לשנותה בטרנספורמציית כיול מקומית. לכן מעבר הפאזה העל-מוליך (כאשר $\mu$ חוצה אפס) אינו מעבר שבירת סימטריה רגיל אלא קרוב במהותו למעבר פאזה טופולוגי, וההבדל בין הפאזה הנורמלית לעל-מוליכה יתבטא ברכישת מסה של שדה הכיול.
+
+\subsection[גזירת מודל XY המכויל והזרמים האינוריאנטיים לכיול]{גזירת מודל \textenglish{XY} המכויל והזרמים האינוריאנטיים לכיול\timestamp{00:31:12}}
+
+כדי לנתח את הפיזיקה באנרגיות נמוכות בפאזת העיבוי ($\mu > 0$, $\rho_0 = \mu/V_0$), מציבים את ההצגה הקוטבית $\psi = \sqrt{\rho_0 + \delta\rho}\,e^{i\theta}$ בפעולה האוקלידית בזמן מדומה $\tau \in [0,\beta]$ (עם הפוטנציאל האוקלידי $\phi_E = -i\phi$ והשדה החשמלי האוקלידי $\mathbf{E}_E = \nabla\phi_E + \partial_\tau\mathbf{A} = i\mathbf{E}$, כך שאיבר מקסוול מקבל סימן חיובי $\mathbf{E}_E^2 + \mathbf{B}^2$):
+\begin{equation}
+\label{eq:polar-gauged-SE}
+\begin{aligned}
+S[\delta\rho,\theta,A_\mu] = \int_0^\beta d\tau \int d^d x \Biggl\{&
+i(\rho_0 + \delta\rho)\bigl(\partial_\tau\theta + e_*\phi_E\bigr)
++ \frac{\rho_0}{2m^*}\bigl(\nabla\theta - e_*\mathbf{A}\bigr)^2 \\
+&+ \frac{1}{2}\partial_\tau(\delta\rho)
++ \frac{(\nabla\delta\rho)^2}{8m^*\rho_0}
++ \frac{V_0}{2}(\delta\rho)^2
++ \frac{1}{8\pi}\bigl(\mathbf{E}_E^2 + \mathbf{B}^2\bigr)
+\Biggr\},
+\end{aligned}
+\end{equation}
+כאשר הנגזרת השלמה $\frac{1}{2}\partial_\tau(\delta\rho)$ (המתקבלת מגזירת השורש $\sqrt{\rho_0+\delta\rho}$ ב-$\bar\psi\partial_\tau\psi$) מתאפסת באינטגרציה המחזורית על $\tau \in [0,\beta]$, ותנודות $\delta\rho$ בגרדיאנטים נשמרות לסדר מוביל. מאחר שתנודות הצפיפות $\delta\rho$ מסיביות (אופן היגס בעל אנרגיה $\frac{V_0}{2}(\delta\rho)^2$), מזניחים בגבול אורכי הגל הארוכים את האיבר $\frac{(\nabla\delta\rho)^2}{8m^*\rho_0}$, משלימים לריבוע ב-$\delta\rho$ ומבצעים אינטגרציה גאוסית על $\delta\rho$. כך מתקבל \textbf{מודל \textenglish{XY} המכויל}:
+
+\begin{defbox}[breakable=false]{מודל \textenglish{XY} המכויל בזמן מדומה ובזמן ממשי}
+לאחר אינטגרציה על תנודות המשרעת המסיביות $\delta\rho$, הפעולה האפקטיבית באנרגיה נמוכה היא:
+\begin{align}
+\label{eq:gauged-XY-E}
+S_{XY}[\theta,A_\mu] &= \int_0^\beta d\tau\,d^d x \left\{
+\frac{1}{2V_0}\bigl(\partial_\tau\theta + e_*\phi_E\bigr)^2
++ \frac{\rho_0}{2m^*}\bigl(\nabla\theta - e_*\mathbf{A}\bigr)^2
++ \frac{1}{8\pi}\bigl(\mathbf{E}_E^2 + \mathbf{B}^2\bigr)
+\right\}, \\
+\label{eq:gauged-XY-real}
+\tilde{S}_{XY}[\theta,A_\mu] &= \int dt\,d^d x \left\{
+\frac{1}{2V_0}\bigl(\partial_t\theta + e_*\phi\bigr)^2
+- \frac{\rho_0}{2m^*}\bigl(\nabla\theta - e_*\mathbf{A}\bigr)^2
++ \frac{1}{8\pi}\bigl(\mathbf{E}^2 - \mathbf{B}^2\bigr)
+\right\},
+\end{align}
+כאשר המעבר ל-\eqref{eq:gauged-XY-real} מבוצע בסיבוב ויק ($\tau = it$, $\partial_\tau = -i\partial_t$, $\phi_E = -i\phi$, $\mathbf{E}_E = i\mathbf{E}$, $-S_{XY} = i\tilde{S}_{XY}$).
+\end{defbox}
+
+גזירה פונקציונלית של $\tilde{S}_{XY}$ ביחס לפוטנציאלים $\phi$ ו-$\mathbf{A}$ (והכפלה ב-$4\pi$) מניבה את משוואות נקודת האוכף של מודל \textenglish{XY} המכויל:
+\begin{align}
+\label{eq:xy-saddle-phi}
+4\pi\,\frac{\delta\tilde{S}_{XY}}{\delta\phi} = 0 &\;\implies\;
+\nabla\cdot\mathbf{E} = -\frac{4\pi e_*}{V_0}\bigl(\partial_t\theta + e_*\phi\bigr) = 4\pi e_*\,\delta\rho, \\
+\label{eq:xy-saddle-A}
+-4\pi\,\frac{\delta\tilde{S}_{XY}}{\delta\mathbf{A}} = 0 &\;\implies\;
+\nabla\times\mathbf{B} - \frac{\partial\mathbf{E}}{\partial t} = \frac{4\pi e_*\rho_0}{m^*}\bigl(\nabla\theta - e_*\mathbf{A}\bigr) = 4\pi\mathbf{J},
+\end{align}
+ומזהה מיד את תנודת הצפיפות ואת צפיפות העל-זרם \textbf{האינווריאנטיות לכיול}:
+\begin{equation}
+\label{eq:xy-rho-J}
+\delta\rho = -\frac{1}{V_0}\bigl(\partial_t\theta + e_*\phi\bigr),
+\qquad
+\mathbf{J} = \frac{e_*\rho_0}{m^*}\bigl(\nabla\theta - e_*\mathbf{A}\bigr).
+\end{equation}
+(הצפיפות האחידה $\rho_0$ מנוטרלת על ידי מטען יוני הסריג, ולכן רק התנודה $e_*\delta\rho$ משמשת מקור לשדה החשמלי ב-\eqref{eq:xy-saddle-phi}). כל אחד מהצירופים $(\partial_t\theta + e_*\phi)$ ו-$(\nabla\theta - e_*\mathbf{A})$ אינווריאנטי לחלוטין תחת~\eqref{eq:local-gauge-transf} עם $\theta \to \theta + \chi$.
+
+% ============================================================
+% CHAPTER 2: ANDERSON-HIGGS MECHANISM & MASSIVE GAUGE MODES
+% ============================================================
+\clearpage
+
+\section{מנגנון אנדרסון--היגס וספקטרום האופנים המסיביים של שדה הכיול}
+\label{sec:anderson-higgs}
+
+\subsection[כיול לונדון ואינטגרציה על הפוטנציאל הסקלרי]{כיול לונדון ואינטגרציה על הפוטנציאל הסקלרי $\phi$\timestamp{00:49:40}}
+
+במתכת רגילה (ואף ב"מתכת מושלמת" חסרת התנגדות), צימוד השדה החשמלי לצפיפות סופית של מטענים ניידים מקנה לפוטנציאל הסקלרי $\phi$ מסה — זהו מיסוך קולון (תדירות הפלזמה), ולכן שדה חשמלי סטטי אינו חודר לתוך מתכת. לעומת זאת, שדה מגנטי סטטי חודר בחופשיות למתכת רגילה. ייחודו הדרמטי של העל-מוליך הוא ש\textbf{גם השדה הווקטורי $\mathbf{A}$ (ולפיכך השדה המגנטי $\mathbf{B}$) רוכש מסה}. תופעה זו — המוכרת בפנומנולוגיה כ\textbf{אפקט מייסנר} — הובנה על ידי אנדרסון (\textenglish{1961, 1963}) והוכללה על ידי היגס (\textenglish{1964}) לתורות כיול כלליות (\textbf{מנגנון אנדרסון--היגס}), ושימשה את ויינברג וסלאם להסברת רכישת המסה של בוזוני הכיול $W^\pm$ ו-$Z$ בתורת הכיול \textenglish{$SU(2)$} של הכוח החלש מתוך עיבוי שדה היגס.
+
+כדי לגזור כמותית את ספקטרום הפוטון המסיבי בעל-מוליך, מנצלים את חופש הכיול המקומי~\eqref{eq:local-gauge-transf} של הפעולה $\tilde{S}_{XY}[\theta,\phi,\mathbf{A}]$. כל עוד שדה הפאזה $\theta(\mathbf{x},t)$ \textbf{חלק} (כלומר בהיעדר פגמים טופולוגיים כגון מערבולות שבהן $\nabla\theta$ אינו ניתן לסילוק על ידי גרדיאנט של פונקציה חד-ערכית), ניתן לבחור טרנספורמציית כיול $\chi = -\theta$ המאפסת את הפאזה בכל המרחב-זמן:
+\begin{equation}
+\label{eq:london-gauge}
+\theta(\mathbf{x},t) = \mathrm{const}
+\;\implies\;
+\partial_t\theta = 0, \qquad \nabla\theta = 0
+\qquad (\hebmath{כיול לונדון}).
+\end{equation}
+בכיול לונדון שדה הפאזה $\theta$ נעלם מפורשות מהפעולה~\eqref{eq:gauged-XY-real}, והיא נעשית תלויה בשדה הכיול $A_\mu$ בלבד:
+\begin{equation}
+\label{eq:xy-london-gauge}
+\tilde{S}_{XY}[A_\mu] = \int dt \int d^d x \left\{
+\frac{e_*^2}{2V_0}\phi^2 - \frac{e_*^2\rho_0}{2m^*}\mathbf{A}^2 + \frac{1}{8\pi}\bigl(\mathbf{E}^2 - \mathbf{B}^2\bigr)
+\right\}.
+\end{equation}
+כעת מבצעים אינטגרציה גאוסית על הפוטנציאל הסקלרי המסיבי $\phi$ כדי לקבל פעולה אפקטיבית ל-$\mathbf{A}$ בלבד. פותחים את $\mathbf{E}^2 = (-\partial_t\mathbf{A} - \nabla\phi)^2 = (\partial_t\mathbf{A})^2 + 2(\partial_t\mathbf{A})\cdot(\nabla\phi) + (\nabla\phi)^2$, ואוספים את כל האיברים התלויים ב-$\phi$ וב-$\mathbf{E}^2$ תוך אינטגרציה בחלקים במרחב:
+\begin{equation}
+\label{eq:phi-collect}
+\int d^d x \left[\frac{e_*^2}{2V_0}\phi^2 + \frac{1}{8\pi}\mathbf{E}^2\right]
+= \int d^d x \left\{
+\frac{1}{2}\phi\left(\frac{e_*^2}{V_0} - \frac{\nabla^2}{4\pi}\right)\phi
+- \frac{1}{4\pi}\phi\bigl(\nabla\cdot\partial_t\mathbf{A}\bigr)
++ \frac{1}{8\pi}(\partial_t\mathbf{A})^2
+\right\}.
+\end{equation}
+השלמה לריבוע באופרטור $K \equiv \frac{e_*^2}{V_0} - \frac{\nabla^2}{4\pi}$ מפרידה את $\phi$:
+\begin{equation}
+\label{eq:phi-complete-square}
+\begin{aligned}
+\int d^d x \left[\frac{e_*^2}{2V_0}\phi^2 + \frac{1}{8\pi}\mathbf{E}^2\right]
+= \int d^d x \Biggl\{&
+\frac{1}{2}\left(\phi - \frac{1}{4\pi}\bigl(\nabla\cdot\partial_t\mathbf{A}\bigr)K^{-1}\right)
+K
+\left(\phi - \frac{1}{4\pi}K^{-1}\bigl(\nabla\cdot\partial_t\mathbf{A}\bigr)\right) \\
+&- \frac{1}{32\pi^2}\bigl(\nabla\cdot\partial_t\mathbf{A}\bigr)K^{-1}\bigl(\nabla\cdot\partial_t\mathbf{A}\bigr)
++ \frac{1}{8\pi}(\partial_t\mathbf{A})^2
+\Biggr\}.
+\end{aligned}
+\end{equation}
+בגבול אורכי הגל הארוכים (הזנחת $-\frac{\nabla^2}{4\pi}$ לעומת $\frac{e_*^2}{V_0}$ באיבר הפיצוי, כלומר $K^{-1} \approx \frac{V_0}{e_*^2}$), אינטגרציה גאוסית על $\phi$ ואינטגרציה בחלקים אחת של $-(\partial_j\partial_t A_j)(\partial_l\partial_t A_l) \to +(\partial_t A_j)\partial_j\partial_l(\partial_t A_l)$ מניבות את הפעולה האפקטיבית של $\mathbf{A}$ (בסכימת איינשטיין על $j,l \in \{x,y,z\}$):
+\begin{equation}
+\label{eq:Sxy-A-realspace}
+\tilde{S}_{XY}[\mathbf{A}] = \int dt \int d^d x \left\{
+\partial_t A_j\left(\frac{1}{8\pi}\delta_{jl} + \frac{V_0}{32\pi^2 e_*^2}\partial_j\partial_l\right)\partial_t A_l
+- \frac{e_*^2\rho_0}{2m^*}\mathbf{A}^2
+- \frac{1}{8\pi}\mathbf{B}^2
+\right\}.
+\end{equation}
+
+\subsection[פירוק למקרינים אורכי ורוחבי וספקטרום שלושת האופנים המסיביים]{פירוק למקרינים אורכי ורוחבי וספקטרום שלושת האופנים המסיביים\timestamp{01:11:10}}
+
+כעת עוברים להתמרת פורייה במרחב ($\mathbf{A}(\mathbf{x},t) \to \mathbf{A}_{\mathbf{q}}(t)$, $\nabla \to i\mathbf{q}$). לאיבר האנרגיה המגנטית $\mathbf{B}^2 = (\nabla\times\mathbf{A})^2$ מתקיים:
+\begin{equation}
+\label{eq:B2-fourier}
+\int d^d x\,(\nabla\times\mathbf{A})^2
+= \sum_{\mathbf{q}} \bigl|\mathbf{q}\times\mathbf{A}_{\mathbf{q}}\bigr|^2
+= \sum_{\mathbf{q}} A_{\mathbf{q}}^j\bigl(q^2\delta_{jl} - q_j q_l\bigr)A_{-\mathbf{q}}^l.
+\end{equation}
+מכפלה וקטורית עם $\mathbf{q}$ מאפסת את הרכיב האורכי של $\mathbf{A}_{\mathbf{q}}$ ומשאירה רק את הרכיב הרוחבי. לכן טבעי להגדיר את \textbf{המקרין הרוחבי} ו\textbf{המקרין האורכי} ביחס לווקטור היחידה $\hat{\mathbf{q}} = \mathbf{q}/q$:
+\begin{equation}
+\label{eq:projectors}
+P^\parallel_{jl}(\hat{\mathbf{q}}) \equiv \hat{q}_j \hat{q}_l,
+\qquad
+P^\perp_{jl}(\hat{\mathbf{q}}) \equiv \delta_{jl} - \hat{q}_j \hat{q}_l,
+\qquad
+\mathbf{A}_{\mathbf{q}}^\parallel = P^\parallel(\hat{\mathbf{q}})\mathbf{A}_{\mathbf{q}},
+\qquad
+\mathbf{A}_{\mathbf{q}}^\perp = P^\perp(\hat{\mathbf{q}})\mathbf{A}_{\mathbf{q}},
+\end{equation}
+המקיימים $P^\parallel + P^\perp = \idop$, $(P^\parallel)^2 = P^\parallel$, $(P^\perp)^2 = P^\perp$ ואורתוגונליות $P^\parallel P^\perp = 0$.
+
+בהצבת $\partial_j\partial_l \to -q_j q_l = -q^2 P^\parallel_{jl}$ ואינטגרציה בחלקים בזמן ($\partial_t A_j\,\partial_t A_l \to -A_j\,\partial_{tt} A_l$), הפעולה~\eqref{eq:Sxy-A-realspace} מתפצלת במדויק לשני סקטורים בלתי תלויים — אופן אורכי יחיד ($1$ דרגת חופש לאורך $\hat{\mathbf{q}}$) ושני אופנים רוחביים ($2$ דרגות חופש במישור הניצב ל-$\hat{\mathbf{q}}$) — כאשר משחזרים את מהירות האור $c$ באיבר המגנטי ($q^2 \to c^2 q^2$):
+\begin{equation}
+\label{eq:Sxy-decoupled}
+\begin{aligned}
+\tilde{S}_{XY}[\mathbf{A}] = \int dt \sum_{\mathbf{q}} \Biggl\{&
+\frac{1}{8\pi}\,\mathbf{A}_{\mathbf{q}}^\parallel\cdot\left[-\left(1 - \frac{V_0 q^2}{4\pi e_*^2}\right)\partial_{tt} - \frac{4\pi e_*^2\rho_0}{m^*}\right]\mathbf{A}_{-\mathbf{q}}^\parallel \\
+&+ \frac{1}{8\pi}\,\mathbf{A}_{\mathbf{q}}^\perp\cdot\left[-\partial_{tt} - c^2 q^2 - \frac{4\pi e_*^2\rho_0}{m^*}\right]\mathbf{A}_{-\mathbf{q}}^\perp
+\Biggr\}.
+\end{aligned}
+\end{equation}
+מעבר למרחב התדירויות ($\partial_{tt} \to -\omega^2$) והשוואת כל מקדם לאפס מניבים מיד את יחסי הנפיצה של שלושת האופנים המסיביים:
+
+\begin{defbox}[breakable=false]{ספקטרום שלושת האופנים במנגנון אנדרסון--היגס}
+מתוך הפעולה המופרדת~\eqref{eq:Sxy-decoupled} מתקבלים שלושה אופנים מסיביים בעלי פער אנרגיה סופי ב-$q = 0$, הנשלט על ידי \textbf{תדירות הפלזמה של העיבוי} $\omega_p$:
+\begin{equation}
+\label{eq:plasma-freq}
+\omega_p \equiv \sqrt{\frac{4\pi e_*^2 \rho_0}{m^*}}.
+\end{equation}
+\begin{enumerate}
+  \item \textbf{אופן אורכי יחיד} (מתוך אופן גולדסטון שנבלע בשדה הכיול):
+  \begin{equation}
+  \label{eq:omega-long}
+  \omega_{\mathbf{q}}^\parallel = \sqrt{\frac{\omega_p^2}{1 - \frac{V_0 q^2}{4\pi e_*^2}}} \approx \sqrt{\omega_p^2 + \frac{V_0 \rho_0}{m^*}\,q^2} = \sqrt{\omega_p^2 + c_s^2 q^2}.
+  \end{equation}
+  \item \textbf{שני אופנים רוחביים} (שני קיטובי הפוטון המגנטי שרכשו מסה):
+  \begin{equation}
+  \label{eq:omega-trans}
+  \omega_{\mathbf{q}}^\perp = \sqrt{\omega_p^2 + c^2 q^2}.
+  \end{equation}
+\end{enumerate}
+\end{defbox}
+
+בתיבה הבאה מוצג האימות האלגברי המדויק של האינטגרציה על $\phi$ ללא קירוב מוקדם של $K^{-1}$, המראה כי הביטוי $\sqrt{\omega_p^2 + c_s^2 q^2}$ מדויק לחלוטין בתוך מודל \textenglish{XY} המכויל ואינו מכיל קוטב בלתי פיזיקלי:
+
+\begin{aibox}[breakable=false]{אינטגרציה מדויקת על $\phi$ ללא קירוב \textenglish{$q$} קטן}
+במרחב פורייה האופרטור $K = \frac{e_*^2}{V_0} - \frac{\nabla^2}{4\pi}$ הוא מכפלה אלגברית $K(q) = \frac{e_*^2}{V_0} + \frac{q^2}{4\pi} > 0$. לכן האיבר הקינטי של $\mathbf{A}_{\mathbf{q}}^\parallel$ ב-\eqref{eq:phi-complete-square} ללא כל קירוב הוא:
+\[
+\frac{1}{8\pi} - \frac{q^2}{32\pi^2 K(q)}
+= \frac{1}{8\pi}\left(1 - \frac{q^2/(4\pi)}{\frac{e_*^2}{V_0} + \frac{q^2}{4\pi}}\right)
+= \frac{1}{8\pi}\,\frac{1}{1 + \frac{V_0 q^2}{4\pi e_*^2}}.
+\]
+משוואת התנועה האורכית היא אפוא $\frac{\omega^2}{1 + V_0 q^2/(4\pi e_*^2)} - \omega_p^2 = 0$, ופתרונה \textbf{המדויק} לכל $q$ הוא:
+\[
+\omega_{\mathbf{q}}^\parallel = \sqrt{\omega_p^2\left(1 + \frac{V_0 q^2}{4\pi e_*^2}\right)} = \sqrt{\omega_p^2 + \frac{V_0\rho_0}{m^*}q^2} = \sqrt{\omega_p^2 + c_s^2 q^2}.
+\]
+הביטוי $1 - \frac{V_0 q^2}{4\pi e_*^2}$ ב-\eqref{eq:Sxy-decoupled} הוא אפוא פיתוח מסדר ראשון ב-$q^2$ של $\bigl(1 + \frac{V_0 q^2}{4\pi e_*^2}\bigr)^{-1}$, ושתי הדרכים מתלכדות בדיוק בגבול $q \to 0$.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.71\textwidth]{figures/fig_anderson_higgs_dispersion.pdf}
+\end{english}
+\caption{עקומות הנפיצה של האופנים במנגנון אנדרסון--היגס (עקומות מלאות: שני האופנים הרוחביים בכחול והאופן האורכי היחיד באדום) בהשוואה לאופנים חסרי-הפער (קווים מקווקווים: פוטון בריק באפור ואופן גולדסטון של על-נוזל נייטרלי בכתום). כל שלושת האופנים של שדה הכיול רוכשים את פער הפלזמה $\omega_p$ ב-$q=0$, והאזור המוצלל מתחת ל-$\omega_p$ נותר נקי מעירורים חסרי-פער.}
+\label{fig:anderson-higgs-dispersion}
+\end{figure}
+
+\subsection[משמעות פיזיקלית והבדל בין מערכות תלת-ממדיות לדו-ממדיות]{משמעות פיזיקלית והבדל בין מערכות תלת-ממדיות לדו-ממדיות\timestamp{01:21:40}}
+
+מתוך איור~\ref{fig:anderson-higgs-dispersion} ומהספקטרום~\eqref{eq:omega-long}--\eqref{eq:omega-trans} עולות שתי תובנות יסודיות המגדירות את מנגנון אנדרסון--היגס:
+\begin{enumerate}
+  \item \textbf{בליעת אופן גולדסטון:} בגבול $e_* \to 0$ (כלומר $\omega_p \to 0$) האופן האורכי~\eqref{eq:omega-long} מצטמצם בדיוק לגל הקול של בוגוליובוב $\omega = c_s q$. בצימוד לשדה הכיול, דרגת החופש של הפאזה $\theta$ נבלעת בשדה הווקטורי $\mathbf{A}$ והופכת לקיטוב האורכי המסיבי שלו; לפיכך \textbf{אין בעל-מוליך אופן גולדסטון חסר-פער}, בהתאמה מלאה לכך שאין שבירת סימטריה ספונטנית.
+  \item \textbf{רכישת מסה של שני הקיטובים הרוחביים:} בעוד לפוטון בריק קיימים שני קיטובים רוחביים חסרי-מסה בלבד, בעל-מוליך נוספת לו דרגת החופש האורכית (סך הכול שלושה קיטובים — בדיוק כמו חלקיק ספין-$1$ מסיבי) ושני הקיטובים הרוחביים רוכשים את הפער $\omega_p$.
+\end{enumerate}
+
+\paragraph{הערה על מערכות דו-ממדיות.}
+במערכות דו-ממדיות יש להבחין בזהירות בין שני מצבים פיזיקליים שונים לחלוטין:
+\begin{itemize}
+  \item \textbf{על-מוליך דו-ממדי אמיתי (שכבה דקה במרחב תלת-ממדי):} החומר העל-מוליך מוגבל למישור הדו-ממדי, אך השדה האלקטרומגנטי ממשיך להתפשט בכל המרחב התלת-ממדי שמחוץ לשכבה. במקרה זה פער הפלזמה אינו פער קשיח אלא מתרכך להתנהגות שורשית ($\omega \propto \sqrt{q}$, "פער רך"), והמיסוך המגנטי נשלט על ידי אורך פרל (\textenglish{Pearl length}) ומערבולות פרל.
+  \item \textbf{תורת כיול דו-ממדית טהורה (כגון נוזלי ספין):} כאשר הן החלקיקים המתעבים (ספינונים) והן שדה הכיול האמרגנטי מוגבלים שניהם לדו-ממד, נותר אופן רוחבי מסיבי יחיד ואופן אורכי מסיבי יחיד, וכל פיתוח מנגנון אנדרסון--היגס שנגזר לעיל נותר תקף ללא שינוי.
+\end{itemize}
+
+\begin{table}[htb!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{4.1cm} R{3.9cm} R{3.9cm} R{2.9cm}}
+\toprule
+\textbf{על-מוליך תלת-ממדי} & \textbf{מתכת מושלמת ($\sigma\to\infty$)} & \textbf{על-נוזל נייטרלי} & \textbf{תכונה} \\
+\midrule
+סימטריית כיול מקומית (אינה נשברת) & סימטריית כיול מקומית & סימטריית \textenglish{$U(1)$} גלובלית נשברת & מעמד הסימטריה \\
+אין (נבלע כקיטוב אורכי מסיבי) & אין עיבוי בוזוני & גל קול בוגוליובוב ($\omega = c_s q$) & אופן חסר-פער \\
+ממוסך ($\phi$ מסיבי, $\omega_p$) & ממוסך ($\phi$ מסיבי, $\omega_p$) & לא רלוונטי (נייטרלי) & שדה חשמלי סטטי \\
+נדחה מעריכית ($\mathbf{A}_\perp$ מסיבי, אפקט מייסנר) & חודר במצב סטטי (ללא מסה ל-$\mathbf{A}_\perp$) & לא רלוונטי & שדה מגנטי סטטי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין על-נוזל נייטרלי, מתכת אידיאלית חסרת התנגדות ועל-מוליך תלת-ממדי מבחינת סימטריה, עירורים נמוכי-אנרגיה ותגובה לשדות אלקטרומגנטיים.}
+\label{tab:sf-metal-sc}
+\end{table}
+
+% ============================================================
+% CHAPTER 3: MEISSNER EFFECT, LONDON EQUATION & PENETRATION DEPTH
+% ============================================================
+\clearpage
+
+\section{אפקט מייסנר, משוואת לונדון ועומק החדירה המגנטי}
+\label{sec:meissner}
+
+\subsection[משוואת לונדון ועומק החדירה המגנטי]{משוואת לונדון ועומק החדירה המגנטי $\lambda$\timestamp{01:27:33}}
+
+כדי לקשור את פער המסה של הפוטון הרוחבי לתופעה המקרוסקופית של דחיית שדות מגנטיים, גוזרים את משוואת נקודת האוכף של הסקטור הרוחבי מתוך הפעולה~\eqref{eq:Sxy-decoupled}:
+\begin{equation}
+\label{eq:trans-eom}
+\frac{\delta\tilde{S}_{XY}}{\delta\mathbf{A}^\perp} = 0
+\;\implies\;
+\Bigl(-\partial_{tt} - c^2 q^2 - \omega_p^2\Bigr)\mathbf{A}_{\mathbf{q}}^\perp = 0.
+\end{equation}
+ב\textbf{גבול הסטטי} ($\partial_{tt} = 0$), משוואה~\eqref{eq:trans-eom} מצטמצמת ל-$\bigl(q^2 + \frac{\omega_p^2}{c^2}\bigr)\mathbf{A}_{\mathbf{q}}^\perp = 0$. מעבר חזרה למרחב הממשי (שבו התמרת פורייה של הנגזרת השנייה $\nabla^2$ היא $-q^2$) נותן $\nabla^2\mathbf{A}_\perp = \frac{1}{\lambda^2}\mathbf{A}_\perp$. בעזרת הזהות הווקטורית של הלפלסיאן הווקטורי,
+\begin{equation}
+\label{eq:vector-laplacian}
+\nabla^2\mathbf{A}_\perp = \nabla(\underbrace{\nabla\cdot\mathbf{A}_\perp}_{=\,0}) - \nabla\times(\nabla\times\mathbf{A}_\perp) = -\nabla\times\mathbf{B},
+\end{equation}
+כאשר התנאי $\nabla\cdot\mathbf{A}_\perp = 0$ מתקיים אוטומטית עבור הרכיב הרוחבי ($\mathbf{q}\cdot\mathbf{A}_{\mathbf{q}}^\perp = 0$), מתקבלת המשוואה היסודית של הסקטור המגנטי הסטטי:
+\begin{equation}
+\label{eq:curlB-A}
+-\nabla\times(\nabla\times\mathbf{A}_\perp) = \frac{1}{\lambda^2}\mathbf{A}_\perp
+\;\implies\;
+\nabla\times\mathbf{B} = -\frac{1}{\lambda^2}\mathbf{A}_\perp,
+\end{equation}
+כאשר סקאלת האורך האופיינית $\lambda$ היא \textbf{עומק החדירה של לונדון}:
+\begin{equation}
+\label{eq:london-lambda}
+\lambda \equiv \frac{c}{\omega_p} = \sqrt{\frac{m^* c^2}{4\pi e_*^2 \rho_0}}.
+\end{equation}
+שילוב~\eqref{eq:curlB-A} עם חוק אמפר הסטטי של מקסוול (ביחידות גאוסיאניות עם $c$ מפורש), $\nabla\times\mathbf{B} = \frac{4\pi}{c}\mathbf{J}$, מניב ישירות את \textbf{משוואת לונדון}:
+
+\begin{defbox}[breakable=false]{משוואת לונדון ועומק החדירה המגנטי}
+בכיול לונדון ($\nabla\theta = 0$, $\nabla\cdot\mathbf{A}_\perp = 0$), צפיפות העל-זרם הפיזיקלית פרופורציונית ישירות לרכיב הרוחבי של הפוטנציאל הווקטורי:
+\begin{equation}
+\label{eq:london-eq}
+\mathbf{J} = -\frac{c}{4\pi\lambda^2}\,\mathbf{A}_\perp = -\frac{e_*^2\rho_0}{m^* c}\,\mathbf{A}_\perp,
+\qquad
+\lambda = \frac{c}{\omega_p} = \sqrt{\frac{m^* c^2}{4\pi e_*^2 \rho_0}}.
+\end{equation}
+קשר זה, שנוסח במקור על ידי האחים לונדון פנומנולוגית זמן רב לפני תורת גינצבורג--לנדאו ותורת \textenglish{BCS}, הוא ההתגלמות הישירה של האיבר הדיאמגנטי בזרם האינווריאנטי לכיול~\eqref{eq:xy-rho-J} בנוכחות קשיחות פאזה סופית $\rho_0 > 0$.
+\end{defbox}
+
+\subsection[דעיכה מעריכית של השדה המגנטי וזרמי המיסוך השטחיים]{דעיכה מעריכית של השדה המגנטי וזרמי המיסוך השטחיים\timestamp{01:36:40}}
+
+הפעלת רוטור נוסף על שני אגפי משוואה~\eqref{eq:curlB-A} מתרגמת את הקשר למונחי השדה המגנטי המדיד $\mathbf{B} = \nabla\times\mathbf{A}_\perp$ בלבד:
+\begin{equation}
+\label{eq:london-B-deriv}
+-\nabla\times(\nabla\times\mathbf{B}) = \frac{1}{\lambda^2}\mathbf{B}
+\;\implies\;
+\nabla^2\mathbf{B} - \nabla(\underbrace{\nabla\cdot\mathbf{B}}_{=\,0}) = \frac{1}{\lambda^2}\mathbf{B}
+\;\implies\;
+\nabla^2\mathbf{B} = \frac{1}{\lambda^2}\mathbf{B}.
+\end{equation}
+מכיוון שהסימן של המקדם באגף ימין חיובי (בניגוד למשוואת גלים מתנודדת), פתרונות משוואה~\eqref{eq:london-B-deriv} הם \textbf{מעריכיים} ולא מתנודדים. עבור על-מוליך חצי-אינסופי הממלא את חצי-המרחב $x > 0$ ושדה מגנטי חיצוני $\mathbf{B}_0 = B_0\hat{\mathbf{z}}$ המקביל לשפה $x = 0$ (כך שהתנאי $\nabla\cdot\mathbf{B} = 0$ נשמר), פסילת הפתרון המתבדר $e^{+x/\lambda}$ כופה דעיכה מעריכית לתוך הדגם:
+\begin{equation}
+\label{eq:meissner-decay}
+B_z(x) = B_0\,e^{-x/\lambda},
+\qquad
+J_y(x) = -\frac{c}{4\pi}\frac{d B_z}{dx} = \frac{c B_0}{4\pi\lambda}\,e^{-x/\lambda}
+\qquad (x \ge 0).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.84\textwidth]{figures/fig_meissner_screening.pdf}
+\end{english}
+\caption{פרופיל הדעיכה המעריכית של השדה המגנטי $B_z(x)/B_0 = e^{-x/\lambda}$ (כחול) ושל צפיפות זרם המיסוך השטחי $|J_y(x)|/J_0 = e^{-x/\lambda}$ (אדום מקווקו) בחדירה לתוך על-מוליך חצי-אינסופי ($x>0$). האזור הכתום מציין את שכבת המיסוך בעובי $\lambda$ שבה זורמים על-זרמים ללא דיסיפציה.}
+\label{fig:meissner-screening}
+\end{figure}
+
+המנגנון הפיזיקלי מאחורי אפקט מייסנר (איורים~\ref{fig:meissner-screening} ו-\ref{fig:meissner-disk}) ישיר ושקוף: משום שהעל-מוליך מסוגל לשאת \textbf{על-זרמים ללא התנגדות וללא דיסיפציה} בהתאם למשוואת לונדון~\eqref{eq:london-eq}, כאשר מפעילים שדה מגנטי חיצוני מתפתחים בשכבת השפה (בעובי אופייני $\lambda$) זרמים טבעתיים מתמידים היוצרים שדה מגנטי נגדי המבטל את השדה החיצוני בעומק הדגם. זרמים אלו זורמים ללא אובדן אנרגיה חומי, אך הם מעלים את האנרגיה הקינטית של העל-מוליך (עובדה שתעמוד בבסיס השדה הקריטי ותחרות אנרגיית השטח בהמשך).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.02, >=Stealth]
+  % Cylinder side wall (short thickness h = 0.72cm below top face)
+  \shade[left color=navy!16, right color=navy!24, middle color=navy!6]
+    (-2.85, 0) -- (-2.85, -0.72) arc (180:360:2.85cm and 1.12cm) -- (2.85, 0)
+    arc (360:180:2.85cm and 1.12cm) -- cycle;
+  \draw[navy!75, line width=0.95pt]
+    (-2.85, 0) -- (-2.85, -0.72) arc (180:360:2.85cm and 1.12cm) -- (2.85, 0);
+
+  % Top face base (white)
+  \fill[white] (0,0) ellipse (2.85cm and 1.12cm);
+
+  % Smooth continuous radial gradient (exponentially denser orange at rim, fading to white inward)
+  \foreach \i in {0,1,...,22} {
+    \pgfmathsetmacro{\souter}{1.0 - 0.022*\i}
+    \pgfmathsetmacro{\sinner}{1.0 - 0.022*(\i+1)}
+    \pgfmathsetmacro{\op}{0.38 * exp(-3.4*(1.0 - \souter))}
+    \fill[ochre, opacity=\op, even odd rule]
+      (0,0) ellipse ({\souter*2.85cm} and {\souter*1.12cm})
+      (0,0) ellipse ({\sinner*2.85cm} and {\sinner*1.12cm});
+  }
+
+  % Inner screened bulk dashed boundary
+  \draw[slate, dashed, line width=0.8pt] (0,0) ellipse (1.42cm and 0.56cm);
+  % Outer top rim outline
+  \draw[navy!85, line width=1.0pt] (0,0) ellipse (2.85cm and 1.12cm);
+
+  % Clockwise screening current loops J (unobstructed front, back, and right arcs)
+  \draw[navy, line width=1.05pt, ->] (125:2.55cm and 1.00cm) arc (125:18:2.55cm and 1.00cm);
+  \draw[navy, line width=1.05pt, ->] (345:2.55cm and 1.00cm) arc (345:235:2.55cm and 1.00cm);
+
+  \draw[navy, line width=0.9pt, opacity=0.82, ->] (105:2.10cm and 0.82cm) arc (105:28:2.10cm and 0.82cm);
+  \draw[navy, line width=0.9pt, opacity=0.82, ->] (332:2.10cm and 0.82cm) arc (332:250:2.10cm and 0.82cm);
+
+  \draw[navy, line width=0.75pt, opacity=0.65, ->] (95:1.72cm and 0.67cm) arc (95:35:1.72cm and 0.67cm);
+  \draw[navy, line width=0.75pt, opacity=0.65, ->] (325:1.72cm and 0.67cm) arc (325:265:1.72cm and 0.67cm);
+
+  % External uniform magnetic field B_0 outside the cylinder (left & right reference)
+  \draw[burgundy, line width=1.25pt, ->] (-3.45, -0.55) -- (-3.45, 1.35);
+  \draw[burgundy, line width=1.25pt, ->] (3.40, -0.55) -- (3.40, 1.35);
+  \node[left, text=burgundy, font=\small\bfseries] at (-3.50, 0.48) {$\mathbf{B}_0$};
+  \node[right, text=burgundy, font=\small\bfseries] at (3.45, 0.48) {$\mathbf{B}_0$};
+
+  % Exponentially decaying internal magnetic field B(r) ONLY along left horizontal diameter slice
+  \draw[burgundy, line width=1.15pt, ->] (-2.80, -0.04) -- (-2.80, 1.24);
+  \draw[burgundy, line width=1.00pt, ->] (-2.42, -0.04) -- (-2.42, 0.78);
+  \draw[burgundy, line width=0.88pt, ->, shortarrow] (-2.06, -0.04) -- (-2.06, 0.44);
+  \draw[burgundy, line width=0.78pt, ->, shortarrow] (-1.72, -0.04) -- (-1.72, 0.22);
+
+  % Exact radial penetration depth lambda directly ON the right major axis (explicit double-headed arrow)
+  \draw[{Stealth[length=3.6pt,width=2.8pt]}-{Stealth[length=3.6pt,width=2.8pt]}, ochre, line width=1.25pt] (1.42, 0.0) -- (2.85, 0.0);
+  \node[above, lblbg=ochre, font=\small\bfseries] at (2.14, 0.07) {$\lambda$};
+
+  % Clean RTL-ordered labels with consistent bold B and J
+  \node[text=burgundy, font=\footnotesize\bfseries] at (-1.55, 1.62) {\texthebrew{שדה מגנטי דועך פנימה $\mathbf{B}(r)$}};
+  \node[text=navy, font=\footnotesize\bfseries] at (2.85, -2.02) {\texthebrew{זרמי מיסוך שטחיים $\mathbf{J}$}};
+  \draw[->, navy, thin, shortarrow] (1.92, -1.86) -- (1.28, -1.00);
+  \node[lblbg=slate, font=\footnotesize] at (0.0, 0.0) {\texthebrew{פנים ממוסך ($\mathbf{B} \approx 0$)}};
+\end{tikzpicture}
+\end{english}
+\caption{תיאור גאומטרי של אפקט מייסנר בגליל על-מוליך בשדה מגנטי חיצוני אחיד $\mathbf{B}_0$ המקביל לדופן הצדדית. על-זרמים שטחיים $\mathbf{J}$ (לולאות כחולות עם כיוון השעון) סובבים בשכבה היקפית הדועכת בהדרגה פנימה (כתום) בעובי רדיאלי $\lambda$ (מסומן בחץ דו-כיווני על הציר הראשי מימין) ומבטלים את השדה המגנטי $\mathbf{B}(r)$ (חיצים אדומים לאורך החתך השמאלי) בפנים הדגם.}
+\label{fig:meissner-disk}
+\end{figure}
+
+\begin{rulebox}[breakable=false]{תמצית אפקט מייסנר ועומק החדירה}
+פער הפלזמה של האופנים הרוחביים ($\omega_p$) מתורגם בגבול הסטטי לסקאלת מיסוך מגנטית $\lambda = c/\omega_p$:
+\[
+\nabla\times\mathbf{B} = -\frac{1}{\lambda^2}\mathbf{A}_\perp
+\;\Longleftrightarrow\;
+\mathbf{J} = -\frac{c}{4\pi\lambda^2}\mathbf{A}_\perp
+\;\implies\;
+\nabla^2\mathbf{B} = \frac{1}{\lambda^2}\mathbf{B}
+\;\implies\;
+B(x) = B_0 e^{-x/\lambda}.
+\]
+\end{rulebox}
+
+% ============================================================
+% CHAPTER 4: GINZBURG-LANDAU THEORY, COHERENCE LENGTH & KAPPA
+% ============================================================
+\clearpage
+
+\section{תורת גינצבורג--לנדאו, אורך הקוהרנטיות והפרמטר $\kappa$}
+\label{sec:gl-theory}
+
+\subsection[משוואות גינצבורג--לנדאו, הגבול הסטטי והאנרגיה החופשית]{משוואות גינצבורג--לנדאו, הגבול הסטטי והאנרגיה החופשית\timestamp{01:40:47}}
+
+מודל \textenglish{XY} המכויל של הפרקים הקודמים תקף כאשר משרעת העיבוי $|\psi| \approx \sqrt{\rho_0}$ קבועה כמעט בכל המרחב ורק הפאזה $\theta$ משתנה לאט. כדי לטפל במצבים שבהם גם משרעת פרמטר הסדר משתנה במרחב — כגון בקרבת שפות, בליבות מערבולות או בקרבת $T_c$ — נדרשות משוואות העקביות העצמית המלאות המתקבלות ישירות מ\textbf{נקודת האוכף} של הפעולה המלאה~\eqref{eq:charged-sf-real} ביחס לכל שלושת השדות $\bar\psi$, $\mathbf{A}$ ו-$\phi$:
+\begin{align}
+\label{eq:tdgl-psi}
+\frac{\delta\tilde{S}}{\delta\bar\psi} = 0 &\;\implies\;
+\bigl(i\partial_t - e_*\phi + \mu\bigr)\psi - \frac{1}{2m^*}(-i\nabla - e_*\mathbf{A})^2\psi - V_0|\psi|^2\psi = 0, \\
+\label{eq:tdgl-A}
+\frac{\delta\tilde{S}}{\delta\mathbf{A}} = 0 &\;\implies\;
+\frac{e_*}{2m^* i}\bigl(\bar\psi\nabla\psi - \psi\nabla\bar\psi\bigr) - \frac{e_*^2}{m^*}|\psi|^2\mathbf{A} - \frac{1}{4\pi}\nabla\times\mathbf{B} + \frac{1}{4\pi}\frac{\partial\mathbf{E}}{\partial t} = 0, \\
+\label{eq:tdgl-phi}
+\frac{\delta\tilde{S}}{\delta\phi} = 0 &\;\implies\;
+\frac{1}{4\pi}\nabla\cdot\mathbf{E} - e_*\bar\psi\psi = 0.
+\end{align}
+מערכת זו מהווה את הגרסה התלויה בזמן של תורת גינצבורג--לנדאו. מעבר ל\textbf{גבול הסטטי} — שבו אין תלות בזמן ($\partial_t = 0$) ואין שדות חשמליים ($\mathbf{E} = 0$, שכן שדה חשמלי בעל-מוליך כופה דינמיקה וזרימה מואצת) — מייתר את המשוואה השלישית ומניב את \textbf{שתי משוואות גינצבורג--לנדאו הסטטיות}:
+
+\begin{defbox}[breakable=false]{משוואות גינצבורג--לנדאו הסטטיות והאנרגיה החופשית}
+בגבול הסטטי ($\mathbf{E} = 0$, $\partial_t = 0$), שדה העל-מוליך $\psi(\mathbf{x})$ והפוטנציאל הווקטורי $\mathbf{A}(\mathbf{x})$ מקיימים את מערכת המשוואות המצומדות:
+\begin{align}
+\label{eq:gl-1}
+\left[\frac{1}{2m^*}\bigl(-i\nabla - e_*\mathbf{A}\bigr)^2 - \mu(T) + V_0|\psi|^2\right]\psi &= 0, \\
+\label{eq:gl-2}
+\frac{1}{4\pi}\nabla\times\mathbf{B} = \mathbf{J} &= \frac{e_*}{2m^* i}\bigl(\bar\psi\nabla\psi - \psi\nabla\bar\psi\bigr) - \frac{e_*^2}{m^*}|\psi|^2\mathbf{A}.
+\end{align}
+מערכת זו היא בדיוק משוואות אוילר--לגרנז' הממזערות את \textbf{פונקציונל האנרגיה החופשית של גינצבורג--לנדאו} (המתקבל מהפעולה האוקלידית כאשר מזניחים תנודות קוונטיות בזמן מדומה $\tau$, כך ש-$\int_0^\beta d\tau \to \beta$):
+\begin{equation}
+\label{eq:gl-free-energy}
+F[\psi,\mathbf{A}] = F_0 + \int d^d x \left[
+\frac{1}{2m^*}\bigl|(-i\nabla - e_*\mathbf{A})\psi\bigr|^2
+- \mu(T)|\psi|^2
++ \frac{V_0}{2}|\psi|^4
++ \frac{\mathbf{B}^2}{8\pi}
+\right].
+\end{equation}
+\end{defbox}
+
+במשוואה~\eqref{eq:gl-2} ניתן לפרש את העל-זרם $\mathbf{J}$ כזרם מגנטיזציה פנימי $\mathbf{J} = \nabla\times\mathbf{M}$ (ביחידות $c=1$). הגדרת שדה העזר המגנטי $\mathbf{H} \equiv \mathbf{B} - 4\pi\mathbf{M}$ נותנת אז $\frac{1}{4\pi}\nabla\times\mathbf{H} = 0$ בהיעדר זרמים חופשיים חיצוניים, עובדה שתשמש להצגת האנרגיה החופשית של גיבס ולניתוח קיר התחום.
+
+\paragraph{הפילוסופיה הפנומנולוגית של לנדאו וגינצבורג בקרבת $T_c$.}
+היסטורית, גינצבורג ולנדאו ניסחו את~\eqref{eq:gl-free-energy} כתורה פנומנולוגית ללא ידיעת המנגנון המיקרוסקופי: בקרבת טמפרטורת המעבר $T_c$ מניחים כי פרמטר הסדר $\psi$ קטן ומפתחים את צפיפות האנרגיה החופשית האנליטית בחזקות זוגיות בלבד (משיקולי סימטריה), $f(\psi) \approx f_0 - \mu(T)|\psi|^2 + \frac{V_0}{2}|\psi|^4$. כדי שמזעור האנרגיה החופשית יעבור מ-$\psi_{\min} = 0$ עבור $T > T_c$ ($\mu < 0$) לערך לא-מתאפס עבור $T < T_c$ ($\mu > 0$), מניחים תלות לינארית של המקדם בטמפרטורה סביב $T_c$:
+\begin{equation}
+\label{eq:gl-mu-T}
+\mu(T) = \alpha(T_c - T) \quad (\alpha > 0)
+\;\implies\;
+|\psi_0(T)| = \sqrt{\frac{\mu(T)}{V_0}} = \sqrt{\frac{\alpha}{V_0}(T_c - T)} \qquad (T < T_c).
+\end{equation}
+בתורה פנומנולוגית זו, הפרמטרים $T_c$, $\alpha$, $V_0$ ו-$m^*$ אינם מחושבים מתוך עקרונות ראשוניים (הם ייקבעו מיקרוסקופית מאוחר יותר מתוך תורת \textenglish{BCS} וגזירת גורקוב), אלא מותאמים לניסוי באמצעות מדידת גדלים כגון עומק החדירה, גודל מערבולות או שדה קריטי.
+
+\subsection[תנאי שפה בממשק עם מבודד ועם מתכת נורמלית]{תנאי שפה בממשק עם מבודד ועם מתכת נורמלית\timestamp{01:54:40}}
+
+מכיוון שמשוואת גינצבורג--לנדאו~\eqref{eq:gl-1} היא משוואה דיפרנציאלית מסדר שני, פתרונה במערכת סופית מחייב \textbf{תנאי שפה} על מעטפת העל-מוליך בעלת הנורמל החיצוני $\hat{\mathbf{n}}$ (איור~\ref{fig:gl-bc}):
+\begin{enumerate}
+  \item \textbf{ממשק עם מבודד או ריק (\textenglish{SC--I}):} אין זרם החוצה את השפה ($\mathbf{J}\cdot\hat{\mathbf{n}} = 0$), ובהתאם לכך נדרש תנאי השפה של נוימן הקווריאנטי:
+  \begin{equation}
+  \label{eq:bc-insulator}
+  \hat{\mathbf{n}}\cdot\bigl(-i\nabla - e_*\mathbf{A}\bigr)\psi = 0.
+  \end{equation}
+  \item \textbf{ממשק עם מתכת נורמלית (\textenglish{SC--N}, דה-ז'ן \textenglish{1966}):} כאשר העל-מוליך בא במגע עם מתכת רגילה, תנאי השפה מקבל את הצורה המעורבת (רובין):
+  \begin{equation}
+  \label{eq:bc-metal}
+  \hat{\mathbf{n}}\cdot\bigl(-i\nabla - e_*\mathbf{A}\bigr)\psi = \frac{i}{b}\,\psi,
+  \end{equation}
+  כאשר $b$ הוא אורך אקסטרפולציה פנומנולוגי התלוי באיכות המגע המיקרוסקופי בין המתכת לעל-מוליך (ובגבול $b \to \infty$ מתקבל חזרה תנאי המבודד~\eqref{eq:bc-insulator}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.90, >=Stealth]
+  % Left: SC - Insulator
+  \begin{scope}[shift={(0,0)}]
+    \fill[navy, opacity=0.08] (-2.1, -0.95) rectangle (0, 0.95);
+    \draw[navy, line width=1.4pt] (0, -0.95) -- (0, 0.95);
+    \foreach \y in {-0.8,-0.5,-0.2,0.1,0.4,0.7} {
+      \draw[slate, thin] (0, \y) -- (-0.18, \y-0.16);
+    }
+    \draw[->, burgundy, line width=1.2pt] (0, 0.45) -- (0.85, 0.45) node[right, text=burgundy] {$\hat{\mathbf{n}}$};
+    \node[text=navy, font=\bfseries] at (-1.15, 0.0) {\texthebrew{על-מוליך}};
+    \node[text=slate, font=\bfseries, align=center] at (1.15, -0.22) {\texthebrew{מבודד / ריק}};
+    \node[text=black, font=\small] at (0.0, -1.45) {$\hat{\mathbf{n}}\cdot(-i\nabla - e_*\mathbf{A})\psi = 0$};
+  \end{scope}
+
+  % Right: SC - Metal
+  \begin{scope}[shift={(6.6,0)}]
+    \fill[navy, opacity=0.08] (-2.1, -0.95) rectangle (0, 0.95);
+    \fill[ochre, opacity=0.10] (0, -0.95) rectangle (2.1, 0.95);
+    \draw[navy, line width=1.4pt] (0, -0.95) -- (0, 0.95);
+    \draw[->, burgundy, line width=1.2pt] (0, 0.45) -- (0.85, 0.45) node[right, text=burgundy] {$\hat{\mathbf{n}}$};
+    \node[text=navy, font=\bfseries] at (-1.15, 0.0) {\texthebrew{על-מוליך}};
+    \node[text=ochre, font=\bfseries, align=center] at (1.05, -0.22) {\texthebrew{מתכת}\\\texthebrew{נורמלית}};
+    \node[text=black, font=\small] at (0.0, -1.45) {$\hat{\mathbf{n}}\cdot(-i\nabla - e_*\mathbf{A})\psi = \dfrac{i}{b}\psi$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{תנאי השפה של משוואת גינצבורג--לנדאו בממשק עם מבודד או ריק (משמאל) לעומת ממשק עם מתכת נורמלית (מימין, תנאי דה-ז'ן עם אורך האקסטרפולציה $b$).}
+\label{fig:gl-bc}
+\end{figure}
+
+\begin{aibox}[breakable=false]{משמעות אורך האקסטרפולציה \textenglish{$b$} בתנאי השפה של דה-ז'ן}
+עבור שדה $\mathbf{A}=0$ ובבחירת נורמל $\hat{\mathbf{n}}$ הפונה מתוך העל-מוליך החוצה אל המתכת הנורמלית, תנאי השפה~\eqref{eq:bc-metal} הופך ל-$-i\,\partial_n\psi = \frac{i}{b}\psi$, כלומר $\partial_n\psi = -\frac{1}{b}\psi$. עבור $b > 0$ ממשי, פירוש הדבר שמשרעת פרמטר הסדר $|\psi|$ \textbf{דועכת כלפי השפה} עם המתכת הנורמלית (זליגת זוגות ואפקט הקרבה — \textenglish{proximity effect}) ומתאפסת בהמשכה לינארית במרחק $b$ בתוך המתכת, בעוד צפיפות הזרם הניצבת לשפה בשיווי משקל נותרת $\mathbf{J}\cdot\hat{\mathbf{n}} \propto \mathrm{Re}\bigl[\bar\psi(-i\nabla - e_*\mathbf{A})\psi\cdot\hat{\mathbf{n}}\bigr] = \mathrm{Re}\bigl(\frac{i}{b}|\psi|^2\bigr) = 0$.
+\end{aibox}
+
+\subsection[אורך הקוהרנטיות, הפרמטר $\kappa$ והבחנה בין סוג \textenglish{I} לסוג \textenglish{II}]{אורך הקוהרנטיות $\xi$, הפרמטר $\kappa$ והבחנה בין על-מוליכים מסוג \textenglish{I} וסוג \textenglish{II}\timestamp{01:59:50}}
+
+כדי לחשוף את סקאלת האורך השנייה היסודית של העל-מוליך, מניחים תחילה היעדר שדה מגנטי ($\mathbf{B} = 0$, $\mathbf{A} = 0$) ומנרמלים את פרמטר הסדר לערך שיווי המשקל האחיד שלו באמצעות $f(\mathbf{x}) \equiv \psi(\mathbf{x})/\sqrt{\rho_0}$ (עם $\rho_0 = \mu/V_0$, $f$ חסר ממדים). הצבה במשוואת גינצבורג--לנדאו הראשונה~\eqref{eq:gl-1} וחלוקה ב-$-\mu\sqrt{\rho_0}$ מביאות אותה לצורה חסרת-ממדים נקייה:
+\begin{equation}
+\label{eq:gl-dimensionless}
+\Bigl(\xi^2\nabla^2 + 1 - f^2\Bigr)f = 0,
+\qquad
+\xi \equiv \frac{1}{\sqrt{2m^*\mu}} = \frac{1}{\sqrt{2m^*\alpha(T_c - T)}}.
+\end{equation}
+הגודל $\xi$ (בעל ממדי אורך, משום של-$\nabla^2$ ממדי $L^{-2}$) הוא \textbf{אורך הקוהרנטיות} (או \textbf{אורך הריפוי}, \textenglish{healing length}) של העל-מוליך. הוא מתבדר ב-$T \to T_c^-$ כ-$\xi(T) \propto (T_c - T)^{-1/2}$ (איור~\ref{fig:gl-order-healing}, סעיף \textenglish{(a)}), ומכתיב את מרחק הריפוי המינימלי שעל פניו משרעת פרמטר הסדר מסוגלת להשתנות מבלי לשלם מחיר אנרגטי גבוה באיבר הגרדיאנט.
+
+כדי לראות את משמעותו הפיזיקלית של $\xi$ במפורש, מציבים הפרעה קטנה סביב המצב האחיד, $f(\mathbf{x}) = 1 - g(\mathbf{x})$ ($|g| \ll 1$), ומבצעים ליניאריזציה של~\eqref{eq:gl-dimensionless}:
+\begin{equation}
+\label{eq:gl-linearized}
+\bigl(\xi^2\nabla^2 - 2\bigr)g = 0
+\;\implies\;
+g(x) \propto e^{-\sqrt{2}\,x/\xi}.
+\end{equation}
+כל הפרעה במשרעת פרמטר הסדר דועכת אפוא מעריכית לתוך העל-מוליך על פני סקאלת האורך $\xi/\sqrt{2}$ (ובתיבה שלהלן מוצג אף הפתרון הלא-לינארי המדויק בממד אחד).
+
+\begin{aibox}[breakable=false]{הפתרון הלא-לינארי המדויק לריפוי פרמטר הסדר ליד שפה}
+עבור בעיה חד-ממדית בחצי-המרחב $x \ge 0$ שבה פרמטר הסדר מאופס בשפה ($f(0) = 0$) ושואף ל-$1$ בעומק הדגם ($f(\infty) = 1$), משוואת גינצבורג--לנדאו~\eqref{eq:gl-dimensionless} היא $\xi^2 f'' + f - f^3 = 0$. פתרונה המדויק הוא פרופיל ה-"קינק" (\textenglish{kink}):
+\[
+f(x) = \tanh\!\left(\frac{x}{\sqrt{2}\,\xi}\right).
+\]
+באימות ישיר: $f' = \frac{1}{\sqrt{2}\xi}\operatorname{sech}^2\!\bigl(\frac{x}{\sqrt{2}\xi}\bigr)$ ו-$f'' = -\frac{1}{\xi^2}\operatorname{sech}^2\!\bigl(\frac{x}{\sqrt{2}\xi}\bigr)\tanh\!\bigl(\frac{x}{\sqrt{2}\xi}\bigr) = -\frac{1}{\xi^2}(1 - f^2)f$. בעומק הדגם ($x \gg \xi$) מתקבל $f(x) \approx 1 - 2e^{-\sqrt{2}\,x/\xi}$, בהתאמה מדויקת לתוצאת הליניאריזציה~\eqref{eq:gl-linearized}.
+\end{aibox}
+
+\paragraph{הקשר בין $\lambda$ ל-$\xi$, קוונטת השטף והפרמטר $\kappa$.}
+כעת משווים בין שתי סקאלות האורך המרכזיות של העל-מוליך — עומק החדירה $\lambda$ ואורך הקוהרנטיות $\xi$. הצבת $\rho_0 = \mu/V_0$ ו-$\xi^2 = \frac{1}{2m^*\mu}$ בביטוי~\eqref{eq:london-lambda} לעומק החדירה מניבה:
+\begin{equation}
+\label{eq:lambda-xi-relation}
+\lambda^2 = \frac{m^* c^2}{4\pi e_*^2 \rho_0}
+= \frac{m^* c^2 V_0}{4\pi e_*^2 \mu}
+= \frac{c^2}{2\pi e_*^2}\cdot (m^*)^2 V_0 \cdot \frac{1}{2m^*\mu}
+= \frac{c^2}{2\pi e_*^2}\,(m^*)^2 V_0\,\xi^2.
+\end{equation}
+ביחידות הטבעיות $\hbar = 1$ מתקיים $h = 2\pi$, ומגדירים את \textbf{קוונטת השטף המגנטי} (\textenglish{flux quantum}):
+\begin{equation}
+\label{eq:flux-quantum}
+\Phi_0 \equiv \frac{h c}{e_*} = \frac{2\pi c}{e_*} \quad \left(= \frac{hc}{2e}\;\hebmath{עבור זוגות קופר}\right)
+\;\implies\;
+\frac{c^2}{2\pi e_*^2} = \frac{\Phi_0^2}{(2\pi)^3}.
+\end{equation}
+חלוקת~\eqref{eq:lambda-xi-relation} ב-$\xi^2$ מגדירה את \textbf{פרמטר גינצבורג--לנדאו} חסר-הממדים $\kappa$:
+
+\begin{defbox}[breakable=false]{פרמטר גינצבורג--לנדאו $\kappa$ ושני סוגי העל-מוליכים}
+היחס בין עומק החדירה המגנטי לאורך הקוהרנטיות מגדיר את פרמטר גינצבורג--לנדאו:
+\begin{equation}
+\label{eq:gl-kappa}
+\kappa \equiv \frac{\lambda}{\xi} = \frac{\Phi_0}{(2\pi)^{3/2}}\,m^*\sqrt{V_0},
+\qquad
+\kappa^2 = \frac{\lambda^2}{\xi^2} = \frac{\Phi_0^2}{(2\pi)^3}\,(m^*)^2 V_0.
+\end{equation}
+מאחר שגם $\lambda(T)$ וגם $\xi(T)$ מתבדרים יחד כ-$(T_c - T)^{-1/2}$, הפרמטר $\kappa$ \textbf{אינו תלוי בטמפרטורה} אלא מהווה תכונה חומרית מהותית של העל-מוליך, המפרידה בין שני משטרים פיזיקליים שונים סביב הערך הקריטי $\kappa = \frac{1}{\sqrt{2}}$ ($\kappa^2 = \frac{1}{2}$):
+\begin{itemize}
+  \item \textbf{על-מוליך מסוג \textenglish{I} ($\kappa < 1/\sqrt{2}$):} $\xi \gtrsim \lambda$; אנרגיית השטח של גבול בין פאזה נורמלית לעל-מוליכה \textbf{חיובית} (מתח פנים חיובי הדוחה חדירת שדה). העל-מוליך נותר במצב מייסנר מלא עד להריסה פתאומית של העל-מוליכות בשדה הקריטי $H_c$.
+  \item \textbf{על-מוליך מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$):} $\lambda \gtrsim \xi$; אנרגיית השטח הופכת \textbf{שלילית}, ולכן עדיף אנרגטית להגדיל את שטח הממשק באמצעות פיצול השטף המגנטי ל"בועות" קטנות ככל האפשר — \textbf{מערבולות אבריקוסוב}, שכל אחת מהן נושאת בדיוק קוונטת שטף אחת $\Phi_0$ (מצב מעורב בתחום $H_{c1} < H < H_{c2}$).
+\end{itemize}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.84\textwidth]{figures/fig_gl_order_and_healing.pdf}
+\end{english}
+\caption{התנהגות סקאלות גינצבורג--לנדאו: בסעיף \textenglish{(a)}, דעיכת פרמטר הסדר $|\psi_0(T)| \propto \sqrt{T_c - T}$ (כחול) מול התבדרותם הזהה של אורך הקוהרנטיות ועומק החדירה $\xi(T), \lambda(T) \propto (T_c - T)^{-1/2}$ (אדום מקווקו) בקרבת $T_c$, כך שהיחס $\kappa = \lambda/\xi$ קבוע בטמפרטורה. בסעיף \textenglish{(b)}, תחרות הסקאלות ליד שפה: פרופיל הריפוי המדויק $f(x) = \tanh(x/(\sqrt{2}\xi))$ (כחול) מול דעיכת השדה המגנטי בעל-מוליך מסוג \textenglish{I} ($\kappa = 0.35$, כתום מקווקו) ומסוג \textenglish{II} ($\kappa = 2.6$, אדום).}
+\label{fig:gl-order-healing}
+\end{figure}
+
+הטבע הקוונטי של המערבולות בעל-מוליך מסוג \textenglish{II} (איור~\ref{fig:gl-order-healing}, סעיף \textenglish{(b)}) נובע ישירות מקומפקטיות הפאזה $\theta$: בליבת כל מערבולת (בקוטר $\sim \xi$) פרמטר הסדר מתאפס בעלות אנרגטית קטנה (כאשר $\xi \ll \lambda$), ואילו השלמת סיבוב פאזה של $2\pi$ סביב הליבה כופה זרם מעגלי היוצר בדיוק שטף מגנטי מקוונטט $\Phi_0$ החודר על פני אזור רחב יותר בקוטר $\sim \lambda$.
+
+\paragraph{ריחוף מגנטי ונעילה קוונטית (\textenglish{Quantum Locking}).}
+המבנה המערבולתי מספק את ההסבר להדגמה המפורסמת של מגנט המרחף ביציבות מעל על-מוליך (ואף נשאר "נעול" במרחק ובזווית קבועים כאשר מסובבים או הופכים את העל-מוליך). \textbf{אפקט מייסנר לבדו אינו יכול לייצר נעילה יציבה כזו}, שכן הוא פועל כדחייה בלבד; התופעה ייחודית ל\textbf{על-מוליכים מסוג \textenglish{II}}. קווי השטף המגנטי חודרים לעל-מוליך כרשת של מערבולות ("מחטים" הננעצות בכרית סיכות) ומתמקמים ב\textbf{אתרי נעיצה} (\textenglish{pinning sites}) — פגמים מקומיים בחומר שבהם פרמטר הסדר כבר מוחלש ולכן מיקום ליבת המערבולת חוסך אנרגיה. כל ניסיון להרחיק, לקרב או להטות את המגנט דורש עקירה או הזזה של קווי המערבולות מאתרי הנעיצה שלהם וכרוך במחיר אנרגטי, וכך מתקבלת יציבות תלת-ממדית (המלווה גם באפקטי זיכרון והיסטרזיס ובדיסיפציה בעת תנועת מערבולות).
+
+\begin{table}[htb!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{5.4cm} R{5.4cm} R{3.6cm}}
+\toprule
+\textbf{על-מוליך מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$)} & \textbf{על-מוליך מסוג \textenglish{I} ($\kappa < 1/\sqrt{2}$)} & \textbf{מאפיין} \\
+\midrule
+$\lambda \gtrsim \xi$ (ריפוי מהיר של $|\psi|$, חדירה רחבה של $\mathbf{B}$) & $\xi \gtrsim \lambda$ (חדירה צרה של $\mathbf{B}$, ריפוי איטי של $|\psi|$) & יחס הסקאלות $\lambda/\xi$ \\
+שלילית ($\sigma_{NS} < 0$) — מעדיף יצירת ממשקים & חיובית ($\sigma_{NS} > 0$) — מתנגד לחדירת שדה & אנרגיית שטח \textenglish{N--S} \\
+מייסנר ב-$H < H_{c1}$, מצב מעורב של מערבולות ב-$H_{c1} < H < H_{c2}$ & מצב מייסנר מלא עד $H_c$, מעבר חד לפאזה נורמלית & פאזות בשדה מגנטי \\
+נעילה קוונטית יציבה באמצעות נעיצת מערבולות בפגמים & דחייה מגנטית בלבד, ללא נעילה יציבה & ריחוף מגנטי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין על-מוליך מסוג \textenglish{I} לעל-מוליך מסוג \textenglish{II} במסגרת תורת גינצבורג--לנדאו.}
+\label{tab:type1-type2}
+\end{table}
+
+\begin{rulebox}[breakable=false]{המשך הדרך: אנרגיית קיר התחום והשדות הקריטיים}
+שני האורכים היסודיים $\xi(T) = (2m^*\mu)^{-1/2}$ ו-$\lambda(T) = \sqrt{m^* c^2/(4\pi e_*^2\rho_0)}$ מגדירים את פרמטר גינצבורג--לנדאו $\kappa = \lambda/\xi$. בהרצאה הבאה נחשב כמותית את השדה הקריטי התרמודינמי $H_c$, את אנרגיית השטח של קיר תחום בין הפאזה הנורמלית לעל-מוליכה ואת השדות הקריטיים $H_{c1}$ ו-$H_{c2}$.
+\end{rulebox}
+
+\end{document}

@@ -1,0 +1,801 @@
+[00:00:17]
+[Lecturer]: Okay, so let me start by reminding you what we did last time. So last time we... we looked at the Ginzburg–Landau... Ginzburg–Landau theory, which... okay, we can write it... okay, let's write: $F$ is the integral $d^d x$. So we neglect time... time-dependent fluctuations.
+
+[00:01:02]
+[Lecturer]: Write $\frac{1}{2m} |(-i\nabla - e^* A)\psi|^2$, this is the derivative term, $-\mu|\psi|^2 + \frac{V_0}{2}|\psi|^4 + \frac{B^2}{8\pi}$, where this $B$ is equal to the rotor of $A$.
+
+[00:01:45]
+[Lecturer]: And we can also obtain the Ginzburg–Landau equations by taking $\frac{\delta F}{\delta A} = 0$ and $\frac{\delta F}{\delta \psi^*} = 0$, gives us what is known as the Ginzburg–Landau equations, GL equations. Okay? We talked about the boundary conditions one needs for these equations to be solved properly.
+
+[00:02:19]
+[Lecturer]: And we also described... we also found a quantity known as $\xi$, which is the coherence length, which is $\frac{1}{\sqrt{2m\mu}}$. Okay? And we also related $\xi$ to $\lambda$. We wrote that $\left(\frac{\lambda}{\xi}\right)^2$, which is defined to be $\kappa^2$... So let me remind you that $\lambda$... $\lambda$ is the... this is the coherence length.
+
+[00:03:11]
+[Lecturer]: So we had coherence length is $\xi = \frac{1}{\sqrt{2m\mu}}$, and as we will see today, this is indeed the length scale over which the superconducting order parameter varies. Okay? And we have the penetration depth.
+
+[00:03:53]
+[Lecturer]: So this... this quantity we obtained from this equation. Okay, so we took this equation and we redefined everything in terms of dimensionless fields, and this length scale naturally emerged, and then I argued that this is going to be the length scale over which things will vary.
+
+[00:04:15]
+[Lecturer]: And the penetration depth, this we obtained already two lectures ago when we were talking about the Anderson–Higgs mechanism. So this is a different length scale. This is the length scale over which magnetic fields decay in the sample. Okay, so $\lambda$ is equal to $\sqrt{\frac{m V_0}{2\pi (e^*)^2 \mu}}$—sorry, $m$—no, no, no, $m$, yeah, yeah, okay, $\mu$. $\mu$.
+
+[00:05:00]
+[Lecturer]: Okay? And from these two you can see that there's this parameter which we call $\kappa$ squared—ah, this is square root. Okay, so $\kappa$ is a parameter—maybe I'll write it like this: $\kappa$ is a parameter which is the ratio between $\lambda$ and $\xi$. This is a very important parameter because it distinguishes between different types of superconductors. And this comes out to be the square root of $\frac{m V_0}{2\pi (e^*)^2}$. That's it. So this is known as $\kappa$.
+
+[00:05:48]
+[Lecturer]: Okay. Good. So now let's talk about the behavior of superconductors in a magnetic field. Behavior in a magnetic field. Okay?
+
+[00:06:18]
+[Lecturer]: So the first thing I want to point out—okay, so let me first talk about it phenomenologically, then we'll make this more concrete. When $\kappa \gg 1$, okay, it means that the length scale over which $\lambda$ decays is much, much larger than the length scale over which the superconducting order parameter can heal itself. Okay? Now $\lambda$ is basically the length scale over which currents, screening currents, have to evolve, and $\xi$ basically...
+
+[00:07:07]
+[Lecturer]: So you can think of... you can think of $\xi$ as the... you know, in the end... okay, you know what, in a second I'll show this concretely, I don't need to talk about it. Let me just mention that in this limit, okay, this is called a type-II superconductor. And here we have $B$ penetrates in vortices. Okay? It's called the mixed state, mixed phase.
+
+[00:07:56]
+[Lecturer]: Okay? Why do you call it mixed? Because basically magnetic field and superconducting—which could be like normal with magnetic field and superconducting without magnetic field—kind of naturally want to mix. So it's kind of... it's equivalent to milky behavior. So if you look for example at systems that have negative... like two phases that have negative surface tension, then they tend to mix. This is the kind of physics you see when $\kappa \gg 1$.
+
+[00:08:34]
+[Lecturer]: When $\kappa \ll 1$, this is what we call type-I superconductor. Then $B$ is expelled, expelled by the Meissner effect. Okay? So let's focus on this one for a moment. Let's assume that $\kappa$ is indeed much, much smaller than $1$. Okay?
+
+[00:09:16]
+[Lecturer]: Then—and let's consider, so let's assume we have a magnetic field, okay? Assume a magnetic field is applied. Then I argue that what we want to look at is not $F$, but a Legendre transform of $F$. So we define $G$ to be $F$ minus...
+
+[00:09:49]
+[Lecturer]: ...the integral $d^d r$ of $\frac{\mathbf{H}\cdot\mathbf{B}}{4\pi}$. A magnetic field—okay, let me write this: a magnetic field $\mathbf{H}$ is applied. So you can think of $\mathbf{B}$ as the induction field, which is, you know, the actual magnetic field that you're going to measure, and $\mathbf{H}$ as the external magnetic field that I applied on the sample. Sorry, $4\pi$.
+
+[00:10:31]
+[Lecturer]: Now, why is this the thermodynamic potential I want to consider in this case? Because let's assume there is no superconductivity. Okay? If there is no superconductivity, all of these terms are zero and I only have this. Right? Then if I look at $\frac{\delta G}{\delta B}$, okay, I get from this term I get $\frac{B}{4\pi}$, and from this term I get $-\frac{H}{4\pi}$. Okay? And this whole thing is equal to zero, so I get that $B = H$. Okay, which is what I expect if there is no superconductivity.
+
+[00:11:26]
+[Lecturer]: Okay? So this—what this Legendre transform actually does, it just fixes the minimum of the thermodynamic potential to be at the appropriate state, which is exactly what you did in statistical mechanics and thermodynamics every time you switch between fixed number of particles, fixed that, fixed this. This is the same thing: we want to fix the magnetic... basically we're fixing $H$ to be a constant. Okay, this fixes $H$ to be a constant, but $B$ will change. $B$ in some regions will be smaller because the superconductor screens, and in some other region it can be something different. It can be, for example, finite.
+
+[00:12:17]
+[Lecturer]: Okay, good. So now let's compare two limits, or if you like, two ground states. So first, in the superconducting state with $B = 0$—
+
+[00:12:57]
+[Lecturer]: so let's assume we have a superconducting state with $B = 0$, we have... okay. Superconducting state... okay, okay, sorry, let's write it differently. Now assume a superconducting state, a uniform... a uniform superconducting state with $B = 0$. Right? We saw already that if there's a superconducting state, the magnetic field must be screened.
+
+[00:13:35]
+[Lecturer]: Okay? So let's assume that, you know, we expel the magnetic field. Okay, then... then what we're going to find is that $G$ is going to be equal—we plug in here $\psi = \sqrt{\rho_0}$. This is the uniform solution, if you remember last time, which is equal to $\sqrt{\frac{\mu}{V_0}}$. Okay? So if we plug this in, we get... what do we get?
+
+[00:14:30]
+[Lecturer]: So this... this guy is zero. This guy is zero. This guy we can neglect, and we just get this. So we get minus the integral $d^d x$ of $\frac{\mu^2}{2 V_0}$. Okay? So this is, if you like, the energy density of the superconductor, and it comes with a negative... sorry, it's a negative energy because it basically gains energy from condensing. And this is the volume. So it's going to be volume times this energy.
+
+[00:15:15]
+[Lecturer]: Now on the other hand, on the other hand, if $\psi = 0$ and $B = H$ is uniform, then... then we have—let's call this $G_{\text{superconducting}}$, and then we can have $G_{\text{normal}}$ in this case is going to be minus...
+
+[00:15:51]
+[Lecturer]: so you see, then this guy becomes $\frac{H^2}{4\pi}$, and this guy becomes $\frac{H^2}{8\pi}$, so we get the integral over $d^d x$ of $\frac{H^2}{8\pi}$. Okay? So this is again volume times the condensation energy; here this is the volume times the magnetic field energy.
+
+[00:16:19]
+[Lecturer]: So what we conclude in this case is that if $H$ is greater than... what do we have here? So I equate... okay, so sorry, let's write it: so if $\frac{\mu^2}{2 V_0} = \frac{H^2}{8\pi}$, this with this goes and this becomes $4$, then I have $H$ critical—which I'll explain in a moment what I mean by that—is $\sqrt{\frac{4\pi\mu^2}{V_0}}$.
+
+[00:17:09]
+[Lecturer]: Okay? What this implies is that when $H < H_c$, then you gain more energy from screening out the magnetic field and having the magnetic field equal to zero. When $H > H_c$, then you prefer to destroy the superconducting state in order to enjoy the magnetic field energy. Okay? Or that's what minimizes the relevant thermodynamic potential, if you like.
+
+[00:17:50]
+[Lecturer]: Okay, so the kind of physics that we get is basically this. So if I make a drawing of the magnetization $M$... magnetization $M$ as a function of $H$, okay? So $B = H + 4\pi M$.
+
+[00:18:36]
+[Lecturer]: Okay? So this is this $M$ here. So this $M$, I have here a straight line, and then we have here this $H_c$. Then there's going to be a first-order transition like this. This is type-I... type-I behavior.
+
+[00:18:57]
+[Lecturer]: And type-II behavior, which we'll see in a moment, is different. It looks like this, and then we have here one thing which is called $H_{c1}$ and another one which is $H_{c2}$. So type-II superconductors can basically withhold more magnetic field in them
+
+[00:19:29]
+[Lecturer]: because they only break down—they don't break down at $H_c$, they break down at $H_{c2}$, which is bigger than $H_c$, but they start to develop internal magnetization earlier when vortices begin to penetrate into the sample.
+
+[00:19:59]
+[Lecturer]: So this is the phenomenology we want to describe. And now let's see...
+
+[00:20:07]
+[Student]: Professor, can you explain again the difference?
+
+[00:20:12]
+[Lecturer]: Can I explain again the differences. So, what I showed you here is that for type-I—ah, right, let me write this, so this is type-II. Okay, so what I showed you here is that if we assume type-I—type-I means that there is no magnetic field in the sample, okay? Then there is a critical threshold where basically we have two ground states: one which is normal without superconductor, or one which is superconductor without magnetic field. These are two local minima of the free energy. And what we see is that they cross each other, okay, as a function of the external magnetic field, and that happens exactly at $H_c$. So this is a first-order transition which occurs at $H_c$, and you can see it in a jump in the magnetization.
+
+[00:21:12]
+[Student]: So the type-I is zero, then jump to the linear?
+
+[00:21:16]
+[Lecturer]: Yes. And, but for type-II, it's going to be a continuous transition. And now let's try and describe that. So let me kind of portray how this thing works.
+
+[00:21:31]
+[Lecturer]: So what we're going to do now is let's consider the following situation. So let's assume our coordinate system is this: this is $x$, this is $y$, and this is $z$. Okay?
+
+[00:21:52]
+[Lecturer]: And we want to have a situation like this—this is $x$—where here we plot basically $B(x)$. So $B(x)$ is changing from—and let's assume that $H = H_c$. So we're exactly going to park here in this limit, in between.
+
+[00:22:36]
+[Lecturer]: Okay? And then the magnetic field is basically—and here we have $x = 0$. So the magnetic field is going to go down here, and on the other hand the superconducting order parameter is going to somehow... superconducting order parameter is going to basically pick up here, and here if I plot $\psi(x)$, then this reaches $\sqrt{\rho_0}$. Okay, somewhere deep in the sample.
+
+[00:23:21]
+[Lecturer]: And what I want to do now is I want to compute the energy associated with this boundary. So the physics is that when this energy is positive, then the sample wants to develop as much interfaces as possible, and it will break down into as many boundaries as it can. And in principle, in that case, if it would be classical, completely classical physics, then it would break down into—you know, it would just completely collapse and mix.
+
+[00:23:49]
+[Lecturer]: But this can't happen for a superconductor, because in order to take in a magnetic field, we would see that the order parameter needs to wind. And if the order parameter winds, then it has to quantize its winding, so there's a minimal, if you like, there's a minimal amount of flux
+
+[00:24:10]
+[Lecturer]: ...that can penetrate. And therefore the magnetic field in the end has some minimal size or unit that it can mix in, and that's what happens here—it basically breaks into these vortices. And on the other hand, when the energy associated with this boundary is positive, it basically means it's kind of like, you know, oil and water. They don't like each other, they want to minimize as much as possible the surface between them, so they separate, they phase separate into large regions that are just magnetic field and large regions that are just superconductor.
+
+[00:24:58]
+[Lecturer]: Okay, so to see this—so let me write this formally. So what we assume is that $B(x)$ is equal to $B(x)\hat{z}$, and therefore $A(x)$ is equal to $A(x)\hat{y}$. Okay? Because now, you know, $A$ is changing in the $x$ direction and points in the $y$, so the rotor gives you a magnetic field in the $z$ direction. Okay?
+
+[00:25:39]
+[Lecturer]: And $\psi(x)$—yeah, so this $B(x)$ is equal to $H_c$ when $x$ goes to $-\infty$ and goes to $0$ when $x$ goes to $\infty$. And $\psi(x)$ goes to $\sqrt{\rho_0}$ when $x$ goes to $\infty$ and goes to $0$ when $x$ goes to $-\infty$. Or maybe I should switch not to confuse you.
+
+[00:26:22]
+[Student]: We are still working with London gauge, right?
+
+[Lecturer]: Right now... yeah. Let me see if the gauge is even important for me here. Yeah, you might be right. So the London gauge means that we...
+
+[00:27:05]
+[Lecturer]: yeah, basically, okay, so the London gauge has to do with gradients of phase. And yeah, here we're going to assume that the order parameter is real. So yeah, I guess essentially it is the London gauge. That's true.
+
+[00:27:29]
+[Lecturer]: So just to remind you, the London gauge means that we choose a gauge such that the phase of the order parameter is constant everywhere. And therefore all the variations occurring in space are all shoved or absorbed into $A$. Okay? Questions up to now?
+
+[00:27:56]
+[Lecturer]: Okay, so now, and what we're going to look at is again, we're going to look at $g$, which is basically $G$ over volume. Okay, so let's look at this quantity. Sorry, let's actually define $\tilde{g}$, okay? Which is $g - \frac{H_c^2}{4\pi}$, okay? And $g$ is basically this $G$, this thermodynamic potential over the volume of the system.
+
+[00:28:40]
+[Lecturer]: So what does this imply? So I remind you that at $H_c$, basically this Gibbs free energy, it was—so, you know, $g$—sorry, $g$, I remind you that $g$ is equal to $-\frac{H_c^2}{4\pi}$...
+
+[00:29:00]
+[Lecturer]: ...which is equal to $-\frac{\mu^2}{2 V_0}$. That's what we had before. So if I shift it by this—oh, sorry, plus, plus here, plus. Then basically what it tells us is that $\tilde{g}$ is equal to $0$ and $0$ when $x$ goes to $+\infty$ and when $x$ goes to $-\infty$. And then something happens at $x$ of order $1$. Okay, something happens. And basically what's going to happen is that depending on $\kappa$, we're going to see it's either going to become negative or positive near the boundary.
+
+[00:29:59]
+[Student]: It's $8\pi$?
+
+[Lecturer]: It's $8\pi$. Eight—was it $8\pi$? $8\pi$. Probably you're right, $8\pi$. Is that true? Yes, it's true. Okay, good. Okay, good. I need to fix this in the notes, it's a mistake.
+
+[00:30:32]
+[Lecturer]: Okay, then we can write our Ginzburg-Landau free energy in this case.
+
+[00:30:48]
+[Lecturer]: And we get that $\tilde{g}$ is equal to $\frac{1}{L} \int_{-L/2}^{L/2} dx \left[ \frac{1}{2m} (\partial_x \psi)^2 + \frac{e^{*2}}{2m} A^2 \psi^2 - \mu \psi^2 + \frac{V_0}{2} \psi^4 + \frac{(B - H_c)^2}{8\pi} \right]$. Okay?
+
+[00:31:39]
+[Lecturer]: Now, what did I do here? So I remind you that $A$ is pointing in the $y$ direction, so it only appears in the derivative—it only shifts the derivative along $y$. But $\psi$ is not changing along $y$, so therefore it only appears in the squared form like this.
+
+[00:32:04]
+[Lecturer]: This is what they call the diamagnetic term. I don't know if you know this context, but basically if we have a coupling which is something like, you know, if you have $\frac{|(-i\nabla - e\mathbf{A})\psi|^2}{2m}$, then there are basically two terms, two types of coupling terms. One is the current coupling, right? Because the linear coupling, the terms that couple—maybe I'll write it.
+
+[00:32:40]
+[Lecturer]: So this term basically implies $\frac{1}{2m} (i\nabla - e\mathbf{A})\psi^* \cdot (-i\nabla - e\mathbf{A})\psi$. Right, this is what this thing says, over $2m$. So there are terms—so there's the gradient times the gradient, you know, times $\psi$, that's the gradient squared. Then there are mixed terms like this times the gradient times that, and this times that, right? This will give you the coupling to current, to the current operator, and this is what we call the paramagnetic term. Okay?
+
+[00:33:24]
+[Lecturer]: And you notice that this coupling is linear. Okay, it's linear in $A$, so when we do for example linear response, we typically consider this term, or if you like, the coupling to photons at a certain frequency will be given by this term. And then there is the term where this times that, that's $A^2$. This is what we call the diamagnetic term. Okay?
+
+[00:33:50]
+[Lecturer]: And there's a whole story behind this in linear response theory and what the different terms do, but I won't get into that. So in this case we only have that, and in the derivative term it's not modified because the derivative is along $x$, there is no $A_x$, so it's not modified. And then these terms, you just saw them, they're trivial.
+
+[00:34:18]
+[Lecturer]: And now we make a convenient definition. We define the coordinate space $\eta$ as—sorry, let's define $x = \lambda \eta$. So $\eta$ is a new coordinate that has no units. The units of length are now defined by $\lambda$. Okay? We define a field $f$—let's write $\psi = \sqrt{\rho_0} f$. So $f$ is a new field, again has no dimensions, okay, and is measured in the square root of density of the condensate.
+
+[00:35:05]
+[Lecturer]: Then this is $\lambda H_c a$. $a$ is now the vector potential, which has again no units. And finally $B = H_c b$. So $b$ is also a magnetic field that has no units.
+
+[00:35:40]
+[Lecturer]: And when you plug this in here, you find that $\tilde{g}$ becomes the following: it becomes $\frac{\lambda}{L} \int_{-L/2\lambda}^{L/2\lambda} d\eta \left[ \frac{2}{\kappa^2} \left(\frac{df}{d\eta}\right)^2 + a^2 f^2 - 2f^2 + f^4 + (\partial_\eta a - 1)^2 \right]$.
+
+[00:36:33]
+[Lecturer]: And now we can look at the equations $\frac{\delta \tilde{g}}{\delta f} = 0$ and $\frac{\delta \tilde{g}}{\delta a} = 0$, and this gives us the equations: $f'' = \kappa^2 \left[ \frac{1}{2}(a^2 - 1)f + f^3 \right]$, and here we have $a'' = a f^2$. So these are our Ginzburg-Landau equations.
+
+[00:37:22]
+[Lecturer]: So remember that for any Ginzburg-Landau free energy, we have the equivalent Ginzburg-Landau equations which are simply given by taking a functional derivative and equating to zero. These are basically the saddle-point equations of this Ginzburg-Landau theory. Okay?
+
+[00:37:50]
+[Lecturer]: And as you can see here, now I can erase these guys, right, and I can write here $b$: $b(x)$ is basically just $1$, and $f(x)$ is $1$ here. Okay, so if I write here $f$ and I write here $b$, this is $1$ and this is $1$, and everything's super convenient.
+
+[00:38:34]
+[Lecturer]: Okay, now to analyze this thing we do a trick. There's a trick, very useful trick, which is to notice...
+
+[00:38:40]
+[Lecturer]: ...that these two equations can be summed up together in the following way. We can write $\frac{d}{d\eta} \left[ \frac{2}{\kappa^2} \left(\frac{df}{d\eta}\right)^2 + (2 - a^2)f^2 - f^4 + \left(\frac{da}{d\eta}\right)^2 \right] = 0$.
+
+[00:39:34]
+[Lecturer]: Now why is this true? Because if you take—let's call this equation (1) and this equation (2). Basically, if you take this derivative, okay, you'll find that this equation is actually—okay, hold on, let me rewrite, one moment.
+
+[00:40:18]
+[Lecturer]: Just to explain to you where it comes from. From this equation, I can actually write $\frac{f''}{\kappa^2} - \frac{1}{2}(a^2 - 1)f - f^3 = 0$. Okay, so let me call this equation (1). And from this equation I get that $a'' - a f^2 = 0$, and let me call this (2).
+
+[00:41:06]
+[Lecturer]: Okay, so these are two equations that are basically zero. Both (1) and (2) are equal to zero. So it turns out that this equation is actually just $4 f' \cdot (1) + 2 a' \cdot (2)$. Okay, so you can just take these two equations, put them in here, and you can verify that you get the same thing.
+
+[00:41:36]
+[Lecturer]: Now why is this useful? Because this is a total derivative equal to zero. It tells you that at the saddle point of these equations, okay, this, whatever sits in here, is a constant. Okay? Now I want to argue that I even know what this constant is. How do I know what this constant is? Because let's imagine—you know that $\frac{da}{d\eta}$ is basically $b$. Okay, $\frac{da}{d\eta}$ is just $b$, this $b$ over here. So if I take this to $-\infty$, this equation here to $-\infty$, $f$ is $0$. You see $f$ goes to $0$. So I only have this term, and this term is just $b^2$, and $b^2$ is $1$. So you just get $1$.
+
+[00:42:32]
+[Lecturer]: So what I want to argue basically is that $\frac{2}{\kappa^2} (f')^2 + (2 - a^2)f^2 - f^4 + (a')^2 = 1$. This is basically the conclusion. Okay? So I know this is a constant, and I know that I can use that. How do I use that?
+
+[00:43:16]
+[Lecturer]: What I'm going to do is I want to isolate $f^4$ here. So I write $f^4 = \frac{2}{\kappa^2} (f')^2 + (2 - a^2)f^2 + (a')^2 - 1$.
+
+[00:43:30]
+[Lecturer]: Okay? And this we can now plug in here. Okay? So I'm going to erase this. So imagine that I plug this in this $f^4$ here. Then I get that this $\tilde{g}$ guy is $\frac{\lambda}{L}$—oh, shit!
+
+[00:44:25]
+[Lecturer]: By the way, this is not correct, of course, because we're missing units of energy density, which are given by $\frac{\mu^2}{2 V_0}$. That's the basic energy scale, or $H_c$ if you like, you can write $\frac{H_c^2}{8\pi}$, same thing. So $\frac{\mu^2}{2 V_0}$. But I missed this on purpose, I was checking you, and no one noticed, so I know that you're not listening, which is not surprising given the complexity of this expression.
+
+[00:45:04]
+[Lecturer]: Basically what we find is the following thing: we find $\frac{4}{\kappa^2} \left(\frac{df}{d\eta}\right)^2 + 2 a' (a' - 1)$. Okay, and now I can already argue that the surface tension is indeed positive and negative in the two limits. Okay, so the first result we already have here. How do we see this?
+
+[00:45:39]
+[Lecturer]: So let's imagine that $\kappa$ is much, much smaller than zero—eh, smaller than zero, $\kappa$ is much, much smaller than $1$. Okay? $\kappa$ is tiny. It means that this term is negligible and the energy is dominated by this term. Now this guy is always positive. So when $\kappa$ is much smaller than zero, the surface tension is positive. And in a moment we're going to compute it exactly, I'll show you why. Okay?
+
+[00:46:16]
+[Lecturer]: In the other limit when $\kappa$ goes to $\infty$, okay, then we're dominated by this term. Now let's look at what we have here. You see that $b$ is varying between $1$ at $-\infty$ and $0$. This means that this term is indeed positive, $a'$, but $a' - 1$ is always negative. So this term becomes negative. So it tells you that in the opposite limit, so we can conclude: we can conclude that $\tilde{g} > 0$ for $\kappa \ll 1$, and $\tilde{g} < 0$ for $\kappa \gg 1$.
+
+[00:47:11]
+[Lecturer]: So just to explain—and by the way, I want you to notice that this is energy density, but if we want the energy of the interface, then we multiply this—the energy density of the interface—we multiply this by $L$. Then we get something that even in the limit where $L$ goes to $\infty$ gives us a finite result, which is the energy density.
+
+[00:47:47]
+[Lecturer]: And okay, so what is the physics? So imagine that we have a boundary, okay? Here you have a superconductor and here you have a normal state with a magnetic field. Okay?
+
+[00:48:00]
+[Lecturer]: Now imagine that you create some sort of perturbation here which enhances the surface between the two regimes. So once this is positive, if the energy is positive, then there is—
+
+[00:48:20]
+[Lecturer]: basically there is tension. It's like, uh, so you can have, you know, you can have waves that propagate along this thing, but basically there is a force that is pushing back, trying to prevent this from happening. If the energy is negative, the opposite happens. You know, the small perturbation is unstable. And then you start getting, you know, basically you're going to get fingers that are going to penetrate in, and it looks like, you know, bubbles start penetrating in, and you get mixture between the superconducting and magnetic field, and that's why they call this the mixed state.
+
+[00:49:04]
+[Student]: Something like water boiling?
+[Lecturer]: Well, the point with water boiling, the reason I don't want to agree with that is that actually a bubble of gas, gastic water inside water, has positive surface tension. And that's why the bubble has a finite size. Physically what happens when something has a negative surface tension is you get, um, you basically get mixture. You get something that would look milky. They just mix together completely.
+
+[00:49:44]
+[Lecturer]: Um, yeah, what would be a nice example of that? Yeah, actually it's just, you know, um, so, you know, that's what soap does. If you go home, to some extent, because there is some cutoff scale for this, but if you go home and you put oil and water together, you'll see they separate. That's the, that's this phase, the positive. Now add soap and mix it.
+
+[00:50:25]
+[Lecturer]: What happens is that soap is exactly what you need in order to bond, you know, um, איך זה נקרא, oil on one side and water on the other. And by that it makes this surface tension, reduces it. Okay. And then it mixes, and you'll see that what you get is milk. You get something milky. And it's milky, of course, because of the refraction index, which is varying over many length scales, micron size and so on and so forth. But yeah, it's not exactly. Bubbles are something else. Basically you're just generating these bubbles at the bottom and they have nowhere to go, they have to go upwards.
+[Student]: Right.
+
+[00:51:09]
+[Lecturer]: But yeah, the reason I'm imagining it here as bubbles is because we're going to see that actually you can't shrink these regions to zero. Because the point when the surface tension is negative, you want to create as much surface as possible. So you want to make it porous. You basically want to make the material look like a sponge or, you know, something that has as many surfaces as possible. But here there is going to be a minimal size for these bubbles. And these are vortices. We'll talk about that. But let's take a break now.
+[Student]: No time.
+[Lecturer]: And come back. Ah, question? Yes.
+
+[00:51:50]
+[Student]: You can explain why $\tilde{G}$ is smaller than zero when $\kappa$ is large?
+[Lecturer]: Because when $\kappa$, this is not $k$, it's $\kappa$.
+[Student]: $\kappa$.
+[Lecturer]: When $\kappa$ is huge, this term is negligible and we're controlled by this term.
+[Student]: But we have two terms: one positive and one negative.
+[Lecturer]: Yeah, the product of them is negative.
+[Student]: How do we know?
+[Lecturer]: What do you mean? This... because...
+[Student]: $a$ is normalized?
+[Lecturer]: No, no, no, $a$, I showed you, $a'$ is just $b$.
+[Student]: Ah. Ah, okay. Okay.
+
+[00:52:30]
+[Lecturer]: Okay? Basically here you have to remember that here I have a very sterile condition. I'm assuming, you know, only variations along $x$, you know, I'm just computing the energy of this object. I didn't say anything about it, you know, about, you know, I'm not putting in perturbations. That makes everything complicated. Just asking: what is the energy of this infinite boundary which is super straight and nice? And it's found that it's negative. So now I know that the system wants to create a lot of boundaries like this.
+[Student]: Okay. And what you did here with the drawing is like the coexistence line between the two phases, there is no deformation, right?
+[Lecturer]: In the calculation there is no deformation, no.
+
+[00:53:20]
+[Lecturer]: But we use this to, you know, one way to think about it is like: imagine that this is really a bubble and it really has curvature. And we just did a calculation, you know, very, very, in a small region close to the bubble. So the only thing that's really important for this is that the size of the bubble has to be much, much larger than $\lambda$. $\lambda$ is the typical length scale which we used in this calculation. Okay?
+
+[00:53:48]
+[Lecturer]: אוקיי, אני רוצה את הביטוי. איזה ביטוי אני רוצה? אוקיי. So let us see. So let's continue. So I want to do two things. רגע, מתי אמרנו? אמרנו מזמן.
+[Student]: היינו אמורים להתחיל כבר. לא, פשוט...
+[Lecturer]: מה קרה?
+[Student]: עינת התעקבה בחוץ. אז אפשר להתחיל, לא?
+[Lecturer]: שנחכה לה?
+[Student]: לא, תתחיל. כאילו, נקווה שמישהו יפתח את הדלת.
+[Lecturer]: כן. יש שם מספיק, כן, קרקע.
+
+[00:54:25]
+[Lecturer]: קיצור, yeah, so let's continue. So I want to do two things. I want to look first at the limit of very small $\kappa$. And the reason I want to do that is because there is a canonical solution which I want you to see, to know. And the second limit is I want to show you that actually, you see what happens is that basically, you know, if $\tilde{G}$ is negative for very large $\kappa$ and is positive for very small $\kappa$, there must be somewhere in between where it's zero, which is the boundary between the two. And I want to show you that that happens exactly at $1/\sqrt{2}$.
+
+[00:55:15]
+[Lecturer]: Okay?
+[Student]: $1$ over square root of $2$?
+[Lecturer]: Yeah, when $\kappa$ is $1/\sqrt{2}$. That's the boundary. That's where $\tilde{G}$ is equal to zero. I think I want to keep this equation here. I guess I need this equation. I'll keep this equation and I need this equation. So stop me if I... So let's start from the limit.
+
+[00:56:00]
+[Lecturer]: Okay? So in this limit we have basically only this term. Um, and, uh, okay. So in this limit what happens, let me make a drawing for you. So basically, um, yeah, looks like this. The magnetic, so let's assume this is $x = 0$, this is $x$. Okay? In this case what happens is that this is $a$, $a(x)$. It changes very, very rapidly.
+
+[00:56:47]
+[Lecturer]: But on the other hand, $f$ is going to do something much, much slower, okay? Where this is the length scale which we will see, this is basically $\xi$. Okay? This is the reason I wanted to show you this regime. Okay? So what this implies is that we can neglect variations of $a$. Okay? And we can focus—let's focus on this regime where we want to assume that $\psi$ or $f$ can still be small—um, sorry, not still be small. Maybe what I want to say is that...
+
+[00:57:40]
+[Lecturer]: there is a regime here where $a$ is essentially zero and we can solve only for $f$. And that means that we can neglect $a$ in this equation. Okay? So what we have basically, we can look at this equation here. I guess let me see if that's the equation I want. Oh...
+
+[00:58:10]
+[Student]: What?
+[Lecturer]: Ah, shit. Okay, so I erased another...
+[Student]: What? $\xi$ is not a constant? Fixed? Or $\mu$?
+[Lecturer]: $\xi$ is a constant, yes. Ah, no, this is not $\xi$, this is $f$. Oh. This is the scale.
+[Student]: Ah, okay, okay.
+[Lecturer]: This is $f$, $f(x)$. Okay? And this length scale is $\xi$. We will see. We will see. Okay, but one step at a time. So the first thing I want to use is, uh...
+
+[00:58:48]
+[Student]: What are we trying to do?
+[Lecturer]: What are we trying to do? This is an excellent question. Why is—this equation is wrong, by the way. How did this happen? No, uh, yeah, this was a square. Okay? This is this, you see, this is this thing. It can't be $f''$. The derivative of this will give you the $f''$. What was the question?
+[00:59:26]
+[Student]: Ah, what are we trying to do?
+[Lecturer]: Okay, so again, again, let me explain. So we concluded the last lecture by saying that when $\kappa$ is much smaller than $1$, we have a positive surface tension and then we have phase separation. And when $\kappa$ is much larger than zero, we have negative surface tension and we have mixed state.
+
+[00:59:50]
+[Lecturer]: Now I want to look specifically, so I want to do two things. The first thing, I want to show you that in the limit $\kappa \ll 1$, we get a canonical solution where the superconducting order parameter basically heals itself over a length scale $\xi$, which in this case is going to be very long compared to, you know, spatial variations $\lambda$.
+[Student]: What does it mean a canonical solution?
+[Lecturer]: Well, it's just some solution which is very common, important, okay? Which I want you to know. And the second thing I want to do is I want to show you that the transition between negative and positive behavior—or positive and negative behavior—happens exactly at $\kappa = 1/\sqrt{2}$.
+
+[01:00:42]
+[Lecturer]: But let's start from the first thing. So we're doing this. Now this changes—now I want to focus on this regime, okay? Where I can neglect $a$ and $a'$, because they're both zero in that regime.
+[Student]: Or can I assume that there is... but at negative $x$, $a$ is $1$.
+[Lecturer]: What? No, no, no, I'm looking exactly here, in this regime. Okay? And in that regime what I obtain, okay, I obtain that $\frac{2}{\kappa^2} (f')^2 + 2f^2 - f^4 = 1$. Okay?
+
+[01:01:31]
+[Lecturer]: So therefore I find that $f'$ is equal to... so I get basically, yeah, I get... so this... okay, let's do this a bit slower. So $\frac{2}{\kappa^2} (f')^2$... so this thing becomes $f^4 - 2f^2 + 1$.
+[01:02:02]
+[Student]: Shouldn't that $2$ be a $4$?
+[Lecturer]: Could be. Why $4$?
+[Student]: Because you said it's the same, in this equation...
+[Lecturer]: No, no, no, no, no. This is not—no. Okay, let me explain. To move from this equation to this equation, we used this equation. We isolated $f^4$ and plugged it in. And then we obtained another $\frac{2}{\kappa^2}$, which gave us this $4$.
+[Student]: Okay.
+
+[01:02:38]
+[Lecturer]: Okay? That was the reason I said it's not double prime. I don't know how that double prime came in. I'm having a difficult day. Especially with all the קדיחות שהיו פה קודם. Okay? So now we're focusing on the regime here where $a = 0$. This is not $a$, by the way, this is $a'$.
+
+[01:03:00]
+[Lecturer]: But $a'$, I assume that both $a'$ and $a$ are zero at positive $x$. I'm solving this equation, blah, blah, blah, blah, blah, I write this thing. Now this thing you can see is basically just $(f^2 - 1)^2$. Okay? Or maybe better to write $1 - f^2$ for a reason—actually it doesn't matter, of course. So this implies that $f' = \frac{\kappa}{\sqrt{2}} (1 - f^2)$. Ah, by the way, this is squared here. Squared, squared, you're not listening again.
+
+[01:03:42]
+[Lecturer]: The solution of this equation you know, right?
+[Student]: Ah, a $\sinh$?
+[Lecturer]: Close.
+[Student]: $\cosh$.
+[Lecturer]: $\tanh$.
+[Student]: $\tanh$. סתם ניחשתי.
+[Lecturer]: So this gives us $f = \tanh\left(\frac{\kappa \eta}{\sqrt{2}}\right)$.
+
+[01:04:11]
+[Lecturer]: Okay? And if we plug in—we get that $\psi$, plug in the, you know, give it the units, then we get the corresponding $\psi = \sqrt{\rho_0} \tanh\left(\dots\right)$ of—so remember that this $\eta$ is like $x/\lambda$. Okay? And $\kappa$ is $\lambda/\xi$. So we get $x/(\sqrt{2}\xi)$.
+
+[01:04:46]
+[Lecturer]: Which is what we anticipate. So basically this shows you that this is basically a $\tanh$, changing or varying over a length scale $\xi$. So $\xi$ is what we call the healing length. It's the length scale that it takes for the order parameter to heal itself, to go back to its full value. Okay? It's a very, very important length scale. Good.
+
+[01:05:26]
+[Lecturer]: And we can use this, in fact, to compute—in this limit, you know, we can neglect this, plug this in here and compute the energy. I'm not going to do it; it gives some number. It's not very important for me.
+[Student]: And only when $\psi$ heals itself we get the condensation?
+[Lecturer]: No. No, everywhere where $\psi$ is finite there is condensation. But there is a question whether it retained its full value or whether it's still healing.
+[01:06:02]
+[Student]: But $\psi$ is always finite.
+[Lecturer]: That's true. But that's, you know, a mathematician would say $\psi$ is always finite. A physicist wouldn't say that.
+[Student]: Right. Why?
+[Lecturer]: Because if, you know, if $x$ is much smaller than—if you go many, many $\xi$'s deep in here, it's essentially zero.
+
+[01:06:30]
+[Student]: So you mean non-zero?
+[Lecturer]: What? Ah, no, you know, zero is not a finite number.
+[Student]: Why?
+[Lecturer]: What do you mean why? Zero is finite? Even in English, even in simple English, zero is not finite.
+[Student]: I have here zero balloons. It's a finite amount.
+[Lecturer]: No, it's not. It's the opposite of infinity. It's not a finite number. The inverse of infinity.
+
+[01:07:10]
+[Lecturer]: Okay. And now the last thing I want to do is to look at—let's look at $\kappa = \sqrt{1/2}$—sorry. $\kappa$ is $1/\sqrt{2}$. What do I want to say? Okay. Now let's look at the limit $\kappa = 1/\sqrt{2}$. Okay? So...
+
+[01:07:50]
+[Lecturer]: in this case, I take this equation, okay? And I find that $4(f')^2 + (2 - a^2)f^2 - f^4 + (a')^2 = 1$.
+
+[01:08:22]
+[Lecturer]: So now let me move the $1$ over here, so I get $4(f')^2 - a^2 f^2$ equals, on the other side—so let me move—so I'm moving this to the other side, that to the other side, and this guy to the other side. So I get $(1 - f^2)^2 - (a')^2$.
+
+[01:09:10]
+[Lecturer]: Um, yeah. Now...
+[Student]: You missed an $f$?
+[Lecturer]: What? No.
+[Student]: Which?
+[Lecturer]: The... Ah, okay. Okay. Now let me see. Why did I want to do this?
+
+[01:09:58]
+[Student]: $a$ tag it's $da/d\eta$?
+[Lecturer]: What?
+[Student]: What is $a$ tag? $da/d\eta$?
+[Lecturer]: Yes.
+[Student]: Instead of $f'$ we can plug that solution, right?
+[Lecturer]: Instead of $f'$ we can... no, no, wait a second, wait a second. I'll tell you in a moment what I want to do.
+
+[01:10:43]
+[Lecturer]: Um, yeah, I think I have another—okay, I have another equation which I erased. So I want to remind you—let me write, so I had two additional equations, so I'm just copying. Uh, where is this?
+
+[01:11:11]
+[Lecturer]: So I had $a'' = a f^2$. And $f''$—okay, this I don't need. So, but I had this equation. So okay, maybe I'll write just to remind you. And I had $f'' = \kappa^2 \left[ \left(\frac{1}{2}a^2 - 1\right)f + f^3 \right]$.
+
+[01:11:45]
+[Lecturer]: Okay, so this I'm just reminding you. But I want to focus on this equation for a moment. Um, why? Why do I want to focus...
+[Student]: Because if you plug both solutions you get the equality.
+[Lecturer]: I get what?
+[Student]: That one—like you get the result that they are equal.
+[Lecturer]: Well, no, they're definitely equal. They're definitely equal because of this equation.
+[Student]: Right.
+[Lecturer]: There is no—but what I want to argue is that they're actually equal to zero.
+
+[01:12:18]
+[Lecturer]: Um, and let me remind myself... I thought I got it before the lecture, but now suddenly it escaped me again.
+
+[01:12:30]
+[Lecturer]: So basically one can show that these are zero, and I'll— let me— one second, one second.
+
+[Student]: If you take a derivative of both sides, you will have elements of $h''$ and $f''$ and you can play with that maybe?
+
+[Lecturer]: Yeah, let me see, let me see. Hold on.
+
+[01:13:00]
+[Lecturer]: One moment. Give me one— one more second, one more second.
+
+[01:13:50]
+[Lecturer]: One minus.
+
+[01:14:25]
+[Lecturer]: Okay, I'll have to... Wait, $f'$ is $-\frac{1}{2} a f$. Okay, never mind. I'll have to— I'll have to remind— next lecture, I'll— I'll show you. So this question mark, one can show that this is equal to zero. If this is equal to zero, we can plug this in here and find that $\tilde{G}$ is equal to zero.
+
+[01:15:00]
+[Lecturer]: But I don't want to waste time on this; it escaped me, but remind— so next lecture I promise to fill in the gap. So basically, yeah, just— I thought— I thought I had this, but I don't right now and I don't want to waste time. But the point is that when $\kappa$ is equal to $1/\sqrt{2}$, $\tilde{G}$ is equal to exactly zero, which tells us that this is the boundary. So why is this important? This is important because, you know, if you go and calculate the parameters of some Ginzburg–Landau theory for some superconductor, and you find that $\kappa$ is larger or smaller than $1/\sqrt{2}$, that's exactly the limit where you should expect to see, you know, type I or type II behavior.
+
+[01:15:50]
+[Lecturer]: Okay? Good. So now let's discuss $H_{c1}$. So— ah, sorry, let's discuss the— okay, sorry, so let me remind you. So we have the following phase diagram. So we have, if we look at the magnetization versus $H$, then we said we have $H_c$. And if you have a type I superconductor, you basically have behavior like this.
+
+[01:16:30]
+[Lecturer]: But if you have a type II, then there's actually two additional fields: $H_{c1}$ and $H_{c2}$. And you basically have— so, you know, this marks the point where they become equal. It's actually more curved, actually, like this. So, yeah, so what we want to do is now understand these fields.
+
+[01:17:00]
+[Lecturer]: Okay? And let's start from $H_{c2}$. Okay, so the idea is...
+
+[Student]: $H_{c2}$ is $H_c$ for type II?
+
+[Lecturer]: It's the— okay, so the point is, okay, the point is that if you have a type I superconductor, we said there is an abrupt first-order transition at $H_c$ between a superconductor which has zero magnetic field in it and a normal state where the magnetic field penetrates. And for a type II superconductor, there is actually a transition— there are two transitions. One where you have Meissner— so this is Meissner.
+
+[01:17:20]
+[Lecturer]: Meissner. Okay. Sorry, Meissner. And here you have mixed with vortices. Okay? And then you have normal.
+
+[Student]: Okay.
+
+[Lecturer]: So both of these are superconducting, but they are distinguished whether you have vortices or don't have vortices in the sample.
+
+[Student]: So this is second-order phase transition?
+
+[01:18:00]
+[Lecturer]: Yeah, to be honest, it looks second-order in this sense. But it's kind of difficult for me to call it second-order, for other reasons. But yes, from this perspective, from the magnetization, there is no jump in the magnetization. The change is continuous. Because you have to understand that here it's still superconducting. So there are behaviors that look second-order at this point, but it's not really a second-order transition.
+
+[01:18:50]
+[Lecturer]: Because I want to remind you that second-order transitions, we are used to them happening when you break a symmetry. Remember when we talked about that, spontaneously break symmetry? Here there is no spontaneous symmetry breaking, so it's much more delicate than that. But this is definitely first-order, that's for sure. Okay. Now...
+
+[01:19:15]
+[Lecturer]: Okay, so now I want to look at these two fields. Okay? Let's understand them. So let's start from the upper critical field. To be honest, there is actually a third magnetic field which is called $H_{c3}$. Okay? There's a third magnetic field called $H_{c3}$, which has to do with the breakdown of transport.
+
+[01:19:50]
+[Lecturer]: So it turns out that, you know, there is a— sorry, what am I talking about? There's a third magnetic field, which is called $H_{c3}$, where you have surface superconductivity. A different— so this is, $H_{c2}$ is typically defined as a thermodynamic upper critical field where the bulk of the superconductor becomes normal.
+
+[01:20:25]
+[Lecturer]: It turns out that there is another threshold even higher where you have zero resistivity, which is all carried on the surface, and that's— but typically they're the same, but they can be even separated by that. Okay, anyway, let's talk about the upper critical field $H_{c2}$. So the way we think about it is that we're going to write— you know, our Ginzburg–Landau equation is $\frac{1}{2m}(-i\nabla - e\mathbf{A})^2 \psi = \mu\psi - V_0 |\psi|^2 \psi$.
+
+[01:21:15]
+[Lecturer]: Okay? This thing is equal to $\mu\psi - V_0 |\psi|^2 \psi$. This is the Ginzburg–Landau equation where I just pushed the constant terms to the other side. Now let's assume that the transition here is indeed continuous, as a second-order transition, as we were saying, where basically $\psi$ goes to zero continuously. Then it means that close to $H_{c2}$, we can neglect this term. This is small.
+
+[01:22:00]
+[Lecturer]: Okay, it's basically zero. Okay? Now let's choose a gauge...
+
+[01:22:10]
+[Lecturer]: ...such that $\mathbf{A}$ is equal to $B_z x \hat{y}$. Okay? And $B_z$, this $B_z$, we will call it $H_{c2}$, which you will understand in a moment why.
+
+[01:23:00]
+[Lecturer]: Okay, so if I write it in this way, okay, then you see that what I have here is $-\frac{1}{2m} \partial_{xx} \psi + \frac{e^2}{2m} B_z^2 x^2 \psi = \mu \psi$. Right?
+
+[01:23:55]
+[Lecturer]: Questions?
+
+[Student]: Why is the $x$ squared?
+
+[Lecturer]: Ah, here this is $B^2$. I plug this in $\mathbf{A}$.
+
+[Student]: It's $B_z x \hat{y}$?
+
+[Lecturer]: Yeah, it's $B_z x$, because this is $\mathbf{A}$.
+
+[Student]: I thought cross.
+
+[Lecturer]: No, no, it's $\mathbf{A}$, it's $\mathbf{A}$, $\mathbf{A}$.
+
+[Student]: Okay.
+
+[Lecturer]: $\mathbf{A}$ has to vary in order for there to be a constant magnetic field.
+
+[01:24:35]
+[Student]: Is it orthogonal?
+
+[Lecturer]: Who is orthogonal?
+
+[Student]: Yes.
+
+[Lecturer]: This is in the $y$ direction, and I am— yeah, I'm basically assuming, okay, you're right. I'm basically assuming here that $\psi$ is constant in the $y$ direction and changing in the $x$ direction. So basically I'm looking for a solution— okay, let me explain to you what I'm doing. So I'm thinking about, this is like $y$, $x$, and $z$.
+
+[01:25:15]
+[Lecturer]: I am looking for a solution that is going to be like a stripe which is a superconductor nucleating. Okay? But I'm assuming that it's nucleating like a stripe. I don't have to do it like that, but it's just easiest to do it like this. I can also do something like a small dot, and then I need to choose a different gauge, which is something like a symmetric gauge.
+
+[01:26:00]
+[Lecturer]: So I can choose a symmetric gauge where $\mathbf{A}$ is something like $-\frac{B}{2} y \hat{x} + \frac{B}{2} x \hat{y}$. Okay, and if you do that, you can transform this equation to polar coordinates, and then you will have a harmonic oscillator in two dimensions, which you can solve in polar coordinates with Bessel functions and like have fun, okay? Actually, you don't need to do Bessel functions; you can just do it in Cartesian coordinates, you're going to have like a parabolic potential in both directions, and you can solve it.
+
+[01:26:45]
+[Lecturer]: But I'm not going to do that; I'm assuming that it nucleates like this. Okay, and when I write this thing— well, I've already told you, but does this look familiar to you?
+
+[01:27:00]
+[Student]: Harmonic oscillator.
+
+[Lecturer]: It's the equation of the harmonic oscillator, right? So I can rewrite this equation as $-\frac{\partial_{xx}}{2m} \psi + \frac{m\omega^2}{2} x^2 \psi = \mu \psi$, where $\omega$ in this case, right, is going to be $\frac{eB}{m}$. Right? $\frac{eB}{m}$.
+
+[01:27:55]
+[Lecturer]: Okay? Okay, now what does this equation tell us? Basically, remember that $\mu$ is equal to $\alpha(T_c - T)$. So when $T$ is smaller than $T_c$, then $\mu$ is positive and we have a condensation, right, which is $\rho_0 = \frac{\mu}{V_0}$. Okay?
+
+[01:28:45]
+[Lecturer]: When $T$ is larger than $T_c$, $\mu$ is negative and we have only a single minimum at zero and there is no condensation. Okay? So basically when $\mu = 0$, that's exactly the transition. That's where we find the first nontrivial solution of $\psi$.
+
+[01:29:15]
+[Lecturer]: But here what we see is that to get a nontrivial solution of $\psi$, we need $\mu$ to be positive. At zero there is no solution. The first solution occurs when $\mu = \frac{\omega}{2}$. This is the lowest solution, okay, when $\mu = \frac{\omega}{2}$. This is the first solution. And this gives us $H_{c2}$— because why does it give us $H_{c2}$?
+
+[01:30:00]
+[Lecturer]: Because what we get is that we have $\frac{e^2 B^2}{2m^2} = \mu$— wait a second, something here is not okay. Why squared? $\frac{eB}{m}$... $\omega$... is this true? If I put here $\frac{eB}{m}$, I get $\frac{e^2 B^2}{m^2}$... Oh, we need $x^2 \psi$, yeah, I forgot. No, it looks— everything looks okay. Let me make sure.
+
+[01:31:00]
+[Lecturer]: Ah, I see, the square, that's the problem. I don't have any square. Yes, sorry. So I get that $\frac{eB}{2m} = \mu$. Okay? So from here I get that the critical $B$, let's call it $H_{c2}$, is equal to $\frac{2m\mu}{e}$. Is that true?
+
+[01:31:40]
+[Student]: What? Is there a physical meaning to $\omega$? Is there something oscillating there?
+
+[01:31:50]
+[Lecturer]: What?
+
+[Student]: Is there a physical meaning to $\omega$? Is there something oscillating?
+
+[Lecturer]: Yes, this is the cyclotron frequency. So when you put particles in a magnetic field, they oscillate at the cyclotron frequency. This is what is oscillating.
+
+[Student]: Like Rabi oscillation?
+
+[Lecturer]: Like what?
+
+[Student]: Rabi?
+
+[Lecturer]: No, it's not Rabi oscillations. It's much simpler. If you put a quantum particle in a magnetic field— so even if it's a classical particle moving in a magnetic field, this is the cyclotron frequency.
+
+[01:32:30]
+[Lecturer]: Okay? And once you make it quantum, there is a minimal frequency, here in this case $\mu = \frac{\omega}{2}$. And this gives us this upper critical field. Now I want to talk for a moment about this upper critical field, $H_{c2}$. Okay? But something is still bothering— ah, I know, I know, okay.
+
+[01:33:05]
+[Lecturer]: Okay, so let us look at this expression for a moment. So I want to rewrite this using the fact that $\xi^2 = \frac{1}{2m\mu}$. This is this length scale $\xi$. And also I want to remind you that up to now we took $\hbar = 1$. Okay? So you agree with me that $h = 2\pi$.
+
+[01:33:35]
+[Lecturer]: Okay? So yeah, if I want to add these units, here I should have had $\hbar^2$, and then this would be $\hbar$. Okay? So let me add this. So I basically have that $H_{c2} = \frac{h/e}{2\pi \xi^2}$. This is what I have. Because $\frac{h}{2\pi} = \hbar = 1$.
+
+[01:34:25]
+[Lecturer]: Okay, so what do I have? This is a mess, I apologize. So let me write it here. So what we found is that $H_{c2} = \frac{\Phi_0}{2\pi \xi^2}$. Okay? Which goes like $\frac{1}{T_c - T}$, because we saw that $\xi^2 \propto \frac{1}{T_c - T}$.
+
+[01:35:15]
+[Student]: Wait, isn't there a problem with the units?
+
+[Lecturer]: Which units? Wait a second, wait a second with the units. Hold on. Where this $\Phi_0 = \frac{h}{e}$. So this thing is called the flux quantum. Okay? It's just a unit of flux created by these constants of nature. Okay?
+
+[01:35:50]
+[Lecturer]: And this thing is an area. It's basically, if you take the coherence length, it's twice the area of a circle of the coherence length. So if you take a radius of $\sqrt{2}\xi$, right, then you get exactly this thing. So we're dividing the flux quantum by this area.
+
+[01:36:25]
+[Student]: So that's the minimal size for the vortex?
+
+[Lecturer]: So yeah, what we'll see— okay, let me just tell you the physics. The physics is that each vortex— if I take a bunch of vortices, each vortex has a core,
+
+[01:36:40]
+[Lecturer]: ...and the size of the core is of order $\xi$. Okay? So if I have vortices, imagine that I have a vortex of size $\xi$, okay? And I have another vortex of size $\xi$, and I start packing them together. What this is telling me, it's telling me that the flux...
+
+[01:37:10]
+[Lecturer]: Ah, and each vortex like this can carry a flux $\Phi_0$, which we will see, I didn't show you yet. But basically the flux through each one of these vortices is $\Phi_0$. Then you see that when $H$ is equal to $H_{c2}$, and I want to have... you know, the... Okay, let me explain it this way. So, imagine... okay. Imagine that I bring in fluxes of size $\Phi_0$ over this area. Okay?
+
+[01:38:08]
+[Lecturer]: The total magnetic field is basically just the number of these vortices. Okay, and the area that this... Sorry, it's not the... The total flux is the sum over the flux. Okay? So imagine that my sample size is $L$ by $L$. Okay? Then the magnetic field $H$ is equal to the number of vortices times $\Phi_0$ divided by $L^2$. Okay?
+
+[01:38:48]
+[Lecturer]: Now, if $H$ becomes of order $H_{c2}$, it means that I need to have the number... say... Okay. So yeah, okay, okay, sorry. So what we can take from this thing is that the distance between vortices... yeah, what do I want to say? The distance between vortices is... yeah, how can I explain this? Hmm.
+
+[01:39:45]
+[Student]: The density...
+[Lecturer]: Yeah, this is like density. This is like density times $\Phi_0$, right? This is density times $\Phi_0$. So yeah, so this is the density of vortices, right. So the square root of density is the distance between vortices. It's basically this $N/L$... $N/L^2$.
+
+[01:40:12]
+[Lecturer]: Now, what I want to say is that $H_{c2}$ is exactly the point where the density becomes $1/\xi^2$. Okay, so it means that the distance between vortices becomes of the order of their healing length. So that's when the vortices... so imagine that when the magnetic field... okay. Let me draw it here.
+
+[01:40:41]
+[Lecturer]: So when $H$ is smaller than $H_{c2}$, then I'm going to have the vortices... basically the distance between them is going to be much larger than $\xi$. And then the density $n$ here, $n$ is equal to $N/L$... is much larger than $\xi$. But we see that at $H_{c2}$, the density becomes $1/\xi^2$, meaning that the distance between them becomes of order $\xi$.
+
+[01:41:24]
+[Lecturer]: So when $H$ is equal to $H_{c2}$, and then it means that basically they're overlapping. So it gives us the limit where the vortices start to overlap. Once they start to overlap, you can imagine that the magnetic field basically is so strong that the order parameter doesn't even have time to heal between vortex to vortex. And that kills the superconductor. So that gives you an intuition why this is the critical field.
+
+[01:41:52]
+[Lecturer]: Okay, now what I want to do—how much time do we have?—now I want to talk about $H_{c1}$. So this was $H_{c2}$. Remember this expression, okay? This is an important, very important expression. This is the upper critical field for a type II superconductor. Now let's do $H_{c1}$, which is the point where the first vortex penetrates into the sample. How much time do we have, by the way? We have until 5:30 or something?
+[Student]: 20 minutes.
+[Lecturer]: 20 minutes, okay.
+
+[01:42:27]
+[Lecturer]: Yeah, by the way, I have a meeting, and then we're supposed to go to this outing, so we have to be very strict in time. So, yeah, so what we want to do now is let's assume that this is a superconducting sample. Okay? Okay? And I want to assume that there is a single vortex penetrating into the sample. Okay, so magnetic field is penetrating like this.
+
+[01:43:19]
+[Lecturer]: So in this case, $G$, which is the Gibbs free energy, minus, let's say... minus the superconducting $F$, is just going to be $L$ times $\epsilon$, which I'll explain in a moment, minus the integral over $\mathbf{H} \cdot \mathbf{B} / (4\pi)\, d^3r$. Now, this guy is the energy gain of putting this vortex in the sample. Okay?
+
+[01:44:15]
+[Lecturer]: So remember that without the vortex, $B$ is equal to zero, and therefore this term doesn't exist and $G$ is equal to $F$. Okay? But there is also an energy gain—an energy loss, sorry—due to the fact that we killed superconductivity inside this vortex core. Okay? So from this we get... Ah, and what is $L$? This is $L$. Okay? And $\epsilon$ is the energy per unit length.
+
+[01:44:56]
+[Lecturer]: Now, what is this guy? This guy we can also compute. This is basically—I want to argue that this is $(H / 4\pi) \Phi_0 L$. Why $\Phi_0$? We will see this later, but basically the flux penetrating through this thing is $\Phi_0$. So, and the size of this thing I'm going to assume is $\xi$. So... sorry, not $\xi$, $L$, $\Phi_0$, $H$... Yeah, why don't I have units of length?
+
+[01:45:46]
+[Lecturer]: Ah, okay, yeah. So, sorry. The region... okay, it actually doesn't matter. So I have a vortex, and the total flux through it is $\Phi_0$. So instead of this I can write $B$ and then integrate over this area, but I'm just going to get $\Phi_0$. So this gives me, and $L$ is the length. Okay? So this is the... okay, so this is this term. So from here, what I find is that $H_{c1}$ is basically just given by... $L$ and $L$ cancel.
+
+[01:46:29]
+[Lecturer]: So it's $4\pi$... it's... sorry, it's $4\pi\epsilon / \Phi_0$. Okay? So $\epsilon$ is the energy per unit length of this... is the energy per unit length. $\Phi_0$ is the flux quantum. So this is the energy per unit length, so it's energy... yeah.
+
+[01:47:12]
+[Lecturer]: So, you know, $H^2$ has units of... so $H$...
+[Student]: It's energy to volume.
+[Lecturer]: Yeah, energy... no, $\epsilon$ has units of energy per length.
+[Student]: No, but $H^2$...
+[Lecturer]: Yeah, $H^2$ is energy density, so $\Phi_0$ has units of square root of energy... You can work out that this has units of magnetic field. Okay?
+
+[01:47:53]
+[Lecturer]: Okay, so now what we want to do is we want to estimate $\epsilon$. Okay? Now let us estimate $\epsilon$. Okay? So to do that, we remember that $\kappa$ is much larger than $1$. Okay? Now, why is $\kappa$ much larger than $1$? Because we're talking about a type II superconductor, right? We want to compute $H_{c1}$. $H_{c1}$ is a quantity that exists only for a type II superconductor.
+
+[01:48:39]
+[Lecturer]: So the kind of configuration we think about is something like this. We have basically, if I plot $\psi(r)$, then near the vortex it needs to go to zero, like this. And the magnetic field, right, the magnetic field is basically changing. This is... the length scale here is $\lambda$, and the length scale here is $\xi$, and $\xi$ is much, much smaller than $\lambda$. So we can basically assume that we're basically going to do this in the limit where $\xi$ goes to zero.
+
+[01:49:33]
+[Lecturer]: Then we write the equation...
+[Student]: What is the black line? The magnetic field?
+[Lecturer]: The magnetic field. Oh, sorry, yes, yes.
+[Student]: $H$?
+[Lecturer]: $B(x)$. No, no, $H$ is constant. I remind you that $H$ is always constant, always constant. So this is $B(r)$.
+
+[01:49:59]
+[Lecturer]: Okay, so Maxwell's equation, which I remind you can be derived from the free energy just by taking a functional derivative with respect to $\mathbf{A}$, gives us $(1/4\pi) \nabla \times \mathbf{B}$ is equal to the current, the supercurrent, which is this: $\nabla\theta - (e/\hbar c)\mathbf{A}$. Okay?
+
+[01:50:46]
+[Lecturer]: Now we... now, to your question, Joseph, now we've departed from the Landau gauge... from the London gauge. Okay? And the reason we depart from the London gauge is, remember that I told you guys that the London gauge is something that you can apply only if you don't have vortices. Because vortices are basically situations where the gradient of $\theta$ has circulation.
+
+[01:51:22]
+[Lecturer]: And these circulation points are things that you cannot remove with a smooth gauge. Okay, I can't make a gauge transformation that would make this disappear. You can also think about it as if it is a London gauge, but I just can't get rid of the circulation part of $\nabla\theta$.
+
+[01:51:45]
+[Student]: Why... going a little bit back, when we talked about the $\Phi$, the cores, why did we say—why did we draw it like we have a minimum—we have a maximum number of cores with minimum flux? Why don't we have cores with...
+[Lecturer]: Yeah, so that comes from flux quantization. So I'm kind of moving too fast. I probably should have... So when we talked about the superfluid, I showed you that there is this basically quantization of circulation, but maybe you're right. Maybe I should pause before I do this, maybe make a comment.
+
+[01:52:37]
+[Lecturer]: And that's: imagine that we have something like a ring, okay? Where here you have $B \neq 0$, and here you have $B = 0$, and this is a superconductor. And so we basically have flux coming through here. So then if you write $F$, okay, minus $F_0$—okay, and what I mean by $F_0$ is let's assume, and I'm looking at $F$ here in this region. Okay?
+
+[01:53:17]
+[Lecturer]: Then $F_0$ is the condensate without variation, just $\mu^2 / (2 V_0)$, okay? So if I subtract this, what I'm going to get is an integral $d^d r$ over the ring, ring area, okay? $\rho_0 / (2m)$, and then I'm going to have $(\nabla\theta - e^* \mathbf{A})^2 + B^2$... okay, so this is basically that. That's all you have. Okay? Because inside the region $B = 0$.
+
+[01:54:08]
+[Lecturer]: And yeah, and here we basically... okay, so let's call this $\Delta F$. And here we plug in $\psi = \sqrt{\rho}\, e^{i\theta}$. That's what we basically do. Okay? And we also demand that the closed integral $\oint \mathbf{A} \cdot d\mathbf{l}$, because there is flux, this is not equal to zero. This is equal to some flux $\Phi$. Okay?
+
+[01:54:57]
+[Lecturer]: Now, on the other hand, the closed integral over $\nabla\theta$ over a closed loop, right, like this, is equal to $2\pi n$. Why is it equal to $2\pi n$? Because the wave function needs to be single-valued.
+[Student]: It's a winding number.
+[Lecturer]: What?
+[Student]: Winding number.
+[01:55:27]
+[Lecturer]: It's a winding number, exactly. Okay? So then what you see... so this is basically the reason, okay? But let me show you.
+
+[01:56:00]
+[Lecturer]: Um, yeah. So, okay, what does this imply? This implies that $\Delta F$ becomes equal to $\frac{\rho_0}{2m}$, um, an integral $d^d r$ over something like, um... Yeah, we can take out $2\pi$ here, $2\pi \rho_0$, and then I have, um, $\left(n - \frac{\Phi}{\Phi_0}\right)^2$.
+
+[01:56:52]
+[Lecturer]: Now why is this $\Phi_0^2$? Because again, remember that $\Phi_0$ is $\frac{e}{2\pi}$ basically, right? Because $\hbar$ is equal to $1$, so $h$. This is $e^*$. Okay, so what this tells us is—okay, it doesn't, of course we can put any flux through this ring, but it tells us something about the supercurrent that is, uh, winding.
+
+[01:57:30]
+[Lecturer]: Um, so, yeah. How can I explain this? Let's see.
+
+[01:58:02]
+[Lecturer]: Okay, yeah. So what this implies, um...
+
+[01:58:10]
+[Student]: What does it imply?
+
+[01:58:22]
+[Lecturer]: Yeah, you're right. I should have prepared an explanation for flux quantization, which is another issue.
+
+[01:58:51]
+[Lecturer]: You know what? Actually, forget about this. No, no, no. We are going to actually show—you know what? This is not the direction. This is something, forget about this, this is not... We can actually show it from the equations. So, uh, no, this was a wrong, this was a red herring. Actually, from this equation, okay, and the single-valuedness of this, uh, of the order parameter, okay? Here, by the way, it's the same thing.
+
+[01:59:20]
+[Lecturer]: So in here we basically assumed that $\psi$ is equal to $\sqrt{\rho} e^{i\theta}$, and we neglected the variations in $\rho$. Why do we neglect the variations in $\rho$? I've just erased it—because they change, you know, over a very small area which I neglect, and the magnetic field is changing very, very slow. This is $B(r)$ and this is $\psi(r)$. So I'm basically only looking at the, um...
+
+[01:59:55]
+[Lecturer]: So, so now we'll see exactly why the flux quantization is $\Phi_0$, um, and it has nothing to do with what I just showed, that was a mistake. But the point is that here we still have this quantization condition. Okay? So up to now I didn't show you why the flux is $\Phi_0$.
+
+[02:00:18]
+[Lecturer]: But, um, now, uh, what I do is, uh—okay, so let me erase this. So from this equation, I move things to the other side, I get $\lambda^2 \nabla \times \mathbf{B}$—rotor of $\mathbf{B}$—plus $\mathbf{A}$ is equal to $\frac{\Phi_0}{2\pi} \nabla \theta$. Just by definition, because $e^*$ is $\frac{\Phi_0}{2\pi}$. Okay?
+
+[02:01:00]
+[Lecturer]: Wait a second. Yeah, I've divided by $e^2$ on both sides. Okay?
+
+[02:01:16]
+[Student]: What is $\lambda$?
+
+[02:01:18]
+[Lecturer]: $\lambda$, okay, $\lambda$ is—this we defined in the beginning—this is the penetration depth. Okay?
+
+[02:01:27]
+[Student]: Okay.
+
+[02:01:29]
+[Lecturer]: I don't remember the exact expression right now. Okay. Good. So now we can do an integral over both sides. So we get $\lambda^2$, the closed integral over some contour $\Gamma$—so I'm going around this thing with some contour $\Gamma$, okay? So I get $\nabla \times \mathbf{B} \cdot d\mathbf{l}$ plus the integral $d\mathbf{S} \cdot \mathbf{B}$, right?
+
+[02:02:10]
+[Lecturer]: So the closed integral over $\mathbf{A}$, I use Stokes' theorem. This thing is equal to $\frac{\Phi_0}{2\pi}$ times $d\mathbf{l}$ over the same $\Gamma$, $\nabla \theta$. Okay? Now this guy here, you agree with me that this guy is some $2\pi n$, right?
+
+[02:02:45]
+[Student]: Correct.
+
+[02:02:47]
+[Lecturer]: Okay? Now let's take $n = 1$, which is the smallest one. So then I get here $\Phi_0$. Let me get over there. Let me erase this for a moment. Now, okay, now—so now what I get is, now I put all of them under a $d\mathbf{S}$ integral, and I write $\lambda^2 \nabla \times (\nabla \times \mathbf{B}) + \mathbf{B} - \Phi_0 \delta(\mathbf{r}) \hat{z}$, in the $z$-direction.
+
+[02:03:35]
+[Lecturer]: Okay? This is just, and this is a, you know, delta function in two dimensions. Okay?
+
+[02:03:48]
+[Student]: It's not the ring, it's $\mathbf{r}$ vector?
+
+[02:03:54]
+[Lecturer]: It's $r$, it's the distance from the core. So I assume that this is cylindrical, and this is the distance from the cylindrical coordinate. But now the point is that, um, this equation, you see, it doesn't depend on the contour I chose. So I can take it as small as I want. So, you know, if this is a density, this is like some energy density, then it must hold locally. I can always take it to be so small that nothing is varying essentially—except it has to be larger than $\xi$, but $\xi$ is zero for my, as far as I'm concerned.
+
+[02:04:46]
+[Lecturer]: And then I get this is equal to that. Okay? And this guy is equal to $-\lambda^2 \nabla^2 \mathbf{B}$. So I get the equation $-\lambda^2 \nabla^2 \mathbf{B} + \mathbf{B} = \Phi_0 \delta(\mathbf{r}) \hat{z}$. So you can think about this as a differential equation, and this is a source.
+
+[02:05:22]
+[Lecturer]: So you see that the minimal amount of flux that you can penetrate in—there is a minimal amount of source flux—and this is $\Phi_0$, and this comes from the quantization of circulation. Okay, this is the origin why it's $\Phi_0$.
+
+[02:05:42]
+[Student]: But it could have been $2\Phi_0$, $3\Phi_0$?
+
+[02:05:44]
+[Lecturer]: Yes, it could have been more. But what we want to see now is: the more flux you put in, remember the larger the energy gain from the magnetic field term is, and then the larger the energy also of the vortex is going to be. So we want the minimal possible flux you can put in, not larger. Okay?
+
+[02:06:10]
+[Lecturer]: Okay, and then basically—okay, so I don't have time, but next time we will start from this equation, and we will see that, you know, in the limit where $r \gg \lambda$, and $r \ll \lambda$, you can look at different equations. So in the limit $r \gg \lambda$, you can forget about this delta function, because you're far away at zero. And then you're just going to get $B$ goes like some $B_0 e^{-r/\lambda}$. Okay?
+
+[02:07:01]
+[Lecturer]: And in the other limit, in this limit you get an equation which looks like $\frac{\lambda^2}{\Phi_0} \nabla^2 B = \delta(\mathbf{r})$. This is basically a Laplacian in two dimensions. Now, you know that in three dimensions, the Green's function of the Laplacian is $\frac{1}{r}$. But in two dimensions, the Green's function of the Laplacian is...
+
+[02:07:33]
+[Student]: The log.
+
+[02:07:34]
+[Lecturer]: The log. Okay, so $B(r) = \frac{\Phi_0}{2\pi \lambda^2} \log\left(\frac{\lambda}{r}\right)$. Okay? So that's the solution.
+
+[02:07:50]
+[Lecturer]: So let me quickly... And actually you can solve this equation in the general case. So let me make a box here. In the general case, we have $B(r) = \frac{\Phi_0}{2\pi \lambda^2} K_0\left(\frac{r}{\lambda}\right)$, where this guy is the Bessel function. Bessel function of the second kind. Okay? So, and that—it means that close it's a log, and far away it decays exponentially.
+
+[02:08:50]
+[Lecturer]: But in the bottom line—okay, and I don't have much time, so let me just sketch it out—in the bottom line we can now use this to compute the energy density of this thing, okay? And let me just explain, so because the first term is... Okay, so basically it turns out that the main contribution comes from the vicinity close to the vortex core.
+
+[02:09:33]
+[Lecturer]: And then so we basically plug this in. Um, so, yeah, let me erase this. We don't need this anymore. So basically what we write is that $F$ is equal to the integral over $\frac{\rho_0}{2m} \left(\nabla \theta - e^* \mathbf{A}\right)^2 + \frac{B^2}{8\pi}$.
+
+[02:10:12]
+[Lecturer]: Okay? And it turns out that this term contributes much more than this term, and $F$ comes out to be $L \cdot \frac{\Phi_0^2}{2\pi \lambda^2} \log\left(\frac{\lambda}{\xi}\right)$.
+
+[02:10:35]
+[Lecturer]: Okay? And why? Because we integrate—$\xi$ is like our lower cutoff that cuts off the log, and $\lambda$ is the limit where we move to this solution. So we basically integrate from $\xi$ to $\lambda$. And that gives us the following solution: that $H_{c1}$ is $\frac{\Phi_0}{4\pi \lambda^2} \log\left(\frac{\lambda}{\xi}\right)$.
+
+[02:11:10]
+[Lecturer]: $H_c$ is equal to $\frac{1}{\sqrt{2}} \frac{\Phi_0}{2\pi \lambda \xi}$. I didn't show you this, but if you plug in $\Phi_0$, $\lambda$, and $\xi$, then you get exactly the $H_c$ that we had. So I remind you that this guy is just the square root of $8\pi \frac{\mu^2}{V_0}$. Okay? That's this $H_c$, the same thing.
+
+[02:11:48]
+[Lecturer]: And $H_{c2}$, I remind you, is $\frac{\Phi_0}{2\pi \xi^2}$. So this is the take-home message of today's class: that indeed you see that in the limit where $\kappa$—I remind you that $\kappa$ here is larger than $\frac{1}{\sqrt{2}}$—and in this limit $H_{c1} < H_c < H_{c2}$. So it indeed gives us this picture that we had here.
+
+[02:12:20]
+[Lecturer]: Okay, and the larger $\kappa$ is going to be, the larger these guys are going to move away from $H_c$. Okay? Yeah, and sorry for making it such a mess, um, but this is a price we have to pay for the absence of time. Okay. That's it.
+
+[02:13:16]
+[Student]: מה?
+
+[02:13:20]
+[Student]: אותו דבר כמו שאמרנו בשבוע שעבר, שהלפלסיאן אמור להיות כאן...

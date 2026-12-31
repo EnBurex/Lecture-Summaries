@@ -1,0 +1,178 @@
+[00:41:30]
+[Lecturer]: We will use it later, but from now on we'll start to talk about statistical mechanics. So from thermodynamics, the things that you have to remember and understand: first of all, the axiomatic way how we describe thermodynamics—that there are thermodynamical potentials, they are sitting at minimum, and in order to describe everything that happens to the system, the moment you have any one of those thermodynamical potentials—okay, you have free energy, or you have your energy, or you have a grand canonical potential—the moment that you have those, by using the derivatives with specific conjugated variables, you can obtain whatever you like.
+
+[00:42:10]
+[Lecturer]: You want to compute the pressure, you take the energy and you take the derivative with respect to the volume. So any observables that you have, you can obtain by taking specific derivatives of your thermodynamical potential. This is what you have to remember from the thermodynamical part. Another thing is there are interesting parts in nature where the materials that you look on, the behavior is not simply, "Okay, so I have a little bit of gas, I pressure it a little bit, and it stays still as a gas." Okay? So what we see is that there are discontinuous transitions—different phases that we see in the nature around us. How we can describe this behavior, which is non-continuous, it says something that in the system itself something abrupt happened, something interesting—how we describe it by using not a general perspective of thermodynamics, but looking on the microscopical world?
+
+[00:43:06]
+[Lecturer]: Okay? So the description of whatever we have around us, starting from the microscopics, is the part where statistical mechanics shines. So this is what we are going to describe now. We will forget a little bit about thermodynamics, although it's always there, and we'll start the part of statistical mechanics. Okay, great. The part on statistical mechanics is usually to say something about what happens on the microscopical level. And on the microscopical level, we know that there are basic laws of physics that have to be applicable everywhere. So either we look on the Newton equations and we say that we are living in the classical realm, or we have the Schrödinger equation, right? $i\hbar$ [coughs] sorry, $\frac{\partial \psi}{\partial t} = \hat{H} \psi$.
+
+[00:44:28]
+[Lecturer]: No matter what your laws are—the Schrödinger equation or the Newton equation—you have a description of what happens to the particles at the very microscopical level. So what happens to each and single atom, each and single molecule, each and single entity that you use in order to describe your system. The problem with those guys is that it's unsolvable. Right? So the moment that we have number of particles on the order of $10^{23}$, you basically cannot do anything. You cannot solve the Schrödinger equation, you cannot solve the much more easier Newton equation—just forget about it. But qualitatively, those equations can be used in order to say what happens on the basic level of the system. Specifically, the quantum representation.
+
+[00:45:25]
+[Lecturer]: And the quantum representation states that you have states. Okay? You can have single states of your system, okay? For example, you can have several parameters, $n_1$ and $n_2$, and those can be your quantum numbers, for example, and the system is somehow described by the values of those numbers $n_1$ and $n_2$, and if you like you can have three quantum numbers or four quantum numbers, and the more particles that you have, the more quantum numbers you have. And the dynamics described by the Schrödinger equation is usually describing that the system is going from one state to another, to third, and you have some sort of trajectory. Okay? The system is going from one state to the other as a function of time.
+
+[00:46:28]
+[Lecturer]: Now, in classical physics, there is no such idea, okay, of specific states, but you can still use the phase space, right? So for example, if you have $x$ and you have $p$—which now is not pressure, it is going to be, let's write down $\dot{x}$, fine—and in your phase space, you know that you can also define specific states. So for example, if you will look on the behavior of your canonical harmonic oscillator, so the energy $U$ potential is $\frac{1}{2} k x^2$, and the total energy is going to be $\frac{1}{2} m \dot{x}^2 + \frac{1}{2} k x^2$, you can define phase lines where the system sits.
+
+[00:47:31]
+[Lecturer]: Okay? So for example, if you solve this and you plot $\dot{x}$ as a function of $x$, you will obtain, depending on what is the ratio between $m$ and $k$, you'll obtain closed loops. Okay? What it means is the particle, or for example, is simply oscillating. Right? Now, the system usually doesn't leave your loop at all, according to the Liouville theorem, and it sits over there, okay, and it's just rotating. So this is very, very, very simple. Okay? But even here, you can say, "Well, actually, also here I can define states, right?" You look on your phase space and you cover it up with some small squares, okay? And then you say, "Well, also over here my system is performing a dynamics that takes me from one state to another, to third, to fourth, etc." So as a function of time, my system is going from one state to another, to third, to fourth, etc.
+
+[00:48:40]
+[Lecturer]: Okay. Now, in classical physics, there is nothing wrong about that, right, because the dynamics is deterministic—deterministic, deterministic. In quantum systems, you can say, "Well, Stas, it's not exactly that; you have a wave equation, so what is actually happening over here? You plot us here a deterministic trajectory. We know that quantum physics doesn't behave like that." No, what actually happens is I measure. Okay? I go and I measure each amount of time, each $\Delta t$, I measure the properties of my system. And since I measure, okay, the wave function has to collapse to one specific state. Okay, so this trajectory is the measurement trajectory. Each $\Delta t$ I measure whatever happens inside my system, and I measure the system over here, then I measure the system over there, then I measure the system over here, etc., etc., etc. So the trajectory, the trajectory is the measurement trajectory.
+
+[00:49:44]
+[Lecturer]: The same will happen in this system, right? So I don't really have to measure because it's deterministic, but let's assume that somehow, from time to time, I stochastically kick the system—I have thermal fluctuations. Now, this will take the system from one prescribed deterministic trajectory to some other trajectory, or to a fourth trajectory. So also for this system I have to measure. Why? Because I have noise that is coming from this $10^{23}$ number of particles that are somehow affecting each other. So it doesn't matter if I have a classical representation or I have a quantum representation: if the system is big enough, my system will go from one state to another, and those states are either pure states in quantum mechanics or man-defined states in classical mechanics—it doesn't really matter.
+
+[00:50:42]
+[Lecturer]: So if I'll go and measure as a function of $t$, for example the energy of the system, I will know that it'll plot the following trajectory: I measured my system at point $t_1$, and I plotted—so this is the energy—so this was $E_1$. Then my system, I measured the energy of the system at time $t_2$, and my system jumped to the value $E_2$. Then I measured this at $t_3$, and my system jumped back to the value $E_1$ again. Then I measured the energy of the system at $t_4$, and the energy of the system went to $E_0$. Okay? And etc., etc., etc.
+
+[00:51:44]
+[Lecturer]: So this is my trajectory of the energy as a function of time. I can basically say that it's doing something like this. Right? How exactly it's behaving—well, it depends on a lot of stuff, specifically this wave function. It can be due to wave function, due to thermal noise, and some not exactly harmonic oscillators that I have inside my system. Great. Now, if I'm an experimentalist, okay, and I'm looking on this, and I want to say something about the behavior of the system: so it looks like I'm performing an experiment, right? I'm performing an experiment and the experiment tells me, "Oh, you have this $E_1$." I'm performing my experiment again and the outcome is $E_2$. I'm performing my experiment again and the outcome is $E_1$ again, $E_4$ is $E_3$. So the experiment behaves exactly as a stochastic random variable.
+
+[00:52:49]
+[Lecturer]: So instead of saying, "Oh, I have many outcomes and the energies are going to be this or that and it can jump," it doesn't matter. Eventually the experimentalist wants to tell something: "I need one single number. Tell me one single number that describes the system right now." Okay? And the number is going to be $\langle E \rangle$ average—but the average over time. What exactly I'm going to do? I'm going to say it is $\frac{1}{N}$—$N$ is the number of measurements—sum over $i$ goes from $1$ to $N$, and here I'll have $E_i$. So what is $E_i$? Measured energy, or energy obtained at measurement number $i$.
+
+[00:54:14]
+[Lecturer]: Great. So the experimentalist had three attempts; this is what he's going to provide to me: four, seven. The larger the $N$ is, the better the result is. Okay? But, well, it's a little bit frustrating for a theorist at least. Why is it frustrating? Because it's not that I only want to get some information from the experimentalist; I also want to make predictions, I want to make theories, I want to say something about the system. This part only tells me, "All right, so you're going to get one number; measure it, you'll get the average value of $E$." Okay? But I want to calculate the value $E$. I want to use something from the theoretical background in order to tell the experimentalist what is the average value of $E$ going to be. Okay?
+
+[00:55:12]
+[Lecturer]: So in order to do this, I will do the following. I will say: let's assume that I somehow managed to solve the system, okay? I somehow managed to solve the system, and well, I know what are the different $E_0, E_1, E_2$—what exactly all those $E$s are. So I will describe this in the following fashion. I will say, well, I have $\frac{1}{N}$—this $\frac{1}{N}$ still sits. But instead of this big sum over here, I will say I will go $k$ goes from $0$ to infinity. Let's assume that I have an infinity number of energetic values that the system can have, okay? And instead of summing one by one what exactly I measured, I will say: let's go and say how many times $E_0$ appeared. $E_0$ appeared $n_0$ times. How many times $E_1$ appeared? $E_1$ appeared $n_1$ times. How many times $E_3$ appeared? $E_3$ appeared $n_3$ times.
+
+[00:56:30]
+[Lecturer]: So all of this is a summation of $k$ from $0$, $n_k$ over $E_k$. Notice $E_i$ over here is what I measured; $E_k$ over there is what can be possibly measured. All right? I plug this $\frac{1}{N}$ inside, so I have a summation $k$ goes from $0$ to infinity, $\frac{n_k}{N}$. Here I have $E_k$. What happens if over here I take the number of measurements—which is the total measurement time—to infinity? What is $\frac{n_k}{N}$?
+
+[00:57:25]
+[Student]: $P(k)$.
+
+[00:57:26]
+[Lecturer]: $P(k)$. Right? So the suggestion: I'm going over all the possible states of the system from $0$ to infinity, here I have $E_k$, and $\frac{n_k}{N}$ goes to $P_k$, where $P_k$ is probability to be in state $k$. So here I have $P_k$. What is this? This is an ensemble average. So whoever took the class of probability for physicists knows that the expectation value of the energy. So what I'm saying over here is that when I start from a measurement—experimental measurement—I do all those steps, and I'm saying, "Well, I can actually compute this if I know all the $E_k$s and all the $P_k$s." Sounds reasonable, right?
+
+[00:58:46]
+[Student]: Wait.
+
+[00:58:47]
+[Lecturer]: Yes.
+
+[00:58:48]
+[Student]: If I have a process in physics, like something with $10^{23}$ particles, in order to describe the energy I need to describe what actually happens...
+
+[00:59:06]
+[Lecturer]: Hypothetically, can I do it?
+
+[00:59:07]
+[Student]: What?
+
+[00:59:08]
+[Lecturer]: Hypothetically, can I do it?
+
+[00:59:10]
+[Student]: Yes.
+
+[00:59:11]
+[Lecturer]: Great. Great, that's enough. I'm saying if there is a possible way that I'm capable of computing what are the different $E_k$s and $P_k$s—don't worry, we won't do it, and I will describe in a second why—but if I'm capable of doing this, this guy has to be equal to that guy. This I measure, this I compute. If I can compute it, then instead of getting the information from my fellow experimentalist, I can compute it and I'm going to tell him, "Oh, your measurement is going to be such and such." But are there any flaws in this argument that I stated over here? Yes.
+
+[00:59:53]
+[Student]: Maybe the number of states is so large and the contribution from some states is...
+
+[00:59:59]
+[Lecturer]: It doesn't matter, it'll be described by the $P_k$.
+
+[01:00:01]
+[Student]: Yeah, but he measures a finite amount of times.
+
+[01:00:05]
+[Lecturer]: Okay.
+
+[01:00:06]
+[Student]: So he also needs...
+
+[01:00:07]
+[Lecturer]: So you're very, very, very, very close. You're very, very close. Okay? So this doesn't actually work always. Really to your question. So the identity, when it actually works—so $\langle E \rangle_{\text{time}} = \langle E \rangle_{\text{ensemble}}$—it's called ergodic hypothesis. We assume—so all of this, all of this hinges on this argument, right? That
+
+[01:00:50]
+[Lecturer]: $n_k / N$ goes, when $N \to \infty$, to $p_k$. This is ergodic hypothesis. There are systems around us, like this stuff, okay, where it doesn't work. It simply doesn't work at a finite amount of time. At a finite—you are absolutely right. So sometimes your measurement time is not enough. And sometimes there are systems that doesn't matter how long you measure, it's always not enough. We are going to use this ergodic hypothesis because it actually makes the connection between what you can predict and what you can measure, okay?
+
+[01:01:35]
+[Lecturer]: And we are going to use this, but pay attention: it doesn't always hold. And the more interesting materials around us are the materials where the ergodic hypothesis breaks. And maybe we'll see later, exactly at phase transitions—exactly these wonderful transitions where you have jumps and discontinuities and etc., etc.—exactly those situations this ergodic hypothesis fails completely, okay?
+
+[01:02:05]
+[Lecturer]: So, but for us, we're going to use this guy, okay? Now back to your question: how exactly I'm going to compute all the $E_k$'s and $p_k$'s? It's impossible, you have $10^{23}$ number of particles inside. And the answer is: I am not going to compute anything. Statistical mechanics is built on very simple assumptions. I'm going to assume something about $E_k$'s and something about $p_k$'s. And the wonderful thing is there are not a lot of assumptions that you need in order to describe very large classes of systems, okay?
+
+[01:02:45]
+[Lecturer]: So some miracle occurs, okay, that all the different particles come down to a very small number of classes where these assumptions about $E_k$'s and assumptions about $p_k$'s hold, okay? So statistical mechanics doesn't start from "Oh, I have a very huge number of particles and I solve it exactly." No, it starts bottom-up, okay? You start, you say, "Oh, I have this very simple system with a small number of particles. I will start to build up on this system—a system I know something about the energies and I know something about the probabilities. I can solve it, I can understand something around me. I will complicate it a little bit, and then again solve it, and I will understand something what happens around me."
+
+[01:03:25]
+[Lecturer]: So the idea of physics is: no, we are not going to solve very complicated large problems that involve a large number of particles. It's impossible. We're going to neglect a lot of stuff, okay? Take simple assumptions about this and that, obtain a general rule, and see that it's actually applicable to a very wide number of systems. Why? Because these probability rules, the statistical rules, they win almost everything, right?
+
+[01:04:00]
+[Lecturer]: You know about the Gaussian Central Limit Theorem. You add a lot of stuff, okay, and it always gets you one answer: Gaussian. You add a lot of stochastic random variables, you always get a Gaussian distribution at the center, approximately. You have many, many, many different particles—you have many electrons, you have many phonons, you have many atoms—eventually, somehow, due to statistical reasoning, a simple answer will occur. And those specific interactions, well, they modify somehow only the parameters, but the general behavior will be the same. This is the statistical reasoning. We won't solve a huge number of particles; it's simply impossible.
+
+[01:04:40]
+[Lecturer]: Okay, so what we do now: we use this assumption and we start to use very simple assumptions about $E_k$ and $p_k$ and try to solve specific examples, specific models. Thermodynamics is built: you have energy, it grows with entropy—what is entropy? I don't know—you take this derivative, you take that derivative, you have stability, blah, blah, blah, something very amorphous, but something comes out, all right? Statistical mechanics is the other way around: give me a model, a specific model—what this particle does, what that particle does, how they interact—solve something, okay? So it's a very, very orthogonal approach. But eventually, somehow, they have to meet, because in order to describe a macroscopical system, I need thermodynamics, right?
+
+[01:05:30]
+[Lecturer]: All right, so we're starting with the first type of models, the simplest one, and actually used in order to build more complicated models. It's like in probability: if you remember, in probability you start always from the simplest possible stochastic random variable—uniform, right? And then you use this uniform random variable in order to describe something much more complicated. Crazy random variables surround us, right? The same thing applies over here, okay?
+
+[01:06:05]
+[Lecturer]: You say, well, $p_k$ is uniform. So this is the first assumption. Again, the only thing—I am going to make assumptions about this and that, okay? The second assumption: $E_k$ is uniform. Simple, very, very simple. So all my systems, somehow, all the energies are exactly the same, okay? And—
+[Student]: This means you assume there are no interactions?
+[Lecturer]: Well, I assume that the system is going to stay in very specific—so if the probabilities are exactly the same, so why am I going to go from one energy to another?
+[Student]: Yeah, but why is the probability uniform?
+[Lecturer]: My assumption! Remember?
+[Student]: But why?
+[Lecturer]: I don't know how to solve it. You say, "Well, it's too trivial." Well, it's actually not, okay? It's a little bit complicated, we'll see. But it's a building block in order to build something much more complicated. So this is called microcanonical ensemble. Microcanonical ensemble.
+
+[01:07:35]
+[Lecturer]: We will need to have a specific system where we have energies, and the energies of the different states are almost exactly the same. We will use that $p_k$ is uniform, somehow. And we will obtain different things; you'll see when we treat a specific model. But this is still not enough. Why is it not enough? The problem is: how we use these microscopical assumptions about $p_k$ and $E_k$, how we make a connection to the macroscopical behavior?
+
+[01:08:25]
+[Lecturer]: More specifically, well, I can solve different probabilities maybe and can do something, you'll see in specific examples. But my question is: eventually, okay, I need to make a way to obtain one of the thermodynamical potentials. Because the only thing that I know how to make a calculation what is pressure is to take a derivative of this thermodynamical potential. The only thing that I know how to calculate the chemical potential is to make a derivative out of the free energy with respect to the number of particles, etc., etc., etc. So this is not enough. We need a connection. So what is the connection that we're going to have?
+
+[01:09:20]
+[Lecturer]: The only thing that we clearly do not understand from thermodynamics—or the thing that is most vaguely defined so far—is the entropy. Okay. Now, how, what is entropy? Entropy is some function that grows with energy and it's a concave function, right? So this is what we know about it. This is what we used so far. This is the beauty of thermodynamics: you don't really say anything and then you get a lot of stuff. In statistical mechanics, you have to define your guys with respect to microscopical components of your model, okay?
+
+[01:10:05]
+[Lecturer]: So we need a specific—and this is the way, this is the law—we need a specific definition, at least for this assumption, of the entropy, okay? It should somehow depend on whatever we have inside in our system. Okay, so and the idea is as follows: we will later use a much more precise definition of what entropy is, but for now, let's state the following.
+
+[01:10:40]
+[Lecturer]: So what do we know? The entropy is maximal. In equilibrium, we set up energy, okay, we set up energy as the entropy is maximal. What do I mean by that? For example, okay, so for example, if I have a system—can be a gas—and I have green particles inside my system, right? And the entropy is at maximum. What does it mean? It means that if I'll add a constraint, for example some boundary at this position over here, okay, and I keep the energy exactly the same—I add this boundary—when I remove this boundary, okay, I remove this boundary, the entropy will grow, because without the—the system at equilibrium without the boundary, the entropy has to grow. So addition of specific internal constraints always lowers the entropy, okay? Great.
+
+[01:11:50]
+[Lecturer]: This goes for entropy. I can also have the same box with the same particles, and I say, well, let's add a constraint. Something—let's connect this entropy to a microscopical description. And the connection is: we know that when we add constraints, entropy goes down, so we need something that describes microscopical situations where when we add constraints, this something also has to go down. What is this something? The number of states, right?
+
+[01:12:35]
+[Lecturer]: So the number of states accessible to the system—the moment that I add this internal constraint, this green guy cannot go inside. This means that the total number of states accessible to this system has gone down, okay? So $\Omega$—$\Omega$, number of states, okay? And I have to make this connection between entropy and the number of states, maybe some prefactor over here. Will it work? What do you think?
+
+[01:13:20]
+[Lecturer]: So entropy has to do something—there are specific properties of the entropy, right? So one basic property of the entropy is this: $S$ is extensive. Is the number of states extensive? Think about a very simple system. Your system, back to probability 101: you have a dice. How many states does this dice have? I roll it, and I get each time a specific different number. How many states?
+[Student]: Six.
+[Lecturer]: Six. I have two dices, so my system has grown by a factor of two, okay? How many states do I have now?
+[Student]: Thirty-six.
+[Lecturer]: Thirty-six. So the number of states is not an extensive quantity—not extensive.
+
+[01:14:40]
+[Lecturer]: So it's nice that $\Omega$ is also maximal with respect to constraints, that is great, but it's not extensive, okay? It's like it's exponential. So how do I turn an exponential quantity into an extensive quantity?
+[Student]: $\ln$.
+[Lecturer]: $\ln$, right. So I will add a logarithm over here, okay? Um, this has units—number of states doesn't have units, logarithm of number of states doesn't have units—so I have to add units over here, and it's just $k_B$ (Boltzmann), okay?
+
+[01:15:30]
+[Lecturer]: So this, for now, is going to be the definition of the entropy for our microcanonical ensemble: $S = k_B \ln \Omega$. So for our microcanonical ensemble—the energy is the same, the probability is the same—the entropy is just the logarithm of the number of states in the system multiplied by $k_B$ (Boltzmann), okay?
+
+[01:16:00]
+[Lecturer]: So what am I going to do now? Not today, I just describe how I'm going to solve anything in the microcanonical ensemble. Microcanonical ensemble:
+1. Define a model.
+2. Set the energy to $E$, okay, because you have to operate with a constant energy. You have a model, you set your energy to $E$.
+3. Compute the number of states, $\Omega$. Great. You will see in a specific example how it's done; it's pretty easy, as long as the system is simple.
+4. $S = k_B \ln \Omega$, okay.
+
+[01:17:35]
+[Lecturer]: How do I obtain a thermodynamical equation out of this? Remember, I set up the energy to be something constant. So the number of states is going to depend on this energy, right? Now I have $S$, which is $k_B \ln \Omega$, and $\Omega$ depends on energy. Okay. And the last part—because we're talking about thermodynamics, and in thermodynamics there is always temperature, something—so the last part is: $1/T = \partial S / \partial E$. The moment you compute this, you have a connection between energy and temperature—energy as a function of temperature—and then you're done.
+
+[01:18:40]
+[Lecturer]: I don't have time today to solve a specific example, and I don't want to rush it, but those are the steps that I am going to follow for any example in the microcanonical ensemble. It's always like that: I'm using this assumption that everything is homogeneous. The moment that everything is homogeneous, the only thing that I have to count is the number of states for a given specific energy, because all the states are equivalent for this energy. The moment I've done it, I do this prescription over here, and that's it. So what exactly it gives us and is it actually interesting, we'll see next week. Thank you.
+[Student]: Thank you.
+
+[01:19:25]
+[End of lecture; background classroom chatter and students packing up through 01:20:18.]

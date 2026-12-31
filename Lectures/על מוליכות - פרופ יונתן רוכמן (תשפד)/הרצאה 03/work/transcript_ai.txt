@@ -1,0 +1,851 @@
+[00:00:00]
+[Lecturer]: So, uh, last time—can you see this?—so we were talking about the weakly interacting Bose gas. Okay, so the Hamiltonian was:
+$$H = \sum_k \left(\frac{k^2}{2m} - \mu\right) a_k^\dagger a_k + \frac{1}{2\Omega} \sum_q \rho_q V_q \rho_{-q}$$
+where $\rho_q$ was $\frac{1}{\Omega} \sum_k a_{k+q}^\dagger a_k$. This is the density operator in second quantization.
+
+[00:01:16]
+[Lecturer]: Then what we did is we used mean-field theory to seek—we know that without this interaction, just the free gas undergoes Bose-Einstein condensation. Now we want to understand that with the interaction, in the interacting model. We know that for the Bose-Einstein condensation, $a$ assumes an expectation value, $a_0$. $a_0$ means the occupation—so the dispersion of these particles, this is the dispersion $\epsilon(k)$ versus $k$, and we're talking about massive occupation of the zero-energy state.
+
+[00:02:11]
+[Lecturer]: So we assume that $a_0 = a_0^\dagger = \sqrt{N_0}$. This is basically what we assume. $N_0$ is the number of particles in this zero state. And then we used this to decouple the Hamiltonian, right? The Hamiltonian in quadratic form—we neglected fluctuations around this solution up to quadratic order. So we get:
+$$\sum_k \left(\frac{k^2}{2m} - \mu_k\right) a_k^\dagger a_k + \sum_{k \neq 0} \frac{\rho_0 V_k}{2} \left(a_k^\dagger a_{-k}^\dagger + a_{-k} a_k\right) - \frac{\rho_0 \Omega V_0}{2}$$
+and this $\mu_k$ guy was defined to be:
+$$\mu_k = \mu - \rho_0 V_0 - \frac{\rho_0}{2}\left(V_k + V_{-k}\right)$$
+
+[00:03:47]
+[Lecturer]: Okay? Then we used the Bogoliubov transformation to diagonalize the Hamiltonian. We use a Bogoliubov transformation. Okay, so we define a new operator $\alpha_k$ which is:
+$$\alpha_k = u_k a_k + v_k a_{-k}^\dagger$$
+and we saw that in order for $[\alpha_k, \alpha_k^\dagger] = 1$, okay, from this we concluded that $u_k^2 - v_k^2 = 1$, which implies that these are most conveniently represented as sine and cosine hyperbolic functions.
+
+[00:05:11]
+[Lecturer]: And under this assumption we obtain that—well, we can choose $u_k$ and $v_k$, which I'll write in a moment, such that the mean-field Hamiltonian will become:
+$$H_{\mathrm{MF}} = \sum_{k \neq 0} E_k \alpha_k^\dagger \alpha_k + E_{\mathrm{GS}}$$
+a ground state energy. So this is now a quadratic Hamiltonian, it's only up to mean-field. What these guys represent is what we call quasiparticles, okay? So the idea is that we start with an interacting Hamiltonian, okay, and presumably—and one needs to check, and there are ways to check that—if these excitations exist, they represent quasiparticle excitations. These are called Bogoliubov quasiparticles.
+
+[00:06:09]
+[Lecturer]: And the idea is that in the ground state you occupy none of these guys. By the way, this $k$ is of course $k \neq 0$. It only represents the $k \neq 0$. And you can excite these Bogoliubov excitations; each one of them comes with an excitation energy $E_k$, which I'll write in a moment. But in the absence of them, we have a ground state energy. And then we saw that:
+$$u_k = \sqrt{\frac{k^2/(2m) - \mu_k}{2E_k} + \frac{1}{2}}$$
+and
+$$v_k = \sqrt{\frac{k^2/(2m) - \mu_k}{2E_k} - \frac{1}{2}}$$
+$E_k$, the excitation spectrum, was:
+$$E_k = \sqrt{\left(\frac{k^2}{2m} - \mu_k\right)^2 - \rho_0^2 V_k^2}$$
+and the ground state energy is:
+$$E_{\mathrm{GS}} = \Omega\left(\frac{1}{2}\rho_0^2 V_0 - \mu \rho_0\right) - \sum_{k \neq 0} \frac{1}{2}\left(\frac{k^2}{2m} - \mu_k - E_k\right)$$
+
+[00:07:53]
+[Lecturer]: Okay? And then—okay, then what I claimed is, in order to complete the mean-field analysis, we want to know what is this $N_0$, or if you like—ah, by the way, I forgot to mention that $\rho_0 = N_0 / \Omega$. $\Omega$ is the volume, so $\rho_0$ is the density of the condensate. Okay, so this is the occupation number of the condensate divided by the volume; it gives you the density.
+
+[00:08:27]
+[Lecturer]: And then the last statement was that we have two parameters that we need to solve for self-consistently. One of them is the chemical potential $\mu$, and the other one is the order parameter $\rho_0$. So what we want to do is we want to take the full $H$ minus—or, okay, yeah, maybe we can do this in two ways. I'll just quickly describe. So one of them would be to assume that we can compute something like $\langle a_k a_{-k} \rangle$—oh wait, no, no, no. Okay, so probably what we need to do, the best way is to compute $H$ within the mean-field minus $TS$, which is another story, and take a derivative with respect to $\rho_0$ equal to zero, okay?
+
+[00:09:43]
+[Lecturer]: And the second one would be that:
+$$N_0 + \sum_{k \neq 0} \langle a_k^\dagger a_k \rangle = \rho$$
+This whole thing is the total density. So this equation fixes $\mu$; this equation will fix $\rho_0$ for finite $T$. And this is a whole business to itself because, you know, we need to compute the entropy, this is like free energy—this is a whole story which we're not going to get into.
+
+[00:10:24]
+[Lecturer]: But at least at zero temperature we can say something quickly, because at zero temperature this term doesn't contribute, and the expectation value is just the ground state expectation value. And then what we saw—so this is basically more or less where I stopped last time. Okay, at $T = 0$, the first equation becomes $\frac{\partial E_{\mathrm{GS}}}{\partial \rho_0} = 0$.
+
+[00:11:14]
+[Lecturer]: And if we assume a contact interaction—meaning that $V(k) = V_0$, we will denote it by $V_0$; basically it means that in real space we have a delta function interaction, in momentum space we have a constant interaction—then in this case we get that:
+$$E_{\mathrm{GS}} \approx \frac{1}{2}\rho_0^2 V_0 - \mu \rho_0$$
+Ah, this is a mistake I forgot to correct. And therefore $\frac{\partial E_{\mathrm{GS}}}{\partial \rho_0}$ gives us $\rho_0 V_0 - \mu = 0$. Therefore what we find is that:
+$$\rho_0 = \frac{\mu}{V_0}$$
+That's one solution.
+
+[00:12:31]
+[Lecturer]: And then we can also plug this into $E_k$. And what we found in $E_k$ is that this gives:
+$$E_k = \sqrt{\left(\frac{k^2}{2m} + \rho_0 V_0\right)^2 - \rho_0^2 V_0^2}$$
+I'll probably give away an exercise where you can do this yourselves and see that it works, just so, you know, in case you don't believe me:
+$$E_k = \sqrt{\frac{k^2}{2m}\left(\frac{k^2}{2m} + 2\rho_0 V_0\right)}$$
+Okay? This is basically what we obtain. So what does this imply?
+
+[00:13:26]
+[Lecturer]: This implies that these Bogoliubov excitations—it looks like some special case where, you know, it's weakly interacting, and it's a contact interaction, blah, blah, blah. In that case, we obtain that this $E_k$, the excitation spectrum of these Bogoliubov excitations, is basically linear, and then it transforms to quadratic. Okay?
+
+[00:14:07]
+[Lecturer]: And we can also plot, you know, the chemical potential as a function of some parameter like maybe temperature, whatever parameter it would be. And basically what we expect is something like that. And then we see that if we plot the order parameter—ah, let me bring another color, maybe let's try to see if black works—say you take $\sqrt{N_0}$, it's basically zero up to this point, and then it does something like that. Okay, that's what we see.
+
+[00:15:07]
+[Lecturer]: So this is one comment. Another comment is that this is weakly interacting. And then if it's strongly interacting, it's also going to be linear, but it can have something we call a roton minimum. Okay. So all this is what we saw last time, okay? So this is very insightful; it allows us to obtain many results accurately. It's also quite—you might be, I'll let you solve it at home and you'll see that it's quite annoying. It's an annoying calculation because you have to do it very carefully; there's a lot of operator formalism, there's a lot of math.
+
+[00:16:00]
+[Lecturer]: So now I want to look at this from the point of view of field theory. First of all, you're going to see that in the field theory description, everything is much easier. That's one thing. But another thing which is much more important is that it might have looked just like magic that at this solution the dispersion happens to be linear. But actually there's a very deep reason the dispersion is linear. And that's what we're going to talk about today.
+
+[00:16:35]
+[Lecturer]: So I'm going to write: Path integral approach to the Bose gas. Any questions before we start?
+
+[00:17:04]
+[Lecturer]: So what we're going to do now is we're just going to take the Hamiltonian I wrote in the beginning of this lecture, and imagine that when we derived this path integral formalism, that was our Hamiltonian. So what is the action we're going to obtain? What is the action going to look like? Someone wants to read it out to me?
+
+[00:17:28]
+[Lecturer]: So let me write the Hamiltonian. The Hamiltonian is here: $H(a^\dagger, a)$, the operator. I'll write it again:
+$$H = \sum_k \left(\frac{k^2}{2m} - \mu\right) a_k^\dagger a_k + \frac{1}{\Omega} \sum_{k, k', q} \cdots$$
+Or maybe actually, no, no, no, let me write it in a way that will be easier for us:
+$$\int d^3r\, V_0 \left(a^\dagger(r) a(r)\right)^2$$
+Actually let me do this also here; it will be easier for us. Is there a question? Question?
+
+[00:18:34]
+[Student]: No, no.
+
+[00:18:40]
+[Lecturer]: So this is the Hamiltonian, okay? So now tell me, what is going to be the action?
+
+[00:18:48]
+[Student]: The integral over time.
+
+[00:18:51]
+[Lecturer]: So we have an integral over time—$\tau$, $\tau$, it's imaginary time, okay, between $0$ and $\beta$. And then what do we have next? The integral over space, $d^d r$, whatever. Why?
+
+[00:19:11]
+[Student]: So this is the Hamiltonian density.
+
+[00:19:15]
+[Lecturer]: Yeah, this—no, this is the full Hamiltonian.
+
+[00:19:20]
+[Student]: Ah, okay.
+
+[00:19:22]
+[Lecturer]: Okay. And then what am I going to have? You don't know?
+
+[00:19:26]
+[Student]: $i\omega$.
+
+[00:19:28]
+[Lecturer]: $i\omega$? No, we're writing it in real space and real imaginary time, if there is such a thing.
+
+[00:19:34]
+[Student]: $\bar{\psi}$.
+
+[00:19:36]
+[Lecturer]: So we're going to have $\bar{\psi}$, okay good.
+
+[00:19:41]
+[Student]: Bracket.
+
+[00:19:42]
+[Lecturer]: Yes.
+
+[00:19:44]
+[Student]: Minus $\tau$—derivative with respect to $\tau$.
+
+[00:19:48]
+[Lecturer]: Okay, $\partial_\tau$.
+
+[00:19:50]
+[Student]: Then minus—
+
+[00:19:52]
+[Lecturer]: Mhm.
+
+[00:19:53]
+[Student]: —the $\psi$.
+
+[00:19:55]
+[Lecturer]: The what?
+
+[00:19:57]
+[Student]: Um, well, the...
+
+[00:20:01]
+[Lecturer]: Here.
+
+[00:20:02]
+[Student]: Yeah.
+
+[00:20:03]
+[Lecturer]: Okay, and then what? Then I have the interaction. And then the interaction is going to look like $V_0 / 2$. Actually there should be a factor of $1/2$ here. Never mind, that's just due to the self-interaction. So we subtract the self-interaction, and then we have $|\psi|^4$. Okay, so this is the action that we want to study.
+
+[00:20:34]
+[Lecturer]: Okay, so this is the action of the weakly interacting Bose gas with contact interaction, equivalent to the mean-field that we just did. Okay?
+
+[00:20:51]
+[Lecturer]: So you can notice that we can basically treat—so these two are derivatives, okay? We can look at the other terms, the terms that are proportional to $|\psi|$, like a potential energy. So let me do that. So let me define $U(|\psi|^2)$—okay, this is the potential energy—as:
+$$U(|\psi|^2) = -\mu |\psi|^2 + \frac{V_0}{2} |\psi|^4$$
+Okay? And if I draw this potential, then I find that—you know, look at this plot here. So what separates this low-temperature regime from this high-temperature regime? That this should be...
+
+[00:22:01]
+[Student]: The sign.
+
+[00:22:02]
+[Lecturer]: What happens here as opposed to here? What is the difference?
+
+[00:22:07]
+[Student]: There are excitations of the—
+
+[00:22:08]
+[Lecturer]: What?
+
+[00:22:09]
+[Student]: There are excitations of the Bogoliubov particles.
+
+[00:22:13]
+[Lecturer]: Okay. Why? What happened?
+
+[00:22:17]
+[Student]: It's a phase transition.
+
+[00:22:19]
+[Lecturer]: Yes.
+
+[00:22:20]
+[Student]: Because the interaction becomes relevant.
+
+[00:22:23]
+[Lecturer]: Well, it's not that, but you know, in much simpler words:
+
+[00:22:27]
+[Student]: Superconductor.
+
+[00:22:28]
+[Lecturer]: It's not superconductor, it's a super—
+
+[00:22:30]
+[Student]: —fluid.
+
+[00:22:31]
+[Lecturer]: Superfluid. This is superfluid, this is normal. Okay? So this is the transition from the normal to the superfluid. So I see that when I'm in the superfluid phase, $\mu$ is positive; when I'm in the normal phase, $\mu$ is negative. Okay? So let's see the equivalence in the field-theoretic description.
+
+[00:23:02]
+[Lecturer]: So what we see is if I plot this $U(|\psi|^2)$ as a function of $\mathrm{Im}(\psi)$ and $\mathrm{Re}(\psi)$, okay? Then in the case where $\mu < 0$, okay, so this is the normal phase—okay, in the normal phase, this looks like—we basically have like a קערה, like a bowl, okay? And the minimum of the קערה is at zero.
+
+[00:23:51]
+[Lecturer]: On the other hand, okay, when $\mu > 0$, this is the superfluid phase, this potential looks different. It basically looks like this...
+
+[00:24:10]
+[Lecturer]: ...is greater than zero, this is the superfluid phase, this potential looks different. It basically looks like this. Okay, so I don't know if the drawing is clear, but it basically has like a minimum that sits on a ring, and the radius of this ring is what?
+
+[00:24:53]
+[Student]: Where the—
+[Lecturer]: It's what? Can you read it from here?
+[Student]: Ah, so...
+
+[00:25:13]
+[Lecturer]: How do I—
+[Student]: Square root of maybe $\mu$ over $V_0$?
+[Lecturer]: Yes. So this is exactly $\sqrt{\mu / V_0}$, and if you'll open your notebook, what we wrote for the mean-field solution was exactly this. It was $\mu$, right? $\mu$ was equal to $V_0 \rho_0$, that was the solution. Okay? And therefore the order parameter $\sqrt{\rho_0}$ is exactly $\sqrt{\mu / V_0}$. Okay?
+
+[00:25:58]
+[Lecturer]: So first of all we get the same thing. Okay, I can summarize it here: that $|\psi|^2$, which is like our $\rho_0$, is basically $0$ if $\mu < 0$, and it's $\mu / V_0$ when $\mu > 0$. Okay? So we get the same thing.
+
+[00:26:30]
+[Lecturer]: So okay, so up to now we're happy, this looks very familiar, but now we're going to see that we can gain much more insight about this from this perspective. So, and in particular, what we want to do is we want to think about the superfluid transition as a symmetry-breaking transition. Okay, so the superfluid transition as symmetry breaking.
+
+[00:27:26]
+[Lecturer]: So if we look at this action, okay, you'll find that it has all sorts of symmetries. Okay? So for example, it's translationally invariant. Okay, so if we make a translation, it remains invariant. There is nothing here that depends on position. It's rotationally invariant. Same idea. Okay? But it also has one additional symmetry, and that's the symmetry that's important to us. Okay, so the action—maybe we can denote it, let's denote it by star ($*$).
+
+[00:28:15]
+[Lecturer]: Star ($*$) has multiple symmetries which I mentioned. So let's focus—let us focus on a particular one which is broken in the superfluid phase. Okay? And this symmetry, this symmetry is—someone wants to guess?
+
+[00:29:21]
+[Lecturer]: What symmetry is broken in the superfluid phase? What symmetry that exists in the original Hamiltonian is destroyed in the superfluid phase?
+
+[00:29:40]
+[Student]: Particle-hole symmetry?
+[Lecturer]: Particle-hole symmetry. Yeah, I don't know. So particle-hole—if you say particle-hole, what that means in field-theoretic description is basically exchanging $\psi$ and $\bar{\psi}$, which... so okay. Before—first of all, no, I don't think it's particle-hole symmetry, but maybe it will help you to think about what this symmetry breaking, like what the ground state of the system actually looks like.
+
+[00:30:27]
+[Lecturer]: So here you see the minimum was at zero. But here, what is the minimum? The minimum is actually a circle of points. Okay, so the order parameter needs to choose. We need to—it's like, think about a magnet, for example. Okay, let's take the Ising model. In the Ising model you have two configurations for the spins: they're either up or down. Now, once they become ferromagnetic, they're not in a superposition of up and down, right? Although quantum mechanically they can be, and we can discuss later why they wouldn't be, or what that means to be in a superposition.
+
+[00:31:16]
+[Lecturer]: The same thing happens here in the superfluid. It doesn't obtain a superposition—and we'll discuss that later—instead, it fixes, it chooses a direction. This is a very deep concept, it's non-trivial, but it's similar to the Ising transition. In the Ising transition, it's either all the spins are up or all the spins are down, and there is a degeneracy between these points. So it could have equally chosen, say, to be up or down, but it has to choose one of them.
+
+[00:31:54]
+[Lecturer]: So in this case it has to choose a point, right? We have to choose—you see there's a circle here, there's a minimum, and I have to choose a point. Like the order parameter would be, you know, something like a rod. So it's defined by an angle, which is the phase, and the magnitude, which is basically fixed by $\mu$ and $V_0$. Okay, that's clear? So now that I told you this, can you guess what the symmetry that is broken here? Do you have a good guess?
+
+[00:32:36]
+[Student]: Rotation?
+[Lecturer]: Rotation? Rotation, you mean spatial rotation? So this space is not real space. This is the space of order parameters.
+[Student]: Phase symmetry?
+[Lecturer]: Phase. What is—so, yeah, phase is correct. We just have a fancier name for that.
+[Student]: Is it gauge invariance?
+[Lecturer]: Global—not just gauge invariance, it's global gauge invariance. Okay? Global gauge invariance.
+
+[00:33:16]
+[Lecturer]: Okay? So what do we mean by global? Global means that it's constant. So it's something like this: say you have $\psi$, and under the transformation you go to some $\psi'$, which is $e^{i\theta} \psi$, okay, and $\theta$ is a constant. Okay? It's the same everywhere. Okay? Now why is this Hamiltonian invariant under this? It's invariant because everywhere where you have $\psi$, it's also multiplied by $\bar{\psi}$. Okay? And these derivatives, because this is a constant, it doesn't matter for them.
+
+[00:34:04]
+[Lecturer]: Now do you remember why every $\psi$ comes with a $\bar{\psi}$? Where did that come from?
+[Student]: From the conservation of particles.
+[Lecturer]: Yes, exactly. Exactly. Because as long as we have the same number of $\psi$'s and $\bar{\psi}$'s in each term in the Hamiltonian, it means that each term in the Hamiltonian destroys and creates the same number of particles, meaning that the total number of particles is not changed by the action of the Hamiltonian. So that means that the Hamiltonian—or in other words, the Hamiltonian commutes with the total particle number.
+
+[00:34:43]
+[Lecturer]: So this tells you that this global gauge invariance—and we'll see that more in a moment—is related to number conservation. Okay? So the fact that there is a conservation law means that there is some symmetry in the Hamiltonian; this is basically Noether's theorem. And in this case, the one that is associated with number conservation is global gauge invariance, and this is the symmetry that's broken in the superfluid phase.
+
+[00:35:23]
+[Student]: You wanted to ask a question—why we can assume that in the normal phase there is...
+[Lecturer]: Number conservation? First of all, you don't have to assume that. For example, if you look—you know that on the web, like on Twitter or I don't know wherever, it's very fashionable to flash the Lagrangian of the Standard Model. "Wow, look at this, it's such a long equation, blah blah blah. I'm smart."
+
+[00:35:59]
+[Lecturer]: If you look at that, you'll notice that the bosonic fields in the theory, they appear to first order. Like $A$ appears linearly, that's how it couples to matter. So indeed, the number of photons is not a conserved quantity. Okay, so the ground state of the Standard Model—or at finite temperature, whatever you want—it's not a wave function that, you know, all the different superpositions of states have the same number of particles. It's going to be a superposition of, you know, states with three photons, states with four photons, you see, because there are transitions, because the reason is that an electron can emit a photon or absorb a photon, and therefore photon number, under the general terms in the Hamiltonian, can change.
+
+[00:37:04]
+[Lecturer]: And this tells you another deep thing indeed, which you might... yeah, that in order to have this kind of superfluid transition, you need number conservation. You need models that have number conservation. So indeed, if you take, you know, if you somehow have interacting photons—okay, you can make photons in a trap—or interacting phonons, and you cool them down, they're not going to become superfluid. They're just going to disappear. Okay.
+
+[00:37:50]
+[Lecturer]: Wait, just to conclude the thing. But if you take bosons that are conserved, like helium-4, for example, that's matter—it doesn't disappear or form out of nothing. And therefore it has the symmetry and it can break it and it can have this phase.
+
+[00:38:13]
+[Student]: So it's like it comes together: as long as the boson number is conserved, we can make it a superfluid?
+[Lecturer]: Well, as long as the boson number is conserved, you cool it down, potentially it will become a superfluid. So this is—if you like, this is even the model that, you know, this is the reason why we looked at this model. And by the way, there are models of particles where the number is not conserved.
+
+[00:38:48]
+[Lecturer]: For example, downstairs—or even on this floor—Lev Khaykovich has a lab. In the lab he is using laser fields to cool down atoms. If you walk, by the way, in the corridor, on the left and the right, Ofek made sure that the whole corridor is filled with Nobel Prize posters, if you noticed. On the left there is a Nobel Prize for the first BEC, which was obtained in Boulder, Colorado. It looks like a three-dimensional plot where you have this spike. You know, that's the momentum—they have a way of imaging the momentum distribution of the Bose gas.
+
+[00:39:35]
+[Lecturer]: But it turns out that there the number is not exactly conserved, because there are processes where two atoms collide and create a molecule. And when they do that, you know, their kinetic energy—so the molecule is lower in energy, and in order to conserve energy it needs to have some kinetic energy. So—and also the whole trap is not built for these molecules, it's built for the atoms. So effectively what you have is that you have processes where two atoms collide and disappear.
+
+[00:40:15]
+[Lecturer]: So there you have, for example, a question—so for example my advisor when I was doing my PhD was investigating this question: do you still have a superfluid transition if you add these processes? And it basically becomes a non-equilibrium problem where you can have particles disappear as you're going along. So that's a whole question to itself. But specifically here we want to think about some sort of matter field, and it's also a path for superconductivity, because superconductivity, I remind you, is a phenomenon where these bosons are pairs of electrons, and electrons are definitely conserved; they don't disappear. This is another maybe...
+
+[00:41:06]
+[Lecturer]: Okay? So now we're going to make a few comments. Maybe we can—do you want to go on a break now, or shall we continue a little bit more? No comments? Maybe we'll go for another 15 minutes and then we'll have a break. What?
+[Student]: Yes.
+[Lecturer]: Okay.
+
+[00:41:40]
+[Lecturer]: So a few comments. So the first comment... yeah, so just to make this a little bit more clear, what this implies is that the order parameter, right—we said that this is the order parameter, the expectation value of $\psi$ takes a finite value. So if I draw, you know, if I'm looking at this in this space of $\operatorname{Im}(\psi)$ and $\operatorname{Re}(\psi)$, okay, I'm looking at this and here I have this ring, which is all the degenerate minima of this potential. So this radius is $\sqrt{\mu / V_0}$, okay, and this angle is $\theta$, okay?
+
+[00:42:37]
+[Lecturer]: Then the $\psi$, okay, $\psi$ is exactly this complex number here, okay? And this guy is not equal to $\psi'$. This is basically the statement that it's exactly like saying that, you know, if you have an Ising order parameter, you know, you have up, it's not equal to down. One is plus and one is minus. But here the difference is that it's not just two degenerate minima; it's actually a continuous symmetry, and therefore there is an infinite number of degenerate ground states. Each one of them is a different angle.
+
+[00:43:20]
+[Student]: Jonathan, is it $\bar{\psi}$ or $\psi'$?
+[Lecturer]: No, this is $\psi'$, so $\psi'$ is transformed.
+[Student]: Ah, okay.
+[Lecturer]: You see, it's a gauge—this is the global gauge transformation. So what I'm saying is that when you look at the order parameter—again, let's take the Ising model as an intuition. If you take the Ising model, you have a symmetry of flipping all the spins, the Hamiltonian remains the same. That's the symmetry that's broken: either up or down.
+
+[00:43:54]
+[Lecturer]: So if you take the order parameter up and you apply this symmetry on the order parameter, the order parameter acts non-trivially: it flips. Same thing here: the order parameter, if you act on it with this symmetry, it changes. This is the idea. This is, by the way, when we choose an order parameter, this is actually the essential ingredient: that the symmetry that it broke acts non-trivially on it, by definition.
+
+[00:44:22]
+[Lecturer]: Okay, so because this is a continuous symmetry, then we know that Noether's theorem tells us that for each continuous symmetry there is a conserved current. Okay? So here we have a continuous symmetry. What is the conserved current?
+
+[00:45:24]
+[Lecturer]: So to that end, let's think of the transformation again. So the transformation, as we wrote it there, is something like this, which if we think of this $\theta$ as like a small transformation—so $\theta \ll 2\pi$, right, this is how we construct the Noether current—is $\psi'$ is something like $(1 + i\theta)\psi$. And therefore $\bar{\psi}'$—
+[Student]: $\bar{\psi}'$?
+[Lecturer]: Yeah, maybe let's denote this by prime: $\bar{\psi}'$ is $(1 - i\theta)\bar{\psi}$. Okay?
+
+[00:46:29]
+[Lecturer]: And then I am writing the current. So this is the four-current, okay? So the zero component is:
+$$J^0 = \frac{\delta S}{\delta (\partial_\tau \bar{\psi})} \frac{\partial \bar{\psi}}{\partial \theta} + \frac{\delta S}{\delta (\partial_\tau \psi)} \frac{\partial \psi}{\partial \theta} = i \bar{\psi} \psi.$$
+Right? Yes, okay.
+
+[00:47:19]
+[Lecturer]: And the spatial current is:
+$$\vec{J} = \frac{\delta S}{\delta (\nabla \bar{\psi})} \frac{\partial \bar{\psi}}{\partial \theta} + \frac{\delta S}{\delta (\nabla \psi)} \frac{\partial \psi}{\partial \theta} = -\frac{i}{2m} \left( \bar{\psi} \nabla \psi - \psi \nabla \bar{\psi} \right).$$
+Okay?
+
+[00:48:02]
+[Lecturer]: So do these two look familiar to you? What is this?
+[Student]: Density. The density current.
+[Lecturer]: And what is this?
+[Student]: The current... probability current.
+
+[Lecturer]: Yeah, it's probability, probability or density, it's... So, from here we see that the conserved quantity, right? The conserved quantity is $\partial_\mu J^\mu$, okay? Then we get basically something like $i \partial_\tau (\bar{\psi} \psi)$, right, minus the gradient of $\frac{1}{2m}$ of this $(\bar{\psi} \nabla \psi - \psi \nabla \bar{\psi})$. Okay? This thing is equal to zero is basically just the continuity equation. So, and that's not surprising. It's telling us that this indeed, that this continuous symmetry is related to number conservation. Because we have number conservation, then the conserved current is the continuity equation, because if you remember the derivation of the continuity equation, continuity equation appears anytime we have a conserved quantity, a conserved density that doesn't disappear.
+
+[00:49:47]
+[Lecturer]: Okay, so that we've said enough about. The second comment—what?
+
+[00:49:53]
+[Student]: Where you calculated $J_0$ and $\vec{J}$, shouldn't that be $\psi'$ a bunch of times there?
+
+[00:50:05]
+[Lecturer]: $\bar{\psi}$ a bunch of times?
+[Student]: Prime.
+[Lecturer]: Ah, um... Yeah, I guess you could call this $\bar{\psi}$. Also, there's probably a factor of two that I'm missing there, but never mind.
+
+[00:50:40]
+[Lecturer]: Okay, the second—the second comment is that the superfluid—the superfluid transition demonstrates a deep concept, which is a continuous transition leading to a non-analyticity related to symmetry—related to a change of symmetry, to a change of symmetry. Okay?
+
+[00:52:10]
+[Lecturer]: So here I want to kind of quickly go through two possible transitions we can imagine. One phase transition where symmetry changes. Okay, so I'm looking at phase transitions. Okay, and then I have "without a change in symmetry", okay, and the second one is "with a change in symmetry".
+
+[00:53:00]
+[Lecturer]: So without a change in symmetry, what we typically have is we have a situation like this. We have some free energy or action or whatever, and we have two minima, okay? $A$ and $B$. And then, as a function of some parameter, we go to a second state which looks like this. Okay?
+
+[00:53:38]
+[Lecturer]: So this is the space of configurations. This is like the relevant potential, this is the space of configurations, and these are two phases: phase $A$ and phase $B$. And if phase $A$ and $B$ are not different in their symmetry, then you generally have a first-order transition. Okay, this is exactly what you know in which transition?
+
+[00:54:07]
+[Student]: In what?
+[Student]: Ferromagnetic?
+[Lecturer]: No, ferromagnetic transition breaks a symmetry.
+[Student]: Ah, no, ferromagnetic—
+[Lecturer]: The most well-known phase transition... What?
+[Student]: Van der Waals.
+[Lecturer]: Van der Waals, yeah, but Van der Waals describes the water-to-vapor transition, right? Okay, so liquid-vapor transition is like this. And indeed it's typically first-order. Okay?
+
+[00:54:40]
+[Lecturer]: And the reason is because—how can I explain this? There is nothing... Okay, one way of thinking about it is that you can add a linear term to your free energy which couples to the order parameter. So imagine that I have, you know, I have some tuning parameter—so let's call this some field $\phi$, I don't even know what it is. Okay? Because there is no symmetry between $A$ and $B$, I can add a term that looks like, say, $-\alpha \phi$. Okay? And then as I tune this $\alpha$, I can just push this—you know, the $B$ minimum with respect to the $A$ minimum. I just push them. It's allowed. So generally what you have is—because this is allowed, it will generally appear, okay? And because it generally appears, you typically have these minima crossing and you have these first-order transitions.
+
+[00:55:50]
+[Lecturer]: On the other hand, here, what we have is—the simplest, let's put it this way, the simplest case with symmetry is something like this, like we saw. Okay? So this is like $A_1$, and this is like $A_2$, and they're symmetric. Okay, this is what we had, and this is basically zero. Now it doesn't have to be like this. Okay, so what I have here is something like $\Delta F = -\alpha \phi^2$, which is like our $\mu$ term.
+
+[00:56:38]
+[Lecturer]: Now, why can it only come at level of $\phi^2$? Because if there is a symmetry, okay, then $\phi$ can't appear linearly. Right? $\phi$ is like our order parameter, if you like. So $\phi \to -\phi$ breaks the symmetry, so we can't break the symmetry explicitly, so this is the only thing that can appear. And therefore, you generally have this kind of transition.
+
+[00:57:05]
+[Lecturer]: Now, it doesn't mean that it has to happen. You can have a first-order transition due to many different effects. So for example, sometimes you can have that the fourth-order term becomes negative. So you can have situations—maybe I'll plot it here—you can have situations where the minimum around zero is actually positive, okay? But then you can have like the fourth term, and then these guys can cross zero and give you a transition from zero to some finite value, so you're going to have a first-order transition. That's allowed, okay? And it's symmetric and everything's fine, but you see that this is just more complicated. This requires like extremely large fourth-order term and, you know, typically simpler things happen in nature. And therefore we see that symmetry-breaking transitions are often second-order transitions, and non-symmetry-breaking transitions are typically first-order transitions, just because that's the simplest thing that we can write. Okay?
+
+[00:58:24]
+[Lecturer]: Okay, maybe now it's a good time to go on a break, and then we'll summarize—I'll summarize to you everything that we're going to see and what this implies for what's going to come. Okay? Okay.
+
+[00:58:56]
+[Lecturer]: We will establish... אז מה שאני—what I want to say now is that in what will follow, we will reach the following—or we will establish the following concepts. Okay? Now why am I stating them? I just want it to be, you know, clearly explained.
+
+[00:59:26]
+[Lecturer]: So the first thing is that the excitations above the symmetry-breaking ground state are gapless and linearly dispersing if the symmetry is continuous. Okay? This is known as Nambu-Goldstone theorem. Theorem. Okay?
+
+[01:01:01]
+[Lecturer]: So this is the first thing. Okay? So the fact that we broke a continuous symmetry spontaneously means that there is going to be a linearly dispersing mode. We already saw this linearly dispersing mode—these are the Bogoliubov excitations. But now we're going to establish the fact that there is a deep reason which is related to the symmetry breaking. Okay?
+
+[01:01:26]
+[Lecturer]: And if you want an intuitive explanation, then let's again look at our ground state. Okay? So imagine that, you know, we chose a certain $\theta$. So this is like the ground state. But I can imagine exciting it by changing $\theta$ from position to position. Okay? So imagine that I create a wave configuration. Okay, we'll later—we'll derive this explicitly, but let's say this is like position. Okay? And now I slightly change it as a function of position. So you see, it is slowly changing its orientation, okay? And this is like, you know, like a wave, okay? So you can imagine that in the limit where you take $q$ to zero, right? Here $q$ is, you know—maybe, you know what, let me make this a little bit clearer.
+
+[01:02:58]
+[Lecturer]: So imagine that now I start bringing it back, and here it goes all the way back. So this is basically like a wave. Okay, what I drew here is kind of like a wave. So if I plot $\theta$ as a function of $x$, then it basically starts from some value, okay? Yeah, there is some value $\theta_0$ here, and then it kind of grows, okay, and here it kind of goes back. Okay? So this distance is like $\pi / q$, right? This is like the wavelength of this modulation. So in the limit where you take $q$ to infinity—sorry, in the limit where you take the modulation wavelength to infinity, or $q$ goes to zero, this basically becomes like a rigid rotation. And the whole point is that we have a circle of degenerate states, so that costs no energy. So this gives you the intuition why we should have—once we have a continuous symmetry, we always have a mode that, you know, disperses from zero. Okay? So this is called Nambu-Goldstone theorem. It's a very deep and important concept. Okay?
+
+[01:05:11]
+[Lecturer]: The second thing we're going to establish is that such a spontaneous symmetry breaking in a quantum system is only possible in the thermodynamic limit. Okay? And we will establish this through something called Anderson's tower of states.
+
+[01:06:26]
+[Lecturer]: Okay, so what we're going to see is that if you have a finite system, okay, then the ground state—you see, imagine that I give you a double-well potential, okay? And I initiate a particle at this minimum. What do you expect it to do with time if I evolve it quantum mechanically? What do you expect will happen?
+
+[01:07:00]
+[Student]: From the...
+[Lecturer]: Yeah, I started as a delta function in this potential well. Well-defined location. What's going to happen as a function of time?
+[Student]: It will disperse.
+[Lecturer]: It will spread.
+[Student]: It will stay—most of its value, it will have a peak there, but it will also have a smaller peak here.
+[Lecturer]: And that's it?
+[Student]: It will oscillate.
+[Lecturer]: It will stay—it will oscillate. It will actually oscillate back and forth. Okay, it will tunnel. Initially, you're right, after a short time—so here there is some matrix element $\Gamma$ which describes the tunneling, and if you look at times that are much shorter than $1/\Gamma$, then you're right, you're going to have most of the weight here.
+
+[01:07:49]
+[Lecturer]: But if you wait $\Gamma$ time, it will actually be the exact opposite picture. It will have most of its value here, and it will go back and forth. And the ground state of this system, as you know, is actually an even—the eigenmodes of this potential are even and odd superpositions of the two sides.
+
+[01:08:23]
+[Lecturer]: So in the same concept is related to this number two: that, you know, what do I even mean spontaneous symmetry breaking? We're talking about a quantum system. Quantum system is going to be—the ground state is going to be some superposition in the same way that actually tends to restore the symmetry. So you see that quantum mechanics naturally restores the symmetry. So you can ask, how can a quantum state even break a symmetry spontaneously? This happens in the thermodynamic limit, and this is what we're going to discuss there. Okay? So that's the second thing we're going to establish. Each one of these is very deep concepts, and we can learn a lot from them. Very important. Okay?
+
+[01:09:15]
+[Lecturer]: And the third one is that condensation of a boson—bosonic field—implies what we call off-diagonal long-range order. Okay, which is off-diagonal long-range order, ODLRO. Okay?
+
+[01:10:04]
+[Lecturer]: So what that means is that the correlation function $\langle \hat{a}^\dagger(\mathbf{r}) \hat{a}(\mathbf{r}') \rangle$, okay, in the limit where you take the distance between $|\mathbf{r} - \mathbf{r}'|$ to infinity, actually goes to the condensate density. Okay, and it means that there is some phase—it's actually, it means that there is phase coherence which is long-ranged. Okay? So in the language of what we just discussed, it means that the angle $\theta$ at some position and the angle $\theta$ at a very different position is going to be—it's going to fluctuate, but it's going to fluctuate around the same value. And this is very important. This implies—so ODLRO implies what we call phase coherence. Okay?
+
+[01:11:28]
+[Lecturer]: Ah, by the way, I should mention that this—the fact that we have a linearly dispersing mode also implies rigidity. And from here we can understand that this is phase rigidity. This phase rigidity is exactly what is going to allow the superfluid to carry a current—to carry a current...
+
+[01:12:04]
+[Lecturer]: Yeah, maybe I'll add a fourth point. Originally I was supposed to write it in point two, but maybe I'll write it here: the linearly dispersing mode in this case implies phase rigidity. Okay? It means that the phase at different positions kind of—it's kind of like elastic. You can imagine that if you try to twist the phase somewhere, it wants to...
+
+[01:12:30]
+[Lecturer]: Okay? It means that the phase at different positions kind of—it's kind of like elastic. You can imagine that if you try to twist the phase somewhere, it wants to go back. Okay, it sticks together. This is by the way the difference between a Bose-Einstein condensate and a superfluid. A Bose-Einstein condensate doesn't have any interactions. All these particles don't know about each other; they just all collapse into the ground state. And what that means is that maybe they sound, or, you know, you associate them with a superfluid, but they're not really a superfluid until they interact, because if they don't interact, they don't have this phase rigidity. And we're going to see later that without rigidity, there is no superfluid motion—all the beautiful properties of a superfluid.
+
+[01:13:18]
+[Lecturer]: Okay? It implies phase rigidity, which means the superfluid can carry a dissipationless current. And here we're going to discuss what is known as Landau's criterion.
+
+[01:13:57]
+[Lecturer]: Okay? So the main reason I wrote all these things on the board is because I want all these concepts to—first of all, that you understand what we're going to establish, okay, all the deep concepts that we're going to establish, and also to make you acquainted with the terminology.
+
+[01:14:15]
+[Lecturer]: Okay, so Nambu-Goldstone theorem talks about the fact that if you broke a continuous symmetry spontaneously, okay, there is a linearly dispersing mode, which reflects rigidity of the order parameter. The fact that this spontaneous symmetry breaking is only possible in the thermodynamic limit, i.e., in a large system containing a huge amount of particles, and this we're going to establish through this concept of Anderson's tower of states.
+
+[01:14:51]
+[Lecturer]: Specifically, if the symmetry breaking is of the superfluid type, where a Bose liquid condenses, that also implies off-diagonal long-range order, which actually means that this rigidity is phase rigidity, phase coherence. And the phase rigidity is actually exactly the property that endows the superfluid with its beautiful properties such that it can flow without dissipation, and this we're going to establish through what we call Landau's criterion.
+
+[01:15:33]
+[Lecturer]: So let's start to do these one by one. So the first thing we're going to do is we want to obtain the low-energy effective theory of the broken symmetry state, and there we will see this linearly dispersing mode—this guy. Okay? And this is called the XY model.
+
+[01:16:46]
+[Lecturer]: Okay. So what we're going to do is we're going to write our field—we're going to expand it around the ordered state. So we're going to give it this $\rho_0$. I remind you that $\rho_0$ is $\mu / V_0$, okay? I'm assuming that $\mu$ is positive, and therefore $\rho_0$ is finite. And then I'm going to give it some small fluctuation $\delta\rho$. Okay? And then I have another degree of freedom, which is... what?
+
+[01:17:20]
+[Student]: Gauge.
+
+[01:17:21]
+[Lecturer]: This. Right, which means that we're allowed to add a phase. Okay? So now I just plug this in the original action, okay? Assuming that $\delta\rho$ and $\theta$ can both depend on space and imaginary time, then what you get is something like this:
+
+[01:19:08]
+[Lecturer]: So I'm assuming that, first of all, I'm throwing away constants, and total derivatives are boundary terms. So let's assume for a moment not think about boundaries and neglect them. Okay, is this clear? We just plug this in.
+
+[01:19:33]
+[Lecturer]: Okay, that's true. Let's see. Okay. So, if you remember when we derived the field theory, I told you, I taught you how to identify who is conjugate to who. Do you remember that? So now we have two fields: $\delta\rho$, right? $\delta\rho$ as an operator is $a^\dagger a - \rho_0$, right? Okay, and $\theta$—I don't even want to write $\theta$ as an operator; there is an equivalent operator $\theta$, which we can also write—but this $\delta\rho$ field is associated with, and we also have $\theta$, you know, whatever it is.
+
+[01:20:32]
+[Lecturer]: Okay? So we have these two fields. Now, how do I know who's conjugate to who? This is the question. Do you remember that?
+
+[01:20:50]
+[Lecturer]: Maybe I'll ask you: what is the commutation relation between $\delta\rho$ and $\theta$ as operators?
+
+[01:21:00]
+[Student]: It should be $1$.
+
+[01:21:02]
+[Lecturer]: Who said what?
+
+[01:21:03]
+[Student]: It should be $1$.
+
+[01:21:04]
+[Lecturer]: One? That's close. You know that when...
+
+[01:21:09]
+[Student]: $i$.
+
+[01:21:10]
+[Lecturer]: $i$. Like a momentum and position.
+
+[01:21:14]
+[Lecturer]: Yes, exactly. They're like momentum and position. Exactly. So one way to... yeah. So this $\theta$ here, you can think about it—you know, let's assume that we're in the space of $\theta$. Okay? So this will be like a derivative if you like. Yeah? Then you know that $e^{i\theta_0 \delta\rho} a e^{-i\theta_0 \delta\rho}$ is indeed $e^{-i\theta_0} a$.
+
+[01:22:04]
+[Lecturer]: So you see that $\delta\rho$ is the operator that generates a phase shift to $a$. Okay? So that's maybe a way to understand this. And this is $i$, by the way, because of this $i$ here. So if you remember, we had—maybe I'll write it, it'll be clearer if I write it like this: we have $\delta\rho \, \partial_\tau \theta$. Okay?
+
+[01:22:24]
+[Lecturer]: And beforehand we had $\bar\psi \partial_\tau \psi$, right? And then the commutation relation between $a^\dagger$ and $a$ was indeed $1$. But now we have $i$, so like Yuval said, it's $i$. Okay, good.
+
+[01:22:40]
+[Lecturer]: Now the next step is: let's integrate out $\delta\rho$ fluctuations. Okay? So let me for a moment describe what I'm doing. So I want to remind you that we're talking about this Mexican hat potential, okay? So we have—maybe it's not, how do you say, appropriate, it's not politically correct...
+
+[01:23:16]
+[Student]: Politically correct.
+
+[01:23:17]
+[Lecturer]: ...politically correct to say "Mexican hat potential," especially if you have a Mexican in your class. [laughter] But luckily we're in Israel. So we have this Mexican hat potential—it looks something like this, okay? I don't know if you kind of get my drift. Okay? So this is the potential.
+
+[01:23:52]
+[Lecturer]: And then we have two types of modes. There are fluctuations like this, which are $\theta$, and there are fluctuations like this, which are this $\delta\rho$. Okay? These are the two fluctuations. Now, you can identify that the fluctuations $\theta$ are very different from the fluctuations $\delta\rho$, right? $\delta\rho$ is massive. It has a mass. $\theta$ is soft. Do you understand that concept? Is that obvious?
+
+[01:24:25]
+[Lecturer]: So $\delta\rho$, right? If I—I anticipate that there's a term like $m (\delta\rho)^2$. And indeed I see it—here it is. And this is exactly this: the fact that if you move $\rho$ from its minimum value, from its symmetry-breaking value, you add a $\delta\rho$, you immediately go up in energy quadratically. But if you change $\theta$, that doesn't cost energy. It only costs energy if it's through a derivative. Okay?
+
+[01:25:13]
+[Lecturer]: So this is the logic. Now this is a very common thing that you do in field theory. If you have a massive mode, you integrate it out. It just renormalizes your low-energy theory. So, if you like, we're looking at the physics at energies much smaller than this mass.
+
+[01:25:38]
+[Lecturer]: Now this term is called the Higgs mode—Higgs mode. Okay? And it's actually not related to what is known as the Anderson-Higgs mechanism, which we will learn it, but it's called Higgs mode. And this is called the Goldstone mode, or maybe Nambu-Goldstone mode. Okay? So what we want to obtain is the action for the Nambu-Goldstone mode, and therefore we're going to integrate out $\delta\rho$.
+
+[01:26:16]
+[Lecturer]: So how do we do this? You see that the action is quadratic in $\delta\rho$, so it's very easy—we just need to complete the square. Okay? So what we have is—so I'm writing $\delta\rho$ and $\theta$. To integrate out $\delta\rho$ fluctuations, we complete a square. That's almost all you do ever in physics, complete the square.
+
+[01:27:15]
+[Lecturer]: Right? Yosef, that's what you're doing now in your...
+
+[01:27:17]
+[Student]: Yes.
+
+[01:27:18]
+[Lecturer]: ...in your research. So if I complete the square, I get: $\left(\delta\rho + \frac{i\dot\theta}{2\left(\frac{V_0}{2} - \frac{\nabla^2}{2m\rho_0}\right)}\right) \left(V_0 - \frac{\nabla^2}{2m\rho_0}\right) \left(\delta\rho + \frac{i\dot\theta}{2\left(\frac{V_0}{2} - \frac{\nabla^2}{2m}\right)}\right)$. Okay? And then I have plus $\frac{\dot\theta^2}{2V_0} + \rho_0 (\nabla\theta)^2$.
+
+[01:28:22]
+[Lecturer]: Now here I cheated a little bit, because I wrote the inverse of a derivative, and that's of course a kernel, some non-local term. But assuming that everything is changing slowly, we can neglect these kind of derivatives and just perform this Gaussian integral, which is not that difficult to do; it gives us some determinant. So it will renormalize our action, but the end result—now, okay, let me write: now integrate out $\delta\rho$, which is a Gaussian integral. And then what we obtain is:
+
+[01:29:32]
+[Lecturer]: $S = \int_0^\beta d\tau \, d^d x \left[ \frac{1}{2V_0}(\partial_\tau \theta)^2 + \frac{\rho_0}{2m}(\nabla\theta)^2 \right]$. Okay? So this is the XY model.
+
+[01:30:07]
+[Lecturer]: And we can obtain the velocity from the equations of motion. So we write $\frac{\delta S}{\delta\theta}$, which gives us $-\frac{1}{V_0}\partial_\tau^2\theta - \frac{\rho_0}{m}\nabla^2\theta = 0$. If we take $\tau \to -it$, which is going back to real time, this becomes $\left(\partial_t^2 - \frac{\rho_0 V_0}{m}\nabla^2\right)\theta = 0$.
+
+[01:31:24]
+[Lecturer]: Okay, now this implies that the velocity is, right, it's the square root of $\frac{\rho_0 V_0}{m}$. Now I want to go back to our solution. So I want to remind you that $E_k$, as we obtained in the beginning of this lecture, was $\sqrt{\frac{k^2}{2m}\left(\frac{k^2}{2m} + 2\rho_0 V_0\right)}$, which at small $k$ is exactly $\sqrt{\frac{\rho_0 V_0}{m}}\, k$. Okay?
+
+[01:32:36]
+[Lecturer]: So the velocity of these phase modes is indeed the linear velocity that we obtained from the Bogoliubov quasiparticles. But now we have a much deeper understanding of what these modes represent. They represent a gapless mode associated with global gauge invariance. So if we make a gauge—we make something like a gauge transformation, but instead of doing it globally, we change it very, very slowly in space, it's very close to a global gauge invariance, and therefore it costs a very small energy, and this is exactly this linear spectrum.
+
+[01:33:25]
+[Student]: Can you explain what you mean when you say "mode"?
+
+[01:33:34]
+[Lecturer]: Well, this is a wave equation, right? So there's a field, okay, which—the low-energy excitations of a theory—you obtain suddenly some field which its equation of motion at low energy looks like a wave equation. So once I have that, this is what I call a "mode," if you like, because it's—how can I explain—it's like a free particle. It's like an effective free particle. It's a terminology, I don't know, it's not crucial. What's really important is that you understand that now we have this—the phase, we have like a phase, it's rigid everywhere, and if you create like a perturbation, it just propagates like waves. And the velocity of these waves is this parameter.
+
+[01:34:48]
+[Student]: Okay. Also, shouldn't—for the equation of motion, shouldn't we use the Lagrangian? Why do we use the action?
+
+[01:35:04]
+[Lecturer]: I don't understand. It's the same thing. What's the difference? The action is an integral over the Lagrangian over time. The equations of motion—you're talking about Euler-Lagrange equations. Euler-Lagrange you can obtain—I'm sure that Avi, when Avi taught you Euler-Lagrange, he showed you that you can obtain the Euler-Lagrange equations as a variational principle. Basically a minimal energy—or minimal action, sorry, minimal action principle. So this is precisely the minimal action principle.
+
+[01:35:51]
+[Student]: Ah, okay.
+
+[01:35:52]
+[Lecturer]: Right? Okay, any other questions?
+
+[01:35:57]
+[Student]: Why is it called the XY model?
+
+[01:36:00]
+[Lecturer]: Ah, it's called XY model because... okay, so this model emerges in many, many different systems, okay? One of them is imagine that you have spins. So, okay, so if I write—let's assume that I'm thinking now about a classical spin model. Okay? So I'm thinking about spins. So you know by the way how to—so if I write a Hamiltonian which is something like $-J \sum \vec{S}_i \cdot \vec{S}_j$. This is called the...
+
+[01:36:44]
+[Student]: Heisenberg.
+
+[01:36:45]
+[Lecturer]: Heisenberg model. Good. Now what defines whether this model is classical or quantum, you know?
+
+[01:36:50]
+[Student]: Spin classical.
+
+[Lecturer]: [Laughs] How do you make a classical spin? What do you think about?
+
+[Student]: The polarization?
+
+[01:36:54]
+[Lecturer]: No, but in terms of, you know, to make this quantum, okay, I could put these $\mathbf{S}$ to be like $\sigma_x \hat{x} + \sigma_y \hat{y} + \sigma_z \hat{z}$. This is the most quantum possible. Okay? But if I would want to make it classical, what would I do?
+
+[Student]: Only $z$? Only $\sigma_z$.
+
+[01:37:20]
+[Lecturer]: That's one way to make it classical. So you can make, but that's an Ising model. But say I want to write a Heisenberg model, and I want to make it classical. How would you do that?
+
+[Student]: Using plus and minus one?
+
+[Lecturer]: What?
+
+[Student]: Using plus one and minus one.
+
+[01:37:38]
+[Lecturer]: So this, this—what, whoa, sorry. This is dangerous. What do these $\sigma$—what are these Pauli matrices? What are they? What do we call them? We're sophisticated smart-asses. What?
+
+[Student]: A basis?
+
+[Lecturer]: No.
+
+[Student]: $SU(2)$?
+
+[Lecturer]: What are they for the $SU(2)$ group?
+
+[Student]: סיבוב.
+
+[01:38:01]
+[Lecturer]: They are the generators of the $SU(2)$ group. Right? Um, but they're not just the generators for the $SU(2)$ group. They're the generators for the $SU(2)$ group, they're like the minimal—how do you call it, there's a name for that—minimal representation or something, because they are $J = 1/2$.
+
+[Student]: Right.
+
+[Lecturer]: Right? Or $L = 1/2$. Okay, they're like half-integer, lowest possible. You can have $L = 1, L = 2, L = 3$, right? You can increase the angular momentum.
+
+[01:38:36]
+[Lecturer]: Now if you increase the angular momentum more and more and more—so, say I look at angular momentum. So, so here these spins, if they're Ising, they can only be up or down.
+
+[Student]: Right.
+
+[Lecturer]: Two states. If I take $L = 1$, how many states do I have?
+
+[Student]: Three.
+
+[Lecturer]: Three. I have, you know, $1, 0, -1$. Okay? What happens if I take $L$ to infinity?
+
+[Student]: To infinity plus one, infinity. [Laughs]
+
+[01:39:11]
+[Lecturer]: What happens if I take $L$ to infinity and beyond? But what happens at infinity? Seriously.
+
+[Student]: It becomes continuous.
+
+[Lecturer]: Yes, exactly! They look like rods. They basically become rods. They just look at any direction. So instead of looking at, you know—and also you'll find that their commutation relation becomes weaker and weaker and weaker. Their non-trivial commutation relation. Basically, the limit where you take $L$ to infinity, this model becomes classical.
+
+[01:39:44]
+[Lecturer]: Now in this classical model, I can actually break the symmetry. I can do something like—uh, so this is Heisenberg point. But I can break the symmetry. Imagine, for example, that I write a different model. I write:
+$$-J_z S_z S_z - J_\perp (S_x S_x + S_y S_y)$$
+Okay? And let's assume that this guy is bigger than this: $J_\perp > J_z$. What does it imply? It implies that these classical rods want to be in the plane, and they're coupled to each other, they want to be ferromagnetic.
+
+[01:40:31]
+[Lecturer]: So they're basically like our phase. Right? They're like a clock. At every location in space you have like a clock, and they want to look all in the same direction. So in the ground state, they have a degenerate minimum which is like a ring. And in the ground state, they're all going to point in the same phase. And if you take one of them and you rotate it, there's going to be like waves that are propagating. And these waves are going to look like this. And this is why they call it the XY model.
+
+[01:41:02]
+[Lecturer]: Okay? And it's very generic. It appears—basically it's related to the fact that we broke a $U(1)$ symmetry, a continuous $U(1)$ symmetry. For us it was the phase, but it can be anything. When you break this $U(1)$ symmetry spontaneously, you're going to get a linearly dispersing Goldstone mode, and the low-energy effective theory is going to be the XY model. This is what you should anticipate.
+
+[01:41:40]
+[Lecturer]: Yeah, it's also useful, um, for future applications, to identify what is density and current. This is actually pretty important. So let me do a shortcut. But you know, $\rho$—sorry, $J_0$. So remember we have this current $J^\mu$, this Noether current. So $J^0$, okay, is basically like $i(\rho_0 + \delta\rho)$, right? Okay?
+
+[01:42:30]
+[Lecturer]: And, yeah, and here I—okay, I want to remind you that, right, imagine that I write a Lagrangian which is $p\dot{q} - H$, and then I perform the Legendre transform, right? Um, then I'm going to get $L$ which is $\dot{q}^2/2$ minus—yeah, yeah, maybe we can write something like $p^2/2m - q^2$—yeah, let's write it like this, okay? Just so here we're going to have $-q^2/2$. Okay? So this is like the harmonic oscillator.
+
+[01:43:32]
+[Lecturer]: Now why am I writing this? Because you see that when you do a Legendre transform like this, what's associated with the conjugate momentum is $\dot{q}$. So it won't surprise you that this guy, $J^0$, is just $i \partial_\tau \theta$. So basically density in the XY model—density is associated with the time derivative of $\theta$. Okay?
+
+[01:44:04]
+[Lecturer]: So this is—if you look at this action for a moment, this is just a harmonic oscillator action in imaginary time, okay? In imaginary time. This, you know, this is the field $q$ if you like, just instead of $q$ we have gradient of $q$, and its conjugate is $\partial_\tau \theta$. So that's one thing.
+
+[01:44:28]
+[Lecturer]: And then the second thing is that $\vec{J}$, okay, which we can write—maybe I should have written it... yeah. You can take all this—so this is $\frac{i}{2m} (\psi^* \nabla \psi - \psi \nabla \psi^*)$. Here it's easier. Here I don't need all this intuition. You can just plug in the definitions we used, and you find that this is $\frac{\rho_0}{m} \nabla \theta$. I think there is no $2$ here. Maybe there is a $2$ there, but here there is no $2$.
+
+[01:45:22]
+[Lecturer]: Okay? So what you see now—this is very, very important. So I remind you that this $J^\mu$ is the current associated with number conservation. So this is number current. So this is the charge: gradients in time are charge. So now you can imagine that you have something like this. This is imaginary time, and this is space. Okay? So if I have some time dependence here, that basically means that there is charge there. Okay? So let's say the charge is changing as a function of position. So let's start from this configuration. Okay?
+
+[01:46:20]
+[Lecturer]: So everywhere this—so now I'm thinking about this $\theta$ like a, like a clock, okay? This XY model like a clock. So let's say everywhere this phase is the same. Okay? That means that charge and current—there is no current, and charge is uniform. Now let's assume that I start to modulate this. So here I have something like this. So there is time dependence here of $\tau$. This implies that locally there is charge here. At this position in space, there is charge, there is time dependence. Okay?
+
+[01:47:11]
+[Lecturer]: Now, what happens if I have—
+
+[Student]: The charge means the number of particles?
+
+[Lecturer]: Yes. Now what happens if I now have something like this? [Draws on board] What does this imply?
+
+[01:47:48]
+[Lecturer]: This means that throughout time it's not changing, so the charge is uniform. But it's changing in space. What does that imply?
+
+[Student]: $J$?
+
+[Lecturer]: It implies a current. So it should surprise us, but in the superfluid phase, in low energy, currents are generated by gradients of the phase. Okay? And generally, what you have is that everything is kind of fluctuating. So you have charge fluctuations and current fluctuations described by just generic configurations of this. And everything is kind of rigid. It doesn't want to have modulations, but it will have some fluctuations because it's quantum mechanics.
+
+[01:48:34]
+[Lecturer]: Am I out of time or something?
+
+[Student]: [Inaudible Hebrew remark about finishing soon]
+
+[Lecturer]: So how much more time do I have?
+
+[Student]: 20 minutes.
+
+[Lecturer]: 20 minutes?
+
+[01:48:48]
+[Student]: Can we do the exact same model, but instead of using three real Euclidean dimensions and one imaginary, with a Minkowski metric?
+
+[01:49:02]
+[Lecturer]: You're asking if you can do this in real time? Yeah, yeah, you can analytically continue this. It's exactly the same model in real time. But the fluctuations have a different meaning. Okay, sorry, I take it back. What exactly do you mean? You want to ask what would be the—because what I can do is I can interpret... okay, so you have to remember what we did here. So what we did was we wanted to compute the trace over $e^{-\beta H}$.
+
+[Student]: Right.
+
+[Lecturer]: Now if you do analytic continuation, you have to explain what exactly you're computing. Because then it's like evolving in $e^{-iHt}$, and then it depends on the initial state you started from and it's a different question.
+
+[Student]: Okay.
+
+[01:50:00]
+[Lecturer]: But you can—maybe we will discuss that later—you can extract real-time quantities from this imaginary time. And one of them we did exactly here. So the equation of motion, for example, is one of the things you can read out of this field theory. Okay?
+
+[01:50:25]
+[Lecturer]: Okay... blah blah blah blah blah... finite velocity reflects rigidity. Okay, so now let's talk about rigidity. Okay? Let's talk about Landau's criterion and phase rigidity. So basically what we established here is that breaking a continuous symmetry means that there is a linearly dispersing mode. Okay, this is the XY model. Let me see if I missed something.
+
+[01:51:10]
+[Lecturer]: Okay. [Writes on board] So, um, I want to make an analogy between a superfluid and a lattice—a crystal. So what is a crystal? A crystal is a situation where another continuous symmetry is broken. But this continuous symmetry is not global gauge invariance, it's—what symmetry is broken?
+
+[Student]: Translation.
+
+[Lecturer]: Translation. Translational symmetry.
+
+[01:52:20]
+[Lecturer]: Now you can imagine—yeah—you can imagine that I can associate each line here with a phase. So let's call this—so I can write this, imagine that I write this crystal, so let's say this is like $y$ direction and this is like $x$ direction, okay? So I can describe this crystal with something like a $\cos(qy + \phi_y) \cos(qx + \phi_x)$—I can probably even multiply them, $\cos(qx + \phi_x)$. Um, so my density could be something like this.
+
+[Student]: $q$ is integer, right?
+
+[Lecturer]: $q$ is the wavelength. Okay.
+
+[01:53:40]
+[Lecturer]: So this whole thing, let's call this $\phi_y$, and this let's call it $\phi_x$. So what these lines actually mean: this is like $\phi_y = 0$, this is like $\phi_y = 2\pi$, this is $\phi_y = 4\pi$, this is like $\phi_y = 8\pi$, and so on and so forth.
+
+[01:54:16]
+[Lecturer]: Now imagine that I create shear. Okay? Imagine that I apply a force in this direction. Okay? But I apply it on this side of the crystal, and this side is held fixed. What will happen to the crystal?
+
+[Student]: [Inaudible]
+
+[Lecturer]: Yes, exactly. So what you're going to have is the atoms are going to shift. [Draws on board] Okay? So the new crystal is actually going to be shifted like this. Okay?
+
+[01:55:20]
+[Lecturer]: It's going to be slightly shifted, and we can describe this by taking—let's call this $\phi_y$ and this $\phi_x$—by taking $\phi_y$ to be some $a x$. Okay? So in other words, the gradient of $\phi_y$ is equal to $a \hat{x}$. Okay? So $\phi_y$ is changing as a function of $x$. This is $x$. Okay? Now...
+
+[01:56:00]
+[Lecturer]: $\phi_y$ is changing as a function of $x$. This is $x$. Okay? Now, what's special about... okay, so now let me make this analogous to a superfluid. So imagine that I have like a tube with superfluid in it, and here I have $\theta = 0$, and here I have $\theta = \dots$ so this is like length $L$, so here I have $a \cdot L$. Okay? So this means that, you know, basically my phase is slowly rotating.
+
+[01:57:01]
+[Lecturer]: And we know that this implies a current. A current is flowing in this direction. Okay, now you can gain a lot of intuition from this analogy. Why? Because it kind of tells you how this will respond by using your day-to-day intuition for this. What happens to a crystal if I push it like this? What is it going to do? After I let go, for example, what is it going to do? It's going to come back.
+
+[01:57:32]
+[Student]: Come back.
+
+[01:57:33]
+[Lecturer]: Come back. This is what we call elasticity. It's elastic. This atom here—let me plot them—this atom here is coordinated, right? So for example, this atom here in the center, it's coordinated with its surrounding atoms. So it knows that this is its partner. Even if I push very strongly, you see, and it reaches the same line as this guy, if it—you know, if I didn't break it or something—then it's basically going to come back. This is what we call elasticity.
+
+[01:58:15]
+[Lecturer]: And the same thing happens with a superfluid. So if you try to twist it, it's kind of rigid. First of all, you kind of feel some rejection, and also it maintains its order. So you apply a current, but it stays ordered. Now, at this point in the course I like to tell a story: that when I was Bar Mitzvah age, my parents took me to a trip to Kenya. And I told my parents that I want weapons—the Maasai, I don't know if you know what the Maasai are. The Maasai are a tribe in Kenya and Tanzania. They are well known for—they're very tall, they jump very high, so for sports they are well known in sports.
+
+[01:59:14]
+[Lecturer]: But traditionally they live in a very weird fashion: like they have houses made of cow dung, they drink milk with blood of cows—they basically live off cows. But they're also known as warriors; they have spears, and they're very good with metal. They have these spears. And I told my father that I want a spear like that, to bring home as a memory. And my father, for whatever reason—he's also a scientist, and he knows a thing or two about science and matter, materials—and for whatever reason he decided he wants a real spear, not fake.
+
+[01:59:56]
+[Lecturer]: So we started walking around in the Nairobi market, and every seller, he would say, "Is this a real spear?" And the seller would say, "Yes, yes, of course, it's real, it's genuine." And he would take it on his knee, bend it—it would bend, stay bent—he would say, "No, this is not real. Take it away." And like this we went until we found one that was real, and he bought it. And we still have it in our house, hidden somewhere, because it's so dangerous that we never ever opened it. I don't even know why he went through a crazy thing—it even smells from blood, it's like insane.
+
+[02:00:34]
+[Lecturer]: But the question is, why does it happen that when the fake—first of all, let me ask you: do you know what's the difference between the fake one and the real one? Can you guess? What's real about the real and fake about the fake?
+
+[02:00:52]
+[Student]: The real has more—the molecule, carbon in it or something.
+
+[02:00:57]
+[Lecturer]: The real has more carbon in it. Good! Why?
+
+[02:01:02]
+[Student]: It helps it maintain its elasticity.
+
+[02:01:06]
+[Lecturer]: Maintain its elasticity.
+
+[02:01:07]
+[Student]: Like, bring the iron atoms closer together or...
+
+[02:01:11]
+[Lecturer]: No, not that.
+
+[02:01:12]
+[Student]: לא, זה גרפן אולי?
+
+[02:01:14]
+[Lecturer]: It's the difference—it's because the real one is made out of steel, and the fake ones were made out of just iron, plain iron. Now what happens in iron, I'll tell you. So what you have in a real crystal is you have defects. It's not like this. You have, for example, dislocations. So you can imagine that your atoms are like this, okay?
+
+[02:01:50]
+[Lecturer]: And then... so basically you have something like this. Okay? So you have this thing here—it's called a dislocation. Okay? And if you go a round trip around this dislocation, you will find that this phase... yeah, you know what, I don't like the way I wrote it. I shouldn't have written it like this. Let me fix this. I should have written it like this.
+
+[02:02:49]
+[Student]: Because it's $2\pi$?
+
+[02:02:50]
+[Lecturer]: No, no, it's just wrong. So this should be something like $\rho_0 \cos(\dots)$—sorry, I just made a mistake—$r + \phi$. There's actually only one phase, and then $\phi = a \cdot x$, and therefore $\nabla\phi = a\hat{x}$. This is actually the right way to write it. So please correct that in your notebooks.
+
+[02:03:27]
+[Lecturer]: If you go around this thing, you'll find that this phase $\phi$—you see, basically you can interpret each one of these lines, look at these lines here. Each time I cross a line, it's another $2\pi$, right? So you can interpret each one of these lines as $2\pi$. But if you do a round trip, here you get $2\pi$, here you get $-2\pi$, here you get $-2\pi$, here you get $2\pi$, so overall it's zero. But if you go around this guy, you get, you know, $2\pi$, $-2\pi$, here you get another $-2\pi$, and here you get nothing. So this is $-2\pi$—it's basically what we call a vortex. So the phase $\phi$ is actually winding around this thing. Instead of being, you know, fixed everywhere in space, it's a configuration where the phase is doing that.
+
+[02:04:20]
+[Student]: That has to do with parallel transport, like...
+
+[02:04:23]
+[Lecturer]: It is—it's actually what we call a Burgers vector. It's less related to parallel transport. It's... you can think about it, yeah, actually you can think about this as some curved space, discrete curved space.
+
+[02:04:42]
+[Student]: Right, with a topological...
+
+[02:04:44]
+[Lecturer]: Yeah, yeah, you can think about it. But okay, I'll tell you what, the point is that there are other defects that are related to curvature. I think that this defect actually doesn't induce curvature. We can discuss that later. But the point is that this is like a... Now what happens—
+
+[02:05:07]
+[Student]: This is like in nonlinear dynamics when you do this one trip around, and the amount of turns the vector that you come from $2\pi$ to $-2\pi$—this is the amount of defect inside the trip that you closed, right?
+
+[02:05:29]
+[Lecturer]: True. True. So basically this is like a winding number. This is vorticity. So this is what we call a vortex, and the number of vortices you have inside a loop is the amount of vorticity by Stokes' theorem. Okay? So it's not different than that.
+
+[02:05:47]
+[Lecturer]: Now, what happens when my father bends the metal? What happens is that these defects, they run. They change location. And once they change their location, you know, they arrange themselves in some minimal energy for the new bent situation. And then they get stuck there, and that's what you have. Now what happens with carbon? So when you add carbon, it creates pinning sites. It's pinning sites where these vortices pin, and therefore if you don't overcome this pinning energy, the vortices don't move—they stay stuck there. And then it goes back to its original situation.
+
+[02:06:32]
+[Lecturer]: Now the same thing happens with a superconductor. You can imagine that if you induce... okay, now what happens when you overcome a certain threshold? Over a certain threshold, you'll start having these vortices, you know, penetrate, come in, and the system will break down. So if you shear this strong enough, eventually, no matter what, you're going to start creating these out of nothing—they'll come out of the edge.
+
+[02:07:08]
+[Lecturer]: And there was a student here that reminded me that when I teach Math 3, I talked to them about tanks, about the fact that the Russian scientists understood that if you want to penetrate a tank, you need to create a gas burst that is faster than the speed of sound in the material.
+
+[02:07:28]
+[Student]: Faster than the...
+
+[02:07:29]
+[Lecturer]: Faster than the speed of sound in the material. And this is exactly the point. So what we're going to see in a moment is that when we overcome this speed, the critical speed, we start breaking basically this rigidity, and the superfluidity will break down. And this is Landau's criterion, but I think I'm out of time.
+
+[02:07:55]
+[Lecturer]: So next class we'll see that actually this velocity that we see here is actually a maximal velocity that this superfluid can carry. Below this velocity, it flows without friction, okay? But above this velocity, something critical happens and you start generating these Bogoliubov excitations. So you can imagine that below the threshold, it flows around defects, around the perturbations, without creating any excitations, and therefore doesn't have anywhere to dump energy or dissipate anything. Once you go over the threshold, you start generating these Bogoliubov excitations.
+
+[02:08:40]
+[Lecturer]: And what's special about this compared to a free gas—which would be a BEC, for example—is that the velocity is finite. So for a BEC, $v_0 = 0$. It means that the critical threshold is zero. It means that it immediately dissipates. So it can't have a superfluid just because it has no rigidity. Okay? Thank you.
+
+[02:09:10]
+[No speech - classroom packing up and end of recording]

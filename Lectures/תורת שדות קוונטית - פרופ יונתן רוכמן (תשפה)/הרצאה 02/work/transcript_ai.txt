@@ -1,0 +1,632 @@
+[00:00:00]
+[Lecturer]: Today we have the privilege to go through maybe one of the biggest, most important, and most beautiful theoretical discoveries in modern physics, which is the Dirac equation. This is a very special situation. It didn't happen many times in the history of physics where a single individual, with a very elegant and simple idea, was capable of both solving a long-standing problem, but also opening a path — first of all, discovering and predicting unexpected things like antimatter, for example, and also basically paving the way to quantum field theory.
+
+[00:00:55]
+[Lecturer]: So the Standard Model, which is, you know, our standard, our gold standard for physics, was enabled and probably conceived at this moment when he understood how to write a relativistic Schrödinger equation, which is basically the problem that he was out to solve. But before we get there, let me first remind you of a few things we did last time. So last time we looked at the Klein-Gordon theory. Ah, this is English. When I'm in this class, I always start from there. Okay, last time we saw the Klein-Gordon theory.
+
+[00:01:45]
+[Lecturer]: This was $\frac{1}{2} \partial_\mu \varphi \partial^\mu \varphi - \frac{m}{2} \varphi^2$, or we could make it — we can even make it complex. Okay? And then the one-halfs here disappear. I wonder if anyone knows why we make these one-halfs disappear when it's complex. But in any case, this was the Klein-Gordon theory, and from this we obtain a Hamiltonian. So the Klein-Gordon Hamiltonian density — okay, so this is the Lagrangian density, I'm writing...
+
+[00:02:40]
+[Lecturer]: So if they're real, if these fields are real, then it will be something like $\frac{1}{2}$ — and here I took the velocity to be $1$ — $\pi$ plus the gradient of $\varphi$ squared plus $m \varphi^2$. And previously, like last time, here we had something like $c^2$, which was the velocity, and this guy was some frequency $\omega_0^2$. But here I put them to $1$ and I — ah, and this is $m^2$, sorry, $m^2$.
+
+[00:03:35]
+[Lecturer]: And then the idea is that this $\pi$ is the momentum, is just $i \dot{\varphi}$. Okay? That's how we associated it, and this was a path to quantize this field theory. This is a classical field theory, and now we're quantizing it. And how do we quantize it? Well, we use the idea that $\pi$ — like the field $\varphi(x)$ and the conjugate momentum $\pi(y)$ do not commute, and they give $i \delta^3(x - y)$. Okay, so this could be... okay, this could be given in time.
+
+[00:04:30]
+[Lecturer]: And then using this idea, we can use number operators, okay? So we can transform from position and momentum to ladder operators, and then we write $\varphi(x)$ is equal to the integral $\int d^3 p$ — so if this is without time evolution, for example, then this is $(2\pi)^3$, and then we have $\frac{1}{\sqrt{2\omega_p}} (a^\dagger_p +$ — sorry, $a_p + a^\dagger_{-p})$, and $\pi(x)$ is $\int \frac{d^3 p}{(2\pi)^3} \sqrt{-\frac{1}{\dots}}$ — sorry, $\sqrt{-\frac{\omega_p}{2}} (a_p - a^\dagger_{-p})$.
+
+[00:05:25]
+[Lecturer]: And these ladder operators have the commutation relation $[a_p, a^\dagger_q]$ — okay, like this — is $(2\pi)^3 \delta^3(p - q)$. And this is just a corollary of this result here — this assumption, this is not a result, this is an assumption. You know, this is how we quantize, and this just follows through.
+
+[00:06:20]
+[Lecturer]: And then we see that the Hamiltonian $H$, which is the integral over this $\mathcal{H}$, becomes $\int \frac{d^3 p}{(2\pi)^3} \omega_p a^\dagger_p a_p + \infty$. Okay? And I didn't mention, but this $\omega_p$ here is defined, for what I wrote over there, it's $p^2 + m^2$, so we get the relativistic field theory that we wanted.
+
+[00:07:10]
+[Lecturer]: But in a moment we'll kind of explain where the trouble is. And this infinity was a constant. Okay, so that's why we allowed ourselves to throw it away. And we had a well-defined vacuum, right? We can define a vacuum as a state, so $a_p |0\rangle$ is basically zero. And we looked at correlations, and we saw that they're causal.
+
+[00:07:55]
+[Lecturer]: And the point I want to start this class with is actually a mistake I made in the previous one. So one of the things we saw was Noether's theorem. And for the complex case, we saw that we can take $\varphi$ to be some $\varphi' = e^{i\alpha} \varphi$, and that's what we call a global gauge transformation. We're allowed, because everywhere in the action we saw that $\varphi$ appears with $\varphi^*$. And then the question was: what is the associated current?
+
+[00:08:45]
+[Lecturer]: So I remind you that $j^\mu$, according to Noether's theorem, is $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \varphi)} \delta \varphi - J^\mu$. $J^\mu$ is a current that results from the transformation of the Lagrangian itself. And in our case, the Lagrangian is trivially unaffected, so this $J$ is identically zero, and we're left only with this term. And for our specific case, there are two fields here. Basically one can think of a sum: you know, if there's multiple fields here, then you need to sum over all of them. In our case there are two fields: there is $\varphi$ and $\varphi^*$, so we need to sum over both. And then one gets that $j^\mu = i (\varphi \partial^\mu \varphi^* - \varphi^* \partial^\mu \varphi)$. Okay?
+
+[00:09:40]
+[Lecturer]: And the mistake I made was that I called this thing a probability — like a four-probability current. But this is not true. It's not a probability. In what sense is it not a probability current? I remind you that when we're talking about a four-current, then the time component is the charge, and the space component is the current of this charge. In particular, then the conservation of current, right? The equation — maybe I'll write it here just because I don't have room — then this equation is basically just a continuity equation.
+
+[00:10:25]
+[Lecturer]: In our case, this guy comes out to be $i(\varphi \dot{\varphi}^* - \varphi^* \dot{\varphi})$. Okay, and the problem with this term is that it can be negative. What this represents — so how do we make sense out of all of this? This global gauge transformation is — and we will see that more later — is associated with particle number. And what this thing is giving us is basically the total charge.
+
+[00:11:15]
+[Lecturer]: And this is showing us that this theory has particles and antiparticles, and the total charge in principle can be negative. So nothing prevents this quantity from being negative, and therefore we cannot interpret this continuity equation, as we do for example with the Schrödinger equation, as a probability. Okay? So we would want this to be some probability density. Now how do we resolve this?
+
+[00:12:00]
+[Lecturer]: So this thing is naturally resolved in quantum field theory. Okay, so quantum field theory solved this problem in quite an obvious way. And the obvious way — and we will do this — is to think about writing a Lagrangian for these fields $a^\dagger$ and $a$. And when we will do that — this is, okay, to come — the second quantization of Klein-Gordon theory will lead to an action which is something like: for now let me denote them by $a$, just not to be too confusing, we're going to have something like $a \dot{a}$ minus $H$ — oh, not $H$, let's just write that one.
+
+[00:13:00]
+[Lecturer]: So it's going to be $-\omega_p a^\dagger_p a_p$ — this is $p$ and $p$, this is just the Lagrangian density, $a_p$. And then what will happen is that when we look at, you know, at $\frac{\partial \mathcal{L}}{\partial a}$ — oh, sorry, let me denote these guys by star. They're star because you're going to see that we're going to write the Lagrangian as a field theory, so these are going to be fields and not operators, but we'll get to that.
+
+[00:13:55]
+[Lecturer]: But what I'm trying to say is that when we will be able to do that, okay, we will write something like this: $\frac{\partial \mathcal{L}}{\partial \dot{a}} \delta a$ — $\dot{a}$, $\dot{a}^*$, this guy is going to be nothing but the particle number, $a^* a$, which is always positive.
+[Student]: In the middle row there, it's supposed to be $\dot{a}_p$ in the end?
+[Lecturer]: $\dot{a}_p$? Where?
+[Student]: In the second row. No, no, this... yeah.
+[Lecturer]: Here?
+
+[00:14:40]
+[Lecturer]: No, no, no, no dot. This is just — I was done. Okay? Now the point is, what I'm trying to say here — something that you already know — is that the structure of the Klein-Gordon equation, like if I write this guy, he looks like $(\partial_t^2$, right, minus Laplacian, okay) $\varphi \varphi - m \varphi^2$. Right? Maybe, wait a second... probably I need a minus here. Okay. Anyways, because of the integration by parts. But the point is that if you look at this thing, you see that, you know, if I take — sorry, let's...
+
+[00:15:30]
+[Student]: Can you explain how did you get this? Because you're supposed to have only one of the derivatives in time and space.
+[Lecturer]: Where, here?
+[Student]: Yeah.
+[Lecturer]: No, no, no, but that's the point. That's the point. The point behind Klein-Gordon — the Klein-Gordon field theory is like a wave equation.
+[Student]: No, but what you wrote is the dynamic or the Lagrangian?
+[Student]: The equation of motion.
+[Lecturer]: This is just — no, no, this is not an equation of motion. This is a Lagrangian.
+[Student]: So how come?
+[Lecturer]: What do you mean?
+[Student]: In the Lagrangian you wrote only first-order derivatives. And in the other side there is second-order.
+[Lecturer]: No, I didn't! No, I didn't. There are two derivatives here: $\partial_\mu, \partial^\mu$. Right?
+[Student]: You're taking $\varphi$ and taking the derivative with respect to $\mu$, and you take $\varphi^*$ and take the derivative with respect to $\mu$...
+[Lecturer]: Right, right. No, but that's what I said! I did an integration by parts.
+[Student]: Ah, okay.
+[Lecturer]: So we know that this Lagrangian is actually sitting in some integral, and I don't care right now about boundaries. Okay?
+[Student]: Okay.
+
+[00:16:30]
+[Lecturer]: Then I freely switch between the two. And the reason it's convenient to do that is because then you can look at the equation of motion: you can do something like $\frac{\partial \mathcal{L}}{\partial \varphi^*}$, okay, and that will give you exactly, you know, the wave equation. Okay? Yeah. We can derive the equations of motion properly and you're going to get the wave equation, but the bottom line is that it's not going to look like a Schrödinger equation.
+
+[00:17:15]
+[Lecturer]: When you have this kind of structure, okay, you naturally get the Schrödinger equation. And we'll also see that, we'll see that. And then you can quantize this thing. So basically, what I'm trying to tell you is that quantum field theory — by, you know, by quantizing these fields, and, you know, diagonalizing the Hamiltonian, bringing it to a proper form — you see that these, you know, we call them particles, but there really is a reason to call them particles, because, you know, when you look at the Noether theorem of, you know, taking say $a_p$ to some $e^{i\alpha} a_p$ — or equivalently you could take the real-space guy, but here it doesn't matter because it's a global gauge transformation, so it doesn't really matter — if you do this transformation, you will find some sort of conserved current.
+
+[00:18:10]
+[Lecturer]: And the conserved current in this case is indeed the number of these excitations. That's why we call them particles, because they are the thing that is conserved. They have a well-defined probability, not these fields $\varphi$ and $\varphi^*$. Okay? This is kind of the point. Now, the problem is that in 1925 or whatever, when Dirac started to think about this problem, all this didn't exist. They didn't have quantum field theory. He didn't know how to solve this. And very luckily, we didn't know how to solve this, because that forced him to look for a different solution. Okay? And that's what we're going to talk about today.
+
+[00:19:00]
+[Lecturer]: So what he wanted to do — he knew that Schrödinger's equation, which is another huge discovery in science, right, Schrödinger's equation tells us something like $i \partial_t \psi$, okay, equals, say, I don't know, $-\frac{\nabla^2}{2m} \psi$ plus whatever, I don't even care. Okay? And then you have the equivalent one would be $-\partial_t \psi^*$, right, equals $-\frac{\nabla^2}{2m} \psi$.
+
+[00:19:45]
+[Lecturer]: And I'm sure you've seen that you can multiply, you know, this by $\psi^*$ and this by $\psi$ to derive the equation for the probability current. That's just, you know, a poor man's way of doing Noether's theorem in this case. Okay? So you understand that this is the kind of structure you want. But the problem with this guy, as we've seen in the previous class, is that it's not relativistic. It leads to a finite probability to find the particles infinitely far away instantly; it has all these problems.
+
+[00:20:30]
+[Lecturer]: So obviously Dirac wanted to solve these problems. And, you know, people who just, you know, tried to solve this initially had all sorts of ridiculous ideas. So they know that they need a first derivative. So you could say, "Okay, maybe let's just write this equals to $-\sqrt{\nabla^2 + m^2}$ acting on $\psi$." Okay, so this is like a possible solution. But this is a horrible, horrible operator, right? It has derivatives to all orders, it's highly nonlocal, it's a disaster. Okay?
+
+[00:21:20]
+[Lecturer]: So this, if you like, this is really the kind of state of mind that Dirac started with. He's looking for some sort of operator that can obey this kind of linear relation, such that if I apply the Hamiltonian twice — okay, and I'll get to that in a moment — it will give us something that looks like, you know, this equation. Where — so if I apply this twice, now from here I apply it twice, I get $-\partial_t^2 \psi = (-\nabla^2 + m^2) \psi$. I just apply the Hamiltonian twice. Okay? And that's what we're looking for.
+
+[00:22:15]
+[Lecturer]: So we're looking for a clever way to take this square root, not the stupid, you know, straightforward way. And that's where Dirac's brilliance came in. Okay? So how did he solve it? So I call this Dirac's... So what Dirac says, he says: "Let's relax a little bit with all the algebra, okay, that we learned in kindergarten, and think about it a little bit more generally."
+
+[00:23:10]
+[Lecturer]: He says: $\frac{\partial \psi}{\partial t} = (\vec{\alpha} \cdot (-i \nabla) + \beta m) \psi$. This is our Hamiltonian. And right now these $\vec{\alpha}$ and $\beta$ are unknowns. I don't know what they are. But let's go with this, and the idea will be that this is a linear operator, okay? A linear operator, and local and well-behaved, not like this guy. And then, as we did over there, we can just apply the Hamiltonian twice.
+
+[00:24:00]
+[Lecturer]: So we can write $-\frac{\partial^2 \psi}{\partial t^2} = (\vec{\alpha} \cdot (-i \nabla) + \beta m)^2 \psi$. We want this to be equal to $(-\nabla^2 + m^2) \psi$. That's what we want to demand, basically. So let's write what this is explicitly, without jumping into too many conclusions.
+
+[00:24:18]
+[Lecturer]: We can write that $\alpha$, minus—sorry, minus $i$, here there's a dot product, $(-i \vec{\alpha} \cdot \nabla + \beta m)^2$, is equal to... Here there's a dot product. Okay, so this is... So the first terms are obvious, like I open this guy, so I get here like $\alpha$... Ah, I didn't mention this, by the way. When I write $\vec{\alpha}$, right, there is like an $\alpha_x$, $\alpha_y$, and $\alpha_z$, and we have this $\beta$. All of them are unknown for us. Okay? For the time being.
+
+[00:25:00]
+[Lecturer]: Now let's open this guy. So the first terms are the ones we're looking for. We have $\alpha_x^2 \partial_x^2 - \alpha_y^2 \partial_y^2 - \alpha_z^2 \partial_z^2 + \beta^2 m^2$. But then we have additional terms, right? We have, for example, the mixture between these terms in here, so we will have something like $(\alpha_x \alpha_y + \alpha_y \alpha_x) \partial_x \partial_y$,
+
+[00:25:45]
+[Lecturer]: minus, say, $(\alpha_x \alpha_z + \alpha_z \alpha_x)$ times $\partial_x \partial_z$, okay, minus $(\alpha_y \alpha_z + \alpha_z \alpha_y) \partial_y \partial_z$, and then we have $-i (\alpha_x \beta + \beta \alpha_x)$ times $\partial_x$, minus $i (\alpha_y \beta + \beta \alpha_y) \partial_y$, minus $i (\alpha_z \beta + \beta \alpha_z) \partial_z$. Okay?
+
+[00:26:30]
+[Lecturer]: And we want basically this to be equal to $\partial_x^2 + \partial_y^2$—sorry, minus! Minus, minus, $-\partial_z^2 + m^2$. So this leads us to the conclusion that... Okay, so first thing we... what can we say about these $\alpha$?
+[Student]: They anti-commute.
+[Lecturer]: Yeah. They're not numbers. Okay? We're not going to get away with numbers. That's...
+
+[00:27:10]
+[Student]: When you're saying "not numbers", do you mean not c-numbers, or necessarily... because they could be...
+[Lecturer]: Yes. Okay. So, yeah, I mean not regular numbers, the ones we're used to from kindergarten. No need to be a clever clogs. Like in... did you ever watch Peppa Pig? No?
+[Student]: No.
+[Lecturer]: So there's a kid, there's like the elephant kid, I don't remember his name, but he's like super smart, he knows everything.
+
+[00:28:00]
+[Lecturer]: Every time someone asks like a scientific question or something, he immediately gives the answer. And then they always say he's a clever clogs. No, no, let's be commoners, you know. We're not... we don't know Grassmann variables and stuff. We will in the next lecture, but for now we don't know them. So this is very weird. Of course for mathematicians, you're right, like Grassmann was already known, and you can represent these guys as Grassmann variables.
+
+[00:28:45]
+[Lecturer]: But the bottom line is that these $\{\alpha_i, \alpha_j\}$ need to obey something we call the Clifford algebra. And $\{\alpha_i, \beta\} = 0$, and then $\alpha_i^2$—okay, and then $\beta^2 = 1$. And so this is called Clifford algebra.
+
+[00:29:30]
+[Lecturer]: And, you know, you can represent these objects in different ways; you can choose how to represent them, you can do it in many ways. One of them would be using Grassmann variables. But the point is that, you know, regular c-numbers can't obey this condition. And that's his ingenious idea, that he understood that what, you know, the way we're used to thinking about things, we need to relax that and allow ourselves to think more generally.
+
+[00:30:15]
+[Lecturer]: And one way to represent these is using matrices. So $\alpha_j$ and $\beta$ can be matrices. And the amazing thing is that it turns out that if you have three of these guys—three dimensions—and you have one additional matrix, this $\beta$, and you want to obey this, you can convince yourself that for three... you actually need four, you basically need four anti-commuting objects like this. If you want to represent them with matrices, the minimal size that you can have is $4 \times 4$. $\alpha_j$ can be matrices; minimal size—minimal rank, let's call it—minimal rank in 3D is $4 \times 4$.
+
+[00:31:05]
+[Lecturer]: Okay? So, now how can you think about it? You can think about it using Pauli matrices. So Pauli matrices obey the Clifford algebra because they anti-commute. But the problem is that we only have three of them, right? There is no additional $\sigma$. So we need to go at least $4 \times 4$. Okay? Now why not $3 \times 3$? That's a good question. I don't know if the Gell-Mann matrices can... probably not, probably they can't be brought to this form. But that's basically the point.
+
+[00:31:55]
+[Lecturer]: So he understood that if we want to write a well-behaved Lorentz-invariant, or, you know, relativistic—let's put it that way—wave equation which is equivalent to the Schrödinger equation, we are forced to use matrices. And as it will follow, in this way, he basically discovered—or I don't know if it's called "discovered"—he explained the origin of spin and of antimatter in one shot. Boom, just like that. And all just because he was trying to write a relativistic theory.
+
+[00:32:45]
+[Lecturer]: So if we want to represent them in this way, you know, one representation—there are many representations, you can transform between different representations—but one representation would be to use... you know, these would be identity matrices which are $2 \times 2$. Let me even maybe write it $2 \times 2$, $2 \times 2$. So $\beta$ would just look like, you know, $\tau_z$. We can think about this like $\tau_z \otimes I$ in the $2 \times 2$ space.
+
+[00:33:35]
+[Lecturer]: And then these $\sigma$ guys—not $\sigma$, sorry, what am I talking about—these $\alpha_j$ guys are basically $\sigma_j, \sigma_j$, Pauli matrices, which would be $\tau_x \otimes \sigma_j$. That's one representation which obeys this algebra.
+[Student]: What is $\tau$? The Pauli...
+[Lecturer]: $\tau$, $\tau$ is also Pauli matrices, which I distinguish from these Pauli matrices because they're different spaces, by calling it $\tau$ and $\sigma$.
+
+[00:34:15]
+[Lecturer]: So I don't know, what is your background? You're doing a Master's here?
+[Student]: Yeah.
+[Lecturer]: With what group?
+[Student]: Eliya [inaudible].
+[Lecturer]: With?
+[Student]: Eliya [inaudible].
+[Lecturer]: Ah, Eliya. Okay. So, then, okay, then for example, I'm sure you're going to encounter graphene at some point, and in graphene, this $4 \times 4$ structure also emerges naturally, because you have two Dirac points, but you also have spin.
+
+[00:35:05]
+[Lecturer]: So, sometimes—in fact, you have more than that, because you also have sublattice. Sorry, spin is unimportant here because there is no spin-orbit coupling. So you have sublattice, but you also have two different what they call valleys. So then often, if you want to distinguish, you know, the valley degree of freedom from the sublattice degree of freedom, then you use like $\tau$ for one and $\sigma$ for the other. It's very common. Okay?
+
+[00:35:50]
+[Lecturer]: Okay. So, any questions up to this point? How are we with time? Pretty good, pretty good. No questions? It's quite elegant, right? Okay. So, wave solutions of Dirac's equation.
+
+[00:36:35]
+[Lecturer]: Let's get acquainted with this. So what we need to do now is we need to write some sort of spinor. It's called a spinor. So $\psi(x)$ as it appears in... Okay, let me write the equation for a moment. So, okay, I have it here. You see this is the equation. So we need to understand exactly what we mean. What we mean is that $\psi$ is going to be something like, you know, $\psi_1$, $\psi_2$, $\psi_3$, and $\psi_4$. Each one of them is a function. This is what we call a spinor. Okay? And has four components.
+
+[00:37:20]
+[Lecturer]: We can interpret—it requires, you know, to work in the right basis and so on, but you can interpret like these two components as, you know, two spin components of, say, particles, and these two spinors as holes, or something of that sort, okay, or antimatter. But we'll see more of that later. Okay? And then we can—therefore we can write $\psi(x)$ as something like $e^{i p_\mu x^\mu}$ times, say, $u$, and $u$ is going to be our spinor. So times some spinor, say $(u_1, u_2, u_3, u_4)$, like that.
+
+[00:38:05]
+[Lecturer]: We're going to put that in the equation and see what it gives us. So, ah, and $p_\mu$, right? $p_\mu$ is something like, you know, $E$, $p_0$ or $E$, just the energy, and $\vec{p}$. And then $p^\mu$—oh, maybe it's like this, and $p_\mu$ is $E$ and $\vec{p}$. Okay?
+
+[00:38:55]
+[Lecturer]: So easiest case: easiest case is $\vec{p} = 0$. In that case, the Hamiltonian just becomes $p_0 - m$ times identity, and here we have $p_0$—so $p_0$, yeah, $p_0$ is $E$. $p_0$ is $E$, okay? $p_0 + m$ times identity. This whole thing is acting on, you know, this... maybe let's call it $u$ and $v$. So these two guys we can denote them by $v$, and these two guys by $u$. And then the idea would be that we see that there are two branches, right?
+
+[00:39:45]
+[Lecturer]: There is one branch with... So, this thing is a particle at rest, okay? This means that we have a particle at rest, and we find basically two solutions, okay? So we have two solutions with $p_0 = m$, and these two solutions are $(1, 0, 0, 0)$—or they are spanned at least by the space $(1, 0, 0, 0)$ and $(0, 1, 0, 0)$. Okay?
+
+[00:40:30]
+[Lecturer]: And then we have another solution with $p_0 = -m$, which is the antiparticle: $(0, 0, 1, 0)$ and $(0, 0, 0, 1)$. And in principle we can boost these solutions to a finite momentum state; we'll discuss how to do that in a second. But these in principle give us basically everything we need. But let's continue anyway, and look at some other example. This shows us that on the energy axis, when we look at $p_0$, we have two solutions: one with negative mass and one with positive.
+
+[00:41:15]
+[Lecturer]: Now let's give them some dispersion. So another thing we can do is look at the case of $\vec{p} \neq 0$, but $m = 0$. That's also a case which is relatively simple. Then our Hamiltonian looks like $p_0$, $p_0$, $\vec{\sigma} \cdot \vec{p}$, $\vec{\sigma} \cdot \vec{p}$. And this thing acts on $u$ and $v$ and equals zero. So we basically have two equations: $p_0 u + \vec{\sigma} \cdot \vec{p}$—
+
+[00:42:00]
+[Lecturer]: By the way, when I write just a constant, like I don't specify a matrix, it's assumed that it's proportional to the identity matrix, okay? So you have to be careful with that, because sometimes it becomes tricky—times $v$ is equal to zero, and then $p_0 v + \vec{\sigma} \cdot \vec{p}\, u = 0$. And then we can take the difference and sum of these equations, right? And we can define new fields which are like $\phi$—what did I call these guys? Okay, let's call them $\chi$.
+
+[00:42:50]
+[Lecturer]: I apologize in advance with, you know, naming stuff. I'm not sure I chose the most consistent and best notations, but I think it's simple enough to like follow. So this is called the Weyl representation. So you can think about this thing, actually, as a transformation, because these are $2 \times 2$ spinors, and before I was asked about this $\tau$ basis.
+
+[00:43:35]
+[Lecturer]: So there is a unitary transformation that I can perform on this matrix which would basically take these guys from the off-diagonal to the diagonal. It's like block-diagonalizing this Hamiltonian. And that would be exactly $\tau_x$. If I apply $\tau_x$ on both sides, it is going to switch—it's going to like transform these guys. Sorry, not $\tau_x$. No, no, no, no, no. Sorry, no, no, no. The transformation is not $\tau_x$.
+
+[00:44:25]
+[Lecturer]: The transformation—the transformation matrix is one over—like $\frac{1}{\sqrt{2}}$ times $(1, 1; 1, -1)$, which is exactly what I wrote here. Okay, that's the unitary transformation, but the point is that now it's a $4 \times 4$, so each one of these guys is just an identity matrix, okay? I multiply this on both sides, and it's just going to transfer these guys here. And this is exactly the transformation you see.
+[Student]: It's like a Hadamard gate.
+[Lecturer]: It's like a Hadamard gate. It is. It's a Hadamard gate, but the $4 \times 4$ version. Yeah, that's true.
+
+[00:45:10]
+[Lecturer]: But the point is that when we change the basis, it's basically... we're not looking anymore at these, you know, particles and holes anymore, or particles and antiparticles. We're now looking at the—this is called like the helical or the Weyl representation. And, but let's continue the solution and I'll explain exactly what the difference is.
+
+[00:45:55]
+[Lecturer]: But if we do that, okay, then we get two equations that look like $(p_0 - \vec{\sigma} \cdot \vec{p})$ acting on, say, $\chi$ equals to zero, and $(p_0 + \vec{\sigma} \cdot \vec{p})$—wait, let me think about this for a moment. Sum... no, it's the other way around: this is minus, this is plus, $\eta = 0$. Okay? And now this is an equation that's very easy to solve, because this matrix $\vec{\sigma} \cdot \vec{p}$ is equal to...
+
+[00:46:40]
+[Lecturer]: this is basically $\cos \theta_p$, $e^{-i \phi_p} \sin \theta_p$, $e^{-i \phi_p} \sin \theta_p$, and cos—and $-\cos \theta_p$. And this thing is diagonalized—this matrix is diagonalized by a matrix which has the structure $U$—maybe I'll call it like $\mathcal{U}$, like this, not to confuse it with the other guy—
+
+[00:47:25]
+[Lecturer]: which is $\cos(\theta_\pi / 2)$, $-\cos(\theta_p / 2)$—sorry, not $\theta_\pi$, $\theta_p / 2$—and then we have $e^{i\dots}$—let me look at my... $e^{-i \phi_p} \sin(\theta_p / 2)$, $e^{i \phi_p} \sin(\theta_p / 2)$.
+
+[00:48:10]
+[Lecturer]: And these are basically two vectors, right? Because a unitary transformation—this is basically, you know, this column is one eigenvector and this is the other eigenvector. And what these eigenvectors represent is basically a spinor—a $2 \times 2$ spinor, spin—which is pointing along the direction of the momentum.
+
+[00:48:20]
+[Lecturer]: It's actually a mapping between a 3D vector which lives on a sphere and the $2 \times 2$ complex, you know, spinor. It's basically a mapping from $\mathrm{SU}(2)$ to $\mathrm{SO}(3)$. Okay?
+
+[00:49:00]
+[Lecturer]: So this tells us that the eigenvectors are basically spins which are pointing in the same direction of momentum. And the difference between these two things is who, you know, who has negative energy and who has positive. So in this case, the positive energy states are going to be the ones where spin is pointing along the momentum, and the negative energy states are going to be the ones where spin is pointing against the momentum. And here it's going to be the opposite.
+
+[00:49:40]
+[Lecturer]: And then you can ask, what are the eigenvalues of this matrix? Do you know what the eigenvalues of this matrix is? The eigenvalues, which we can denote by $p_0$, is what?
+[Student]: Plus minus half?
+[Lecturer]: Plus minus one half?
+[Student]: Yeah.
+[Lecturer]: No, it's not plus minus one half, although it's close—you're thinking about spin. So first of all, the spin operator $\mathbf{S}$ is $\frac{1}{2}\boldsymbol{\sigma}$. That's where the one half comes from.
+[Student]: So plus minus one.
+[Lecturer]: One. Sorry. But it's not one, because there's a prefactor.
+[Student]: It's $p$.
+[Lecturer]: It's $p$. It's basically just the magnitude of $\mathbf{p}$. Okay? So let me draw that dispersion for you.
+
+[00:50:30]
+[Lecturer]: Soon we'll go on a break. I have an exam running in the background, so I need... sorry about that. It's a mess. Okay. So.
+
+[00:51:10]
+[Lecturer]: So what we basically have is that these $\chi$ particles...
+[Student]: $\mathrm{SO}(3)$ is the Lorentz group?
+[Student]: No. $\mathrm{U}(3)$ is the Lorentz... It's the rotations.
+[Lecturer]: Yeah, it's just...
+
+[00:51:50]
+[Lecturer]: Okay, so it looks something like this. And let's assume that this is like $p_x$, this is $p_y$, and I'm looking at the plane of $p_z = 0$. This is $p_z = 0$, and this is $p_0$, or $E$, if you like. Then what I have is that here the spins are pointing along the momentum direction, and here they're pointing kind of against. Okay?
+
+[00:52:30]
+[Lecturer]: And then for the $\eta$ guy, the picture is exactly reversed. $p_0$, $p_x$, $p_y$. I have the same dispersion, and this slope here is basically just $|\mathbf{p}|$. This cone is called a Dirac cone. Too bad, should have brought some ice cream. Maybe we can go on a break, go get a cone. And here it's exactly the opposite: here the spins are going to point inwards. So what you see, and here they're going outwards. So for every energy—what?
+[Student]: The cone lines are at the speed of light?
+[Lecturer]: The cone lines are... that really depends—
+
+[00:53:05]
+[Lecturer]: Shall we continue? So, what I was about to say before we were interrupted is that these particles $\chi$ and $\eta$ have a dispersion relation—this kind of conical dispersion relation, where spin is locked to momentum. And we see that on the other hand, when we take the momentum to...
+
+[00:53:45]
+[Lecturer]: So, okay, sorry, what am I talking about? But you can see that these solutions are very different from these solutions. These solutions we had these kind of positive and negative energy—also here we have positive and negative energy—but they're exactly in a different basis, right? Because these guys were kind of diagonal in the basis that we chose $\beta$ to be, and these guys are exactly some sort of superposition.
+
+[00:54:25]
+[Lecturer]: So if we want to interpret this $m$ and this $-m$ as matter and antimatter, then as, you know, in this Weyl basis—let me mention, it's called the Weyl basis, or chiral basis, whatever—in this basis, the particles are actually a superposition of these negative and positive energy states that we had before.
+
+[00:55:05]
+[Lecturer]: And what will happen—in a second I'm going to show you the... oh, sorry—in a second I'm going to show you the solution in the case where we have both mass and momentum, and then what we're going to have is we're going to have some extrapolation between, you know, at very small momentum it's going to be this guy, and at very large momentum it's going to be these guys. There'll be some continuous extrapolation between these two things. So that, you know, as you increase the momentum, when you're in the Newtonian limit, for example, then you're very close to these solutions. And then we can interpret these guys as like two spin components of particles and two spin components of antiparticles. And when people talk about particles and antiparticles in CERN experiments, they're talking about this. But then as you boost the particles to like very high momentum, then you get these—you're much closer to these ones. And then it's actually a superposition of particles and holes.
+
+[00:55:50]
+[Lecturer]: Okay? So let's see the solution for general—in the general case.
+
+[00:56:35]
+[Lecturer]: So we have $\mathbf{p} \neq 0$ and $m \neq 0$. Then it's not so obvious—you know, we need to diagonalize a $4 \times 4$ Hamiltonian. We can still do that. So we have $\chi_1$ is... So I'm writing now the four eigenvectors which have... so we're going to have—we're basically going to have $E_{\mathbf{p}} = \pm \sqrt{\mathbf{p}^2 + m^2}$ [says "over", corrects to "plus $m^2$"].
+
+[00:57:20]
+[Lecturer]: Then we're going to have solutions which look like $(\mathbf{p} \cdot \boldsymbol{\alpha} + m\beta) \chi_\pm(\mathbf{p}) = \pm E_{\mathbf{p}} \chi_\pm(\mathbf{p})$, and then we're going to have another set of kind of particles which are these $\eta$ particles, which are also $\pm E_{\mathbf{p}}$.
+
+[00:58:00]
+[Lecturer]: So, for each—and these can really be interpreted as time-reversed partners, or... Okay, I'll explain more in a moment, but the point is that we're going to have two of these $\chi$ particles which come in two flavors, or two branches—one with positive energy and one with negative energy—and same thing here. And the point is that when we take $\mathbf{p}$ to zero, they exactly will become these guys, and when we take $\mathbf{p}$ to be very, very large, they're exactly going to become these guys.
+
+[00:58:45]
+[Lecturer]: Then we can kind of—I gave them the same label as $\chi$ and $\eta$, but obviously when I take $\mathbf{p}$ to zero they're no longer $\chi$ and $\eta$, they're actually the $u$ and $v$ matter and antimatter that we had over there.
+
+[00:59:25]
+[Lecturer]: And then these $\chi$s are given by—let me write them here. So we have $\chi_- = \frac{1}{\sqrt{2}}$, and then $(-\beta_+ \hat{k}_-,\; \beta_+ \hat{k}_z,\; 0,\; \beta_-)^T$. Then we have $\chi_+ = \frac{1}{\sqrt{2}}$, $(\beta_- \hat{k}_-,\; -\beta_- \hat{k}_z$—I hope I didn't make a mistake here—$0,\; \beta_+)^T$.
+
+[01:00:15]
+[Lecturer]: Then we have $\eta$—bless you—$\frac{1}{\sqrt{2}}$, is $(-\beta_+ \hat{k}_z,\; -\beta_+ \hat{k}_+,\; \beta_-,\; 0)^T$. And then the last one is $\eta_+ = \frac{1}{\sqrt{2}}$, and then we have $(\beta_- \hat{k}_z,\; \beta_- \hat{k}_-,\; \beta_+,\; 0)^T$.
+
+[01:01:00]
+[Lecturer]: And so $\beta_\pm$ in this case is equal to the square root of $1 + \frac{m(m \pm E_{\mathbf{p}})}{k^2}$. $k^2$ is like $k_x^2 + k_y^2 + k_z^2$. And then $\hat{k}_z = \frac{k_z}{k}$, and $\hat{k}_\pm = \frac{k_x \pm i k_y}{k}$, which is also just—oh, sorry. Sorry, what I mean is that... sorry, sorry, sorry... Yes. Okay. Yeah, like this.
+
+[01:01:45]
+[Lecturer]: And this is also equal to $e^{i\phi_k}$, if you like, if you're working with polar coordinates.
+
+[01:02:20]
+[Lecturer]: And then the dispersion now—let me plot the dispersion here. Instead of being these kind of cones, they're going to be cut off at some mass. So particles are kind of Newtonian down here, as you already know from your... And this is two times the mass. Two times the mass. Okay?
+
+[01:03:00]
+[Lecturer]: Now, a few properties of these $\chi$s and $\eta$s—properties of $\chi$ and $\eta$—which you may find useful. Okay, so first of all, the way I've written them, they're all orthogonal to one another. So $\chi_\alpha^\dagger \chi_\beta = \delta_{\alpha\beta}$. Same thing for the $\eta$: $\eta_\alpha^\dagger \cdot \eta_\beta = \delta_{\alpha\beta}$. And $\chi_\alpha^\dagger \eta_\beta = 0$. And $\alpha$ and $\beta$ in this case are not the $\alpha$ and $\beta$ we had before—they're just $\pm$, okay?
+
+[01:03:55]
+[Lecturer]: And then we also have that $\chi_\pm^\dagger \gamma$—oh, $\beta$, sorry—$\chi_\pm = \eta_\pm^\dagger \beta \eta_\pm$—now this is the $\beta$ from Dirac's matrix, okay?—equals $\frac{m}{E_{\mathbf{p}}}$.
+
+[01:04:45]
+[Lecturer]: And then $\chi_+^\dagger \beta \chi_- = \chi_-^\dagger \beta \chi_+ = -\frac{p}{E_{\mathbf{p}}}$. And $\eta^\dagger \gamma^0$—$\gamma^0$, I keep writing $\gamma^0$ because I messed up... This guy is also $-\frac{p}{E_{\mathbf{p}}}$.
+
+[01:05:30]
+[Lecturer]: Oh, I wrote here $E_{\mathbf{p}}$ and then $k$, but what I really mean is $E_{\mathbf{k}}$. Okay? $E_{\mathbf{k}}$—$p$ and $k$, I exchanged them, sorry. Both of them are the same, just momentum. Okay?
+
+[01:06:05]
+[Lecturer]: And then we can define—then we can define $\bar{\chi}_\pm$ as $\chi_\pm^\dagger \gamma^0$, and same thing $\bar{\eta}_\pm$—this is a definition—is $\eta_\pm^\dagger \gamma$... not $\gamma^0$, $\beta$. Okay?
+
+[01:06:45]
+[Lecturer]: And then you can summarize these things easier, like $\bar{\gamma}_\pm \gamma_\pm$ [meant $\bar{\chi}_\pm \chi_\pm$] $= \bar{\eta}_\pm \eta_\pm = \pm \frac{m}{E_{\mathbf{p}}}$. And $\bar{\chi}_\pm \chi_\mp = \bar{\eta}_\pm \eta_\mp = -\frac{p}{E_{\mathbf{p}}}$. And $\bar{\chi}_\alpha \eta_\beta = \bar{\eta}_\alpha \chi_\beta = 0$. So there is some orthogonality which is conserved even when you look at the bars and not at the daggers.
+
+[01:07:25]
+[Lecturer]: And then the last thing I want to state is that $\chi_\pm \bar{\chi}_\pm + \eta_\pm \bar{\eta}_\pm = \frac{1}{2E_{\mathbf{p}}} (E_{\mathbf{p}}\beta \mp \mathbf{p} \cdot \beta\boldsymbol{\alpha} \pm m)$.
+
+[01:08:15]
+[Lecturer]: Okay? So this guy here is like... okay, never mind, forget about that. Okay, so this thing, we're going to use that. Now notice that unlike the other equations, this one is an outer product. It's an outer product, so it gives a matrix. Okay? Good. That's some useful identities you might need when you make all sorts of calculations.
+
+[01:09:05]
+[Lecturer]: Okay, now—now let's talk about the Dirac gamma matrices.
+
+[01:09:45]
+[Lecturer]: So, it is customary to define—so typically people don't use this $\alpha$ and $\beta$. They use something called gamma matrices. And they're defined as follows: $\gamma^0 = \beta$, $\gamma^j = \beta \alpha^j$. Okay? And then we can define a four-vector $\gamma^\mu = (\gamma^0, \gamma^j)$. Okay? And we can define $\gamma_\mu = g_{\mu\nu} \gamma^\nu$—sorry, no, no, sorry, sorry, $g_{\mu\nu} \gamma^\nu$. Okay?
+
+[01:10:40]
+[Lecturer]: And therefore, using this notation, I can take—so originally I have $\frac{\partial}{\partial t}$... sorry... I have—okay, I have $-i \frac{\partial}{\partial t} - \boldsymbol{\alpha} \cdot \nabla$ plus—sorry, $-m\beta$, all this acting on $\psi$ is equal to zero.
+
+[01:11:30]
+[Lecturer]: This is the Dirac equation that we have. So I can multiply the Dirac equation by $\beta$ from the left, okay? And I get the equation $i\gamma^\mu \partial_\mu - m$ is equal to $\psi$ [meant $(i\gamma^\mu \partial_\mu - m)\psi = 0$]. Okay, that's much more elegant. Okay, so this is the Dirac equation written in terms of the gamma matrices.
+
+[01:12:05]
+[Lecturer]: And you'll find that often in the literature, when vectors are contracted with the gamma matrices, they are slashed. So it means that, for example, instead of writing $\partial_\mu$—sorry, $\gamma^\mu \partial_\mu$—people write just $\not{\partial}$. You'll see that often. Or if you have $\gamma^\mu p_\mu$, then that'll be just $\not{p}$. And what they really mean—this guy is a matrix. It's a sum with, you know, $p_x$ along $\gamma^1$, and $p_y$ times $\gamma^2$, plus $p_3 \gamma^3$, plus, you know, energy times $\gamma^0$.
+
+[01:12:30]
+[Lecturer]: Now I want you to notice that $\gamma^0$, okay, is Hermitian. But the other gammas, $\gamma^j$, they're actually anti-Hermitian. Okay, it's very easy to show. Someone want to explain to me why it has to be that way?
+
+[Student]: Because of the Pauli matrices?
+
+[Student]: So they anticommute, because of the Clifford algebra?
+
+[01:13:15]
+[Lecturer]: No. It's because this thing is basically a Hamiltonian. So the whole point is that this is a matrix. This is a time derivative of the wave function times a matrix times the wave function. If we want it to be probability conserving, then this matrix has to be Hermitian. It means that $\alpha$ and $\beta$ are Hermitian. Okay? It is related. Actually, you are right that it's related to the anticommutation, because that's how you show that it is anti-unitary. But the first step is to argue that these guys are unitary—are Hermitian. Sorry, did I say... this is anti-Hermitian, not anti-unitary. Hermitian.
+
+[01:14:15]
+[Lecturer]: So the point is that then if they're Hermitian, then you see $\alpha_j$—like $(\beta \alpha_j)^\dagger$, written over there, is $\alpha_j \beta$ because they're Hermitian, which is equal to $-\beta \alpha_j$. Okay? So it's a combination of the Clifford algebra and the fact that they must be Hermitian. Okay.
+
+[01:15:00]
+[Lecturer]: Yeah, another thing that is... And then finally, one last thing is that—which you can show—so from this, you can conclude that $\gamma^{j\dagger}$ is actually equal to $\gamma^0 \gamma^j \gamma^0$, or you can even argue that $\gamma^{\mu\dagger} = \gamma^0 \gamma^\mu \gamma^0$. It works for all four components. It just gives a minus sign, and all the $\gamma^j$'s anticommute with $\gamma^0$, and $\gamma^0$ doesn't, so you get the minus and plus signs for their Hermiticity.
+
+[01:15:45]
+[Lecturer]: And this will bring us now to the four-probability that we... you know, the whole reason we went on this adventure is to, you know, find the four-current. So let's find the probability current associated with these Dirac particles: four-probability current.
+
+[01:16:20]
+[Lecturer]: So we have $i \gamma^\mu \partial_\mu \psi - m \psi$, okay? And therefore we have $-i \partial_\mu \psi^\dagger \gamma^{\mu\dagger} - m \psi^\dagger$, okay? These two equations are basically the equation and its complex conjugate. Now let me take this and multiply it by $\bar{\psi}$, okay? And now—
+
+[01:17:00]
+[Student]: $\bar{\psi}$ is $\gamma^0$...
+
+[Lecturer]: Oh, sorry, this is supposed to be bar. Bar, bar. Wait a second. What?
+
+[Student]: When you're writing $\bar{\psi}$, you mean multiplied by $\gamma^0$?
+
+[Lecturer]: Yes, yes. $\bar{\psi} = \psi^\dagger \gamma^0$. Yeah, sorry. Yeah, just like for the $\chi$'s—
+
+[Student]: Yeah.
+
+[Lecturer]: —over here. Okay, but wait a second. Something here is bothering me.
+
+[01:17:35]
+[Lecturer]: Let's do this properly. So, sorry, so let's start from daggering. Let's start from the... This dagger procedure is definitely correct, okay? Right, no one has any arguments here. So I can write, instead of this thing, I can write $-i \partial_\mu \psi^\dagger \gamma^0 \gamma^\mu \gamma^0$—okay, or let's put it upstairs, doesn't matter—$- m \psi^\dagger$.
+
+[01:18:15]
+[Lecturer]: Now let me multiply everything from the right by $\gamma^0$. So then these two guys, they just become $\bar{\psi}$. I multiply by $\gamma^0$, this guy—they're basically, how do you say, their own inverse—so you get $-m \bar{\psi}$, okay? And therefore I can erase this guy and write $\bar{\psi}$, and then I have $-i \partial_\mu$ like that.
+
+[01:19:00]
+[Lecturer]: And this whole thing is equal to zero. But let me still multiply it by $\psi$ and equate it to zero. So now I'm going to take—so this was, you know, forget about this—I'm going to take this equation and this equation, and I am going to take the difference between the two. Okay? So this minus that. So this guy will cancel out, and then I get something that looks like $\partial_\mu$ times, yeah, I have $i \bar{\psi} \gamma^\mu \psi = 0$.
+
+[01:19:45]
+[Lecturer]: So the conserved current—and we'll get that also from Noether's theorem later—is $\bar{\psi} \gamma^\mu \psi$. Okay? And indeed...
+
+[01:20:25]
+[Lecturer]: So we see that in Dirac theory, the bilinear—this bilinear—so $j^0$, that's basically the charge, that's $\psi^\dagger \psi$, which is positive definite, and so on and so forth, as we wanted. And then $\vec{j}$, the current, is just $\psi^\dagger \vec{\alpha} \psi$.
+
+[01:21:05]
+[Lecturer]: Okay, now, because I'm not a big expert on relativistic field theory, I'm not going to dwell too much into this, but, you know, I might as well just mention that this four-current here, we expect it to transform like a four-vector transforms. Basically, we can boost it. So what we want to argue is that if I transform to a new basis, prime, I can boost $\Lambda^\mu{}_\nu j^\nu$, which is just $\bar{\psi}$, right, $\Lambda^\mu{}_\nu j^\nu \psi$. Okay? Sorry, not $j$, $\gamma$.
+
+[01:21:55]
+[Lecturer]: So what I'm trying to say is that you can transform the gamma matrices; you can boost the gamma matrices. But you could imagine that this boost can also be performed on the $\psi$'s themselves. So I could take the $\psi$ and transform it. So I want to assume that there is something like $\psi'_j(p)$—so $j$ would be like the component of the spinor; we have like four components. This would be the component, and $p$ is the momentum.
+
+[01:22:30]
+[Lecturer]: Okay? Then I want this to be equal to $S_{jl}$, some matrix, some unitary matrix, which is a function of the boost, okay, and that gives me $\psi_l$ of the boosted $p$. So this matrix takes care of the, you know, of the components of these different $\psi$'s, and this takes care of the momentum boost.
+
+[01:23:15]
+[Lecturer]: So from this thing, I'm not going to, you know, derive all this algebra. This is like a Lie—no, this is like—there's a Lie group associated with this continuous transformation. I'm not going to get into that, but I just want you to know that one can do that. One can obtain, you know, some relation is equal to, you know, this boost $\gamma^\nu$. And yeah, and you need to search like what are these matrices. And if you have them, then you can perform the Lorentz boost as a unitary transformation on your wave function. Okay?
+
+[01:24:10]
+[Lecturer]: And then everything is inherently Lorentz invariant, because, yeah, because of the structure of the Hamiltonian or the equation, it's explicitly Lorentz invariant. Okay. Yeah, now I want to talk about the properties of Dirac matrices. How much time do I have, by the way?
+
+[01:24:55]
+[Lecturer]: So there are 16—there are 16 independent combinations of Dirac's gamma matrices. And it's not surprising, because these are $4 \times 4$ matrices, and therefore they can span—we need to span, you know, all Hermitian matrices over $4 \times 4$ space, [which] is exactly 16 elements. The diagonal, the off-diagonal has to obey Hermiticity—Hermitianity, Hermiticity.
+
+[01:25:50]
+[Lecturer]: So then we have—we can group them. So we can group them according to symmetries. So the identity and $\gamma^0$ are basically scalars, okay? Then there is $\gamma^5$, which is what we call a pseudoscalar. I'll explain maybe later what I mean by that exactly. So here we have two, here we have one. Now what is $\gamma^5$? I didn't mention what $\gamma^5$ is. $\gamma^5 = i \gamma^0 \gamma^1 \gamma^2 \gamma^3$. Okay?
+
+[01:26:45]
+[Lecturer]: Then we have $i \gamma^j$, that's a vector, with three. Now, you can see that $\gamma^j$ has the same symmetries as momentum, right? Because when I write it here, see, $i \partial_\mu$ is momentum. So that means that, for example, it's odd under inversion and odd under time reversal, then $\gamma$ has to have the same symmetries. Okay?
+
+[01:27:45]
+[Lecturer]: And using this, we can kind of work out what are the symmetries of different bilinears, and that is extremely useful. I'll talk about that in a moment. But anyway, we can construct another—by the way, right now I'm constructing all Hermitian matrices. That's why I multiply this by $i$; it makes it Hermitian. But it doesn't really matter. Here we also have three of these guys, and these guys are different from these guys, multiplied by $\gamma^0$. And then we have $\gamma^i \gamma^j$, which also has three combinations. And then we have $\gamma^0 \gamma^5$, which is one combination, and $\gamma^5 \gamma^j$, which is three combinations. Together that gives us 16.
+
+[01:28:40]
+[Lecturer]: And each one of these groups has a different, distinct symmetry. Okay? Now, when is this useful? So, one of the papers I wrote in 2019 was about superconductivity in Dirac semimetals. So it turns out that in condensed matter systems, there is—despite the fact that the particles are non-relativistic—effectively in the material they acquire a dispersion relation which is equivalent to Dirac theory. And then all this beautiful math becomes relevant at low energy there.
+
+[01:29:35]
+[Lecturer]: And we were thinking about the question: what happens if you have superconductivity in such a compound? And in particular, how ferroelectric or polar phonon modes couple to the Dirac theory. And then one approach could be to, you know, do some ab initio calculation, taking into account, you know, the positions of all these ions and, you know, their charge and, you know, modeling them in real space and thinking about some lattice deformation and seeing how that modifies the energy and everything.
+
+[01:30:20]
+[Lecturer]: But a much simpler approach is just to base it on symmetry, because using these Dirac matrices, we know which Dirac combination is odd under inversion, like a polar phonon, but not odd under time reversal. And that's exactly this triplet. And it turns out that this is what couples to a vector which breaks inversion.
+
+[01:31:05]
+[Lecturer]: But you can also break inversion in a different way. Like you can break not with a vector; you can just have a system that doesn't have inversion for whatever reason, not in a direction. You see, when I put a vector in space, there's like, you know, there's a direction. I'm pointing somewhere, and that breaks inversion. But that's a very specific, you know, like vector-type breaking of inversion; it's axial and has all these properties. But it turns out that $\gamma^5$ is the appropriate matrix which couples to a scalar which is odd under inversion. And that's why they call it a pseudovector—a pseudoscalar. Pseudoscalar is coming to say that naively a scalar is something that can just appear in the Hamiltonian or in the action because it is invariant under all symmetries the system has. But $\gamma^5$ is not. Okay?
+
+[01:31:55]
+[Lecturer]: And yeah, so that means that $\gamma^5$ is like—it's odd under inversion; it carries some kind of information about inversion breaking. So it's very useful to think about these things. And then these guys, for example, this guy and I think this guy are magnetic. These guys are odd under time-reversal symmetry. So they're like spin, you know, it's like magnetization. And then one of them is just simple magnetization. If you force me, maybe I'll... let me think about it. I guess in some sense it depends on the basis you're working in, but for example, this guy can just be the regular magnetization—just spin magnetization. But the other guy would be something like some sort of orbital magnetization.
+
+[01:32:50]
+[Lecturer]: Now, there's another thing that I forgot to mention when we talked about these—I drew all these cones with the spin and spin-momentum locking—is that, and I forgot to mention this completely, is that Dirac discovered or explained another thing, right? He also explained the origin of spin-orbit coupling. Not only the origin of spin, but the origin of spin-momentum locking. So what this equation has inherently is that huge spin-orbit coupling, right? So the mass is basically competing with this kind of spin-momentum locking. That's what we saw, and that gives you exactly this spin-orbit coupling.
+
+[01:33:45]
+[Lecturer]: And for that reason, spin, for example, is not a good quantum number. But close to the bottom of the band, $m$—maybe I'll give that as an exercise in your... you can make an expansion, like in small... like $m$, you know, like $p/m$ is a small parameter, and then you can derive, you know, Schrödinger's equation and then the correction, which is spin-orbit coupling, and like Zeeman coupling—like everything is somewhere hiding in this equation.
+
+[01:34:30]
+[Lecturer]: And maybe last thing I'll mention is that in condensed matter systems, one thing that is interesting is that you can have much more than that. So it turns out that, you know, nowadays people are talking about quadratic band-touching points, where you have particles with $3/2$ angular momentum, or line-node Dirac systems, where instead of having a node at a point, like two cones touching, you have them on a line, and all sorts of stuff.
+
+[01:35:15]
+[Lecturer]: Ah, also I wanted to add a few more quantities that... if we define $\Gamma_\ell$ as some combination $\gamma^\mu \gamma^\nu$, where $\ell$ is $1, 2, 3$ to $16$, then there are all sorts of properties that one can show. Maybe I'll... the only thing I want to mention is that, yeah, is that these $\Gamma$'s are like a complete set, in the sense that any matrix can be spanned.
+
+[01:36:00]
+[Lecturer]: Like you can write something like $X$ is a general matrix, then you have $\sum_{\ell=1}^{16} x_\ell \Gamma_\ell$, and then these $x_\ell$'s are just $\frac{1}{4}$, I guess, the trace of, you know, $\Gamma_\ell^\dagger$ and $X$. Okay? So you can treat them as a complete basis.
+
+[01:36:30]
+[Student]: What is the difference between, say, $\Gamma_{\ell_1}$ and $\Gamma_{\ell_2}$?
+
+[Lecturer]: No, it's just—I didn't specify them exactly, but I showed you that there are 16 independent combinations. So this $\ell$ runs over all these 16 combinations. What I'm trying to say is that all these matrices are independent. Okay? They're like independent vectors that span a space. The space is basically $\text{SU}(4)$.
+
+[01:36:40]
+[Lecturer]: These are the—like, there is the trivial identity, and then the 15 generators of $SU(4)$. Okay? Now...
+
+[01:37:10]
+[Lecturer]: Now let's quantize the Dirac field. So the equation is already quantum, okay? What we're going to do now is like second quantize.
+
+[01:37:45]
+[Lecturer]: So to do that, I want to think about $\psi$—I want to think about $\psi$ like a classical field. So I would argue that the Lagrangian density I want to think about is $\bar{\psi} (i \not{\partial} - m) \psi$. Ah, by the way, that reminds me that I forgot to mention something: that this structure—you know, by the way, I didn't mention here, but here it turns out to be crucial that we use $\bar{\psi}$. So basically what I'm trying to say is that $\bar{\psi}\psi$ is Lorentz invariant, while $\psi$...
+
+[01:38:30]
+[Student]: Dagger.
+
+[Lecturer]: $\psi^\dagger \psi$ is not. Okay? And that's important that we write the Lagrangian in this form, such that the mass term here... Sorry, no... Yeah, that's Lorentz invariant anyway. Yeah, okay. To be honest, like I told you, I'm not a big expert on this Lorentz invariance, because it's less important to us in condensed matter, but I do know that that's the reason people use this $\bar{\psi}$ instead of $\psi^\dagger$. Okay? Good.
+
+[01:39:15]
+[Lecturer]: Now, from this we can conclude that the Hamiltonian—naively, okay. So, we want to transform to a Hamiltonian in order to quantize. Okay? So, that would be equal to $\frac{\partial \mathcal{L}}{\partial \dot{\psi}}$, right? So in our case, this would give $i \psi^\dagger$. Okay? Because if we take $\dot{\psi}$—yeah, because $\bar{\psi}$ has $\gamma^0$. Okay. Good.
+
+[01:40:00]
+[Lecturer]: So this is $\pi$. This is what we want to identify as the conjugate momentum. And then we get that $H$ is $\pi \partial_t \psi - \mathcal{L}$, which is equal to $\bar{\psi} (i \vec{\gamma} \cdot \vec{\nabla} + m) \psi$, which is completely fine. Okay?
+
+[01:40:45]
+[Lecturer]: And now, what we could do is we could continue along the lines of what we had last time. So, you know, we could write $\psi$ and $\pi$—so we could write something like $\psi(\vec{x}) = \int \frac{d^3 p}{(2\pi)^3}$.
+
+[01:41:20]
+[Lecturer]: Now the point is that we need to diagonalize this Hamiltonian. Okay? So how do we diagonalize a Hamiltonian? We write them in terms of these—so you write $e^{i\vec{p}\cdot\vec{x}}$, and then we do a sum $\alpha = \pm$, then we open $a_{\vec{p}\alpha} \chi_\alpha(\vec{p}) + b_{\vec{p}\alpha} \eta_\alpha(\vec{p})$.
+
+[01:41:55]
+[Lecturer]: So basically, these $a$'s—now we have like $a, a^\dagger, b, b^\dagger$. Then $a^\dagger$, for example, creates one of these $a$ particles, which come in two flavors like positive energy and negative energy, and same thing for the $b^\dagger$. Okay?
+
+[01:42:20]
+[Lecturer]: And—oh! I forgot. So I forgot: naively, we take now this $[\psi(\vec{x}), \pi(\vec{y})]$, which is just $i \psi^\dagger$, okay, to be equal to $i \delta^{(3)}(\vec{x} - \vec{y})$, right? That's how we did the quantization last time. So let's try to do it also here. So then we do this thing, okay?
+
+[01:42:55]
+[Lecturer]: And we use, as before, we have $[a_{\vec{p}\alpha}, a^\dagger_{\vec{q}\beta}] = [b_{\vec{p}\alpha}, \dots]$—oh, wait a second, I made a mistake here, didn't I? Wait a second. No, this is... wait a second. Wait a second. No, no.
+
+[01:43:50]
+[Lecturer]: Yeah, yeah, wait a second. I made a mess. I'll have to correct this in my notes. Sorry, sorry, sorry. There is a big mistake here. Let's... So what we need now is to take this plus $a^\dagger_{-\vec{p}\alpha} \chi^\dagger(-\vec{p})$—yeah, $\chi^\dagger$, right, of $-\vec{p}$...
+
+[01:44:35]
+[Lecturer]: Okay, you'll forgive me. I might need like a bit of time to work through it... plus $b^\dagger_{-\vec{p}\alpha} \eta^\dagger(-\vec{p})$. Let me think about this. Okay, and $\psi^\dagger$ is the equivalent one, okay? Okay?
+
+[01:45:15]
+[Student]: Is this some kind of superposition between—
+
+[Lecturer]: No, no, no. No, I don't need to do this. No, no, no. Let me think for a second. I don't need this. I don't need this.
+
+[01:45:50]
+[Lecturer]: No, I think—okay, I think the way it goes is there's actually $b_{-\vec{p}\alpha} \eta_\alpha(-\vec{p})$. I don't—you see, the point is that this is different because it doesn't have the structure of like $p^2 + x^2$, it has the structure of like $p \times x$,
+
+[01:46:35]
+[Lecturer]: and then you just need to write these, but for whatever reason which I don't remember right now, these need to come with a $-\vec{p}$ in order to work. Or maybe they don't have to come with a $-\vec{p}$, maybe it's just more convenient to write it that way. I don't remember. You'll see in a moment why it's important.
+
+[01:47:05]
+[Lecturer]: But basically, the point is that now we have this commutation relation: $[a_{\vec{p}\alpha}, a^\dagger_{\vec{q}\beta}] = [b_{\vec{p}\alpha}, b^\dagger_{\vec{q}\beta}] = (2\pi)^3 \delta^{(3)}(\vec{p} - \vec{q}) \delta_{\alpha\beta}$, as we had before.
+
+[01:47:45]
+[Lecturer]: And then if I put this in the Hamiltonian—if I plug this thing in here, and, you know, use the fact that they're eigenmodes and they're orthogonal to each other and all that business, what I'll find is that this guy is equal to $\int \frac{d^3 p}{(2\pi)^3} \sum_{\alpha = \pm} \alpha E_{\vec{p}} \left( a^\dagger_{\vec{p}\alpha} a_{\vec{p}\alpha} + b^\dagger_{\vec{p}\alpha} b_{\vec{p}\alpha} \right)$.
+
+[01:48:15]
+[Lecturer]: And this result looks fine, right? Looks good. We have, as before, we have a bunch of particles, okay, which are going to be conserved as particle number excitations, and each one is weighted according to their energy, right? But do you see a problem here? There is actually a very catastrophic disaster going on.
+
+[01:48:55]
+[Lecturer]: Let me give you a hint. If this is our Hamiltonian, then as before we imagine we have some sort of vacuum. Means that $a_{\vec{p}-} |0\rangle$—say $a_{\vec{p}-} |0\rangle = b_{\vec{p}-} |0\rangle = 0$—just destroys this vacuum, right? So the vacuum state is the one that has no excitations in it. That's basically what we're saying. But then that implies that $a^\dagger_{\vec{p}-} |0\rangle$ or $b^\dagger_{\vec{p}-} |0\rangle$ has a lower energy than the vacuum state.
+
+[01:49:45]
+[Lecturer]: That means that the system can lower its energy by just spontaneously generating excitations in this minus band. And it can do more and more and more and more—just generate an infinite amount of particles, and then an infinite amount more, just continuously reducing its energy. Something here is very, very wrong. Okay? And we need to block this problem.
+
+[01:50:20]
+[Lecturer]: And the problem is solved by identifying—or it can be, okay, at least one way it can be solved is in the quantization process. Instead of assuming commutation relations, okay, assuming anticommutation relations. Okay? And same thing here.
+
+[01:51:05]
+[Lecturer]: So just like that—okay, now why does it make a difference? Well, first of all, if you have a commutation relation like this, then the amount of excitations you can generate is blocked. Now, if you remember the dispersion, it still is true that if I look at a vacuum—imagine that you have this dispersion relation, okay? And, you know, this is the negative energy states—you still have an infinite amount of, you know, all these states are basically populated by fermions. It's infinite energy again. But the difference is that now the system cannot lower its energy anymore. It's a stable vacuum.
+
+[01:51:55]
+[Lecturer]: If we act, you know, if we act with another—if we try to generate one more of these particles, it will destroy the vacuum, because the vacuum is full. Why does it destroy the vacuum? Because of this anticommutation relation. This anticommutation relation tells us that basically, you know, to obey the same rules, it implies that this...
+
+[01:52:35]
+[Lecturer]: Okay? It means that the appropriate commutation we need is actually anticommutation, and this implies that $(a^\dagger_{\vec{p}\alpha})^2$ is also identically zero. So that means that I cannot generate two of these particles in the same quantum state.
+
+[01:53:05]
+[Lecturer]: So in the same shot, you know, with antimatter, spin-orbit coupling, the origin of spin, Dirac also magically—well, that of course only goes after we quantize this field—also shows, you know, that this type of relativistic particles also have fermionic statistics. Okay? And that's a way to stabilize it.
+
+[01:53:35]
+[Lecturer]: Now, I also wanted to add something else, another comment about this. Okay, so the energy then is infinite, but at least stable and blocked. And another way you can view it is you could imagine that for this branch with $\alpha = -$ with the negative energy, you just swap—you just commute them. And if you commute them, you will get all positive energies, like we had for the Klein-Gordon theory.
+
+[01:54:05]
+[Lecturer]: But then you could imagine that you make some transformation like $\tilde{a}_{\vec{p}-} = a^\dagger_{\vec{p}-}$, and then, you know—or maybe I should write it like this—then this $a^\dagger_{\vec{p}-}$ is like the creation operator of an antiparticle.
+
+[01:54:35]
+[Lecturer]: So it basically creates like a hole. So all these states are like filled, and if I choose a specific momentum and I apply, you know, $a_{\vec{p}-}$, it doesn't destroy—basically my vacuum is a situation where all these states are filled, and then when I apply this thing, it doesn't destroy this vacuum, but, you know, it's actually like creating a hole. This is like this antimatter. So that's how we understand this description of antimatter.
+
+[01:55:10]
+[Student]: It's like in condensed matter, redefining the vacuum to the Fermi surface.
+
+[Lecturer]: Yes, exactly. It's exactly the same. So the vacuum is the state where all negative energy states are filled with fermions, and all positive energy states are empty. And if you're a purist and you don't like it that way, because you want vacuum to be vacuum, to be empty, such that all lowering operators destroy the vacuum, then you need to make a transformation like this. And then all lowering operators destroy the vacuum. But the vacuum is basically filled with these. And it just—yeah, I think you got the message.
+
+[01:56:00]
+[Lecturer]: Now, the last thing I want to talk about is causality. Do I have any time left? Not really, right? Maybe we can do it next time. Next time I'll show you, using these properties of these $\chi$ and $\eta$'s, I will show you that we can show that the commutation relation of two of these fields—like, basically what... maybe I'll give it as an exercise. You know what? Maybe I'll give it as an exercise. It's not that difficult, I think you'll be able—it also appears in my notes.
+
+[01:56:55]
+[Lecturer]: Basically, that this thing, $\{\psi(x), \bar{\psi}(y)\}$, where $x$ now is like $x^\mu$ and $y^\mu$, these are like four-vectors—what you need to do is you need to extend in time and do all this stuff—this thing just comes out to be $(i \not{\partial} - m)$ acting on $D(x - y) - D(y - x)$. And if you remember, this was exactly the commutation relation of the Klein-Gordon. So this guy is zero outside the light cone, so its derivative is obviously also [zero]. And this is now a matrix; this guy is a matrix.
+
+[01:57:45]
+[Lecturer]: So it shows you that this anticommutation relation is indeed what we want to think about when we're thinking about commutation—like when we're thinking about commuting operators for bosonic fields, then for fermionic fields, it's basically the anticommutation relation that has the same information. It tells us about, you know, mutual effects. When they don't commute, it means something; it means, you know, that they have some overlap or they're related.
+
+[01:58:20]
+[Lecturer]: So that was Dirac theory. Next week, what we're going to do is we're going to now learn how to take these, you know, these quantized theories. So, you know, up to now we had like a classical field theory, then we write a Hamiltonian for it, and then we quantize it, and we have a Hamiltonian description for these fields.
+
+[01:58:50]
+[Lecturer]: But what we want to do now is—we don't like, you know, Hamiltonian. Hamiltonian is for kids. We want to do path integrals. We want to use path integrals to compute, you know, quantum averages and stuff. And to do that, we need to write a many-body version of a Feynman path integral. And that's what we're going to do next lecture. Okay? Good.
+
+[01:59:20]
+[Lecturer]: Have a nice weekend.
+
+[Student]: תודה רבה.
+
+[Lecturer]: Ah, and if you didn't notice, I uploaded the first exercise to my webpage, and I'll also upload an exercise for the Dirac theory. Yeah. You had a question?
+
+[01:59:45]
+[Student]: Yeah. Like, in a sense, when we introduced the values of $\alpha$ plus and minus—
+
+[Lecturer]: Yes.
+
+[Student]: —like without knowing it, we put fermionic statistics, right? We could have—like if we would have something like a photon, it shouldn't in any way...
+
+[Lecturer]: Yeah. So bosonic systems—it happens sometimes that bosonic systems have like negative energies, but that describes an instability. So if you're doing, you know, if you're solving some system Hamiltonian which you derived, I don't know, whatever, it can happen sometimes, like if you're looking at like cold atom gases or something. It just means that there is some sort of instability.
+
+[02:00:25]
+[Student]: Okay.
+
+[Lecturer]: It can happen. But if you're, you know, if you're Dirac, and you're writing the theory of everything—okay, the universe—then it doesn't make sense.
+
+[Student]: Okay. Thanks.
+
+[Lecturer]: Sure.
+
+[Student]: תודה רבה.
+
+[Lecturer]: בבקשה.
+
+[02:00:48]
+[Student]: אני לא יודע אם זה מה שנעשה שבוע הבא, אבל עם אפרת עשינו path integral לפונקציית חלוקה.
+
+[Lecturer]: למה?
+
+[Student]: לפונקציית חלוקה. לחשב פונקציית חלוקה.
+
+[Lecturer]: אה, באמת? עשיתם גם את זה?
+
+[Student]: כן.
+
+[Lecturer]: איזה חוצפה! רגע...
+
+[Student]: סיבוב וויק ו-imaginary time.
+
+[Lecturer]: שנייה. אבל היא עשתה לכם path integral של חלקיק יחיד?
+
+[Student]: כן, וגם מערכות...
+
+[Student]: של many-body.
+
+[Student]: וגם כן, many-body path integral.
+
+[Lecturer]: מה נסגר?! איך—אבל איך היא הגיעה לזה בכלל? היא בכלל לא דיברה—היא דיברה על שדות, כאילו, איך?
+
+[Student]: כן, כן.
+
+[Lecturer]: אז מה... מה היא לא עשתה?!
+
+[02:01:35]
+[Student]: אני לא יודע, אני בטוח שהרבה דברים, אבל לדעתי זה... כן.
+
+[Student]: וגם עשינו bosonization אצלה.
+
+[Lecturer]: Bosonization?! זה ממש כבר עמוק בתוך...
+
+[Student]: כן.
+
+[Lecturer]: כן, אני—תראו, בשנים קודמות שלימדתי—בפעם הקודמת שלימדתי את הקורס הזה, אז לימדתי path integral, עשיתי אינסטנטונים, ועשיתי נגיד איך לחשב את ה-path integral של harmonic oscillator, ואת ה-path integral ב... לחשב חלקיק חופשי, וכל זה. והבנתי שהיא לא כל כך עשתה את כל הדברים האלה, כאילו היא פשוט הסבירה איך לקבל את ה-path integral...
+
+[02:02:15]
+[Student]: לא, איתה גם עשינו את זה.
+
+[Student]: לא עשינו בהרצאה, אבל עשינו בתרגול.
+
+[Student]: בתרגול, כן, היה את זה explicitly.
+
+[Student]: וגם מערכות מרובות חלקיקים עשינו איתה, כולל להגיע להתפלגות פרמי-דיראק ובוזה-איינשטיין מתוך ה-path integral.

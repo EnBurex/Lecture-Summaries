@@ -1,0 +1,737 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{4}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=GRiMq98EEWk}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 4: קריטריון לנדאו, מערבולות קוונטיות, מגדל המצבים של אנדרסון והעל-מוליך כעל-נוזל טעון}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: COVER + GLANCE
+% ============================================================
+\thispagestyle{empty}
+
+\makelectureheader[פרופ' יונתן רוכמן \;|\; אוניברסיטת בר-אילן \;|\; \textenglish{4.6.2024}]{קריטריון לנדאו, מערבולות קוונטיות, שבירת סימטריה במערכת סופית ומבוא לעל-מוליך כעל-נוזל טעון}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{אנלוגיית הגזירה, זרימה ללא חיכוך וקריטריון לנדאו:} מודל \textenglish{XY} מקביל לשדה הפאזה של גביש תלת-ממדי ($\rho(\mathbf{r}) = \rho_0\sum_{j=x,y,z}\cos(Q_j r_j + \phi_j)$), אך פיתול פאזה סטטי $\nabla\theta$ בעל-נוזל מקיים זרם מתמיד $\mathbf{J} = \frac{\rho_0}{m}\nabla\theta$ ללא השקעת עבודה שוטפת. יציבות הזרימה בנוכחות פגם נייח נקבעת על ידי קריטריון לנדאו, $u_0 < v_c \equiv \min_{\mathbf{p}\neq 0}\varepsilon(\mathbf{p})/|\mathbf{p}|$, או באופן שקול על ידי התנאי שהספקטרום הנטוי גלילאית $\varepsilon_{\mathrm{eff}}(\mathbf{p}) = \varepsilon(\mathbf{p}) - \mathbf{u}_0\cdot\mathbf{p}$ יישאר חיובי ($v_c = c_s$ בבוגוליובוב, $v_c^{\mathrm{rot}} < c_s$ בנוזל עם רוטון, ו-$v_c = 0$ ב-\textenglish{BEC} חופשי).
+  \item \textbf{קוונטיזציית הסירקולציה, מערבולות ומעבר \textenglish{BKT}:} קומפקטיות הפאזה ($\theta \equiv \theta + 2\pi$) מאפשרת ליפוף שלם סביב ליבה סינגולרית, $\oint_\gamma d\vec{\ell}\cdot\nabla\theta = 2\pi n$ ($n\in\mathbb{Z}$), כלומר סירקולציה מקוונטטת $\kappa = \frac{2\pi}{m}n$ (מיפוי $S^1\to S^1$). פתרון המערבולת $\theta = n\arctan(y/x)$ יוצר זרם מעגלי $\mathbf{J} = \rho_s\frac{n}{r}\hat{\boldsymbol{\phi}}$ ואנרגיה מתבדרת לוגריתמית, $E_n = \pi n^2 \frac{\rho_0}{m} L \ln(R/a_0) + E_{\mathrm{core}}$. בדו-ממד תחרות האנרגיה עם אנטרופיית המיקום $S \approx 2\ln(R/a_0)$ נותנת אנרגיה חופשית $F = (\pi\rho_s^{\mathrm{2D}} - 2T)\ln(R/a_0)$ ומולידה את מעבר הפאזה הטופולוגי \textenglish{BKT} בטמפרטורה $T_{\mathrm{BKT}} = \frac{\pi\rho_s^{\mathrm{2D}}}{2}$.
+  \item \textbf{מגדל המצבים של אנדרסון ושבירת סימטריה בגבול התרמודינמי:} במערכת קוונטית סופית, מנהור (כמו בבור כפול) ואי-חילופיות פאזה--מספר ($[\hat\theta,\hat N]=i$) כופים מצב יסוד סימטרי בעל $\langle a\rangle = 0$. צמצום מודל \textenglish{XY} לאופן האחיד $\theta(\tau)$ מגדיר רוטור קוונטי בעל מומנט התמד מאקרוסקופי $I = \Omega/V_0$ וספקטרום $E_\ell = \frac{\ell^2}{2I}$. הפעלת שדה זעיר $\eta$ שובר-סימטריה מדגימה אי-חילופיות גבולות: $\lim_{\eta\to 0}\lim_{\Omega\to\infty}\langle\psi\rangle = \sqrt{\rho_0}$ לעומת $\lim_{\Omega\to\infty}\lim_{\eta\to 0}\langle\psi\rangle = 0$. הפרדת הסקאלות $\Delta E_\ell \sim L^{-d} \ll \Delta\varepsilon \sim 2\pi c_s/L$ תקפה ב-$d > 1$ בלבד ונכשלת ב-$d = 1$.
+  \item \textbf{סדר ארוך-טווח לא-אלכסוני (\textenglish{ODLRO}) וקוהרנטיות:} עיבוי מאקרוסקופי ($|\langle a_0\rangle| = \sqrt{N_0}$) מתבטא במטריצת הצפיפות החד-חלקיקית באיברים לא-אלכסוניים הנשארים סופיים במרחק אינסופי, $\rho_{\mathbf{r},\mathbf{r}'} = \langle a^\dagger(\mathbf{r})a(\mathbf{r}')\rangle \to \rho_0 > 0$, ומקיים את השקילות $\mathrm{SSB} \Longleftrightarrow \mathrm{ODLRO} \Longleftrightarrow \hebmath{קוהרנטיות פאזה}$.
+  \item \textbf{מעבר לעל-מוליך כעל-נוזל טעון:} צימוד מינימלי של שדה הבוזונים לשדה כיול אלקטרומגנטי $A_\mu = (\phi,-\mathbf{A})$ מעביר מסימטריית \textenglish{$U(1)$} גלובלית לסימטריית כיול \textbf{מקומית} ($\psi \to e^{i\chi(\mathbf{r},t)}\psi$, $\phi \to \phi - \frac{1}{q}\partial_t\chi$, $\mathbf{A} \to \mathbf{A} + \frac{1}{q}\nabla\chi$). וריאציית נקודת האוכף של הפעולה המצומדת מניבה את משוואות מקסוול עם הזרם האינווריאנטי לכיול $\mathbf{J} = -\frac{iq}{2m^*}(\bar\psi\nabla\psi - (\nabla\bar\psi)\psi) - \frac{q^2}{m^*}\rho\mathbf{A}$, ומכינה את הבמה להבנה שבעל-מוליך הסימטריה המקומית לעולם אינה נשברת ובמקומה רוכש הפוטון מסה במנגנון אנדרסון--היגס (אפקט מייסנר).
+\end{itemize}
+\end{glancebox}
+
+% ============================================================
+% PAGE 2: TOC + NOTATION TABLE
+% ============================================================
+\clearpage
+\thispagestyle{plain}
+
+\tableofcontents
+
+\vspace{0.35em}
+\section*{טבלת סימונים ומוסכמות}
+
+נשמרות היחידות הטבעיות $\hbar = 1$, $k_B = 1$ ו-$c = 1$ (יחידות גאוסיאניות לאלקטרומגנטיות; $\hbar$ מוצגת במפורש היכן שנדרשת הדגשת הגבול הקלאסי). נשמרות מוסכמות ההרצאה הקודמת: $c_s = \sqrt{\rho_0 V_0/m}$ למהירות הקול ו-$\rho_s = \rho_0/m$ לקשיחות העל-נוזל.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{11.5cm} R{4.3cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+שדה עיבוי בוזוני $\psi = \sqrt{\rho_0 + \delta\rho}\,e^{i\theta}$, צפיפות עיבוי $\rho_0 = \mu/V_0$ ואינטראקציית מגע $V_0 > 0$ & $\psi,\; \rho_0,\; V_0$ \\
+קשיחות העל-נוזל ($\rho_s = \rho_0/m$), מהירות הקול ($c_s = \sqrt{\rho_0 V_0/m}$) ומודול הגזירה בגביש & $\rho_s,\; c_s,\; G$ \\
+וקטורי סריג הופכי ופאזות ההזזה (אופני גולדסטון) של גביש תלת-ממדי & $Q_j,\; \phi_j$ ($j=x,y,z$) \\
+מהירות הזרימה האחידה של העל-נוזל, תנע העירור, זווית הפיזור והמהירות הקריטית של לנדאו & $\mathbf{u}_0,\; \mathbf{p},\; \phi,\; v_c$ \\
+סירקולציית המהירות $\kappa = \oint_\gamma d\vec{\ell}\cdot\mathbf{v}_s = \frac{2\pi}{m}n$ ומספר הליפוף השלם & $\kappa,\; n \in \mathbb{Z}$ \\
+רדיוס ליבת המערבולת (אורך הריפוי/קוהרנטיות), קוטר המערכת, אורך קו המערבולת ואנרגיית הליבה & $a_0,\; R,\; L,\; E_{\mathrm{core}}$ \\
+קשיחות על-נוזל דו-ממדית וטמפרטורת מעבר ברזינסקי--קוסטרליץ--תאולס & $\rho_s^{\mathrm{2D}},\; T_{\mathrm{BKT}}$ \\
+נפח המערכת ($\Omega \sim L^d$), מומנט ההתמד האפקטיבי של הרוטור ($I = \Omega/V_0$) ואנרגיות מגדל המצבים & $\Omega,\; I,\; E_\ell = \frac{\ell^2}{2I}$ \\
+שדה שובר-סימטריה זעיר, תדירות האוסצילטור ההרמוני ורוחב התפלגות הפאזה ($\theta_0^2 = \langle\theta^2\rangle$) & $\eta,\; \omega_0,\; \theta_0$ \\
+אופרטורי השמדה/יצירה, פונקציות עצמיות ומטריצת הצפיפות החד-חלקיקית $\langle a^\dagger(\mathbf{r})a(\mathbf{r}')\rangle$ & $a(\mathbf{r}),\; \phi_{\mathbf{k}}(\mathbf{r}),\; \rho_{\mathbf{r},\mathbf{r}'}$ \\
+מטען הבוזון (בעל-מוליך $q = e^* = 2e$) והמסה האפקטיבית של נושאי העל-זרם & $q,\; m^*$ \\
+פרמטר טרנספורמציית כיול מקומית $\chi(\mathbf{r},t)$, ארבע-פוטנציאל $A_\mu=(\phi,-\mathbf{A})$ ופוטנציאל אוקלידי & $\chi,\; \phi,\; \mathbf{A},\; \phi_E$ \\
+שדות אלקטרומגנטיים בזמן ממשי ($\mathbf{E} = -\nabla\phi - \partial_t\mathbf{A}$, $\mathbf{B}=\nabla\times\mathbf{A}$) ושדה חשמלי אוקלידי & $\mathbf{E},\; \mathbf{B},\; \mathbf{E}_E$ \\
+הפעולה האוקלידית $S_E$ והפעולה בזמן ממשי $\tilde{S}$ של העל-נוזל הטעון & $S_E,\; \tilde{S}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% CHAPTER 1: PHASE RIGIDITY, DISSIPATIONLESS FLOW & LANDAU'S CRITERION
+% ============================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{קשיחות הפאזה, זרימה ללא חיכוך וקריטריון לנדאו}
+\label{sec:landau}
+
+\subsection[חזרה על מודל XY, שדה הצפיפות בגביש וזרימה מתמדת]{חזרה על מודל \textenglish{XY}, שדה הצפיפות בגביש וזרימה מתמדת\timestamp{00:00:00}}
+
+בהמשך לדיון בהרצאה הקודמת בגז בוזונים אינטראקטיבי חלשות בעל אינטראקציית מגע $V_0 > 0$, פיתוח השדה סביב מצב העיבוי ($\mu > 0$, $\rho_0 = \mu/V_0$) בהצגה הקוטבית $\psi(\tau,\mathbf{r}) = \sqrt{\rho_0 + \delta\rho}\,e^{i\theta}$ מביא את הפעולה האוקלידית לצורה הריבועית במונחי אופן המשרעת המסיבי ("היגס", $\delta\rho$) ואופן הפאזה חסר-הפער ("גולדסטון", $\theta$):
+\begin{equation}
+\label{eq:recap-polar-action}
+S[\delta\rho,\theta] = \int_0^\beta d\tau \int d^d x \left[ i\,\delta\rho\,\partial_\tau\theta + \frac{\rho_0}{2m}(\nabla\theta)^2 + \frac{1}{8m\rho_0}(\nabla\delta\rho)^2 + \frac{V_0}{2}(\delta\rho)^2 \right].
+\end{equation}
+מכיוון שהאיבר $\frac{V_0}{2}(\delta\rho)^2$ מעניק פער אנרגיה לתנודות הצפיפות, אינטגרציה גאוסית על $\delta\rho$ בגבול אורכי הגל הארוכים מניבה את \textbf{מודל \textenglish{XY}} האפקטיבי ואת משוואת הגלים הממשית של פונוני הפאזה:
+\begin{equation}
+\label{eq:recap-XY}
+S_{\mathrm{XY}}[\theta] = \int_0^\beta d\tau \int d^d x \left[ \frac{1}{2V_0}(\partial_\tau\theta)^2 + \frac{\rho_0}{2m}(\nabla\theta)^2 \right]
+\;\implies\;
+\left(\partial_t^2 - c_s^2\nabla^2\right)\theta = 0,
+\qquad
+c_s = \sqrt{\frac{\rho_0 V_0}{m}}.
+\end{equation}
+צימוד מינימלי $J_\mu A^\mu$ מזהה את צפיפות החלקיקים ואת העל-זרם האפקטיביים ישירות מתוך נגזרות הפאזה:
+\begin{equation}
+\label{eq:recap-currents}
+\mathbf{J} = \frac{\rho_0}{m}\nabla\theta = \rho_s\nabla\theta,
+\qquad
+\delta\rho = -\frac{i}{V_0}\partial_\tau\theta
+\quad
+\left(\delta J^0_E = i\,\delta\rho = \frac{1}{V_0}\partial_\tau\theta\right).
+\end{equation}
+
+\paragraph{חידוד אנלוגיית האלסטיות: שדה הצפיפות בגביש תלת-ממדי.}
+בהרצאה הקודמת הושוותה קשיחות הפאזה של העל-נוזל למודול הגזירה של גביש אלסטי באמצעות גל צפיפות חד-ממדי. יש לחדד כי גל קוסינוס יחיד $\cos(Q_x x + \phi_x)$ מתאר למעשה פאזה \textbf{סמקטית} (\textenglish{smectic}) של מישורי גל מקבילים בלבד, ולא גביש תלת-ממדי אמיתי. כדי לקבל סריג מחזורי בעל מקסימה נקודתיים בשלושת הכיוונים ("תבנית קרטון ביצים"), יש לכתוב את שדה הצפיפות הגבישי כסכום של שלושה גלי צפיפות בלתי תלויים:
+\begin{equation}
+\label{eq:crystal-density}
+\rho(\mathbf{r}) = \rho_0\Bigl[\cos(Q_x x + \phi_x) + \cos(Q_y y + \phi_y) + \cos(Q_z z + \phi_z)\Bigr],
+\end{equation}
+כאשר $Q_x, Q_y, Q_z$ הם וקטורי הסריג ההופכי (ולהחדדת מיקום האטומים ניתן להוסיף הרמוניות גבוהות יותר, אך מבנה הסימטריה נותר זהה). שלוש הפאזות $\phi_x, \phi_y, \phi_z$ הן \textbf{אופני גולדסטון} של שבירת סימטריית ההזזה המרחבית: הזזה אחידה של $\phi_j$ בקבוע שקולה להזזת הגביש כולו ואינה עולה באנרגיה, בעוד ששינוי מרחבי שלהן (כגון פיתול גזירה $\phi_x(z) = -a z$ כאשר $\phi_y = \phi_z = 0$) מסיט כל שכבת אטומים אופקית ביחס לשכבה שמתחתיה בשיעור כולל $\Delta x$ לאורך גובה $L$.
+
+בגביש כזה (בניגוד לנוזל רגיל שבו מולקולות מחליקות זו על פני זו ללא קואורדינציה קבועה), קיימת אנרגיית גזירה אלסטית הנשלטת על ידי \textbf{מודול הגזירה} $G = \frac{F/A}{\Delta x/L}$ (בעל יחידות צפיפות אנרגיה):
+\begin{equation}
+\label{eq:shear-vs-sf}
+E_{\mathrm{shear}} = \frac{A G}{2}\int_0^L (\partial_z u_x)^2\,dz = \frac{A L}{2}\,G\left(\frac{\Delta x}{L}\right)^2,
+\qquad
+E_{\mathrm{SF}} = \frac{\rho_0}{2m}\int d^3 r\,(\nabla\theta)^2 = \frac{A L}{2}\,\rho_s\,a^2,
+\end{equation}
+עבור צינור על-נוזל בשטח חתך $A$, אורך $L$ וגרדיאנט פאזה אחיד $\theta(z) = a z$, כך ש-$\rho_s = \frac{\rho_0}{m}$ ממלא במדויק את תפקיד מודול הגזירה $G$.
+
+\paragraph{הפער הפיזיקלי המכריע: ממתח סטטי בגביש לזרימה מתמדת בעל-נוזל.}
+לאנלוגיה הזו יש השלכה מפתיעה ביותר. כאשר מפעילים כוח גזירה על גביש ומביאים אותו לעיוות קבוע, מבצעים עבודה \textbf{פעם אחת בלבד} במהלך הגזירה; לאחר מכן הגביש נותר סטטי במקומו ללא ביצוע עבודה נוספת. באופן מקביל, בעל-נוזל נדרשת השקעת אנרגיה ראשונית בלבד כדי ליצור פיתול פאזה $\nabla\theta = \mathbf{q}$; אך לפי משוואה~\eqref{eq:recap-currents}, אותו פיתול פאזה \textbf{סטטי} מתורגם ישירות ל\textbf{זרם מסה קבוע ומתמיד} $\mathbf{J} = \frac{\rho_0}{m}\mathbf{q}$ המוסיף לזרום ללא השקעת עבודה שוטפת — בניגוד לנוזל צמיג רגיל או למתכת רגילה הדורשים כוח או מתח מתמידים לפיצוי על חיכוך ודיסיפציה. יתרה מזו, הפעלת הפרש פוטנציאל כימי $\delta\mu$ מצומדת לצפיפות $\delta\rho$ (הצמודה קנונית ל-$\theta$), וגוררת לפי יחס \textbf{ג'וזפסון} פיתול הולך וגובר של הפאזה בזמן, $\dot\theta = -\delta\mu$, כלומר האצת הזרם במקום שימור זרם קבוע.
+
+\subsection[זרימה ללא חיכוך וקריטריון לנדאו]{זרימה ללא חיכוך וקריטריון לנדאו\timestamp{00:16:23}}
+
+עצם קיומה של זרימה אחידה אינו מפתיע כשלעצמו: בשל אינווריאנטיות גלילאית, גם גז אלקטרונים או נוזל רגיל בחלל ריק ימשיכו לנוע במהירות אחידה $\mathbf{u}_0$ לנצח. מה שמבחין על-נוזל מכל נוזל רגיל הוא \textbf{יציבות הזרימה בנוכחות הפרעה השוברת אינווריאנטיות גלילאית}, כגון פגם נקודתי נייח או דפנות צינור, שבנוזל רגיל מפזרים תנע וממירים אנרגיית זרימה לחום (צמיגות ודיסיפציה). הסיבה הקוונטית לחסינות העל-נוזל מנוסחת ב\textbf{קריטריון לנדאו} (\textenglish{Landau's criterion}).
+
+נתבונן בגוף של על-נוזל בעל מסה כוללת $M$ הנע במהירות אחידה $\mathbf{u}_0$ על פני פגם נייח. במערכת המנוחה של הפגם, האנרגיה הקינטית ההתחלתית של הנוזל היא
+\begin{equation}
+\label{eq:landau-Ei}
+E_i = \frac{1}{2}M u_0^2.
+\end{equation}
+כדי שהנוזל יאבד אנרגיית זרימה (דיסיפציה), הפיזור מהפגם חייב ליצור בתוך הנוזל עירור אלמנטרי (קוואזי-חלקיק בוגוליובוב / אופן פאזה) בעל תנע $\mathbf{p}$ ביחס לנוזל ואנרגיית עירור $\varepsilon(\mathbf{p})$, ובכך להפחית את תנע הזרימה הקולקטיבית של הנוזל בשיעור $\mathbf{p}$. בגבול התרמודינמי ($M \to \infty$, תוך הזנחת איבר הרתע $p^2/(2M) \to 0$), האנרגיה הסופית של הנוזל היא:
+\begin{equation}
+\label{eq:landau-Ef}
+E_f = \frac{(M\mathbf{u}_0 - \mathbf{p})^2}{2M} + \varepsilon(\mathbf{p})
+\;\xrightarrow{\;M\to\infty\;}\;
+\frac{1}{2}M u_0^2 - \mathbf{u}_0\cdot\mathbf{p} + \varepsilon(\mathbf{p}).
+\end{equation}
+מכיוון שהפגם כבד ונייח ואינו סופג אנרגיה קינטית, שימור האנרגיה $E_f = E_i$ כופה את התנאי:
+\begin{equation}
+\label{eq:landau-cond}
+\mathbf{u}_0\cdot\mathbf{p} = \varepsilon(\mathbf{p})
+\;\implies\;
+u_0\,p\cos\phi = \varepsilon(p)
+\;\implies\;
+\cos\phi = \frac{\varepsilon(p)}{u_0\,p},
+\end{equation}
+כאשר $\phi$ היא הזווית בין מהירות הזרימה $\mathbf{u}_0$ לבין תנע העירור $\mathbf{p}$. עבור הספקטרום הליניארי של מודל \textenglish{XY}, $\varepsilon(p) = c_s p$, מתקבל $\cos\phi = \frac{c_s}{u_0}$. מאחר ש-$|\cos\phi| \le 1$, כל עוד $u_0 < c_s$ למשוואה~\eqref{eq:landau-cond} \textbf{אין אף פתרון} — אין לנוזל שום ערוץ המשמר אנרגיה להעברת אנרגיית זרימה לעירורים, והזרימה נותרת נטולת חיכוך לחלוטין. תוצאה זו תקפה גם עבור יצירה בו-זמנית של כמה עירורים, שכן דרישת האנרגיה נעשית מחמירה עוד יותר.
+
+נסכם את המסקנה הכללית לספקטרום עירורים שרירותי $\varepsilon(\mathbf{p})$:
+
+\begin{defbox}[breakable=false]{קריטריון לנדאו למהירות העל-נוזלית הקריטית}
+נוזל קוונטי בעל ספקטרום עירורים אלמנטריים $\varepsilon(\mathbf{p})$ מסוגל לזרום סביב פגם נייח ללא דיסיפציה כל עוד מהירות הזרימה $u_0$ קטנה מ\textbf{המהירות הקריטית של לנדאו}:
+\begin{equation}
+\label{eq:landau-vc}
+u_0 < v_c \equiv \min_{\mathbf{p}\neq 0}\frac{\varepsilon(\mathbf{p})}{|\mathbf{p}|}.
+\end{equation}
+\begin{itemize}
+  \item \textbf{גז בוזונים אינטראקטיבי חלשות (בוגוליובוב):} עבור $\varepsilon(p) = \sqrt{\frac{p^2}{2m}(\frac{p^2}{2m} + 2\rho_0 V_0)}$, המינימום מתקבל בגבול הפונוני $p\to 0$, ולכן $v_c = c_s = \sqrt{\rho_0 V_0/m} > 0$.
+  \item \textbf{על-נוזל באינטראקציה חזקה ($^4\mathrm{He}$):} הופעת \textbf{מינימום הרוטון} סביב $(p_0,\Delta_{\mathrm{rot}})$ מורידה את המהירות הקריטית מתחת למהירות הקול, $v_c^{\mathrm{rot}} \approx \Delta_{\mathrm{rot}}/p_0 < c_s$.
+  \item \textbf{גז בוזונים חופשי (\textenglish{BEC} אידיאלי, $V_0 = 0$):} עבור $\varepsilon(p) = \frac{p^2}{2m}$ מתקיים $\frac{\varepsilon(p)}{p} = \frac{p}{2m} \xrightarrow{p\to 0} 0$, ולכן $v_c = 0$: דיסיפציה מתרחשת בכל מהירות זרימה חיובית, ואין למערכת קשיחות על-נוזלית.
+\end{itemize}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_landau_criterion.pdf}
+\end{english}
+\caption{הבנייה הגיאומטרית של קריטריון לנדאו: (א) המשיקים מהראשית אל ספקטרום בוגוליובוב (כחול, שיפוע $c_s$), אל ספקטרום נוזל חזק בעל מינימום רוטון (אדום, שיפוע $v_c^{\mathrm{rot}} < c_s$) ואל פרבולת \textenglish{BEC} חופשי (אפור מנוקד, שיפוע אפס בראשית); התחום המוצלל מתחת ל-$v_c^{\mathrm{rot}}p$ חסין מדיסיפציה. (ב) היחס $\varepsilon(p)/p$ כפונקציה של התנע, הממחיש את המינימום הגלובלי הקובע את $v_c$ בכל משטר.}
+\label{fig:landau-criterion}
+\end{figure}
+
+\paragraph{נקודת המבט הגלילאית: נטיית הספקטרום האפקטיבי.}
+ניתן לפרש את משוואה~\eqref{eq:landau-Ef} באופן ישיר ושקוף באמצעות \textbf{טרנספורמציית גליליי} אל מערכת המנוחה של הפגם (או דופן הצינור). במערכת זו, עלות האנרגיה ליצירת עירור בעל תנע $\mathbf{p}$ היא הספקטרום הנטוי:
+\begin{equation}
+\label{eq:galilean-tilt}
+\varepsilon_{\mathrm{eff}}(\mathbf{p}) = \varepsilon(\mathbf{p}) - \mathbf{u}_0\cdot\mathbf{p} = \varepsilon(p) - u_0 p\cos\phi.
+\end{equation}
+בדומה לתנועה של צופה במהירות הקול ביחס לגל קול (שבה הגל "קופא" ומהירותו האפקטיבית מתאפסת), כאשר מגדילים את מהירות הזרימה $u_0$, שיפוע הענף המתקדם בכיוון הזרימה ($\cos\phi = 1$) הולך ויורד. כפי שממחיש איור~\ref{fig:galilean-tilt}, התמונה הגלילאית מסבירה במבט אחד את שלושת המשטרים:
+\begin{enumerate}
+  \item בספקטרום \textbf{בוגוליובוב} (איור~\ref{fig:galilean-tilt}, סעיף א'), כל עוד $u_0 < c_s$ מתקיים $\varepsilon_{\mathrm{eff}}(p) > 0$ לכל $p > 0$; רק מעבר ל-$u_0 > c_s$ חוצה העקומה את ציר האפס ויוצרת עירורים בעלי אנרגיה שלילית, שכל הפרעה זעירה מייצרת בשטף.
+  \item בנוזל בעל \textbf{מינימום רוטון} (איור~\ref{fig:galilean-tilt}, סעיף ב'), עמק הרוטון שוקע אל מתחת לאפס כבר במהירות $u_0 > v_c^{\mathrm{rot}} < c_s$, הרבה לפני שהענף הפונוני בראשית נעשה שטוח.
+  \item ב-\textbf{\textenglish{BEC} חופשי} בעל ספקטרום פרבולי $\varepsilon(p) = \frac{p^2}{2m}$ (איור~\ref{fig:galilean-tilt}, סעיף ג'), השיפוע בראשית הוא אפס, ולכן $\varepsilon_{\mathrm{eff}}(p) = \frac{p^2}{2m} - u_0 p < 0$ בתחום $0 < p < 2m u_0$ עבור \textbf{כל} $u_0 > 0$ קטן ככל שיהיה. מכאן אינטואיציה מידית מדוע עיבוי בוזונים חופשי אינו על-נוזל.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_galilean_tilt.pdf}
+\end{english}
+\caption{נקודת המבט של טרנספורמציית גליליי על הספקטרום האפקטיבי $\varepsilon_{\mathrm{eff}}(p) = \varepsilon(p) - u_0 p$ (עבור $\cos\phi = 1$): (א) בגז בוזונים אינטראקטיבי חלשות העקומה שוקעת מתחת לאפס רק עבור $u_0 > c_s$; (ב) בנוזל חזק עמק הרוטון שוקע מתחת לאפס כבר ב-$v_c^{\mathrm{rot}} < u_0 < c_s$; (ג) ב-\textenglish{BEC} חופשי ($V_0 = 0$) הפרבולה יורדת מתחת לאפס (אזור מוצלל באדום) עבור כל מהירות $u_0 > 0$.}
+\label{fig:galilean-tilt}
+\end{figure}
+
+ראוי להדגיש כי קריטריון לנדאו מתייחס לעירורים אלמנטריים (קוואזי-חלקיקים) בלבד ומהווה חסם עליון יוריסטי: במערכות ממשיות עלולים להיווצר גם \textbf{עירורים טופולוגיים} כגון מערבולות וטבעות מערבולת, העשויים להקטין את המהירות הקריטית הנמדדת בפועל — נושא שבו נדון מיד בפרק הבא.
+
+\clearpage
+להשלמת הפיתוח, התיבה הבאה מאמתת את שלב ההזנחה ב-$M\to\infty$ ואת ההכללה ליצירת מספר עירורים בו-זמנית:
+
+\begin{aibox}[breakable=false]{הצדקת הגבול $M\to\infty$ והכללה ליצירה מרובת עירורים}
+בפיזור המייצר $K$ עירורים בעלי תנעים $\{\mathbf{p}_j\}_{j=1}^K$ ואנרגיות $\{\varepsilon(\mathbf{p}_j)\}_{j=1}^K$, התנע הכולל המועבר הוא $\mathbf{P} = \sum_{j=1}^K \mathbf{p}_j$. שינוי האנרגיה הכולל הוא
+\[
+\Delta E = \frac{(M\mathbf{u}_0 - \mathbf{P})^2}{2M} - \frac{M u_0^2}{2} + \sum_{j=1}^K \varepsilon(\mathbf{p}_j)
+= \frac{P^2}{2M} - \mathbf{u}_0\cdot\mathbf{P} + \sum_{j=1}^K \varepsilon(\mathbf{p}_j).
+\]
+איבר הרתע $\frac{P^2}{2M} > 0$ הוא חיובי וממילא זניח בגבול המאקרוסקופי ($M\to\infty$). אם $u_0 < v_c \equiv \min_{\mathbf{p}\neq 0}\frac{\varepsilon(\mathbf{p})}{|\mathbf{p}|}$, אזי לכל עירור מתקיים $\varepsilon(\mathbf{p}_j) \ge v_c|\mathbf{p}_j|$, ולפי אי-שוויון המשולש ואי-שוויון קושי--שוורץ:
+\[
+\sum_{j=1}^K \varepsilon(\mathbf{p}_j) \ge v_c \sum_{j=1}^K |\mathbf{p}_j| \ge v_c \left|\sum_{j=1}^K \mathbf{p}_j\right| = v_c|\mathbf{P}| > u_0|\mathbf{P}| \ge \mathbf{u}_0\cdot\mathbf{P}.
+\]
+מכאן $\Delta E > 0$ בהכרח: יצירת עירורים מרובים רק מקשה עוד יותר על שימור האנרגיה, ולכן הזרימה מוגנת מדיסיפציה בכל סדר פיזור כל עוד $u_0 < v_c$.
+\end{aibox}
+
+% ============================================================
+% CHAPTER 2: QUANTIZATION OF CIRCULATION, VORTICES & BKT TRANSITION
+% ============================================================
+\clearpage
+
+\section{קוונטיזציית הסירקולציה, מערבולות קוונטיות ומעבר \textenglish{BKT}}
+\label{sec:vortices-bkt}
+
+\subsection[זרימה אי-רוטציונית, קומפקטיות הפאזה וקוונטיזציית הסירקולציה]{זרימה אי-רוטציונית, קומפקטיות הפאזה וקוונטיזציית הסירקולציה\timestamp{00:26:26}}
+
+על-זרם העל-נוזל $\mathbf{J} = \rho_s\nabla\theta = \frac{\rho_0}{m}\nabla\theta$ (ובמקביל שדה המהירות העל-נוזלית $\mathbf{v}_s = \frac{1}{m}\nabla\theta$) ניתן כגרדיאנט של שדה סקלרי. בהידרודינמיקה קלאסית, עבור כל שדה וקטורי מגדירים את \textbf{הסירקולציה} (\textenglish{circulation}) לאורך מסילה סגורה $\gamma$ כאינטגרל הקווי $\kappa \equiv \oint_\gamma d\vec{\ell}\cdot\mathbf{v}_s$ (או באופן שקול $\oint_\gamma d\vec{\ell}\cdot\mathbf{J}$). לפי משפט סטוקס,
+\begin{equation}
+\label{eq:stokes-naive}
+\oint_\gamma d\vec{\ell}\cdot\mathbf{J} = \int_{S(\gamma)} d\mathbf{S}\cdot(\nabla\times\mathbf{J}) = \frac{\rho_0}{m}\int_{S(\gamma)} d\mathbf{S}\cdot\bigl(\nabla\times(\nabla\theta)\bigr).
+\end{equation}
+במקום שבו $\theta(\mathbf{r})$ היא פונקציה ממשית חלקה וחד-ערכית, הרוטור של הגרדיאנט מתאפס זהותית ($\nabla\times\mathbf{v}_s = 0$, \textbf{זרימה אי-רוטציונית}, \textenglish{irrotational flow}), וכך לכאורה הסירקולציה סביב כל לולאה סגורה היא אפס.
+
+ואולם, פעולת מודל \textenglish{XY}~\eqref{eq:recap-XY} אינה מתארת גל סקלרי חופשי רגיל: המשתנה $\theta$ הוא \textbf{משתנה פאזה קומפקטי} (המוגדר מודולו $2\pi$, בדומה למחוג שעון במישור), שכן שדה העיבוי $\psi = \sqrt{\rho_0}\,e^{i\theta}$ חד-ערכי ואינווריאנטי לחלוטין תחת הזזה $\theta \to \theta + 2\pi n$ ($n\in\mathbb{Z}$). אף שניתן לבנות עיוותים אלסטיים חלקים של מערך השעונים שבהם המחוגים אינם משלימים סיבוב מלא, מותרות גם תצורות טופולוגיות שבהן הפאזה מסתובבת ברציפות סביב נקודה מרכזית ומשלימה כפולה שלמה של $2\pi$: אף על פי שבהצגה של $\theta \in [0,2\pi)$ מופיע חתך ענף (\textenglish{branch cut}) שבו $\theta$ קופצת מ-$0$ ל-$2\pi$, הזיהוי $\theta = 0 \equiv 2\pi$ מבטיח שהשדה הפיזיקלי $\psi(\mathbf{r})$ חלק לחלוטין על פני החתך.
+
+חד-ערכיות פונקציית הגל לאורך כל מסלול סגור $\gamma$ כופה אפוא את \textbf{קוונטיזציית הסירקולציה}:
+\begin{equation}
+\label{eq:circulation-quant}
+\oint_\gamma d\vec{\ell}\cdot\nabla\theta = 2\pi n,
+\qquad n \in \mathbb{Z}
+\qquad \Longleftrightarrow \qquad
+\kappa \equiv \oint_\gamma d\vec{\ell}\cdot\mathbf{v}_s = \frac{2\pi}{m}\,n
+\quad\left(= \frac{h}{m}\,n\right),
+\end{equation}
+ובהתאמה $\oint_\gamma d\vec{\ell}\cdot\mathbf{J} = \frac{2\pi\rho_0}{m}\,n$.
+
+\paragraph{סיווג טופולוגי, טבעות מערבולת והתאיינות.}
+מנקודת מבט טופולוגית, המסילה הסגורה $\gamma$ (מעגל $S^1$ במרחב הממשי) ממופה אל מעגל הפאזות $S^1$ של שדה השעונים המישורי; המיפוי $S^1 \to S^1$ מסווג על ידי \textbf{מספר הליפוף} (\textenglish{winding number}) השלם $n \in \pi_1(S^1) = \mathbb{Z}$ (באנלוגיה לתורת הפסים, זהו אינווריאנט חד-ממדי דוגמת פאזת זק ולא מספר צ'רן הממפה טורוס לספירה $T^2 \to S^2$). מכיוון שלא ניתן לשנות מספר שלם ברציפות, מערבולת בודדת היא \textbf{פגם טופולוגי מוגן} המתנהג כחלקיק מתהווה (\textenglish{emergent particle}) בעל מטען טופולוגי $n$.
+
+בתלת-ממד, מוקדי המערבולת יוצרים \textbf{קווי מערבולת} (צינורות מערבולת החוצים את הנפח) או לולאות סגורות הקרויות \textbf{טבעות מערבולת} (\textenglish{vortex rings}, בדומה לטבעות עשן). חיתוך דמיוני של טבעת מערבולת במישור חושף זוג של \textbf{מערבולת ואנטי-מערבולת} בעלות מספרי ליפוף מנוגדים ($n=+1$ ו-$n=-1$), שסכומם אפס; התכווצות הטבעת לאפס ממחישה גיאומטרית כיצד זוג מערבולת--אנטי-מערבולת מסוגל \textbf{להתאיין} (\textenglish{annihilate}) חזרה למצב היסוד האחיד, בעוד שמערבולת בודדת אינה יכולה להיעלם בלי לצאת דרך שפת המערכת.
+
+\subsection[פתרון המערבולת המפורש, מבנה הליבה ואנרגיית המערבולת]{פתרון המערבולת המפורש, מבנה הליבה ואנרגיית המערבולת\timestamp{00:37:40}}
+
+נבחן במפורש את הפתרון הסטציונרי היסודי בעל מספר ליפוף $n = 1$ (ובהכללה $n\in\mathbb{Z}$) במישור הניצב לקו המערבולת. בקואורדינטות קוטביות $(r,\phi)$ סביב מרכז המערבולת בראשית, נבחר את שדה הפאזה
+\begin{equation}
+\label{eq:vortex-angle}
+\theta(x,y) = n\phi = n\arctan\!\left(\frac{y}{x}\right),
+\end{equation}
+שבו עבור $n=1$ מחוג הפאזה בכל נקודה מצביע בדיוק בזווית האזימוטלית $\phi$ שלה. נחשב ישירות את הגרדיאנט באמצעות כלל השרשרת:
+\begin{equation}
+\label{eq:vortex-grad}
+\begin{aligned}
+\nabla\theta &= n\left[\frac{1}{1+(y/x)^2}\left(-\frac{y}{x^2}\right)\hat{\mathbf{x}} + \frac{1}{1+(y/x)^2}\left(\frac{1}{x}\right)\hat{\mathbf{y}}\right] \\
+&= n\left(-\frac{y}{x^2+y^2}\,\hat{\mathbf{x}} + \frac{x}{x^2+y^2}\,\hat{\mathbf{y}}\right)
+= \frac{n}{r}\bigl(-\sin\phi\,\hat{\mathbf{x}} + \cos\phi\,\hat{\mathbf{y}}\bigr)
+= \frac{n}{r}\,\hat{\boldsymbol{\phi}}.
+\end{aligned}
+\end{equation}
+שדה זה מקיים את משוואת לפלס $\nabla^2\theta = 0$ בכל נקודה מחוץ לראשית ($r>0$), ומשרה על-זרם מעגלי טהור הדועך כ-$1/r$:
+\begin{equation}
+\label{eq:vortex-current}
+\mathbf{J}(r,\phi) = \rho_s\nabla\theta = \frac{\rho_0}{m}\,\frac{n}{r}\,\hat{\boldsymbol{\phi}}.
+\end{equation}
+איור~\ref{fig:vortex-fields} מדגים את מבנה שדה הפאזה $\theta = n\phi$ ואת כיוון העל-זרם $\mathbf{J}$ עבור מערבולת יסודית ($n=+1$), אנטי-מערבולת ($n=-1$) ומערבולת כפולה ($n=+2$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_vortex_fields.pdf}
+\end{english}
+\caption{תצורות הפאזה $\theta = n\phi$ והעל-זרם $\mathbf{J}$ במודל \textenglish{XY}: (א) מערבולת יסודית $n = +1$ עם זרימה נגד כיוון השעון; (ב) אנטי-מערבולת $n = -1$ עם זרימה הפוכה (מסוגלת להתאיין עם $n=+1$); (ג) מערבולת כפולה $n = +2$ שסביבה משלימה הפאזה שני סיבובים מלאים ($4\pi$).}
+\label{fig:vortex-fields}
+\end{figure}
+
+\paragraph{ליבת המערבולת והסדרת הסינגולריות.}
+כיצד מתיישבת הקוונטיזציה הגלובלית~\eqref{eq:circulation-quant} עם התאפסות הרוטור המקומי $\nabla\times\mathbf{J}=0$ בכל נקודה $r>0$? בפתרון האידיאלי~\eqref{eq:vortex-grad}, הערבוליות מרוכזת כפונקציית דלתא דו-ממדית בראשית, $\nabla\times\mathbf{v}_s = \frac{2\pi n}{m}\delta^{(2)}(\mathbf{r})\hat{\mathbf{z}}$ — באנלוגיה מלאה לשדה המגנטי $\mathbf{B}\propto \frac{1}{r}\hat{\boldsymbol{\phi}}$ המקיף תיל זרם דק לאינסוף במגנטוסטטיקה. במערכת פיזיקלית ממשית, צפיפות אנרגיית הגרדיאנט $\frac{\rho_s}{2}(\nabla\theta)^2 \propto n^2/r^2$ הייתה מתבדרת ב-$r\to 0$; לכן חייבת צפיפות העיבוי (והקשיחות $\rho_s(r)$) לדעוך לאפס בתוך \textbf{ליבת מערבולת} סופית ברדיוס מיקרוסקופי $a_0$, שבו המערכת הופכת לנורמלית. סקאלת הליבה $a_0$ נקבעת על ידי \textbf{אורך הקוהרנטיות} (או אורך הריפוי): בעל-נוזל נייטרלי היא מסדר המרחק הבין-חלקיקי, ובעל-מוליך היא תתברר בהמשך כאורך הקוהרנטיות של גינזבורג--לנדאו.
+
+\paragraph{אנרגיית המערבולת.}
+נחשב את האנרגיה של קו מערבולת באורך $L$ במערכת בעלת גודל רדיאלי מאקרוסקופי $R$ (למשל $R\sim L$) ורדיוס ליבה $a_0$, מתוך החלק המרחבי של מודל \textenglish{XY}:
+\begin{equation}
+\label{eq:vortex-energy}
+E_n = \frac{\rho_s}{2}\int d^3 x\,(\nabla\theta)^2 + E_{\mathrm{core}}
+= \frac{\rho_0}{2m}\,L\int_0^{2\pi} d\phi \int_{a_0}^{R} r\,dr\,\frac{n^2}{r^2} + E_{\mathrm{core}}
+= \pi n^2\,\frac{\rho_0}{m}\,L\ln\!\left(\frac{R}{a_0}\right) + E_{\mathrm{core}},
+\end{equation}
+כאשר $E_{\mathrm{core}}$ היא תרומת הליבה הנורמלית הסופית (הפרופורציונית לנפח הליבה $\sim a_0^2 L$). מהביטוי~\eqref{eq:vortex-energy} עולות שתי תובנות מרכזיות:
+\begin{enumerate}
+  \item \textbf{גידול לוגריתמי עם גודל המערכת:} אנרגיית מערבולת בודדת מתבדרת כ-$\ln(R/a_0)$ בגבול התרמודינמי $R\to\infty$, ותלויה הן בקיטוע ארוך-טווח ($R$) והן בקיטוע קצר-טווח ($a_0$).
+  \item \textbf{אי-יציבות של מערבולות בעלות $|n|\ge 2$:} מאחר ש-$E_n \propto n^2$, מערבולת כפולה ($n=2$, אנרגיה $\propto 4$) יקרה אנרגטית פי שניים משתי מערבולות יסודיות נפרדות ($1^2 + 1^2 = 2$), ולכן נוטה להתפצל למערבולות בעלות $n=\pm 1$.
+\end{enumerate}
+
+\subsection[תחרות אנרגיה--אנטרופיה ומעבר ברזינסקי--קוסטרליץ--תאולס (BKT)]{תחרות אנרגיה--אנטרופיה ומעבר ברזינסקי--קוסטרליץ--תאולס (\textenglish{BKT})\timestamp{00:47:50}}
+
+לתלות הלוגריתמית באנרגיית המערבולת~\eqref{eq:vortex-energy} יש השלכה מפורסמת בשכבות על-נוזליות דו-ממדיות (שעליה הוענק פרס נובל לפיזיקה בשנת \textenglish{2016} לתאולס ולקוסטרליץ, לצד הלדיין). בעל-נוזל דו-ממדי בעל קשיחות משטחית $\rho_s^{\mathrm{2D}}$ וגודל ליניארי $R$, האנרגיה של מערבולת יסודית בודדת ($n = \pm 1$) היא
+\begin{equation}
+\label{eq:bkt-E}
+E_{\mathrm{vortex}} \approx \pi\rho_s^{\mathrm{2D}}\ln\!\left(\frac{R}{a_0}\right).
+\end{equation}
+מצד שני, נחשב את \textbf{האנטרופיה התצורתית} של מיקום המערבולת במדגם: לליבת מערבולת בשטח $\sim a_0^2$ יש כ-$W \sim (R/a_0)^2$ מיקומים מובחנים אפשריים על פני שטח המערכת $R^2$, ולכן (ב-$k_B = 1$)
+\begin{equation}
+\label{eq:bkt-S}
+S_{\mathrm{vortex}} = \ln W \approx \ln\!\left(\frac{R^2}{a_0^2}\right) = 2\ln\!\left(\frac{R}{a_0}\right).
+\end{equation}
+משמעות הדבר היא שבאנרגיה החופשית של הלמהולץ, $F = E - T S$, איבר האנרגיה ואיבר האנטרופיה מתחרים \textbf{באותה סקאלה לוגריתמית ממש}:
+\begin{equation}
+\label{eq:bkt-F}
+F_{\mathrm{vortex}} = E_{\mathrm{vortex}} - T S_{\mathrm{vortex}} \approx \bigl(\pi\rho_s^{\mathrm{2D}} - 2T\bigr)\ln\!\left(\frac{R}{a_0}\right).
+\end{equation}
+החלפת הסימן של המקדם לפני $\ln(R/a_0)$ מגדירה את טמפרטורת \textbf{מעבר ברזינסקי--קוסטרליץ--תאולס (\textenglish{BKT})}:
+\begin{equation}
+\label{eq:bkt-Tc}
+T_{\mathrm{BKT}} = \frac{\pi\rho_s^{\mathrm{2D}}}{2}.
+\end{equation}
+מתחת ל-$T_{\mathrm{BKT}}$ מתקיים $F_{\mathrm{vortex}} \to +\infty$ בגבול $R\to\infty$, כך שמערבולות חופשיות מדוכאות לחלוטין ומתקיימים רק זוגות קשורים של מערבולת--אנטי-מערבולת (בעלי אנרגיה סופית $\propto \ln(d/a_0)$), והסדר העל-נוזלי שורד; לעומת זאת, מעל $T_{\mathrm{BKT}}$ מתקיים $F_{\mathrm{vortex}} \to -\infty$, האנטרופיה מנצחת, ומערבולות חופשיות מתרבות (מתנתקות מזוגותיהן) ומחריבות את העל-נוזליות. זהו מעבר פאזה טופולוגי החורג ממסגרת מעברי הפאזה הסטנדרטיים של שבירת סימטריה.
+
+לסיכום הפרק, התיבה הבאה מרכזת את כללי האצבע המרכזיים למערבולות קוונטיות:
+
+\begin{rulebox}[breakable=false]{תמצית פיזיקת המערבולות וקריטריון מעבר \textenglish{BKT}}
+\begin{itemize}
+  \item \textbf{הגנה טופולוגית:} $\oint d\vec{\ell}\cdot\nabla\theta = 2\pi n$ ($n\in\mathbb{Z}$); רק מערבולות $n=\pm 1$ יציבות אנרגטית ($E_n\propto n^2$), וזוג מנוגד יכול להתאיין.
+  \item \textbf{שני קיטועים:} לוגריתם האנרגיה $\ln(R/a_0)$ נקבע מלמטה על ידי גודל הליבה הנורמלית $a_0$ (אורך הקוהרנטיות) ומלמעלה על ידי גודל המערכת $R$.
+  \item \textbf{מעבר \textenglish{BKT} בדו-ממד:} תחרות ישירה בין $E\propto\ln(R/a_0)$ ל-$T S\propto 2T\ln(R/a_0)$ יוצרת התנתקות והתרבות מערבולות מעל $T_{\mathrm{BKT}} = \pi\rho_s^{\mathrm{2D}}/2$.
+\end{itemize}
+\end{rulebox}
+
+% ============================================================
+% CHAPTER 3: SPONTANEOUS SYMMETRY BREAKING IN A FINITE SYSTEM & ODLRO
+% ============================================================
+\clearpage
+
+\section{שבירת סימטריה ספונטנית במערכת סופית ו-\textenglish{ODLRO}}
+\label{sec:ssb-finite}
+
+\subsection[הקונפליקט הקוונטי: בור כפול, מנהור ושימור מספר החלקיקים]{הקונפליקט הקוונטי: בור כפול, מנהור ושימור מספר החלקיקים\timestamp{00:51:40}}
+
+עד כה הנחנו שמצב היסוד של העל-נוזל שובר את סימטריית \textenglish{$U(1)$} על ידי בחירת פאזה מסוימת $\theta_0$ בתחתית "הכובע המקסיקני", וכי שבירה זו מולידה קשיחות פאזה, אופן גולדסטון חסר-פער וזרימה ללא חיכוך. אולם במבט קוונטי דקדקני, עולה קושי עקרוני חריף: \textbf{שבירת סימטריה ספונטנית אינה מתיישבת עם מכניקת הקוונטים במערכת סופית}.
+
+\paragraph{אנלוגיית הבור הכפול.}
+כדי להמחיש את הבעיה, נתבונן בחלקיק קוונטי בפוטנציאל \textbf{בור כפול} (\textenglish{double-well potential}) סימטרי תחת שיקוף $x \to -x$, בעל שני מינימה זהים שבהם שוכנים המצבים הממוקמים $|\uparrow\rangle$ (בור שמאלי) ו-$|\downarrow\rangle$ (בור ימני), כמתואר באיור~\ref{fig:anderson-scheme} (סעיף א'). מכיוון שקיימת אמפליטודת מנהור סופית $t$ דרך המחסום, הניוון מוסר והמצבים העצמיים האמיתיים של ההמילטוניאן הם הסופרפוזיציות הזוגית והאי-זוגית:
+\begin{equation}
+\label{eq:double-well}
+|\pm\rangle = \frac{1}{\sqrt{2}}\bigl(|\uparrow\rangle \pm |\downarrow\rangle\bigr),
+\qquad
+\hat{S}^z \equiv |\uparrow\rangle\langle\uparrow| - |\downarrow\rangle\langle\downarrow|.
+\end{equation}
+האופרטור $\hat{S}^z$ מחליף סימן תחת השיקוף $x\to -x$ ולכן משמש \textbf{פרמטר סדר} טבעי; אך שני המצבים העצמיים $|\pm\rangle$ הם מצבים עצמיים של פעולת השיקוף עצמה, ולכן $\langle +|\hat{S}^z|+\rangle = \langle -|\hat{S}^z|-\rangle = 0$. המנהור הקוונטי משקם את הסימטריה ומונע בחירה של אחד המינימה.
+
+\paragraph{החמרה בעל-נוזל: אי-חילופיות פאזה--מספר.}
+בעל-נוזל המצב חריף אף יותר: מהאיבר הקנוני $i\,\delta\rho\,\partial_\tau\theta$ בפעולה~\eqref{eq:recap-polar-action} עולה כי אופרטור הפאזה הכוללת $\hat\theta$ ואופרטור מספר החלקיקים הכולל $\hat N$ הם \textbf{משתנים קנוניים צמודים} שאינם מתחלפים (בדומה למקום ולתנע):
+\begin{equation}
+\label{eq:phase-number-comm}
+\bigl[\hat\theta, \hat N\bigr] = i
+\;\implies\;
+e^{i\theta_0\hat N}\,a\,e^{-i\theta_0\hat N} = e^{-i\theta_0} a,
+\qquad
+e^{-i\theta_0\hat N}|\theta\rangle = |\theta + \theta_0\rangle.
+\end{equation}
+במערכת סופית סגורה, מספר החלקיקים הכולל $N_0$ שמור במדויק. ניתן לבנות מצב עצמי משמר-מספר כסופרפוזיציה אחידה על כל הפאזות האפשריות:
+\begin{equation}
+\label{eq:number-conserving-state}
+|N_0\rangle = \int_0^{2\pi} \frac{d\theta}{2\pi}\,e^{-i(\hat N - N_0)\theta}|\theta\rangle
+\;\implies\;
+\langle N_0 | a | N_0 \rangle = 0.
+\end{equation}
+המצב העצמי המדויק של כל מערכת סופית משמרת-מספר הוא בעל פאזה מפוזרת באופן אחיד על פני $[0,2\pi)$ ובעל ערך תצפית מתאפס לפרמטר הסדר $\langle a\rangle = 0$.
+
+\subsection[מגדל המצבים של אנדרסון וגבול התרמודינמיקה]{מגדל המצבים של אנדרסון וגבול התרמודינמיקה\timestamp{01:00:25}}
+
+הפתרון הפיזיקלי לקונפליקט זה מבוסס על \textbf{מגדל המצבים של אנדרסון} (\textenglish{Anderson's tower of states}). נתמקד בתנודות קוונטיות \textbf{אחידות במרחב} של פאזת העיבוי כולה, כלומר נציב $\theta(\mathbf{r},\tau) = \theta(\tau)$ בפעולת מודל \textenglish{XY}~\eqref{eq:recap-XY} במערכת בעלת נפח $\Omega \sim L^d$:
+\begin{equation}
+\label{eq:rotor-action}
+S_{\mathrm{XY}}[\theta(\tau)] = \int d\tau\,\frac{\Omega}{2V_0}\,\dot\theta^2 = \int d\tau\,\frac{I}{2}\,\dot\theta^2,
+\qquad
+I \equiv \frac{\Omega}{V_0}.
+\end{equation}
+מכיוון ש-$\theta$ היא קואורדינטה זוויתית מחזורית ($\theta \equiv \theta + 2\pi$), פעולה זו זהה במדויק לפעולה של \textbf{רוטור קוונטי חופשי} (חלקיק על מעגל) בעל \textbf{מומנט התמד} אפקטיבי $I = \Omega/V_0$. קוונטיזציה של הרוטור נותנת את משוואת שרדינגר $\hat{H}_{\mathrm{rotor}}\psi(\theta) = -\frac{\hbar^2}{2I}\frac{\partial^2\psi}{\partial\theta^2} = E\psi(\theta)$ עם תנאי שפה מחזוריים $\psi(\theta + 2\pi) = \psi(\theta)$, שפתרונותיה הם:
+\begin{equation}
+\label{eq:rotor-spectrum}
+\psi_\ell(\theta) = \frac{1}{\sqrt{2\pi}}\,e^{i\ell\theta},
+\qquad
+E_\ell = \frac{\hbar^2\ell^2}{2I} = \frac{\hbar^2 V_0}{2\Omega}\,\ell^2,
+\qquad
+\ell \in \mathbb{Z}.
+\end{equation}
+המספר הקוונטי $\ell$ מייצג את סטיית מספר החלקיקים מהממוצע ($\Delta N = \ell$): מצב היסוד $\ell = 0$ הוא המצב הסימטרי משמר-המספר, והמצבים $\ell = \pm 1, \pm 2, \dots$ מרכיבים "מגדל" של מצבים נמוכי-אנרגיה שפערי האנרגיה ביניהם מתכווצים כ-$1/\Omega$ בגידול הנפח — ככל שהמערכת גדולה יותר, הרוטור נעשה "כבד" יותר ופחות קוונטי.
+
+\paragraph{הפרעה זעירה שוברת-סימטריה ואי-חילופיות הגבולות.}
+נוסיף כעת לפעולה הפרעה אחידה זעירה $\eta > 0$ השוברת מפורשות את סימטריית \textenglish{$U(1)$} (ומעדיפה את הפאזה $\theta = 0$):
+\begin{equation}
+\label{eq:eta-pert}
+\delta S = -\int d\tau \int d^d r\,\eta\,\mathrm{Re}(\psi)
+= -\Omega\sqrt{\rho_0}\,\eta \int d\tau\,\cos\theta
+\;\approx\; \mathrm{const} + \int d\tau\,\frac{\Omega\sqrt{\rho_0}\,\eta}{2}\,\theta^2.
+\end{equation}
+בקירוב הזוויות הקטנות סביב $\theta = 0$, הפעולה הכוללת $S_{\mathrm{XY}} + \delta S$ היא פעולת \textbf{אוסצילטור הרמוני קוונטי} במסה אפקטיבית $I = \Omega/V_0$:
+\begin{equation}
+\label{eq:ho-action}
+S_{\mathrm{XY}} + \delta S = \int d\tau \left[\frac{I}{2}\,\dot\theta^2 + \frac{I\omega_0^2}{2}\,\theta^2\right],
+\qquad
+\omega_0 = \sqrt{\frac{\Omega\sqrt{\rho_0}\,\eta}{I}} = \sqrt{V_0\sqrt{\rho_0}\,\eta}.
+\end{equation}
+מצב היסוד של האוסצילטור (ב-$\hbar = 1$) הוא גאוסיאן ממוקם סביב $\theta = 0$ בעל שונות זוויתית $\theta_0^2 \equiv \langle\theta^2\rangle = \frac{1}{2I\omega_0}$:
+\begin{equation}
+\label{eq:ho-gs}
+\psi_0(\theta) = \frac{1}{(2\pi\theta_0^2)^{1/4}}\,e^{-\theta^2/(4\theta_0^2)},
+\qquad
+\theta_0 = \sqrt{\frac{1}{2I\omega_0}} = \frac{1}{\sqrt{2\Omega}}\left(\frac{V_0}{\sqrt{\rho_0}\,\eta}\right)^{1/4}.
+\end{equation}
+חישוב ערך התצפית של פרמטר הסדר במצב גאוסי זה מניב \textbf{דיכוי חלש} עקב תנודות הפאזה הקוונטיות:
+\begin{equation}
+\label{eq:op-suppression}
+\langle\psi\rangle = \sqrt{\rho_0}\,\langle e^{i\theta}\rangle = \sqrt{\rho_0}\,e^{-\theta_0^2/2}.
+\end{equation}
+מהביטוי~\eqref{eq:ho-gs}--\eqref{eq:op-suppression} נובעת ההגדרה המדויקת של שבירת סימטריה ספונטנית בגבול התרמודינמי:
+
+\begin{defbox}[breakable=false]{שבירת סימטריה ספונטנית כאי-חילופיות גבולות}
+שני הגבולות $\Omega\to\infty$ (הגבול התרמודינמי) ו-$\eta\to 0$ (הסרת השדה שובר-הסימטריה) \textbf{אינם מתחלפים}:
+\begin{equation}
+\label{eq:noncommuting-limits}
+\begin{aligned}
+\lim_{\eta\to 0}\lim_{\Omega\to\infty}\theta_0 = 0 &\;\implies\; \lim_{\eta\to 0}\lim_{\Omega\to\infty}\langle\psi\rangle = \sqrt{\rho_0} \neq 0, \\
+\lim_{\Omega\to\infty}\lim_{\eta\to 0}\theta_0 \to \infty &\;\implies\; \lim_{\Omega\to\infty}\lim_{\eta\to 0}\langle\psi\rangle = 0.
+\end{aligned}
+\end{equation}
+נטילת הגבול התרמודינמי תחילה מדמה מערכת מאקרוסקופית שבה די בתנודה מיקרוסקופית זעירה (אתר התגרענות, בדומה להתחלת התגבשות או תנודות קוסמולוגיות קדומות) כדי לנעול את הפאזה; מומנט ההתמד המאקרוסקופי $I \propto \Omega$ הופך את זמן המנהור/דיפוזיית הפאזה לארוך אקספוננציאלית בגודל המערכת (הרבה מעבר לגיל היקום), כך שהמערכת נותרת נעולה במצב שובר-סימטריה לכל זמן מדידה ריאלי.
+\end{defbox}
+
+איור~\ref{fig:anderson-tower} ממחיש את התכווצות התפלגות ההסתברות $|\psi_0(\theta)|^2$ סביב $\theta = 0$ עם גידול הנפח $\Omega$ ואת אי-חילופיות שני הגבולות בהתנהגות פרמטר הסדר $\langle\psi\rangle/\sqrt{\rho_0}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_anderson_tower.pdf}
+\end{english}
+\caption{שבירת סימטריה במגדל המצבים של אנדרסון: (א) צפיפות ההסתברות $|\psi_0(\theta)|^2$ של פאזת הרוטור מתחדדת מהתפלגות אחידה ($\eta=0$, אפור מנוקד) אל גאוסיאן צר סביב $\theta=0$ עם גידול נפח המערכת $\Omega_1 < \Omega_2 < \Omega_3$; (ב) פרמטר הסדר המנורמל $\langle\psi\rangle/\sqrt{\rho_0} = e^{-\theta_0^2/2}$ כפונקציה של השדה $\eta$ בנפחים הולכים וגדלים, המדגים את הפער בין $\lim_{\eta\to 0}\lim_{\Omega\to\infty} = 1$ (כחול) ל-$\lim_{\Omega\to\infty}\lim_{\eta\to 0} = 0$ (אפור).}
+\label{fig:anderson-tower}
+\end{figure}
+
+\paragraph{הפרדת סקאלות האנרגיה ותפקיד הממד ($d > 1$ מול $d = 1$).}
+מדוע מוצדק היה להזניח בניתוח שלעיל תנודות מרחביות של $\theta(\mathbf{r},\tau)$ ולהתמקד באופן האחיד בלבד? נשווה בין שני מרווחי האנרגיה האופייניים בתיבה בעלת אורך צלע $L$ (נפח $\Omega = L^d$):
+\begin{itemize}
+  \item \textbf{מרווח רמות מגדל הרוטור (אופן אחיד, $\mathbf{k}=0$):}
+  \begin{equation}
+  \label{eq:tower-spacing}
+  \Delta E_\ell = E_{\ell+1} - E_\ell \sim \frac{1}{I} \sim \frac{V_0}{L^d} \propto L^{-d}.
+  \end{equation}
+  \item \textbf{מרווח רמות גלי הפאזה (אופני בוגוליובוב מרחביים בתיבה):} ממשוואת הגלים $(\partial_t^2 - c_s^2\nabla^2)\theta = 0$ בתיבה באורך $L$, התנע המינימלי הוא $\Delta k = \frac{2\pi}{L}$, ולכן
+  \begin{equation}
+  \label{eq:phonon-spacing}
+  \Delta\varepsilon = \varepsilon_{n+1} - \varepsilon_n \sim c_s\,\frac{2\pi}{L} \propto L^{-1}.
+  \end{equation}
+\end{itemize}
+עבור \textbf{$d > 1$}, בגבול $L \to \infty$ מתקיימת הפרדת סקאלות חדה:
+\begin{equation}
+\label{eq:scale-sep}
+\Delta E_\ell \sim L^{-d} \;\ll\; \Delta\varepsilon \sim L^{-1}.
+\end{equation}
+פירוש ההיררכיה~\eqref{eq:scale-sep} (איור~\ref{fig:anderson-scheme}, סעיף ב') הוא שמתחת לפונון המרחבי הראשון נדחסים אינסוף מצבי רוטור, ולכן ניתן לבנות סופרפוזיציה של $\sim 1/\theta_0$ מצבים ממגדל אנדרסון כדי למקם את הפאזה מבלי לערבב עירורים מרחביים. לעומת זאת, ב\textbf{ממד אחד ($d = 1$)} שני המרווחים דועכים באותה חזקה $L^{-1}$, כך שתנודות מרחביות מתערבבות מיד עם מגדל המצבים ומונעות שבירת סימטריה רציפה יציבה (סימן מקדים למשפט מרמין--וגנר/הוהנברג). יתרה מזו, השוואת המקדמים המספריים ב-$\Delta E_\ell \ll \Delta\varepsilon$ (יחד עם הערכת זמן המנהור) מספקת קריטריון כמותי לשאלה "כמה גדול צריך להיות מדגם סופי כדי להיחשב בגבול התרמודינמי".
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.82]
+  % Panel (a): Double well tunneling
+  \begin{scope}[shift={(-5.2,0)}]
+    \draw[slate!70, -{Stealth[length=4pt]}] (-2.3,0) -- (2.3,0) node[right, font=\small, text=black] {$x$};
+    \draw[slate!70, -{Stealth[length=4pt]}] (0,-0.15) -- (0,2.55);
+    \draw[navy, very thick, domain=-1.92:1.92, samples=80]
+      plot (\x, {0.35*((\x)^4 - 3.6*(\x)^2 + 3.24) + 0.15});
+    % Localized levels inside wells
+    \draw[burgundy, very thick] (-1.62,0.52) -- (-1.04,0.52);
+    \draw[burgundy, very thick] (1.04,0.52) -- (1.62,0.52);
+    \node[font=\footnotesize, text=burgundy] at (-1.33,0.82) {$|\uparrow\rangle$};
+    \node[font=\footnotesize, text=burgundy] at (1.33,0.82) {$|\downarrow\rangle$};
+    % Tunneling wavy arrow
+    \draw[ochre, thick, decorate, decoration={snake, amplitude=1.4pt, segment length=5.5pt}, {Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}]
+      (-0.88,0.52) -- (0.88,0.52) node[midway, above=5pt, lblbg=ochre, font=\footnotesize] {$t$};
+    % Eigenstate splitting summary
+    \node[font=\footnotesize, text=navy, align=center] at (0,-0.78)
+      {\texthebrew{(א) מנהור בבור כפול סופי}\\$|\pm\rangle = \frac{1}{\sqrt{2}}(|\uparrow\rangle\pm|\downarrow\rangle),\;\langle\hat{S}^z\rangle=0$};
+  \end{scope}
+
+  % Panel (b): Anderson tower of states energy hierarchy (d > 1)
+  \begin{scope}[shift={(2.1,0)}]
+    % Energy axis shifted left for generous clearance from k labels
+    \draw[slate!80, thick, -{Stealth[length=4.5pt]}] (-2.18,-0.1) -- (-2.18,3.10)
+      node[above, font=\small, text=black] {$E$};
+
+    % Ground phonon band (k=0) tower: tightly spaced L^{-d}
+    \foreach \i in {0,1,2,3,4,5,6}{
+      \pgfmathsetmacro{\yy}{0.08 + 0.11*\i}
+      \draw[navy, thick] (-0.95,\yy) -- (0.75,\yy);
+    }
+    \node[right, font=\footnotesize, text=navy] at (0.88,0.40) {$\Delta E_\ell \sim L^{-d}$};
+    \node[left, font=\footnotesize, text=navy] at (-1.05,0.40) {$\mathbf{k}=0$};
+    \draw[navy, thin, {Stealth[length=2.8pt]}-{Stealth[length=2.8pt]}] (0.82,0.19) -- (0.82,0.41);
+
+    % First spatial phonon band (k = 2pi/L) tower
+    \foreach \i in {0,1,2,3,4,5}{
+      \pgfmathsetmacro{\yy}{1.95 + 0.11*\i}
+      \draw[burgundy, thick] (-0.95,\yy) -- (0.75,\yy);
+    }
+    \node[right, font=\footnotesize, text=burgundy] at (0.88,2.22) {$\Delta E_\ell \sim L^{-d}$};
+    \node[left, font=\footnotesize, text=burgundy] at (-1.05,2.22) {$\mathbf{k}_1$};
+
+    % Big gap 1/L between ground and first phonon band
+    \draw[ochre, very thick, {Stealth[length=4pt]}-{Stealth[length=4pt]}]
+      (-0.10,0.82) -- (-0.10,1.88)
+      node[midway, right=4pt, font=\footnotesize, text=ochre] {$\Delta\varepsilon \sim \dfrac{2\pi c_s}{L}$};
+
+    % Three crisp dots cleanly above the top burgundy line (y = 2.50)
+    \foreach \dy in {2.66, 2.79, 2.92}{
+      \fill[burgundy] (-0.10,\dy) circle (1.05pt);
+    }
+
+    \node[font=\footnotesize, text=navy, align=center] at (0.05,-0.78)
+      {\texthebrew{(ב) היררכיית מגדל אנדרסון ($d > 1$)}\\$\Delta E_\ell \sim L^{-d} \ll \Delta\varepsilon \sim L^{-1}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{(א) בבור כפול סופי, המנהור $t$ בין $|\uparrow\rangle$ ל-$|\downarrow\rangle$ כופה מצבים עצמיים סימטריים $|\pm\rangle$ שבהם $\langle\hat{S}^z\rangle = 0$. (ב) מגדל המצבים של אנדרסון ב-$d > 1$: מתחת לעירור הפונוני המרחבי הראשון ($\Delta\varepsilon \sim 2\pi c_s/L$) מצטופפות רמות הרוטור הגלובליות במרווח זעיר $\Delta E_\ell \sim L^{-d}$, המאפשר לבנות חבילת גל ממוקמת בפאזה ללא ערבוב עם תנודות מרחביות.}
+\label{fig:anderson-scheme}
+\end{figure}
+
+\clearpage
+התיבה הבאה מפרטת את אלגברת האוסצילטור ההרמוני בזווית $\theta$, את תפקיד מספר מצבי הרוטור המשתתפים בסופרפוזיציה, ואת המקרה של הפרעה מקומית:
+
+\begin{aibox}[breakable=false]{האוסצילטור ההרמוני בזווית $\theta$ ומספר המצבים הדרושים במגדל}
+עבור ההמילטוניאן $\hat{H} = -\frac{1}{2I}\frac{\partial^2}{\partial\theta^2} + \frac{1}{2}I\omega_0^2\theta^2$, פונקציית הגל של מצב היסוד היא $\psi_0(\theta) = \bigl(\frac{I\omega_0}{\pi}\bigr)^{1/4} e^{-\frac{1}{2}I\omega_0\theta^2}$. בהגדרת השונות $\theta_0^2 \equiv \langle\theta^2\rangle = \frac{1}{2I\omega_0}$, צפיפות ההסתברות $|\psi_0(\theta)|^2 = \frac{1}{\sqrt{2\pi\theta_0^2}}\,e^{-\theta^2/(2\theta_0^2)}$ מנורמלת ל-$1$, ומניבה ישירות באמצעות אינטגרל גאוסי:
+\[
+\langle e^{i\theta}\rangle = \int_{-\infty}^{\infty} \frac{d\theta}{\sqrt{2\pi\theta_0^2}}\,e^{-\theta^2/(2\theta_0^2) + i\theta} = e^{-\theta_0^2/2}.
+\]
+בפיתוח פורייה בבסיס מצבי הרוטור, $\psi_0(\theta) = \sum_{\ell=-\infty}^{\infty} a_\ell\,e^{i\ell\theta}$, המקדמים דועכים כ-$a_\ell \sim e^{-\theta_0^2\ell^2}$: כדי למקם את הפאזה לרוחב $\theta_0 \ll 1$ נדרשת סופרפוזיציה של לפחות $\ell_{\max} \sim 1/\theta_0$ מצבים ממגדל אנדרסון. יש להעיר כי גם אילו הייתה ההפרעה מקומית בלבד ($\delta S_{\mathrm{loc}} = -\int d\tau\,\tilde\eta\,\mathrm{Re}(\psi)$ ללא פקטור נפח $\Omega$), היה מתקבל $I\omega_0 = \sqrt{I\sqrt{\rho_0}\tilde\eta} \propto \sqrt{\Omega}$, ולכן עדיין $\theta_0 \propto (\Omega\tilde\eta)^{-1/4} \to 0$ בגבול $\Omega\to\infty$, והמסקנה על אי-חילופיות הגבולות נותרת בעינה.
+\end{aibox}
+
+\subsection[סדר ארוך-טווח לא-אלכסוני (ODLRO) וקוהרנטיות פאזה]{סדר ארוך-טווח לא-אלכסוני (\textenglish{ODLRO}) וקוהרנטיות פאזה\timestamp{01:23:52}}
+
+ההשלכה העמוקה האחרונה של עיבוי בוזונים ועל-נוזליות היא קיום \textbf{סדר ארוך-טווח לא-אלכסוני} (\textenglish{Off-Diagonal Long-Range Order}, בקיצור \textenglish{ODLRO}). נפרוש את אופרטור השדה במרחב המקום בבסיס הפונקציות העצמיות האורתונורמליות $\{\phi_{\mathbf{k}}(\mathbf{r})\}$ של המצבים הפרושים במערכת:
+\begin{equation}
+\label{eq:mode-expansion}
+a_{\mathbf{k}} = \int d^d r\,\phi_{\mathbf{k}}^*(\mathbf{r})\,a(\mathbf{r}),
+\qquad
+a(\mathbf{r}) = \sum_{\mathbf{k}} \phi_{\mathbf{k}}(\mathbf{r})\,a_{\mathbf{k}}.
+\end{equation}
+נניח כי המערכת נמצאת בפאזה מעובה בעלת איכלוס מאקרוסקופי במצב היסוד, $|\langle a_0\rangle| = \sqrt{N_0}$ (או באופן שקול $\langle a_0^\dagger a_0\rangle = N_0 \propto \Omega$). נבחן את פונקציית המתאם החד-חלקיקית בין שתי נקודות מרוחקות $\mathbf{r}$ ו-$\mathbf{r}'$:
+\begin{equation}
+\label{eq:odlro-deriv}
+\begin{aligned}
+\rho_{\mathbf{r},\mathbf{r}'} \equiv \mathrm{Tr}\!\left[\hat\rho\,a^\dagger(\mathbf{r})a(\mathbf{r}')\right]
+&= \langle a^\dagger(\mathbf{r})a(\mathbf{r}')\rangle
+= \sum_{\mathbf{k},\mathbf{k}'} \phi_{\mathbf{k}}^*(\mathbf{r})\phi_{\mathbf{k}'}(\mathbf{r}')\,\langle a_{\mathbf{k}}^\dagger a_{\mathbf{k}'}\rangle \\
+&= N_0\,\phi_0^*(\mathbf{r})\phi_0(\mathbf{r}') + \sum_{\mathbf{k}\neq 0} \phi_{\mathbf{k}}^*(\mathbf{r})\phi_{\mathbf{k}}(\mathbf{r}')\,\langle a_{\mathbf{k}}^\dagger a_{\mathbf{k}}\rangle.
+\end{aligned}
+\end{equation}
+מכיוון שהפונקציה העצמית של מצב העיבוי האחיד מנורמלת על פני הנפח $\Omega$ ($\phi_0(\mathbf{r}) = \frac{1}{\sqrt{\Omega}}$), האיבר הראשון שווה בדיוק לצפיפות העיבוי $\frac{N_0}{\Omega} = \rho_0$, ללא תלות במרחק $|\mathbf{r}-\mathbf{r}'|$. לעומת זאת, כל איבר בודד בסכום על $\mathbf{k}\neq 0$ הוא מסדר $\mathcal{O}(1/\Omega)$, והסכום כולו (המייצג את צפיפות החלקיקים הלא-מעובים ב-$\mathbf{r}=\mathbf{r}'$) דועך לאפס במרחקים גדולים עקב התאבכות הורסת של פאזות:
+\begin{equation}
+\label{eq:odlro-limit}
+\lim_{|\mathbf{r}-\mathbf{r}'|\to\infty} \rho_{\mathbf{r},\mathbf{r}'}
+= \lim_{|\mathbf{r}-\mathbf{r}'|\to\infty} \langle a^\dagger(\mathbf{r})a(\mathbf{r}')\rangle
+= \rho_0 > 0.
+\end{equation}
+
+\paragraph{מדוע "לא-אלכסוני" ומה הקשר לקוהרנטיות?}
+בפאזות מסודרות קלאסיות יותר — כגון גביש או גל צפיפות מטען — מאבחנים סדר ארוך-טווח באמצעות פונקציית מתאם \textbf{צפיפות--צפיפות}:
+\begin{equation}
+\label{eq:diag-order}
+\langle\hat\rho(\mathbf{r})\hat\rho(\mathbf{r}')\rangle = \langle a^\dagger(\mathbf{r})a(\mathbf{r})\,a^\dagger(\mathbf{r}')a(\mathbf{r}')\rangle,
+\end{equation}
+המערבת איברים \textbf{אלכסוניים} בלבד ($\mathbf{r}$ עם $\mathbf{r}$, ו-$\mathbf{r}'$ עם $\mathbf{r}'$); סדר כזה שורד גם לאחר הרס מלא של קוהרנטיות הפאזה הקוונטית. לעומת זאת, הגודל $\rho_{\mathbf{r},\mathbf{r}'} = \mathrm{Tr}[\hat\rho\,a^\dagger(\mathbf{r})a(\mathbf{r}')]$ הוא \textbf{איבר לא-אלכסוני} של מטריצת הצפיפות החד-חלקיקית במרחב המקום, המבטא במישרין \textbf{קוהרנטיות פאזה קוונטית} (יחסי פאזה בין פונקציית הגל בנקודה $\mathbf{r}$ לבין זו שבנקודה $\mathbf{r}'$). הרס הקוהרנטיות מחריב את העיבוי לחלוטין. מתקבלת אפוא שרשרת השקילויות המאפיינת את העל-נוזל:
+\begin{equation}
+\label{eq:ssb-odlro-coh}
+\mathrm{SSB} \;\Longleftrightarrow\; \mathrm{ODLRO} \;\Longleftrightarrow\; \hebmath{קוהרנטיות פאזה מאקרוסקופית}
+\end{equation}
+חשוב לציין כי ההגדרה~\eqref{eq:odlro-limit} מתקיימת גם במצב משמר-מספר מדויק $|N_0\rangle$ ללא שבירת סימטריה מפורשת, ולכן מספקת אבחנה שלמה ועמידה לקיום עיבוי.
+
+% ============================================================
+% CHAPTER 4: THE SUPERCONDUCTOR AS A CHARGED SUPERFLUID
+% ============================================================
+\clearpage
+
+\section{מעבר לעל-מוליכות: העל-מוליך כעל-נוזל טעון}
+\label{sec:charged-superfluid}
+
+\subsection[סימטריית כיול גלובלית מול סימטריית כיול מקומית]{סימטריית כיול גלובלית מול סימטריית כיול מקומית\timestamp{01:34:41}}
+
+לאחר שביססנו את תורת העל-נוזל הנייטרלי, אנו עוברים ללב הקורס — תופעת \textbf{העל-מוליכות}. נקודת המוצא האינטואיטיבית היא לראות את העל-מוליך כ\textbf{על-נוזל טעון}: עיבוי של בוזונים בעלי מטען חשמלי $q$ ומסה אפקטיבית $m^*$ (בהמשך הקורס יתברר כי אלה זוגות קופר בעלי $q = e^* = 2e$), המסוגל לשאת זרם חשמלי ללא דיסיפציה. כדי לממש זאת פורמלית, עלינו לצמד את השדה הבוזוני $\psi$ אל \textbf{שדה הכיול האלקטרומגנטי} $A_\mu = (\phi, -\mathbf{A})$.
+
+בעל-נוזל הנייטרלי התקיימה \textbf{סימטריית כיול גלובלית} (\textenglish{global gauge invariance}): הפעולה נותרת אינווריאנטית תחת סיבוב פאזה \textbf{אחיד} במרחב ובזמן ($\chi = \mathrm{const}$):
+\begin{equation}
+\label{eq:global-gauge}
+\psi \to \psi' = e^{i\chi}\psi,
+\qquad
+\bar\psi \to \bar\psi' = e^{-i\chi}\bar\psi,
+\qquad
+S[\bar\psi,\psi] = S[\bar\psi',\psi'].
+\end{equation}
+סימטריה זו היא המקור לשימור מספר החלקיקים. לעומת זאת, באלקטרודינמיקה קוונטית הפוטנציאל הסקלרי $\phi$ והפוטנציאל הווקטורי $\mathbf{A}$ מופיעים במפורש בהמילטוניאן ובפעולה, ובו-זמנית משוואות מקסוול אינווריאנטיות לטרנספורמציית כיול מקומית התלויה במרחב ובזמן $\chi(\mathbf{r},t)$. כדי שהפעולה המלאה של החומר והשדה האלקטרומגנטי תהיה אינווריאנטית, יש לפעול סימולטנית על השדה $\psi$ ועל שדה הכיול $A_\mu$ — זוהי \textbf{סימטריית כיול מקומית} (\textenglish{local gauge invariance}):
+\begin{equation}
+\label{eq:local-gauge}
+\psi(\mathbf{r},t) \to \psi'(\mathbf{r},t) = e^{i\chi(\mathbf{r},t)}\psi(\mathbf{r},t),
+\qquad
+A_\mu \to A'_\mu = A_\mu - \frac{1}{q}\partial_\mu\chi
+\;\Longleftrightarrow\;
+\begin{cases}
+\phi' = \phi - \dfrac{1}{q}\partial_t\chi, \\[8pt]
+\mathbf{A}' = \mathbf{A} + \dfrac{1}{q}\nabla\chi,
+\end{cases}
+\end{equation}
+כאשר $S[\bar\psi',\psi',A'_\mu] = S[\bar\psi,\psi,A_\mu]$. טבלה~\ref{tab:global-local} משווה בין שתי הסימטריות ובין המערכות הפיזיקליות המתאימות להן.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{R{5.5cm} R{5.5cm} R{3.4cm}}
+\toprule
+\textbf{כיול מקומי (על-מוליך)} & \textbf{כיול גלובלי (על-נוזל נייטרלי)} & \textbf{מאפיין} \\
+\midrule
+$\psi \to e^{i\chi(\mathbf{r},t)}\psi$,\; $A_\mu \to A_\mu - \frac{1}{q}\partial_\mu\chi$ & $\psi \to e^{i\chi}\psi$ ($\chi = \mathrm{const}$) & טרנספורמציה \\
+קיים שדה כיול דינמי $A_\mu = (\phi,-\mathbf{A})$ & אין שדה כיול דינמי & דרגות חופש נוספות \\
+\textbf{אינה נשברת לעולם} (יתירות תיאורית) & נשברת ספונטנית בגבול $\Omega\to\infty$ & מעמד הסימטריה \\
+מנגנון אנדרסון--היגס (פוטון מסיבי, אפקט מייסנר) & אופן נמבו--גולדסטון חסר-פער ($\omega = c_s k$) & השלכה באנרגיה נמוכה \\
+\bottomrule
+\end{tabular}
+\caption{השוואה עקרונית בין סימטריית \textenglish{$U(1)$} גלובלית בעל-נוזל נייטרלי לבין סימטריית כיול מקומית בעל-מוליך.}
+\label{tab:global-local}
+\end{table}
+
+\subsection[הפעולה האוקלידית והפעולה בזמן ממשי בצימוד מינימלי]{הפעולה האוקלידית והפעולה בזמן ממשי בצימוד מינימלי\timestamp{01:40:28}}
+
+כדי להפוך את פעולת גז הבוזונים האינטראקטיבי לאינווריאנטית תחת הטרנספורמציה המקומית~\eqref{eq:local-gauge}, האיברים המקומיים $-\mu|\psi|^2$ ו-$\frac{V_0}{2}|\psi|^4$ אינם משתנים ממילא, ואילו הנגזרות בזמן ובמרחב מוחלפות ב\textbf{נגזרות קווריאנטיות} (צימוד מינימלי) כך שהתוספות הנובעות מגזירת $\chi(\mathbf{r},t)$ מתקזזות בדיוק מול השינוי של $\phi$ ו-$\mathbf{A}$. בנוסף, מצרפים את פעולת מקסוול של השדה האלקטרומגנטי החופשי (ביחידות גאוסיאניות, $\hbar = c = 1$).
+
+\paragraph{הפעולה האוקלידית (זמן מדומה $\tau$).}
+בזמן מדומה $\tau \in [0,\beta]$, עם הפוטנציאל הסקלרי האוקלידי $\phi_E$ (המוגדר ביחס לזמן הממשי כ-$\phi_E = -i\phi$), הפעולה המצומדת היא:
+\begin{equation}
+\label{eq:gauged-SE}
+\begin{aligned}
+S_E[\bar\psi,\psi,\phi_E,\mathbf{A}]
+= \int_0^\beta d\tau \int d^d x \Biggl\{&
+\bar\psi\bigl(\partial_\tau + i q\phi_E - \mu\bigr)\psi
++ \frac{1}{2m^*}\bigl|(-i\nabla - q\mathbf{A})\psi\bigr|^2 \\
+&+ \frac{V_0}{2}|\psi|^4
++ \frac{1}{8\pi}\bigl(\mathbf{E}_E^2 + \mathbf{B}^2\bigr)
+\Biggr\},
+\end{aligned}
+\end{equation}
+כאשר השדות האוקלידיים הם $\mathbf{E}_E = \nabla\phi_E + \partial_\tau\mathbf{A}$ ו-$\mathbf{B} = \nabla\times\mathbf{A}$, ושני האיברים האלקטרומגנטיים חיוביים מוחלטים. תחת טרנספורמציית הכיול האוקלידית $\psi \to e^{i\chi(\mathbf{r},\tau)}\psi$, $\phi_E \to \phi_E - \frac{1}{q}\partial_\tau\chi$ ו-$\mathbf{A} \to \mathbf{A} + \frac{1}{q}\nabla\chi$, הן הנגזרות הקווריאנטיות והן השדות $\mathbf{E}_E,\mathbf{B}$ נותרים אינווריאנטיים לחלוטין.
+
+\paragraph{סיבוב ויק לפעולה בזמן ממשי.}
+לצורך גזירה שקופה של משוואות מקסוול והתגובה הדינמית, נוח לעבור באמצעות סיבוב ויק ($\tau = it$, $\partial_t = i\partial_\tau$, $\phi_E = -i\phi$, $\mathbf{E}_E = i\mathbf{E}$) אל אינטגרל המסלול בזמן ממשי,
+\begin{equation}
+\label{eq:realtime-Z}
+\int \mathcal{D}[\bar\psi,\psi,A_\mu]\,e^{\frac{i}{\hbar}\tilde{S}[\bar\psi,\psi,\phi,\mathbf{A}]},
+\end{equation}
+עם \textbf{הפעולה הממשית}:
+\begin{equation}
+\label{eq:gauged-Sreal}
+\begin{aligned}
+\tilde{S}[\bar\psi,\psi,\phi,\mathbf{A}]
+= \int dt \int d^d x \Biggl\{&
+\bar\psi\bigl(i\partial_t - q\phi + \mu\bigr)\psi
+- \frac{1}{2m^*}\bigl|(-i\nabla - q\mathbf{A})\psi\bigr|^2 \\
+&- \frac{V_0}{2}|\psi|^4
++ \frac{1}{8\pi}\bigl(\mathbf{E}^2 - \mathbf{B}^2\bigr)
+\Biggr\},
+\end{aligned}
+\end{equation}
+כאשר השדות בזמן ממשי מקיימים את יחסי האלקטרודינמיקה התקניים:
+\begin{equation}
+\label{eq:EB-real}
+\mathbf{E} = -\nabla\phi - \partial_t\mathbf{A},
+\qquad
+\mathbf{B} = \nabla\times\mathbf{A}.
+\end{equation}
+שימו לב כי בסיבוב לזמן מדומה, הרכיבים הזמניים ($\phi$ והשדה החשמלי $\mathbf{E}$ המכיל נגזרת זמן) רוכשים גורם $i$, ולכן הסימן היחסי באיבר מקסוול משתנה מ-$(\mathbf{E}^2 - \mathbf{B}^2)$ בזמן ממשי ל-$(\mathbf{E}_E^2 + \mathbf{B}^2)$ בזמן אוקלידי.
+
+\subsection[משוואות מקסוול מנקודת האוכף, הזרם האינווריאנטי והיעדר שבירת סימטריה]{משוואות מקסוול מנקודת האוכף, הזרם האינווריאנטי והיעדר שבירת סימטריה\timestamp{01:47:08}}
+
+בגבול הסמי-קלאסי ($\hbar\to 0$), התנהגות השדה האלקטרומגנטי נשלטת על ידי \textbf{משוואות נקודת האוכף} (אוילר--לגרנז') של הפעולה~\eqref{eq:gauged-Sreal} ביחס לפוטנציאלים $\phi$ ו-$\mathbf{A}$. גזירה פונקציונלית ישירה מניבה בדיוק את שתי משוואות מקסוול הלא-הומוגניות:
+\begin{align}
+\label{eq:maxwell-gauss}
+\frac{\delta\tilde{S}}{\delta\phi} = 0 &\;\implies\; \nabla\cdot\mathbf{E} = 4\pi q\,\rho, \qquad \rho \equiv \bar\psi\psi, \\
+\label{eq:maxwell-ampere}
+\frac{\delta\tilde{S}}{\delta\mathbf{A}} = 0 &\;\implies\; \nabla\times\mathbf{B} = 4\pi\mathbf{J} + \frac{\partial\mathbf{E}}{\partial t},
+\end{align}
+כאשר צפיפות הזרם החשמלי המתקבלת מהווריאציה $\mathbf{J} = \frac{\delta\tilde{S}_{\mathrm{matter}}}{\delta\mathbf{A}}$ מוגדרת להלן:
+
+\begin{defbox}[breakable=false]{צפיפות הזרם האינווריאנטית לכיול}
+הזרם החשמלי הפיזיקלי הנובע מהפעולה המצומדת מינימלית~\eqref{eq:gauged-Sreal} מורכב מחלק פרמגנטי ומחלק דיאמגנטי:
+\begin{equation}
+\label{eq:gauge-inv-J}
+\mathbf{J} = -\frac{iq}{2m^*}\Bigl(\bar\psi\nabla\psi - (\nabla\bar\psi)\psi\Bigr) - \frac{q^2}{m^*}\,\rho\,\mathbf{A}.
+\end{equation}
+כל גודל פיזיקלי מדיד — ובפרט הצפיפות $\rho = \bar\psi\psi$ והזרם $\mathbf{J}$ — חייב להיות אינווריאנטי לחלוטין תחת טרנספורמציית הכיול המקומית~\eqref{eq:local-gauge}. זרם ההסתברות החופשי לבדו אינו אינווריאנטי לכיול מקומי, ורק צירופו עם האיבר הדיאמגנטי $-\frac{q^2}{m^*}\rho\mathbf{A}$ משמר את האינווריאנטיות.
+\end{defbox}
+
+\clearpage
+בתיבה הבאה מאומתים במפורש הן גזירת משוואות מקסוול מהווריאציה והן הקיזוז המדויק המבטיח את אינווריאנטיות הזרם לכיול:
+
+\begin{aibox}[breakable=false]{גזירת משוואות האוכף ואימות אינווריאנטיות הזרם לכיול}
+\textbf{1. וריאציית הפעולה:} בהצבת $\mathbf{E} = -\nabla\phi - \partial_t\mathbf{A}$ ו-$\mathbf{B} = \nabla\times\mathbf{A}$, אינטגרציה בחלקים נותנת
+\begin{align*}
+\delta\tilde{S}_{\mathrm{EM}}
+&= \frac{1}{4\pi}\int dt\,d^d x\Bigl[\mathbf{E}\cdot(-\nabla\delta\phi - \partial_t\delta\mathbf{A}) - \mathbf{B}\cdot(\nabla\times\delta\mathbf{A})\Bigr] \\
+&= \frac{1}{4\pi}\int dt\,d^d x\Bigl[(\nabla\cdot\mathbf{E})\,\delta\phi + \bigl(\partial_t\mathbf{E} - \nabla\times\mathbf{B}\bigr)\cdot\delta\mathbf{A}\Bigr].
+\end{align*}
+הרחבת האיבר הקינטי בחלק החומר היא $-\frac{1}{2m^*}\bigl[|\nabla\psi|^2 + iq\mathbf{A}\cdot(\bar\psi\nabla\psi - (\nabla\bar\psi)\psi) + q^2\mathbf{A}^2\rho\bigr]$, ולכן
+\[
+\frac{\delta\tilde{S}_{\mathrm{matter}}}{\delta\phi} = -q\rho,
+\qquad
+\frac{\delta\tilde{S}_{\mathrm{matter}}}{\delta\mathbf{A}} = -\frac{iq}{2m^*}\Bigl(\bar\psi\nabla\psi - (\nabla\bar\psi)\psi\Bigr) - \frac{q^2}{m^*}\rho\mathbf{A} \equiv \mathbf{J}.
+\]
+השוואת הווריאציות הכוללות לאפס מניבה מיד את~\eqref{eq:maxwell-gauss} ו-\eqref{eq:maxwell-ampere}.
+
+\medskip
+\textbf{2. אימות אינווריאנטיות $\mathbf{J}$:} תחת $\psi' = e^{i\chi}\psi$ ו-$\mathbf{A}' = \mathbf{A} + \frac{1}{q}\nabla\chi$, מתקיים $\bar\psi'\nabla\psi' - (\nabla\bar\psi')\psi' = \bar\psi\nabla\psi - (\nabla\bar\psi)\psi + 2i\rho\nabla\chi$. בהצבה ב-\eqref{eq:gauge-inv-J}:
+\[
+\mathbf{J}' = \mathbf{J} - \frac{iq}{2m^*}(2i\rho\nabla\chi) - \frac{q^2}{m^*}\rho\left(\frac{1}{q}\nabla\chi\right)
+= \mathbf{J} + \frac{q}{m^*}\rho\nabla\chi - \frac{q}{m^*}\rho\nabla\chi = \mathbf{J}.
+\]
+\end{aibox}
+
+\paragraph{הבדל המהות בין על-נוזל לעל-מוליך: מדוע על-מוליך אינו שובר סימטריה?}
+אף שהפעולה~\eqref{eq:gauged-Sreal} נראית כהרחבה ישירה של העל-נוזל הנייטרלי, להפיכת סימטריית \textenglish{$U(1)$} למקומית יש השלכה תפיסתית דרמטית שתעמוד במרכז ההרצאה הבאה. בניגוד לעל-נוזל נייטרלי שבו הפאזה הנורמלית והפאזה העל-נוזלית מובחנות על ידי שבירת סימטריה ספונטנית ופרמטר סדר מקומי $\langle\psi\rangle \neq 0$, \textbf{סימטריית כיול מקומית אינה נשברת לעולם} — היא מתקיימת במדויק הן במצב הנורמלי והן במצב העל-מוליך, ולפיכך אין לעל-מוליך פרמטר סדר מקומי אינווריאנטי לכיול המבחין בין שתי הפאזות. במובן זה, מעבר הפאזה העל-מוליך קרוב יותר ברוחו למעבר של \textbf{תורת שדות טופולוגית} מאשר לתמונת לנדאו הקלאסית של שבירת סימטריה.
+
+במקום אופן גולדסטון חסר-פער, אינטראקציית שדה הפאזה עם שדה הכיול הדינמי $\mathbf{A}$ מפעילה את \textbf{מנגנון אנדרסון--היגס}: אופן הפאזה "נבלע" על ידי שדה הכיול, והפוטון (השדה האלקטרומגנטי $\mathbf{A}$) \textbf{רוכש מסה} — בדומה לרכישת המסה של בוזוני $W$ ו-$Z$ במודל הסטנדרטי. ייחודו של העל-מוליך (בניגוד למתכת רגילה שבה השדה החשמלי ממוסך אך שדה מגנטי סטטי חודר בחופשיות) הוא שהשדה המגנטי רוכש מסה \textbf{גם בתדירות אפס}, מה שמוביל לדחיית שדות מגנטיים סטטיים מפנים הדגם (\textbf{אפקט מייסנר}) ולזרימת על-זרם ללא דיסיפציה.
+
+\begin{rulebox}[breakable=false]{נקודת המוצא להרצאה הבאה}
+צימוד העל-נוזל לשדה הכיול האלקטרומגנטי $A_\mu$ מגדיר את תורת העל-מוליך כעל-נוזל טעון בעל סימטריית כיול מקומית וזרם אינווריאנטי לכיול $\mathbf{J} = -\frac{iq}{2m^*}(\bar\psi\nabla\psi - (\nabla\bar\psi)\psi) - \frac{q^2}{m^*}\rho\mathbf{A}$. בהרצאה הבאה נעבור לפיתוח מודל \textenglish{XY} המכויל, נגזור כמותית את מנגנון אנדרסון--היגס, משוואת לונדון ואפקט מייסנר, ונחשב את עומק החדירה המגנטי.
+\end{rulebox}
+
+\end{document}

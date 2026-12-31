@@ -1,0 +1,681 @@
+[00:00:00]
+[Student]: ...איכשהו לא יודע, שאני אחזור וזה לא יהיה כמו, אתה יודע... לא ידעתי שאני יוצא למילואים לכמה חודשים אבל, שלא יהיה בלאגן כזה של רגע, מה עשיתי, להגיד כאילו רגע, הגעתי עד לפה, עשיתי את זה, זה התוצאות שיש לי. די הדאיג אותי שהכל סבבה כאילו.
+[Student]: אה נכון, דיברנו על זה בעצם שיש לך איזה מין התבדרות כזאתי, שהכל...
+[Student]: אני מנסה לעשות אינטגרל במתמטיקה הוא לוקח לו אינסוף זמן.
+[Student]: אה, אינסוף זמן? טוב, לא, אז בוא נשב על זה...
+[Student]: משהו לא עובד לי בקוד. הקוד שלי...
+
+[00:00:38]
+[Student]: אבל במטלאב הלכתי, ממש ציירתי את המטריצות, עשיתי כל מה שאני רק יכול לעשות כדי לראות... זה לא נראה משהו כל כך חריג, חוץ מזה שזה פשוט קופץ בצורה מטורפת.
+[Student]: בסדר, נשב על זה אחר כך, אבל באופן עקרוני, זה לא אמור לתת תוצאה שהיא דרמטית שונה ממה שיש ב... נגיד... שאתה עושה ליניאריזציה...
+[Student]: זהו, זה אמור לתת בערך משהו שנראה כמו... אחד חלקי משהו ועוד ערך מוחלט.
+[Student]: נכון. הצורה היא כזאת. היא פשוט מוגזמת לפעמים. אחד נראה קטן... הקטן נראה לי שהוא היה בסדר אם זה היה רק הוא, ואחד...
+
+[00:01:27]
+[Student]: למה? הוא היה נראה לורנציאן כזה, לא?
+[Student]: מה זה לורנציאן אם לא אחד חלקי אומגה? כאילו זה דומה...
+[Student]: לא, זה דומה אבל זה לא אותו דבר. לורנציאן זה $\frac{1}{1+\omega^2}$, לא, זה מה שיש לי, ו-$\frac{1}{1+|\omega|}$ זה משהו אחר.
+[Student]: אין שם בריבוע?
+[Student]: לא, אין שם, אין שם.
+[Student]: דרך אגב, אי אפשר לקמפט את זה...
+
+[00:01:57]
+[Lecturer]: רגע, רגע, רגע, עצור. זה שאלה חשובה. הדבר הזה שאנחנו מדברים עליו זה בעצם ה-superconducting susceptibility, אוקיי? כל מה שנשאר פה לעשות זה סכום על $\omega$.
+[Student]: נכון.
+[Lecturer]: אוקיי? עכשיו אני מזכיר לך שמה שבעצם מופיע פה זה משהו כזה... כשאתה לוקח את $\tau$ לאינסוף, זה כאילו אין disorder, ואז הדבר הזה הופך להיות $\frac{1}{|\omega|}$. זה נותן לך התבדרות לוגריתמית, אוקיי?
+[Student]: ממ-הם.
+[Lecturer]: התבדרות לוגריתמית מאוד חשובה במוליכות-על.
+
+[00:02:40]
+[Student]: מה אתה אומר...
+[Lecturer]: לא, מה זאת אומרת? הדבר הזה, אתה יכול להפוך לאינטגרל...
+[Student]: לא הגעתם, אז תחליפו מפגישת יחיד, כבר פגישת קבוצה.
+[Lecturer]: אתה יכול לעשות אינטגרל עד ל-$T_c$ — סליחה, לא עד $T_c$, מ-$T_c$ עד $\omega_D$ — נכון?
+[Student]: נכון.
+[Lecturer]: על $\frac{1}{\omega}$, נכון? אתה תקבל משהו שהולך כמו $\ln(\omega_D / T_c)$...
+[Student]: אה, לזה התכוונת, כן.
+[Lecturer]: ואת זה אתה משווה לאחד, אתה שואל מתי זה מתבדר כאילו, והדבר הזה נותן לך ש-$T_c$ הולך כמו $e^{-1/\lambda}$, כאילו $\omega_D$... אה, יש פה איזה $\lambda$, נכון? יש פה $\lambda$. אז זה $1/\lambda$. אז אם זה לא ילך כמו ערך מוחלט אלא זה ילך כמו לורנציאן, אתה לא תקבל את הביטוי הזה ל-$T_c$, אתה תקבל משהו אחר.
+[Student]: הבנתי, כאילו חייב להיות ערך מוחלט. אוקיי.
+[Lecturer]: It better be.
+
+[00:03:50]
+[Lecturer]: Okay. Okay, so let's start by reminding you what we've done in the previous lectures. So last time we were talking about this action of a superfluid. The action of a superfluid is some integral from $0$ to $\beta$, $d\tau$, some spatial integral, and then we have $\bar{\psi}\partial_\tau \psi + \frac{1}{2m}|\nabla\psi|^2 - \mu|\psi|^2 + \frac{V_0}{2}|\psi|^4$. Okay? And then we saw that if $\mu > 0$, then we obtain a finite expectation value $|\psi|^2 = \rho_0 = \mu / V_0$.
+
+[00:05:04]
+[Lecturer]: Okay. Then we expanded in fluctuations around this solution, so we wrote $\psi = \sqrt{\rho_0 + \delta\rho}\, e^{i\theta}$. We saw that this $\delta\rho$ is massive fluctuations — this is called the Higgs mode — and $\theta$ is a Goldstone mode, it's soft. Okay? It has no mass. And then when we integrated out the massive term, we obtained the XY model: $S_{XY} = \int_0^\beta d\tau\, d^dx \left[ \frac{1}{2V_0} \dot{\theta}^2 + \frac{\rho_0}{2m} (\nabla\theta)^2 \right]$.
+
+[00:06:32]
+[Lecturer]: So this guy is called the stiffness. Okay, it's like an elasticity, we discussed this. It's the rigidity of the phase, and this is basically the compressibility, the charge susceptibility. Then what we did is we talked about symmetry breaking. So basically, the idea is that any quantum ground state will symmetrize itself around the ring, right? $\theta$ represents the phase. The phase can be anything between $0$ and $2\pi$. So classically, you know, if you have a classical system, then it's going to choose — every point in space is going to be like some $\theta$ — and that would be like symmetry breaking. But in quantum mechanics, we discussed this, we saw this, there's a tendency to wash out this symmetry breaking. The ground states are typically symmetric.
+
+[00:07:45]
+[Lecturer]: And then there's the question of how to understand symmetry breaking. And what we did is we looked at spatially uniform solutions. So we basically neglect this stiffness term because we assume everything is uniform here. And then what we obtained was an action of a rotor. So it was basically an action of a rotor: $\int_0^\beta d\tau\, \frac{\Omega}{2V_0} \dot{\theta}^2$. And by going from the action back to a Hamiltonian, we obtain the spectrum of this thing is basically just $\frac{n^2}{2I}$, and $I$ is the moment of inertia — it's basically just $I = \frac{\Omega}{2V_0}$ [note: factor of 2 in action]. And $\Omega$ — this guy is the volume. So when $\Omega \to \infty$, basically this rotor becomes very, very massive.
+
+[00:09:22]
+[Lecturer]: And then what we said, we had this comment that assume some symmetry breaking term, like imagine that we have something like $\delta S \sim \alpha (\theta - \theta_0)^2$. So this $\alpha$ kind of chooses a certain $\theta_0$. And the idea would be that we're going to assume that this $\alpha$ is infinitesimally small, okay? We're going to take it to zero in the end. But then we saw that what you get is basically that the wave function of this degree of freedom $\theta$, which is the angle of this rotor, is basically like the ground state is some, I don't know, square root of something like $\delta\theta^2$, $e^{-(\theta-\theta_0)^2 / (2\delta\theta^2)}$ or something like that, which is basically the ground state of some harmonic oscillator.
+
+[00:10:46]
+[Lecturer]: And this $\delta\theta$, the fluctuations — I don't even have it here, but basically we found that these fluctuations are small in this mass. We can work it out, it's not that crucial, but the point is that the larger this $I$ is, the smaller the fluctuations become. And then — I'm reminding you this because I made some statement which wasn't exactly correct, so I want to correct myself now — and then aftermath, we said, okay, so what we found basically is that if we look at the manifold of excitations, then we have many, many, many different states which correspond to these excitations of the rotor.
+
+[00:11:45]
+[Lecturer]: Okay, so you can imagine that if you have a piece of superfluid, okay, it's basically like a very massive rotor. It becomes very massive because of the volume of this piece of superfluid, so if we go to the thermodynamic limit, it's extremely massive. And the distance between these states, okay, is tiny, and it scales like $L^{-d}$ — it scales like $L^d$ in the denominator because it's volume, goes like volume, okay? And the idea is that these states continue, you see, to infinity. It's not like there is an end to these states.
+
+[00:12:27]
+[Lecturer]: And then we said that on top of that, we have another sector, okay, of excitations, which we've neglected: these excitations. So these are like spatial fluctuations. You have a question?
+[Student]: What is $I$?
+[Lecturer]: $I$ is the moment of inertia.
+[Student]: Ah, okay.
+[Lecturer]: It's just redefining — it's exactly this. So if you would write the action for a rotor...
+[Student]: $I\omega$, okay.
+[Lecturer]: So yeah, so if the rotor has no restoring force or no spring constant or anything, it's basically just going around, then it only has a kinetic term. And the kinetic term, you know, when you write the action of a free particle — the action of a harmonic oscillator is going to be $\frac{m\dot{x}^2}{2} + \frac{m\omega^2 x^2}{2}$, right? This is the action.
+[Student]: Minus, right?
+[Lecturer]: No, but we're in Matsubara space.
+[Student]: Ah, okay.
+
+[00:13:44]
+[Lecturer]: So this is in imaginary time, or Euclidean time. Okay? So now imagine that you don't have any frequency term or anything like that, so you only have this term. Now this is continuous, you know, just $x$. But if it's periodic, you automatically have quantization due to this, and the quantization comes from the fact that $\theta$ is a periodic variable, goes between $0$ and $2\pi$. So this is exactly the action of a rotor. Okay, so it's basically like this mass is on a ring, lives on a ring. That's what it means. And this is what you have. So a superfluid, a droplet of superfluid, okay, if you're looking at the very, very low energy excitation spectrum, it's basically like a bead on a ring, and this ring is exactly the phase $\theta$. But the point is that it's extremely massive. That's the point I'm trying to make.
+
+[00:14:53]
+[Lecturer]: Now, here we have the spatial variations as well. And the idea is that the spatial variations give us another type of gap, which goes like $1/L$. Why $1/L$? Because this is like a wave equation. If I look for the differential equation describing the saddle point of this action, it's just the wave equation. These are phase waves; these are longitudinal phase waves, basically sound modes of the superfluid. And these sound modes, as you know, if you confine them in a region, then the spectrum of states is going to go like $1/L$.
+
+[00:15:35]
+[Lecturer]: But it doesn't mean — you see, there is overlap between these states and these states. Okay? Because they both — it's an infinite tower of states. But here is the crucial point that I didn't emphasize correctly last time: the reason we need this gap to be $1/L$ to be much larger than this, which goes like $L^{-d}$, right, because it goes like $1/I$... Okay? So the reason we need these gaps to be much smaller than that is because what we want is to be able to construct within this low-energy manifold a symmetry-breaking state. This is like a symmetry-breaking state. Now you see that the smaller the fluctuations around $\theta_0$ is, we're going to need more and more states.
+
+[00:16:31]
+[Lecturer]: It's kind of like this intuition with the Fourier transform: you need an infinite number of states to make it well-defined in $\theta$-space. This is like the momentum; this is the conjugate to $\theta$, it's the angular momentum. So you're going to need an infinite number of angular momentum states to break the symmetry. And the question is: how many of these states do you have before you hit the spatial fluctuations? If you have a finite number, okay, then you're in trouble, because it means that you can't exactly construct the symmetry-breaking state, and before you construct the symmetry-breaking state, you're going to mix with spatial fluctuations.
+
+[00:17:17]
+[Lecturer]: So it tells you that something happens at $d=1$. In $d=1$, you can't take $L \to \infty$ and then enhance and enhance the number of states basically as we... because the number of states you're going to have below this gap is going to be fixed. It doesn't matter what you do with $L$. They scale the same. And this just tells you that indeed symmetry breaking is problematic in 1D. And I think you already know this from probably classical statistical mechanics. Probably looked at the Heisenberg model and people discussed, you know, that in 1D you can create slow deformations, or in the Ising model a domain wall basically, you know, doesn't cost energy to move it. So all these issues are somehow related to the fact that symmetry breaking in 1D is a more delicate issue.
+
+[00:18:21]
+[Lecturer]: Okay, and then we ended last time by discussing the charged superfluid, which is a superconductor. So from the phenomenological point of view, from the field-theoretic description of the bosonic field, a superconductor is just a superfluid that is charged. Okay, and we're going to see that once it's charged, it behaves very differently. For example, there is no symmetry breaking anymore. Okay? So I think we discussed that a little bit last time, but let me just remind you. So the action in this case — and I'm writing this now in real time because I'm lazy, but we can also write it in Matsubara space — so what we're going to have is that now, you see these derivatives, this derivative and this derivative, we need to make them... basically, okay, what does it mean that we have charge? It means that there is local gauge invariance.
+
+[00:20:00]
+[Lecturer]: Okay? And we've discussed this last time, what it means, local gauge invariance. So it means that we can make a transformation of the electromagnetic fields and compensate for this gauge transformation by making some local gauge transformation of the field. Okay? So that means that these derivatives need to become — what do you call them? What do they call them? There's a name for that. Okay, I don't remember, but there's a name for the derivative... I'll write it down.
+[Student]: Euler-Lagrange?
+[Lecturer]: No, no, no, for the derivative which is invariant.
+[Student]: Covariant?
+[Lecturer]: It's called covariant. Covariant derivative? I don't know. Oh, okay, let's call this $\phi$ [writes $(\partial_t - i e_* \phi)\psi$, $+\frac{1}{2m^*}|(\nabla - i e_* \mathbf{A})\psi|^2 - \mu|\psi|^2$ — corrected to minus sign in real time].
+
+[00:21:21]
+[Lecturer]: So we denote this by $m^*$ and this by $e_*$, because as you know, later on, there are going to be Cooper pairs, so the charge — the actual, this field $\psi$ is made out of excitations that have charge $2e$, because they're made out of Cooper pairs. And the mass is very close to $2m_e$, yeah. Blah blah blah, $-e_* \mathbf{A}\psi$. And then we have $-\frac{V_0}{2}|\psi|^4$. All these minus signs that you see here are because I switched to real time. But if we would do this in Matsubara space, this would be plus and this would be plus. And then we have this guy and the electromagnetic field, which is $\mathbf{E}^2 - \mathbf{B}^2$. Okay, good. So this is more or less where we stopped last time. Questions?
+
+[00:23:00]
+[Lecturer]: Okay, so first I want to remind you a little bit about electromagnetism, which I'm sure you know. If we write something like $\int dt\, d^dx\, \frac{1}{8\pi}(\mathbf{E}^2 - \mathbf{B}^2)$, then one can rewrite this in terms of $\int dt\, d^dx\, F_{\mu\nu} F^{\mu\nu}$. This you know, okay? Where $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$.
+
+[00:24:10]
+[Lecturer]: ...Okay? Where $F_{\mu\nu}$ is $\partial_\mu A_\nu - \partial_\nu A_\mu$. Um, and then it's easy to see that—ah, and $A_\mu$, right, $A_\mu$—sorry—$A_\mu$ is equal to $(\phi, \mathbf{A})$. Okay? Then it's easy to see that $\delta S_{\text{E\&M}}$—for this, only this part. This is like the free part of the electromagnetic field. These parts, what they describe, on top of the fact that they represent the gauge, the local gauge invariance, they also represent the coupling between the fields and matter.
+
+[00:25:05]
+[Lecturer]: Okay? So that gives you the coupling to the photon. But if we're in vacuum, right, there is no matter, then this is the only action you have. And then, uh, we can seek the saddle point. We can ask: what is the saddle point of this action? Okay? So if you take this derivative, you'll find that it gives you this equation. And if you take this derivative, you'll find that it gives you, uh, this equation. Okay?
+
+[00:25:55]
+[Lecturer]: Now, there are two—so what are these?
+[Student]: Maxwell's equations.
+[Lecturer]: These are part of Maxwell's equations. There are two additional Maxwell's equations which are not written, but they are written under the—when we transform from this to that, we basically make an assumption that there is some relation. So I remind you that $\mathbf{B}$ is equal to $\nabla \times \mathbf{A}$, okay? And that $\mathbf{E}$ is equal to $-\nabla\phi - \partial \mathbf{A}/\partial t$.
+
+[00:26:40]
+[Lecturer]: And if you look at these equations, right, if I take, uh, the divergence of this, I basically get that the divergence of $\mathbf{B}$ is automatically zero by definition.
+[Student]: Right.
+[Lecturer]: Okay? So we get one missing Maxwell equation. And if you take the rotor of this, right, this will fall out because it's a scalar field, and this guy will give you $\mathbf{B}$. So you'll get—okay? So by these definitions we basically, um, obey Maxwell's equations by definition, and these two are saddle-point equations.
+
+[00:27:20]
+[Lecturer]: Now, what is going to happen if, uh, you do have matter? If you do have matter, then these of course are going to change, right? We're going to have here $4\pi e_* \rho$, and here we're going to have $4\pi$—oh, shit! I made a mistake. Uh, did I make a mistake? No, no, here I made a mistake. This is not equal to zero. Uh, yeah, this is equal to $\partial \mathbf{E}/\partial t$. Okay? So, but if you have matter, then in addition to that, you're also going to have $4\pi \mathbf{J}$.
+
+[00:28:15]
+[Lecturer]: Okay? No, that was just a stupid mistake, because you can check, uh, that when you take this derivative over these guys, then there's also, uh, you need to consider also terms that are zero, and they will give you this, uh, this term. Because there's a contraction here between $\mu, \nu$. So say we take a derivative over $\partial A_\mu$... Okay, and these...
+
+[00:29:00]
+[Student]: ...action also changes... in matter.
+[Lecturer]: Yeah, yeah, that's what I'm saying. So if we add matter fields—I just erased the action, but that's the action.
+[Student]: Okay.
+[Lecturer]: So that's exactly—so now let me tell you what these $\rho$ and $\mathbf{J}$ are. So in that case, you'll find that $\rho$, unsurprisingly, is just $\bar{\psi}\psi$, the density of this superconducting density. And $\mathbf{J}$—and this is the important part—is equal to $-i \frac{e_*}{2m} (\bar{\psi}\nabla\psi - \psi\nabla\bar{\psi})$, which is the probability current, okay? But we have an additional term which is important, which is $\frac{e_*^2}{m} \rho \mathbf{A}$.
+
+[00:30:02]
+[Lecturer]: Okay? And this is important because this term—you see, current is something that I can measure in the lab, like charge. Anything you can measure has to be gauge invariant. Why does it have to be gauge invariant? Why is anything measurable gauge invariant, always?
+[Student]: Because it doesn't matter...
+[Lecturer]: Because gauge invariance implies that, you know, the results, the physics doesn't depend on the gauge. It's a freedom—we can choose it any way we want. Okay? So if you can measure something, uh, that is not gauge invariant, something is wrong. You didn't think something through. Okay, you defied the laws of physics. So this—you see, this object obviously has local gauge invariance, because there is no derivative here. Here there are derivatives, so then it's not necessarily locally gauge invariant, and that's exactly what this term does: takes care of the gauge invariance.
+
+[00:31:12]
+[Lecturer]: Okay, now, as before, we can, uh, go to this XY model. So we write something like [$\psi = \sqrt{\rho_0 + \delta\rho} e^{i\theta}$], just as before. And then our action becomes $S[\delta\rho, \theta, A_\mu]$. So now I'll write the entire thing:
+$$\int d\tau\, d\mathbf{x} \Big[ \dots \Big]$$
+Ah, I don't know why I switched here. So I switched here to, um—I'm going to use what I wrote because I don't want to make any mistakes, but I switched here to Matsubara space. Not Matsubara, I call it Matsubara—imaginary time. Imaginary time or Euclidean time.
+
+[00:32:28]
+[Lecturer]: Okay, $i(\rho_0 + \delta\rho)(\partial_\tau \theta + e_* \phi) + \frac{\rho_0}{2m} (\nabla\theta - e_* \mathbf{A})^2 + \frac{(\partial_\tau \delta\rho)^2}{2} + \frac{(\nabla \delta\rho)^2}{8m}$... So you just plug in this definition in the action we wrote in the beginning of the class and you get this automatically, it's, uh, straightforward. Uh, plus $\frac{V_0}{2} (\delta\rho)^2 + \frac{1}{8\pi} (\mathbf{E}^2 + \mathbf{B}^2)$.
+
+[00:33:38]
+[Lecturer]: So the difference when you move to Euclidean time is instead of $\mathbf{E}^2 - \mathbf{B}^2$, we have $\mathbf{E}^2 + \mathbf{B}^2$. Actually, $\mathbf{E}$ is the one that changed sign, but also $-H$ to $H$ also changed sign, and in this, uh, electromagnetism $\mathbf{B}$ is like $H$, and $\mathbf{E}$ is like a temporal term in the action. Uh, that's a comment.
+
+[00:34:05]
+[Lecturer]: And, uh, this term—last time when we derived the XY model I didn't write this term, for example. This term comes from the derivative by time. So if you write something like, imagine that you have $\bar{\psi} \partial_\tau \psi$, then this would be something like $\sqrt{\rho_0 + \delta\rho} e^{-i\theta} \partial_\tau (\sqrt{\rho_0 + \delta\rho} e^{i\theta})$—and this is with a minus sign. Okay? Then when you take this derivative—oh, sorry—one time you take a derivative with respect to $\delta\rho$, and the other one with respect to $\theta$. So this term that you get here is what you get when you take the derivative with respect to $\theta$; this term is when you take the derivative with respect to $\delta\rho$.
+
+[00:34:56]
+[Student]: And this is local gauge invariance?
+[Lecturer]: Yes, yes. Why?
+[Student]: I'm not sure I understand what's the difference between local and global.
+[Lecturer]: Okay, so let's remind you. Let's remind you.
+
+[00:35:30]
+[Lecturer]: So last time I discussed this, I wrote it like this: Global, Local. Okay? And then we had $\psi \to \psi' = e^{i\theta}\psi$, where $\theta$ is a constant, okay? And $\bar{\psi} \to \bar{\psi}' = e^{-i\theta}\bar{\psi}$. Okay? And then we said that $S[\bar{\psi}, \psi]$—no need for the tilde—is equal to $S[\bar{\psi}', \psi']$. Okay? So this is what we call local gauge invariance—
+[Student]: Global.
+[Lecturer]: —uh, global gauge invariance.
+
+[00:36:27]
+[Lecturer]: Now, for local gauge invariance, you see that what we want to do is we want to make this $\theta$ now—imagine that we want to make this $\theta$ spatially dependent [$\theta(\mathbf{x}, t)$]. You see immediately that the derivative terms are going to screw up—okay, the original field theory doesn't appear on the board, but you can try and remember it—there are some derivatives, and derivatives are going to screw up this, okay? So, uh, what you need is you need to compensate with a field, and the way it works, it works like this: so $\psi \to \psi' = e^{i\theta(\mathbf{x},t)}\psi$, $\bar{\psi} \to \bar{\psi}' = e^{-i\theta(\mathbf{x},t)}\bar{\psi}$, and we have $A_\mu \to A_\mu' = A_\mu - \frac{1}{e_*} \partial_\mu \theta$.
+
+[00:37:42]
+[Lecturer]: Okay? And in this way we compensate. And you can check that in this case $S[\bar{\psi}, \psi, A_\mu] = S[\bar{\psi}', \psi', A_\mu']$. Okay, and this is what we call local gauge invariance. And the reason we use this, by the way, is just because we, you know, you find that this structure which we can add—so, you see, one of the issues is that we know that we have this gauge invariance. Okay, maybe another way of putting it is that when you try to write electromagnetism in Hamiltonian formalism, you find that you need to couple the matter fields to the vector potential, okay? And which is surprising, I think, right? Um, but you know that you have gauge invariance.
+
+[00:39:05]
+[Lecturer]: So that's basically where it all comes from. Okay? So you know, on one hand you know that $A$—you know, the specific choice of $A$, the gauge of $A$, doesn't matter. But on the other hand, it does couple to the matter fields. How do you solve this? You must maintain some sort of balance between the two fields. And that, you know, is the birth of gauge—of, um, you know, gauge theories. That's how they started thinking about them. Now they've developed, you know, it's a whole field, there are so many different gauge theories and people think of all sorts of possible structures, and this is kind of the beauty of quantum field theory is that you identify like a structure, you really study it mathematically, and, you know, think about all sorts of stuff, and then maybe it applies to some physical system. But in this case it's really derived from like a physics perspective.
+
+[00:40:00]
+[Lecturer]: Okay, so now, as before, what we're going to do is we're going to, um, integrate out these $\delta\rho$ fluctuations. Why do we integrate them out? I remind you that $\delta\rho$ is massive. Why is it massive? It's the Higgs mode. Okay? Um, yeah, and by the way, you can already see, uh, here in this case that because of this local gauge invariance, there is no more, uh, symmetry breaking. Okay, I emphasized this last time, okay? But the reason there is no symmetry breaking is because $\theta$ by itself—
+[Student]: We are choosing, right?
+[Lecturer]: No, no, $\theta$ by itself, you know, there is no meaning of choosing a specific $\theta$. Right? Because I can always, uh, compensate for it, make a gauge transformation and change it, for instance.
+
+[00:41:02]
+[Lecturer]: Okay? And, um, maybe another way of thinking about this is that, you know, we said that the superfluid state breaks global gauge invariance, okay? It basically, uh, chooses, you know, some specific phase, and that explicitly breaks this gauge invariance, the ground state. But here, on the other hand, okay, um, you can imagine that, uh, whatever ground state you have is—you see, you can write it in terms, you can always change the gauge, uh, of, you know, the electromagnetic field to change the result from one to the other. So, and I think this is a very deep concept, um, that, uh, you know, once we take the charged version or the gauged version of the superfluid, it's no longer a symmetry-breaking transition. It's something deeper. It's actually related to topological field theory. This is actually a topological phase transition, where you undergo a transition from one phase—and in a moment we'll describe exactly how to distinguish, you know, the superconducting phase from the normal phase.
+
+[00:42:18]
+[Lecturer]: Right? We know that this happens when we take this, uh—where is this?—$\mu$. Ah, I didn't write this $\mu$. There's a $-\mu$ here. So we know that it changes from ordered to disordered, we said that when we change $\mu$, right, when $\mu$ becomes larger than zero. But, uh, the question is how to distinguish these two phases? Like what's the difference between them? Because here we saw the difference between them is in one you break global gauge invariance, in the other you don't. Here it's not going to be like that. It's going to be much more delicate. But anyway, if we do this, uh, we get—okay, let me write: integrate out $\delta\rho$ fluctuations. And then we get...
+
+[00:44:27]
+[Lecturer]: Okay, so this is our action. And, uh, and within this—this is basically a low-energy effective theory where we, uh, integrated out the fluctuations of this $\delta\rho$ and looked at the, assuming that, you know, there's a finite expectation value for $\rho_0$, uh, what we call a condensate.
+
+[00:45:00]
+[Lecturer]: And then the equations, you know, the saddle-point equations for, uh, what gives us these... So we get, uh, now becomes $\frac{4\pi}{V_0} (\partial_\tau \theta + e_* \phi)$, and $\frac{\delta S_{XY}}{\delta \mathbf{A}}$, which we said is $-\frac{\partial \mathbf{E}}{\partial t}$ [actually $\nabla \times \mathbf{B} - \partial_t \mathbf{E}$], is equal to $\frac{2\pi}{m} \rho_0 (\nabla\theta - e_* \mathbf{A})$.
+
+[00:46:10]
+[Lecturer]: So why am I saying this? Because now we can identify, um, this with current, okay, and this thing with, uh, charge.
+
+[00:46:50]
+[Lecturer]: Ah, there is a mistake here, right? Um, this... פעמיים... חסר פה איזה—רגע. I think it should be $4\pi e_*$... Uh, okay, never mind. I'll correct this next time.
+
+[00:47:40]
+[Lecturer]: Now what did I want to say about this? There was something I wanted to say...
+[Student]: Yes, you need to multiply by $e_*$.
+[Lecturer]: Yeah, it should be multiplied by $e_*$. Okay, um. Yeah, okay, I'll correct this, but there was some comment I wanted to make, let me see, one moment. Hmm.
+
+[00:48:20]
+[Lecturer]: Okay. Sorry. By the way, this is not correct. This should be like this, like this, equal to zero. First of all. These are like saddle point equations. So we're taking a derivative. This comes from the $E^2 + B^2$ term, okay? This guy. Um, yeah, and this is by the way, this is multiplied by $4\pi$, to be honest. So we take this derivative, multiply by $4\pi$ and we get these results. And then these guys come from the matter. So this just allows you to identify, you know, that this guy is like gauge invariant charge, okay? And this guy is like gauge invariant current. This is basically what it's telling you. Um, yeah. Okay. I thought I want to make some comment, but yeah, okay, never mind.
+
+[00:49:40]
+[Lecturer]: Okay. So now, what we want to do now is we're going to take this action, okay, and analyze it. Basically, we're going to integrate out the Coulomb field $\phi$ and focus on $A$. And what we're going to find is that the modes of $A$ are going to be all gapped, okay, which is surprising, in a moment I'll explain why. And the reason they're going to be gapped is the Meissner effect. Now, the important point is that $\phi$ is already gapped, okay? The reason $\phi$ is gapped is because $\phi$ is, right, it's basically the potential related to $E$.
+
+[00:50:40]
+[Lecturer]: And the potential becomes gapped inside a metal, right, because we're coupling to metallic gapless excitations, and this is just the plasma effect, plasma frequency. So this always happens. You take a gauge field, you couple it to matter, okay, and you have free, like, particles, you have a finite density of them, okay? And this finite density is reflected, by the way, it's reflected by this $\rho_0$ guy here, but let's put that aside for a moment. Anytime you have this, you're going to gap out the $\phi$ part. But the $A$ part, it's not trivial that it gets gapped out, okay?
+
+[00:51:40]
+[Lecturer]: The $A$ part, first of all, and this is going to mean that magnetic fields, not only electric fields... So if you take a metal, you know that electric fields can't penetrate. We always, you know, we study this in electromagnetism, you know, the very beginning, that the electric field inside a metal is zero. This is this mass, this mass, which is not surprising. But what we will see is that in addition to this, magnetic fields are also massive. And this is non-trivial. This is what distinguishes a superconductor from a perfect metal. A perfect metal will have no resistance, so it might look like a superconductor, but it will allow magnetostatic, magnetic fields in it.
+
+[00:52:40]
+[Lecturer]: A superconductor will not. This is known as the Meissner effect. Also known as the Anderson-Higgs mechanism. Why is it related to the, why is it called the Anderson-Higgs mechanism? Because Anderson first, following Meissner, Anderson understood this effect, and later wrote a paper about general gauge theories, which Higgs picked up on, and then later on Weinberg and Abdus Salam actually explained how, you know, the $Z$ and $W$ bosons have a different gauge theory, a more complicated—this is a $U(1)$ gauge theory. The weak force is an $SU(2)$, I guess, $SU(2)$ gauge theory—explained how they develop a mass, which is through the condensation of another bosonic field, which is the Higgs mode.
+
+[00:53:40]
+[Lecturer]: So, you know, the way we understand the fact that we have mass actually is that there is a Higgs mode in the vacuum that condensed and became like superfluid. And so this is what they call Anderson-Higgs. So from the phenomenological perspective, it's just Meissner effect. It's the fact that magnetic fields are repelled from superconductors. But from the more fundamental perspective, it's actually the same effect as the effect that causes the $W$ and the $Z$ bosons to develop a mass, and later on helped explain why all particles, or all massive particles in the universe, develop a mass.
+
+[00:54:30]
+[Lecturer]: And in this case, the boson that develops a mass is going to be $A$, okay? $A$ is the photon field. So the photon becomes massive in the superconductor. It's already massive essentially because of the plasma frequency, but now even its magnetic field part of it becomes massive, okay? So let's...
+
+[Student]: So we will recover some sort of London equations?
+
+[Lecturer]: Yes. The final result will be exactly London's equation. We'll see how it emerges from this. So all we need to do is integrate out $\phi$ and do a little bit of massaging to the terms and we will obtain London. But let's take a break and come back at four and ten minutes.
+
+[00:55:30]
+[Break / silence before resuming]
+
+[00:56:00]
+[Lecturer]: Okay. So what we're going to do now—ah, so, okay. So, remember that $E$ is equal to $-\partial_t A - \nabla \phi$, okay? And therefore $E^2$ is equal to $(\partial_t A)^2 + 2 \partial_t A \cdot \nabla \phi + (\nabla \phi)^2$, okay? And therefore $E^2$... Oh, shit. Wait, wait, wait, sorry. One step before. So we have a gauge freedom. Um, oh, okay, so let me make a title, okay? I jumped ahead of myself.
+
+[00:57:00]
+[Lecturer]: So this is what we're doing right now, okay? So, we have a gauge freedom, right? We can choose these fields $\phi$ and $A$, and equivalently $\theta$, right? So let's choose them in a way such that, okay, let's choose a gauge such that $\theta$ is equal to a constant everywhere, and therefore $\partial_\tau \theta$ is equal to $\nabla \theta$ is equal to zero, okay?
+
+[00:58:00]
+[Lecturer]: Now why can we do this? First of all, it's actually—it's not true that you can always do this, because you can put topological configurations in $\theta$ and then you can't get rid of them. Remember that, you know, when we make a shift in $\phi$ and in $A$, it has to be a gradient of some scalar field, and gradients of scalar fields can't have, you know, these topological defects like vortices which we saw. But let's forget about that. As long as $\theta$ is a smooth field, we can always get rid of this, okay? And this is called London's gauge, okay, in preparation for your London, London's equation, right.
+
+[00:59:00]
+[Lecturer]: Then under this gauge, the XY model now becomes basically a function of only $A_\mu$, okay? This is what we wanted.
+$$\int d\tau \, d^d x \left[ \frac{e_*^2}{2 V_0} \phi^2 - \frac{e_*^2 \rho_0}{2m} A^2 + \frac{1}{8\pi} E^2 \dots \right]$$
+
+[01:00:00]
+[Lecturer]: Okay. Now, we recall that $E$ is equal to $-\partial_t A - \nabla \phi$, and therefore $E^2$, which appears over there, is just $(\partial_t A)^2 + 2 \partial_t A \cdot \nabla \phi + (\nabla \phi)^2$. And therefore we can collect this term and the $E^2$ term. So we have:
+$$\frac{e_*^2}{2 V_0} \phi^2 + \frac{1}{8\pi} E^2$$
+So I'm using this expression. This thing is:
+$$\frac{1}{2} \phi \left( \frac{e_*^2}{V_0} - \frac{\nabla^2}{4\pi} \right) \phi + \frac{1}{4\pi} \phi \dots$$
+Okay, so wait, sorry. Minus... plus... we'll see how. $\nabla \phi \cdot \partial_t A$.
+
+[01:02:10]
+[Lecturer]: So this comes with a positive sign, this comes with a positive sign. Okay, so this is fine. This $2$, okay, good.
+
+[Student]: Aren't you missing a $\phi$? Because $e_*^2$ is $\phi^2$.
+
+[Lecturer]: Where am I missing a $\phi$? Here?
+
+[Student]: Ah, okay. So it's here.
+
+[Lecturer]: Okay, wait a second, wait a second. And then the last term is, what is this, $(\partial_t A)^2$. Ah, okay. And then I have:
+$$+ \frac{1}{8\pi} (\partial_t A)^2$$
+
+[01:03:20]
+[Lecturer]: Okay, now... So now imagine that I have an integral over this guy, okay? So imagine that this is an integral. So we also have an integral here, right? Okay? And I can do integration by parts here. Put minus $\phi$, and then this is $\nabla \cdot$ of that, okay? Now I can write everything under the same $\phi$, so I can collect this term and that term and complete a square. So I get that this is equal to integral over whatever is needed, $\frac{1}{2}$...
+
+[01:04:20]
+[Lecturer]: Now there is a question?
+
+[Student]: You can explain what you're doing?
+
+[Lecturer]: Okay. So, this is the XY... Okay, so again, I want to remind you what we want to do. We want to obtain this Anderson-Higgs mechanism. We want to show that in addition to $\phi$, which is massive, okay, also the gauge field $A$ also becomes massive, develops a mass. This is the Meissner effect; we will see that it's a Meissner effect. But it's also much deeper: it's the Anderson-Higgs mechanism. It's a way in which the condensation of a gauged boson causes the gauge field that it's coupled to to become massive, okay?
+
+[Student]: Okay.
+
+[Lecturer]: This is the effect. So to obtain that, we do the following steps. First of all, I choose a gauge such that in the XY model the phase, this $\theta$, drops out of the action, okay? I can do this as long as $\theta$ is smooth, smoothly configured—as long as I'm only considering smooth configurations, which is enough for me right now. So I'm not thinking about vortices, which are not smooth configurations. But besides that, I can always choose a gauge to make this disappear.
+
+[01:05:30]
+[Lecturer]: Okay? Once I did that, you see there is no more $\theta$. It's only written in terms of the gauge field. Good. Now I want to integrate out this $\phi$, because it's massive. In order to integrate it out, I want to collect all terms that are of order $\phi^2$. And I have two contributions: one from here and one from $E^2$. So $E^2$, I'm writing it, okay, this is this. Then I'm collecting this term and the $E^2$ term here, okay, under the integral, and I'm writing it. Now I'm going to rearrange it in a way such that I—you see here, because here this is linear in $\phi$, this is quadratic in $\phi$. So I need to complete a square, okay, to integrate it out.
+
+[Student]: Okay.
+
+[Lecturer]: Like you did in the exercise five minutes ago.
+
+[Student]: You say if $A$ is massive, this is not the Meissner effect, this is a regular metal, no?
+
+[Lecturer]: $A$ or $\phi$?
+
+[Student]: $A$.
+
+[Lecturer]: No. $A$ is Meissner effect.
+
+[Student]: But it means that $B$ is also massive.
+
+[Lecturer]: When $A$ is massive, $B$ is massive. When $B$ is massive, $B$ decays exponentially and is screened. $\phi$ is massive—that doesn't surprise us. This is the Coulomb field; we expect it to decay exponentially in a metal. That's what I meant.
+
+[Student]: Okay. The integration by parts that you did—space only or all of the... yeah, but...
+
+[Lecturer]: No, only the divergence. It was a gradient; it was $\nabla \phi \cdot \partial_t A$. So now it becomes a divergence of this.
+
+[Student]: זה זהות פשוט (It's just an identity).
+
+[Lecturer]: זה זהות פשוט. Okay. Now, actually I taught this in Math 3.
+
+[Student]: Yeah, so...
+
+[01:07:45]
+[Lecturer]: How to do integration by parts with fields, in more dimensions than one. Okay, so what do we have here? Okay, so we have:
+$$\phi + \frac{1}{4\pi} (\nabla \cdot \partial_t A) \frac{1}{\frac{e_*^2}{V_0} - \frac{\nabla^2}{4\pi}}$$
+So this is considered to be a Green's function. So when I write one over derivative, don't worry about that, but I will neglect the spatial fluctuations anyway, so it's not such a big deal. But still, like, if you really want to give it mathematical meaning, then we can, it's not a big deal. Okay?
+
+[01:09:10]
+[Lecturer]: And now, you see, now I've completed a square, but I need to compensate. Because the term that goes like $\partial_t$, you know, when this multiplies that multiplies that, that doesn't exist in the original theory. So I compensate, and I get:
+$$- \frac{V_0}{32\pi^2 e_*^2} (\nabla \cdot \partial_t A)^2$$
+And then I also have this term, which is:
+$$+ \frac{1}{8\pi} (\partial_t A)^2$$
+
+[01:09:50]
+[Lecturer]: Now I can integrate out $\phi$, and I get that $S_{XY}$ that I have now is now only a function of $A$:
+$$\int dt \, d^d x \left[ \partial_t A_j \left( \frac{1}{8\pi} \delta_{jl} + \frac{V_0}{32\pi^2 e_*^2} \partial_j \partial_l \right) \partial_t A_l - \dots \right]$$
+Now I remember that I have these additional terms. So up to now I didn't consider this and I didn't consider this, okay? So I'm bringing these back to life.
+
+[01:11:10]
+[Lecturer]: Okay. Now let's recall what $B$ is. So $B$ is the rotor (curl) of $A$, $\nabla \times A$. Therefore, we can think about the $B^2$, the integral over $B^2$, is like the integral over $|\nabla \times A|^2$, which is like—if I do a Fourier transform, it's like $-|q \times A_q|^2$. Um, which is equal to:
+$$- A_q^j (q^2 \delta_{jl} - q_j q_l) A_q^l$$
+Okay, this is clear? Right, this is obvious.
+
+[01:12:30]
+[Lecturer]: ... $q_l$, $A_q^l$. Okay? This is clear, right? This is obvious?
+
+[Student]: What is $i, j$?
+
+[Lecturer]: Okay. So, no, $j$ and $l$ are equal to $x, y$, and $z$.
+
+[Student]: And you're summing over them?
+
+[Lecturer]: Yeah, Einstein summation, okay?
+
+[01:13:02]
+[Lecturer]: Okay. But the point is that this object that you see here is actually a projector. So I don't know if you know, if you've ever seen this. Maybe if you've done field theory of electromagnetism you've seen this, but okay, maybe I'll explain it. Okay. Let me explain it. One second. We're close, don't worry. Pretty close. We're almost there. I know it's kind of annoying. But just to explain what—okay, what you see here, okay, let me write this more clearly. This is absolute value—oh, there is no minus sign. That's a mistake. So this is $|\mathbf{q} \times \mathbf{A}_q|^2$.
+
+[01:13:55]
+[Lecturer]: Okay. So what you see here, okay, this term implies that the only part of $\mathbf{A}$ that survives this is the part that is transverse to $\mathbf{q}$. The longitudinal part vanishes because it is a cross product.
+
+[Student]: Right.
+
+[Lecturer]: Okay? So what you see here, this is basically a projector—this is $q^2$ times a projector on the transverse part. How do you see that it's a projector on the transverse part? Because I claim—imagine that I would write something like $A_j q_j q_l A_l$.
+
+[01:14:40]
+[Lecturer]: Imagine that I write this. What does this imply? This implies—this is like, you can think about this as a matrix like this: $\mathbf{q}\mathbf{q}$. Right? Because it's a vector, it's an outer product of two vectors.
+
+[Student]: Right.
+
+[Lecturer]: And this guy is the projector on $\mathbf{q}$. So this gives you the longitudinal part. So what is its complement? What is the projector on the transverse part? It's the identity minus that. Which is exactly what you see here: the identity minus that. Okay? So that's something useful to know. That's how you single out the...
+
+[01:15:30]
+[Lecturer]: Okay. So then we can define—so then define $(\delta_{ij} - q_i q_j) A_j$ as $A^\perp_i$, and $q_i q_j A_j$ as $A_i^\parallel$. So this gives you the two parts of the field $\mathbf{A}$: the transverse and the longitudinal part of $\mathbf{A}$. The transverse part is the one that's responsible for the magnetic field. The longitudinal part, we're going to see in a moment what the longitudinal part gives us.
+
+[01:16:30]
+[Student]: It's like using two Levi-Civita symbols together?
+
+[Lecturer]: What?
+
+[Student]: It's like using two Levi-Civita symbols.
+
+[Lecturer]: Why is it like using two Levi-Civita—
+
+[Student]: Like two squared, like you're making the square of the cross product.
+
+[Lecturer]: Yeah, probably, yeah. Probably there is, yeah, yeah, you can probably use an identity to get that.
+
+[01:16:58]
+[Lecturer]: So summing up these things, we find that $S_{xy}$ of $A_\mu$—of $A$, actually, this is this part of $H$. מה קרה? What happened?
+
+[Student]: לא, לא.
+
+[Lecturer]: No, no? Yes, yes?
+
+[Student]: Yes, yes.
+
+[01:17:30]
+[Lecturer]: [writing on the board in silence]
+
+[01:18:14]
+[Student]: Does it change anything if you write the parallel in the up, the upper index?
+
+[Lecturer]: Ah, no, no, no. This is all—these are spatial indices, so there is no meaning. It's just because, oh. Okay, let me write $i_\parallel$ and $i_\perp$. Okay? Sorry. What did I write? No, no, I want it like this. Okay.
+
+[Student]: Why is it $i$?
+
+[Lecturer]: Why is it $i$? The projector is acting on the $j$ component.
+
+[Student]: And giving the $i$.
+
+[01:18:55]
+[Lecturer]: Good. Minus $c q^2$. Yeah, by the way, I neglected the speed of light up to now, so all the $q$ I wrote before like this, $q$ was measured in units of speed of light.
+
+[01:19:29]
+[Lecturer]: Okay, that's it. That's it. Now what we see is that we have two modes. We have two modes. We basically have two frequencies, if you like, right? If I do a Fourier transform on this guy, this guy will become $-\omega^2$, and this guy will become $-\omega^2$. Okay?
+
+[01:20:07]
+[Lecturer]: And what we get is basically two modes: $\omega_{q\parallel}$ is the square root of $\omega_p^2 / (1 - \frac{V_0 q^2}{4\pi (e^*)^2})$. Now, let's assume that this $q$ is small, then I get $\sqrt{\omega_p^2 + \frac{V_0 \rho_0}{m} q^2}$. And $\omega_{q\perp}$ is $\sqrt{\omega_p^2 + c q^2}$. Okay?
+
+[01:21:03]
+[Lecturer]: And $\omega_p$ is the plasma frequency, $\sqrt{\frac{4\pi (e^*)^2 \rho_0}{m}}$, of the super—of the condensate. It's the plasma frequency of the condensate part. So if we assume that $\rho_0$ is the condensate part, then this is the plasma frequency of the condensate. Okay? It's not necessarily the plasma frequency of the entire charged liquid.
+
+[01:21:40]
+[Lecturer]: Now, okay. So the longitudinal mode is—you can see, okay. First of all, you can see that all modes are massive. There is no gapless mode. And this goes hand in hand with what I've described before. You remember that we said there is no symmetry breaking? A superconductor is not a symmetry-breaking state, and that's why there is no Goldstone boson. There is no massless Goldstone mode. Okay, everything is massive. Second thing: you can see this guy, you see this velocity?
+
+[01:22:20]
+[Lecturer]: Does this velocity look familiar to you?
+
+[Student]: From the Bogoliubov.
+
+[Lecturer]: Yes, exactly. This—if the plasma frequency is taken to zero, okay, then this is exactly the velocity of these bogolons. So what this tells you is that the Goldstone mode of the superfluid is absorbed into the gauge field, okay, and becomes massive. So we can identify this longitudinal mode, okay, as the Goldstone boson. Or what used to be the Goldstone boson. So this is like a sound wave, if you like, of this charged liquid.
+
+[01:23:10]
+[Lecturer]: This guy is something else. Okay? This guy is the magnetic field part. It's the transverse mode. By the way, there are actually three modes here, right? Because, ah, yeah, I should write—what we mean is something like this. Because, you know, there is only one longitudinal mode—this is one mode. One mode. And these guys are actually two modes. Right? Because there is only one mode along $\mathbf{q}$, but there are two transverse directions. So that's another thing.
+
+[01:24:10]
+[Lecturer]: But we see that these transverse modes, they're both massive. And this is basically the summary of the Meissner effect. What we see is that there is no symmetry breaking, what used to be the Goldstone boson is absorbed into the gauge field and develops a mass, but also the transverse component of the gauge field also becomes massive, which is the consequence.
+
+[01:24:42]
+[Lecturer]: Now let's connect this to the Meissner effect.
+
+[Student]: For 2D material there is only one component, one transversal, right, also?
+
+[01:25:03]
+[Lecturer]: Ha! So you're asking about 2D materials. 2D materials are more complicated. I'll tell you what the problem with 2D fields, 2D materials is. It's that when you do this kind of analysis on a 2D material, you need to remember that while your matter—the matter that couples to the fields—lives in 2D, the gauge fields actually are not confined to 2D. They live in 3D. And then you need to be more careful. So what happens: first of all, these plasma gaps are no longer real gaps, but you get something like a square root. So it's called a "soft gap"—that's how you typically call it.
+
+[01:25:55]
+[Lecturer]: But it should be distinguished from a situation where you really have 2D. So imagine that both your gauge field and the matter are confined. And this is the case in spin liquid phases. We were talking about spin liquids, so in spin liquids you can show that the spin liquid phase, which is a topological phase, okay, you want to distinguish it, say, from, I don't know, a non-superfluid, non-spin-liquid phase. So it depends on the exact phase you're talking about, but there are some examples of spin liquids which are equivalent to this. So you have an emergent gauge field, and there are some emergent particles which are called spinons. They condense, and then you get the same Anderson-Higgs mechanism. But because everything is planar, everything is confined to 2D, then the gauge field is also 2D. And then you have the exact same physics—everything we did here will stay correct.
+
+[01:27:05]
+[Lecturer]: That is very different from a situation where you actually have like a 2D superconductor, but electromagnetic gauge fields are going out of the plane. That's a much more complicated story and we're not getting into that. But there was a seminar—Oded Agam talked about what happens when you have, it's called the Pearl length, Pearl screening, Pearl vortices.
+
+[01:27:33]
+[Lecturer]: But okay, but let's start from the simple thing. So let's talk about the Meissner effect. So if we take $\frac{\delta S}{\delta A^\perp} = 0$, we get the equation, right: $(-\partial_t^2 - c^2 q^2 - \omega_p^2) A^\perp = 0$. Okay?
+
+[01:28:22]
+[Lecturer]: Now, let's consider static solutions. Then, you see, then basically we can throw away this guy. And now this $q^2$, because this is $A^\perp$, you can convince yourself that this derivative here, right, it has to be related to a rotor. So if you Fourier transform this back to real space, you'll get the equation—oh, wait, wait a second, wait a second. Ah. Oh, yes, yes, yes, okay. You'll get the equation $\nabla \times (\nabla \times \mathbf{A}^\perp) = \frac{1}{\lambda^2} \mathbf{A}^\perp$, where $\lambda = \frac{c}{\omega_p}$. Okay? And this is called the London penetration depth. Okay? Good?
+
+[01:29:59]
+[Lecturer]: Let me see if I got this correctly, one moment. Yeah, probably this is correct. Okay. Okay, now remember that from Maxwell's equation we have that the rotor of $\mathbf{B}$, okay, is equal to $\frac{4\pi}{c} \mathbf{j}$. Okay? Now, this guy here is exactly $\nabla \times (\nabla \times \mathbf{A}^\perp)$, right? By definition. So what we get—but this guy is also equal to $-\frac{1}{\lambda^2} \mathbf{A}^\perp$. Okay?
+
+[01:31:18]
+[Lecturer]: So what we get is that $\mathbf{j} = -\frac{c}{4\pi \lambda^2} \mathbf{A}^\perp$. And this is London's equation. London equation. So just a little bit of history: before Ginzburg-Landau theory, before—much before BCS—London understood from the phenomenology of superconductors that one needs to assume that in the superconducting state there is a relation like this. Which is quite astonishing if you think about it, because it means that first of all you need to assume this London gauge, okay? And then the gauge-invariant currents are related to this transverse part of $\mathbf{A}$. Okay?
+
+[01:32:34]
+[Lecturer]: Now let's see what's the consequence of this London's equation.
+
+[Student]: Shouldn't the $\lambda$ be without a square root? Because it's square root of $c^2$ over $\omega_p^2$.
+
+[Lecturer]: Ah, ah, right, you're right, you're right. You're right. Thank you.
+
+[Student]: And where did the rotors come from?
+
+[Lecturer]: These?
+
+[Student]: Yes.
+
+[01:33:13]
+[Lecturer]: Okay. No, no, so if you take a Fourier transform of this guy, then you can ask yourself: is this a derivative of that? So, you know, you can write something like the vector Laplacian of $\mathbf{A}$ is equal to, you know, $\nabla(\nabla \cdot \mathbf{A}) - \nabla \times (\nabla \times \mathbf{A})$, right? Something like that.
+
+[Student]: Yes.
+
+[Lecturer]: What?
+
+[Student]: Gradient divergence.
+
+[Lecturer]: No, no, this is the vector Laplacian.
+
+[Student]: Yes.
+
+[Lecturer]: This is $\nabla \cdot \mathbf{A}$ squared—
+
+[Student]: This gives you a scalar.
+
+[Lecturer]: Oh, oh, right, you're right, you're right. Sorry, sorry. You're right, you're right. Wait, hold on, hold on.
+
+[Student]: The gradient of the divergence.
+
+[Lecturer]: Oh, yeah, yeah, you're right. The gradient—yeah, gradient of $\nabla \cdot \mathbf{A}$. Good, good, thank you, thank you, thank you. Minus $\nabla \times (\nabla \times \mathbf{A})$. Okay?
+
+[Student]: Good.
+
+[01:34:47]
+[Lecturer]: But this is zero because we're talking about $\mathbf{A}$ transverse. Okay? And that's it.
+
+[Student]: Where's the Laplacian?
+
+[Lecturer]: This is the Laplacian. $q^2$. The Fourier transform of $q^2$ is the Laplacian.
+
+[Student]: Okay. It's a momentum.
+
+[Lecturer]: $q$ is a momentum?
+
+[Student]: כן. נגמר כבר.
+
+[Lecturer]: No, no, $q$ is like a Fourier transform, right?
+
+[Student]: Okay.
+
+[01:35:23]
+[Lecturer]: So you remember that when I taught you Fourier transform, we discussed the fact that the Fourier transform of a derivative, right, is $i k$, let's call it that, right?
+
+[Student]: Okay, I get it.
+
+[Lecturer]: Okay? Then the Fourier transform of $\frac{d^2}{dx^2}$ is $-k^2$. Okay? So in this $q$ is like a vector, so it's $q_x^2 + q_y^2 + q_z^2$.
+
+[Student]: Like in Schrödinger, okay.
+
+[Lecturer]: What?
+
+[Student]: Like in Schrödinger.
+
+[Lecturer]: I don't know what it has to do with Schrödinger; it's Fourier transform.
+
+[Student]: Okay.
+
+[Lecturer]: As simple as that. Okay? So this guy is $q_x^2 + q_y^2 + q_z^2$, and therefore when you Fourier transform it, you get the Laplacian. Okay? Okay. Now we're almost there. Now...
+
+[01:36:40]
+[Lecturer]: Now, uh, we can also use, uh, this equation here, okay, um, to write—so there's a very nice equation that you can write. We can write the rotor of the rotor of the rotor— [laughs] —of $\mathbf{A}_\perp$ is equal to $\frac{1}{\lambda^2}$ the rotor of $\mathbf{A}_\perp$.
+[Student]: You just change to magnetic field, right?
+[Lecturer]: So this guy is just $\mathbf{B}$, and this guy is just $\mathbf{B}$. But then using this identity again, what we find is that the Laplacian of $\mathbf{B}$ is equal to $\frac{1}{\lambda^2} \mathbf{B}$.
+
+[01:37:50]
+[Lecturer]: Okay? And this—this looks like a, you know, a second derivative, but with a positive sign, so it's exponents. Now the exponent, it can't diverge, right? So it's decaying. So what we find is that solutions of, uh, $\mathbf{B}$—say, say you have—you have like a superconductor. This is like, you know, the $z$-direction. Okay, let's—let's say this is a superconductor, and here you have some magnetic field $\mathbf{B}$. Then the solutions of $\mathbf{B}$ is that $B_z(z)$ goes like $e^{-z/\lambda}$.
+
+[01:38:45]
+[Lecturer]: Okay, this is the—what this equation tells you. Okay? And the physics behind this is that the superconductor can have dissipationless currents. So, um, yeah, so you can imagine—you know, you can imagine that this, uh—right, this—this whole, um, plane. So if I look at it from below, right, then I have like a plane—I don't know if it's clear, but like, imagine that this is like $z$, and this—so you have like a uniform current here at the bottom, and this uniform current basically screens the magnetic field. Creates a magnetic field that is opposite to the magnetic field here. So if I have a magnetic field in this direction, $z$, then it's basically creating, uh, right, a current that's opposite in this direction, and—and it's screening it.
+
+[01:39:50]
+[Lecturer]: And this is what this is describing: that magnetic field decay inside the material. And the length scale over which this is happening—so there is a typical length scale, and this length scale is of order $\lambda$. This is what we call penetration depth. So if you take a superconductor, you apply a magnetic field, then at least if it's in the Meissner phase, it's going to repel the magnetic field away, but close to the boundary, you're going to develop these, uh, currents which are going to screen the magnetic field. And these currents are, uh, dissipationless, so they can flow as much as you want. Okay? So this is basically the—the idea. And it enhances the kinetic energy of the superconductor.
+
+[01:40:47]
+[Lecturer]: Okay, so now let's transition to the next—any questions about this? Now let's transition to the next part of the course, which is the Ginzburg-Landau theory. Okay?
+[Lecturer]: How much time do I have, by the way?
+[Student]: Half an hour.
+[Lecturer]: What?
+[Student]: Half an hour.
+[Lecturer]: Half an hour?
+
+[01:41:30]
+[Lecturer]: So, uh, the—the GL theory. So, in general, the GL theory was derived based on a phenomenological approach, and I'll describe that in a moment. But we can obtain the Ginzburg-Landau theory as basically as the, uh, saddle point solution of our action. The point is that up to now we played all sorts of games, you know, we looked at the XY model, we integrated out that fluctuation or this fluctuation. The Ginzburg-Landau theory is the most general self-consistent equation containing everything.
+
+[01:42:10]
+[Lecturer]: So you just—basically you just write $\frac{\delta S}{\delta \psi^*} = 0$, and $\frac{\delta S}{\delta \mathbf{A}} = 0$, and then there's $\frac{\delta S}{\delta \phi} = 0$. And from these we obtain the following equations: $(i\partial_t + e^* \phi)$...
+
+[01:43:20]
+[Lecturer]: So this is the first equation. The second equation, as we saw before—no, these two equations are just going to be Maxwell equations. We already know them, right? So we can basically write:
+$$\frac{e^*}{2m} (\psi^* \nabla \psi - \psi \nabla \psi^*) - \frac{(e^*)^2}{m} |\psi|^2 \mathbf{A}^2 \dots$$
+
+[01:44:25]
+[Lecturer]: Good. Okay. Now, uh, this is what you would call the time-dependent Ginzburg-Landau theory. In this course we're not really going to do time-dependent Ginzburg-Landau theory—maybe a little bit, just a little bit—but, uh, let's focus on the static limit. So the static limit means that we can, um, neglect, uh, electric fields, okay, and neglect this time derivative. Okay? Then it becomes much simpler. We get a nicer version.
+
+[01:45:48]
+[Lecturer]: Oh, that's not written like this. Let's—let's write it like this:
+$$\frac{1}{2m} (-i\nabla - \mathbf{A})^2 \psi - \mu \psi + V_0 |\psi|^2 \psi = 0$$
+and $\frac{1}{4\pi} \nabla \times \mathbf{B} = \dots$
+
+[01:46:55]
+[Lecturer]: Okay. So this is the Ginzburg-Landau theory, uh, that we are going to deal with. Okay, these are the Ginzburg-Landau—what we call Ginzburg-Landau equations. We can also write a Ginzburg-Landau free energy. I remind you that, uh, the $\tau$ dependence in the action is the quantum fluctuations. So if we neglect—if we assume that all fields have no dynamics, neglect the $\tau$ dependence, then the integral from $0$ to $\beta$ just becomes $\beta$; we get a classical free energy. So this is how you get the Landau—Ginzburg-Landau free energy.
+
+[01:48:05]
+[Lecturer]: Yeah, and—and by the way, just a comment: you can think about this part as basically the magnetization contribution. So this is, um, $\nabla \times \mathbf{M}$, rotor of $\mathbf{M}$, and then if we define, uh, $\mathbf{H}$ as equal to $\mathbf{B} - 4\pi \mathbf{M}$, then we get that $\frac{1}{4\pi} \nabla \times \mathbf{H} = 0$. Okay. Which is, uh, standard.
+
+[01:48:55]
+[Lecturer]: Okay, so now, uh, yeah. So now let me comment about how Ginzburg and Landau, uh, thought about this thing.
+[Student]: Why do we ignore the third equation?
+[Lecturer]: Oh, because we're doing a static limit.
+[Student]: And what does it mean, there is no electric field?
+[Lecturer]: Yeah, electric field immediately means that there is dynamics, because it, uh, couples to the time derivative.
+
+[01:49:30]
+[Lecturer]: So, uh, so for the sake of discussion, uh, let's remember that the way—so, because this is a gauge theory, then there is no symmetry breaking. But if it wouldn't be gauged, then—and then if we're describing a superfluid, then there is symmetry breaking. And this is how Ginzburg and Landau thought about it initially. They said: let's assume—assume that, uh, $\psi$ is a symmetry-breaking field, and that, uh, symmetry breaking occurs below $T_c$.
+
+[01:50:40]
+[Lecturer]: Then what they imagine is they imagine that $F$, the free energy, okay, is an analytic function of $\psi$. Okay? So they say that close to $T_c$, close to $T_c$, $\psi$ is small. So you can write it something like $F_0 - \mu |\psi|^2 + \frac{V_0}{2} |\psi|^4$. And the reason they come with the even powers is because of, uh, symmetry.
+
+[01:51:20]
+[Lecturer]: And then you can also add gradient terms, which—so, you know, if—if you don't add any gradient terms, then basically, uh, you know, there is no, uh, nothing that couples spatially. But let's go with this idea for a moment. Then they say, okay, then we expect $\mu$ to be, uh, equal to $\alpha (T_c - T)$, right? Because once, uh, $T$ becomes smaller than $T_c$, then it's like $\mu$ is basically positive, and then we will have condensation.
+
+[01:52:05]
+[Lecturer]: Okay? And then you can indeed find that the expectation value of $\psi$ is, as we saw, is the square root of $\mu$—of minus—no, it's $\mu$, sorry, $\sqrt{\mu / V_0}$, which, uh, is equal to $\sqrt{\frac{\alpha}{V_0}(T_c - T)}$. So it implies that $\psi$ as a function of $T$, if this is $T_c$, it basically goes like a square root. The expectation value.
+
+[01:52:58]
+[Student]: Do we know what is $\alpha$?
+[Lecturer]: So, okay. So when you do this kind of thing, it's a phenomenological theory. So these parameters $\mu$ and $V_0$—I wrote them like that because they're exactly what we wrote in our microscopic theory. But when Ginzburg and Landau wrote them, they just assumed them to be something, unknown parameters, which they will then compute, you know, all sorts of quantities and compare to experiment and decide what it should be.
+
+[01:53:30]
+[Student]: $\mu$ is not the chemical potential?
+[Lecturer]: Again, when you're talking about bosons, it is their chemical potential.
+[Student]: Okay.
+[Lecturer]: Okay? But, uh, you know, if you're taking about a gas of bosons, a simple gas of bosons, this is their chemical potential. Um, but, uh, in the general case, I don't know, like Cooper pairs, whatever, you can derive this from microscopic. And it has—sorry, it has the meaning of a chemical potential, that's fine. That doesn't change. But the question is: what exactly is it? Like what is $T_c$? Okay? This theory, the way I wrote it, it doesn't allow you anything to compute. Like you just need—you need to go to the material, measure, see what is $T_c$, see what is $\alpha$, see what is $V_0$, compare to things. So for example, you know that the velocity is something you can measure, the size of vortices is something you can measure. All these things will give you... Okay?
+[Student]: Mhm.
+
+[01:54:40]
+[Lecturer]: Okay. Now another comment—so this is one comment. Another comment is about boundary conditions. So this is—this is a differential equation. This is a differential equation, and because it's a differential equation, we need to define boundary conditions. So, uh, if the superconductor is in contact with an insulator, we need, uh, something like this. Okay? We need, uh, $\mathbf{J} \cdot \hat{\mathbf{n}}$—$\mathbf{J} \cdot \hat{\mathbf{n}}$ will be equal to zero. There is no current crossing the boundary. And therefore we have $(-i\nabla - e\mathbf{A})\psi \cdot \hat{\mathbf{n}} = 0$.
+
+[01:56:00]
+[Lecturer]: And therefore we have $(-i\nabla - e\mathbf{A})\psi \cdot \hat{n} = 0$. Um... okay. And, uh, if the superconductor is in contact with a metal, then, uh, then we can have a current, and it turns out, uh, that you have something like $(i\nabla - e^*\mathbf{A}) \cdot \psi$—ah, this is $e^*$—$\cdot \psi = \frac{i\psi}{b}$.
+
+[01:57:10]
+[Lecturer]: And this $b$ is again some phenomenological parameter that depends on the quality of the contact between the metal and the superconductor. But what this will give you, this will give you a different kind of solution. Here the current will have to go to zero. Here the current will go to some, uh, finite value which is proportional to the magnitude of the order parameter at the boundary. Okay. Um, yeah. Okay. Ah... okay, so this is boundary conditions.
+
+[01:58:05]
+[Lecturer]: Uh, maybe I should also comment here, um, that the free energy... yeah, sorry, this is a bit messy. That here we can add derivatives—add derivatives and magnetic field. Yeah, that's what I was saying before. You basically get some $F_0$...
+
+[01:59:00]
+[Lecturer]: ...$- e^*\mathbf{A}$... $|\psi|^2 - \mu(T)|\psi|^2 + \frac{v_0}{2}|\psi|^4 + \frac{B^2}{8\pi}$. So all I'm saying here is that this—these two equations can actually be derived from static, uh, GL theory. Which we will also—sometimes we use this, sometimes we use these equations. Okay? So this is the Ginzburg-Landau theory. Now let's start, uh, discussing its properties, and the first thing I want to denote is the emergence of a length scale which we call the coherence length.
+
+[02:00:05]
+[Lecturer]: Any questions about this so far? So, um...
+
+[02:00:45]
+[Lecturer]: So let's neglect for a moment magnetic fields. Forget about magnetic fields. Then define, uh, $f$ as equal to $\psi$ divided by $\sqrt{\rho_0}$. Again, $\rho_0$ is, um, is basically $\mu / v_0$. Okay? So if you write it this way, then the Ginzburg-Landau theory obtains the, uh... um, structure...
+
+[02:01:30]
+[Lecturer]: ...plus $(1 - f^2) f = 0$. Okay? So this is a very convenient structure. Now $f$ has no dimensions. Okay? Now, why did I do this? Because now you can see that there is a length scale that's emerging in this problem. Right? Because this has no dimensions. This has dimensions of one over length squared. So this means that this has the units of length squared. So I can define something called $\xi^2$, which is $\frac{1}{2m\mu}$. Okay? And this is called the coherence length.
+
+[02:02:20]
+[Lecturer]: Why is it important? Remember that we had the magnetic field before. We had a gradient squared is equal to something, right? And that gave us exponential decay and exponential—yeah, exponential decay basically. What this tells us is that if you nullify, for example, the, uh, the superconducting order parameter somewhere in space, then, uh, there is—this tells you there's a price. There is an energetic price for, um, how quickly, uh, you vary in space. Okay? And this length scale gives you the scale over which this is happening. So you want, uh, variations to be slower or of this order in order not to pay too much of a big price. So it won't compare with this, you know, one over...
+
+[02:03:20]
+[Lecturer]: Okay, so this is a length scale. Now we can relate this length scale to another length scale, right? In the previous lecture, or, uh, previous hour I would say, we had another, uh, length scale, you remember? What was the other length scale we obtained?
+
+[02:03:40]
+[Student]: The penetration depth.
+[Lecturer]: $c$ over $\omega$... yes, yes. Exactly. Exactly.
+[Student]: I don't remember.
+[Lecturer]: So this—ah! By the way, there's another thing that I want to comment, that this thing is equal to $\frac{1}{2m}$ divided by one over—and remember that this guy, uh, uh... no, no, sorry, sorry. What am I writing? So this is $\frac{1}{2m\alpha}$, right? $\frac{T - T_c}{T_c}$—no, sorry, $\frac{T_c}{T}$ [or $(T_c - T)/T_c$].
+
+[02:04:25]
+[Lecturer]: Okay? So what this implies is that this length scale—so $\xi$ goes like $\frac{1}{\sqrt{T_c - T}}$. Okay? So it implies that there is a length scale that diverges at $T_c$ like, um, yeah, like the square root. Okay?
+
+[02:04:55]
+[Lecturer]: Now let's relate it to $\lambda$. So I want to remind you that $\lambda^2$ is equal to $\frac{mc^2}{4\pi (e^*)^2 \rho_0}$. This $\rho_0$ is the condensate part. So we can denote this by $\frac{mc^2 v_0}{4\pi (e^*)^2 \mu}$. Okay? Or in other words, this is like, uh... this is like $\frac{c^2}{4\pi (e^*)^2}$. That's one thing. That's just constants. Then we have—
+
+[02:05:48]
+[Lecturer]: —$m$, we have $m^2 v_0$. Okay? Uh, wait a second, let's take this, uh, $2$, $2\pi$. And then, um... and then we have $\frac{1}{2m\mu}$. Okay? So what this implies is that $\frac{\lambda^2}{\xi^2}$ is equal to—ah, so this guy, by the way, has a name. What is its name? Mm... this is the flux quantum divided by $(2\pi)^{3/2}$. Okay?
+
+[02:06:45]
+[Lecturer]: But flux—flux quantum is basically, uh, $\frac{2\pi c}{e^*}$, uh, squared. Squared? Wait a second, what's going on here? Ah, uh, sorry. Sorry, this is the flux quantum squared. This is $\frac{\Phi_0^2}{(2\pi)^3}$. Let's see if that's correct.
+
+[02:07:25]
+[Lecturer]: Yeah.
+[Student]: Should the power of $c$... right?
+[Lecturer]: What?
+[Student]: Like $c$ and $e$ must have the same power.
+[Lecturer]: Yes, yes. Sorry, this doesn't have—right. This is what we call the flux quantum. It's a unit of flux that we can construct. Um, by the way, notice that we're using $\hbar = 1$, so $h = 2\pi$. So instead of $2\pi$, you can just write $h$. $2\pi$ and $h$ are the same thing. Okay? Um, so this is what we call flux quantum. It's a unit of flux that we can construct out of, uh, natural units.
+
+[02:08:15]
+[Lecturer]: Um, but why am I saying this? Because $\frac{\lambda^2}{\xi^2} = \frac{\Phi_0^2}{(2\pi)^3} m^2 v_0$. Okay? And why is this important? Because it shows you that there are basically two length scales in your problem. There is the penetration depth, which tells you how deep magnetic fields penetrate into your sample. And there is $\xi$, which tells you—it's basically what we call healing length. Tells you that if you destroy the superconductor somewhere, tells you how quickly can it go back or vary in space. And, uh, this parameter here is called $\kappa^2$. Okay? And it's a very important parameter in the superconductor.
+
+[02:09:10]
+[Lecturer]: Because when $\kappa$ is—when $\kappa^2$ is greater than $2$, when $\kappa^2$ is greater than $2$, what happens is that the superconductor prefers to put vortices in the sample. Okay? And the physics behind that is that each vortex—remember that when we talked about vortices in terms of a superfluid, we said—we said that it's a singularity, that at the core of the vortex the order parameter has to go to zero. But that would cost an energy because you need to kill—and we'll see that next time—we'll see that when you kill the order parameter in the center, you pay some energy price. So that will cost some energy.
+
+[02:10:05]
+[Lecturer]: But that energy is minimized because, um, because, uh, $\xi$ is very, very small. So it very rapidly goes back to the full thing. But on the other hand, $\lambda$ is big. So you want to kind of, uh, you prefer to put the magnetic field in the sample instead of trying to screen it away. On the other hand, if $\xi$ is too big, then, you know, putting all these vortices in the sample would kill the order parameter completely, and we just want to repel the—uh, screening the magnetic field out of the sample.
+
+[02:10:50]
+[Lecturer]: So this distinguishes between two types of superconductor. The first one I said is called Type II, where you have vortices. And the second one is Type I, that's where you have this Meissner effect—you basically repel the magnetic fields. And next time we will show this, and the way we will show this is we will look at the energy of a boundary between a normal state with magnetic field and a, uh, um, superconducting state without magnetic field, and what we're going to look at is the surface tension of this boundary. And what we'll find is that for Type I, the surface tension is positive, meaning that if a magnetic field tries to penetrate in, it actually has an elastic force that wants to push it back out.
+
+[02:11:45]
+[Lecturer]: But if the—in Type II, the surface tension becomes negative, and I don't know if you know what happens then, but basically it wants to create as much, um, surfaces as possible. So it breaks out into small, um, as many small, uh, bubbles as it can. But the bubble has, um, has a minimal size that it can be, which is one vortex—one flux quantum. If it's, uh, less than one flux quantum, then the order parameter is not, uh, defined. Like, remember that when we had the superfluid, we had the vortex was defined by, um, by the fact that the order parameter needs to go back to itself when you do a whole revolution around the thing, and that gave you a current. That current will give you a flux, and that flux will turn out to be exactly this flux quantum. So each vortex carries exactly one flux quantum.
+
+[02:12:40]
+[Student]: And that's like the quantum locking?
+[Lecturer]: Quantum locking?
+[Student]: Yeah, the—with the magnets...
+[Lecturer]: Oh, you're asking about levitation?
+[Student]: Yeah.
+[Lecturer]: So the point in levitation is this. So, uh, what Yosef is talking about is, uh, there are many demonstrations where they show you a superconductor, uh, and a magnet, and the magnet is kind of floating above the superconductor, and it's kind of stable. Like if you try to push it away, it goes back; if you try to push it closer, it goes farther away. And you could ask what is causing this. And you can take the superconductor and roll it around, and the magnet is going to stay like this, just stuck there. And it's very confusing, like what would cause that? It's not Meissner. Meissner doesn't do that. The only thing that does it is the vortices.
+
+[02:13:30]
+[Lecturer]: What happens is that you could imagine that when you bring the superconductor, you're—it's like threading needles. It's really like imagine that you take a bunch of needles and you spread them into like a cloth or something. You know like people who sew, they have these pillows where they stick needles. So imagine that you have like a lot of needles, you're plugging them in—these are the vortices. And these needles, they can't be anywhere; they go to defects. Because the vortices want to lower energy, so they go into pinning—it's called pinning sites. It's sites where the order parameter has the lowest energy because of a defect or something like that. And then it goes into these locations and it locks. And that's lock basically. Pulling it out will cost energy because you need to move the vertex—vortex lines away from these pinning sites. Bringing it closer would also shift, and then it basically gets stuck there. And it causes memory effects and dissipation and all. Okay?
+
+[02:14:30]
+[Student]: So you have this levitation effect only in Type II superconductors?
+[Lecturer]: Right. Well, for a Type I you will have strong magnetic response, but it will not look the same. You won't have this stable situation. Okay?
+
+[02:14:50]
+[Lecture ends; background noise of packing up]

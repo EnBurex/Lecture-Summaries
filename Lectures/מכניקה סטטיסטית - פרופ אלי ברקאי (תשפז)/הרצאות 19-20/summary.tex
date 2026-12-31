@@ -1,0 +1,824 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{19--20}}
+\newcommand{\lectureurl}{}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 19–20: הצבר הגרנד-קנוני ועיבוי בוזה-איינשטיין}
+\newcommand{\pdfauthortext}{פרופ' אלי ברקאי}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable YouTube timestamp helpers
+\newcommand{\urlnineteen}{https://www.youtube.com/watch?v=UxFW9RsmXiA}
+\newcommand{\urltwenty}{https://www.youtube.com/watch?v=9nY77T4ifnU}
+\newcommand{\tsn}[1]{\timestampfor{\urlnineteen}{L19}{#1}}
+\newcommand{\tst}[1]{\timestampfor{\urltwenty}{L20}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER + GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' אלי ברקאי \quad$\cdot$\quad \textenglish{21--22.12.2025}]{הצבר הגרנד-קנוני ועיבוי בוזה--איינשטיין}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{הצבר הגרנד-קנוני והפוטנציאל הכימי:} מערכת הפתוחה לחילופי חום וחלקיקים עם מאגר מאופיינת במשתנים $(T, V, \mu)$ ומגיעה לשיווי משקל תרמי וכימי ($T_S = T_B$, $\mu_S = \mu_B$). הפוטנציאל הכימי $\mu = (\partial F / \partial N)_{T,V}$ מתאפס לפוטונים, חיובי וגדול לאלקטרונים ($\mu_0 = \varepsilon_F > 0$), ושלילי בגז אידיאלי קלאסי ($\mu = k_B T \ln(\rho \Lambda_T^3) < 0$ עבור $\rho \Lambda_T^3 \ll 1$).
+  \item \textbf{הפוטנציאל הגרנד-קנוני ופונקציית החלוקה:} ממשפט אוילר $F = \mu N - PV$ ומהתמרת לז'נדר מתקבל הפוטנציאל הגרנד-קנוני $\Omega = F - \mu N = -PV$, עם $d\Omega = -P\,dV - S\,dT - \langle N \rangle\,d\mu$. במכניקה סטטיסטית, $P_{i,N} = e^{-\beta(E_{i,N}-\mu N)}/\Xi$ ו-$\Xi = \sum_{N=0}^\infty e^{\beta\mu N} Z_N$, ומהאנטרופיה של גיבס--שנון מזוהים $\Omega = -k_B T \ln \Xi$, משוואת המצב $PV = k_B T \ln \Xi$ ומספר החלקיקים הממוצע $\langle N \rangle = k_B T (\partial \ln \Xi / \partial \mu)_{T,V}$.
+  \item \textbf{גזים קוונטיים אידיאליים ופונקציות פולילוגריתם:} עבור חלקיקים בלתי-אינטראקטיביים בפוגסיטיות $\lambda = e^{\beta\mu}$, פונקציית החלוקה מתפרקת למכפלה על רמות חד-חלקיקיות: $\Xi_{\mathrm{BE}} = \prod_k (1 - \lambda e^{-\beta E_k})^{-1}$ לבוזונים ($0 < \lambda < 1$) ו-$\Xi_{\mathrm{FD}} = \prod_k (1 + \lambda e^{-\beta E_k})$ לפרמיונים. ב-$d=3$, הפרדת מצב היסוד $N_0 = \lambda/(1-\lambda)$ ומעבר לרצף מניבים $N - N_0 = \frac{V}{\Lambda_T^3}\,\mathrm{Li}_{3/2}(\lambda)$ ו-$PV = \frac{V k_B T}{\Lambda_T^3}\,\mathrm{Li}_{5/2}(\lambda)$.
+  \item \textbf{הגבול הקלאסי ותיקונים קוונטיים:} עבור $\lambda \ll 1$ ($\rho\Lambda_T^3 \ll 1$), היפוך פרטורבטיבי של $\eta = \rho\Lambda_T^3 = \lambda + \lambda^2/2^{3/2} + \cdots$ נותן $PV = N k_B T\bigl[1 - \rho\Lambda_T^3 / 2^{5/2} + \cdots\bigr]$ לבוזונים (לחץ נמוך מהקלאסי) ועם סימן $+$ לפרמיונים (לחץ גבוה מהקלאסי).
+  \item \textbf{מעבר פאזה ועיבוי בוזה--איינשטיין (\textenglish{BEC}):} מאחר ש-$\mathrm{Li}_{3/2}(\lambda) \le \zeta(3/2) \approx 2.612$, כאשר \mbox{$\rho\Lambda_T^3 > \zeta(3/2)$} (כלומר $T < T_c$) אכלוס הרמות המעוררות מגיע לרוויה ומספר מקרוסקופי של בוזונים מתרכז במצב היסוד, בטמפרטורה קריטית $k_B T_c = \rho^{2/3}\frac{2\pi\hbar^2}{m}[\zeta(3/2)]^{-2/3}$.
+  \item \textbf{קנה-מידה מתבדר ושבר העיבוי:} בגבול התרמודינמי עבור $T < T_c$, מתקיים $\lambda = 1 - a/V$ עם קנה-המידה הנפחי $a = \Lambda_T^3 / [\rho\Lambda_T^3 - \zeta(3/2)]$ המתבדר ב-$T \to T_c^-$, ושבר החלקיקים במצב היסוד מקיים את החוק הלא-אנליטי $N_0 / N = 1 - (T/T_c)^{3/2}$ עבור $T \le T_c$ ו-$0$ עבור $T > T_c$.
+\end{itemize}
+\end{glancebox}
+
+\vspace{0.8em}
+{\small\color{black}סיכום מאוחד זה מציג את הפיתוח המלא של הצבר הגרנד-קנוני, תכונות הפוטנציאל הכימי והיישום המפורט לגז בוזונים אידיאלי תלת-ממדי, כולל התיקונים הקוונטיים בגבול הטמפרטורה הגבוהה ותופעת עיבוי בוזה--איינשטיין כמעבר פאזה סטטיסטי טהור.}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.8em}
+\section*{טבלת סימונים ומוסכמות}
+\vspace{-0.2em}
+{\small\color{black}
+\begin{center}
+\begin{tabular}{R{11.8cm} R{3.9cm}}
+\toprule
+\textbf{משמעות ויחידות} & \textbf{סימון} \\
+\midrule
+האנרגיה הפנימית הממוצעת, האנטרופיה והאנרגיה החופשית של הלמהולץ ($F = U - TS$) & $U,\, S,\, F$ \\
+הטמפרטורה, קבוע בולצמן והטמפרטורה ההופכית ($\beta = 1/(k_B T)$) & $T,\, k_B,\, \beta$ \\
+הפוטנציאל הכימי ($\mu = (\partial F / \partial N)_{T,V}$, יחידות אנרגיה) והפוגסיטיות ($\lambda = e^{\beta\mu}$, חסרת ממד) & $\mu,\, \lambda$ \\
+הלחץ, נפח המערכת, מספר החלקיקים (או הממוצע $\langle N \rangle$) וצפיפות החלקיקים ($\rho = N/V$) & $P,\, V,\, N,\, \rho$ \\
+הפוטנציאל הגרנד-קנוני ($\Omega = F - \mu N = -PV = -k_B T \ln \Xi$) & $\Omega$ \\
+פונקציית החלוקה הקנונית ($Z_N = \sum_i e^{-\beta E_{i,N}}$) והגרנד-קנונית ($\Xi = \sum_{N=0}^\infty e^{\beta\mu N} Z_N$) & $Z_N,\, \Xi$ \\
+הסתברות המערכת להימצא במצב הקוונטי $i$ עם $N$ חלקיקים & $P_{i,N}$ \\
+אנרגיית מצב חד-חלקיקי, מספר האכלוס שלו ומספר האכלוס הממוצע ($\langle n_s \rangle$) & $E_k,\, n_k,\, \langle n_s \rangle$ \\
+מספר החלקיקים הממוצע במצב היסוד ($E_0 \equiv 0$, $N_0 = \langle n_0 \rangle = \lambda/(1-\lambda)$) & $N_0$ \\
+צפיפות המצבים החד-חלקיקית בתלת-ממד לחלקיקים חסרי ספין: $g(E) = \frac{V}{4\pi^2}\bigl(\frac{2m}{\hbar^2}\bigr)^{3/2}\sqrt{E}$ & $g(E)$ \\
+אורך גל דה-ברולי התרמי: $\Lambda_T = \frac{h}{\sqrt{2\pi m k_B T}} = \sqrt{\frac{2\pi\hbar^2}{m k_B T}}$ (יחידות אורך) & $\Lambda_T$ \\
+פונקציית הפולילוגריתם $\mathrm{Li}_\alpha(z) = \sum_{l=1}^\infty z^l / l^\alpha$ ופונקציית זטא של רימן $\zeta(\alpha) = \mathrm{Li}_\alpha(1)$ & $\mathrm{Li}_\alpha(z),\, \zeta(\alpha)$ \\
+הטמפרטורה הקריטית לעיבוי בוזה--איינשטיין וקנה-המידה הנפחי המתבדר ($\lambda = 1 - a/V$) & $T_c,\, a$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+% ==============================================================================
+% CHAPTER 1: GRAND CANONICAL ENSEMBLE & CHEMICAL POTENTIAL
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+\section{הצבר הגרנד-קנוני והפוטנציאל הכימי}
+
+\subsection[מוטיבציה וסקירת הצברים הסטטיסטיים]{מוטיבציה וסקירת הצברים הסטטיסטיים\tsn{00:00:00}}
+
+עיבוי בוזה--איינשטיין (\textenglish{Bose--Einstein Condensation, BEC}) מהווה דוגמה יסודית למעבר פאזה המונע כולו על-ידי סטטיסטיקה קוונטית. בדומה לעיבוי של אדי מים לטיפות על משטח קר, אך באופן קוונטי לחלוטין, מתחת לטמפרטורה קריטית $T_c$ מתרכז מספר מקרוסקופי של בוזונים בעלי מסה (כגון אטומי הליום או רובידיום) במצב היסוד של המערכת. מעל $T_c$ המערכת מתנהגת בקירוב כגז רגיל (עם תיקונים קוונטיים קטנים), ואילו מתחת ל-$T_c$ מופיעה פאזה קוונטית מובהקת בעלת חתימה לא-אנליטית בגדלים התרמודינמיים.
+
+הכלי המתמטי הטבעי ביותר לניתוח גזים קוונטיים אידיאליים הוא \textbf{הצבר הגרנד-קנוני} (\textenglish{Grand Canonical Ensemble}). כל צבר סטטיסטי תואם קבוצת אילוצים פיזיקליים ותנאי שפה שונים המוטלים על המערכת:
+\begin{itemize}
+  \item \textbf{הצבר המיקרוקנוני} $(E, V, N)$: מערכת מבודדת לחלוטין (המתוארת סכמטית כקופסה בעלת קירות כפולים) שאינה מחליפה אנרגיה או חלקיקים עם סביבתה, ונפחה קבוע.
+  \item \textbf{הצבר הקנוני} $(T, V, N)$: מערכת בעלת מספר חלקיקים ונפח קבועים המצומדת לאמבט חום בטמפרטורה $T$, כך שאנרגיה יכולה לעבור בין המערכת לאמבט אך חלקיקים אינם עוברים.
+  \item \textbf{הצבר הגרנד-קנוני} $(T, V, \mu)$: מערכת בנפח $V$ המחליפה עם מאגר גדול (\textenglish{bath/reservoir}) הן אנרגיה והן חלקיקים מאותו סוג, למשל דרך ממברנה חדירה למחצה (בדומה לתעלות יונים בקרומי תאים, אך כאן עבור מין חלקיקים יחיד). כאן מוחלף מספר החלקיקים הקבוע $N$ בפוטנציאל הכימי $\mu$.
+  \item \textbf{הצבר האיזוברי} $(T, P, N)$: מערכת שבה מחיצה ניידת מאפשרת שיווי משקל מכני עם מאגר בלחץ $P$ קבוע (משתני המצב הם $N, T, P$).
+\end{itemize}
+
+טבלה~\ref{tab:ensembles} מסכמת את המשתנים הטבעיים ואופי החילופים בכל אחד מארבעת הצברים, ואיור~\ref{fig:ensembles_bath} ממחיש את המבנה הפיזיקלי של מערכת במגע עם מאגר חום וחלקיקים לעומת מערכת מבודדת.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין הצברים הסטטיסטיים המרכזיים, משתני הבקרה שלהם ותנאי שיווי המשקל.}
+\label{tab:ensembles}
+\begin{tabular}{R{4.6cm} R{4.2cm} C{2.6cm} R{3.4cm}}
+\toprule
+\textbf{תנאי שיווי משקל עם מאגר} & \textbf{גדלים המוחלפים עם המאגר} & \textbf{משתנים קבועים} & \textbf{שם הצבר} \\
+\midrule
+מערכת מבודדת (ללא מאגר) & אין (מערכת סגורה ומבודדת) & $(E, V, N)$ & מיקרוקנוני \\
+שיווי משקל תרמי ($T_S = T_B$) & אנרגיה בלבד & $(T, V, N)$ & קנוני \\
+שיווי משקל תרמי וכימי ($T_S = T_B,\, \mu_S = \mu_B$) & אנרגיה וחלקיקים & $(T, V, \mu)$ & גרנד-קנוני \\
+שיווי משקל תרמי ומכני ($T_S = T_B,\, P_S = P_B$) & אנרגיה ונפח (מחיצה ניידת) & $(T, P, N)$ & איזוברי \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- Panel (a): Grand Canonical System in Bath ---
+  \begin{scope}[xshift=0cm]
+    \draw[thick, navy, fill=navybg, rounded corners=2pt] (0,0) rectangle (6.2,3.1);
+    \node[anchor=north east, text=navy] at (6.0,2.95) {\texthebrew{מאגר ($T_B, \mu_B$)}};
+    % Inner open system with dashed permeable walls
+    \draw[thick, burgundy, dashed, fill=white, rounded corners=1.5pt] (0.45,0.65) rectangle (3.15,2.25);
+    \node[text=burgundy, font=\bfseries] at (1.58,1.78) {\texthebrew{מערכת $S$}};
+    \node[text=black] at (1.58,1.15) {$V,\; \langle E \rangle,\; \langle N \rangle$};
+    % Exchange arrows crossing INTO the inner system S
+    \draw[thick, ochre, <->] (2.68,1.90) -- (5.35,1.90);
+    \node[anchor=south, text=ochre, font=\footnotesize] at (4.35,1.95) {\texthebrew{אנרגיה}};
+    \draw[thick, navy, <->] (2.68,1.10) -- (5.35,1.10);
+    \node[anchor=north, text=navy, font=\footnotesize] at (4.35,1.03) {\texthebrew{חלקיקים ($N$)}};
+    % Equilibrium label below (fully wrapped in \texthebrew for clean RTL order)
+    \node[text=black] at (3.1,-0.42) {\texthebrew{שיווי משקל: $T_S = T_B,\quad \mu_S = \mu_B$}};
+    \node[text=slate, font=\footnotesize] at (3.1,3.42) {\texthebrew{(a) הצבר הגרנד-קנוני}};
+  \end{scope}
+
+  % --- Panel (b): Microcanonical isolated system & length scales ---
+  \begin{scope}[xshift=7.8cm]
+    % Microcanonical double-walled box
+    \draw[thick, slate, fill=slate!10] (0.2,1.80) rectangle (2.6,3.05);
+    \draw[thick, slate, fill=white] (0.34,1.94) rectangle (2.46,2.91);
+    \node[text=black] at (1.4,2.42) {$E,\, V,\, N$};
+    \node[anchor=west, text=slate, font=\footnotesize, align=right] at (2.8,2.42) {\texthebrew{קירות כפולים}\\\texthebrew{(בידוד מוחלט)}};
+
+    % Two length scales box (extra headroom above particles so d ~ rho^{-1/3} stays cleanly inside)
+    \draw[thick, navy, fill=navybg!60] (0.2,0.0) rectangle (4.8,1.48);
+    \fill[navy] (0.85,0.62) circle (1.8pt);
+    \fill[navy] (2.35,0.70) circle (1.8pt);
+    \fill[navy] (1.45,0.25) circle (1.8pt);
+    \fill[navy] (3.00,0.28) circle (1.8pt);
+    % Distance d ~ rho^{-1/3}
+    \draw[shortarrow, burgundy, <->] (0.93,0.63) -- (2.27,0.69);
+    \node[anchor=south, text=burgundy, font=\footnotesize] at (1.60,0.72) {$d \sim \rho^{-1/3}$};
+    % Thermal wavelength wavepacket
+    \draw[thick, ochre, decorate, decoration={snake, amplitude=1.5pt, segment length=5.2pt}] (3.10,0.88) -- (4.50,0.88);
+    \node[anchor=north, text=ochre, font=\footnotesize] at (3.80,0.80) {$\Lambda_T$};
+    \node[text=black] at (2.5,-0.42) {\texthebrew{קלאסי: $\Lambda_T \ll d \;\Longleftrightarrow\; \rho\Lambda_T^3 \ll 1$}};
+    \node[text=slate, font=\footnotesize] at (2.5,3.42) {\texthebrew{(b) בידוד וסקאלות אורך בגז}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{(a) מערכת פתוחה בצבר הגרנד-קנוני המחליפה אנרגיה וחלקיקים עם מאגר ומגיעה לשיווי משקל תרמי וכימי. (b) למעלה: מערכת מבודדת בצבר המיקרוקנוני; למטה: השוואת שתי סקאלות האורך בגז --- המרחק הממוצע בין חלקיקים $d \sim \rho^{-1/3}$ ואורך גל דה-ברולי התרמי $\Lambda_T$.}
+\label{fig:ensembles_bath}
+\end{figure}
+
+כאשר מערכת ריקה מחלקיקים מוצמדת דרך ממברנה חדירה למאגר המכיל גז, חלקיקים זורמים אליה עד להגעה לשיווי משקל. בגז אידיאלי קלאסי משמעות הדבר היא השוואת הצפיפויות, אולם במערכות כלליות (כולל גזים קוונטיים ומערכות עם אינטראקציות) התנאי התרמודינמי הכללי לשיווי משקל הוא השוואת הטמפרטורות והפוטנציאלים הכימיים:
+\begin{equation}
+  T_S = T_B, \qquad \mu_S = \mu_B.
+  \label{eq:thermal_chem_eq}
+\end{equation}
+באופן מעשי, גם כאשר אנו עוסקים במערכת סגורה בעלת $N$ חלקיקים קבועים, הצבר הגרנד-קנוני מאפשר לחשב את התכונות התרמודינמיות כפונקציה של $\mu$, ובהמשך לקבוע את $\mu(T,V,N)$ מתוך הדרישה ש-$\langle N \rangle = N$ --- בגבול התרמודינמי הצברים הקנוני והגרנד-קנוני שקולים.
+
+% ------------------------------------------------------------------------------
+\subsection[משמעות הפוטנציאל הכימי במערכות פיזיקליות שונות]{משמעות הפוטנציאל הכימי במערכות פיזיקליות שונות\tsn{00:09:02}}
+
+נקודת המוצא התרמודינמית להגדרת הפוטנציאל הכימי היא הזהות התרמודינמית היסודית (שימור אנרגיה תוך זיהוי החום $T\,dS$, העבודה המכנית $-P\,dV$ והעבודה הכימית $\mu\,dN$):
+\begin{equation}
+  dU = T\,dS - P\,dV + \mu\,dN.
+  \label{eq:first_law}
+\end{equation}
+ממשוואה~\eqref{eq:first_law} נובע ישירות $\mu = (\partial U / \partial N)_{S,V}$. כדי לעבור למשתני הצבר הקנוני $(T,V,N)$, נשתמש באנרגיה החופשית של הלמהולץ $F = U - TS$. גזירה דיפרנציאלית והצבת משוואה~\eqref{eq:first_law} מבטלות את האיבר $T\,dS$:
+\begin{equation}
+  dF = dU - T\,dS - S\,dT = -P\,dV - S\,dT + \mu\,dN.
+  \label{eq:dF}
+\end{equation}
+מכאן ש-$F = F(T,V,N)$, והפוטנציאל הכימי מתקבל כנגזרת החלקית של האנרגיה החופשית לפי מספר החלקיקים:
+\begin{equation}
+  \mu = \left(\frac{\partial F}{\partial N}\right)_{T,V}.
+  \label{eq:mu_def}
+\end{equation}
+הפוטנציאל הכימי קיים בכל הצברים: בצבר הקנוני הוא מחושב מ-$F = -k_B T \ln Z_N$ באמצעות~\eqref{eq:mu_def}, ואילו בצבר הגרנד-קנוני הוא מהווה פרמטר חיצוני הנקבע על-ידי המאגר. כדי לבנות אינטואיציה פיזיקלית לסימנו ולגודלו של $\mu$, נשווה ארבע מערכות פיזיקליות יסודיות (המסוכמות בטבלה~\ref{tab:mu_systems}):
+
+\begin{enumerate}
+  \item \textbf{גז פוטונים (קרינת גוף שחור):} הפוטונים הם בוזונים חסרי מסה שמספרם אינו נשמר --- הם נוצרים ונבלעים כל העת על-ידי דיפולים בדפנות הקופסה. הוספה או גריעה של פוטונים אינה משנה את מצב שיווי המשקל הסופי של המערכת ואת הגדלים התרמודינמיים שלה, ולכן לכל טמפרטורה מתקיים $\mu = 0$. תוצאה זו נובעת מאי-שימור מספר החלקיקים ואינה תוצאה של תורת היחסות.
+  \item \textbf{גז אלקטרונים חופשיים (פרמיונים):} בטמפרטורה $T = 0$, עקרון האיסור של פאולי מאלץ אכלוס של כל רמות האנרגיה עד לאנרגיית פרמי $\varepsilon_F$, ולכן $\mu(0) = \mu_0 = \varepsilon_F > 0$. במתכות טיפוסיות זוהי אנרגיה גבוהה מאוד (שקולה לטמפרטורת פרמי מסדר $\sim 8\times 10^4\,\mathrm{K}$). בטמפרטורות נמוכות ($k_B T \ll \varepsilon_F$), התיקון התרמי קטן וריבועי בטמפרטורה, $\mu(T) \approx \varepsilon_F \bigl[1 - \frac{\pi^2}{12}(k_B T / \varepsilon_F)^2\bigr]$, כך ש-$\mu$ נותר חיובי וגדול במשטר המנוון (ורק בטמפרטורות גבוהות במיוחד, $k_B T \gg \varepsilon_F$, הוא הופך שלילי ומתלכד עם הגבול הקלאסי).
+  \item \textbf{גז אידיאלי קלאסי:} מהאנרגיה החופשית הקנונית $F = -k_B T \ln Z_N$ מתקבל הפוטנציאל הכימי
+  \begin{equation}
+    \mu = k_B T \ln\bigl(\rho \Lambda_T^3\bigr),
+    \label{eq:mu_classical}
+  \end{equation}
+  כאשר $\rho = N/V$ היא צפיפות החלקיקים ו-$\Lambda_T$ הוא \textbf{אורך גל דה-ברולי התרמי}:
+  \begin{equation}
+    \Lambda_T = \frac{h}{\sqrt{2\pi m k_B T}} = \sqrt{\frac{2\pi\hbar^2}{m k_B T}}.
+    \label{eq:thermal_wavelength}
+  \end{equation}
+  מבחינת יחידות, $m k_B T$ הוא בעל ממדי תנע בריבוע ($p^2$), ולכן $\Lambda_T \sim h/p$ הוא בעל ממדי אורך. המכפלה $\rho \Lambda_T^3$ היא חסרת ממד ומשווה בין שני קני-מידה (איור~\ref{fig:ensembles_bath}, סעיף~\textenglish{(b)}): אורך הגל התרמי $\Lambda_T$ והמרחק הממוצע בין חלקיקים $d \sim \rho^{-1/3}$. הגז הוא קלאסי כאשר הצפיפות נמוכה או הטמפרטורה גבוהה, כלומר
+  \begin{equation}
+    \rho \Lambda_T^3 \ll 1 \quad \Longleftrightarrow \quad \Lambda_T \ll \rho^{-1/3},
+    \label{eq:classical_cond}
+  \end{equation}
+  תנאי הגורר בהכרח $\ln(\rho\Lambda_T^3) < 0$ ולכן $\mu < 0$. מקורו הפיזיקלי של הסימן השלילי טמון באיבר האנטרופיה $-TS$ שב-$F = U - TS$: אף שהוספת חלקיק מגדילה את האנרגיה החיובית $U$, הריבוי העצום של מצבים זמינים בגז דליל מגדיל את $S$ במידה כה ניכרת עד שהאנרגיה החופשית $F$ דווקא קטנה.
+  \item \textbf{גז בוזונים מסיביים:} ניתן להסיק את שני גבולות הקיצון של $\mu(T)$ עוד לפני החישוב המלא. בגבול $T \to \infty$, מתקיים $\Lambda_T \to 0$ ולכן מתאושש הגבול הקלאסי~\eqref{eq:mu_classical}, שבו $\mu$ שלילי ו-$|\mu|$ גדול מאוד ($\mu \to -\infty$). לעומת זאת, בגבול $T \to 0$, כל הבוזונים מתרכזים במצב היסוד, שאותו נוח להסיט לאפס ($E_0 \equiv 0$). במצב זה יש מצב מיקרוסקופי יחיד (אנטרופיה אפסית) ואנרגיה אפסית, ולכן הוספת חלקיק נוסף אינה משנה את האנרגיה או את האנטרופיה --- מכאן $\mu \to 0$. כפי שיוכח בפרק~\ref{sec:bec}, עבור בוזונים בתלת-ממד מתקיים $\mu = 0$ לא רק ב-$T=0$, אלא לכל $0 \le T \le T_c$, ולאחר מכן $\mu(T)$ יורד לערכים שליליים מעל $T_c$. התנהגות לא-אנליטית זו היא חתימתו של מעבר הפאזה.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{התנהגות הפוטנציאל הכימי $\mu$ במערכות פיזיקליות יסודיות.}
+\label{tab:mu_systems}
+\begin{tabular}{R{6.6cm} R{4.6cm} R{3.6cm}}
+\toprule
+\textbf{מנגנון פיזיקלי מרכזי} & \textbf{ערך / סימן של $\mu$} & \textbf{מערכת} \\
+\midrule
+מספר החלקיקים אינו נשמר (יצירה ובליעה בדפנות) & $\mu = 0$ לכל $T$ & פוטונים (גוף שחור) \\
+עקרון פאולי ממלא רמות עד $\varepsilon_F$; תיקון תרמי $\propto T^2$ & $\mu(0) = \varepsilon_F > 0$ (גדול מאוד במתכות) & אלקטרונים (פרמיונים) \\
+אפקט אנטרופי שולט ב-$F = U - TS$ בתחום $\rho\Lambda_T^3 \ll 1$ & $\mu = k_B T \ln(\rho \Lambda_T^3) < 0$ & גז אידיאלי קלאסי \\
+עיבוי מקרוסקופי במצב היסוד ($E_0=0$) מתחת ל-$T_c$ & $\mu = 0$ ב-$T \le T_c$; $\mu < 0$ ב-$T > T_c$ & בוזונים מסיביים ($d=3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 2: GRAND POTENTIAL & PARTITION FUNCTION
+% ==============================================================================
+\clearpage
+\section{הפוטנציאל הגרנד-קנוני ופונקציית החלוקה}
+
+\subsection[משפט אוילר והתמרת לז'נדר אל הפוטנציאל הגרנד-קנוני]{משפט אוילר והתמרת לז'נדר אל הפוטנציאל הגרנד-קנוני\tsn{00:32:09}}
+
+במערכת הומוגנית גדולה, האנרגיה החופשית $F(T,V,N)$, הנפח $V$ ומספר החלקיקים $N$ הם גדלים אקסטנסיביים, בעוד הטמפרטורה $T$ היא גודל אינטנסיבי. הגדלת המערכת בפקטור סקאלה $\lambda > 0$ תוך שמירה על צפיפות וטמפרטורה קבועות מקיימת אפוא את תכונת ההומוגניות ממעלה ראשונה:
+\begin{equation}
+  F(T, \lambda V, \lambda N) = \lambda F(T, V, N).
+  \label{eq:extensivity}
+\end{equation}
+גזירת שני האגפים לפי $\lambda$ והצבת $\lambda = 1$ (משפט אוילר לפונקציות הומוגניות) נותנות
+\begin{equation}
+  F(T,V,N) = V \left(\frac{\partial F}{\partial V}\right)_{T,N} + N \left(\frac{\partial F}{\partial N}\right)_{T,V}.
+  \label{eq:euler_step}
+\end{equation}
+ממשוואה~\eqref{eq:dF} אנו מזהים את הנגזרות החלקיות $(\partial F / \partial V)_{T,N} = -P$ ו-$(\partial F / \partial N)_{T,V} = \mu$, ומקבלים את הזהות האוילרית החשובה:
+\begin{equation}
+  F = \mu N - PV.
+  \label{eq:euler_F}
+\end{equation}
+
+כעת נבצע \textbf{התמרת לז'נדר} (\textenglish{Legendre Transform}) מ-$F(T,V,N)$ אל פוטנציאל תרמודינמי חדש שמשתניו הטבעיים הם $(T,V,\mu)$ --- \textbf{הפוטנציאל הגרנד-קנוני} $\Omega_{\mathrm{ther}}$ (המכונה גם פוטנציאל לנדאו):
+\begin{equation}
+  \Omega_{\mathrm{ther}} \equiv F - \mu N = U - TS - \mu N.
+  \label{eq:omega_def}
+\end{equation}
+באמצעות שילוב משוואה~\eqref{eq:euler_F} עם ההגדרה~\eqref{eq:omega_def} מתקבל קשר פשוט ורב-עוצמה בין הפוטנציאל הגרנד-קנוני ללחץ ולנפח,
+\begin{equation}
+  \Omega_{\mathrm{ther}} = -PV,
+  \label{eq:omega_PV}
+\end{equation}
+ומחישוב הדיפרנציאל השלם של $\Omega_{\mathrm{ther}}$ מתקבל:
+\begin{equation}
+  d\Omega_{\mathrm{ther}} = -P\,dV - S\,dT - \langle N \rangle\,d\mu,
+  \label{eq:dOmega}
+\end{equation}
+כאשר בהקשר הסטטיסטי של הצבר הגרנד-קנוני, הגדלים $N$ ו-$U$ המופיעים בקשרים התרמודינמיים הם ערכי התוחלת $\langle N \rangle$ ו-$U = \langle E \rangle$, מאחר שמספר החלקיקים והאנרגיה מתנודדים סביב ממוצעיהם.
+
+\begin{aibox}[breakable=false]{השלמת פיתוח: משפט אוילר ודיפרנציאל הפוטנציאל הגרנד-קנוני}
+\textbf{(1) גזירת משפט אוילר:} נסמן $V' = \lambda V$ ו-$N' = \lambda N$. מכלל השרשרת על אגף שמאל של~\eqref{eq:extensivity}:
+\[
+  \frac{\partial}{\partial \lambda} F(T, \lambda V, \lambda N)
+  = \frac{\partial F}{\partial V'}\frac{\partial V'}{\partial \lambda} + \frac{\partial F}{\partial N'}\frac{\partial N'}{\partial \lambda}
+  = V \left(\frac{\partial F}{\partial V'}\right)_{T,N'} + N \left(\frac{\partial F}{\partial N'}\right)_{T,V'}.
+\]
+נגזרת אגף ימין היא $F(T,V,N)$, ובהצבת $\lambda = 1$ (כך ש-$V'=V$ ו-$N'=N$) מתקבלת משוואה~\eqref{eq:euler_step}.
+
+\textbf{(2) גזירת $d\Omega_{\mathrm{ther}}$:} מהגדרה~\eqref{eq:omega_def} וממשוואה~\eqref{eq:dF} נקבל ישירות:
+\[
+  d\Omega_{\mathrm{ther}} = dF - \mu\,dN - N\,d\mu = (-P\,dV - S\,dT + \mu\,dN) - \mu\,dN - N\,d\mu = -P\,dV - S\,dT - N\,d\mu.
+\]
+מכאן נובעות מיד שלוש הנגזרות התרמודינמיות של $\Omega(T,V,\mu)$:
+\[
+  P = -\left(\frac{\partial \Omega}{\partial V}\right)_{T,\mu}, \qquad
+  S = -\left(\frac{\partial \Omega}{\partial T}\right)_{V,\mu}, \qquad
+  \langle N \rangle = -\left(\frac{\partial \Omega}{\partial \mu}\right)_{T,V}.
+\]
+\end{aibox}
+
+% ------------------------------------------------------------------------------
+\subsection[פונקציית החלוקה הגרנד-קנונית והקשר לתרמודינמיקה]{פונקציית החלוקה הגרנד-קנונית והקשר לתרמודינמיקה\tsn{00:38:43}}
+
+נעבור כעת לתיאור הסטטיסטי המיקרוסקופי של מערכת כללית (אף כזו הכוללת אינטראקציות) הפתוחה למאגר חום וחלקיקים בעל טמפרטורה $T$ ופוטנציאל כימי $\mu$. מצב מיקרוסקופי של המערכת מאופיין על-ידי מספר החלקיקים $N \in \{0, 1, 2, \dots\}$ ועל-ידי קבוצת המספרים הקוונטיים $i$ של המערכת הרב-חלקיקית עם אנרגיה כוללת $E_{i,N}$.
+
+\begin{defbox}[breakable=false]{התפלגות הצבר הגרנד-קנוני ופונקציית החלוקה $\Xi$}
+ההסתברות שהמערכת תימצא במצב הקוונטי $i$ כאשר היא מכילה $N$ חלקיקים היא
+\begin{equation}
+  P_{i,N} = \frac{\exp\bigl[-\beta(E_{i,N} - \mu N)\bigr]}{\Xi},
+  \label{eq:gc_prob}
+\end{equation}
+כאשר קבוע הנרמול הוא \textbf{פונקציית החלוקה הגרנד-קנונית}:
+\begin{equation}
+  \Xi(T, V, \mu) = \sum_{N=0}^{\infty} \sum_{i} e^{-\beta(E_{i,N} - \mu N)} = \sum_{N=0}^{\infty} e^{\beta\mu N} Z_N(T,V),
+  \label{eq:gc_Z}
+\end{equation}
+ו-$Z_N(T,V) = \sum_i e^{-\beta E_{i,N}}$ היא פונקציית החלוקה הקנונית עבור $N$ חלקיקים קבועים.
+\end{defbox}
+
+כדי לחבר את פונקציית החלוקה הגרנד-קנונית $\Xi$ לפוטנציאל התרמודינמי $\Omega_{\mathrm{ther}}$, נחשב את האנטרופיה של גיבס--שנון תוך סכימה על כל המצבים הקוונטיים $i$ ועל כל ערכי $N$:
+\begin{equation}
+  S = -k_B \sum_{i,N} P_{i,N} \ln P_{i,N}.
+  \label{eq:gibbs_S}
+\end{equation}
+נציב את משוואה~\eqref{eq:gc_prob} בתוך~\eqref{eq:gibbs_S} ונפרק את הלוגריתם של המנה:
+\begin{align}
+  S &= -k_B \sum_{i,N} \frac{e^{-\beta(E_{i,N}-\mu N)}}{\Xi} \ln\left(\frac{e^{-\beta(E_{i,N}-\mu N)}}{\Xi}\right) \nonumber \\
+    &= -k_B \sum_{i,N} P_{i,N} \bigl[-\beta(E_{i,N} - \mu N) - \ln \Xi\bigr] \nonumber \\
+    &= k_B \ln \Xi \underbrace{\sum_{i,N} P_{i,N}}_{= 1} + k_B \beta \underbrace{\sum_{i,N} P_{i,N} E_{i,N}}_{= U} - k_B \beta \mu \underbrace{\sum_{i,N} P_{i,N} N}_{= \langle N \rangle}.
+  \label{eq:S_derivation}
+\end{align}
+מאחר ש-$k_B \beta = 1/T$, מתקבל הביטוי
+\begin{equation}
+  S = k_B \ln \Xi + \frac{U - \mu \langle N \rangle}{T}.
+  \label{eq:S_final}
+\end{equation}
+נגדיר עתה את הפוטנציאל הגרנד-קנוני הסטטיסטי כ-$\Omega_{\mathrm{stat}} \equiv -k_B T \ln \Xi$. כפל משוואה~\eqref{eq:S_final} ב-$T$ וסידור מחדש נותנים
+\begin{equation}
+  \Omega_{\mathrm{stat}} = -k_B T \ln \Xi = U - TS - \mu \langle N \rangle.
+  \label{eq:omega_stat}
+\end{equation}
+השוואה ישירה עם משוואה~\eqref{eq:omega_def} ($\Omega_{\mathrm{ther}} = F - \mu \langle N \rangle = U - TS - \mu \langle N \rangle$) מוכיחה את הזהות $\Omega_{\mathrm{stat}} = \Omega_{\mathrm{ther}} = -PV$. מכאן נובעות שתי משוואות העבודה המרכזיות של הצבר הגרנד-קנוני:
+
+\begin{defbox}[breakable=false]{משוואות היסוד של הצבר הגרנד-קנוני}
+\begin{align}
+  PV &= -\Omega = k_B T \ln \Xi, \label{eq:gc_PV} \\
+  \langle N \rangle &= -\left(\frac{\partial \Omega}{\partial \mu}\right)_{T,V} = k_B T \left(\frac{\partial \ln \Xi}{\partial \mu}\right)_{T,V}. \label{eq:gc_N}
+\end{align}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{אימות ישיר של הנוסחה למספר החלקיקים הממוצע}
+ניתן לאמת את משוואה~\eqref{eq:gc_N} גם בגזירה ישירה של פונקציית החלוקה~\eqref{eq:gc_Z} לפי $\mu$ (ב-$T, V$ קבועים):
+\[
+  k_B T \left(\frac{\partial \ln \Xi}{\partial \mu}\right)_{T,V}
+  = \frac{1}{\beta \Xi} \frac{\partial}{\partial \mu} \sum_{i,N} e^{-\beta E_{i,N} + \beta \mu N}
+  = \frac{1}{\beta \Xi} \sum_{i,N} (\beta N)\, e^{-\beta(E_{i,N} - \mu N)}
+  = \sum_{i,N} N\, P_{i,N} = \langle N \rangle.
+\]
+תוצאה זו מדגימה כיצד גזירת $\ln \Xi$ מייצרת אוטומטית את קבוע הנרמול $1/\Xi$ במכנה ואת תוחלת מספר החלקיקים במונה.
+\end{aibox}
+
+\begin{rulebox}[breakable=false]{שיטת העבודה: חילוץ משוואת מצב במונחי $N$ ולא $\mu$}
+חישוב ישיר מפונקציית החלוקה $\Xi(T,V,\mu)$ נותן את $PV(T,V,\mu)$ כתלות בפוטנציאל הכימי $\mu$, בעוד שבניסוי בקופסה סגורה נתון מספר החלקיקים $N$. כדי לחסל את $\mu$, משתמשים בזוג המשוואות~\eqref{eq:gc_PV} ו-\eqref{eq:gc_N} בשני שלבים:
+\begin{enumerate}
+  \item מחשבים את $\langle N \rangle(T,V,\mu)$ מתוך~\eqref{eq:gc_N} ומזהים $\langle N \rangle = N$.
+  \item הופכים את הקשר (באופן מדויק, גרפי או פרטורבטיבי) לקבלת $\mu(T,V,N)$ ומציבים אותו במשוואה~\eqref{eq:gc_PV} לקבלת משוואת המצב $PV = PV(T,V,N)$.
+\end{enumerate}
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 3: IDEAL QUANTUM GASES & POLYLOGARITHMS
+% ==============================================================================
+\clearpage
+\section{גזים קוונטיים אידיאליים ופונקציות פולילוגריתם}
+
+\subsection[פונקציית החלוקה הגרנד-קנונית לבוזונים ולפרמיונים]{פונקציית החלוקה הגרנד-קנונית לבוזונים ולפרמיונים\tst{00:04:31}}
+
+נתבונן כעת בגז קוונטי \textbf{אידיאלי} (בלתי-אינטראקטיבי) המצוי בקופסה בנפח $V$. לרמות האנרגיה החד-חלקיקיות $E_k$ (המאופיינות במערכת מספרים קוונטיים $k$) מתאימים מספרי אכלוס $n_k$ --- מספר החלקיקים המאכלסים את המצב $k$. בהיעדר אינטראקציות, האנרגיה הכוללת של קונפיגורציית אכלוס $\{n_k\}$ היא סכום האנרגיות החד-חלקיקיות $E = \sum_k n_k E_k$, ומספר החלקיקים הכולל הוא $N = \sum_k n_k$.
+
+נגדיר את \textbf{הפוגסיטיות} (\textenglish{fugacity}) חסרת הממד:
+\begin{equation}
+  \lambda \equiv e^{\beta \mu} > 0.
+  \label{eq:fugacity_def}
+\end{equation}
+פונקציית החלוקה הגרנד-קנונית~\eqref{eq:gc_Z} מקבלת אפוא את הצורה
+\begin{equation}
+  \Xi = \sum_{N=0}^{\infty} \lambda^N \sum_{\{n_k\}}^* \exp\left(-\beta \sum_k n_k E_k\right),
+  \label{eq:gc_ideal_constrained}
+\end{equation}
+כאשר הכוכבית מסמנת סכימה מוגבלת על כל הקונפיגורציות המקיימות את האילוץ $\sum_k n_k = N$. למשל: עבור $N=0$ קיימת רק קונפיגורציה אחת $(0,0,\dots)$; עבור $N=1$ קיימות הקונפיגורציות $(1,0,0,\dots)$, $(0,1,0,\dots)$ וכו'; עבור $N=2$ קיימות הן קונפיגורציות עם שני חלקיקים באותה רמה $(2,0,0,\dots)$, $(0,2,0,\dots)$ והן קונפיגורציות עם חלקיק אחד בשתי רמות שונות $(1,1,0,\dots)$, $(1,0,1,\dots)$. ההבדל היסודי בין סטטיסטיקת פרמי--דיראק לסטטיסטיקת בוזה--איינשטיין מתבטא בערך המרבי המותר $n_{\max}$ לאכלוס כל רמה חד-חלקיקית:
+\begin{itemize}
+  \item \textbf{פרמיונים:} $n_{\max} = 1$, כלומר $n_k \in \{0, 1\}$ (למשל עבור $N=2$, מצבים כמו $(2,0,\dots)$ אסורים אך $(1,1,0,\dots)$ מותרים).
+  \item \textbf{בוזונים:} $n_{\max} = \infty$, כלומר $n_k \in \{0, 1, 2, \dots\}$ ללא הגבלה.
+\end{itemize}
+
+היתרון הגדול של הצבר הגרנד-קנוני הוא שניתן להסיר את האילוץ $\sum_k n_k = N$! מאחר ש-$\lambda^N = \lambda^{\sum_k n_k} = \prod_k \lambda^{n_k}$, סכימה על כל $N \ge 0$ ולאחריה סכימה על כל הקונפיגורציות המקיימות $\sum_k n_k = N$ שקולה לסכימה בלתי-תלויה של כל $n_k$ מ-$0$ ועד $n_{\max}$:
+\begin{equation}
+  \Xi = \sum_{n_1=0}^{n_{\max}} \sum_{n_2=0}^{n_{\max}} \cdots \prod_k \left(\lambda e^{-\beta E_k}\right)^{n_k}
+      = \prod_k \left[\sum_{n_k=0}^{n_{\max}} \left(\lambda e^{-\beta E_k}\right)^{n_k}\right].
+  \label{eq:gc_factorized}
+\end{equation}
+חילוף הסדר בין המכפלה לסכומים מתאפשר מפני שהגבול העליון $n_{\max}$ אחיד לכל הרמות והאיברים מתפרקים למכפלה של פונקציות תלויות-$k$ בלבד. עבור שני סוגי החלקיקים בטבע, הסכום הפנימי פשוט ומיידי:
+
+\begin{defbox}[breakable=false]{פונקציות החלוקה הגרנד-קנוניות לבוזונים ולפרמיונים}
+\begin{align}
+  \Xi_{\mathrm{BE}} &= \prod_k \sum_{n_k=0}^{\infty} \left(\lambda e^{-\beta E_k}\right)^{n_k}
+                       = \prod_k \frac{1}{1 - \lambda e^{-\beta E_k}}
+                       \qquad \bigl(n_{\max} = \infty,\; \lambda e^{-\beta E_k} < 1\bigr),
+  \label{eq:Xi_BE} \\
+  \Xi_{\mathrm{FD}} &= \prod_k \sum_{n_k=0}^{1} \left(\lambda e^{-\beta E_k}\right)^{n_k}
+                       = \prod_k \left(1 + \lambda e^{-\beta E_k}\right)
+                       \qquad \bigl(n_{\max} = 1\bigr).
+  \label{eq:Xi_FD}
+\end{align}
+\end{defbox}
+
+נתמקד כעת בגז הבוזונים~\eqref{eq:Xi_BE}. מאחר שהלוגריתם הופך מכפלה לסכום, משוואת המצב~\eqref{eq:gc_PV} נותנת מיד
+\begin{equation}
+  PV = k_B T \ln \Xi_{\mathrm{BE}} = -k_B T \sum_k \ln\left(1 - \lambda e^{-\beta E_k}\right).
+  \label{eq:PV_sum_BE}
+\end{equation}
+גזירה לפי $\mu$ (באמצעות $\partial_\mu \lambda = \beta \lambda$) לפי~\eqref{eq:gc_N} מניבה את מספר החלקיקים הממוצע:
+\begin{equation}
+  \langle N \rangle = k_B T \frac{\partial \ln \Xi_{\mathrm{BE}}}{\partial \mu}
+                    = \sum_s \frac{\lambda e^{-\beta E_s}}{1 - \lambda e^{-\beta E_s}}
+                    = \sum_s \frac{1}{\lambda^{-1} e^{\beta E_s} - 1}
+                    = \sum_s \langle n_s \rangle,
+  \label{eq:N_sum_BE}
+\end{equation}
+כאשר כל איבר בסכום הוא אכלוס בוזה--איינשטיין הממוצע של המצב החד-חלקיקי $s$:
+\begin{equation}
+  \langle n_s \rangle = \frac{1}{\lambda^{-1} e^{\beta E_s} - 1} = \frac{1}{e^{\beta(E_s - \mu)} - 1}.
+  \label{eq:BE_occ}
+\end{equation}
+שימו לב כי כאשר $\mu = 0$ ($\lambda = 1$) מתקבלת התפלגות פלאנק לפוטונים.
+
+נבחן כעת את \textbf{מצב היסוד}, שאותו נסיט ללא הגבלת הכלליות ל-$E_0 \equiv 0$ (הזזת אפס האנרגיה). הצבת $E_0 = 0$ במשוואה~\eqref{eq:BE_occ} נותנת את מספר הבוזונים הממוצע במצב היסוד:
+\begin{equation}
+  N_0 \equiv \langle n_0 \rangle = \frac{1}{\lambda^{-1} - 1} = \frac{\lambda}{1 - \lambda}.
+  \label{eq:N0_def}
+\end{equation}
+מכיוון ש-$N_0 \ge 0$ (מספר חלקיקים אינו יכול להיות שלילי) ומכיוון ש-$\lambda = e^{\beta\mu} > 0$, מתקבל חסם הכרחי על הפוגסיטיות ועל הפוטנציאל הכימי של גז בוזונים:
+\begin{equation}
+  0 < \lambda < 1 \quad \Longleftrightarrow \quad \mu < 0.
+  \label{eq:lambda_bounds}
+\end{equation}
+תנאי זה מבטיח גם את התכנסות הטור הגיאומטרי ב-\eqref{eq:Xi_BE} עבור כל הרמות $E_k \ge 0$. איור~\ref{fig:lambda_regimes} ממחיש את משמעות שני קצוות התחום:
+\begin{itemize}
+  \item \textbf{הגבול הקלאסי ($\lambda \to 0^+$, כלומר $\mu \to -\infty$):} האכלוסים הממוצעים קטנים מאוד ($\langle n_s \rangle \approx \lambda e^{-\beta E_s} \ll 1$), האפקטים הקוונטיים נעלמים ומתקבל גז אידיאלי קלאסי.
+  \item \textbf{הגבול הקוונטי ($\lambda \to 1^-$, כלומר $\mu \to 0^-$):} אכלוס מצב היסוד $N_0 = \lambda/(1-\lambda)$ יכול לגדול ללא חסם ולהגיע לסדר מקרוסקופי ($N_0 \sim N$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Left: Energy levels with ground-state crowding
+  \begin{scope}[xshift=0cm]
+    \draw[thick, slate] (0,0) -- (0,2.5);
+    \draw[thick, slate] (2.6,0) -- (2.6,2.5);
+    \draw[thick, navy] (0,0) -- (2.6,0);
+    \foreach \y in {0.55, 1.05, 1.50, 1.92, 2.30} {
+      \draw[slate!80] (0.15,\y) -- (2.45,\y);
+    }
+    % Bosons crowded in ground state
+    \foreach \x in {0.4, 0.72, 1.04, 1.36, 1.68, 2.00, 2.25} {
+      \fill[burgundy] (\x,0.12) circle (2.3pt);
+    }
+    % Few excited bosons
+    \fill[navy] (0.85,0.66) circle (2.1pt);
+    \fill[navy] (1.80,0.66) circle (2.1pt);
+    \fill[navy] (1.30,1.16) circle (2.1pt);
+    \node[anchor=east, text=burgundy, font=\footnotesize] at (-0.1,0.10) {$E_0 = 0$};
+    \node[anchor=west, text=burgundy, font=\footnotesize] at (2.7,0.10) {$N_0 = \frac{\lambda}{1-\lambda}$};
+    \node[anchor=west, text=navy, font=\footnotesize, align=right] at (2.7,1.45) {\texthebrew{רמות מעוררות}\\\texthebrew{($E > 0$)}};
+    \node[text=slate, font=\footnotesize] at (1.3,2.85) {\texthebrew{(a) אכלוס בוזונים ברמות האנרגיה}};
+  \end{scope}
+
+  % Right: Fugacity axis 0 < lambda < 1
+  \begin{scope}[xshift=6.5cm, yshift=1.15cm]
+    \draw[very thick, navy] (0,0) -- (6.0,0);
+    \fill[ochre] (0,0) circle (3pt);
+    \fill[burgundy] (6.0,0) circle (3pt);
+    \node[anchor=south, text=black] at (0,0.15) {$\lambda = 0$};
+    \node[anchor=south, text=black] at (6.0,0.15) {$\lambda = 1$};
+    \node[anchor=south, text=navy] at (3.0,0.18) {$\lambda = e^{\beta\mu} \in (0, 1)$};
+
+    % Classical arrow
+    \draw[thick, ochre, ->] (0.15,-0.25) -- (0.15,-0.95);
+    \node[anchor=north, text=ochre, align=center, font=\footnotesize] at (0.6,-1.0) {\texthebrew{גבול קלאסי}\\\texthebrew{($\mu \to -\infty$, $N_0 \to 0$)}};
+
+    % Quantum arrow
+    \draw[thick, burgundy, ->] (5.85,-0.25) -- (5.85,-0.95);
+    \node[anchor=north, text=burgundy, align=center, font=\footnotesize] at (5.3,-1.0) {\texthebrew{משטר קוונטי / עיבוי}\\\texthebrew{($\mu \to 0^-$, $N_0 \sim N$)}};
+
+    \node[text=slate, font=\footnotesize] at (3.0,1.70) {\texthebrew{(b) תחום הפוגסיטיות של גז בוזונים}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{(a) הפרדת אכלוס מצב היסוד $N_0$ ($E_0=0$) משאר הרמות המעוררות בקופסה תלת-ממדית. (b) שני גבולות הקיצון של הפוגסיטיות $\lambda = e^{\beta\mu} \in (0,1)$: המשטר הקלאסי ב-$\lambda \to 0$ ומשטר העיבוי הקוונטי ב-$\lambda \to 1$.}
+\label{fig:lambda_regimes}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection[מעבר לרצף, הפרדת מצב היסוד ופונקציות פולילוגריתם]{מעבר לרצף, הפרדת מצב היסוד ופונקציות פולילוגריתם\tst{00:31:52}}
+
+נמקד עתה את הדיון בגז של $N$ בוזונים חסרי ספין בעלי מסה $m$ בקופסה תלת-ממדית ($d = 3$) בנפח $V$. בגבול התרמודינמי, רמות האנרגיה צפופות וניתן להחליף את הסכום~\eqref{eq:N_sum_BE} באינטגרל עם צפיפות המצבים החד-חלקיקית $g(E)$. ואולם, \textbf{חיוני להפריד תחילה במפורש את תרומת מצב היסוד $N_0$} לפני המעבר לאינטגרל:
+\begin{equation}
+  N = \underbrace{\frac{\lambda}{1 - \lambda}}_{N_0 = \langle n_0 \rangle} + \int_{0}^{\infty} \frac{g(E)}{\lambda^{-1} e^{\beta E} - 1}\,dE,
+  \label{eq:N_split}
+\end{equation}
+כאשר צפיפות המצבים לחלקיק חופשי חסר ספין בקופסה תלת-ממדית היא
+\begin{equation}
+  g(E) = \frac{V}{4\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \sqrt{E}.
+  \label{eq:dos_3d}
+\end{equation}
+ההפרדה ב-\eqref{eq:N_split} אינה סופרת את מצב היסוד פעמיים, משום שב-$E = 0$ מתאפסת צפיפות המצבים, $g(0) = 0$ (לחלופין, ניתן להציב גבול תחתון $\varepsilon > 0$ ולהשאיף $\varepsilon \to 0^+$). מסיבה זו בדיוק, מעבר נאיבי לאינטגרל ללא הפרדת $N_0$ היה מוחק לחלוטין את תרומת מצב היסוד (בגלל משקל אפסי $g(0)=0$), אף שבטמפרטורות נמוכות $N_0$ עשוי להכיל שבר מקרוסקופי מכלל חלקיקי המערכת!
+
+כדי להעריך את האינטגרל על הרמות המעוררות $N - N_0$, נפתח את גורם האכלוס לטור גיאומטרי מתכנס (שכן $\lambda e^{-\beta E} < 1$ לכל $E > 0$):
+\begin{equation}
+  \frac{1}{\lambda^{-1} e^{\beta E} - 1} = \frac{\lambda e^{-\beta E}}{1 - \lambda e^{-\beta E}}
+  = \lambda e^{-\beta E} \sum_{l=0}^{\infty} \left(\lambda e^{-\beta E}\right)^l
+  = \sum_{l=1}^{\infty} \lambda^l e^{-\beta E l}.
+  \label{eq:geom_expand}
+\end{equation}
+בהצבה לתוך האינטגרל והחלפת סדר הסכימה והאינטגרציה מתקבל
+\begin{equation}
+  N - N_0 = \sum_{l=1}^{\infty} \lambda^l \int_{0}^{\infty} g(E)\, e^{-\beta E l}\,dE
+          = \frac{V}{4\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \sum_{l=1}^{\infty} \lambda^l \int_{0}^{\infty} \sqrt{E}\, e^{-\beta E l}\,dE.
+  \label{eq:N_minus_N0_int}
+\end{equation}
+האינטגרל על האנרגיה הוא אינטגרל גאוסיאני (פונקציית גמא $\Gamma(3/2) = \sqrt{\pi}/2$) המתקבל בהצבה $E = u^2 / (\beta l)$:
+\begin{equation}
+  \int_{0}^{\infty} \sqrt{E}\, e^{-\beta E l}\,dE = \frac{\sqrt{\pi}}{2\,(l\beta)^{3/2}}.
+  \label{eq:sqrtE_integral}
+\end{equation}
+נשים לב למכפלת המקדמים הקדמיים:
+\begin{equation}
+  \frac{V}{4\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \cdot \frac{\sqrt{\pi}}{2\beta^{3/2}}
+  = V \left(\frac{m k_B T}{2\pi \hbar^2}\right)^{3/2}
+  = \frac{V}{\Lambda_T^3},
+  \label{eq:prefactor_Lambda}
+\end{equation}
+כאשר $\Lambda_T = \sqrt{2\pi\hbar^2 / (m k_B T)}$ הוא אורך גל דה-ברולי התרמי~\eqref{eq:thermal_wavelength}. נגדיר כעת את \textbf{פונקציית הפולילוגריתם} (\textenglish{polylogarithm}), המכונה גם פונקציית בוזה--איינשטיין $g_\alpha$:
+\begin{equation}
+  \mathrm{Li}_\alpha(z) \equiv \sum_{l=1}^{\infty} \frac{z^l}{l^\alpha} \qquad \bigl(|z| < 1,\; \hebmath{וכן}\; z = 1 \; \hebmath{עבור}\; \alpha > 1\bigr).
+  \label{eq:polylog_def}
+\end{equation}
+בעזרת הגדרה זו ובאמצעות פיתוח מקביל עבור הלחץ (המפורט בתיבת ההשלמה להלן), מתקבלת המערכת המדויקת של משוואות גז הבוזונים התלת-ממדי:
+
+\begin{defbox}[breakable=false]{משוואות גז הבוזונים האידיאלי בתלת-ממד במונחי פולילוגריתם}
+\begin{align}
+  N - N_0 &= \frac{V}{\Lambda_T^3} \sum_{l=1}^{\infty} \frac{\lambda^l}{l^{3/2}} = \frac{V}{\Lambda_T^3}\,\mathrm{Li}_{3/2}(\lambda),
+  \label{eq:N_polylog} \\
+  PV &= \frac{V k_B T}{\Lambda_T^3} \sum_{l=1}^{\infty} \frac{\lambda^l}{l^{5/2}} = \frac{V k_B T}{\Lambda_T^3}\,\mathrm{Li}_{5/2}(\lambda).
+  \label{eq:PV_polylog}
+\end{align}
+בגבול $\lambda \to 1^-$, שני הטורים מתכנסים לערכי פונקציית זטא של רימן:
+\[
+  \mathrm{Li}_{3/2}(1) = \zeta(3/2) = \sum_{l=1}^{\infty} \frac{1}{l^{3/2}} \approx 2.612, \qquad
+  \mathrm{Li}_{5/2}(1) = \zeta(5/2) = \sum_{l=1}^{\infty} \frac{1}{l^{5/2}} \approx 1.341.
+\]
+\end{defbox}
+
+החזקה $3/2$ במכנה של~\eqref{eq:N_polylog} נובעת ישירות מן החזקה $\sqrt{E}$ בצפיפות המצבים התלת-ממדית~\eqref{eq:dos_3d}. התכנסות הסכום $\zeta(3/2) < \infty$ היא התנאי המתמטי המאפשר את עיבוי בוזה--איינשטיין ב-$d = 3$ (ומעלה): בממד $d = 2$ צפיפות המצבים קבועה, האינטגרל מניב את הטור $\mathrm{Li}_1(\lambda) = -\ln(1-\lambda)$ המתבדר ב-$\lambda \to 1^-$, ולכן אין עיבוי בוזה--איינשטיין חופשי ב-$d = 2$ בטמפרטורה סופית.
+
+\begin{aibox}[breakable=false]{השלמת פיתוח: גזירת משוואת המצב $PV$ ותרומת מצב היסוד ללחץ}
+ממשוואה~\eqref{eq:PV_sum_BE}, נפריד את מצב היסוד ($E_0 = 0$) ונעבור לאינטגרל על הרמות המעוררות:
+\[
+  PV = -k_B T \ln(1 - \lambda) - k_B T \int_{0}^{\infty} g(E)\,\ln\!\left(1 - \lambda e^{-\beta E}\right) dE.
+\]
+בעזרת טור טיילור $-\ln(1 - x) = \sum_{l=1}^{\infty} x^l / l$ (עבור $0 < x < 1$), האינטגרל הופך ל-
+\begin{align*}
+  -k_B T \int_{0}^{\infty} g(E)\,\ln\!\left(1 - \lambda e^{-\beta E}\right) dE
+  &= k_B T \sum_{l=1}^{\infty} \frac{\lambda^l}{l} \int_{0}^{\infty} g(E)\, e^{-\beta E l}\,dE \\
+  &= \frac{V k_B T}{\Lambda_T^3} \sum_{l=1}^{\infty} \frac{\lambda^l}{l \cdot l^{3/2}}
+   = \frac{V k_B T}{\Lambda_T^3}\,\mathrm{Li}_{5/2}(\lambda).
+\end{align*}
+ומה באשר לתרומת מצב היסוד ללחץ, $P_0 = -\frac{k_B T}{V} \ln(1 - \lambda)$? אפילו בפאזה המעובה, שבה $1 - \lambda \sim a / V$ (ראו פרק~\ref{sec:bec}), איבר זה מתנהג כ-$P_0 \sim \frac{k_B T}{V}\ln(V/a) \xrightarrow{V\to\infty} 0$. חלקיקים במצב היסוד ($E_0 = 0$, תנע אפס) אינם תורמים אפוא ללחץ בגבול התרמודינמי, ומשוואה~\eqref{eq:PV_polylog} מדויקת בשתי הפאזות.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 4: HIGH-TEMPERATURE LIMIT & QUANTUM CORRECTIONS
+% ==============================================================================
+\clearpage
+\section{הגבול הקלאסי ותיקונים קוונטיים למשוואת המצב}
+
+\subsection[הרחבה פרטורבטיבית בטמפרטורה גבוהה וביטול הפוגסיטיות]{הרחבה פרטורבטיבית בטמפרטורה גבוהה וביטול הפוגסיטיות\tst{00:52:45}}
+
+לפני הטיפול בטמפרטורות נמוכות, נבדוק את משוואות~\eqref{eq:N_polylog}--\eqref{eq:PV_polylog} בגבול הטמפרטורה הגבוהה (או הצפיפות הנמוכה), שבו $\lambda = e^{\beta\mu} \ll 1$. בגבול זה אכלוס מצב היסוד $N_0 = \lambda/(1-\lambda) \approx \lambda$ הוא מסדר $O(1)$ ואינו מקרוסקופי, כך שיחסו למספר החלקיקים הכולל מתאפס בגבול התרמודינמי ($N_0/N \to 0$), וניתן להזניח את $N_0$ במשוואה~\eqref{eq:N_polylog}.
+
+נפתח את שתי פונקציות הפולילוגריתם עד לסדר השני ב-$\lambda \ll 1$:
+\begin{align}
+  N &= \frac{V}{\Lambda_T^3}\,\mathrm{Li}_{3/2}(\lambda) = \frac{V}{\Lambda_T^3}\left(\lambda + \frac{\lambda^2}{2^{3/2}} + \cdots\right), \label{eq:N_highT} \\
+  PV &= \frac{V k_B T}{\Lambda_T^3}\,\mathrm{Li}_{5/2}(\lambda) = \frac{V k_B T}{\Lambda_T^3}\left(\lambda + \frac{\lambda^2}{2^{5/2}} + \cdots\right). \label{eq:PV_highT}
+\end{align}
+\textbf{בדיקת שפיות בסדר המוביל:} בהזנחת איברי $\lambda^2$, מתקבל מ-\eqref{eq:N_highT} הקשר $N \approx (V/\Lambda_T^3)\lambda$, והצבתו ב-\eqref{eq:PV_highT} משחזרת מיד את משוואת המצב הקלאסית $PV = N k_B T$.
+
+כדי למצוא את התיקון הקוונטי הראשון למשוואת המצב, נגדיר את פרמטר הפיתוח החסר-ממד (פרמטר הניוון הקוונטי):
+\begin{equation}
+  \eta \equiv \rho \Lambda_T^3 = \frac{N \Lambda_T^3}{V} \ll 1.
+  \label{eq:eta_def}
+\end{equation}
+פרמטר זה ידוע מתוך הצפיפות $\rho = N/V$, המסה $m$ והטמפרטורה $T$, ומייצג את היחס בין נפח חבילת הגל התרמית $\Lambda_T^3$ לנפח הממוצע לחלקיק $1/\rho$. ממשוואה~\eqref{eq:N_highT} נקבל את הקשר
+\begin{equation}
+  \eta = \lambda + \frac{\lambda^2}{2^{3/2}} + O(\lambda^3).
+  \label{eq:eta_in_lam}
+\end{equation}
+נרצה להפוך את~\eqref{eq:eta_in_lam} ולבטא את $\lambda$ כטור חזקות ב-$\eta$. בסדר המוביל $\lambda = \eta$, ולכן נציב אנסאץ פרטורבטיבי עד סדר $\eta^2$:
+\begin{equation}
+  \lambda = \eta + A\eta^2 + O(\eta^3).
+  \label{eq:lam_ansatz}
+\end{equation}
+הצבת~\eqref{eq:lam_ansatz} בתוך~\eqref{eq:eta_in_lam} ושמירת איברים עד סדר $\eta^2$ בלבד נותנות
+\begin{equation}
+  \eta = \bigl(\eta + A\eta^2\bigr) + \frac{\bigl(\eta + A\eta^2\bigr)^2}{2^{3/2}} + O(\eta^3)
+       = \eta + \left(A + \frac{1}{2^{3/2}}\right)\eta^2 + O(\eta^3).
+  \label{eq:solve_A}
+\end{equation}
+מהשוואת מקדמי $\eta^2$ בשני האגפים נובע $A = -1/2^{3/2}$, כלומר
+\begin{equation}
+  \lambda = \eta - \frac{\eta^2}{2^{3/2}} + O(\eta^3).
+  \label{eq:lam_inverted}
+\end{equation}
+
+% ------------------------------------------------------------------------------
+\subsection[משוואת המצב המתוקנת והשוואה בין בוזונים לפרמיונים]{משוואת המצב המתוקנת והשוואה בין בוזונים לפרמיונים\tst{01:04:04}}
+
+נציב כעת את הפתרון~\eqref{eq:lam_inverted} במשוואה~\eqref{eq:PV_highT}, תוך שמירה על איברים עד סדר $\eta^2$ (באיבר $\lambda^2$ מספיק הסדר המוביל $\lambda^2 = \eta^2 + O(\eta^3)$):
+\begin{align}
+  PV &= \frac{V k_B T}{\Lambda_T^3} \left[\left(\eta - \frac{\eta^2}{2^{3/2}}\right) + \frac{\eta^2}{2^{5/2}} + O(\eta^3)\right] \nonumber \\
+     &= \frac{V k_B T}{\Lambda_T^3}\,\eta \left[1 - \left(\frac{1}{2^{3/2}} - \frac{1}{2^{5/2}}\right)\eta + O(\eta^2)\right].
+  \label{eq:PV_subst}
+\end{align}
+מאחר ש-$\frac{1}{2^{3/2}} - \frac{1}{2^{5/2}} = \frac{2 - 1}{2^{5/2}} = \frac{1}{2^{5/2}}$ ומאחר ש-$\frac{V}{\Lambda_T^3}\,\eta = \frac{V}{\Lambda_T^3}(\rho\Lambda_T^3) = \rho V = N$ (כך ש-$\Lambda_T^3$ מצטמצם לחלוטין באיבר המוביל, כנדרש מגבול קלאסי שאינו תלוי ב-$\hbar$), מתקבל התיקון הוויריאלי הקוונטי הראשון לגז בוזונים אידיאלי. חישוב מקביל לפרמיונים (ראו תיבת ההשלמה להלן) מניב את אותו גודל בדיוק אך בסימן הפוך:
+
+\begin{defbox}[breakable=false]{משוואת המצב המתוקנת בגבול הטמפרטורה הגבוהה \textenglish{($\rho\Lambda_T^3 \ll 1$)}}
+\begin{equation}
+  PV = N k_B T \left[1 \mp \frac{\rho \Lambda_T^3}{2^{5/2}} + O\bigl((\rho\Lambda_T^3)^2\bigr)\right],
+  \label{eq:virial_eos}
+\end{equation}
+כאשר הסימן \textbf{המינוס ($-$)} מתאים ל\textbf{בוזונים} והסימן \textbf{הפלוס ($+$)} מתאים ל\textbf{פרמיונים} (חסרי ספין).
+\end{defbox}
+
+לסימן התיקון יש משמעות פיזיקלית ברורה:
+\begin{itemize}
+  \item \textbf{בגז בוזונים ($-$):} הלחץ \emph{נמוך} מלחץ גז אידיאלי קלאסי באותה צפיפות וטמפרטורה. הבוזונים נוטים להתקבץ יחד ברמות האנרגיה הנמוכות (מעין "משיכה סטטיסטית" אפקטיבית); חלקיקים באנרגיות נמוכות מעבירים פחות תנע לדפנות הקופסה, ולכן הלחץ פוחת.
+  \item \textbf{בגז פרמיונים ($+$):} הלחץ \emph{גבוה} מהלחץ הקלאסי. עקרון האיסור של פאולי מונע מפרמיונים לאכלס את אותו מצב (מעין "דחייה סטטיסטית" אפקטיבית, המובילה ב-$T=0$ ללחץ ניוון פרמי גדול), ולכן האנרגיה הממוצעת והלחץ עולים.
+\end{itemize}
+
+איור~\ref{fig:virial_eos} מציג את היחס $PV/(N k_B T)$ כתלות בפרמטר הניוון $\rho\Lambda_T^3$ עבור גז קלאסי, בוזונים ופרמיונים --- הן מן הפתרון המדויק באמצעות פולילוגריתמים והן מן הקירוב הפרטורבטיבי~\eqref{eq:virial_eos}, שתקפותו מוגבלת לתחום קטן (בקירוב $\rho\Lambda_T^3 \lesssim 0.3$). אף שטמפרטורות גבוהות קלות בהרבה להשגה ניסיונית מאשר טמפרטורות הננו-קלווין הדרושות לעיבוי בוזה--איינשטיין, מדידה ניסיונית ישירה של התיקון הקוונטי במשוואה~\eqref{eq:virial_eos} אינה פשוטה: בגז אמיתי מתווספים תיקונים וויריאליים הנובעים מ\textbf{אינטראקציות} בין-חלקיקיות, וקשה להפריד במדידה את תרומת הסטטיסטיקה הקוונטית מתרומת האינטראקציות.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_virial_eos.pdf}
+\end{english}
+\caption{יחס משוואת המצב $PV/(N k_B T)$ כתלות בפרמטר הניוון $\rho\Lambda_T^3$. הקו האפור האופקי מתאר גז אידיאלי קלאסי ($1$); העקומות המלאות מציגות את החישוב המדויק עבור פרמיונים (אדום) ובוזונים (כחול, כולל הענף המעובה מעבר לסף $\zeta(3/2) \approx 2.612$), והקווים המקווקווים מציגים את קירוב הסדר הראשון~\eqref{eq:virial_eos}, המשתלב היטב בתחום הקלאסי הקרוב ($\rho\Lambda_T^3 \ll 1$) וסוטה משמעותית בצפיפויות גבוהות.}
+\label{fig:virial_eos}
+\end{figure}
+
+\begin{aibox}[breakable=false]{השלמת פיתוח: התיקון הוויריאלי הראשון בגז פרמיונים}
+עבור פרמיונים חסרי ספין, מפונקציית החלוקה~\eqref{eq:Xi_FD} מתקבל $PV = k_B T \sum_k \ln(1 + \lambda e^{-\beta E_k})$ ו-$\langle n_s \rangle = (\lambda^{-1} e^{\beta E_s} + 1)^{-1}$. הפיתוחים לטור עבור $\lambda < 1$ הופכים לטורים מתחלפים:
+\[
+  \ln(1 + x) = \sum_{l=1}^{\infty} \frac{(-1)^{l-1} x^l}{l}, \qquad
+  \frac{x}{1 + x} = \sum_{l=1}^{\infty} (-1)^{l-1} x^l.
+\]
+לאחר האינטגרציה התלת-ממדית עם $g(E)$, הסימן של האיבר השני ($l = 2$) מתהפך בהשוואה לבוזונים:
+\[
+  \eta = \rho\Lambda_T^3 = \lambda - \frac{\lambda^2}{2^{3/2}} + \cdots, \qquad
+  PV = \frac{V k_B T}{\Lambda_T^3}\left(\lambda - \frac{\lambda^2}{2^{5/2}} + \cdots\right).
+\]
+היפוך הטור נותן $\lambda = \eta + \eta^2 / 2^{3/2} + O(\eta^3)$, ובהצבה ב-$PV$ מתקבל
+\[
+  PV = N k_B T \left[1 + \left(\frac{1}{2^{3/2}} - \frac{1}{2^{5/2}}\right)\eta + O(\eta^2)\right]
+     = N k_B T \left[1 + \frac{\rho\Lambda_T^3}{2^{5/2}} + O\bigl((\rho\Lambda_T^3)^2\bigr)\right].
+\]
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 5: BOSE-EINSTEIN CONDENSATION
+% ==============================================================================
+\clearpage
+\section{עיבוי בוזה--איינשטיין ומעבר הפאזה הקוונטי}
+\label{sec:bec}
+
+\subsection[ניתוח גרפי, תנאי הסף והטמפרטורה הקריטית]{ניתוח גרפי, תנאי הסף והטמפרטורה הקריטית $T_c$\tst{01:13:15}}
+
+נפנה כעת אל משטר הטמפרטורות הנמוכות, שבו אי-אפשר עוד להזניח את תרומת מצב היסוד $N_0$. נחלק את משוואת מספר החלקיקים המדויקת~\eqref{eq:N_polylog} בנפח $V$ (כך ש-$\rho = N/V$):
+\begin{equation}
+  \rho = \frac{\mathrm{Li}_{3/2}(\lambda)}{\Lambda_T^3} + \frac{\lambda}{1 - \lambda}\,\frac{1}{V},
+  \label{eq:rho_exact}
+\end{equation}
+ונכפול ב-$\Lambda_T^3$ לקבלת המשוואה חסרת-הממד המרכזית של בעיית עיבוי בוזה--איינשטיין:
+\begin{equation}
+  \rho \Lambda_T^3 = \mathrm{Li}_{3/2}(\lambda) + \frac{\lambda}{1 - \lambda}\,\frac{\Lambda_T^3}{V}.
+  \label{eq:bec_master}
+\end{equation}
+
+נבחן תחילה מה קורה אם מנסים להזניח את האיבר השני בגבול התרמודינמי ($V \to \infty$). עבור כל ערך $\lambda$ קבוע הקטן ממש מ-$1$ (כלומר $\mu < 0$ סופי), הגורם $\lambda/(1-\lambda)$ סופי בעוד $\Lambda_T^3 / V \to 0$, ולכן תרומת מצב היסוד מתאפסת ואנו נותרים עם המשוואה הטרנסצנדנטית
+\begin{equation}
+  \rho \Lambda_T^3 = \mathrm{Li}_{3/2}(\lambda) \qquad \bigl(\hebmath{ללא עיבוי}\bigr).
+  \label{eq:normal_eq}
+\end{equation}
+הפונקציה $\mathrm{Li}_{3/2}(\lambda) = \sum_{l=1}^\infty \lambda^l / l^{3/2}$ מונוטונית עולה ברציפות בתחום $\lambda \in [0, 1]$, מתחילה מ-$\mathrm{Li}_{3/2}(0) = 0$ ומגיעה ל\textbf{ערך מרבי סופי} בקצה $\lambda = 1$:
+\begin{equation}
+  \max_{\lambda \in [0,1]} \mathrm{Li}_{3/2}(\lambda) = \mathrm{Li}_{3/2}(1) = \zeta(3/2) \approx 2.612.
+  \label{eq:li32_max}
+\end{equation}
+לכן, בפתרון גרפי של~\eqref{eq:normal_eq} (איור~\ref{fig:polylog_graphical}), מתגלים שני משטרים נבדלים לחלוטין:
+
+\begin{enumerate}
+  \item \textbf{הפאזה הרגילה ($\rho\Lambda_T^3 < \zeta(3/2) \approx 2.612$, כלומר $T > T_c$):} הישר האופקי בגובה $\rho\Lambda_T^3$ חותך את עקומת $\mathrm{Li}_{3/2}(\lambda)$ בנקודה יחידה $\lambda \in (0, 1)$ (איור~\ref{fig:polylog_graphical}, סעיף~\textenglish{(a)}). כיוון ש-$\lambda < 1$, ההנחה שהאיבר $N_0/V = \frac{\lambda}{1-\lambda}\frac{1}{V}$ זניח ב-$V \to \infty$ היא עקבית עם עצמה, ואין עיבוי. הקטנת הצפיפות $\rho$ או העלאת הטמפרטורה $T$ (המקטינה את $\Lambda_T \propto T^{-1/2}$) מורידות את $\rho\Lambda_T^3$, כך ש-$\lambda \to 0$ ($\mu \to -\infty$) --- חזרה לגבול הקלאסי.
+  \item \textbf{הפאזה המעובה ($\rho\Lambda_T^3 > \zeta(3/2) \approx 2.612$, כלומר $T < T_c$):} כאשר מורידים את הטמפרטורה (או מגדילים את הצפיפות), הגודל $\rho\Lambda_T^3$ עולה מעל החסם העליון $2.612$ (איור~\ref{fig:polylog_graphical}, סעיף~\textenglish{(b)}). במצב זה \emph{אין פתרון} למשוואה~\eqref{eq:normal_eq} עבור הרמות המעוררות לבדן: הרמות המעוררות אינן מסוגלות להכיל צפיפות הגדולה מ-$\zeta(3/2)/\Lambda_T^3$. לפיכך אי-אפשר עוד להזניח את איבר מצב היסוד במשוואה~\eqref{eq:bec_master}, והעודף $\rho\Lambda_T^3 - \zeta(3/2)$ חייב להתאכלס כולו במצב היסוד $N_0$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_polylog_graphical.pdf}
+\end{english}
+\caption{הפתרון הגרפי של משוואה~\eqref{eq:bec_master}. (a) בפאזה הרגילה ($\rho\Lambda_T^3 < \zeta(3/2)$) קיים פתרון יחיד $\lambda < 1$ ואין עיבוי; הורדת $\rho\Lambda_T^3$ מזיזה את הפתרון שמאלה אל הגבול הקלאסי ($\lambda_{\mathrm{cl}} \ll 1$, קו כתום). (b) בפאזה המעובה ($\rho\Lambda_T^3 > \zeta(3/2)$) אין חיתוך עם $\mathrm{Li}_{3/2}(\lambda)$, והעודף המסומן באזור הכתום נספג במצב היסוד כ-$\frac{N_0}{V}\Lambda_T^3$.}
+\label{fig:polylog_graphical}
+\end{figure}
+
+נקודת הסף המפרידה בין שתי הפאזות מגדירה את \textbf{הטמפרטורה הקריטית} $T_c$ (עבור צפיפות נתונה $\rho$):
+\begin{equation}
+  \rho \Lambda_{T_c}^3 = \zeta(3/2) \approx 2.612.
+  \label{eq:Tc_cond}
+\end{equation}
+הצבת $\Lambda_{T_c} = \sqrt{2\pi\hbar^2 / (m k_B T_c)}$ בתוך~\eqref{eq:Tc_cond} ובידוד $k_B T_c$ נותנים את הביטוי המפורש לטמפרטורה הקריטית:
+
+\begin{defbox}[breakable=false]{הטמפרטורה הקריטית לעיבוי בוזה--איינשטיין \textenglish{($d = 3$)}}
+\begin{equation}
+  k_B T_c = \rho^{2/3}\,\frac{2\pi\hbar^2}{m}\,\frac{1}{\bigl[\zeta(3/2)\bigr]^{2/3}}.
+  \label{eq:Tc_explicit}
+\end{equation}
+\end{defbox}
+
+מבחינת אנליזה ממדית, לצפיפות $\rho$ ממדי הופכי של נפח, לכן ל-$\rho^{2/3}$ ממדי הופכי של אורך בריבוע, והצירוף $\rho^{2/3}\hbar^2 / m$ הוא סקאלת אנרגיה טבעית (אנרגיית חבילת גל באורך $d \sim \rho^{-1/3}$). האנליזה הממדית חוזה שסקאלת טמפרטורה זו מסמנת את המעבר למשטר הקוונטי (כאשר $\Lambda_T \sim \rho^{-1/3}$), אולם העובדה שמתרחש דווקא מעבר פאזה חד והגורם המדויק $2\pi/[\zeta(3/2)]^{2/3} \approx 3.313$ נובעים אך ורק מן הפיתוח הסטטיסטי. הטמפרטורה $T_c$ אינה קבוע אוניברסלי אלא תלויה בצפיפות ובמסת האטום: בניסויים באטומים דלילים מקוררי-לייזר היא זעירה ביותר --- מסדר $\sim 10^{-6}\,\mathrm{K}$ למימן וכ-$500\,\mathrm{nK}$ לרובידיום.
+
+% ------------------------------------------------------------------------------
+\subsection[קנה-המידה המתבדר בגבול התרמודינמי ושבר העיבוי]{קנה-המידה המתבדר בגבול התרמודינמי ושבר העיבוי $N_0/N$\tst{01:22:20}}
+
+כדי לחשב באופן מדויק את אכלוס מצב היסוד $N_0$ ואת התנהגות $\lambda$ מתחת ל-$T_c$ (כלומר $\rho\Lambda_T^3 > \zeta(3/2)$), נשים לב כיצד יכול האיבר $\frac{\lambda}{1-\lambda}\frac{\Lambda_T^3}{V}$ במשוואה~\eqref{eq:bec_master} להישאר סופי ולא-אפסי בגבול $V \to \infty$: הפוגסיטיות $\lambda$ חייבת לשאוף ל-$1$ באופן שהמרחק $1 - \lambda$ דועך כ-$1/V$, כך שהיחס $\infty/\infty$ מתכנס לגבול סופי. נציב אפוא עבור $T < T_c$ את האנסאץ
+\begin{equation}
+  \lambda = 1 - \frac{a}{V},
+  \label{eq:lambda_ansatz_bec}
+\end{equation}
+כאשר $a > 0$ הוא פרמטר בעל ממדי \textbf{נפח} שאינו תלוי ב-$V$. נציב את~\eqref{eq:lambda_ansatz_bec} במשוואה~\eqref{eq:bec_master}:
+\begin{equation}
+  \rho\Lambda_T^3 = \mathrm{Li}_{3/2}\!\left(1 - \frac{a}{V}\right) + \frac{\Lambda_T^3}{V}\cdot\frac{1 - a/V}{1 - (1 - a/V)}.
+  \label{eq:bec_sub_V}
+\end{equation}
+בגבול התרמודינמי $V \to \infty$, מתקיים $\mathrm{Li}_{3/2}(1 - a/V) \to \mathrm{Li}_{3/2}(1) = \zeta(3/2)$, ובאיבר השני המונה שואף ל-$1$ בעוד המכנה הוא $a/V$, כך שהנפח $V$ מצטמצם:
+\begin{equation}
+  \rho\Lambda_T^3 = \zeta(3/2) + \frac{\Lambda_T^3}{V}\cdot\frac{V}{a} = \zeta(3/2) + \frac{\Lambda_T^3}{a}.
+  \label{eq:bec_limit_V}
+\end{equation}
+בידוד קנה-המידה הנפחי $a$ מניב
+\begin{equation}
+  a = \frac{\Lambda_T^3}{\rho\Lambda_T^3 - \zeta(3/2)} \qquad (T < T_c).
+  \label{eq:diverging_a}
+\end{equation}
+בדיקת היחידות מאשרת ש-$a$ אכן בעל ממדי נפח ($\Lambda_T^3$ חלקי גודל חסר-ממד). כאשר מתקרבים אל הטמפרטורה הקריטית מלמטה ($T \to T_c^-$, כלומר $\rho\Lambda_T^3 \to \zeta(3/2)^+$), המכנה מתאפס וקנה-המידה $a$ \textbf{מתבדר} ($a \to +\infty$) --- תופעה אופיינית של קני-מידה מתבדרים בסביבת נקודה קריטית של מעבר פאזה.
+
+בגבול התרמודינמי $V \to \infty$, מ-\eqref{eq:lambda_ansatz_bec} נובע כי בפאזה המעובה הפוגסיטיות ננעלת בדיוק על $\lambda = 1$ (ולכן $\mu = 0$ לכל $0 \le T \le T_c$), ואילו בפאזה הרגילה $\lambda < 1$ ($\mu < 0$). איור~\ref{fig:fugacity_mu} מציג את ההתנהגות הלא-אנליטית של $\lambda(\rho\Lambda_T^3)$ ושל $\mu(T)/(k_B T_c)$ סביב הנקודה הקריטית.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_fugacity_mu.pdf}
+\end{english}
+\caption{חתימות לא-אנליטיות של מעבר הפאזה בגז בוזונים אידיאלי תלת-ממדי. (a) הפוגסיטיות $\lambda$ כתלות ב-$\rho\Lambda_T^3$: עולה ברציפות מ-$0$ ל-$1$ עד לערך הקריטי $\zeta(3/2) \approx 2.612$, שם מופיעה שבירה בנגזרת והיא ננעלת על $\lambda = 1$ בפאזה המעובה (אזור כחול בהיר). (b) הפוטנציאל הכימי $\mu/(k_B T_c)$ כתלות ב-$T/T_c$: מתאפס זהותית עבור $T \le T_c$ ויורד לערכים שליליים עבור $T > T_c$.}
+\label{fig:fugacity_mu}
+\end{figure}
+
+כעת נחשב ישירות את מספר החלקיקים במצב היסוד $N_0$ עבור $T < T_c$. מ-\eqref{eq:N0_def}, \eqref{eq:lambda_ansatz_bec} ו-\eqref{eq:diverging_a} נקבל בגבול $V \to \infty$:
+\begin{equation}
+  N_0 = \frac{\lambda}{1 - \lambda} \simeq \frac{V}{a}
+      = \frac{\rho\Lambda_T^3 - \zeta(3/2)}{\Lambda_T^3}\,V
+      = \rho V - \frac{\zeta(3/2)}{\Lambda_T^3}\,V.
+  \label{eq:N0_step1}
+\end{equation}
+נזהה $\rho V = N$, ונציב מתנאי הטמפרטורה הקריטית~\eqref{eq:Tc_cond} את הזהות $\zeta(3/2) = \rho\Lambda_{T_c}^3$:
+\begin{equation}
+  N_0 = N - \frac{\rho\Lambda_{T_c}^3}{\Lambda_T^3}\,V = N\left(1 - \frac{\Lambda_{T_c}^3}{\Lambda_T^3}\right).
+  \label{eq:N0_step2}
+\end{equation}
+מאחר ש-$\Lambda_T = \sqrt{2\pi\hbar^2 / (m k_B T)} \propto T^{-1/2}$, מתקיים $\Lambda_T^3 \propto T^{-3/2}$, ולכן כל הקבועים הפיזיקליים ($\hbar$, $m$, $k_B$, $\rho$) מצטמצמים ביחס האורכים, $\Lambda_{T_c}^3 / \Lambda_T^3 = (T / T_c)^{3/2}$. כך מתקבל חוק שבר העיבוי האוניברסלי:
+
+\begin{defbox}[breakable=false]{שבר העיבוי בגז בוזונים אידיאלי תלת-ממדי}
+\begin{equation}
+  \frac{N_0}{N} = \begin{cases}
+    1 - \left(\dfrac{T}{T_c}\right)^{3/2}, & 0 \le T \le T_c, \\[8pt]
+    0, & T > T_c.
+  \end{cases}
+  \label{eq:condensate_frac}
+\end{equation}
+\end{defbox}
+
+ב-$T = 0$ מתקבל $N_0 / N = 1$ (עיבוי טריוויאלי שבו כל החלקיקים נמצאים במצב היסוד בהיעדר עירור תרמי), ואילו לכל $0 < T < T_c$ נשאר שבר מקרוסקופי סופי של החלקיקים במצב היסוד, הדועך בחזקת $3/2$ ומתאפס עם שבירה לא-אנליטית ב-$T = T_c$. איור~\ref{fig:condensate_scale} מציג את שבר העיבוי $N_0/N$ ואת התבדרות קנה-המידה הנפחי $a/\Lambda_T^3$ בהתקרבות אל $T_c$ מלמטה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_condensate_scale.pdf}
+\end{english}
+\caption{(a) שבר העיבוי המקרוסקופי $N_0/N$ כתלות ב-$T/T_c$ לפי~\eqref{eq:condensate_frac}: עקומה רציפה בעלת שבירה לא-אנליטית ב-$T = T_c$. (b) התבדרות קנה-המידה הנפחי המנורמל $a/\Lambda_T^3 = [\rho\Lambda_T^3 - \zeta(3/2)]^{-1}$ (כתום) עם אסימפטוטה אנכית (אדום) בהתקרבות לנקודה הקריטית ב-$T \to T_c^-$.}
+\label{fig:condensate_scale}
+\end{figure}
+
+ראוי לסייג כי התאוריה שפותחה כאן מתארת גז בוזונים \emph{אידיאלי} (ללא אינטראקציות), שבה המעבר מונע על-ידי הסטטיסטיקה הקוונטית בלבד. בקרבה הדוקה לנקודה הקריטית $T_c$, אינטראקציות בין-חלקיקיות משנות את האקספוננטים הקריטיים ויוצרות תופעות עשירות יותר (כגון נוזליות-על בהליום ומוליכות-על) --- תחום העומד בלב הפיזיקה הסטטיסטית המודרנית של מעברי פאזה. טבלה~\ref{tab:bec_phases} מסכמת את תכונות שתי הפאזות משני צדי הטמפרטורה הקריטית.
+
+\begin{table}[H]
+\centering
+\caption{סיכום השוואתי בין הפאזה המעובה לפאזה הרגילה בגז בוזונים אידיאלי תלת-ממדי.}
+\label{tab:bec_phases}
+\begin{tabular}{R{5.5cm} R{5.5cm} R{3.8cm}}
+\toprule
+\textbf{פאזה רגילה \textenglish{($T > T_c$)}} & \textbf{פאזה מעובה \textenglish{($T < T_c$)}} & \textbf{תכונה} \\
+\midrule
+$\rho \Lambda_T^3 < \zeta(3/2) \approx 2.612$ & $\rho \Lambda_T^3 > \zeta(3/2) \approx 2.612$ & פרמטר ניוון קוונטי \\
+$\lambda \in (0, 1)$, פתרון יחיד של $\mathrm{Li}_{3/2}(\lambda) = \rho\Lambda_T^3$ & $\lambda = 1 - a/V \xrightarrow{V\to\infty} 1$ & פוגסיטיות $\lambda = e^{\beta\mu}$ \\
+$\mu < 0$ ($\mu \to -\infty$ ב-$T \to \infty$) & $\mu = 0$ בגבול $V \to \infty$ & פוטנציאל כימי $\mu$ \\
+$N_0 / N \to 0$ (מיקרוסקופי בלבד) & $N_0 / N = 1 - (T/T_c)^{3/2} > 0$ & שבר מצב היסוד \\
+$P = \frac{k_B T}{\Lambda_T^3}\,\mathrm{Li}_{5/2}(\lambda)$ --- תלוי ב-$\rho$ & $P = \frac{k_B T}{\Lambda_T^3}\,\zeta(5/2)$ --- בלתי-תלוי ב-$\rho$ & לחץ המערכת $P$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rulebox}[breakable=false]{תובנות מפתח מעיבוי בוזה--איינשטיין}
+\begin{itemize}
+  \item \textbf{קריטריון פיזיקלי פשוט:} העיבוי מתרחש כאשר חבילות הגל התרמיות של האטומים חופפות, $\Lambda_T \sim \rho^{-1/3}$, ובאופן מדויק כאשר $\rho\Lambda_T^3 = \zeta(3/2) \approx 2.612$.
+  \item \textbf{תפקיד הממד:} קיום המעבר תלוי בהתכנסות $\mathrm{Li}_{d/2}(1) = \zeta(d/2) < \infty$, ולכן בגז חופשי קיים עיבוי בוזה--איינשטיין רק עבור $d \ge 3$.
+  \item \textbf{לא-אנליטיות בגבול התרמודינמי:} רק בגבול $V \to \infty$ (עם $\lambda = 1 - a/V$) מתחדד המעבר לנקודה לא-אנליטית אמיתית בפוגסיטיות, בפוטנציאל הכימי, בשבר העיבוי ובלחץ.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

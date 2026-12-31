@@ -1,0 +1,862 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{4}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=uImiHVffHcg}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 4: יוצרי טרנספורמציות, חיבור תנע זוויתי ומקדמי קלבש-גורדן}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER + AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{2.11.2026}]{יוצרי טרנספורמציות, חיבור תנע זוויתי ומקדמי קלבש--גורדן}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{יוצרי טרנספורמציות ואקספוננט של אופרטור:} פיתוח טיילור לצעד אינפיניטסימלי מגדיר משוואה דיפרנציאלית מסדר ראשון שהאינטגרציה שלה נותנת אופרטור אקספוננטי סופי: ההמילטוניאן יוצר הזזות בזמן ($e^{-\frac{i}{\hbar}Ht}$), התנע יוצר הזזות במרחב ($e^{\frac{i}{\hbar}\hat{p}x_0}$), והתנע הזוויתי יוצר סיבובים סביב ציר $\hat{n}$ ($e^{\frac{i}{\hbar}\alpha\,\hat{n}\cdot\vec{L}}$). חישוב $e^{\hat{A}}$ מתבצע בפשטות בבסיס העצמי שבו $\hat{A}$ אלכסוני.
+  \item \textbf{סיבוב במרחב הספין והיפוך הסימן ב-$2\pi$:} הפעלת אופרטור הסיבוב סביב ציר $z$ על מצב ספין-$1/2$ כללי $|\psi\rangle = \alpha|\uparrow\rangle + \beta|\downarrow\rangle$ מעניקה פאזות הפוכות $e^{\pm i\theta/2}$ לשני הרכיבים. בסיבוב שלם $\theta = 2\pi$ מתקבל $e^{\pm i\pi} = -1$, כלומר $|\psi\rangle \mapsto -|\psi\rangle$ --- תכונה ספינורית יסודית העומדת בשורש משפט ספין--סטטיסטיקה.
+  \item \textbf{חיבור תנעים זוויתיים והמודל הווקטורי:} עבור שתי תת-מערכות במרחב המכפלה הטנזורית $\mathcal{H}^{(j_1)}\otimes\mathcal{H}^{(j_2)}$, התנע הזוויתי הכולל הוא $\vec{J} = \vec{J}_1 + \vec{J}_2$ ואופרטורי הסולם מקיימים $J_\pm = J_{1\pm} + J_{2\pm}$. הערכים המותרים של המספר הקוונטי הכולל הם $J \in \{|j_1-j_2|, |j_1-j_2|+1, \dots, j_1+j_2\}$ בקפיצות של $1$, תוך שימור הממד הכולל $\sum_J (2J+1) = (2j_1+1)(2j_2+1)$.
+  \item \textbf{שני ספינים $1/2$, שזירה וזהות $\vec{J}_1\cdot\vec{J}_2$:} הפירוק $\frac{1}{2}\otimes\frac{1}{2} = 1\oplus 0$ מפצל את המרחב הארבע-ממדי לשלשת הטריפלט ($J=1$: $|\uparrow\uparrow\rangle$, $\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle)$, $|\downarrow\downarrow\rangle$) ולסינגלט החד-ממדי האינווריאנטי לסיבובים ($J=0$: $\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$). שני מצבי הביניים ($M=0$) שזורים מקסימלית. הזהות האופרטורית $2\vec{J}_1\cdot\vec{J}_2 = J_{1+}J_{2-} + J_{1-}J_{2+} + 2J_{1z}J_{2z}$ מאפשרת להפעיל ישירות את $J^2$ בבסיס הלא-מצומד.
+  \item \textbf{טבלאות קלבש--גורדן (\textenglish{Clebsch--Gordan}):} מקדמי המעבר $\langle j_1, j_2; m_1, m_2 \mid J, M\rangle$ מסודרים בבלוקים אורתוגונליים לפי $M = m_1 + m_2$, כפי שמודגם בפירוט עבור $1\otimes 1 = 2\oplus 1\oplus 0$ ($9 = 5+3+1$ מצבים) ועבור $1\otimes\frac{1}{2} = \frac{3}{2}\oplus\frac{1}{2}$ ($6 = 4+2$ מצבים). מסימטריית ההיפוך $M \leftrightarrow -M$ נובע שדי בטבלאות $M \ge 0$ (עד כדי פקטור סימן כולל $(-1)^{J-j_1-j_2}$).
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.4cm} R{4.3cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+המילטוניאן המערכת ואופרטור התנע החד-ממדי ($\hat{p} = -i\hbar\frac{\partial}{\partial x}$) & $H,\; \hat{p}$ \\
+וקטור המיקום, ציר סיבוב יחידה וזווית סיבוב (אינפיניטסימלית וסופית) & $\vec{r},\; \hat{n},\; d\alpha,\; \alpha,\; \theta$ \\
+אופרטור התנע הזוויתי המסלולי ($\vec{L} = \vec{r}\times\vec{p}$) והספין ($\vec{S}$) & $\vec{L},\; \vec{S}$ \\
+מצבי בסיס עצמיים של $S_z$ לספין $1/2$ (ערכים עצמיים $\pm\frac{\hbar}{2}$) & $|\uparrow\rangle,\; |\downarrow\rangle$ \\
+אופרטורי תנע זוויתי של חלקיק~$1$, חלקיק~$2$, והתנע הזוויתי הכולל ($\vec{J} = \vec{J}_1 + \vec{J}_2$) & $\vec{J}_1,\; \vec{J}_2,\; \vec{J}$ \\
+אופרטורי סולם (העלאה והורדה) של התנע הזוויתי: $J_\pm = J_x \pm i J_y$ & $J_\pm,\; J_{1\pm},\; J_{2\pm},\; S_\pm$ \\
+מכפלה טנזורית של מרחבי תת-מערכות וסכום ישר של תת-מרחבים אינווריאנטיים & $V_1 \otimes V_2,\; \bigoplus_J \mathcal{H}^{(J)}$ \\
+אופרטור היחידה במרחב הילברט המתאים & $\idop$ \\
+מצב בבסיס הלא-מצומד (עצמי של $J_1^2, J_2^2, J_{1z}, J_{2z}$); בקיצור $|m_1, m_2\rangle$ & $|j_1, m_1\rangle |j_2, m_2\rangle$ \\
+מצב בבסיס המצומד (עצמי של $J_1^2, J_2^2, J^2, J_z$ עם $M = m_1 + m_2$) & $|j_1, j_2; J, M\rangle,\; |J, M\rangle$ \\
+מקדם קלבש--גורדן (\textenglish{Clebsch--Gordan}) להעברה בין הבסיסים & $\langle j_1, j_2; m_1, m_2 \mid J, M\rangle$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% CHAPTER 1: GENERATORS OF TRANSFORMATIONS & SPIN ROTATIONS
+% ==============================================================================
+\section{אופרטורים כיוצרי טרנספורמציות וסיבובים במרחב הספין}
+
+בהמשך לדיון בהרצאה הקודמת על הקשר שבין סימטריות לאופרטורים במכניקת הקוונטים, נבחן תחילה באופן מסודר מדוע אופרטור התנע הזוויתי מכונה "יוצר הסיבובים במרחב". הבהרת מושג "היוצר" דרך מקבילותיו המוכרות --- הזזות בזמן והזזות במרחב --- מניחה תשתית ישירה להבנת סיבוב מצבי ספין ולחיבור תנעים זוויתיים בפרקים הבאים.
+
+\subsection[המילטוניאן ותנע כיוצרי הזזות בזמן ובמרחב]{המילטוניאן ותנע כיוצרי הזזות בזמן ובמרחב\timestamp{00:26:55}}
+
+האמירה שאופרטור מסוים "יוצר" טרנספורמציה רציפה נובעת ישירות מפיתוח טיילור מסדר ראשון של פונקציית הגל סביב נקודה נתונה. בכל טרנספורמציה רציפה, הנגזרת לפי פרמטר הטרנספורמציה היא שמייצרת את הצעד האינפיניטסימלי, והאופרטור הפיזיקלי משמש כיוצר משום שהוא מזדהה (עד כדי קבוע פרופורציה) עם אותה נגזרת.
+
+\paragraph{הזזה בזמן והמילטוניאן.}
+עבור מצב קוונטי $\psi(t, x)$, משוואת שרדינגר התלויה בזמן מקשרת את הנגזרת הזמנית להמילטוניאן:
+\begin{equation}
+i\hbar \frac{\partial \psi}{\partial t} = H \psi
+\quad\Longrightarrow\quad
+\frac{\partial \psi}{\partial t} = -\frac{i}{\hbar} H \psi.
+\label{eq:schrodinger_gen}
+\end{equation}
+פיתוח טיילור לצעד זמן אינפיניטסימלי $dt$ נותן אפוא:
+\begin{equation}
+\psi(t + dt) = \psi(t) + \frac{\partial \psi}{\partial t}\, dt
+= \left(\idop - \frac{i}{\hbar} H\, dt\right)\psi(t).
+\label{eq:time_infinitesimal}
+\end{equation}
+כאשר ההמילטוניאן $H$ אינו תלוי בזמן, אינטגרציה של המשוואה הדיפרנציאלית~\eqref{eq:schrodinger_gen} עבור צעד זמן סופי $t$ מניבה את אופרטור הקידום בזמן:
+\begin{equation}
+\psi(t, x) = e^{-\frac{i}{\hbar} H t}\,\psi(0, x).
+\label{eq:time_finite}
+\end{equation}
+במובן זה ההמילטוניאן הוא יוצר ההזזות בזמן: צעד קטן $dt$ מתואר על ידי $\idop - \frac{i}{\hbar}H\,dt$, ואילו צעד סופי $t$ מתואר על ידי האקספוננט $e^{-\frac{i}{\hbar}Ht}$.
+
+\paragraph{הזזה במרחב והתנע.}
+באופן אנלוגי לחלוטין, בהצגת המקום אופרטור התנע החד-ממדי הוא $\hat{p} = -i\hbar \frac{\partial}{\partial x}$, כלומר הנגזרת המרחבית היא $\frac{\partial}{\partial x} = \frac{i}{\hbar}\hat{p}$. לכן פיתוח טיילור לצעד מרחבי אינפיניטסימלי $dx$ מקבל את הצורה:
+\begin{equation}
+\psi(x + dx) = \psi(x) + \frac{\partial \psi}{\partial x}\, dx
+= \left(\idop + \frac{i}{\hbar}\hat{p}\, dx\right)\psi(x).
+\label{eq:space_infinitesimal}
+\end{equation}
+מכאן שמשוואת ההתפתחות המרחבית היא $\frac{\partial\psi}{\partial x} = \frac{i}{\hbar}\hat{p}\psi$, ופתרונה הפורמלי להזזה מרחבית סופית $x_0$ הוא:
+\begin{equation}
+\psi(x + x_0) = e^{x_0 \frac{\partial}{\partial x}}\,\psi(x)
+= e^{\frac{i}{\hbar}\hat{p} x_0}\,\psi(x).
+\label{eq:space_finite}
+\end{equation}
+הביטוי $e^{x_0 \frac{\partial}{\partial x}}$ נראה לכאורה מופשט ("אקספוננט של נגזרת"), אולם קיימת דרך שיטתית ופשוטה לחשב אקספוננט של כל אופרטור ליניארי לכסין $\hat{A}$.
+
+\begin{defbox}[breakable=false]{חישוב אקספוננט של אופרטור באמצעות לכסון}
+אם $\hat{A}$ מלוכסן בבסיס העצמי שלו עם ערכים עצמיים $\{\lambda_k\}$, כלומר הצגתו המטריציונית היא $\hat{A} = \mathrm{diag}(\lambda_1, \lambda_2, \dots)$, אזי מתוך פיתוח טור טיילור $e^{\hat{A}} = \sum_{n=0}^{\infty} \frac{1}{n!}\hat{A}^n$ נובע מיד שבאותו בסיס עצמי:
+\begin{equation}
+e^{\hat{A}} = \begin{pmatrix} e^{\lambda_1} & 0 & \cdots \\ 0 & e^{\lambda_2} & \cdots \\ \vdots & \vdots & \ddots \end{pmatrix},
+\qquad
+e^{\hat{A}} |\phi_k\rangle = e^{\lambda_k} |\phi_k\rangle.
+\label{eq:exp_diag}
+\end{equation}
+אם $\hat{A}$ אינו אלכסוני בבסיס הנתון, עוברים תחילה לבסיס העצמי שלו, מפעילים את האקספוננט על כל ערך עצמי בנפרד, ובמידת הצורך חוזרים לבסיס המקורי.
+\end{defbox}
+
+יישום עיקרון זה על ההזזות בזמן ובמרחב משחזר מיידית תוצאות יסודיות מוכרות:
+\begin{itemize}
+  \item \textbf{בסיס המצבים העצמיים של $H$:} עבור מצב עצמי $\psi_E(x)$ עם אנרגיה $E$, הפעלת $e^{-\frac{i}{\hbar}Ht}$ כופלת אותו בפאזה הזמנית $e^{-\frac{i}{\hbar} E t} = e^{-i\omega t}$.
+  \item \textbf{בסיס המצבים העצמיים של $\hat{p}$:} המצבים העצמיים של התנע הם הגלים המישוריים $e^{ikx}$ עם ערך עצמי $\hbar k$. עליהם פועל אופרטור ההזזה~\eqref{eq:space_finite} ככפל בפאזה ליניארית $e^{\frac{i}{\hbar}(\hbar k) x_0} = e^{ik x_0}$, ומאחר שכל פונקציה מתפרקת לגלים מישוריים באמצעות התמרת פורייה, הזזה ב-$x_0$ במרחב המקום שקולה בדיוק לכפל בפאזה $e^{ik x_0}$ במרחב פורייה.
+\end{itemize}
+
+\subsection[התנע הזוויתי כיוצר סיבובים במרחב]{התנע הזוויתי כיוצר סיבובים במרחב\timestamp{00:37:12}}
+
+כעת ניישם את אותו מהלך בדיוק על סיבוב תלת-ממדי של וקטור המיקום $\vec{r}$ בזווית אינפיניטסימלית $d\alpha$ סביב ציר סיבוב המוגדר על ידי וקטור היחידה $\hat{n}$. כפי שמתואר באיור~\ref{fig:infinitesimal_rotation}, תוספת המיקום $\delta\vec{r} = \vec{r}' - \vec{r}$ ניצבת הן לציר הסיבוב $\hat{n}$ והן לווקטור $\vec{r}$ עצמו, ואורכה פרופורציוני לזווית הסיבוב $d\alpha$ ולרכיב של $\vec{r}$ הניצב לציר $\hat{n}$ (כלומר $r\sin\vartheta = |\hat{n}\times\vec{r}|$). לכן:
+\begin{equation}
+\vec{r}' = \vec{r} + d\alpha\,(\hat{n} \times \vec{r}).
+\label{eq:inf_rot_r}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=0.92]
+  % Rotation axis n-hat
+  \draw[->, very thick, navy] (0,-0.3) -- (0,3.15) node[above, font=\normalsize] {$\hat{n}$};
+  % Origin
+  \coordinate (O) at (0,0);
+  \fill[navy] (O) circle (1.8pt) node[below left, font=\small] {$O$};
+  % Horizontal circle of rotation at height y=2.0
+  \coordinate (C) at (0,2.0);
+  \draw[dashed, slate, line width=0.7pt] (C) ellipse (1.85cm and 0.48cm);
+  % r and r' endpoints on ellipse (wider angular separation for crisp label clearance)
+  \coordinate (R1) at ({1.85*cos(-46)}, {2.0 + 0.48*sin(-46)});
+  \coordinate (R2) at ({1.85*cos(10)},  {2.0 + 0.48*sin(10)});
+  % Radius in perpendicular plane
+  \draw[dotted, slate, line width=0.8pt] (C) -- (R1);
+  \draw[dotted, slate, line width=0.8pt] (C) -- (R2);
+  % Angle d alpha arc on ellipse
+  \draw[->, ochre, thick] ($(C)+(0.60,-0.17)$) arc (-38:12:0.78cm and 0.23cm);
+  \node[lblbg=ochre, font=\small] at (0.98, 1.88) {$d\alpha$};
+  % Vector r
+  \draw[->, very thick, navy] (O) -- (R1) node[midway, below right, xshift=2pt, font=\normalsize] {$\vec{r}$};
+  % Vector r'
+  \draw[->, very thick, burgundy] (O) -- (R2) node[midway, above left, xshift=1pt, yshift=3pt, font=\normalsize] {$\vec{r}'$};
+  % Displacement delta r = d alpha (n x r)
+  \draw[->, very thick, ochre] (R1) -- (R2);
+  \node[right, text=ochre, font=\small, align=left] at ($(R2)+(0.18,-0.10)$)
+    {$\delta\vec{r} = d\alpha\,(\hat{n}\times\vec{r})$};
+  % Rotation sense arrow around n-hat
+  \draw[->, navy!75, thick] (-0.30,2.75) arc (170:380:0.30cm and 0.10cm);
+  % Right-hand explanation label in Hebrew
+  \node[text=slate, font=\small, align=center] at (-2.2, 1.25)
+    {\texthebrew{מישור הסיבוב}\\\texthebrew{הניצב לציר $\hat{n}$}};
+  \draw[->, slate, shortarrow] (-1.45, 1.65) -- (-1.05, 1.92);
+\end{tikzpicture}
+\end{english}
+\caption{סיבוב אינפיניטסימלי של וקטור המיקום $\vec{r}$ בזווית $d\alpha$ סביב ציר היחידה $\hat{n}$. וקטור ההזזה $\delta\vec{r} = d\alpha\,(\hat{n}\times\vec{r})$ (כתום) משיק למעגל הסיבוב במישור הניצב ל-$\hat{n}$ ומעביר את $\vec{r}$ (כחול) ל-$\vec{r}'$ (אדום).}
+\label{fig:infinitesimal_rotation}
+\end{figure}
+
+נציב את ההזזה $\vec{\delta} = d\alpha\,(\hat{n}\times\vec{r})$ בפיתוח טיילור התלת-ממדי $\psi(\vec{r} + \vec{\delta}) = \psi(\vec{r}) + \vec{\delta}\cdot\vec{\nabla}\psi(\vec{r})$:
+\begin{equation}
+\psi(\vec{r}') = \psi(\vec{r}) + d\alpha\,(\hat{n} \times \vec{r})\cdot \vec{\nabla}\psi(\vec{r}).
+\label{eq:rot_taylor}
+\end{equation}
+באמצעות הזהות הציקלית של המכפלה המעורבת $(\vec{a}\times\vec{b})\cdot\vec{c} = \vec{a}\cdot(\vec{b}\times\vec{c})$ ניתן לכתוב:
+\begin{equation}
+(\hat{n}\times\vec{r})\cdot\vec{\nabla} = \hat{n}\cdot(\vec{r}\times\vec{\nabla}).
+\label{eq:triple_product}
+\end{equation}
+מאחר שאופרטור התנע הזוויתי המסלולי מוגדר כ-$\vec{L} = \vec{r}\times\vec{p} = -i\hbar\,(\vec{r}\times\vec{\nabla})$, מתקיים $\vec{r}\times\vec{\nabla} = \frac{i}{\hbar}\vec{L}$. הצבה למשוואה~\eqref{eq:rot_taylor} מניבה:
+\begin{equation}
+\psi(\vec{r}') = \psi(\vec{r}) + \frac{i}{\hbar}\, d\alpha\,(\hat{n}\cdot\vec{L})\,\psi(\vec{r})
+= \left(\idop + \frac{i}{\hbar}\, d\alpha\,\hat{n}\cdot\vec{L}\right)\psi(\vec{r}).
+\label{eq:rot_infinitesimal}
+\end{equation}
+בדיוק כמו בהזזות בזמן ובמרחב, אינטגרציה של הצעד האינפיניטסימלי לזווית סיבוב סופית $\alpha$ סביב הציר $\hat{n}$ נותנת את אופרטור הסיבוב הסופי:
+\begin{equation}
+\psi(\vec{r}') = e^{\frac{i}{\hbar}\alpha\,\hat{n}\cdot\vec{L}}\,\psi(\vec{r}).
+\label{eq:rot_finite}
+\end{equation}
+
+כדי לחשב את פעולת האופרטור~\eqref{eq:rot_finite} במפורש, יש לעבוד בבסיס העצמי של הרכיב $\hat{n}\cdot\vec{L}$. במקרה הפרטי שבו ציר הסיבוב הוא ציר $z$ ($\hat{n} = \hat{z}$), האופרטור הוא $e^{\frac{i}{\hbar}\alpha L_z}$. על פונקציה עצמית $\psi_m(\vec{r})$ של $L_z$ בעלת ערך עצמי $m\hbar$ (אשר תלותה בזווית האזימוטלית היא $e^{im\phi}$), פועל הסיבוב ככפל בפאזה בלבד:
+\begin{equation}
+e^{\frac{i}{\hbar}\alpha L_z}\,\psi_m(\vec{r}) = e^{i m \alpha}\,\psi_m(\vec{r}).
+\label{eq:rot_z_eigen}
+\end{equation}
+
+\begin{aibox}[breakable=false]{מעבר מצעד אינפיניטסימלי לאקספוננט סופי והבחנה בין סיבוב פסיבי לאקטיבי}
+\begin{enumerate}
+  \item \textbf{מדוע הקירוב לזוויות קטנות אינו מגביל את האקספוננט?} מהקשר $\psi(\alpha + d\alpha) = \psi(\alpha) + \frac{i}{\hbar}(\hat{n}\cdot\vec{L})\psi(\alpha)\,d\alpha$ מחלצים את הנגזרת הפרמטרית המדויקת $\frac{\partial\psi}{\partial\alpha} = \frac{i}{\hbar}(\hat{n}\cdot\vec{L})\psi(\alpha)$. זוהי משוואה דיפרנציאלית מהצורה $f'(\alpha) = A f(\alpha)$ עם אופרטור קבוע $A$, שפתרונה המדויק לכל זווית סופית $\alpha$ הוא $f(\alpha) = e^{\alpha A}f(0)$ (ובאופן שקול $\lim_{N\to\infty}(\idop + \frac{\alpha}{N}A)^N = e^{\alpha A}$).
+  \item \textbf{סיבוב פסיבי לעומת אקטיבי:} המשוואה~\eqref{eq:rot_finite} מתארת טרנספורמציה פסיבית של הקואורדינטות $\vec{r}' = R(\alpha,\hat{n})\vec{r}$ (סימן $+$ במעריך), ואילו סיבוב אקטיבי של המערכת נותן $\psi_{\mathrm{rot}}(\vec{r}) = \psi(R^{-1}\vec{r}) = e^{-\frac{i}{\hbar}\alpha\,\hat{n}\cdot\vec{L}}\psi(\vec{r})$. בשני המקרים הפאזה היא $e^{\pm im\alpha}$ והמסקנה ב-$2\pi$ זהה.
+\end{enumerate}
+\end{aibox}
+
+טבלה~\ref{tab:generators} מרכזת את ארבעת יוצרי הטרנספורמציות המרכזיים שנידונו ואת אופן פעולתם בבסיסם העצמי.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין יוצרי הטרנספורמציות הרציפות במכניקת הקוונטים.}
+\label{tab:generators}
+\begin{tabular}{C{2.4cm} C{3.0cm} C{2.8cm} C{2.6cm} R{3.6cm}}
+\toprule
+\textbf{פאזה עצמית} & \textbf{בסיס עצמי} & \textbf{אופרטור סופי} & \textbf{אופרטור יוצר} & \textbf{טרנספורמציה} \\
+\midrule
+$e^{-\frac{i}{\hbar} E t}$ & $\psi_E(x)$ & $e^{-\frac{i}{\hbar} H t}$ & $H$ & הזזה בזמן ($t$) \\
+$e^{i k x_0}$ & $e^{ikx}$ & $e^{\frac{i}{\hbar}\hat{p} x_0}$ & $\hat{p} = -i\hbar\frac{\partial}{\partial x}$ & הזזה במרחב ($x_0$) \\
+$e^{i m \alpha}$ & $\psi_m(\vec{r})\propto e^{im\phi}$ & $e^{\frac{i}{\hbar}\alpha L_z}$ & $L_z$ & סיבוב מרחבי סביב $\hat{z}$ \\
+$e^{\pm i \theta/2}$ & $|\uparrow\rangle,\; |\downarrow\rangle$ & $e^{\frac{i}{\hbar}\theta S_z}$ & $S_z$ & סיבוב ספין $1/2$ סביב $\hat{z}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[סיבוב במרחב הספין והיפוך הסימן ב-$2\pi$]{סיבוב במרחב הספין והיפוך הסימן בסיבוב שלם\timestamp{00:50:52}}
+
+לספין אין הצגה כפונקציית גל של קואורדינטות מרחביות $\psi(\vec{r})$, אולם מאחר שאופרטור הספין $\vec{S}$ מקיים את אותה אלגברת חילוף של תנע זוויתי, הוא משמש באותו אופן בדיוק כיוצר של סיבובים במרחב הספין. נבחן מצב כללי של חלקיק בעל ספין $1/2$ בבסיס העצמי של $S_z$:
+\begin{equation}
+|\psi\rangle = \alpha|\uparrow\rangle + \beta|\downarrow\rangle = \begin{pmatrix} \alpha \\ \beta \end{pmatrix},
+\qquad
+S_z = \frac{\hbar}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\label{eq:spin_half_state}
+\end{equation}
+מאחר ש-$S_z$ אלכסוני בבסיס $\{|\uparrow\rangle, |\downarrow\rangle\}$ עם ערכים עצמיים $+\frac{\hbar}{2}$ ו-$-\frac{\hbar}{2}$, הפעלת אופרטור הסיבוב בזווית $\theta$ סביב ציר $z$ מתקבלת ישירות לפי~\eqref{eq:exp_diag}:
+\begin{equation}
+e^{\frac{i}{\hbar}\theta S_z}\,|\psi\rangle
+= \begin{pmatrix} e^{i\theta/2} & 0 \\ 0 & e^{-i\theta/2} \end{pmatrix}
+\begin{pmatrix} \alpha \\ \beta \end{pmatrix}
+= \begin{pmatrix} e^{i\theta/2}\,\alpha \\ e^{-i\theta/2}\,\beta \end{pmatrix}.
+\label{eq:spin_rot_z}
+\end{equation}
+כאשר מסובבים את המערכת סביב ציר $z$ בזווית $\theta$, רכיב $|\uparrow\rangle$ צובר פאזה חיובית $+\theta/2$ ואילו רכיב $|\downarrow\rangle$ צובר פאזה שלילית $-\theta/2$.
+
+נבדוק כעת את התוצאה עבור \textbf{סיבוב שלם} בזווית $\theta = 2\pi$:
+\begin{equation}
+\left. e^{\frac{i}{\hbar}\theta S_z}\,|\psi\rangle \right|_{\theta = 2\pi}
+= \begin{pmatrix} e^{i\pi}\,\alpha \\ e^{-i\pi}\,\beta \end{pmatrix}
+= (-1)\begin{pmatrix} \alpha \\ \beta \end{pmatrix}
+= -|\psi\rangle.
+\label{eq:spin_2pi}
+\end{equation}
+בניגוד לתנע זוויתי מסלולי, שבו $m$ שלם ולכן $e^{i m (2\pi)} = +1$, עבור חלקיק בעל ספין חצוי סיבוב של $2\pi$ הופך את סימן וקטור המצב, ורק סיבוב של $\theta = 4\pi$ מחזיר את פונקציית הגל בדיוק לעצמה.
+
+\begin{rulebox}[breakable=false]{המשמעות הפיזיקלית של היפוך הסימן ב-$2\pi$}
+הכפלת מצב קוונטי יחיד בפקטור $-1$ אינה משנה את הסתברויות המדידה $|\psi|^2$, ולכן סיבוב של $2\pi$ מותיר את המצב הפיזיקלי של חלקיק בודד ללא שינוי נראה לעין. עם זאת, הפאזה היחסית של $-1$ מדידה ישירות בניסויי התאבכות (כאשר מסובבים רק זרוע אחת של אלומת פרמיונים) ועומדת ביסוד \textbf{משפט ספין--סטטיסטיקה}, הקושר בין ספין חצוי לבין אנטי-סימטריה של פונקציית הגל תחת החלפת שני חלקיקים זהים.
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 2: ADDITION OF ANGULAR MOMENTUM & TWO-PARTICLE SPACE
+% ==============================================================================
+\clearpage
+\section{חיבור תנע זוויתי: מרחב דו-חלקיקי ותמונה וקטורית}
+
+במערכות פיזיקליות רבות קיימים שני מקורות לתנע זוויתי או יותר --- כגון שני חלקיקים שונים בעלי תנע זוויתי $\vec{J}_1$ ו-$\vec{J}_2$, או תנע זוויתי מסלולי $\vec{L}$ וספין $\vec{S}$ של אותו חלקיק. פרק זה בונה את מרחב המצבים המשולב, מתרגם את התמונה הווקטורית הקלאסית לתחומי הערכים הקוונטיים המותרים, ומפתח את שיטת הבנייה האלגברית של המצבים המצומדים.
+
+\subsection[התנע הזוויתי הכולל והמרחב הדו-חלקיקי]{התנע הזוויתי הכולל, אופרטורי סולם והמרחב הדו-חלקיקי\timestamp{00:57:22}}
+
+עבור שתי תת-מערכות בלתי תלויות בעלות אופרטורי תנע זוויתי $\vec{J}_1$ ו-$\vec{J}_2$, התנע הזוויתי הכולל מוגדר --- בדיוק כמו במכניקה קלאסית --- כסכום הווקטורים:
+\begin{equation}
+\vec{J} = \vec{J}_1 + \vec{J}_2.
+\label{eq:J_tot_vec}
+\end{equation}
+זהות זו תקפה לכל אחד מהרכיבים הקרטזיים בנפרד,
+\begin{equation}
+J_x = J_{1x} + J_{2x}, \qquad
+J_y = J_{1y} + J_{2y}, \qquad
+J_z = J_{1z} + J_{2z},
+\label{eq:J_tot_comp}
+\end{equation}
+ומליניאריות הגדרת אופרטורי הסולם $J_\pm = J_x \pm i J_y$ נובעת מיד אדיטיביות גם עבור אופרטורי ההעלאה וההורדה הכוללים:
+\begin{equation}
+J_\pm = J_x \pm i J_y = (J_{1x} \pm i J_{1y}) + (J_{2x} \pm i J_{2y}) = J_{1\pm} + J_{2\pm}.
+\label{eq:J_pm_tot}
+\end{equation}
+
+כדי להבין במדויק על אילו מצבים פועלים האופרטורים $\vec{J}_1$, $\vec{J}_2$ ו-$\vec{J}$, נבחן את הדוגמה היסודית של \textbf{שני חלקיקים בעלי ספין $1/2$} עם אופרטורי ספין $\vec{S}_1$ ו-$\vec{S}_2$. חלקיק~$1$ חי במרחב הילברט דו-ממדי $V_1$ שמצבו הכללי הוא $\alpha_1|\uparrow\rangle_1 + \beta_1|\downarrow\rangle_1$, וחלקיק~$2$ חי במרחב דו-ממדי נפרד $V_2$ שמצבו הכללי הוא $\alpha_2|\uparrow\rangle_2 + \beta_2|\downarrow\rangle_2$. המרחב של מערכת שני החלקיקים יחד הוא \textbf{המכפלה הטנזורית}:
+\begin{equation}
+V = V_1 \otimes V_2, \qquad \dim(V) = \dim(V_1)\cdot\dim(V_2) = 2 \times 2 = 4.
+\label{eq:tensor_prod_space}
+\end{equation}
+בסיס אורתונורמלי טבעי (הבסיס החד-חלקיקי או הלא-מצומד) הפורש את $V_1 \otimes V_2$ מורכב מכל ארבעת הצירופים האפשריים:
+\begin{equation}
+\big\{\, |\uparrow\uparrow\rangle,\; |\uparrow\downarrow\rangle,\; |\downarrow\uparrow\rangle,\; |\downarrow\downarrow\rangle \,\big\},
+\label{eq:two_spin_basis}
+\end{equation}
+כאשר החץ השמאלי מציין את מצב חלקיק~$1$ והחץ הימני את מצב חלקיק~$2$ (כלומר $|\uparrow\downarrow\rangle \equiv |\uparrow\rangle_1 \otimes |\downarrow\rangle_2$). האופרטור $\vec{S}_1$ פועל אך ורק על מרחב חלקיק~$1$ (פורמלית $\vec{S}_1 \otimes \idop_2$), ואילו $\vec{S}_2$ פועל אך ורק על מרחב חלקיק~$2$ ($\idop_1 \otimes \vec{S}_2$). משום ששני האופרטורים פועלים על דרגות חופש נפרדות, כל רכיב של $\vec{J}_1$ מתחלף עם כל רכיב של $\vec{J}_2$:
+\begin{equation}
+[J_{1i}, J_{2j}] = 0 \qquad \forall\, i, j \in \{x, y, z\}.
+\label{eq:comm_J1_J2}
+\end{equation}
+
+מצב דו-חלקיקי כללי במרחב~\eqref{eq:tensor_prod_space} נרשם כצירוף ליניארי של ארבעת איברי הבסיס:
+\begin{equation}
+|\psi\rangle = a|\uparrow\uparrow\rangle + b|\uparrow\downarrow\rangle + c|\downarrow\uparrow\rangle + d|\downarrow\downarrow\rangle.
+\label{eq:general_two_spin}
+\end{equation}
+נפעיל עליו את $S_{1z}$ ואת $S_{2z}$ בזה אחר זה, תוך שימוש ב-$S_z|\uparrow\rangle = +\frac{\hbar}{2}|\uparrow\rangle$ וב-$S_z|\downarrow\rangle = -\frac{\hbar}{2}|\downarrow\rangle$:
+\begin{align}
+S_{1z}|\psi\rangle &= \frac{\hbar}{2}\Big(a|\uparrow\uparrow\rangle + b|\uparrow\downarrow\rangle - c|\downarrow\uparrow\rangle - d|\downarrow\downarrow\rangle\Big), \label{eq:S1z_act} \\
+S_{2z}|\psi\rangle &= \frac{\hbar}{2}\Big(a|\uparrow\uparrow\rangle - b|\uparrow\downarrow\rangle + c|\downarrow\uparrow\rangle - d|\downarrow\downarrow\rangle\Big). \label{eq:S2z_act}
+\end{align}
+בחיבור שתי המשוואות מתקזזים שני האיברים האמצעיים ומתקבלת פעולת $S_z = S_{1z} + S_{2z}$ הכולל:
+\begin{equation}
+S_z|\psi\rangle = (S_{1z} + S_{2z})|\psi\rangle = \hbar\Big(a|\uparrow\uparrow\rangle - d|\downarrow\downarrow\rangle\Big).
+\label{eq:Sz_tot_act}
+\end{equation}
+מתוצאה זו עולים מיד ארבעה מצבים עצמיים של $S_z$ הכולל, שלכולם ערכים עצמיים שלמים (ולא חצאי-שלמים):
+\begin{align}
+S_z|\uparrow\uparrow\rangle &= +\hbar\,|\uparrow\uparrow\rangle && (M = +1), \label{eq:Sz_eig_p1}\\
+S_z|\downarrow\downarrow\rangle &= -\hbar\,|\downarrow\downarrow\rangle && (M = -1), \label{eq:Sz_eig_m1}\\
+S_z\big(|\uparrow\downarrow\rangle \pm |\downarrow\uparrow\rangle\big) &= 0 && (M = 0). \label{eq:Sz_eig_0}
+\end{align}
+הערך העצמי $M = 0$ הוא אפוא מנוון כפליים: כל צירוף ליניארי של $|\uparrow\downarrow\rangle$ ושל $|\downarrow\uparrow\rangle$ הוא מצב עצמי של $S_z$ עם $M=0$. כדי להבחין בין שני מצבי ה-$M=0$ ולקבוע מי מהם שייך לאיזה אורך כולל $J$, נדרש גם האופרטור $J^2$.
+
+\subsection[המודל הווקטורי, תחומי הערכים ובסיסי ההצגה]{המודל הווקטורי, תחומי הערכים המותרים והמעבר בין בסיסים\timestamp{01:19:55}}
+
+נעבור כעת לניתוח הכללי של חיבור שני תנעים זוויתיים שרירותיים $\vec{J}_1$ ו-$\vec{J}_2$. מאחר שרכיבי $\vec{J}_1$ ו-$\vec{J}_2$ מתחלפים לפי~\eqref{eq:comm_J1_J2}, ריבוע התנע הזוויתי הכולל נפתח בדיוק כמו מכפלה סקלרית רגילה של וקטורים:
+\begin{equation}
+J^2 = (\vec{J}_1 + \vec{J}_2)^2 = J_1^2 + J_2^2 + 2\vec{J}_1\cdot\vec{J}_2.
+\label{eq:J2_expand}
+\end{equation}
+בתמונה הגאומטרית הקלאסית (איור~\ref{fig:vector_addition_circle}), אם מקבעים את כיוון $\vec{J}_1$ ונותנים ל-$\vec{J}_2$ להסתובב בכל כיוון אפשרי, המכפלה הסקלרית $2\vec{J}_1\cdot\vec{J}_2$ נעה בין $+2|\vec{J}_1||\vec{J}_2|$ (כאשר הווקטורים מקבילים) לבין $-2|\vec{J}_1||\vec{J}_2|$ (כאשר הם אנטי-מקבילים). בהתאם לכך, אורך הווקטור השקול $|\vec{J}|$ חסום לפי אי-שוויון המשולש:
+\begin{equation}
+\big||\vec{J}_1| - |\vec{J}_2|\big| \le |\vec{J}| \le |\vec{J}_1| + |\vec{J}_2|.
+\label{eq:classical_triangle}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  \coordinate (O) at (0,0);
+  \coordinate (T1) at (0,2.2);
+  \def\R{1.10}
+
+  % Circle of possible J2 orientations around tip of J1
+  \draw[dashed, slate, line width=0.8pt] (T1) circle (\R);
+
+  % Fixed J1 vector (label placed cleanly below the circle)
+  \draw[->, very thick, navy] (O) -- (T1) node[pos=0.28, left, xshift=-3pt, font=\normalsize] {$\vec{J}_1$};
+
+  % J2 orientations (parallel, intermediate, anti-parallel)
+  \coordinate (Pmax) at (0, {2.2+\R});
+  \coordinate (Pmin) at (0, {2.2-\R});
+  \coordinate (Pmid1) at ({\R*cos(22)}, {2.2+\R*sin(22)});
+  \coordinate (Pmid2) at ({\R*cos(-38)}, {2.2+\R*sin(-38)});
+
+  % J2 arrows in ochre
+  \draw[->, thick, ochre] (T1) -- (Pmid1) node[midway, above, yshift=1pt, font=\small] {$\vec{J}_2$};
+  \draw[->, thick, ochre!75] (T1) -- (Pmid2);
+  \draw[->, thick, ochre!85] (0.08,2.2) -- (0.08,{2.2+\R});
+  \draw[->, thick, ochre!85] (-0.08,2.2) -- (-0.08,{2.2-\R});
+
+  % Resultant J vectors in burgundy
+  \draw[->, very thick, burgundy] (O) -- (Pmid1) node[pos=0.58, right, xshift=4pt, yshift=-3pt, font=\normalsize] {$\vec{J}$};
+  \draw[->, thick, burgundy!65] (O) -- (Pmid2);
+
+  % Left bracket for Jmax placed well OUTSIDE the dashed circle
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, navy!80, thick]
+    (-1.38, 0) -- (-1.38, {2.2+\R})
+    node[midway, left, xshift=-6pt, font=\small, text=navy] {$J_{\max} = j_1 + j_2$};
+  % Right bracket for Jmin placed cleanly outside on right
+  \draw[decorate, decoration={brace, amplitude=4pt}, burgundy!85, thick]
+    (1.48, 0) -- (1.48, {2.2-\R})
+    node[midway, right, xshift=6pt, font=\small, text=burgundy] {$J_{\min} = |j_1 - j_2|$};
+
+  % Horizontal guides for min and max
+  \draw[dotted, slate] (0, {2.2+\R}) -- (-1.32, {2.2+\R});
+  \draw[dotted, slate] (0, 0) -- (-1.32, 0);
+  \draw[dotted, slate] (0, {2.2-\R}) -- (1.42, {2.2-\R});
+  \draw[dotted, slate] (0, 0) -- (1.42, 0);
+
+  % Dots on circle
+  \fill[navy] (O) circle (1.8pt);
+  \fill[burgundy] (Pmax) circle (1.8pt);
+  \fill[burgundy] (Pmin) circle (1.8pt);
+
+  % Hebrew title annotation on right
+  \node[text=slate, font=\small, align=center] at (3.45, 2.35)
+    {\texthebrew{קוונטיזציה של האורך הכולל:}\\\texthebrew{$J = |j_1-j_2|,\dots,j_1+j_2$}\\\texthebrew{בקפיצות של $1$}};
+\end{tikzpicture}
+\end{english}
+\caption{המודל הווקטורי לחיבור שני תנעים זוויתיים $\vec{J} = \vec{J}_1 + \vec{J}_2$. כאשר $\vec{J}_1$ (כחול) קבוע ו-$\vec{J}_2$ (כתום) נע על פני המעגל, גודל השקול $\vec{J}$ (אדום) חסום בין $|j_1 - j_2|$ לבין $j_1 + j_2$, ובמכניקת הקוונטים מקבל ערכים בדידים בלבד בקפיצות של $1$.}
+\label{fig:vector_addition_circle}
+\end{figure}
+
+במכניקת הקוונטים, אורכי התנעים הזוויתיים מקוונטטים דרך הערכים העצמיים של ריבועי האופרטורים:
+\begin{equation}
+J_1^2 |j_1, m_1\rangle = \hbar^2 j_1(j_1+1)|j_1, m_1\rangle, \qquad
+J_2^2 |j_2, m_2\rangle = \hbar^2 j_2(j_2+1)|j_2, m_2\rangle,
+\label{eq:J1_J2_eigs}
+\end{equation}
+ובאותו אופן גם לאופרטורים הכוללים $J^2$ ו-$J_z$ יש מצבים עצמיים משותפים $|J, M\rangle$ עם ערכים עצמיים $\hbar^2 J(J+1)$ ו-$\hbar M$. אי-שוויון המשולש מתורגם לכלל הקוונטיזציה של חיבור תנע זוויתי:
+
+\begin{defbox}[breakable=false]{כלל חיבור התנע הזוויתי ושני בסיסי הייצוג}
+בהינתן שני תנעים זוויתיים קבועים $j_1, j_2$, מרחב המכפלה הטנזורית $\mathcal{H}^{(j_1)} \otimes \mathcal{H}^{(j_2)}$ מתפרק לסכום ישר של תת-מרחבים אורתוגונליים בעלי תנע זוויתי כולל מוגדר $J$:
+\begin{equation}
+\mathcal{H}^{(j_1)} \otimes \mathcal{H}^{(j_2)} = \bigoplus_{J = |j_1 - j_2|}^{j_1 + j_2} \mathcal{H}^{(J)},
+\qquad
+J \in \big\{|j_1 - j_2|,\; |j_1 - j_2| + 1,\; \dots,\; j_1 + j_2\big\}.
+\label{eq:clebsch_decomp}
+\end{equation}
+לכל $J$ מותר קיימים $2J+1$ מצבי הטלה $M \in \{-J, -J+1, \dots, +J\}$. לתיאור אותו מרחב מממד $(2j_1+1)(2j_2+1)$ עומדים לרשותנו שני בסיסים אורתונורמליים שלמים:
+\begin{itemize}
+  \item \textbf{הבסיס הלא-מצומד:} $|j_1, j_2; m_1, m_2\rangle \equiv |j_1, m_1\rangle |j_2, m_2\rangle$ --- מצבים עצמיים משותפים של $\{J_1^2, J_2^2, J_{1z}, J_{2z}\}$.
+  \item \textbf{הבסיס המצומד:} $|j_1, j_2; J, M\rangle$ (או בקיצור $|J, M\rangle$) --- מצבים עצמיים משותפים של $\{J_1^2, J_2^2, J^2, J_z\}$.
+\end{itemize}
+\end{defbox}
+
+מאחר ששני הבסיסים פורשים את אותו מרחב הילברט, כל מצב מצומד $|J, M\rangle$ ניתן לפיתוח כצירוף ליניארי של מצבי הבסיס הלא-מצומד:
+\begin{equation}
+|j_1, j_2; J, M\rangle = \sum_{m_1 = -j_1}^{j_1} \sum_{m_2 = -j_2}^{j_2} \alpha_{m_1, m_2}\, |j_1, m_1\rangle |j_2, m_2\rangle,
+\label{eq:coupled_expansion_gen}
+\end{equation}
+כאשר מ-$J_z = J_{1z} + J_{2z}$ נובעת מיידית \textbf{דרישת הברירה} $m_1 + m_2 = M$ (כל מקדם שעבורו $m_1 + m_2 \neq M$ מתאפס זהותית).
+
+\begin{aibox}[breakable=false]{בדיקת שימור הממד בפירוק לסכום ישר}
+כדי לוודא שהערכים $J = |j_1 - j_2|, \dots, j_1 + j_2$ בקפיצות של $1$ אכן ממצים את כל המצבים במרחב, נסכום את ממדי תת-המרחבים $\mathcal{H}^{(J)}$. ללא הגבלת הכלליות נניח $j_1 \ge j_2$, כך ש-$J$ רץ מ-$j_1 - j_2$ עד $j_1 + j_2$ (סך הכול $2j_2 + 1$ איברים בטור חשבוני):
+\[
+\sum_{J = j_1 - j_2}^{j_1 + j_2} (2J + 1)
+= \frac{2j_2 + 1}{2}\Big[\big(2(j_1 - j_2) + 1\big) + \big(2(j_1 + j_2) + 1\big)\Big]
+= \frac{2j_2 + 1}{2}\big(4j_1 + 2\big)
+= (2j_1 + 1)(2j_2 + 1).
+\]
+הסכום שווה בדיוק לממד מרחב המכפלה הטנזורית $\mathcal{H}^{(j_1)}\otimes\mathcal{H}^{(j_2)}$, וכך מובטח שאין מצבים חסרים או עודפים.
+\end{aibox}
+
+\subsection[בניית המצבים המצומדים באמצעות אופרטור ההורדה]{בניית המצבים המצומדים ממצב הקצה באמצעות $J_-$\timestamp{01:34:45}}
+
+הבנייה השיטתית של מצבי הבסיס המצומד $|J, M\rangle$ נפתחת בזיהוי מצב אחד שאין בו כל ניוון: \textbf{מצב הקצה העליון} (המצב המתוח) שבו הן $J$ והן $M$ מקסימליים, $J_{\max} = M_{\max} = j_1 + j_2$. קיים צירוף יחיד של $(m_1, m_2)$ המקיים $m_1 + m_2 = j_1 + j_2$, והוא $m_1 = j_1$ ו-$m_2 = j_2$. לפיכך, עד כדי פאזה כוללת הבוחרת $+1$:
+\begin{equation}
+|J = j_1 + j_2,\; M = j_1 + j_2\rangle = |j_1, j_1\rangle |j_2, j_2\rangle.
+\label{eq:highest_weight}
+\end{equation}
+באופן סימטרי, גם מצב הקצה התחתון יחיד ומזדהה מיידית:
+\begin{equation}
+|J = j_1 + j_2,\; M = -(j_1 + j_2)\rangle = |j_1, -j_1\rangle |j_2, -j_2\rangle.
+\label{eq:lowest_weight}
+\end{equation}
+בדוגמת שני הספינים ($j_1 = j_2 = \frac{1}{2}$), מצבי הקצה הם בדיוק $|1, +1\rangle = |\uparrow\uparrow\rangle$ ו-$|1, -1\rangle = |\downarrow\downarrow\rangle$.
+
+מרגע שבידינו המצב $|j_{\max}, j_{\max}\rangle$, נוכל ליצור את שאר מצבי אותה סדרה (אותו $J = j_{\max}$ עם $M$ יורד ב-$1$ בכל צעד) באמצעות הפעלה חוזרת של אופרטור ההורדה הכולל $J_- = J_{1-} + J_{2-}$. מאחר ש-$J_-$ מתחלף עם $J^2$, הוא שומר על ערך $J$ קבוע ומוריד את $M$ ביחידה:
+\begin{equation}
+J_- |J, M\rangle = \hbar\sqrt{J(J+1) - M(M-1)}\,|J, M-1\rangle.
+\label{eq:Jm_norm}
+\end{equation}
+בפרט, עבור הצעד הראשון ממצב הקצה $|j_{\max}, j_{\max}\rangle$ (שבו $j_{\max} = j_1 + j_2$):
+\begin{equation}
+J_- |j_{\max}, j_{\max}\rangle = (J_{1-} + J_{2-})\big(|j_1, j_1\rangle |j_2, j_2\rangle\big).
+\label{eq:Jm_first_step}
+\end{equation}
+אופרטור $J_{1-}$ מוריד את $m_1$ בלבד ומותיר את חלקיק~$2$ ללא שינוי, ואילו $J_{2-}$ מוריד את $m_2$ בלבד ומותיר את חלקיק~$1$ ללא שינוי. מכאן מתקבלת בהכרח \textbf{סופרפוזיציה} של שני מצבי בסיס לא-מצומדים:
+\begin{equation}
+|j_{\max}, j_{\max}-1\rangle = A\,|j_1, j_1-1\rangle|j_2, j_2\rangle + B\,|j_1, j_1\rangle|j_2, j_2-1\rangle.
+\label{eq:jm_superpos}
+\end{equation}
+
+\begin{aibox}[breakable=false]{חישוב מפורש של המקדמים $A$ ו-$B$ בצעד ההורדה הראשון}
+מהנוסחה~\eqref{eq:Jm_norm} עבור $M = J$ מתקבל $J_-|J, J\rangle = \hbar\sqrt{2J}\,|J, J-1\rangle$. הפעלה על שני אגפי~\eqref{eq:Jm_first_step} נותנת:
+\[
+\hbar\sqrt{2(j_1 + j_2)}\,|j_1+j_2,\, j_1+j_2-1\rangle
+= \hbar\sqrt{2j_1}\,|j_1, j_1-1\rangle|j_2, j_2\rangle
++ \hbar\sqrt{2j_2}\,|j_1, j_1\rangle|j_2, j_2-1\rangle.
+\]
+חלוקה ב-$\hbar\sqrt{2(j_1 + j_2)}$ מניבה את המקדמים המנורמלים במדויק:
+\[
+A = \sqrt{\frac{j_1}{j_1 + j_2}}, \qquad B = \sqrt{\frac{j_2}{j_1 + j_2}}, \qquad |A|^2 + |B|^2 = 1.
+\]
+עבור שני ספינים $j_1 = j_2 = \frac{1}{2}$ מתקבל מיד $A = B = \frac{1}{\sqrt{2}}$.
+\end{aibox}
+
+האלגוריתם המלא ממשיך כך: לאחר שמוצאים את כל מצבי הסדרה $J = j_1 + j_2$ בהפעלות חוזרות של $J_-$, עוברים לתת-המרחב $M = j_1 + j_2 - 1$, מאתרים בו את הווקטור האורתוגונלי היחיד ל-$|j_1+j_2, j_1+j_2-1\rangle$ --- זהו מצב הקצה העליון של הסדרה הבאה, $|j_1+j_2-1, j_1+j_2-1\rangle$ --- ומפעילים עליו $J_-$ שוב עד למיצוי כל הערכים $J$ עד $|j_1 - j_2|$.
+
+% ==============================================================================
+% CHAPTER 3: TWO SPIN-1/2 PARTICLES, ENTANGLEMENT & J1.J2 IDENTITY
+% ==============================================================================
+\clearpage
+\section{שני ספינים $1/2$: טריפלט, סינגלט, שזירה וזהות $\vec{J}_1\cdot\vec{J}_2$}
+
+ניישם כעת את האלגוריתם של הפרק הקודם במלואו על מערכת שני חלקיקי ספין $1/2$, נעמוד על משמעותה הפיזיקלית של השזירה הקוונטית ושל האינווריאנטיות לסיבובים במצבים המצומדים, ונוכיח זהות אופרטורית שימושית למכפלה הסקלרית $\vec{J}_1\cdot\vec{J}_2$.
+
+\subsection[פירוק שני ספינים $1/2$ לטריפלט ולסינגלט]{פירוק $\frac{1}{2}\otimes\frac{1}{2} = 1\oplus 0$: מרחבי הטריפלט והסינגלט\timestamp{01:58:00}}
+
+עבור $j_1 = \frac{1}{2}$ ו-$j_2 = \frac{1}{2}$, המספר הקוונטי של התנע הזוויתי הכולל יכול לקבל שני ערכים בלבד:
+\begin{equation}
+J = \frac{1}{2} + \frac{1}{2} = 1 \quad\big(\hebmath{שלושה מצבים},\; M \in \{+1, 0, -1\}\big),
+\qquad
+J = \left|\frac{1}{2} - \frac{1}{2}\right| = 0 \quad\big(\hebmath{מצב יחיד},\; M = 0\big).
+\label{eq:half_half_J}
+\end{equation}
+ספירת המצבים מאשרת $3 + 1 = 4 = 2 \times 2$. נבנה את ארבעת המצבים העצמיים של $\{J^2, J_z\}$ צעד אחר צעד:
+\begin{enumerate}
+  \item \textbf{מצב הקצה $|1, +1\rangle$:} זהו המצב היחיד בעל $M = +1$, ולכן:
+  \begin{equation}
+  |J=1, M=1\rangle = |\uparrow\uparrow\rangle \equiv \left|\tfrac{1}{2}, \tfrac{1}{2}\right\rangle_1 \left|\tfrac{1}{2}, \tfrac{1}{2}\right\rangle_2.
+  \label{eq:triplet_p1}
+  \end{equation}
+  \item \textbf{מצב האמצע $|1, 0\rangle$:} מפעילים את $J_- = S_{1-} + S_{2-}$ על~\eqref{eq:triplet_p1}. מאחר ש-$J_-|1,1\rangle = \sqrt{2}\hbar|1,0\rangle$ ו-$S_-|\uparrow\rangle = \hbar|\downarrow\rangle$, מקבלים:
+  \begin{equation}
+  |J=1, M=0\rangle = \frac{1}{\sqrt{2}\hbar}(S_{1-} + S_{2-})|\uparrow\uparrow\rangle
+  = \frac{1}{\sqrt{2}}\big(|\downarrow\uparrow\rangle + |\uparrow\downarrow\rangle\big)
+  = \frac{1}{\sqrt{2}}\big(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle\big).
+  \label{eq:triplet_0}
+  \end{equation}
+  \item \textbf{מצב הקצה התחתון $|1, -1\rangle$:} הפעלת $J_-$ פעם נוספת מאפסת את רכיבי $|\downarrow\rangle$ (שכן $S_-|\downarrow\rangle = 0$) והופכת את רכיבי $|\uparrow\rangle$, כך שמתקבל (לאחר חלוקה ב-$\sqrt{2}\hbar$):
+  \begin{equation}
+  |J=1, M=-1\rangle = \frac{1}{\sqrt{2}\hbar}(S_{1-} + S_{2-})\frac{|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle}{\sqrt{2}}
+  = |\downarrow\downarrow\rangle.
+  \label{eq:triplet_m1}
+  \end{equation}
+  \item \textbf{מצב הסינגלט $|0, 0\rangle$:} המרחב כולו הוא ארבע-ממדי, ושלושת מצבי הטריפלט~\eqref{eq:triplet_p1}--\eqref{eq:triplet_m1} פורשים תת-מרחב תלת-ממדי. הווקטור הרביעי חייב להיות אורתוגונלי לכל השלושה ולהשתייך לתת-המרחב $M = 0$ הנפרס על ידי $\{|\uparrow\downarrow\rangle, |\downarrow\uparrow\rangle\}$. אורתוגונליות למצב $|1,0\rangle$ קובעת יחידות (עד כדי פאזה כוללת) את הסימן המינוס:
+  \begin{equation}
+  |J=0, M=0\rangle = \frac{1}{\sqrt{2}}\big(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle\big).
+  \label{eq:singlet_00}
+  \end{equation}
+\end{enumerate}
+
+שלושת המצבים בעלי $J=1$ מכונים \textbf{מרחב הטריפלט} ($\mathcal{H}^{(1)}$, ממד~$3$), ואילו המצב היחיד בעל $J=0$ מהווה את \textbf{מרחב הסינגלט} החד-ממדי ($\mathcal{H}^{(0)}$, ממד~$1$). טבלה~\ref{tab:triplet_singlet} מסכמת את תכונותיהם של ארבעת המצבים.
+
+\begin{table}[htbp]
+\centering
+\caption{פירוק מרחב שני ספינים $1/2$ למרחבי הטריפלט ($J=1$) והסינגלט ($J=0$).}
+\label{tab:triplet_singlet}
+\begin{tabular}{C{2.4cm} C{2.3cm} C{4.2cm} C{1.6cm} R{3.6cm}}
+\toprule
+\textbf{שזירה} & \textbf{סימטריית החלפה} & \textbf{פיתוח בבסיס לא-מצומד} & \textbf{$(J, M)$} & \textbf{תת-מרחב} \\
+\midrule
+לא שזור & סימטרי & $|\uparrow\uparrow\rangle$ & $(1, +1)$ & טריפלט, $J=1$ \\
+שזור מקסימלית & סימטרי & $\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle)$ & $(1, 0)$ & טריפלט, $J=1$ \\
+לא שזור & סימטרי & $|\downarrow\downarrow\rangle$ & $(1, -1)$ & טריפלט, $J=1$ \\
+\midrule
+שזור מקסימלית & אנטי-סימטרי & $\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)$ & $(0, 0)$ & סינגלט, $J=0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection[שזירה קוונטית ואינווריאנטיות לסיבובים]{שזירה קוונטית, מדידות שטרן--גרלך ואינווריאנטיות של תת-מרחבי $J$\timestamp{02:08:25}}
+
+הפירוק לטריפלט ולסינגלט ממחיש שתי תכונות עמוקות של מכניקת הקוונטים הרב-חלקיקית:
+
+\paragraph{שזירה קוונטית ומדידות.}
+מצבי הקצה $|\uparrow\uparrow\rangle$ ו-$|\downarrow\downarrow\rangle$ הם \emph{מצבי מכפלה} (לא שזורים), שבהם לכל אחד מהספינים ערך מוגדר היטב. לעומת זאת, שני מצבי הביניים $|1,0\rangle$ ו-$|0,0\rangle$ הם מצבים \textbf{שזורים} (\textenglish{entangled}) שלא ניתן לכתוב כמכפלה $|\chi_1\rangle|\chi_2\rangle$:
+\begin{itemize}
+  \item אם מודדים את $S_{1z}$ (או $S_{2z}$) בנפרד, שוררת אי-ודאות מלאה --- מתקבל $+\frac{\hbar}{2}$ או $-\frac{\hbar}{2}$ בהסתברות שווה של $50\%$.
+  \item למרות זאת, הספין הכולל ($J$ ו-$M$) מוגדר במדויק, ומדידת הספין של חלקיק אחד קובעת מיד בוודאות שהחלקיק השני במצב ההפוך.
+  \item במעבדה, כאשר מעבירים אטום בעל שני אלקטרוני ערכיות דרך מגנט שטרן--גרלך, המכשיר מודד את הטלת התנע הזוויתי \emph{הכולל} $M$: במצב טריפלט ($J=1$) האלומה מתפצלת לשלוש אלומות ($M = +1, 0, -1$) ללא ערכים חצאי-שלמים כלל, ואילו במצב סינגלט ($J=0$) מתקבלת אלומה יחידה שאינה מוסטת ($M=0$).
+\end{itemize}
+
+\paragraph{אינווריאנטיות של תת-מרחבי $J$ תחת סימטריית סיבוב.}
+הפירוק $\mathcal{H}^{(1/2)}\otimes\mathcal{H}^{(1/2)} = \mathcal{H}^{(1)}\oplus\mathcal{H}^{(0)}$ אינו רק שינוי בסיס אלגברי, אלא חלוקה לתת-מרחבים אינווריאנטיים (בלוקים בלתי-פריקים). כל אופרטור $\hat{O}$ המתחלף עם $\vec{J}$ --- כלומר כל פעולה המשמרת תנע זוויתי, כגון המילטוניאן סימטרי לסיבובים ($[H, \vec{J}] = 0$) או אופרטור סיבוב כללי $R(\alpha,\hat{n}) = e^{-\frac{i}{\hbar}\alpha\,\hat{n}\cdot\vec{J}}$ --- מתחלף גם עם $J^2$, ולכן אינו יכול לערבב מצבים בעלי ערכי $J$ שונים (איור~\ref{fig:triplet_singlet_subspaces}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=0.98]
+  % Triplet subspace box (taller for generous vertical clearance)
+  \draw[rounded corners=5pt, thick, navy, fill=navybg] (-4.7,-1.75) rectangle (1.35,2.15);
+  \node[above, font=\small\bfseries, text=navy] at (-1.68,2.20)
+    {\texthebrew{מרחב הטריפלט $\mathcal{H}^{(1)}$ ($J=1$, ממד $3$)}};
+
+  % Triplet states
+  \node[draw=navy, fill=white, rounded corners=3pt, minimum width=1.45cm, minimum height=0.68cm, font=\small]
+    (t1) at (-3.65, 0.72) {$|\uparrow\uparrow\rangle$};
+  \node[above=3pt of t1, font=\footnotesize, text=slate] {$M=+1$};
+
+  \node[draw=navy, fill=white, rounded corners=3pt, minimum width=2.25cm, minimum height=0.68cm, font=\small]
+    (t0) at (-1.68, -0.78) {$\tfrac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle+|\downarrow\uparrow\rangle)$};
+  \node[below=3pt of t0, font=\footnotesize, text=burgundy] {$M=0$ \texthebrew{(שזור)}};
+
+  \node[draw=navy, fill=white, rounded corners=3pt, minimum width=1.45cm, minimum height=0.68cm, font=\small]
+    (tm1) at (0.30, 0.72) {$|\downarrow\downarrow\rangle$};
+  \node[above=3pt of tm1, font=\footnotesize, text=slate] {$M=-1$};
+
+  % Ladder arrows inside triplet (routed cleanly below t1/tm1 with zero overlap)
+  \draw[->, thick, ochre] (t1.south) to[bend right=24] node[lblbg=ochre, font=\footnotesize, below left, xshift=-2pt] {$J_-$} (t0.west);
+  \draw[->, thick, ochre] (t0.east) to[bend right=24] node[lblbg=ochre, font=\footnotesize, below right, xshift=2pt] {$J_-$} (tm1.south);
+
+  % Rotation mixing arrow inside triplet (two-line label centered with wide clearance from M=+1, M=-1)
+  \draw[<->, dashed, navy!75, thick] (t1.east) to[bend left=16]
+    node[above=3pt, font=\footnotesize, text=navy, align=center]
+    {\texthebrew{סיבובים מערבבים}\\\texthebrew{בתוך $J=1$}} (tm1.west);
+
+  % Direct sum symbol
+  \node[font=\Large\bfseries, text=slate] at (1.92, 0.2) {$\oplus$};
+
+  % Singlet subspace box
+  \draw[rounded corners=5pt, thick, burgundy, fill=burgundybg] (2.50,-1.75) rectangle (6.45,2.15);
+  \node[above, font=\small\bfseries, text=burgundy] at (4.48,2.20)
+    {\texthebrew{מרחב הסינגלט $\mathcal{H}^{(0)}$ ($J=0$, ממד $1$)}};
+
+  % Singlet state (plenty of vertical separation between caption lines)
+  \node[draw=burgundy, fill=white, rounded corners=3pt, minimum width=2.25cm, minimum height=0.72cm, font=\small]
+    (s0) at (4.48, 0.72) {$\tfrac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)$};
+  \node[below=5pt of s0, font=\footnotesize, text=burgundy] {$M=0$ \texthebrew{(שזור)}};
+  \node[font=\footnotesize, text=slate, align=center] at (4.48, -0.92)
+    {\texthebrew{אינווריאנטי לחלוטין}\\\texthebrew{לכל סיבוב ($J_\pm|0,0\rangle = 0$)}};
+
+  % No mixing note at bottom
+  \node[font=\footnotesize, text=slate] at (0.88, -2.18)
+    {\texthebrew{אופרטורים המשמרים תנע זוויתי ($[\hat{O},\vec{J}]=0$) אינם מערבבים בין $\mathcal{H}^{(1)}$ ל-$\mathcal{H}^{(0)}$.}};
+\end{tikzpicture}
+\end{english}
+\caption{הפירוק האינווריאנטי $\mathcal{H}^{(1/2)}\otimes\mathcal{H}^{(1/2)} = \mathcal{H}^{(1)} \oplus \mathcal{H}^{(0)}$. אופרטורי הסולם $J_\pm$ (כתום) וסיבובים מרחביים (כחול מקווקו) פועלים בתוך מרחב הטריפלט בלבד, ואילו הסינגלט (אדום) אינו משתנה כלל תחת כל סיבוב.}
+\label{fig:triplet_singlet_subspaces}
+\end{figure}
+
+בפרט, סיבוב מרחבי (כגון היפוך כיוון ציר $z$ ל-$-z$) ממיר את $|1, +1\rangle$ ל-$|1, -1\rangle$ או מערבב את שלושת מצבי הטריפלט זה בזה, אולם לעולם אינו יוצר רכיב של הסינגלט $|0,0\rangle$. מנגד, מאחר שלסינגלט תנע זוויתי כולל אפס ($\vec{J}|0,0\rangle = \vec{0}$), מתקיים $e^{-\frac{i}{\hbar}\alpha\,\hat{n}\cdot\vec{J}}|0,0\rangle = |0,0\rangle$: מצב הסינגלט הוא סקלר סיבובי מוחלט, וזאת חרף הדמיון הצורני החיצוני בינו לבין $|1,0\rangle$ (הבדל של סימן מינוס בלבד).
+
+\subsection[זהות המכפלה הסקלרית $\vec{J}_1\cdot\vec{J}_2$ באמצעות אופרטורי סולם]{זהות אופרטורית ל-$\vec{J}_1\cdot\vec{J}_2$ באמצעות אופרטורי סולם\timestamp{02:18:15}}
+
+כאשר מבקשים להפעיל את $J^2 = J_1^2 + J_2^2 + 2\vec{J}_1\cdot\vec{J}_2$ (או אינטראקציות ספין--ספין מהצורה $\vec{S}_1\cdot\vec{S}_2$) ישירות על מצבי הבסיס הלא-מצומד $|j_1,m_1\rangle|j_2,m_2\rangle$, האיבר $J_{1z}J_{2z}$ אלכסוני ופשוט לחישוב, בעוד האיברים $J_{1x}J_{2x} + J_{1y}J_{2y}$ אינם מתחלפים עם $J_{1z}, J_{2z}$. לכן נוח להמירם לאופרטורי סולם שפעולתם על $|j, m\rangle$ ידועה במפורש.
+
+מהגדרות $J_\pm = J_x \pm i J_y$ מחלצים:
+\begin{equation}
+J_x = \frac{J_+ + J_-}{2}, \qquad J_y = \frac{J_+ - J_-}{2i}.
+\label{eq:Jx_Jy_ladder}
+\end{equation}
+נציב קשרים אלו במכפלה הסקלרית $\vec{J}_1\cdot\vec{J}_2 = J_{1x}J_{2x} + J_{1y}J_{2y} + J_{1z}J_{2z}$:
+\begin{align}
+J_{1x}J_{2x} + J_{1y}J_{2y}
+&= \frac{1}{4}(J_{1+} + J_{1-})(J_{2+} + J_{2-}) - \frac{1}{4}(J_{1+} - J_{1-})(J_{2+} - J_{2-}) \nonumber\\
+&= \frac{1}{4}\big(J_{1+}J_{2+} + J_{1+}J_{2-} + J_{1-}J_{2+} + J_{1-}J_{2-}\big) \nonumber\\
+&\quad - \frac{1}{4}\big(J_{1+}J_{2+} - J_{1+}J_{2-} - J_{1-}J_{2+} + J_{1-}J_{2-}\big) \nonumber\\
+&= \frac{1}{2}\big(J_{1+}J_{2-} + J_{1-}J_{2+}\big),
+\label{eq:Jxy_cancel}
+\end{align}
+כאשר הסימן המינוס בשורה הראשונה נובע מ-$(2i)^2 = -4$, והאיברים $J_{1+}J_{2+}$ ו-$J_{1-}J_{2-}$ מתקזזים במדויק. בהכפלה ב-$2$ והוספת רכיב $z$ מתקבלת הזהות האופרטורית השימושית:
+
+\begin{defbox}[breakable=false]{זהות המכפלה הסקלרית באמצעות אופרטורי סולם}
+עבור כל שני אופרטורי תנע זוויתי מתחלפים $\vec{J}_1, \vec{J}_2$:
+\begin{equation}
+2\vec{J}_1\cdot\vec{J}_2 = J_{1+}J_{2-} + J_{1-}J_{2+} + 2 J_{1z} J_{2z},
+\label{eq:2J1J2_id}
+\end{equation}
+ולכן ריבוע התנע הזוויתי הכולל ניתן לרישום ישיר בבסיס הלא-מצומד כ:
+\begin{equation}
+J^2 = J_1^2 + J_2^2 + J_{1+}J_{2-} + J_{1-}J_{2+} + 2 J_{1z} J_{2z}.
+\label{eq:J2_ladder_full}
+\end{equation}
+\end{defbox}
+
+שימו לב למשמעות הפיזיקלית השקופה של האיברים $J_{1+}J_{2-} + J_{1-}J_{2+}$: כל איבר מעלה את $m$ של חלקיק אחד ב-$1$ ומוריד בו-זמנית את $m$ של החלקיק השני ב-$1$ (פעולת "החלפת ספין" או \textenglish{flip-flop}), כך שסכום ההטלות $M = m_1 + m_2$ נשמר במדויק --- בהתאמה לכך ש-$[J^2, J_z] = 0$.
+
+\begin{aibox}[breakable=false]{אימות ישיר של ערכי $J^2$ על הטריפלט $|1,0\rangle$ ועל הסינגלט $|0,0\rangle$}
+נבדוק באמצעות~\eqref{eq:J2_ladder_full} את פעולת $J^2$ על שני המצבים $|\Phi_\pm\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle \pm |\downarrow\uparrow\rangle)$. לשני ספינים $1/2$ מתקיים $S_1^2 = S_2^2 = \frac{3}{4}\hbar^2\idop$, וכן $2 S_{1z} S_{2z}|\uparrow\downarrow\rangle = -\frac{\hbar^2}{2}|\uparrow\downarrow\rangle$ (ובאופן זהה על $|\downarrow\uparrow\rangle$). איברי ההחלפה פועלים כך:
+\[
+(S_{1+}S_{2-} + S_{1-}S_{2+})|\uparrow\downarrow\rangle = \hbar^2|\downarrow\uparrow\rangle,
+\qquad
+(S_{1+}S_{2-} + S_{1-}S_{2+})|\downarrow\uparrow\rangle = \hbar^2|\uparrow\downarrow\rangle.
+\]
+מכאן ש-$(S_{1+}S_{2-} + S_{1-}S_{2+})|\Phi_\pm\rangle = \pm\hbar^2|\Phi_\pm\rangle$, ובצירוף כלל האיברים מתקבל:
+\[
+J^2|\Phi_\pm\rangle = \hbar^2\left(\frac{3}{4} + \frac{3}{4} - \frac{1}{2} \pm 1\right)|\Phi_\pm\rangle = \hbar^2(1 \pm 1)|\Phi_\pm\rangle.
+\]
+עבור סימן $+$ (הטריפלט $|1,0\rangle$) מקבלים $2\hbar^2 = \hbar^2\cdot 1(1+1)$, כלומר $J=1$; ואילו עבור סימן $-$ (הסינגלט $|0,0\rangle$) מקבלים $0 = \hbar^2\cdot 0(0+1)$, כלומר $J=0$.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 4: CLEBSCH-GORDAN TABLES & EXAMPLES
+% ==============================================================================
+\clearpage
+\section{טבלאות ומקדמי קלבש--גורדן}
+
+בעוד שלשני ספינים $1/2$ קל לבנות את כל המצבים המצומדים ביד, עבור ערכים גבוהים יותר של $j_1$ ו-$j_2$ תהליך ההורדה והאורתוגונליזציה הופך ארוך. לפיכך מרכזים את מקדמי המעבר בין הבסיס הלא-מצומד לבסיס המצומד בטבלאות סטנדרטיות המכונות \textbf{טבלאות קלבש--גורדן} (\textenglish{Clebsch--Gordan, CG}). פרק זה מציג את מבנה הטבלאות, מדגים אותן במלואן עבור $1\otimes 1$ ועבור $1\otimes\frac{1}{2}$, ומנסח את כלל הסימטריה $M \leftrightarrow -M$.
+
+\subsection[מבנה טבלאות קלבש--גורדן והדוגמה $1\otimes 1$]{מבנה טבלאות קלבש--גורדן והדוגמה $j_1 = 1,\; j_2 = 1$\timestamp{02:25:40}}
+
+מקדמי קלבש--גורדן הם איברי המטריצה האוניטרית (הנבחרת ממשית ואורתוגונלית לפי מוסכמת קונדון--שורטלי) המקשרת בין שני הבסיסים:
+\begin{equation}
+|j_1, j_2; J, M\rangle = \sum_{\substack{m_1, m_2 \\ m_1 + m_2 = M}} \langle j_1, j_2; m_1, m_2 \mid J, M\rangle\, |j_1, m_1\rangle |j_2, m_2\rangle.
+\label{eq:cg_def}
+\end{equation}
+מכיוון שהתנאי $M = m_1 + m_2$ מפריד את המרחב לתת-מרחבים זרים לפי ערך $M$, טבלת קלבש--גורדן לכל זוג $(j_1, j_2)$ מתפרקת לסדרת \textbf{תת-טבלאות (בלוקים) ריבועיות}, אחת לכל ערך אפשרי של $M$. בכל בלוק כזה:
+\begin{itemize}
+  \item \textbf{השורות} מייצגות את כל הזוגות $(m_1, m_2)$ המקיימים $m_1 + m_2 = M$.
+  \item \textbf{העמודות} מייצגות את כל ערכי $J$ המותרים המקיימים $J \ge |M|$.
+  \item \textbf{קריאה לפי עמודה} נותנת את פיתוח המצב המצומד $|J, M\rangle$ בבסיס הלא-מצומד $|m_1, m_2\rangle$, ו\textbf{קריאה לפי שורה} נותנת את הפיתוח ההפוך של $|m_1, m_2\rangle$ בבסיס המצומד $|J, M\rangle$. כל שורה וכל עמודה מנורמלת לסכום ריבועים $1$ ואורתוגונלית לחברותיה.
+\end{itemize}
+
+נבחן את הדוגמה של חיבור שני תנעים זוויתיים $j_1 = 1$ ו-$j_2 = 1$. לכל חלקיק שלושה מצבים ($m_i \in \{+1, 0, -1\}$), ולכן ממד המרחב הכולל הוא $3 \times 3 = 9$. ערכי $J$ האפשריים הם $J \in \{2, 1, 0\}$, והפירוק לסכום ישר הוא:
+\begin{equation}
+\mathcal{H}^{(1)} \otimes \mathcal{H}^{(1)} = \mathcal{H}^{(2)} \oplus \mathcal{H}^{(1)} \oplus \mathcal{H}^{(0)},
+\qquad
+3 \times 3 = 9 = 5 + 3 + 1.
+\label{eq:1x1_decomp}
+\end{equation}
+הערכים האפשריים של ההטלה הכוללת $M = m_1 + m_2$ הם $M \in \{+2, +1, 0, -1, -2\}$. בטבלה~\ref{tab:cg_1x1} מרוכזים שלושת הבלוקים עבור $M \ge 0$:
+\begin{itemize}
+  \item \textbf{בלוק $M = +2$:} קיים צירוף יחיד $(m_1, m_2) = (1, 1)$ וערך יחיד $J = 2$, ולכן $|2, 2\rangle = |1, 1\rangle|1, 1\rangle$ (מקדם~$1$).
+  \item \textbf{בלוק $M = +1$:} שני צירופים $(1, 0)$ ו-$(0, 1)$ פורשים תת-מרחב דו-ממדי המכיל את $|2, 1\rangle$ ואת $|1, 1\rangle$ (הערך $J=0$ אינו אפשרי כי $J < |M|$). מהעמודה $J=2$ קוראים מיד:
+  \begin{equation}
+  |J=2, M=1\rangle = \frac{1}{\sqrt{2}}\Big(|1, 1\rangle|1, 0\rangle + |1, 0\rangle|1, 1\rangle\Big),
+  \label{eq:cg_1x1_21}
+  \end{equation}
+  ומהעמודה $J=1$ מקבלים את הצירוף האנטי-סימטרי $|J=1, M=1\rangle = \frac{1}{\sqrt{2}}(|1,1\rangle|1,0\rangle - |1,0\rangle|1,1\rangle)$.
+  \item \textbf{בלוק $M = 0$:} שלושת הצירופים $(1, -1)$, $(0, 0)$ ו-$(-1, 1)$ מאפשרים את כל שלושת הערכים $J = 2, 1, 0$. מהעמודה $J = 0$ קוראים למשל (בכתיב מקוצר $|m_1, m_2\rangle$ להטלות $m_1, m_2$ בלבד):
+  \begin{equation}
+  |J=0, M=0\rangle = \frac{1}{\sqrt{3}}|1, -1\rangle - \frac{1}{\sqrt{3}}|0, 0\rangle + \frac{1}{\sqrt{3}}|-1, 1\rangle.
+  \label{eq:cg_1x1_00}
+  \end{equation}
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{בלוקי קלבש--גורדן עבור $j_1 = 1 \otimes j_2 = 1$ (עבור $M = +2, +1, 0$). כל עמודה נותנת את פיתוח $|J, M\rangle$ בבסיס $|m_1, m_2\rangle$.}
+\label{tab:cg_1x1}
+\begin{english}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}c@{\hspace{1.0cm}}c@{\hspace{1.0cm}}c@{}}
+% Block M = +2
+\begin{tabular}{c|c}
+\multicolumn{2}{c}{\textbf{$M = +2$}} \\
+\toprule
+$(m_1, m_2)\;\backslash\; J$ & $2$ \\
+\midrule
+$(1, 1)$ & $1$ \\
+\bottomrule
+\end{tabular}
+&
+% Block M = +1
+\begin{tabular}{c|cc}
+\multicolumn{3}{c}{\textbf{$M = +1$}} \\
+\toprule
+$(m_1, m_2)\;\backslash\; J$ & $2$ & $1$ \\
+\midrule
+$(1, 0)$ & $\frac{1}{\sqrt{2}}$ & $\frac{1}{\sqrt{2}}$ \\[3pt]
+$(0, 1)$ & $\frac{1}{\sqrt{2}}$ & $-\frac{1}{\sqrt{2}}$ \\
+\bottomrule
+\end{tabular}
+&
+% Block M = 0
+\begin{tabular}{c|ccc}
+\multicolumn{4}{c}{\textbf{$M = 0$}} \\
+\toprule
+$(m_1, m_2)\;\backslash\; J$ & $2$ & $1$ & $0$ \\
+\midrule
+$(1, -1)$ & $\frac{1}{\sqrt{6}}$ & $\frac{1}{\sqrt{2}}$ & $\frac{1}{\sqrt{3}}$ \\[3pt]
+$(0, 0)$  & $\sqrt{\frac{2}{3}}$ & $0$ & $-\frac{1}{\sqrt{3}}$ \\[3pt]
+$(-1, 1)$ & $\frac{1}{\sqrt{6}}$ & $-\frac{1}{\sqrt{2}}$ & $\frac{1}{\sqrt{3}}$ \\
+\bottomrule
+\end{tabular}
+\end{tabular}
+\end{english}
+\end{table}
+
+\begin{aibox}[breakable=false]{גזירה מפורשת של בלוק $M=0$ בטבלת $1\otimes 1$}
+כדי לוודא את ערכי הבלוק $M=0$ בטבלה~\ref{tab:cg_1x1}, משתמשים ביחסי ההורדה של $j=1$:
+\[
+J_-|1, 1\rangle = \sqrt{2}\hbar\,|1, 0\rangle, \qquad J_-|1, 0\rangle = \sqrt{2}\hbar\,|1, -1\rangle.
+\]
+\begin{enumerate}
+  \item \textbf{עמודת $J=2$:} הפעלת $J_- = J_{1-} + J_{2-}$ על $|2,1\rangle = \frac{1}{\sqrt{2}}(|1,0\rangle + |0,1\rangle)$ נותנת באגף שמאל $\sqrt{6}\hbar|2,0\rangle$, ובאגף ימין $\frac{\sqrt{2}\hbar}{\sqrt{2}}(|0,0\rangle + |1,-1\rangle + |-1,1\rangle + |0,0\rangle) = \hbar(|1,-1\rangle + 2|0,0\rangle + |-1,1\rangle)$. חלוקה ב-$\sqrt{6}\hbar$ נותנת בדיוק $\frac{1}{\sqrt{6}}, \sqrt{\frac{2}{3}}, \frac{1}{\sqrt{6}}$.
+  \item \textbf{עמודת $J=1$:} הפעלת $J_-$ על $|1,1\rangle = \frac{1}{\sqrt{2}}(|1,0\rangle - |0,1\rangle)$ נותנת באגף שמאל $\sqrt{2}\hbar|1,0\rangle$, ובאגף ימין $\hbar(|0,0\rangle + |1,-1\rangle - |-1,1\rangle - |0,0\rangle) = \hbar(|1,-1\rangle - |-1,1\rangle)$ (רכיב $|0,0\rangle$ מתקזז), ומקבלים $\frac{1}{\sqrt{2}}, 0, -\frac{1}{\sqrt{2}}$.
+  \item \textbf{עמודת $J=0$:} וקטור מנורמל $(a, b, c)$ האורתוגונלי ל-$|1,0\rangle$ חייב לקיים $a = c$, ואורתוגונליות ל-$|2,0\rangle$ דורשת $\frac{2a}{\sqrt{6}} + b\sqrt{\frac{2}{3}} = 0 \implies b = -a$. מנרמול $3a^2 = 1$ מתקבל $\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}$.
+\end{enumerate}
+\end{aibox}
+
+\subsection[סימטריית $M \leftrightarrow -M$ וחיבור $1 \otimes \frac{1}{2}$]{סימטריית $M \leftrightarrow -M$ והדוגמה $j_1 = 1,\; j_2 = \frac{1}{2}$\timestamp{02:38:20}}
+
+בטבלאות קלבש--גורדן מודפסות מופיעים בדרך כלל הבלוקים בעלי $M \ge 0$ בלבד, משום שהבלוקים עבור $M < 0$ נגזרים מהם ישירות באמצעות סימטריית היפוך ההטלות $(m_1, m_2) \mapsto (-m_1, -m_2)$ ו-$M \mapsto -M$. תחת מוסכמת הפאזה הסטנדרטית (קונדון--שורטלי), כלל הסימטריה המדויק הוא:
+\begin{equation}
+\langle j_1, j_2; -m_1, -m_2 \mid J, -M\rangle
+= (-1)^{J - j_1 - j_2}\,\langle j_1, j_2; m_1, m_2 \mid J, M\rangle.
+\label{eq:cg_symmetry}
+\end{equation}
+פירוש הקשר~\eqref{eq:cg_symmetry} הוא שבמעבר מבלוק $+M$ לבלוק $-M$ (תוך החלפת שורות $(m_1, m_2) \to (-m_1, -m_2)$), \textbf{הגדלים והסימנים היחסיים בתוך כל עמודה זהים לחלוטין}; העמודות שבהן $j_1 + j_2 - J$ אי-זוגי מקבלות רק סימן מינוס כולל (פאזה גלובלית של $-1$ על אותו מצב עצמי). לדוגמה, בחיבור $1 \otimes 1$:
+\begin{itemize}
+  \item עבור $M = -2$: המצב היחיד הוא $|2, -2\rangle = |-1, -1\rangle$ (זהה לבלוק $M = +2$ עם $-1, -1$).
+  \item עבור $M = -1$: השורות הן $(-1, 0)$ ו-$(0, -1)$. עבור $J = 2$ מקבלים $(-1)^{2-2} = +1$, כלומר $|2, -1\rangle = \frac{1}{\sqrt{2}}(|-1,0\rangle + |0,-1\rangle)$; ועבור $J = 1$ מקבלים $(-1)^{1-2} = -1$, כלומר $|1, -1\rangle = \frac{1}{\sqrt{2}}(|0,-1\rangle - |-1,0\rangle)$ (שסימנו ההפוך ביחס ל-$\frac{1}{\sqrt{2}}(|-1,0\rangle - |0,-1\rangle)$ הוא פאזה כוללת בלבד עבור מצב יחיד, אך נדרש לעקביות עם $J_-|1,0\rangle = \sqrt{2}\hbar|1,-1\rangle$).
+\end{itemize}
+
+כדוגמה נוספת, החשובה במיוחד בפיזיקה אטומית (צימוד תנע זוויתי מסלולי $l=1$ עם ספין אלקטרון $s=\frac{1}{2}$), נבחן את החיבור $j_1 = 1$ עם $j_2 = \frac{1}{2}$. הממד הכולל הוא $3 \times 2 = 6$, והפירוק הוא:
+\begin{equation}
+\mathcal{H}^{(1)} \otimes \mathcal{H}^{(1/2)} = \mathcal{H}^{(3/2)} \oplus \mathcal{H}^{(1/2)},
+\qquad
+3 \times 2 = 6 = 4 + 2.
+\label{eq:1xhalf_decomp}
+\end{equation}
+ערכי $M$ המותרים הם $M \in \{+\frac{3}{2}, +\frac{1}{2}, -\frac{1}{2}, -\frac{3}{2}\}$, והספירה לפי בלוקים נותנת $1 + 2 + 2 + 1 = 6$ מצבים. הבלוקים עבור $M \ge 0$ (והבלוק $M = -\frac{1}{2}$ הנגזר מסימטריית~\eqref{eq:cg_symmetry}) מופיעים בטבלה~\ref{tab:cg_1xhalf}.
+
+\begin{table}[htbp]
+\centering
+\caption{בלוקי קלבש--גורדן עבור $j_1 = 1 \otimes j_2 = \frac{1}{2}$. הבלוק $M = -\frac{1}{2}$ מדגים את כלל הסימטריה~\eqref{eq:cg_symmetry}: עמודת $J=\frac{3}{2}$ שומרת על סימנה ($+1$), ועמודת $J=\frac{1}{2}$ מוכפלת ב-$-1$.}
+\label{tab:cg_1xhalf}
+\begin{english}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}c@{\hspace{0.85cm}}c@{\hspace{0.85cm}}c@{}}
+% Block M = +3/2
+\begin{tabular}{c|c}
+\multicolumn{2}{c}{\textbf{$M = +\frac{3}{2}$}} \\
+\toprule
+$(m_1, m_2)\;\backslash\; J$ & $\frac{3}{2}$ \\
+\midrule
+$(1, +\frac{1}{2})$ & $1$ \\
+\bottomrule
+\end{tabular}
+&
+% Block M = +1/2
+\begin{tabular}{c|cc}
+\multicolumn{3}{c}{\textbf{$M = +\frac{1}{2}$}} \\
+\toprule
+$(m_1, m_2)\;\backslash\; J$ & $\frac{3}{2}$ & $\frac{1}{2}$ \\
+\midrule
+$(1, -\frac{1}{2})$ & $\sqrt{\frac{1}{3}}$ & $\sqrt{\frac{2}{3}}$ \\[3pt]
+$(0, +\frac{1}{2})$ & $\sqrt{\frac{2}{3}}$ & $-\sqrt{\frac{1}{3}}$ \\
+\bottomrule
+\end{tabular}
+&
+% Block M = -1/2
+\begin{tabular}{c|cc}
+\multicolumn{3}{c}{\textbf{$M = -\frac{1}{2}$}} \\
+\toprule
+$(m_1, m_2)\;\backslash\; J$ & $\frac{3}{2}$ & $\frac{1}{2}$ \\
+\midrule
+$(-1, +\frac{1}{2})$ & $\sqrt{\frac{1}{3}}$ & $-\sqrt{\frac{2}{3}}$ \\[3pt]
+$(0, -\frac{1}{2})$  & $\sqrt{\frac{2}{3}}$ & $\sqrt{\frac{1}{3}}$ \\
+\bottomrule
+\end{tabular}
+\end{tabular}
+\end{english}
+\end{table}
+
+כדי לקרוא מתוך הטבלה מצב נתון --- למשל $|J = \frac{1}{2}, M = +\frac{1}{2}\rangle$ --- מאתרים את הבלוק $M = +\frac{1}{2}$ ואת העמודה $J = \frac{1}{2}$ ומקבלים מיד:
+\begin{equation}
+\left|J=\tfrac{1}{2},\, M=+\tfrac{1}{2}\right\rangle
+= \sqrt{\frac{2}{3}}\,\left|m_1=1,\, m_2=-\tfrac{1}{2}\right\rangle
+- \sqrt{\frac{1}{3}}\,\left|m_1=0,\, m_2=+\tfrac{1}{2}\right\rangle.
+\label{eq:cg_read_example}
+\end{equation}
+המשמעות הפיזיקלית של פיתוח זה מומחשת באיור~\ref{fig:cg_probabilities}: אם המערכת הוכנה במצב~\eqref{eq:cg_read_example} ומודדים את התנע הזוויתי של כל תת-מערכת בנפרד, נקבל $(m_1 = 1, m_2 = -\frac{1}{2})$ בהסתברות $\frac{2}{3}$ או $(m_1 = 0, m_2 = +\frac{1}{2})$ בהסתברות $\frac{1}{3}$; לעומת זאת, אם מעבירים את המערכת הכוללת דרך ניסוי שטרן--גרלך המודד את התנע הזוויתי הכולל, תתקבל תוצאה חדה ויחידה של $M = +\frac{1}{2}$ בוודאות מלאה ($100\%$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_cg_probabilities.pdf}
+\end{english}
+\caption{התפלגות ההסתברויות $|\langle m_1, m_2 \mid J, M\rangle|^2$ למציאת המערכת בכל מצב בסיס לא-מצומד עבור שני בלוקים מרכזיים: (סעיף~\textenglish{(a)}) בלוק $M=0$ בחיבור $1\otimes 1$ עבור $|2,0\rangle, |1,0\rangle, |0,0\rangle$; (סעיף~\textenglish{(b)}) בלוק $M=\frac{1}{2}$ בחיבור $1\otimes\frac{1}{2}$ עבור $|\frac{3}{2},\frac{1}{2}\rangle$ ו-$|\frac{1}{2},\frac{1}{2}\rangle$. בכל מצב מצומד סכום גבהי העמודות שווה בדיוק ל-$1$, בהתאמה לאוניטריות טבלת קלבש--גורדן.}
+\label{fig:cg_probabilities}
+\end{figure}
+
+\begin{rulebox}[breakable=false]{מתכון עבודה לשימוש בטבלאות קלבש--גורדן}
+\begin{enumerate}
+  \item מזהים את הטבלה המתאימה ל-$j_1 \otimes j_2$ ומוודאים ש-$|j_1 - j_2| \le J \le j_1 + j_2$ ו-$|M| \le J$.
+  \item בוחרים את הבלוק של $M = m_1 + m_2$ (עבור $M < 0$ משתמשים בבלוק $|M|$ עם החלפת סימני $m_1, m_2$ וכפל עמודת $J$ ב-$(-1)^{J-j_1-j_2}$).
+  \item לפיתוח $|J, M\rangle$ בבסיס הלא-מצומד קוראים את \textbf{עמודת} $J$; לפיתוח $|m_1, m_2\rangle$ בבסיס המצומד קוראים את \textbf{שורת} $(m_1, m_2)$.
+  \item מבצעים בדיקת נרמול מהירה: סכום ריבועי המקדמים בכל שורה ובכל עמודה חייב להיות שווה ל-$1$.
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

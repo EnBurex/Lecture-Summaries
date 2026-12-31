@@ -1,0 +1,809 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{3}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=Kqc3FUS2xkQ}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 3: מרחב הספין, מטריצות פאולי, יוצר הסיבובים וחיבור תנע זוויתי}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+\usetikzlibrary{decorations.markings,arrows.meta,calc,angles,quotes}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{26.10.2026}]{מרחב הספין, מטריצות פאולי, יוצר הסיבובים וחיבור תנע זוויתי}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{ריכוז התורה האלגברית של התנע הזוויתי:} מיחסי החילוף $[J_i, J_j] = i\hbar\varepsilon_{ijk}J_k$ ו-$[J^2, J_i] = 0$ ומאופרטורי הסולם $J_\pm = J_x \pm i J_y$ מתקבלים $[J_z, J_\pm] = \pm\hbar J_\pm$, $[J_+, J_-] = 2\hbar J_z$, הזהויות $J_\pm J_\mp = J^2 - J_z^2 \pm \hbar J_z$ ומקדמי הנרמול $|C^\pm_{j,m}|^2 = \hbar^2[j(j+1)-m(m\pm 1)] = \hbar^2(j\mp m)(j\pm m+1)$. דרישת אי-השליליות $|C^\pm_{j,m}|^2 \ge 0$ קוטעת את הסולם ב-$m_{\max}=j$ וב-$m_{\min}=-j$, מאלצת $j \in \{0,\frac{1}{2},1,\frac{3}{2},\dots\}$, ומפרידה את מרחב הילברט לתת-מרחבים עצמיים אורתונורמליים ($\langle j_1, m_1 | j_2, m_2 \rangle = \delta_{j_1 j_2}\delta_{m_1 m_2}$) של בוזונים ($j$ שלם) ושל פרמיונים ($j$ חצי-שלם).
+  \item \textbf{מרחב הספין-$1/2$ ומטריצות פאולי:} עבור $j = \frac{1}{2}$ מתקיים $S^2 = \frac{3}{4}\hbar^2\idop$, ובבסיס העצמי $\{|\uparrow\rangle = \binom{1}{0},\; |\downarrow\rangle = \binom{0}{1}\}$ של $S_z$ מתקבלת ההצגה המטריציונית $\vec{S} = \frac{\hbar}{2}\vec{\sigma}$, כאשר מטריצות פאולי $\sigma_x, \sigma_y, \sigma_z$ מקיימות $\sigma_i^2 = \idop$, $\{\sigma_i, \sigma_j\} = 2\delta_{ij}\idop$, $[\sigma_i, \sigma_j] = 2i\varepsilon_{ijk}\sigma_k$ ו-$\sigma_i\sigma_j = \delta_{ij}\idop + i\varepsilon_{ijk}\sigma_k$.
+  \item \textbf{לכסון $S_x, S_y$ ומדידות שטרן--גרלך עוקבות:} מאיזוטרופיות המרחב, הערכים העצמיים של $\sigma_x$ ו-$\sigma_y$ הם אף הם $\pm 1$, ומצביהם העצמיים הם הסופרפוזיציות $|\pm\rangle_x = \frac{1}{\sqrt{2}}(|\uparrow\rangle \pm |\downarrow\rangle)$ ו-$|\pm\rangle_y = \frac{1}{\sqrt{2}}(|\uparrow\rangle \pm i|\downarrow\rangle)$. לכן מתקן שטרן--גרלך שני בכיוון $z$ אינו מפצל מחדש אלומה ממוינת ב-$z$, ואילו מתקן מאונך בכיוון $x$ מפצל אותה בהסתברויות שוות $\frac{1}{2}$ ו-$\frac{1}{2}$.
+  \item \textbf{התנע הזוויתי כיוצר הסיבובים ומחזוריות $4\pi$:} מניתוח סיבוב אינפיניטסימלי $\vec{r}' = \vec{r} + d\vec{\alpha}\times\vec{r}$ של פונקציית גל $\psi'(\vec{r}) = \psi(\vec{r} - d\vec{\alpha}\times\vec{r})$ נובע שאופרטור הסיבוב האוניטרי בזווית $\alpha$ סביב ציר $\hat{n}$ הוא $U(\alpha,\hat{n}) = e^{-\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}$ (במקביל ל-$H$ כיוצר הזזות בזמן ול-$\vec{p}$ כיוצר הזזות במרחב). תחת סיבוב סביב $\hat{z}$ האופרטור $S_x$ מתמר לפי $S_x' = U^\dagger S_x U = \cos\alpha\,S_x - \sin\alpha\,S_y$ (מחזור $2\pi$), בעוד שספינור מתמר לפי $\binom{a}{b} \mapsto \binom{a e^{-i\alpha/2}}{b e^{+i\alpha/2}}$, צובר היפוך סימן $|\psi(2\pi)\rangle = -|\psi(0)\rangle$ בסיבוב שלם וחוזר לעצמו רק ב-$4\pi$.
+  \item \textbf{מבוא לחיבור תנע זוויתי ומערכת שני ספינים:} חיבור שני תנעים זוויתיים $\vec{J}_{\mathrm{tot}} = \vec{J}_1 + \vec{J}_2$ גורר $J_z^{\mathrm{tot}} = J_{1z} + J_{2z}$ ו-$J_-^{\mathrm{tot}} = J_{1-} + J_{2-}$. במרחב הארבע-ממדי של שני חלקיקי ספין-$1/2$ (הנפרש על ידי הבסיס החלקיקי $\{|\uparrow\uparrow\rangle, |\uparrow\downarrow\rangle, |\downarrow\uparrow\rangle, |\downarrow\downarrow\rangle\}$), זיהוי מצב המשקל העליון $|\uparrow\uparrow\rangle = |1,1\rangle$ והפעלה עוקבת של $J_-^{\mathrm{tot}} = S_-^{(1)} + S_-^{(2)}$ בונים את שלישיית $j_{\mathrm{tot}}=1$: $|1,0\rangle = \frac{1}{\sqrt{2}}(|\downarrow\uparrow\rangle + |\uparrow\downarrow\rangle)$ ו-$|1,-1\rangle = |\downarrow\downarrow\rangle$.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.4cm} R{4.3cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+אופרטור תנע זוויתי כללי, רכיביו, ריבועו ואופרטורי הסולם $J_\pm = J_x \pm i J_y$ & $\vec{J},\; J^2,\; J_i,\; J_\pm$ \\
+מצבים עצמיים משותפים מנורמלים של $J^2$ ו-$J_z$ ($j \in \{0,\frac{1}{2},1,\dots\}$) & $|j,m\rangle$ \\
+מקדמי הנרמול של אופרטורי הסולם: $J_\pm|j,m\rangle = C^\pm_{j,m}|j,m\pm 1\rangle$ & $C^+_{j,m},\; C^-_{j,m}$ \\
+אופרטור הספין במרחב $j = \frac{1}{2}$, ריבועו $S^2 = \frac{3}{4}\hbar^2\idop$ ואופרטורי הסולם שלו & $\vec{S},\; S^2,\; S_\pm$ \\
+מטריצות פאולי הדו-ממדיות חסרות הממדים ($\vec{S} = \frac{\hbar}{2}\vec{\sigma}$) ומטריצת היחידה & $\sigma_x, \sigma_y, \sigma_z,\; \idop$ \\
+מצבי הבסיס העצמי של $S_z$ ($\sigma_z$): $|\frac{1}{2},+\frac{1}{2}\rangle = \binom{1}{0}$ ו-$|\frac{1}{2},-\frac{1}{2}\rangle = \binom{0}{1}$ & $|\uparrow\rangle = |+\rangle_z,\; |\downarrow\rangle = |-\rangle_z$ \\
+מצבים עצמיים מנורמלים של $\sigma_x$ ושל $\sigma_y$ עם ערכים עצמיים $\pm 1$ & $|\pm\rangle_x,\; |\pm\rangle_y$ \\
+ציר סיבוב יחידתי, זווית סיבוב ווקטור סיבוב אינפיניטסימלי $d\vec{\alpha} = d\alpha\,\hat{n}$ & $\hat{n},\; \alpha,\; d\vec{\alpha}$ \\
+אופרטור הסיבוב האוניטרי בזווית $\alpha$ סביב $\hat{n}$: $U(\alpha,\hat{n}) = e^{-\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}$ & $U(\alpha,\hat{n})$ \\
+תנע זוויתי אורביטלי, ספין אלקטרון, ספין גרעין ותנע זוויתי אטומי כולל & $\vec{L},\; \vec{S},\; \vec{I},\; \vec{N}$ \\
+אופרטור התנע הזוויתי הכולל של שני תתי-מערכות, רכיבו $z$ ואופרטור ההורדה הכולל & $\vec{J}_{\mathrm{tot}},\; J_z^{\mathrm{tot}},\; J_-^{\mathrm{tot}}$ \\
+בסיס חלקיקי במרחב שני ספינים ומצבים עצמיים של התנע הזוויתי הכולל & $|m_1, m_2\rangle,\; |j_{\mathrm{tot}}, m_{\mathrm{tot}}\rangle$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: Summary of Angular Momentum Algebra & Eigenstates
+% ==============================================================================
+\section{ריכוז התורה האלגברית של התנע הזוויתי ומרחבים עצמיים}
+
+בהמשך לפיתוח התורה האלגברית המופשטת של התנע הזוויתי מהרצאה~\textenglish{2}, נרכז תחילה את כלל התוצאות המרכזיות הנובעות אך ורק מיחסי החילוף האופרטוריים, נבחן את ההתפצלות לתת-מרחבים עצמיים בעלי $j$ שלם וחצי-שלם, ונאסוף זהויות שימושיות המהוות את ארגז הכלים לניתוח מרחב הספין וחיבור תנעים זוויתיים.
+
+\subsection[יחסי חילוף, אופרטורי סולם ומקדמי נרמול]{יחסי חילוף, אופרטורי סולם ומקדמי נרמול\timestamp{00:00:00}}
+
+נקודת המוצא המופשטת של תורת התנע הזוויתי היא סט של ארבעה אופרטורים הרמיטיים $J_x, J_y, J_z$ ו-$J^2 = J_x^2 + J_y^2 + J_z^2$, המוגדרים אך ורק באמצעות יחסי החילוף היסודיים (הנובעים במקרה האורביטלי ישירות מיחס החילוף הקנוני $[x_i, p_j] = i\hbar\delta_{ij}$):
+\begin{equation}
+  [J_i, J_j] = i\hbar\varepsilon_{ijk}J_k, \qquad [J^2, J_i] = 0 \qquad (i, j, k \in \{x, y, z\}).
+  \label{eq:J_commutators}
+\end{equation}
+מאחר ש-$J^2$ מתחלף עם כל אחד מרכיבי $\vec{J}$, ניתן ללכסן בו-זמנית את $J^2$ ואת רכיב נבחר אחד, באופן מקובל $J_z$. נסמן את המצבים העצמיים המשותפים המנורמלים ב-$|j,m\rangle$, כך שמתקיימות משוואות הערכים העצמיים
+\begin{equation}
+  J^2 |j,m\rangle = \hbar^2 j(j+1)|j,m\rangle, \qquad J_z |j,m\rangle = \hbar m |j,m\rangle,
+  \label{eq:J_eigenvalues}
+\end{equation}
+כאשר הגורמים $\hbar^2$ ו-$\hbar$ מופרדים מטעמי ממדים בלבד כדי ש-$j$ ו-$m$ יהיו מספרים חסרי יחידות. בשלב ההגדרה טרם הונח כי $j$ שלם או חצי-שלם --- כל ערך עצמי אי-שלילי של $J^2/\hbar^2$ ניתן לכתיבה בצורה $j(j+1)$ עם $j \ge 0$.
+
+לחקר מבנה הספקטרום מגדירים את \textbf{אופרטורי הסולם} (העלייה והירידה) כצירופים הלינאריים הלא-הרמיטיים
+\begin{equation}
+  J_\pm = J_x \pm i J_y \qquad (J_+^\dagger = J_-).
+  \label{eq:J_pm_def}
+\end{equation}
+מיחסי החילוף היסודיים~\eqref{eq:J_commutators} נובעים מיד יחסי החילוף של אופרטורי הסולם:
+\begin{equation}
+  [J_z, J_\pm] = \pm\hbar J_\pm \quad \bigl(\hebmath{או}\; [J_\pm, J_z] = \mp\hbar J_\pm\bigr), \qquad [J_+, J_-] = 2\hbar J_z, \qquad [J^2, J_\pm] = 0.
+  \label{eq:J_pm_commutators}
+\end{equation}
+מהיחס $[J_z, J_\pm] = \pm\hbar J_\pm$ נובע כי הפעלת $J_\pm$ על מצב עצמי $|j,m\rangle$ משמרת את הערך העצמי של $J^2$ ומעלה או מורידה את הערך העצמי של $J_z$ ביחידה אחת של $\hbar$:
+\begin{equation}
+  J_\pm |j,m\rangle = C^\pm_{j,m} |j, m\pm 1\rangle.
+  \label{eq:J_pm_action}
+\end{equation}
+כלומר, קיומו של מצב עצמי יחיד $|j,m\rangle$ גורר אוטומטית את קיומה של שרשרת ("סולם") של מצבים עצמיים עם ערכי $m \pm 1, m \pm 2, \dots$ באותו תת-מרחב של $j$.
+
+במהלך חישוב מקדמי הנרמול $C^\pm_{j,m}$ מתקבלות שתי זהויות אופרטוריות שימושיות במיוחד, המקשרות את המכפלות $J_+ J_-$ ו-$J_- J_+$ לאופרטורים האלכסוניים $J^2$ ו-$J_z$:
+\begin{align}
+  J_+ J_- &= J^2 - J_z^2 + \hbar J_z, \label{eq:JpJm} \\
+  J_- J_+ &= J^2 - J_z^2 - \hbar J_z. \label{eq:JmJp}
+\end{align}
+זהויות אלו, יחד עם הקשר $J_x^2 + J_y^2 = J^2 - J_z^2$, מאפשרות להמיר ביטויים המכילים $J_x^2$ ו-$J_y^2$ בביטויים אלכסוניים בבסיס $|j,m\rangle$. הפעלת~\eqref{eq:JpJm}--\eqref{eq:JmJp} בין $\langle j,m|$ ל-$|j,m\rangle$ קובעת את הנורמה בריבוע של המצבים $J_\pm|j,m\rangle$:
+\begin{equation}
+  \bigl|C^\pm_{j,m}\bigr|^2 = \langle j,m | J_\mp J_\pm | j,m \rangle = \hbar^2\bigl[j(j+1) - m(m\pm 1)\bigr] = \hbar^2(j \mp m)(j \pm m + 1).
+  \label{eq:C_pm_sq}
+\end{equation}
+במוסכמת הפאזה התקנית (מוסכמת קונדון--שורטלי, שבה $C^\pm_{j,m}$ ממשי ואי-שלילי) מקבלים אפוא
+\begin{equation}
+  C^\pm_{j,m} = \hbar\sqrt{j(j+1) - m(m\pm 1)} = \hbar\sqrt{(j \mp m)(j \pm m + 1)}.
+  \label{eq:C_pm}
+\end{equation}
+
+\begin{aibox}[breakable=false]{אימות אלגברי של הפירוק לגורמים במקדמי הנרמול}
+פתיחת הסוגריים בצורה המפורקת ב-\eqref{eq:C_pm_sq} מאמתת ישירות את שתי הזהויות עבור הסימן העליון ($+$) והתחתון ($-$):
+\begin{align*}
+  (j - m)(j + m + 1) &= j^2 + jm + j - mj - m^2 - m = j(j+1) - m(m+1), \\
+  (j + m)(j - m + 1) &= j^2 - jm + j + mj - m^2 + m = j(j+1) - m(m-1).
+\end{align*}
+היתרון של הצורה המפורקת הוא שהיא חושפת במבט אחד את שורשי המקדם: $C^+_{j,m}$ מתאפס ב-$m = j$ (וכן ב-$m = -j-1$), ו-$C^-_{j,m}$ מתאפס ב-$m = -j$ (וכן ב-$m = j+1$).
+\end{aibox}
+
+\subsection[תנאי החיוביות, קוונטיזציה לשלמים ולחצי-שלמים ומרחבים עצמיים]{תנאי החיוביות, קוונטיזציה לשלמים ולחצי-שלמים ומרחבים עצמיים\timestamp{00:11:42}}
+
+מכיוון שהנורמה של כל וקטור במרחב הילברט היא אי-שלילית, חובה שיתקיים $|C^\pm_{j,m}|^2 \ge 0$ לכל מצב קיים $|j,m\rangle$. תנאי זה משתקף בשתי דרכים משלימות:
+\begin{enumerate}
+  \item \textbf{טיעון פיזיקלי (רכיב מול גודל כולל):} האופרטורים $J_x^2, J_y^2, J_z^2$ הם ריבועים של אופרטורים הרמיטיים, ולכן ערכיהם העצמיים ממשיים ואי-שליליים. מהשוויון $J_x^2 + J_y^2 = J^2 - J_z^2 \ge 0$ נובע כי לכל מצב $|j,m\rangle$ חייב להתקיים $m^2 \le j(j+1)$, כלומר ההיטל על ציר $z$ אינו יכול לעלות על גודל התנע הזוויתי הכולל.
+  \item \textbf{טיעון מתמטי (מניעת נרמול שלילי):} אם הסולם לא היה נקטע מלמעלה, הפעלה חוזרת של $J_+$ הייתה מגדילה את $m$ בצעדים של $1$ מעבר ל-$j$, ואז $j(j+1) - m(m+1) < 0$ בסתירה ל-$|C^+_{j,m}|^2 \ge 0$.
+\end{enumerate}
+
+כדי למנוע התבדרות של הערכים העצמיים וסתירה של נורמה שלילית ($|C^\pm_{j,m}|^2 < 0$), הסולם חייב להיקטע באופן מדויק משני צדדיו (בדומה לתנאי הקטיעה $a|0\rangle = 0$ באוסצילטור ההרמוני):
+\begin{equation}
+  m_{\max} = j \;\Longrightarrow\; J_+|j, j\rangle = 0, \qquad m_{\min} = -j \;\Longrightarrow\; J_-|j, -j\rangle = 0.
+  \label{eq:ladder_termination}
+\end{equation}
+אין מדובר בהוספת אקסיומה חדשה, אלא בהכרח לוגי מתוך חוקי מרחב הילברט ויחסי החילוף. כעת, מכיוון שמתחילים מ-$m_{\min} = -j$ ועולים בצעדים שלמים של $+1$ עד שמגיעים בדיוק ל-$m_{\max} = +j$ (ולהפך בירידה מ-$+j$ ל-$-j$), ההפרש $m_{\max} - m_{\min} = 2j$ חייב להיות מספר שלם אי-שלילי $N \in \{0, 1, 2, \dots\}$. מכאן נובעת הקוונטיזציה היסודית של התנע הזוויתי:
+\begin{equation}
+  j \in \left\{0,\; \frac{1}{2},\; 1,\; \frac{3}{2},\; 2,\; \dots\right\}, \qquad m \in \{-j, -j+1, \dots, j-1, j\}.
+  \label{eq:j_m_quantization}
+\end{equation}
+
+\begin{defbox}[breakable=false]{מבנה המרחבים העצמיים המשותפים של $J^2$ ו-$J_z$}
+לכל ערך מותר $j \in \{0, \frac{1}{2}, 1, \frac{3}{2}, \dots\}$ מתאים תת-מרחב עצמי סגור מממד $2j+1$ הנפרש על ידי הווקטורים $\{|j, m\rangle\}_{m=-j}^{j}$. מצבים אלו מהווים קבוצה אורתונורמלית שלמה:
+\begin{equation}
+  \langle j_1, m_1 | j_2, m_2 \rangle = \delta_{j_1, j_2}\,\delta_{m_1, m_2}.
+  \label{eq:jm_orthonormality}
+\end{equation}
+תת-המרחבים בעלי $j$ שלם מאפיינים \textbf{בוזונים} (וכן תנע זוויתי אורביטלי $\ell$), ואילו תת-המרחבים בעלי $j$ חצי-שלם מאפיינים \textbf{פרמיונים} (ובראשם חלקיקי ספין-$1/2$ כגון אלקטרון, פרוטון ונויטרון).
+\end{defbox}
+
+עבודה בפורמליזם המופשט של וקטורי מצב ואופרטורים לינאריים חיונית במיוחד עבור $j$ חצי-שלם: בעוד שלתנע הזוויתי האורביטלי $\vec{L}$ קיים ייצוג מרחבי באמצעות פונקציות גל ($Y_{\ell m}(\theta,\phi)$), למצבי הספין $j = \frac{1}{2}$ אין ייצוג מרחבי כפונקציות על פני הספירה. דימוי קלאסי של "אלקטרון המסתובב סביב עצמו" מוביל מיד לסתירה, שכן חלקיק נקודתי היה נדרש למהירות סיבוב אינסופית כדי לשאת תנע זוויתי סופי מסדר $\hbar/2$. הספין הוא אפוא דרגת חופש קוונטית פנימית טהורה של חלקיקים יסודיים, המקיימת את אותה אלגברת תנע זוויתי~\eqref{eq:J_commutators}.
+
+מבנה תת-המרחבים הראשונים מוצג באיור~\ref{fig:ladder_multiplets} ומסוכם בטבלה~\ref{tab:multiplets}. חלקיקים יסודיים בטבע מופיעים עם ספין פנימי $0$, $\frac{1}{2}$ או $1$ (וחלקיקים בעלי $j$ גבוה יותר, כגון $j=\frac{3}{2}$ או $j=2$, נוצרים מחיבור תנע זוויתי אורביטלי עם ספין, כמו באטום המימן במצב $\ell=1$ עם ספין $\frac{1}{2}$, או במערכות מורכבות).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.95\textwidth]{figures/fig_ladder_multiplets.pdf}
+\end{english}
+\caption{מבנה הסולמות והתת-מרחבים העצמיים של $J^2$ ו-$J_z$ עבור $j = 0, \frac{1}{2}, 1, \frac{3}{2}, 2$. המצבים בעלי $j$ שלם (כחול) מתאימים לבוזונים ובעלי ממד אי-זוגי, ואילו המצבים בעלי $j$ חצי-שלם (אדום) מתאימים לפרמיונים ובעלי ממד זוגי. אופרטורי הסולם $J_+$ ו-$J_-$ מעבירים בין שלבים סמוכים עד לקטיעה על גבולות המעטפת $m = \pm j$ (קווים מקווקווים באפור).}
+\label{fig:ladder_multiplets}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{R{3.2cm} R{6.2cm} R{2.8cm} R{2.4cm}}
+\toprule
+\textbf{סוג חלקיק / תפקיד} & \textbf{וקטורי הבסיס $|j,m\rangle$} & \textbf{ערכי $m$} & \textbf{$j$ (ממד $2j+1$)} \\
+\midrule
+בוזון סקלרי & $|0,0\rangle$ & $0$ & $0$ ($1$) \\
+פרמיון --- ספין-$1/2$ & $|\frac{1}{2},-\frac{1}{2}\rangle,\; |\frac{1}{2},+\frac{1}{2}\rangle$ & $-\frac{1}{2},\; +\frac{1}{2}$ & $\frac{1}{2}$ ($2$) \\
+בוזון וקטורי / אורביטלי & $|1,-1\rangle,\; |1,0\rangle,\; |1,1\rangle$ & $-1,\; 0,\; +1$ & $1$ ($3$) \\
+פרמיון מורכב (כגון $\ell=1, s=\frac{1}{2}$) & $|\frac{3}{2},-\frac{3}{2}\rangle,\; |\frac{3}{2},-\frac{1}{2}\rangle,\; |\frac{3}{2},\frac{1}{2}\rangle,\; |\frac{3}{2},\frac{3}{2}\rangle$ & $-\frac{3}{2}, -\frac{1}{2}, \frac{1}{2}, \frac{3}{2}$ & $\frac{3}{2}$ ($4$) \\
+\bottomrule
+\end{tabular}
+\caption{תת-המרחבים העצמיים הנמוכים של $J^2$ ו-$J_z$ והחלוקה לבוזונים ($j$ שלם) ולפרמיונים ($j$ חצי-שלם).}
+\label{tab:multiplets}
+\end{table}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 2: Spin-1/2 Space, Pauli Matrices & Sequential Stern-Gerlach
+% ==============================================================================
+\section{מרחב הספין-$1/2$, מטריצות פאולי וניסוי שטרן--גרלך עוקב}
+
+כדי להפוך את הפורמליזם המופשט של פרק~1 לייצוג קונקרטי לחישובים פיזיקליים, נתמקד בתת-המרחב החשוב ביותר בחלקיקים יסודיים --- תת-המרחב הדו-ממדי של ספין-$1/2$ (למשל ספין האלקטרון).
+
+\subsection[הצגה מטריציונית של אופרטורי הספין ומטריצות פאולי]{הצגה מטריציונית של אופרטורי הספין ומטריצות פאולי\timestamp{00:28:14}}
+
+לאופרטור התנע הזוויתי הפועל בתוך מרחב הספין מקובל להקדיש את הסימון $\vec{S} = (S_x, S_y, S_z)$ עם $S^2 = S_x^2 + S_y^2 + S_z^2$. מאחר שבמרחב ספין-$1/2$ קיים ערך יחיד $s = \frac{1}{2}$, הערך העצמי של $S^2$ קבוע לכל מצב במרחב:
+\begin{equation}
+  S^2 \left|\frac{1}{2}, m_s\right\rangle = \hbar^2 \frac{1}{2}\left(\frac{1}{2}+1\right)\left|\frac{1}{2}, m_s\right\rangle = \frac{3}{4}\hbar^2 \left|\frac{1}{2}, m_s\right\rangle.
+  \label{eq:S2_eigenvalue}
+\end{equation}
+לנוחות הכתיב נסמן את שני מצבי הבסיס העצמי של $S_z$ כווקטורי עמודה דו-ממדיים (ספינורים):
+\begin{equation}
+  \left|\frac{1}{2}, +\frac{1}{2}\right\rangle \equiv |+\rangle_z \equiv |\uparrow\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad
+  \left|\frac{1}{2}, -\frac{1}{2}\right\rangle \equiv |-\rangle_z \equiv |\downarrow\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+  \label{eq:spin_basis}
+\end{equation}
+בבסיס אורתונורמלי זה ניתן לייצג כל אופרטור במרחב הספין כמטריצה $2\times 2$. ראשית, האופרטורים האלכסוניים $S^2$ ו-$S_z$ נתונים ישירות על ידי ערכיהם העצמיים:
+\begin{equation}
+  S^2 = \frac{3}{4}\hbar^2 \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \frac{3}{4}\hbar^2 \idop, \qquad
+  S_z = \frac{\hbar}{2} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+  \label{eq:S2_Sz_matrices}
+\end{equation}
+שנית, כדי למצוא את מטריצות אופרטורי הסולם $S_+$ ו-$S_-$, נציב $j=\frac{1}{2}$ בנוסחת המקדם~\eqref{eq:C_pm}:
+\begin{equation}
+  C^+_{\frac{1}{2}, -\frac{1}{2}} = \hbar\sqrt{\frac{3}{4} - \left(-\frac{1}{2}\right)\left(\frac{1}{2}\right)} = \hbar, \qquad
+  C^-_{\frac{1}{2}, +\frac{1}{2}} = \hbar\sqrt{\frac{3}{4} - \left(\frac{1}{2}\right)\left(-\frac{1}{2}\right)} = \hbar,
+\end{equation}
+בעוד ש-$S_+|\uparrow\rangle = 0$ ו-$S_-|\downarrow\rangle = 0$. מכאן מתקבלות המטריצות:
+\begin{equation}
+  S_+ = \hbar\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad
+  S_- = \hbar\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}.
+  \label{eq:S_pm_matrices}
+\end{equation}
+בבדיקה ישירה רואים כי $S_+\binom{1}{0} = \binom{0}{0}$ ו-$S_+\binom{0}{1} = \hbar\binom{1}{0}$, וכן $S_-\binom{1}{0} = \hbar\binom{0}{1}$ ו-$S_-\binom{0}{1} = \binom{0}{0}$, כנדרש. מהיפוך הגדרת אופרטורי הסולם~\eqref{eq:J_pm_def} מתקבלים הרכיבים האופקיים:
+\begin{align}
+  S_x &= \frac{1}{2}(S_+ + S_-) = \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \label{eq:Sx_matrix} \\
+  S_y &= \frac{1}{2i}(S_+ - S_-) = \frac{\hbar}{2}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}. \label{eq:Sy_matrix}
+\end{align}
+
+בהפרדת קבוע הממדים $\frac{\hbar}{2}$ מכל שלושת הרכיבים מגדירים את שלוש \textbf{מטריצות פאולי} (\textenglish{Pauli Matrices}) חסרות הממדים $\sigma_x, \sigma_y, \sigma_z$, כך ש-$\vec{S} = \frac{\hbar}{2}\vec{\sigma}$.
+
+\begin{defbox}[breakable=false]{מטריצות פאולי והאלגברה שלהן}
+שלוש מטריצות פאולי בבסיס העצמי של $\sigma_z$ הן המטריצות ההרמיטיות חסרות העקבה:
+\begin{equation}
+  \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
+  \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+  \label{eq:pauli_matrices}
+\end{equation}
+מטריצות אלו מקיימות את מכלול הזהויות האלגבריות הבא ($i, j, k \in \{x, y, z\}$):
+\begin{align}
+  \sigma_x^2 &= \sigma_y^2 = \sigma_z^2 = \idop, \label{eq:pauli_sq} \\
+  \{\sigma_i, \sigma_j\} &\equiv \sigma_i\sigma_j + \sigma_j\sigma_i = 2\delta_{ij}\idop, \qquad
+  [\sigma_i, \sigma_j] = 2i\varepsilon_{ijk}\sigma_k, \label{eq:pauli_comm_anti} \\
+  \sigma_i\sigma_j &= \delta_{ij}\idop + i\varepsilon_{ijk}\sigma_k, \qquad
+  \frac{1}{2}\mathrm{Tr}(\sigma_i\sigma_j) = \delta_{ij}. \label{eq:pauli_product}
+\end{align}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{אימות זהות המכפלה והבחנה בין אנטי-חילופיות לאורתוגונליות}
+לעיתים נוטים לבלבל בין האורתוגונליות של מטריצות פאולי לבין התאפסות המכפלה הרגילה שלהן. בפועל, עבור $i \ne j$ מכפלת שתי מטריצות פאולי אינה אפס, למשל:
+\[
+  \sigma_x\sigma_y = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix} = i\sigma_z, \qquad
+  \sigma_y\sigma_x = -i\sigma_z.
+\]
+חיבור שתי המכפלות נותן את האנטי-קומוטטור $\{\sigma_x, \sigma_y\} = 0$ (כלומר מטריצות פאולי שונות \textbf{אנטי-מתחלפות}), וחיסורן נותן $[\sigma_x, \sigma_y] = 2i\sigma_z$ (המתאים ל-$[S_x, S_y] = i\hbar S_z$). חיבור משוואות~\eqref{eq:pauli_comm_anti} וחלוקה ב-$2$ מניבים מיד את זהות המכפלה המאוחדת $\sigma_i\sigma_j = \delta_{ij}\idop + i\varepsilon_{ijk}\sigma_k$, ומכיוון ש-$\mathrm{Tr}(\sigma_k) = 0$ ו-$\mathrm{Tr}(\idop) = 2$, מתקבלת גם אורתוגונליות העקבה $\frac{1}{2}\mathrm{Tr}(\sigma_i\sigma_j) = \delta_{ij}$.
+\end{aibox}
+
+טבלה~\ref{tab:spin_operators} מרכזת את הייצוגים המטריציוניים והתכונות העיקריות של כלל אופרטורי הספין-$1/2$ בבסיס $\{|\uparrow\rangle, |\downarrow\rangle\}$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{R{4.4cm} R{3.6cm} R{4.6cm} R{2.4cm}}
+\toprule
+\textbf{תכונות וערכים עצמיים} & \textbf{מטריצה ($2\times 2$)} & \textbf{הגדרה / קשר לפאולי} & \textbf{אופרטור} \\
+\midrule
+אלכסוני; ערך עצמי יחיד $\frac{3}{4}\hbar^2$ & $\frac{3}{4}\hbar^2\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ & $S_x^2 + S_y^2 + S_z^2 = \frac{3}{4}\hbar^2\idop$ & $S^2$ \\[5pt]
+הרמיטי, אלכסוני; ערכים עצמיים $\pm\frac{\hbar}{2}$ & $\frac{\hbar}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ & $\frac{\hbar}{2}\sigma_z$ & $S_z$ \\[5pt]
+הרמיטי; ערכים עצמיים $\pm\frac{\hbar}{2}$ & $\frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ & $\frac{1}{2}(S_+ + S_-) = \frac{\hbar}{2}\sigma_x$ & $S_x$ \\[5pt]
+הרמיטי; ערכים עצמיים $\pm\frac{\hbar}{2}$ & $\frac{\hbar}{2}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$ & $\frac{1}{2i}(S_+ - S_-) = \frac{\hbar}{2}\sigma_y$ & $S_y$ \\[5pt]
+לא-הרמיטי ($S_+^\dagger = S_-$), נילפוטנטי ($S_\pm^2 = 0$) & $\hbar\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix},\; \hbar\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ & $S_x \pm i S_y = \frac{\hbar}{2}(\sigma_x \pm i\sigma_y)$ & $S_+,\; S_-$ \\
+\bottomrule
+\end{tabular}
+\caption{ריכוז אופרטורי הספין-$1/2$ והצגתם המטריציונית בבסיס העצמי של $S_z$.}
+\label{tab:spin_operators}
+\end{table}
+
+\subsection[לכסון $S_x$ ו-$S_y$ ופיזיקת מדידות שטרן--גרלך עוקבות]{לכסון $S_x$ ו-$S_y$ ופיזיקת מדידות שטרן--גרלך עוקבות\timestamp{00:44:19}}
+
+בבחירת הבסיס~\eqref{eq:spin_basis} לכסנו באופן שרירותי את $\sigma_z$:
+\begin{equation}
+  \sigma_z |\pm\rangle_z = \pm 1\, |\pm\rangle_z.
+  \label{eq:sigma_z_eig}
+\end{equation}
+נשאל כעת מהם הערכים העצמיים והמצבים העצמיים של הרכיבים האחרים, $\sigma_x$ ו-$\sigma_y$. עוד לפני החישוב המפורש, עיקרון האיזוטרופיות של המרחב התלת-ממדי קובע כי לא קיים דבר המייחד פיזיקלית את ציר $z$ על פני ציר $x$ או ציר $y$ --- בחירת הציר $z$ היא שרירותית בלבד. מכיוון שהערכים העצמיים של אופרטור הרמיטי הם תוצאות המדידה הפיזיקליות האפשריות, הערכים העצמיים של $\sigma_x$ ושל $\sigma_y$ חייבים להיות אף הם $\pm 1$ (ובהתאמה $\pm\frac{\hbar}{2}$ עבור $S_x$ ו-$S_y$):
+\begin{equation}
+  \sigma_x |\pm\rangle_x = \pm 1\, |\pm\rangle_x, \qquad \sigma_y |\pm\rangle_y = \pm 1\, |\pm\rangle_y.
+  \label{eq:sigma_xy_eig}
+\end{equation}
+פתרון בעיית הערכים העצמיים עבור המטריצות $\sigma_x$ ו-$\sigma_y$ בבסיס $\{|\uparrow\rangle, |\downarrow\rangle\}$ מניב את המצבים העצמיים המנורמלים:
+\begin{align}
+  |\pm\rangle_x &= \frac{1}{\sqrt{2}}\bigl(|\uparrow\rangle \pm |\downarrow\rangle\bigr) = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm 1 \end{pmatrix}, \label{eq:pm_x} \\
+  |\pm\rangle_y &= \frac{1}{\sqrt{2}}\bigl(|\uparrow\rangle \pm i|\downarrow\rangle\bigr) = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm i \end{pmatrix}. \label{eq:pm_y}
+\end{align}
+
+\begin{aibox}[breakable=false, top=3pt, bottom=3pt]{בדיקה מפורשת של משוואות הערכים העצמיים והאורתונורמליות}
+הצבה ישירה של~\eqref{eq:pm_x}--\eqref{eq:pm_y} במשוואות המטריציוניות מאמתת את הערכים העצמיים והסימנים:
+\begin{align*}
+  \sigma_x |\pm\rangle_x &= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm 1 \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} \pm 1 \\ 1 \end{pmatrix} = \pm|\pm\rangle_x, \\
+  \sigma_y |\pm\rangle_y &= \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \pm i \end{pmatrix} = \frac{1}{\sqrt{2}}\begin{pmatrix} \pm 1 \\ i \end{pmatrix} = \pm|\pm\rangle_y.
+\end{align*}
+בנוסף, $\langle +|_x|-\rangle_x = \frac{1}{2}(1 - 1) = 0$, ובלקיחת הצמוד המרוכב $\langle +|_y = \frac{1}{\sqrt{2}}(1, -i)$ מתקבל $\langle +|_y|-\rangle_y = \frac{1}{2}\bigl(1 + (-i)(-i)\bigr) = 0$. באופן הפוך: $|\uparrow\rangle = \frac{1}{\sqrt{2}}(|+\rangle_x + |-\rangle_x)$ ו-$|\downarrow\rangle = \frac{1}{\sqrt{2}}(|+\rangle_x - |-\rangle_x)$.
+\end{aibox}
+
+המבנה האלגברי של~\eqref{eq:pm_x}--\eqref{eq:pm_y} מספק תובנה פיזיקלית עמוקה: המצבים העצמיים בכיוונים $x$ ו-$y$ אינם "מצבים חדשים" מחוץ למרחב הדו-ממדי, אלא \textbf{סופרפוזיציות} של $|\uparrow\rangle$ ושל $|\downarrow\rangle$. כאשר חלקיק נמצא במצב עצמי של $S_x$ (כגון $|+\rangle_x$), התנע הזוויתי שלו מכוון לאורך $+x$, ובממוצע ההיטל שלו על ציר $z$ מתאפס --- בדומה לווקטור קלאסי המאונך לציר $z$:
+\begin{equation}
+  \langle S_z \rangle_{|+\rangle_x} = \langle +|_x S_z |+\rangle_x = \frac{1}{2}\left(+\frac{\hbar}{2}\right) + \frac{1}{2}\left(-\frac{\hbar}{2}\right) = 0.
+  \label{eq:Sz_exp_in_x}
+\end{equation}
+ואולם, בניגוד לפיזיקה הקלאסית, במדידה בודדת של $S_z$ לעולם לא מתקבל הערך $0$: במקום זאת מתקבלת התוצאה $+\frac{\hbar}{2}$ בהסתברות $|\langle\uparrow|+\rangle_x|^2 = \frac{1}{2}$ או $-\frac{\hbar}{2}$ בהסתברות $|\langle\downarrow|+\rangle_x|^2 = \frac{1}{2}$.
+
+תופעה זו מודגמת באופן ישיר במערכי \textbf{ניסוי שטרן--גרלך עוקבים} (איור~\ref{fig:sequential_sg}):
+\begin{itemize}
+  \item \textbf{שני מתקנים באותו כיוון ($\mathrm{SG}_z \to \mathrm{SG}_z$):} אלומה אטומית בלתי מקוטבת מתפצלת במתקן הראשון לשתי אלומות המתאימות ל-$|\uparrow\rangle$ ול-$|\downarrow\rangle$. אם חוסמים את האלומה התחתונה ומעבירים רק את $|\uparrow\rangle$ דרך מתקן שטרן--גרלך שני המכוון אף הוא לאורך $z$, האלומה \textbf{אינה מתפצלת מחדש} --- כל האטומים נמדדים שוב עם $m_s = +\frac{1}{2}$.
+  \item \textbf{שני מתקנים בכיוונים מאונכים ($\mathrm{SG}_z \to \mathrm{SG}_x$):} אם מעבירים את האלומה הממוינת $|\uparrow\rangle$ דרך מתקן שני המודד לאורך ציר $x$, האלומה \textbf{מתפצלת מחדש לשתי אלומות שוות עוצמה}, שכן $|\uparrow\rangle = \frac{1}{\sqrt{2}}(|+\rangle_x + |-\rangle_x)$ הוא תערובת קוהרנטית שווה של שני המצבים העצמיים של $S_x$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.80, >=Stealth]
+  % ===== Top panel (a): SG_z -> SG_z =====
+  \node[anchor=west, font=\small\bfseries, navy] at (-0.2, 3.10) {\texthebrew{(א) מדידות עוקבות לאורך אותו ציר ($\mathrm{SG}_z \to \mathrm{SG}_z$): אין פיצול נוסף}};
+
+  % Oven
+  \draw[fill=slate!15, draw=slate, thick, rounded corners=1.5pt] (0, 1.50) rectangle (1.1, 2.20);
+  \node[font=\footnotesize] at (0.55, 1.85) {\texthebrew{מקור}};
+  \draw[->, very thick, navy] (1.1, 1.85) -- (2.1, 1.85);
+
+  % SG_z 1
+  \draw[fill=navy!12, draw=navy, thick, rounded corners=2pt] (2.1, 1.32) rectangle (3.7, 2.38);
+  \node[font=\small\bfseries, navy] at (2.9, 1.85) {$\mathrm{SG}_z$};
+
+  % Upper & lower beams
+  \draw[->, very thick, navy] (3.7, 2.02) -- (5.9, 2.30);
+  \node[above, font=\footnotesize, navy] at (4.85, 2.20) {$|\uparrow\rangle_z$};
+  \draw[thick, burgundy] (3.7, 1.68) -- (4.7, 1.44);
+  \draw[line width=2.2pt, burgundy] (4.7, 1.26) -- (4.7, 1.62);
+  \node[below, font=\footnotesize, burgundy] at (4.5, 1.24) {\texthebrew{חסימת $|\downarrow\rangle_z$}};
+
+  % SG_z 2
+  \draw[fill=navy!12, draw=navy, thick, rounded corners=2pt] (5.9, 1.78) rectangle (7.5, 2.82);
+  \node[font=\small\bfseries, navy] at (6.7, 2.30) {$\mathrm{SG}_z$};
+
+  % Output single beam
+  \draw[->, very thick, navy] (7.5, 2.40) -- (9.8, 2.60);
+  \node[right, font=\footnotesize, navy] at (9.85, 2.60) {$100\%\; |\uparrow\rangle_z$};
+  \draw[dashed, slate] (7.5, 2.18) -- (9.8, 1.95);
+  \node[right, font=\footnotesize, slate] at (9.85, 1.95) {$0\%\; |\downarrow\rangle_z$};
+
+  % Separator line
+  \draw[slate!40, dashed] (-0.2, 0.65) -- (12.0, 0.65);
+
+  % ===== Bottom panel (b): SG_z -> SG_x =====
+  \node[anchor=west, font=\small\bfseries, burgundy] at (-0.2, 0.35) {\texthebrew{(ב) מדידות עוקבות בצירים מאונכים ($\mathrm{SG}_z \to \mathrm{SG}_x$): פיצול מחדש $50\% / 50\%$}};
+
+  % Oven
+  \draw[fill=slate!15, draw=slate, thick, rounded corners=1.5pt] (0, -1.25) rectangle (1.1, -0.55);
+  \node[font=\footnotesize] at (0.55, -0.90) {\texthebrew{מקור}};
+  \draw[->, very thick, navy] (1.1, -0.90) -- (2.1, -0.90);
+
+  % SG_z 1
+  \draw[fill=navy!12, draw=navy, thick, rounded corners=2pt] (2.1, -1.42) rectangle (3.7, -0.38);
+  \node[font=\small\bfseries, navy] at (2.9, -0.90) {$\mathrm{SG}_z$};
+
+  % Upper & lower beams
+  \draw[->, very thick, navy] (3.7, -0.72) -- (5.9, -0.45);
+  \node[above, font=\footnotesize, navy] at (4.85, -0.52) {$|\uparrow\rangle_z$};
+  \draw[thick, burgundy] (3.7, -1.08) -- (4.7, -1.35);
+  \draw[line width=2.2pt, burgundy] (4.7, -1.55) -- (4.7, -1.15);
+  \node[below, font=\footnotesize, burgundy] at (4.5, -1.57) {\texthebrew{חסימת $|\downarrow\rangle_z$}};
+
+  % SG_x 2
+  \draw[fill=burgundy!10, draw=burgundy, thick, rounded corners=2pt] (5.9, -0.98) rectangle (7.5, 0.08);
+  \node[font=\small\bfseries, burgundy] at (6.7, -0.45) {$\mathrm{SG}_x$};
+
+  % Output split beams
+  \draw[->, very thick, burgundy] (7.5, -0.32) -- (9.8, -0.05);
+  \node[right, font=\footnotesize, burgundy] at (9.85, -0.05) {$50\%\; |+\rangle_x$};
+  \draw[->, very thick, ochre] (7.5, -0.58) -- (9.8, -0.90);
+  \node[right, font=\footnotesize, ochre] at (9.85, -0.90) {$50\%\; |-\rangle_x$};
+\end{tikzpicture}
+\end{english}
+\caption{מערכי שטרן--גרלך עוקבים: (א) $\mathrm{SG}_z \to \mathrm{SG}_z$ משמר $100\%$ מהאלומה $|\uparrow\rangle_z$ ללא פיצול; (ב) $\mathrm{SG}_z \to \mathrm{SG}_x$ מפצל אותה $50\%/50\%$ בין $|+\rangle_x$ (אדום) לבין $|-\rangle_x$ (כתום), כי $|\uparrow\rangle_z = \frac{1}{\sqrt{2}}(|+\rangle_x + |-\rangle_x)$.}
+\label{fig:sequential_sg}
+\end{figure}
+
+ניסוי זה ממחיש באופן מוחשי את עקרון היסוד של תורת המדידה הקוונטית: הערכים האפשריים של כל מדידה פיזיקלית הם הערכים העצמיים של האופרטור ההרמיטי המייצג את הגודל הנמדד --- בין אם הספקטרום בדיד (כגון $J_z$ ואנרגיות של מצבים קשורים) ובין אם רציף (כגון מיקום ותנע של חלקיק חופשי).
+
+\begin{rulebox}[breakable=false, top=3pt, bottom=3pt]{כלל עבודה למדידות ספין בצירים שונים}
+כל מצב עצמי של מרכיב ספין לאורך ציר אחד הוא סופרפוזיציה שוות-משקל של שני המצבים העצמיים לאורך כל ציר מאונך לו: $\bigl|\langle \pm |_x \uparrow\rangle\bigr|^2 = \bigl|\langle \pm |_y \uparrow\rangle\bigr|^2 = \bigl|\langle \pm |_y \pm\rangle_x\bigr|^2 = \frac{1}{2}$. מדידה לאורך ציר מאונך "מוחקת" את המידע הקודם על ההיטל בציר המקורי, בעוד שמדידה חוזרת לאורך אותו ציר מניבה תוצאה ודאית ($100\%$).
+\end{rulebox}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 3: Angular Momentum as the Generator of Rotations
+% ==============================================================================
+\section{התנע הזוויתי כיוצר הסיבובים והיפוך הפאזה של ספינורים}
+
+לאחר שניתחנו את אלגברת התנע הזוויתי ואת מרחב הספין-$1/2$, נעבור כעת להיבט גאומטרי יסודי המקשר את התנע הזוויתי לסימטריית המרחב: אופרטור התנע הזוויתי $\vec{J}$ הוא \textbf{יוצר הסיבובים} במרחב הילברט. קשר זה יסביר באופן ישיר את התנהגותם של אופרטורים תחת סיבוב ואת התופעה הקוונטית המובהקת של היפוך הסימן של ספינורים תחת סיבוב ב-$2\pi$.
+
+\subsection[יוצרי טרנספורמציות וגזירת יוצר הסיבובים המרחביים]{יוצרי טרנספורמציות וגזירת יוצר הסיבובים המרחביים\timestamp{00:56:00}}
+
+במכניקת הקוונטים, לכל טרנספורמציית סימטריה רציפה מותאם אופרטור הרמיטי המשמש כ\textbf{יוצר} (\textenglish{Generator}) שלה דרך אקספוננט אוניטרי. שתי דוגמאות מוכרות ממכניקת הקוונטים~1 הן:
+\begin{itemize}
+  \item \textbf{ההמילטוניאן $H$ כיוצר ההזזה בזמן:} עבור המילטוניאן בלתי תלוי בזמן, פיתוח מצב כללי $|\psi(t)\rangle$ בבסיס המצבים העצמיים של $H$ (שכל אחד מהם צובר פאזה $e^{-\frac{i}{\hbar}E_n\tau}$) מראה כי אופרטור הקידום בזמן ב-$\tau$ הוא
+  \begin{equation}
+    U_{\mathrm{time}}(\tau) = e^{-\frac{i}{\hbar}H\tau}, \qquad U_{\mathrm{time}}(\tau)|\psi(t)\rangle = |\psi(t+\tau)\rangle.
+    \label{eq:time_generator}
+  \end{equation}
+  \item \textbf{התנע הקווי $\vec{p}$ כיוצר ההזזה במרחב:} במעבר למרחב התנע (התמרת פורייה), הזזה מרחבית שקולה להכפלה בפאזה לינארית בתנע. בהצגת המיקום $\vec{p} = -i\hbar\nabla$, הפעלת האופרטור האוניטרי $T(\vec{x}_0) = e^{-\frac{i}{\hbar}\vec{p}\cdot\vec{x}_0}$ שקולה לטור טיילור $e^{-\vec{x}_0\cdot\nabla}$:
+  \begin{equation}
+    T(\vec{x}_0) = e^{-\frac{i}{\hbar}\vec{p}\cdot\vec{x}_0}, \qquad \bigl(T(\vec{x}_0)\psi\bigr)(\vec{r}) = \psi(\vec{r} - \vec{x}_0),
+    \label{eq:space_generator}
+  \end{equation}
+  המזיז את פונקציית הגל באופן אקטיבי ב-$+\vec{x}_0$ (ואילו $e^{+\frac{i}{\hbar}\vec{p}\cdot\vec{x}_0}\psi(\vec{r}) = \psi(\vec{r}+\vec{x}_0)$).
+\end{itemize}
+
+באנלוגיה מלאה לשני מקרים אלו, ננסח ונוכיח עבור התנע הזוויתי האורביטלי $\vec{L}$ את הטענה המרכזית הבאה, ולאחר מכן נכליל אותה לכל אופרטור תנע זוויתי $\vec{J}$: \textbf{האופרטור האוניטרי $U(\alpha,\hat{n}) = e^{-\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}$ מחולל סיבוב אקטיבי בזווית $\alpha$ סביב ציר הסיבוב המוגדר על ידי וקטור היחידה $\hat{n}$}.
+
+וקטור היחידה $\hat{n}$ המגדיר את ציר הסיבוב מתואר בקואורדינטות כדוריות $(\theta,\phi)$ על ידי
+\begin{equation}
+  \hat{n} = (\sin\theta\cos\phi,\; \sin\theta\sin\phi,\; \cos\theta),
+  \label{eq:n_hat}
+\end{equation}
+ולכן המכפלה הסקלרית באקספוננט היא $\vec{J}\cdot\hat{n} = J_x\sin\theta\cos\phi + J_y\sin\theta\sin\phi + J_z\cos\theta$.
+
+כדי להוכיח את הטענה עבור פונקציות גל מרחביות $\psi(\vec{r})$ ואופרטור התנע הזוויתי האורביטלי $\vec{L} = \vec{r}\times\vec{p}$, נבחן תחילה \textbf{סיבוב אינפיניטסימלי} בזווית קטנה $d\alpha$ סביב ציר $\hat{n}$. נגדיר את וקטור הסיבוב האינפיניטסימלי
+\begin{equation}
+  d\vec{\alpha} = d\alpha\,\hat{n}.
+  \label{eq:d_alpha_vec}
+\end{equation}
+כאשר מסובבים וקטור מיקום $\vec{r}$ סביב ציר $\hat{n}$ בזווית $d\alpha$, קצה הווקטור נע על פני מעגל ברדיוס $r\sin\gamma$ (כאשר $\gamma$ היא הזווית בין $\hat{n}$ ל-$\vec{r}$), בכיוון המאונך הן ל-$\hat{n}$ והן ל-$\vec{r}$ לפי כלל יד ימין (איור~\ref{fig:infinitesimal_rotation}). אם $\vec{r} \parallel \hat{n}$ השינוי מתאפס, ואם $\vec{r} \perp \hat{n}$ השינוי מקסימלי ושווה ל-$r\,d\alpha$. גאומטריה זו מתומצתת במדויק במכפלה הווקטורית:
+\begin{equation}
+  \vec{r}' = \vec{r} + d\vec{r} = \vec{r} + d\vec{\alpha}\times\vec{r}, \qquad |d\vec{r}| = r\sin\gamma\,d\alpha.
+  \label{eq:inf_rot_r}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Origin
+  \coordinate (O) at (0,0);
+  % Rotation axis n_hat
+  \draw[->, very thick, navy] (O) -- (0, 3.6) node[above, font=\normalsize, navy] {$\hat{n}$};
+  \draw[slate!60, dashed] (0, -0.5) -- (O);
+
+  % Circle of rotation (tilted ellipse centered at (0, 2.25))
+  \coordinate (C) at (0, 2.25);
+  \draw[slate, dashed, thick] (C) ellipse (2.25cm and 0.72cm);
+  \fill[navy] (C) circle (1.4pt);
+
+  % Points r and r' on the ellipse
+  \coordinate (R) at (1.50, 1.72);
+  \coordinate (Rp) at (2.06, 1.96);
+
+  % Vectors r and r'
+  \draw[->, very thick, burgundy] (O) -- (R) node[midway, below right, font=\normalsize, burgundy] {$\vec{r}$};
+  \draw[->, very thick, ochre] (O) -- (Rp) node[pos=0.64, right=4pt, font=\normalsize, ochre] {$\vec{r}'$};
+
+  % Radius r sin(gamma) on top circle
+  \draw[slate, thin] (C) -- (R);
+  \draw[slate, thin] (C) -- (Rp);
+  \node[font=\footnotesize, slate] at (0.48, 1.78) {$r\sin\gamma$};
+
+  % Angle gamma between n_hat and r
+  \draw[navy, thin] (0, 0.92) arc[start angle=90, end angle=49, radius=0.92cm];
+  \node[font=\footnotesize, navy] at (0.33, 1.02) {$\gamma$};
+
+  % Angle d alpha on the circle
+  \draw[->, burgundy, thin] (0.78, 1.97) arc[start angle=-20, end angle=-8, radius=0.85cm];
+  \node[font=\footnotesize, burgundy] at (1.16, 2.15) {$d\alpha$};
+
+  % Tangent displacement vector dr = d\alpha x r
+  \draw[->, very thick, navy!85!black] (R) -- (Rp);
+  \node[right=4pt, font=\small, navy!85!black] at (2.10, 1.75) {$d\vec{r} = d\vec{\alpha}\times\vec{r}$};
+
+  % Rotation sense curved arrow around n_hat
+  \draw[->, thick, navy] (-0.32, 3.15) arc[start angle=165, end angle=385, x radius=0.35cm, y radius=0.14cm];
+  \node[left=4pt, font=\footnotesize, navy] at (-0.32, 3.15) {$d\vec{\alpha} = d\alpha\,\hat{n}$};
+
+  % Origin dot
+  \fill[black] (O) circle (1.6pt);
+  \node[below left, font=\footnotesize] at (O) {$O$};
+\end{tikzpicture}
+\end{english}
+\caption{גאומטריה של סיבוב אינפיניטסימלי בזווית $d\alpha$ סביב ציר היחידה $\hat{n}$ (כחול). הווקטור $\vec{r}$ (אדום) מסתובב על חרוט ברדיוס $r\sin\gamma$ אל הווקטור $\vec{r}'$ (כתום), בתוספת המשיקית $d\vec{r} = d\vec{\alpha}\times\vec{r}$ המאונכת הן ל-$\hat{n}$ והן ל-$\vec{r}$.}
+\label{fig:infinitesimal_rotation}
+\end{figure}
+
+כעת נבדוק כיצד משתנה פונקציית הגל תחת סיבוב אקטיבי של המערכת. הערך של פונקציית הגל \textbf{החדשה} $\psi'(\vec{r})$ בנקודה $\vec{r}$ הוא הערך שהיה לפונקציית הגל \textbf{הישנה} $\psi$ בנקודה שממנה הסתובבנו כדי להגיע אל $\vec{r}$ --- כלומר בנקודה המסובבת לאחור $\vec{r} - d\vec{\alpha}\times\vec{r}$ (למשל, סיבוב אקטיבי ב-$90^\circ$ של הפונקציה $f(\vec{r}) = x$ מעביר אותה לפונקציה $f'(\vec{r}) = y$):
+\begin{equation}
+  \psi'(\vec{r}, d\alpha) = \psi\bigl(\vec{r} - d\vec{\alpha}\times\vec{r}\bigr).
+  \label{eq:psi_rot_active}
+\end{equation}
+פיתוח טיילור מסדר ראשון בשלושה ממדים, $\psi(\vec{r} + \delta\vec{r}) \approx \psi(\vec{r}) + \delta\vec{r}\cdot\nabla\psi(\vec{r})$, מניב עבור $\delta\vec{r} = -d\vec{\alpha}\times\vec{r}$:
+\begin{equation}
+  \psi'(\vec{r}, d\alpha) \approx \psi(\vec{r}) - (d\vec{\alpha}\times\vec{r})\cdot\nabla\psi(\vec{r}).
+  \label{eq:psi_rot_taylor}
+\end{equation}
+שימוש בזהות המכפלה הסקלרית המשולשת $(\vec{A}\times\vec{B})\cdot\vec{C} = \vec{A}\cdot(\vec{B}\times\vec{C})$ עבור $\vec{A} = d\vec{\alpha}$, $\vec{B} = \vec{r}$ ו-$\vec{C} = \nabla$, ולאחר מכן הצבת אופרטור התנע $\vec{p} = -i\hbar\nabla \implies \nabla = \frac{i}{\hbar}\vec{p}$, נותנים:
+\begin{equation}
+  (d\vec{\alpha}\times\vec{r})\cdot\nabla = d\vec{\alpha}\cdot(\vec{r}\times\nabla) = d\vec{\alpha}\cdot\left(\frac{i}{\hbar}\vec{r}\times\vec{p}\right) = \frac{i}{\hbar}(\vec{L}\cdot\hat{n})\,d\alpha.
+  \label{eq:triple_product_to_L}
+\end{equation}
+(הסדר בין $\vec{r}$ ל-$\nabla$ במכפלה הווקטורית $(\vec{r}\times\nabla)_k = \varepsilon_{kij}r_i\partial_j$ חופשי מאחר ש-$i \neq j$ לכל רכיב שאינו אפס.) הצבת~\eqref{eq:triple_product_to_L} ב-\eqref{eq:psi_rot_taylor} מובילה למשוואה הדיפרנציאלית
+\begin{equation}
+  \frac{\partial\psi'(\vec{r},\alpha)}{\partial\alpha} = \lim_{d\alpha \to 0}\frac{\psi'(\vec{r},\alpha+d\alpha) - \psi'(\vec{r},\alpha)}{d\alpha} = -\frac{i}{\hbar}(\vec{L}\cdot\hat{n})\,\psi'(\vec{r},\alpha),
+  \label{eq:rot_ode}
+\end{equation}
+שפתרונה עבור זווית סופית $\alpha$ (בתנאי התחלה $\psi'(\vec{r},0) = \psi(\vec{r})$) הוא האקספוננט האופרטורי:
+\begin{equation}
+  \psi'(\vec{r}) = e^{-\frac{i}{\hbar}\alpha\,\vec{L}\cdot\hat{n}}\,\psi(\vec{r}).
+  \label{eq:finite_rot_L}
+\end{equation}
+
+\begin{defbox}[breakable=false]{אופרטור הסיבוב הכללי במרחב הילברט}
+במעבר מתנע זוויתי אורביטלי $\vec{L}$ לאופרטור תנע זוויתי כללי $\vec{J}$ (לרבות ספין ותנע זוויתי כולל), אופרטור הסיבוב האוניטרי בזווית $\alpha$ סביב ציר היחידה $\hat{n}$ מוגדר על ידי
+\begin{equation}
+  U(\alpha,\hat{n}) = e^{-\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}, \qquad |\phi\rangle = U(\alpha,\hat{n})|\psi\rangle.
+  \label{eq:general_rotation_U}
+\end{equation}
+בפרט, עבור סיבוב בזווית $\alpha$ סביב ציר $z$ ($\hat{n} = \hat{z}$):
+\begin{equation}
+  U(\alpha,\hat{z}) = e^{-\frac{i}{\hbar}J_z \alpha}.
+  \label{eq:rotation_z}
+\end{equation}
+\end{defbox}
+
+טבלה~\ref{tab:generators} מסכמת את שלושת יוצרי הטרנספורמציות היסודיים במכניקת הקוונטים.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{R{4.6cm} R{4.2cm} R{3.2cm} R{3.0cm}}
+\toprule
+\textbf{פעולה על מצב / פונקציית גל} & \textbf{אופרטור אוניטרי $U$} & \textbf{יוצר הרמיטי} & \textbf{טרנספורמציה} \\
+\midrule
+$|\psi(t)\rangle \mapsto |\psi(t+\tau)\rangle$ & $U(\tau) = e^{-\frac{i}{\hbar}H\tau}$ & ההמילטוניאן $H$ & הזזה בזמן ($\tau$) \\[4pt]
+$\psi(\vec{r}) \mapsto \psi(\vec{r} - \vec{x}_0)$ & $T(\vec{x}_0) = e^{-\frac{i}{\hbar}\vec{p}\cdot\vec{x}_0}$ & התנע הקווי $\vec{p}$ & הזזה במרחב ($\vec{x}_0$) \\[4pt]
+$|\psi\rangle \mapsto |\psi_{\mathrm{rot}}\rangle$,\; $\psi(\vec{r}) \mapsto \psi(R^{-1}\vec{r})$ & $U(\alpha,\hat{n}) = e^{-\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}$ & התנע הזוויתי $\vec{J}$ & סיבוב סביב $\hat{n}$ ($\alpha$) \\
+\bottomrule
+\end{tabular}
+\caption{השוואת יוצרי טרנספורמציות הסימטריה היסודיות במכניקת הקוונטים.}
+\label{tab:generators}
+\end{table}
+
+\subsection[טרנספורמציית אופרטורים ותמונת הייזנברג מול תמונת שרדינגר]{טרנספורמציית אופרטורים ותמונת הייזנברג מול תמונת שרדינגר\timestamp{01:33:15}}
+
+כדי לקבוע כיצד מתמרים \textbf{אופרטורים} תחת טרנספורמציה אוניטרית כללית $U$, נוח להיזכר תחילה בערך התצפית של אופרטור $A$ המתפתח בזמן. בזמן $t$, ערך התצפית של $A$ נתון על ידי
+\begin{equation}
+  \langle A(t)\rangle = \langle\psi(t)|A|\psi(t)\rangle = \langle\psi(0)|\underbrace{e^{+\frac{i}{\hbar}Ht}\,A\,e^{-\frac{i}{\hbar}Ht}}_{A_{\mathrm{H}}(t)}|\psi(0)\rangle,
+  \label{eq:heisenberg_expectation}
+\end{equation}
+כאשר הצבנו $|\psi(t)\rangle = e^{-\frac{i}{\hbar}Ht}|\psi(0)\rangle$ ואת צמודו ההרמיטי $\langle\psi(t)| = \langle\psi(0)|e^{+\frac{i}{\hbar}Ht}$. שוויון זה משקף שתי פרשנויות שקולות לחלוטין למדידות פיזיקליות:
+\begin{itemize}
+  \item \textbf{תמונת שרדינגר:} וקטורי המצב מתפתחים בזמן לפי $|\psi(t)\rangle = e^{-\frac{i}{\hbar}Ht}|\psi(0)\rangle$, בעוד שהאופרטורים קפואים בזמן.
+  \item \textbf{תמונת הייזנברג:} וקטורי המצב קפואים במצבם ההתחלתי $|\psi(0)\rangle$, בעוד שהאופרטורים מתפתחים בזמן לפי $A_{\mathrm{H}}(t) = e^{+\frac{i}{\hbar}Ht} A e^{-\frac{i}{\hbar}Ht}$.
+\end{itemize}
+
+מבנה זה תקף לכל יוצר של טרנספורמציה אוניטרית $U$, ובפרט לאופרטור הסיבוב $U(\alpha,\hat{n}) = e^{-\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}$. אם המצב מתמר לפי $|\psi'\rangle = U(\alpha,\hat{n})|\psi\rangle$, אזי ערך התצפית של אופרטור $O$ במצב המסובב שווה לערך התצפית של האופרטור המסובב $O'$ במצב המקורי:
+\begin{equation}
+  \langle\psi'|O|\psi'\rangle = \langle\psi|O'|\psi\rangle \quad \Longleftrightarrow \quad
+  O' = U^\dagger(\alpha,\hat{n})\,O\,U(\alpha,\hat{n}) = e^{+\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}\,O\,e^{-\frac{i}{\hbar}\alpha\,\vec{J}\cdot\hat{n}}.
+  \label{eq:operator_rotation}
+\end{equation}
+
+\subsection[סיבוב של ספין-$1/2$: טרנספורמציית $S_x$ ומחזוריות $4\pi$ של ספינורים]{סיבוב של ספין-$1/2$: טרנספורמציית $S_x$ ומחזוריות $4\pi$ של ספינורים\timestamp{01:39:58}}
+
+נדגים את הפורמליזם באמצעות חישוב מפורש וחשוב: מה קורה לאופרטור $J_x$ (ובפרט ל-$S_x$ במרחב הספין-$1/2$) ולמצב הספינורי $|\psi\rangle$ תחת סיבוב בזווית $\alpha$ סביב ציר $z$?
+
+לפי~\eqref{eq:operator_rotation} ו-\eqref{eq:rotation_z}, הטרנספורמציה של $J_x$ היא
+\begin{equation}
+  J_x' = U^\dagger(\alpha,\hat{z})\,J_x\,U(\alpha,\hat{z}) = e^{+\frac{i}{\hbar}J_z\alpha}\,J_x\,e^{-\frac{i}{\hbar}J_z\alpha}.
+  \label{eq:Jx_rot}
+\end{equation}
+במרחב הספין-$1/2$, שבו $S_z = \frac{\hbar}{2}\sigma_z$ הוא אלכסוני בעל ערכים עצמיים $\pm\frac{\hbar}{2}$, אקספוננט של מטריצה אלכסונית שווה לאקספוננט של איברי האלכסון שלה:
+\begin{equation}
+  U(\alpha,\hat{z}) = e^{-\frac{i}{\hbar}S_z\alpha} = e^{-i\frac{\alpha}{2}\sigma_z} = \begin{pmatrix} e^{-i\alpha/2} & 0 \\ 0 & e^{+i\alpha/2} \end{pmatrix}.
+  \label{eq:U_spin_z}
+\end{equation}
+הצבת~\eqref{eq:U_spin_z} ב-\eqref{eq:Jx_rot} עבור $S_x = \frac{\hbar}{2}\sigma_x$ מניבה כפל מטריצות ישיר:
+\begin{align}
+  S_x' &= \frac{\hbar}{2}\begin{pmatrix} e^{+i\alpha/2} & 0 \\ 0 & e^{-i\alpha/2} \end{pmatrix}
+         \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+         \begin{pmatrix} e^{-i\alpha/2} & 0 \\ 0 & e^{+i\alpha/2} \end{pmatrix} \nonumber \\
+       &= \frac{\hbar}{2}\begin{pmatrix} 0 & e^{+i\alpha} \\ e^{-i\alpha} & 0 \end{pmatrix}
+        = \frac{\hbar}{2}\begin{pmatrix} 0 & \cos\alpha + i\sin\alpha \\ \cos\alpha - i\sin\alpha & 0 \end{pmatrix} \nonumber \\
+       &= \frac{\hbar}{2}\bigl(\cos\alpha\,\sigma_x - \sin\alpha\,\sigma_y\bigr) = \cos\alpha\,S_x - \sin\alpha\,S_y.
+  \label{eq:Sx_rotated}
+\end{align}
+במונחי מטריצות פאולי:
+\begin{equation}
+  \sigma_x' = \cos\alpha\,\sigma_x - \sin\alpha\,\sigma_y.
+  \label{eq:sigmax_rotated}
+\end{equation}
+תוצאה זו מתיישבת בדיוק עם הגאומטריה של סיבוב וקטורים במישור $xy$: הצירים $x$ ו-$y$ מתערבבים באמצעות מטריצת סיבוב בזווית $\alpha$, ובפרט עבור סיבוב ברבע מעגל ($\alpha = \frac{\pi}{2}$) מתקבל $\sigma_x' = -\sigma_y$ (ספין שכיוון תחילה לאורך $+\hat{y}$ מסתובב אל $-\hat{x}$, ולכן $\langle\sigma_x\rangle_{\mathrm{rot}} = -\langle\sigma_y\rangle_{\mathrm{orig}}$).
+
+\begin{aibox}[breakable=false]{הכללת נוסחת הסיבוב לכל $j$ --- זהות \textenglish{Baker--Campbell--Hausdorff}}
+התוצאה $J_x' = \cos\alpha\,J_x - \sin\alpha\,J_y$ אינה מוגבלת לספין-$1/2$ אלא תקפה לכל תנע זוויתי $\vec{J}$, שכן היא נובעת אך ורק מיחס החילוף $[J_z, J_x] = i\hbar J_y$ ו-$[J_z, J_y] = -i\hbar J_x$. מגזירת $f(\alpha) = e^{\frac{i}{\hbar}J_z\alpha} J_x e^{-\frac{i}{\hbar}J_z\alpha}$ פעמיים ביחס ל-$\alpha$ מקבלים:
+\[
+  f'(\alpha) = \frac{i}{\hbar}e^{\frac{i}{\hbar}J_z\alpha}[J_z, J_x]e^{-\frac{i}{\hbar}J_z\alpha} = -e^{\frac{i}{\hbar}J_z\alpha} J_y e^{-\frac{i}{\hbar}J_z\alpha}, \qquad f''(\alpha) = -f(\alpha),
+\]
+ועם תנאי ההתחלה $f(0) = J_x$ ו-$f'(0) = -J_y$ מתקבל הפתרון האוניברסלי $J_x' = \cos\alpha\,J_x - \sin\alpha\,J_y$.
+\end{aibox}
+
+כעת נבדוק מה קורה \textbf{לווקטור המצב} עצמו של חלקיק ספין-$1/2$. ניקח מצב ספינורי כללי בבסיס העצמי של $S_z$,
+\begin{equation}
+  |\psi\rangle = \begin{pmatrix} a \\ b \end{pmatrix} = a|\uparrow\rangle + b|\downarrow\rangle \qquad (|a|^2 + |b|^2 = 1).
+\end{equation}
+תחת סיבוב בזווית $\alpha$ סביב ציר $z$, המצב החדש הוא
+\begin{equation}
+  |\psi'\rangle = U(\alpha,\hat{z})|\psi\rangle = \begin{pmatrix} e^{-i\alpha/2} & 0 \\ 0 & e^{+i\alpha/2} \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} a\,e^{-i\alpha/2} \\ b\,e^{+i\alpha/2} \end{pmatrix}.
+  \label{eq:spinor_rotated}
+\end{equation}
+גורם החצי במעריך ($\alpha/2$) נובע ישירות מכך שהערכים העצמיים של $S_z$ הם $\pm\frac{\hbar}{2}$ (ה-$\hbar$ מצטמצם עם $1/\hbar$ שבאקספוננט, ונותרת מחצית הזווית). לתכונה זו יש השלכה מדהימה כאשר משלימים \textbf{סיבוב שלם} בזווית $\alpha = 2\pi$: מאחר ש-$e^{\mp i\pi} = -1$, מתקבל
+\begin{equation}
+  |\psi(2\pi)\rangle = \begin{pmatrix} a\,e^{-i\pi} \\ b\,e^{+i\pi} \end{pmatrix} = -|\psi(0)\rangle, \qquad |\psi(4\pi)\rangle = +|\psi(0)\rangle.
+  \label{eq:spinor_2pi_4pi}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_spinor_rotation.pdf}
+\end{english}
+\caption{השוואת מחזוריות הסיבוב סביב ציר $\hat{z}$ בין גדלים מדידים לבין מצב הספינור (עבור מצב התחלתי $|+\rangle_x$). (סעיף \textenglish{(a)}) ערכי התצפית $\langle\sigma_x\rangle = \cos\alpha$ (כחול) ו-$\langle\sigma_y\rangle = \sin\alpha$ (כתום) מחזוריים ב-$2\pi$. (סעיף \textenglish{(b)}) החלק הממשי של גורם הפאזה $\mathrm{Re}(e^{-im\alpha})$: בעוד שלמצב בעל $m=1$ שלם (כחול מקווקו) מחזור $2\pi$, מצב הספינור ($m=\frac{1}{2}$, אדום) הופך סימן ב-$\alpha = 2\pi$ וחוזר לערכו המקורי רק ב-$\alpha = 4\pi$.}
+\label{fig:spinor_rotation}
+\end{figure}
+
+הפער בין מחזוריות $2\pi$ של אופרטורים וערכי תצפית לבין מחזוריות $4\pi$ של מצבי הספין מומחש באיור~\ref{fig:spinor_rotation}. עבור מצב בודד, סימן המינוס ב-$\alpha = 2\pi$ הוא \textbf{פאזה גלובלית} (\textenglish{Overall Phase}) ולכן אינו משנה אף הסתברות מדידה $|\langle\chi|\psi\rangle|^2$ או ערך תצפית (כפי שהתבטא במכפלת שני האקספוננטים ב-\eqref{eq:Sx_rotated}). ואולם, לתכונה עמוקה זו של היפוך הסימן ב-$2\pi$ --- המתרחשת \textbf{אך ורק עבור $j$ חצי-שלם}, שכן עבור $j$ שלם $e^{-i m \cdot 2\pi} = +1$ --- יש משמעות פיזיקלית מרחיקת לכת: היא מהווה את אחד השורשים המושגיים של \textbf{משפט ספין--סטטיסטיקה} (\textenglish{Spin--Statistics Theorem}), הקושר בין הסימן של החלפת שני חלקיקים זהים (שקולה גאומטרית לסיבוב של המערכת) לבין התפלגותם הקוונטית --- פונקציית גל אנטי-סימטרית לפרמיונים (ספין חצי-שלם) מול פונקציית גל סימטרית לבוזונים (ספין שלם).
+
+\begin{rulebox}[breakable=false]{סיכום התנהגות תחת סיבוב ב-$2\pi$ סביב ציר כלשהו}
+תחת סיבוב שלם $\alpha = 2\pi$, אופרטור הסיבוב $U(2\pi,\hat{n}) = e^{-\frac{i}{\hbar}(2\pi)\vec{J}\cdot\hat{n}}$ פועל על תת-מרחב בעל מספר קוונטי $j$ כהכפלה בסקלר $(-1)^{2j}$:
+\[
+  U(2\pi,\hat{n})|j,m\rangle = (-1)^{2j}|j,m\rangle =
+  \begin{cases}
+    +|j,m\rangle, & \hebmath{לבוזונים}\; (j = 0, 1, 2, \dots), \\
+    -|j,m\rangle, & \hebmath{לפרמיונים}\; (j = \frac{1}{2}, \frac{3}{2}, \dots).
+  \end{cases}
+\]
+לעומת זאת, כל אופרטור תצפית $O' = U^\dagger O U$ צובר את הפאזה ואת צמודה ומחזורי תמיד ב-$2\pi$.
+\end{rulebox}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 4: Introduction to Addition of Angular Momentum
+% ==============================================================================
+\section{מבוא לחיבור תנע זוויתי ומערכת של שני ספינים}
+
+השלב הבא בתורת התנע הזוויתי הוא התמודדות עם מערכות שבהן קיימים יותר מתנע זוויתי אחד --- בין אם מדובר בשתי דרגות חופש של אותו חלקיק ובין אם במערכת מרובת חלקיקים. נפתח את הדיון במוטיבציה האטומית ולאחר מכן נדגים את עקרונות השיטה על הדוגמה הבסיסית ביותר: חיבור של שני חלקיקי ספין-$1/2$.
+
+\subsection[מוטיבציה פיזיקלית וחיבור תנעים זוויתיים באטום]{מוטיבציה פיזיקלית וחיבור תנעים זוויתיים באטום\timestamp{01:51:12}}
+
+כבר באטום המימן הפשוט ביותר, לאלקטרון יש הן תנע זוויתי אורביטלי $\vec{L}$ (הפועל במרחב פונקציות הגל המרחביות, עם תת-מרחבים $\ell = 0, 1, 2, \dots$) והן ספין פנימי $\vec{S}$ (הפועל במרחב ספין דו-ממדי). התנע הזוויתי הכולל של האלקטרון הוא הסכום הווקטורי
+\begin{equation}
+  \vec{J} = \vec{L} + \vec{S}.
+  \label{eq:J_L_plus_S}
+\end{equation}
+יתרה מכך, גם לגרעין האטום יש ספין פנימי, הנהוג לסמנו ב-$\vec{I}$, כך שהתנע הזוויתי הכולל של האטום כולו (המסומן לעיתים קרובות גם ב-$\vec{F}$ בספקטרוסקופיה אטומית) הוא
+\begin{equation}
+  \vec{N} = \vec{I} + \vec{L} + \vec{S}.
+  \label{eq:N_I_L_S}
+\end{equation}
+באטומים רב-אלקטרוניים ובגרעינים מרובי נוקליאונים, נדרשים לחבר גם את התנעים האורביטליים והספינים של כל האלקטרונים וכן של כל הפרוטונים והנויטרונים בגרעין.
+
+באופן כללי, בהינתן שני תנעים זוויתיים בלתי תלויים $\vec{J}_1$ ו-$\vec{J}_2$ (הפועלים במרחבים שונים ולכן מתחלפים זה עם זה, $[J_{1i}, J_{2j}] = 0$), מגדירים את אופרטור התנע הזוויתי הכולל כסכום וקטורי:
+\begin{equation}
+  \vec{J}_{\mathrm{tot}} = \vec{J}_1 + \vec{J}_2.
+  \label{eq:J_tot_vec}
+\end{equation}
+סכום וקטורי משמעותו חיבור רכיב-אחר-רכיב, ובפרט עבור ההיטל על ציר $z$:
+\begin{equation}
+  J_z^{\mathrm{tot}} = J_{1z} + J_{2z}.
+  \label{eq:Jz_tot}
+\end{equation}
+במקרה הפרטי של שני חלקיקי ספין-$1/2$, מתקיים $\vec{J}_{\mathrm{tot}} = \vec{S}^{(1)} + \vec{S}^{(2)}$ ו-$J_z^{\mathrm{tot}} = S_z^{(1)} + S_z^{(2)}$.
+
+אינטואיציה גאומטרית מחיבור שני וקטורים רגילים מספקת מיד את טווח הערכים האפשריים של המספר הקוונטי הכולל $j_{\mathrm{tot}}$: כאשר שני התנעים מכוונים באותו כיוון ("מקבילים"), הגודל הכולל הוא סכומם $j_1 + j_2$, וכאשר הם מכוונים בכיוונים מנוגדים ("אנטי-מקבילים"), הגודל המינימלי הוא $|j_1 - j_2|$. בתווך מופיעים ערכים בקפיצות של $1$:
+\begin{equation}
+  |j_1 - j_2| \le j_{\mathrm{tot}} \le j_1 + j_2.
+  \label{eq:triangle_inequality}
+\end{equation}
+כך, למשל, בחיבור שני ספינים $s_1 = s_2 = \frac{1}{2}$ מתאפשרים שני ערכים של תנע זוויתי כולל: $j_{\mathrm{tot}} = \frac{1}{2} + \frac{1}{2} = 1$ ו-$j_{\mathrm{tot}} = \frac{1}{2} - \frac{1}{2} = 0$ (ובאופן דומה, באלקטרון עם $\ell=1$ וספין $\frac{1}{2}$ מתאפשרים $j = \frac{1}{2}$ ו-$j = \frac{3}{2}$).
+
+\subsection[הבסיס החלקיקי ובניית מצבי התנע הזוויתי הכולל באמצעות $J_-^{\mathrm{tot}}$]{הבסיס החלקיקי ובניית מצבי התנע הזוויתי הכולל באמצעות $J_-^{\mathrm{tot}}$\timestamp{01:57:05}}
+
+נתמקד כעת במערכת של \textbf{שני חלקיקי ספין-$1/2$}. מכיוון שכל ספין יחיד חי במרחב דו-ממדי הנפרש על ידי $\{|\uparrow\rangle, |\downarrow\rangle\}$, המרחב המשותף של זוג הספינים הוא מרחב \textbf{ארבע-ממדי} ($2 \times 2 = 4$). הבסיס הטבעי ביותר הפורש מרחב זה נקרא \textbf{הבסיס החלקיקי} (או הבסיס הבלתי מצומד, שבו $m_1$ ו-$m_2$ מוגדרים היטב):
+\begin{equation}
+  \bigl\{\, |\uparrow\uparrow\rangle,\; |\uparrow\downarrow\rangle,\; |\downarrow\uparrow\rangle,\; |\downarrow\downarrow\rangle \,\bigr\}
+  \equiv
+  \left\{\, \left|\frac{1}{2},\frac{1}{2}\right\rangle,\; \left|\frac{1}{2},-\frac{1}{2}\right\rangle,\; \left|-\frac{1}{2},\frac{1}{2}\right\rangle,\; \left|-\frac{1}{2},-\frac{1}{2}\right\rangle \,\right\},
+  \label{eq:particle_basis}
+\end{equation}
+כאשר הסימון הראשון מתאר את חלקיק~$1$ ($m_1$) והסימון השני את חלקיק~$2$ ($m_2$). כך למשל $|\uparrow\downarrow\rangle = |m_1 = +\frac{1}{2},\, m_2 = -\frac{1}{2}\rangle$ הוא מצב עצמי של $J_z^{\mathrm{tot}} = S_z^{(1)} + S_z^{(2)}$ עם ערך עצמי $m_{\mathrm{tot}} = m_1 + m_2 = 0$.
+
+\begin{aibox}[breakable=false]{מבנה המכפלה הטנזורית של מרחב שני הספינים}
+פורמלית, מרחב הילברט של זוג החלקיקים הוא המכפלה הטנזורית $\mathcal{H} = \mathcal{H}_1 \otimes \mathcal{H}_2$ (מממד $2 \cdot 2 = 4$), וכל מצב בסיס חלקיקי הוא מכפלה טנזורית $|m_1, m_2\rangle \equiv |m_1\rangle_1 \otimes |m_2\rangle_2$. האופרטורים החד-חלקיקיים פועלים כל אחד רק על החלקיק שלו:
+\[
+  S_i^{(1)} \equiv S_i \otimes \idop_2, \qquad S_i^{(2)} \equiv \idop_1 \otimes S_i,
+\]
+ולכן $[S_i^{(1)}, S_j^{(2)}] = 0$. מכאן נובע מיד ש-$\vec{J}_{\mathrm{tot}} = \vec{S}^{(1)} + \vec{S}^{(2)}$ מקיים את יחסי החילוף התקניים $[J_i^{\mathrm{tot}}, J_j^{\mathrm{tot}}] = i\hbar\varepsilon_{ijk}J_k^{\mathrm{tot}}$, ולכן כל תורת אופרטורי הסולם מפרק~1 חלה עליו ללא שינוי.
+\end{aibox}
+
+מטרתנו היא לבנות את \textbf{הבסיס המצומד} --- בסיס המצבים העצמיים המשותפים $|j_{\mathrm{tot}}, m_{\mathrm{tot}}\rangle$ של $(J_{\mathrm{tot}})^2$ ושל $J_z^{\mathrm{tot}}$ --- מתוך הבסיס החלקיקי~\eqref{eq:particle_basis}.
+
+\textbf{שלב 1: זיהוי מצב המשקל העליון.} מן האדיטיביות $J_z^{\mathrm{tot}} = S_z^{(1)} + S_z^{(2)}$ נובע כי הערך המרבי האפשרי של $m_{\mathrm{tot}}$ הוא $m_1^{\max} + m_2^{\max} = \frac{1}{2} + \frac{1}{2} = 1$, והוא מתקבל עבור \textbf{מצב יחיד} בלבד בבסיס החלקיקי, $|\uparrow\uparrow\rangle$. מאחר שערכו העצמי של $m_{\mathrm{tot}}$ הוא $1$, חייב מצב זה להשתייך למולטיפלט $j_{\mathrm{tot}} = 1$:
+\begin{equation}
+  |j_{\mathrm{tot}} = 1,\; m_{\mathrm{tot}} = 1\rangle = |\uparrow\uparrow\rangle = \left|\frac{1}{2}, \frac{1}{2}\right\rangle.
+  \label{eq:triplet_11}
+\end{equation}
+
+\textbf{שלב 2: בניית אופרטור ההורדה הכולל.} מכיוון ש-$|1,1\rangle$ קיים, מובטח לפי תורת הסולמות שגם המצבים $|1,0\rangle$ ו-$|1,-1\rangle$ קיימים, וניתן להגיע אליהם על ידי הפעלה עוקבת של אופרטור ההורדה הכולל $J_-^{\mathrm{tot}}$. מהגדרת אופרטור ההורדה ומהאדיטיביות של הרכיבים $J_x^{\mathrm{tot}} = S_x^{(1)} + S_x^{(2)}$ ו-$J_y^{\mathrm{tot}} = S_y^{(1)} + S_y^{(2)}$ מתקבל מיד:
+\begin{equation}
+  J_-^{\mathrm{tot}} = J_x^{\mathrm{tot}} - i J_y^{\mathrm{tot}} = \bigl(S_x^{(1)} - i S_y^{(1)}\bigr) + \bigl(S_x^{(2)} - i S_y^{(2)}\bigr) = S_-^{(1)} + S_-^{(2)}.
+  \label{eq:J_minus_tot}
+\end{equation}
+
+\textbf{שלב 3: הפעלת $J_-^{\mathrm{tot}}$ לגזירת $|1,0\rangle$ ו-$|1,-1\rangle$.} נפעיל את שני אגפי~\eqref{eq:J_minus_tot} על שני אגפי~\eqref{eq:triplet_11}. באגף שמאל, לפי נוסחת המקדם~\eqref{eq:C_pm} עבור $j=1, m=1$:
+\begin{equation}
+  J_-^{\mathrm{tot}}|1,1\rangle = \hbar\sqrt{1(1+1) - 1(1-1)}\,|1,0\rangle = \sqrt{2}\hbar\,|1,0\rangle.
+  \label{eq:Jm_lhs_1}
+\end{equation}
+באגף ימין, כל אופרטור הורדה פועל על הספין המתאים לו עם מקדם $C^-_{\frac{1}{2},\frac{1}{2}} = \hbar$:
+\begin{equation}
+  \bigl(S_-^{(1)} + S_-^{(2)}\bigr)\left|\frac{1}{2}, \frac{1}{2}\right\rangle = \hbar\left|-\frac{1}{2}, \frac{1}{2}\right\rangle + \hbar\left|\frac{1}{2}, -\frac{1}{2}\right\rangle = \hbar\bigl(|\downarrow\uparrow\rangle + |\uparrow\downarrow\rangle\bigr).
+  \label{eq:Jm_rhs_1}
+\end{equation}
+השוואת~\eqref{eq:Jm_lhs_1} ל-\eqref{eq:Jm_rhs_1} וחלוקה ב-$\sqrt{2}\hbar$ מניבות את המצב המנורמל:
+\begin{equation}
+  |j_{\mathrm{tot}} = 1,\; m_{\mathrm{tot}} = 0\rangle = \frac{1}{\sqrt{2}}\left(\left|-\frac{1}{2}, \frac{1}{2}\right\rangle + \left|\frac{1}{2}, -\frac{1}{2}\right\rangle\right) = \frac{1}{\sqrt{2}}\bigl(|\downarrow\uparrow\rangle + |\uparrow\downarrow\rangle\bigr).
+  \label{eq:triplet_10}
+\end{equation}
+המצב $|1,0\rangle$ הוא אפוא סופרפוזיציה סימטרית של $|\uparrow\downarrow\rangle$ ושל $|\downarrow\uparrow\rangle$, השייכת לשלישיית $j_{\mathrm{tot}}=1$ (בעלת תנע זוויתי כולל $j_{\mathrm{tot}}=1$ והיטל כולל מתאפס $m_{\mathrm{tot}}=0$ על ציר $z$).
+
+הפעלה נוספת של $J_-^{\mathrm{tot}}$ על~\eqref{eq:triplet_10} משלימה את שלישיית $j_{\mathrm{tot}}=1$: באגף שמאל מתקבל
+\begin{equation}
+  J_-^{\mathrm{tot}}|1,0\rangle = \hbar\sqrt{1(2)-0(-1)}\,|1,-1\rangle = \sqrt{2}\hbar\,|1,-1\rangle,
+\end{equation}
+ובאגף ימין, מאחר ש-$S_-^{(1)}|\downarrow\uparrow\rangle = 0$ ו-$S_-^{(2)}|\uparrow\downarrow\rangle = 0$, מתקבל
+\begin{equation}
+  \frac{1}{\sqrt{2}}\bigl(S_-^{(1)} + S_-^{(2)}\bigr)\bigl(|\downarrow\uparrow\rangle + |\uparrow\downarrow\rangle\bigr) = \frac{1}{\sqrt{2}}\bigl(\hbar|\downarrow\downarrow\rangle + \hbar|\downarrow\downarrow\rangle\bigr) = \sqrt{2}\hbar\,|\downarrow\downarrow\rangle.
+\end{equation}
+מכאן מתקבל המצב השלישי בשלישייה,
+\begin{equation}
+  |j_{\mathrm{tot}} = 1,\; m_{\mathrm{tot}} = -1\rangle = |\downarrow\downarrow\rangle = \left|-\frac{1}{2}, -\frac{1}{2}\right\rangle,
+  \label{eq:triplet_1m1}
+\end{equation}
+והפעלה נוספת של $J_-^{\mathrm{tot}}$ מאפסת אותו ($J_-^{\mathrm{tot}}|\downarrow\downarrow\rangle = 0$), כנדרש מקטיעת הסולם ב-$m_{\min} = -1$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Left column: j_tot = 1 triplet ladder
+  \node[font=\small\bfseries, navy] at (0, 3.35) {\texthebrew{שלישיית $j_{\mathrm{tot}} = 1$}};
+  \node[draw=navy, fill=navybg, rounded corners=3pt, thick, minimum width=5.6cm, minimum height=0.82cm, font=\small] (t1) at (0, 2.35) {$|1, +1\rangle = |\uparrow\uparrow\rangle$};
+  \node[draw=navy, fill=navybg, rounded corners=3pt, thick, minimum width=5.6cm, minimum height=0.82cm, font=\small] (t0) at (0, 0.85) {$|1, 0\rangle = \frac{1}{\sqrt{2}}\bigl(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle\bigr)$};
+  \node[draw=navy, fill=navybg, rounded corners=3pt, thick, minimum width=5.6cm, minimum height=0.82cm, font=\small] (tm1) at (0, -0.65) {$|1, -1\rangle = |\downarrow\downarrow\rangle$};
+  \node[font=\small, slate] (zero) at (0, -1.85) {\texthebrew{$0$ (קטיעת הסולם)}};
+
+  % Arrows J_-^tot
+  \draw[->, very thick, burgundy] (t1.south) -- (t0.north) node[midway, right=4pt, font=\footnotesize, burgundy] {$J_-^{\mathrm{tot}} = S_-^{(1)} + S_-^{(2)}$};
+  \draw[->, very thick, burgundy] (t0.south) -- (tm1.north) node[midway, right=4pt, font=\footnotesize, burgundy] {$J_-^{\mathrm{tot}} = S_-^{(1)} + S_-^{(2)}$};
+  \draw[->, thick, slate, dashed] (tm1.south) -- (zero.north) node[midway, right=4pt, font=\footnotesize, slate] {$J_-^{\mathrm{tot}}$};
+
+  % Right side: m_tot axis markers
+  \node[font=\footnotesize, slate] at (-3.55, 2.35) {$m_{\mathrm{tot}} = +1$};
+  \node[font=\footnotesize, slate] at (-3.55, 0.85) {$m_{\mathrm{tot}} = 0$};
+  \node[font=\footnotesize, slate] at (-3.55, -0.65) {$m_{\mathrm{tot}} = -1$};
+
+  % Right box: remaining 1D subspace j_tot = 0
+  \node[font=\small\bfseries, ochre] at (6.05, 1.90) {\texthebrew{תת-מרחב משלים ($j_{\mathrm{tot}} = 0$)}};
+  \node[draw=ochre, fill=ochrebg, rounded corners=3pt, thick, dashed, minimum width=4.3cm, minimum height=0.95cm, align=center, font=\footnotesize] (s0) at (6.05, 0.85) {\texthebrew{$|0, 0\rangle$ --- ממד $1$}\\\texthebrew{אורתוגונלי ל-$|1,0\rangle$}};
+
+  % Brace / link indicating 2D m_tot=0 subspace
+  \draw[slate, dotted, thick] (t0.east) -- (s0.west);
+  \node[above, font=\scriptsize, slate] at (3.35, 0.88) {$\perp$};
+\end{tikzpicture}
+\end{english}
+\caption{פירוק המרחב הארבע-ממדי של שני חלקיקי ספין-$1/2$ לתת-מרחבים של תנע זוויתי כולל. הפעלה עוקבת של אופרטור ההורדה הכולל $J_-^{\mathrm{tot}} = S_-^{(1)} + S_-^{(2)}$ (חיצים אדומים) על מצב המשקל העליון $|1,+1\rangle = |\uparrow\uparrow\rangle$ יוצרת את שלישיית $j_{\mathrm{tot}}=1$ (כחול) ונקטעת באפס. בתת-המרחב הדו-ממדי של $m_{\mathrm{tot}}=0$ נותר מצב רביעי יחיד ואורתוגונלי ל-$|1,0\rangle$, המתאים ל-$j_{\mathrm{tot}}=0$ (כתום).}
+\label{fig:two_spins_ladder}
+\end{figure}
+
+מבנה הפירוק של המרחב הארבע-ממדי מסוכם באיור~\ref{fig:two_spins_ladder} ובטבלה~\ref{tab:two_spins_bases}.
+
+\begin{aibox}[breakable=false]{השלמת הבסיס הארבע-ממדי --- המצב האורתוגונלי הרביעי ($j_{\mathrm{tot}} = 0$)}
+שלושת מצבי השלישייה $|1,+1\rangle, |1,0\rangle, |1,-1\rangle$ פורשים תת-מרחב תלת-ממדי מתוך המרחב הארבע-ממדי של שני הספינים. בתת-המרחב הדו-ממדי שבו $m_{\mathrm{tot}} = 0$ (הנפרש על ידי $|\uparrow\downarrow\rangle$ ו-$|\downarrow\uparrow\rangle$), המצב המנורמל היחיד (עד כדי פאזה) האורתוגונלי ל-$|1,0\rangle$ הוא הצירוף האנטי-סימטרי
+\[
+  |j_{\mathrm{tot}} = 0,\; m_{\mathrm{tot}} = 0\rangle = \frac{1}{\sqrt{2}}\bigl(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle\bigr),
+\]
+המקיים $J_+^{\mathrm{tot}}|0,0\rangle = J_-^{\mathrm{tot}}|0,0\rangle = 0$ (סינגלט). פיתוח שיטתי של שיטת חיבור תנעים זוויתיים כלליים ומקדמי קלבש--גורדן יימשך בהרצאה הבאה.
+\end{aibox}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{R{4.8cm} R{4.6cm} R{2.4cm} R{2.8cm}}
+\toprule
+\textbf{מצבי הבסיס המצומד $|j_{\mathrm{tot}}, m_{\mathrm{tot}}\rangle$} & \textbf{מצבי הבסיס החלקיקי $|m_1, m_2\rangle$} & \textbf{ממד תת-המרחב} & \textbf{היטל $m_{\mathrm{tot}}$} \\
+\midrule
+$|1, +1\rangle = |\uparrow\uparrow\rangle$ & $|\uparrow\uparrow\rangle$ & $1$ & $+1$ \\[4pt]
+$|1, 0\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle)$,\; $|0, 0\rangle$ & $|\uparrow\downarrow\rangle,\; |\downarrow\uparrow\rangle$ & $2$ & $0$ \\[4pt]
+$|1, -1\rangle = |\downarrow\downarrow\rangle$ & $|\downarrow\downarrow\rangle$ & $1$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\caption{התאמה בין הבסיס החלקיקי לבסיס התנע הזוויתי הכולל במרחב הארבע-ממדי של שני חלקיקי ספין-$1/2$, ממוינת לפי ערך ההיטל הכולל $m_{\mathrm{tot}} = m_1 + m_2$.}
+\label{tab:two_spins_bases}
+\end{table}
+
+\end{document}

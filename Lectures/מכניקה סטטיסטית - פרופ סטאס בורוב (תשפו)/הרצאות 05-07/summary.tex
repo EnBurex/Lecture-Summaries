@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{5--7}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=4nJImBZbRf8}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 5–7: קריטריוני יציבות, מעברי פאזה, משוואת ואן דר ואלס ובניית מקסוול}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlfive}{https://www.youtube.com/watch?v=4nJImBZbRf8}
+\newcommand{\urlsix}{https://www.youtube.com/watch?v=4isEZJzkPE0}
+\newcommand{\urlseven}{https://www.youtube.com/watch?v=cQYHo-__9Cw}
+\newcommand{\tsfive}[1]{\timestampfor{\urlfive}{L5}{#1}}
+\newcommand{\tssix}[1]{\timestampfor{\urlsix}{L6}{#1}}
+\newcommand{\tsseven}[1]{\timestampfor{\urlseven}{L7}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{קריטריוני יציבות תרמודינמיים, מעברי פאזה, משוואת ואן דר ואלס ובניית מקסוול}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{שני עמודי התווך של היציבות התרמודינמית:} כדי ששיווי המשקל יהיה \emph{מינימום יציב} (ולא נקודת קיצון לא-יציבה) תחת תנודות תרמיות, חייבים להתקיים שני תנאים: (I) \textbf{אחידות הכוחות המוכללים} במערכת ($T^{(1)}=T^{(2)}$, $P^{(1)}=P^{(2)}$, $\mu^{(1)}=\mu^{(2)}$), המבטיחה היעדר זרמים מקרוסקופיים; ו-(II) \textbf{קעירות גלובלית של האנטרופיה} ($\partial^2 S/\partial E^2 \le 0$) ושקילותה ל\textbf{קמירות האנרגיה הפנימית} בכל משתנה אקסטנסיבי ($\partial^2 E/\partial S^2 \ge 0$, $\partial^2 E/\partial V^2 \ge 0$, $\partial^2 E/\partial N^2 \ge 0$), המניבה $\frac{\partial T}{\partial S} \ge 0$, $-\frac{\partial P}{\partial V} \ge 0$ ו-$\frac{\partial \mu}{\partial N} \ge 0$.
+  \item \textbf{מעברי פאזה, גיבס--דוהם ומשוואת קלאוזיוס--קלפרון:} משוואת גיבס--דוהם לכל חלקיק, $d\mu = -s\,dT + v\,dP$ (כאשר $s = S/N$ ו-$v = V/N$), מאפשרת לתאר דו-קיום של שתי פאזות $A$ ו-$B$ באמצעות חיתוך שתי יריעות רציפות $\mu_A(T,P) = \mu_B(T,P)$ לאורך \textbf{קו דו-קיום} חד-ממדי במישור $P\text{--}T$. רציפות הפוטנציאל הכימי לאורך הקו ($d\mu_A = d\mu_B$) לצד קפיצות בנגזרותיו הראשונות ($s, v$) מניבה את \textbf{משוואת קלאוזיוס--קלפרון}: $\frac{dP}{dT} = \frac{s_B - s_A}{v_B - v_A} = \frac{\Delta s}{\Delta v}$.
+  \item \textbf{מגז אידיאלי למשוואת ואן דר ואלס:} בגז אידיאלי ($PV = N k_B T$) מתקיים $\left(\frac{\partial P}{\partial V}\right)_T = -\frac{N k_B T}{V^2} < 0$ בכל תחום, ולכן גז נטול אינטראקציות אינו מקיים מעבר פאזה. הכנסת נפח עצמי אסור ($V_{\mathrm{free}} = V - Nb$) ומשיכה בין-מולקולרית ממוצעת ($U_{\mathrm{attr}} = -a N^2/V$, המפחיתה את הלחץ ב-$a N^2/V^2$) מניבה את \textbf{משוואת ואן דר ואלס} $\left(P + a\frac{N^2}{V^2}\right)(V - Nb) = N k_B T$, שבה מתחת לטמפרטורה הקריטית $T_c$ מופיע "אזור אסור" ($\partial P/\partial V > 0$) המבשר מעבר פאזה.
+  \item \textbf{בניית מקסוול (המשיק המשותף ושוויון השטחים):} באנרגיית הלמהולץ החופשית $F(T,V,N)$, תנאי הדו-קיום $T_A=T_B$, $P_A=P_B$ ו-$\mu_A=\mu_B$ מניבים $F_A + P V_A = F_B + P V_B$, כלומר \textbf{משיק משותף} בשיפוע $\left.\frac{\partial F}{\partial V}\right|_A = \frac{F_B - F_A}{V_B - V_A} = \left.\frac{\partial F}{\partial V}\right|_B = -P$. אינטגרציה לאורך האיזותרמה מתרגמת תנאי זה ל\textbf{כלל שוויון השטחים של מקסוול} $\int_{V_A}^{V_B} P(T,V)\,dV = P(V_B - V_A)$, אשר יחד עם שתי משוואות ואן דר ואלס ב-$V_A$ וב-$V_B$ קובע באופן חד-משמעי את $(V_A(T), V_B(T), P(T))$.
+  \item \textbf{כיפת הדו-קיום, הנקודה הקריטית וסיווג מעברי פאזה:} אוסף הנקודות $(V_A(T), V_B(T))$ יוצר במישור $T\text{--}V$ את \textbf{כיפת הדו-קיום}. בכל $T < T_c$ מתרחש \textbf{מעבר פאזה מסדר ראשון} (אי-רציפות בנגזרות הראשונות של $\mu$, כלומר קפיצות $\Delta v \ne 0, \Delta s \ne 0$). בקודקוד הכיפה ב\textbf{טמפרטורה הקריטית} $T_c$ נעלמת הקפיצה ($V_A = V_B = V_c$) ומתרחש \textbf{מעבר פאזה רציף (מסדר שני)}, שבו $s$ ו-$v$ רציפים והאי-אנליטיות מופיעה בנגזרות הגבוהות יותר (פונקציות התגובה).
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת מוסכמות וסימונים:} סיכום זה משלים את חטיבת התרמודינמיקה הקלאסית בהמשך להרצאות~1--4, תוך שמירה על מוסכמת הסימונים $dE = T\,dS - P\,dV + \mu\,dN$ ו-$dF = -S\,dT - P\,dV + \mu\,dN$. גדלים פר-חלקיק מסומנים באותיות קטנות ($s = S/N$, $v = V/N$, $f = F/N$). הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~5 (\textenglish{L5}), בהרצאה~6 (\textenglish{L6}) או בחלק התרמודינמי של הרצאה~7 (\textenglish{L7}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{1.8pt}\setlength{\cftbeforesubsecskip}{0.0pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.55em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+פוטנציאל מכני חד-ממדי, כוח $F = -dU/dx$, מינימום יציב ומקסימום לא-יציב & $U(x),\; F,\; x_m,\; x_M$ \\
+משתנים של שתי תת-מערכות במגע בשיווי משקל ($j \in \{1, 2\}$) & $E^{(j)},\; S^{(j)},\; V^{(j)},\; N^{(j)}$ \\
+כוחות מוכללים אינטנסיביים (טמפרטורה, לחץ ופוטנציאל כימי) & $T,\; P,\; \mu$ \\
+אנטרופיה, נפח ואנרגיה חופשית של הלמהולץ ליחידת חלקיק ($S/N$, $V/N$, $F/N$) & $s,\; v,\; f$ \\
+הפרש אנטרופיה ונפח פר-חלקיק בין שתי פאזות $A$ ו-$B$ ($s_B - s_A$, $v_B - v_A$) & $\Delta s,\; \Delta v$ \\
+אנרגיית הלמהולץ החופשית ($F = E - TS$) וערכיה בפאזות הדו-קיום $A, B$ & $F,\; F_A,\; F_B$ \\
+נפחי שיווי המשקל של הפאזות בדו-קיום (מסומנים גם $V_\alpha, V_\beta$) ולחץ המעבר & $V_A,\; V_B,\; P$ (או $\tilde{P}$) \\
+קבוע בולצמן ומספר החלקיקים הכולל במערכת & $k_B,\; N$ \\
+פרמטרי משוואת ואן דר ואלס: עצמת המשיכה ($a > 0$) והנפח העצמי לחלקיק ($b > 0$) & $a,\; b$ \\
+הנפח החופשי הזמין לתנועת המולקולות ($V - Nb$) ואנרגיית המשיכה הכוללת ($-aN^2/V$) & $V_{\mathrm{free}},\; U_{\mathrm{attr}}$ \\
+ערכי הנקודה הקריטית במשוואת ואן דר ואלס ($V_c = 3Nb$, $k_B T_c = \frac{8a}{27b}$, $P_c = \frac{a}{27b^2}$) & $T_c,\; P_c,\; V_c$ \\
+קיבול חום בנפח קבוע ודחיסות אדיאבטית ואיזותרמית (פונקציות תגובה) & $C_V,\; \kappa_S,\; \kappa_T$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: THERMODYNAMIC STABILITY CRITERIA
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{קריטריוני יציבות תרמודינמיים: מקיצון למינימום יציב}
+
+בהרצאות הקודמות פותחו העקרונות הווריאציוניים של התרמודינמיקה (מקסימום האנטרופיה באנרגיה קבועה ומינימום האנרגיה הפנימית באנטרופיה קבועה), התמרות לז'נדר ומשוואת גיבס--דוהם. אולם תנאי הסטציונריות מסדר ראשון ($dE = 0$ או $dS = 0$) מאפיין כל נקודת קיצון, ואינו מבדיל בין מצב שיווי משקל \textbf{יציב} (מינימום אמיתי) לבין נקודת שיווי משקל \textbf{לא-יציבה} (מקסימום או אוכף). פרק זה גוזר את \textbf{קריטריוני היציבות} המלאים של מערכת תרמודינמית בשיווי משקל: תחילה התנאים מסדר ראשון על אחידות הכוחות המוכללים, ולאחר מכן התנאים הגלובליים והמקומיים מסדר שני הנובעים מקעירות האנטרופיה ומקמירות האנרגיה.
+
+\subsection[אנלוגיה מכנית: קיצון, יציבות ותנודות]{אנלוגיה מכנית: נקודת קיצון, יציבות ותנודות\tsfive{00:00:46}}
+
+מושג היציבות בתרמודינמיקה שואב את האינטואיציה הפיזיקלית שלו מן המכניקה הקלאסית. במערכת מכנית חד-ממדית המתוארת על-ידי אנרגיה פוטנציאלית $U(x)$, הכוח הפועל על חלקיק נתון על-ידי הנגזרת ההפוכה של הפוטנציאל:
+\begin{equation}
+\label{eq:mech_force}
+F(x) = -\frac{dU}{dx}.
+\end{equation}
+כאשר שיפוע העקומה שלילי ($dU/dx < 0$, כגון בנקודה $x_1$ באיור~\ref{fig:mech_stability}), הכוח חיובי ודוחף את החלקיק ימינה; כאשר השיפוע חיובי ($dU/dx > 0$, כגון ב-$x_2$), הכוח שלילי ודוחף אותו שמאלה. בנקודות קיצון של הפוטנציאל מתאפסת הנגזרת הראשונה, $dU/dx = 0$, ולכן אין כוח נטו הפועל על החלקיק. ואולם יש להבחין בין שני סוגי נקודות קיצון:
+\begin{itemize}
+  \item \textbf{מינימום מקומי ($x_m$):} הסטה קטנה של החלקיק שמאלה או ימינה מולידה \textbf{כוח מחזיר} המושך אותו חזרה אל $x_m$. המצב \textbf{יציב} ביחס להפרעות קטנות.
+  \item \textbf{מקסימום מקומי ($x_M$):} אף שגם בו $F(x_M) = 0$, כל הסטה מזערית שמאלה או ימינה יוצרת כוח המרחיק את החלקיק עוד ועוד מ-$x_M$. המצב \textbf{לא-יציב}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.72\textwidth]{figures/fig_mech_stability.pdf}
+\end{english}
+\caption{אנלוגיה מכנית לקריטריוני יציבות בפוטנציאל חד-ממדי $U(x)$ עם כוח $F = -dU/dx$. בנקודת המינימום $x_m$ (כחול) כל הסטה קטנה אל $x_1$ או $x_2$ יוצרת כוח מחזיר אל שיווי המשקל, ואילו בנקודת המקסימום $x_M$ (אדום) תנודות זעירות מרחיקות את המערכת מן הקיצון.}
+\label{fig:mech_stability}
+\end{figure}
+
+בעוד שבמכניקה דטרמיניסטית אידיאלית ניתן לכאורה להניח חלקיק בדיוק ב-$x_M$ ולהשאירו שם, במערכת תרמודינמית ממשית בטמפרטורה $T > 0$ קיימות \textbf{תנודות (\textenglish{fluctuations})} מיקרוסקופיות ומקרוסקופיות בלתי נמנעות. לכן מצב שיווי משקל פיזיקלי חייב לקיים שתי דרישות גם יחד: (א) להיות נקודת קיצון (היעדר כוחות נטו), ו-(ב) להיות \textbf{מינימום אמיתי} של האנרגיה (או מקסימום אמיתי של האנטרופיה), כך שהמערכת תשיב את עצמה לשיווי המשקל בעקבות כל תנודה קטנה.
+
+\subsection[אחידות הכוחות המוכללים והיעדר זרמים בשיווי משקל]{אחידות הכוחות המוכללים והיעדר זרמים בשיווי משקל\tsfive{00:07:55}}
+
+נבחן תחילה את תנאי הקיצון מסדר ראשון. בהרצאה הקודמת הוכח כי כאשר שתי תת-מערכות $(1)$ ו-$(2)$ נמצאות במגע תרמי בשיווי משקל, מתקיים $T^{(1)} = T^{(2)}$. בהרחבה אינדוקטיבית לשלוש תת-מערכות ($T^{(1)} = T^{(2)} = T^{(3)}$) ולחלוקה כללית של מערכת מקרוסקופית לתת-מערכות מקרוסקופיות רבות, הטמפרטורה חייבת להיות \textbf{אחידה} בכל חלקי המערכת.
+
+נכליל כעת תוצאה זו לכל הכוחות המוכללים בו-זמנית. נחלק מערכת מבודדת בשיווי משקל לשתי תת-מערכות $(1)$ ו-$(2)$ בעלות המשתנים האקסטנסיביים $(E^{(j)}, S^{(j)}, V^{(j)}, N^{(j)})$ והכוחות המוכללים הצמודים $(T^{(j)}, P^{(j)}, \mu^{(j)})$ עבור $j = 1, 2$. מאחר שהמערכת הכוללת מבודדת ונמצאת בשיווי משקל, המשתנים האקסטנסיביים הכוללים נשמרים תחת חילופים פנימיים בין שתי התת-מערכות:
+\begin{align}
+\label{eq:extensive_conservation}
+d\bigl(E^{(1)} + E^{(2)}\bigr) &= 0, & d\bigl(S^{(1)} + S^{(2)}\bigr) &= 0, \nonumber\\
+d\bigl(V^{(1)} + V^{(2)}\bigr) &= 0, & d\bigl(N^{(1)} + N^{(2)}\bigr) &= 0.
+\end{align}
+מתוך משוואות השימור הללו נובעים קשרי ההיפוך בין הדיפרנציאלים של שתי התת-מערכות:
+\begin{equation}
+\label{eq:diff_exchange}
+dS^{(2)} = -dS^{(1)}, \qquad dV^{(2)} = -dV^{(1)}, \qquad dN^{(2)} = -dN^{(1)}.
+\end{equation}
+נציב את הקשר התרמודינמי היסודי $dE^{(j)} = T^{(j)}\,dS^{(j)} - P^{(j)}\,dV^{(j)} + \mu^{(j)}\,dN^{(j)}$ בתנאי הסטציונריות $dE^{(1)} + dE^{(2)} = 0$ ונשתמש ב-\eqref{eq:diff_exchange}:
+\begin{align}
+\label{eq:equilibrium_extremum}
+0 = dE^{(1)} + dE^{(2)}
+&= \bigl(T^{(1)}\,dS^{(1)} - P^{(1)}\,dV^{(1)} + \mu^{(1)}\,dN^{(1)}\bigr)
+ + \bigl(T^{(2)}\,dS^{(2)} - P^{(2)}\,dV^{(2)} + \mu^{(2)}\,dN^{(2)}\bigr) \nonumber\\
+&= \bigl(T^{(1)} - T^{(2)}\bigr)dS^{(1)} - \bigl(P^{(1)} - P^{(2)}\bigr)dV^{(1)} + \bigl(\mu^{(1)} - \mu^{(2)}\bigr)dN^{(1)}.
+\end{align}
+מאחר שהווריאציות $dS^{(1)}$, $dV^{(1)}$ ו-$dN^{(1)}$ הן משתנים בלתי תלויים ושרירותיים לחלוטין (בדומה למקדמי צירוף ליניארי של וקטורים בלתי תלויים המתאפס זהותית), כל מקדם חייב להתאפס בנפרד:
+\begin{equation}
+\label{eq:uniform_forces}
+T^{(1)} = T^{(2)}, \qquad P^{(1)} = P^{(2)}, \qquad \mu^{(1)} = \mu^{(2)},
+\end{equation}
+ובאופן זהה לכל כוח מוכלל נוסף במערכת.
+
+למשוואה~\eqref{eq:uniform_forces} משמעות פיזיקלית יסודית: \textbf{בשיווי משקל כל הכוחות המוכללים אחידים במרחב (בממוצע)}, ולכן אין הפרשי לחץ, טמפרטורה או פוטנציאל כימי המניעים זרימה נטו — כלומר \textbf{אין זרמים סיסטמטיים (\textenglish{no currents})} של חום, נפח או חלקיקים בתוך המערכת. עם זאת, תנאי~\eqref{eq:equilibrium_extremum} התבסס רק על התאפסות הדיפרנציאל הראשון ($dE_{\mathrm{tot}} = 0$), ועל כן הוא מתקיים הן במינימום $x_m$ והן במקסימום $x_M$. כדי להבטיח יציבות ממשית נדרשים התנאים מסדר שני.
+
+\subsection[קעירות האנטרופיה וקמירות האנרגיה הפנימית]{קעירות האנטרופיה וקמירות האנרגיה הפנימית\tsfive{00:20:53}}
+
+כדי לגזור את תנאי היציבות מתוך עקרון מקסימום האנטרופיה, נשכפל מערכת נתונה בשיווי משקל לשני עותקים \textbf{זהים לחלוטין} המוצבים במגע תחת תנאי שפה אדיאבטיים. במצב שיווי המשקל של המערכת המורכבת, לכל תת-מערכת יש אנרגיה $E$, נפח $V$ ומספר חלקיקים $N$, ולכן האנטרופיה הכוללת (בהיותה גודל אקסטנסיבי) היא:
+\begin{equation}
+\label{eq:S_tot_eq}
+S_{\mathrm{tot}}^{\mathrm{eq}} = S(E, V, N) + S(E, V, N) = 2S(E, V, N).
+\end{equation}
+נבחן כעת תנודה שרירותית $\Delta E$ המעבירה אנרגיה מן העותק השמאלי אל העותק הימני, בעוד $V$ ו-$N$ נותרים קבועים. האנרגיה הכוללת ($2E$) נשמרת, והאנטרופיה הכוללת של המצב המופרע היא:
+\begin{equation}
+\label{eq:S_tot_fluc}
+S_{\mathrm{tot}}^{\mathrm{fluc}} = S(E - \Delta E, V, N) + S(E + \Delta E, V, N).
+\end{equation}
+אם שיווי המשקל ההתחלתי יציב, אזי תחת בידוד אדיאבטי המערכת חייבת לחזור באופן ספונטני מן המצב המופרע אל המצב האחיד. מן החוק השני של התרמודינמיקה (אנטרופיה אינה קטנה במעבר אדיאבטי) נובע כי אנטרופיית מצב שיווי המשקל חייבת להיות גדולה או שווה לאנטרופיית המצב המופרע:
+\begin{equation}
+\label{eq:S_concavity_global}
+\frac{S(E + \Delta E, V, N) + S(E - \Delta E, V, N)}{2} \le S(E, V, N).
+\end{equation}
+
+למשוואה~\eqref{eq:S_concavity_global} יש פירוש גאומטרי פשוט וחד-משמעי (איור~\ref{fig:concavity_stability}, סעיף~\textenglish{(a)}): נחבר ב\textbf{מיתר} ישר את הנקודות $(E - \Delta E, S(E - \Delta E))$ ו-$(E + \Delta E, S(E + \Delta E))$. ערך המיתר בנקודת האמצע $E$ הוא בדיוק הממוצע $\bar{S} = \frac{1}{2}[S(E+\Delta E)+S(E-\Delta E)]$. אילו הייתה $S(E)$ פונקציה \textbf{קמורה (\textenglish{convex})} — כלומר המיתר היה נמצא \emph{מעל} העקומה — אזי היה מתקיים $S_{\mathrm{tot}}^{\mathrm{fluc}} \ge S_{\mathrm{tot}}^{\mathrm{eq}}$; תנודה אנרגטית הייתה מגדילה את האנטרופיה ומרחיקה את המערכת עוד ועוד מן המצב האחיד, בסתירה ליציבות. לכן, כתכונה \textbf{גלובלית} לכל $E$ ולכל $\Delta E$, \textbf{האנטרופיה חייבת להיות פונקציה קעורה (\textenglish{concave}) של האנרגיה הפנימית} (כל מיתר מונח \emph{מתחת} לעקומת $S(E)$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.82\textwidth]{figures/fig_concavity_stability.pdf}
+\end{english}
+\caption{המשמעות הגאומטרית של היציבות הגלובלית. (סעיף~\textenglish{(a)}) האנטרופיה $S(E)$ חייבת להיות פונקציה קעורה (כחול), שבה המיתר הכתום מונח מתחת לעקומה ($S(E) \ge \bar{S}$); פונקציה קמורה (אדום מקווקו) אינה יציבה כי תנודת אנרגיה $\Delta E$ מגדילה את האנטרופיה הכוללת. (סעיף~\textenglish{(b)}) היפוך הצירים שקול לעקרון מינימום האנרגיה: $E(S)$ היא פונקציה קמורה שבה המיתר מונח מעל העקומה ($E(S) \le \bar{E}$).}
+\label{fig:concavity_stability}
+\end{figure}
+
+מאי-השוויון הגלובלי~\eqref{eq:S_concavity_global} נגזור תנאי \textbf{מקומי} באמצעות הפרשים סופיים. נכפול ב-$2$, נעביר אגפים ונחלק ב-$(\Delta E)^2 > 0$:
+\begin{align}
+\label{eq:S_second_deriv}
+S(E + \Delta E) - 2S(E) + S(E - \Delta E) &\le 0 \nonumber\\
+\frac{\dfrac{S(E + \Delta E) - S(E)}{\Delta E} - \dfrac{S(E) - S(E - \Delta E)}{\Delta E}}{\Delta E} &\le 0
+\quad \xrightarrow{\;\Delta E \to 0\;} \quad
+\left(\frac{\partial^2 S}{\partial E^2}\right)_{V,N} \le 0.
+\end{align}
+
+נעבור כעת לייצוג האנרגיה הפנימית $E(S, V, N)$. מאחר ש-$S(E)$ היא פונקציה עולה מונוטונית ($\partial S/\partial E = 1/T > 0$) וקעורה, היפוך הצירים מראה מיד כי $E(S)$ היא פונקציה \textbf{קמורה} של האנטרופיה (איור~\ref{fig:concavity_stability}, סעיף~\textenglish{(b)}). אותה מסקנה מתקבלת ישירות מעקרון מינימום האנרגיה: אם מתרחשת תנודת אנטרופיה $\Delta S$ בין שני העותקים הזהים, האנרגיה הכוללת המופרעת חייבת להיות גדולה או שווה לאנרגיית שיווי המשקל,
+\begin{equation}
+\label{eq:E_convexity_S}
+\frac{E(S + \Delta S, V, N) + E(S - \Delta S, V, N)}{2} \ge E(S, V, N)
+\quad \Longrightarrow \quad
+\left(\frac{\partial^2 E}{\partial S^2}\right)_{V,N} \ge 0.
+\end{equation}
+באופן זהה לחלוטין, מאחר שהטיעון מסתמך אך ורק על אקסטנסיביות האנרגיה ועל מינימליותה בשיווי משקל, ניתן להפעיל תנודה בכל משתנה אקסטנסיבי אחר — תנודת נפח $\Delta V$ (עם $E(S, V \mp \Delta V, N)$) או תנודת מספר חלקיקים $\Delta N$ (עם $E(S, V, N \mp \Delta N)$) — ולקבל את תנאי הקמירות לכל המשתנים האקסטנסיביים הטבעיים:
+\begin{equation}
+\label{eq:E_convexity_all}
+\left(\frac{\partial^2 E}{\partial S^2}\right)_{V,N} \ge 0, \qquad
+\left(\frac{\partial^2 E}{\partial V^2}\right)_{S,N} \ge 0, \qquad
+\left(\frac{\partial^2 E}{\partial N^2}\right)_{S,V} \ge 0.
+\end{equation}
+
+\subsection[קריטריוני היציבות המקומיים במונחי כוחות מוכללים]{קריטריוני היציבות המקומיים במונחי כוחות מוכללים\tsfive{00:45:40}}
+
+כדי לתת למשוואות~\eqref{eq:E_convexity_all} משמעות תרמודינמית נגישה במונחי כוחות מוכללים, נשווה את הדיפרנציאל השלם של $E(S,V,N)$ אל הקשר התרמודינמי היסודי:
+\begin{equation}
+\label{eq:dE_ident}
+dE = \frac{\partial E}{\partial S}\,dS + \frac{\partial E}{\partial V}\,dV + \frac{\partial E}{\partial N}\,dN
+= T\,dS - P\,dV + \mu\,dN.
+\end{equation}
+מזיהוי הנגזרות הראשונות $\left(\frac{\partial E}{\partial S}\right)_{V,N} = T$, $\left(\frac{\partial E}{\partial V}\right)_{S,N} = -P$ ו-$\left(\frac{\partial E}{\partial N}\right)_{S,V} = \mu$, והצבתן בנגזרות השניות~\eqref{eq:E_convexity_all}, מתקבלים מיידית \textbf{קריטריוני היציבות המקומיים}:
+\begin{equation}
+\label{eq:stability_forces}
+\left(\frac{\partial T}{\partial S}\right)_{V,N} \ge 0, \qquad
+-\left(\frac{\partial P}{\partial V}\right)_{S,N} \ge 0 \;\Longleftrightarrow\; \left(\frac{\partial P}{\partial V}\right)_{S,N} \le 0, \qquad
+\left(\frac{\partial \mu}{\partial N}\right)_{S,V} \ge 0.
+\end{equation}
+תוצאה זו מתלכדת לניסוח שלם ודו-שלבי של יציבות תרמודינמית.
+
+\begin{defbox}[breakable=false]{קריטריוני היציבות של מערכת בשיווי משקל (\textenglish{Thermodynamic Stability Criteria})}
+מערכת תרמודינמית הנמצאת בשיווי משקל יציב (בתחום שבו המשתנים משתנים ברציפות בתוך פאזה יחידה) חייבת לקיים שני תנאים:
+\begin{enumerate}
+  \item \textbf{אחידות הכוחות המוכללים (תנאי קיצון מסדר ראשון):} כל הכוחות המוכללים אחידים במרחב לאורך כל המערכת ($T, P, \mu$ קבועים), ולכן אין זרמים נטו.
+  \item \textbf{מונוטוניות הכוחות ביחס למשתנים הצמודים (תנאי קמירות מסדר שני):} הנגזרת של כל כוח מוכלל (לפי סימנו ב-$dE$) ביחס למשתנה האקסטנסיבי הצמוד לו היא אי-שלילית:
+  \begin{equation}
+  \label{eq:stability_box}
+  \frac{\partial T}{\partial S} \ge 0, \qquad -\frac{\partial P}{\partial V} \ge 0, \qquad \frac{\partial \mu}{\partial N} \ge 0.
+  \end{equation}
+\end{enumerate}
+\end{defbox}
+
+יש לשים לב לשתי דקויות חשובות: ראשית, הקריטריונים המקומיים~\eqref{eq:stability_box} הם \emph{מסקנה} חלשה יותר מקמירות גלובלית (פונקציה עלולה להיות קמורה מקומית בנקודה אך לא גלובלית, כפי שנראה בפרק~4 במצבים מטא-סטביליים). שנית, תנאי~\eqref{eq:stability_box} חלים בתוך כל פאזה אחידה שבה המשתנים משתנים ברציפות — למשל בנפרד עבור מים נוזליים ובנפרד עבור קרח — אך \emph{אינם} חלים על הקפיצה החדה המתרחשת בזמן מעבר הפאזה עצמו (כגון התרחבות מים בקפיאה לקרח).
+
+\begin{aibox}[breakable=false]{קשר לפונקציות התגובה ולדחיסות האיזותרמית $\left(\partial P/\partial V\right)_T \le 0$}
+האי-שוויונים~\eqref{eq:stability_box} מתורגמים ישירות לחיוביותן של פונקציות התגובה הניסיוניות:
+\begin{itemize}
+  \item \textbf{יציבות תרמית:} קיבול החום בנפח קבוע הוא $C_V = T\left(\frac{\partial S}{\partial T}\right)_{V,N} = \frac{T}{(\partial T/\partial S)_{V,N}} \ge 0$ — הוספת חום מעלה את הטמפרטורה.
+  \item \textbf{יציבות מכנית (אדיאבטית ואיזותרמית):} הדחיסות האדיאבטית $\kappa_S = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_{S,N} \ge 0$. מאחר שקמירות $E(S,V,N)$ במשותף בשני המשתנים $(S,V)$ גוררת גם כי אנרגיית הלמהולץ $F(T,V,N) = E - TS$ קמורה ביחס ל-$V$ בטמפרטורה קבועה, מתקיים $\left(\frac{\partial^2 F}{\partial V^2}\right)_{T,N} = -\left(\frac{\partial P}{\partial V}\right)_{T,N} \ge 0$, ולכן גם הדחיסות האיזותרמית אי-שלילית: $\kappa_T = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_{T,N} \ge 0$ (ולמעשה $\kappa_T \ge \kappa_S \ge 0$). תנאי איזותרמי זה, $\left(\frac{\partial P}{\partial V}\right)_{T,N} \le 0$, הוא המפתח לזיהוי מעברי פאזה באיזותרמות בפרקים~3 ו-4.
+  \item \textbf{הערה על אנומליית המים:} העובדה שמים מתרחבים בקפיאה (או בקירור מתחת ל-$4^\circ\mathrm{C}$) נוגעת לשינוי נפח עם \emph{טמפרטורה} (או למעבר פאזה), ואינה סותרת את יציבות הלחץ--נפח: בטמפרטורה קבועה, הגדלת הלחץ תמיד מקטינה את הנפח הן במים והן בקרח ($\kappa_T > 0$).
+\end{itemize}
+\end{aibox}
+
+טבלה~\ref{tab:stability_summary} מסכמת את הקשר בין קמירות האנרגיה הפנימית, הכוחות המוכללים ומשמעותם הפיזיקלית.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{R{6.6cm} R{3.2cm} R{3.0cm} R{2.4cm}}
+\toprule
+\textbf{משמעות פיזיקלית} & \textbf{תנאי על הכוח} & \textbf{קמירות $E$} & \textbf{זוג צמוד} \\
+\midrule
+הוספת אנטרופיה מעלה טמפרטורה ($C_V \ge 0$) & $(\partial T/\partial S)_{V,N} \ge 0$ & $(\partial^2 E/\partial S^2)_{V,N} \ge 0$ & $(S, T)$ \\
+דחיסה מגדילה את הלחץ המתנגד ($\kappa_S, \kappa_T \ge 0$) & $-(\partial P/\partial V)_{S,N} \ge 0$ & $(\partial^2 E/\partial V^2)_{S,N} \ge 0$ & $(V, -P)$ \\
+הוספת חלקיקים מגדילה את הפוטנציאל הכימי & $(\partial \mu/\partial N)_{S,V} \ge 0$ & $(\partial^2 E/\partial N^2)_{S,V} \ge 0$ & $(N, \mu)$ \\
+\bottomrule
+\end{tabular}
+\caption{סיכום קריטריוני היציבות התרמודינמיים המקומיים הנגזרים מקמירות האנרגיה הפנימית $E(S,V,N)$.}
+\label{tab:stability_summary}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 2: PHASE TRANSITIONS, GIBBS-DUHEM & CLAUSIUS-CLAPEYRON
+% ==============================================================================
+\clearpage
+
+\section{מעברי פאזה, משוואת גיבס--דוהם ומשוואת קלאוזיוס--קלפרון}
+
+הפיתוח התרמודינמי עד כה נשען על פונקציות גזירות ורציפות, שבהן שינוי קטן במשתני הבקרה מחולל שינוי קטן והדרגתי במצב שיווי המשקל. ואולם הטבע עשיר בשינויים פתאומיים וחדים של מצב הצבירה או הסדר המקרוסקופי — \textbf{מעברי פאזה (\textenglish{phase transitions})}. פרק זה מראה כיצד מסגרת התרמודינמיקה של שיווי משקל מתארת מעברי פאזה באמצעות משוואת גיבס--דוהם וחיתוך יריעות של הפוטנציאל הכימי, וגוזר את \textbf{משוואת קלאוזיוס--קלפרון} הקובעת את שיפוע קו הדו-קיום במישור $P\text{--}T$.
+
+\subsection[רציפות תרמודינמית מול שינויים חדים: תופעת מעברי הפאזה]{רציפות תרמודינמית מול שינויים חדים: תופעת מעברי הפאזה\tsfive{00:55:06}}
+
+הדוגמה המוכרת ביותר למעבר פאזה היא רתיחת מים בקומקום זכוכית. כאשר מחממים מים מטמפרטורת החדר ($20^\circ\mathrm{C}$), הטמפרטורה עולה בתחילה ברציפות ($22^\circ\mathrm{C}, 30^\circ\mathrm{C}, 60^\circ\mathrm{C}, \dots$) ללא שינוי איכותי בתכונות הנוזל. אך עם ההתקרבות לטמפרטורת הרתיחה מתחילות להיווצר בתחתית הקומקום בועות זעירות העולות אל פני השטח; הבועות אינן חומר חדש אלא אותן מולקולות מים שעברו בבת אחת ממצב הצבירה \textbf{הנוזלי} אל מצב הצבירה \textbf{הגזי (אדים)}. סמוך לנקודת הרתיחה הבועות גדלות ומתמזגות במהירות, וחלק ניכר מן הנוזל הופך באבחה אחת לגז בעל תכונות מקרוסקופיות שונות לחלוטין.
+
+תופעות דומות של מעבר חד בין פאזות מופיעות ברחבי הפיזיקה: קפיאת מים לקרח, מעבר מחומר פרומגנטי לפרמגנטי ומעבר ממוליך-על למוליך רגיל. האתגר התאורטי הוא ליישב בין שתי עובדות: מצד אחד, הפוטנציאלים התרמודינמיים והכוחות המוכללים ($T, P, \mu$) נדרשים להיות רציפים ואחידים גם כאשר שתי פאזות (כגון נוזל וגז במכל סגור ומבודד) מצויות ב\textbf{דו-קיום (\textenglish{coexistence})} בשיווי משקל; מצד שני, הגדלים האקסטנסיביים (צפיפות, נפח, אנטרופיה ואנרגיה) מבצעים קפיצה חדה.
+
+\subsection[משוואת גיבס--דוהם וחיתוך יריעות הפוטנציאל הכימי]{משוואת גיבס--דוהם וחיתוך יריעות הפוטנציאל הכימי\tsfive{01:02:26}}
+
+כדי לנתח מצב של דו-קיום בין שתי פאזות $A$ ו-$B$, רצוי לעבוד אך ורק ב\textbf{משתנים אינטנסיביים} (הכוחות המוכללים), משום שמתנאי היציבות הראשון~\eqref{eq:uniform_forces} הם אחידים ורציפים משני עברי הממשק:
+\begin{equation}
+\label{eq:coexistence_forces}
+T_A = T_B = T, \qquad P_A = P_B = P, \qquad \mu_A = \mu_B = \mu.
+\end{equation}
+הקשר הדיפרנציאלי המחבר בין המשתנים האינטנסיביים בלבד הוא \textbf{משוואת גיבס--דוהם} שנגזרה בהרצאה הקודמת:
+\begin{equation}
+\label{eq:gibbs_duhem_recall}
+S\,dT - V\,dP + N\,d\mu = 0.
+\end{equation}
+נחלק את המשוואה במספר החלקיקים $N$ ונגדיר את \textbf{האנטרופיה לחלקיק} ואת \textbf{הנפח לחלקיק}:
+\begin{equation}
+\label{eq:specific_sv}
+s \equiv \frac{S}{N}, \qquad v \equiv \frac{V}{N},
+\end{equation}
+וכך מתקבלת צורתה המצומצמת של משוואת גיבס--דוהם:
+\begin{equation}
+\label{eq:dmu_gd}
+d\mu = -s\,dT + v\,dP.
+\end{equation}
+ממשוואה~\eqref{eq:dmu_gd} נקראות מיד הנגזרות החלקיות של הפוטנציאל הכימי ביחס לפרמטרי הבקרה $(T, P)$:
+\begin{equation}
+\label{eq:mu_derivs}
+\left(\frac{\partial \mu}{\partial T}\right)_P = -s, \qquad \left(\frac{\partial \mu}{\partial P}\right)_T = v.
+\end{equation}
+
+מבחינה גאומטרית, בכל פאזה אחידה הפונקציה $\mu(T, P)$ מגדירה יריעה דו-ממדית חלקה במרחב $(T, P, \mu)$. ההנחה שהפוטנציאל הכימי \textbf{רציף} אינה מונעת את האפשרות ששתי יריעות שונות, $\mu_A(T, P)$ של פאזה $A$ ו-$\mu_B(T, P)$ של פאזה $B$, ייחתכו זו בזו (איור~\ref{fig:mu_manifolds}, סעיף~\textenglish{(a)}). חיתוך של שתי יריעות דו-ממדיות יוצר עקומה חד-ממדית — \textbf{קו הדו-קיום (\textenglish{coexistence line / separatrix})} — המפרידה במישור $(T, P)$ בין תחום הקיום של פאזה $A$ לתחום הקיום של פאזה $B$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_mu_manifolds_clausius.pdf}
+\end{english}
+\caption{התיאור הגאומטרי של מעבר פאזה וגזירת משוואת קלאוזיוס--קלפרון. (סעיף~\textenglish{(a)}) שתי יריעות הפוטנציאל הכימי $\mu_A(T,P)$ (כחול) ו-$\mu_B(T,P)$ (כתום) נחתכות לאורך קו דו-קיום חד-ממדי (אדום), שבו $\mu$ רציף אך שיפועיו (נגזרותיו) קופצים. (סעיף~\textenglish{(b)}) הטלת קו החיתוך למישור $P\text{--}T$ וצעד אינפיניטסימלי $(dT, dP)$ לאורך קו הדו-קיום.}
+\label{fig:mu_manifolds}
+\end{figure}
+
+כאשר חוצים את קו הדו-קיום, הפוטנציאל הכימי $\mu(T, P)$ עצמו משתנה ברציפות, אך \textbf{נגזרותיו הראשונות} $-s$ ו-$v$ אינן חייבות להיות רציפות — נוצרת "שבירה" (זווית חדה) ביריעת $\mu(T,P)$, והמשתנים האקסטנסיביים לחלקיק ($v$, $s$, וכן האנרגיה הפנימית) מבצעים \textbf{קפיצה לא-רציפה}:
+\begin{itemize}
+  \item \textbf{קפיצה בנפח לחלקיק ($v$):} בנוזל כל מולקולה מוקפת שכנים רבים ותנועתה מוגבלת מאוד; במעבר לאדים המולקולות מתרחקות וכל מולקולה תופסת נפח פנוי גדול בהרבה.
+  \item \textbf{קפיצה באנטרופיה ובאנרגיה ($s, e$):} מספר דרגות החופש המיקרוסקופיות אינו משתנה, אך במעבר לפאזה דחוסה או מוצקה חלק מן התנועה "קופא" תחת אילוצים ואינטראקציות חזקות, ואילו בשבירת הקשרים במעבר לפאזה פחות מסודרת נפתחים מצבים זמינים רבים יותר ומשתחררת או נקלטת אנרגיה בקפיצה (חום כמוס).
+\end{itemize}
+
+\subsection[גזירת משוואת קלאוזיוס--קלפרון ושימוש בקריטריון היציבות השני]{גזירת משוואת קלאוזיוס--קלפרון ושימוש בקריטריון היציבות השני\tsfive{01:15:54}}
+
+כדי לקבוע את המשוואה הדיפרנציאלית של קו הדו-קיום $P(T)$ במישור $P\text{--}T$ (איור~\ref{fig:mu_manifolds}, סעיף~\textenglish{(b)}), ניקח נקודה $(T, P)$ על קו הדו-קיום, שבה מתקיים:
+\begin{equation}
+\label{eq:mu_eq_line}
+\mu_A(T, P) = \mu_B(T, P).
+\end{equation}
+נבצע כעת צעד אינפיניטסימלי $(dT, dP)$ \textbf{לאורך קו הדו-קיום} אל נקודה סמוכה $(T + dT, P + dP)$. מאחר שגם בנקודה החדשה מתקיים שוויון בין הפוטנציאלים הכימיים, השינויים הדיפרנציאליים משני עברי הקו חייבים להיות שווים זה לזה:
+\begin{equation}
+\label{eq:dmu_eq}
+d\mu_A(T, P) = d\mu_B(T, P).
+\end{equation}
+נציב את משוואת גיבס--דוהם~\eqref{eq:dmu_gd} עבור כל אחת משתי הפאזות:
+\begin{equation}
+\label{eq:cc_sub}
+-s_A\,dT + v_A\,dP = -s_B\,dT + v_B\,dP.
+\end{equation}
+נכנס את האיברים של $dT$ באגף אחד ושל $dP$ באגף השני:
+\begin{equation}
+\label{eq:cc_rearr}
+(s_B - s_A)\,dT = (v_B - v_A)\,dP.
+\end{equation}
+בחלוקה ב-$(v_B - v_A)\,dT$ (עבור מעבר שבו $v_B \ne v_A$) מתקבלת \textbf{משוואת קלאוזיוס--קלפרון}.
+
+\begin{defbox}[breakable=false]{משוואת קלאוזיוס--קלפרון (\textenglish{Clausius--Clapeyron Equation})}
+שיפוע קו הדו-קיום $P(T)$ בין שתי פאזות $A$ ו-$B$ במישור $P\text{--}T$ נקבע על-ידי יחס הקפיצות באנטרופיה לחלקיק ובנפח לחלקיק:
+\begin{equation}
+\label{eq:clausius_clapeyron}
+\frac{dP}{dT} = \frac{s_B - s_A}{v_B - v_A} = \frac{\Delta s}{\Delta v}.
+\end{equation}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{חום כמוס וסימן שיפוע קו ההתכה של מים}
+מאחר שהמעבר על קו הדו-קיום מתבצע בטמפרטורה קבועה $T$, החום הכמוס לחלקיק הנדרש למעבר מפאזה $A$ לפאזה $B$ הוא $q_L = T(s_B - s_A) = T\Delta s$, ולכן משוואת קלאוזיוס--קלפרון נכתבת לעיתים קרובות גם בצורה $\frac{dP}{dT} = \frac{q_L}{T\,\Delta v}$. במעבר נוזל--גז מתקיים $q_L > 0$ ו-$v_{\mathrm{gas}} > v_{\mathrm{liq}}$, ולכן השיפוע חיובי ($\frac{dP}{dT} > 0$, כלומר העלאת הלחץ מעלה את טמפרטורת הרתיחה). לעומת זאת במעבר קרח--מים נוזליים מתקיים $q_L > 0$ אך הקרח צפוף פחות מן המים ($v_{\mathrm{liq}} < v_{\mathrm{ice}} \implies \Delta v < 0$), ולכן קו ההתכה של מים משופע שלילי ($\frac{dP}{dT} < 0$).
+\end{aibox}
+
+\subsection[מגבלת משוואת קלאוזיוס--קלפרון והמעבר למודלים של משוואות מצב]{מגבלת משוואת קלאוזיוס--קלפרון והמעבר למודלים של משוואות מצב\tssix{00:09:53}}
+
+במערכת בעלת שלוש פאזות (מוצק, נוזל וגז) קווי הדו-קיום הזוגיים נפגשים ב\textbf{נקודה משולשת (\textenglish{triple point})}. ואולם למשוואת קלאוזיוס--קלפרון יש מגבלה עקרונית: כדי לחשב את קו הדו-קיום מתוך~\eqref{eq:clausius_clapeyron}, יש לדעת מראש את הקפיצות $\Delta s$ ו-$\Delta v$ (או למדוד אותן במעבדה). יתרה מכך, בגזירת קלאוזיוס--קלפרון נעשה שימוש \textbf{בקריטריון היציבות הראשון בלבד} (אחידות $T, P, \mu$), וטרם נוצל \textbf{קריטריון היציבות השני}, $\left(\frac{\partial P}{\partial V}\right)_T \le 0$.
+
+אם משרטטים את הנפח $V$ כפונקציה של הלחץ $P$ בטמפרטורה קבועה, הגדלת הלחץ מקטינה את הנפח בהדרגה עד לחציית לחץ סף שבו מתרחשת קפיצה חדה מנפח $V_\alpha$ לנפח $V_\beta$. מבחינה תאורטית, כדי \emph{לנבא} מעברי פאזה מתוך משוואת מצב מודלית $P(T, V)$, נבדוק היכן המודל מפר את תנאי היציבות המכנית $\left(\frac{\partial P}{\partial V}\right)_T \le 0$: הופעת תחום שבו $\frac{\partial P}{\partial V} > 0$ משמשת אות מובהק להתרחשות מעבר פאזה.
+
+% ==============================================================================
+% CHAPTER 3: GAS MODELS — IDEAL GAS TO VAN DER WAALS
+% ==============================================================================
+\clearpage
+
+\section{מודלים של גזים: מהגז האידיאלי אל משוואת ואן דר ואלס}
+
+כדי להדגים כיצד קריטריון היציבות השני מזהה ומנבא מעברי פאזה מתוך משוואת מצב, נבחן בפרק זה שני מודלים קלאסיים של גזים: תחילה \textbf{הגז האידיאלי} נטול האינטראקציות, ולאחר מכן \textbf{משוואת ואן דר ואלס}, המכניסה לתיאור שתי תופעות מיקרוסקופיות יסודיות — נפח סופי של המולקולות ומשיכה הדדית ביניהן — ומולידה לראשונה אי-יציבות מכנית המבשרת התעבות נוזל--גז.
+
+\subsection[הגז האידיאלי והיעדר מעברי פאזה]{הגז האידיאלי והיעדר מעברי פאזה\tssix{00:15:46}}
+
+המודל הפשוט ביותר לגז הוא משוואת המצב של \textbf{הגז האידיאלי}:
+\begin{equation}
+\label{eq:ideal_gas}
+PV = N k_B T \quad \Longleftrightarrow \quad P(T, V) = \frac{N k_B T}{V},
+\end{equation}
+כאשר $N$ הוא מספר המולקולות, $k_B$ הוא קבוע בולצמן ו-$T > 0$ היא הטמפרטורה המוחלטת בקלווין. נבדוק את תנאי היציבות המכנית לאורך כל איזותרמה ($T = \mathrm{const}$):
+\begin{equation}
+\label{eq:ideal_stability}
+\left(\frac{\partial P}{\partial V}\right)_{T,N} = -\frac{N k_B T}{V^2} < 0.
+\end{equation}
+מאחר ש-$N > 0$, $k_B > 0$, $T > 0$ ו-$V^2 > 0$, הנגזרת שלילית בהחלט בכל נקודה (איור~\ref{fig:ideal_vs_vdw}, סעיף~\textenglish{(a)}). תנאי היציבות אינו מופר לעולם (הסינגולריות המתמטית ב-$V \to 0$ אינה נגישה פיזית), ולכן \textbf{הגז האידיאלי קיים תמיד בפאזה אחת ואינו מסוגל להציג מעבר פאזה}.
+
+הסיבה הפיזיקלית פשוטה: המודל האידיאלי מניח חלקיקים נקודתיים שאינם מתנגשים ואינם מפעילים כוחות זה על זה (הם מחליפים תנע רק עם דופנות המכל). לכן הוא מתאר היטב גזים דלילים מאוד, אך נכשל לחלוטין בגזים צפופים יותר שבהם האינטראקציות הבין-מולקולריות מובילות להתעבות לנוזל.
+
+\subsection[גזירת משוואת ואן דר ואלס: נפח עצמי ומשיכה בין-מולקולרית]{גזירת משוואת ואן דר ואלס: נפח עצמי ומשיכה בין-מולקולרית\tssix{00:21:26}}
+
+כדי לתקן את משוואת הגז האידיאלי בצורה פשוטה אך בעלת כוח ניבוי יוצא דופן, הציע ואן דר ואלס (\textenglish{van der Waals}) שני תיקונים פיזיקליים מבוססי טיעונים פנומנולוגיים (איור~\ref{fig:vdw_mechanism}):
+
+\begin{enumerate}
+  \item \textbf{נפח עצמי אסור (\textenglish{excluded volume}):} מולקולות ממשיות אינן נקודתיות ואינן ניתנות לדחיסה לאפס נפח. אם כל מולקולה תופסת נפח אפקטיבי $b > 0$ (ממוצע בגז אחיד), הנפח הפנוי הזמין בפועל לתנועת החלקיקים אינו $V$ אלא \textbf{הנפח החופשי}:
+  \begin{equation}
+  \label{eq:v_free}
+  V_{\mathrm{free}} = V - Nb.
+  \end{equation}
+  לכן יש להחליף את $V$ במשוואת הגז האידיאלי ב-$V_{\mathrm{free}} = V - Nb$.
+
+  \item \textbf{משיכה בין-מולקולרית והפחתת הלחץ:} הלחץ הנמדד על דופנות המכל נובע מהעברת תנע של מולקולות הפוגעות בדופן. בנוכחות משיכה הדדית בין המולקולות, מולקולה המתקרבת לדופן נמשכת אחורה על-ידי שכנותיה, כך שהמתקף שהיא מוסרת לדופן קטן מזה של גז אידיאלי. בדומה למתיחות בחבל (שבה הכוחות הפנימיים מתקזזים מבחינת שיווי משקל נטו אך יוצרים מתח שלילי אחיד לאורך התווך), המשיכה ההדדית יוצרת הפחתת לחץ אחידה במערכת:
+  \begin{equation}
+  \label{eq:P_split}
+  P = P_{\mathrm{ideal}} + \Delta P_{\mathrm{attr}}, \qquad \Delta P_{\mathrm{attr}} < 0.
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Left panel: Excluded volume
+  \begin{scope}[xshift=0cm]
+    \draw[navy, thick, rounded corners=2pt] (0,0) rectangle (4.6,2.7);
+    \node[navy, font=\bfseries\small] at (2.3,3.05) {\texthebrew{נפח עצמי אסור} ($V_{\mathrm{free}} = V - Nb$)};
+    \foreach \x/\y in {0.7/0.7, 1.5/1.88, 2.3/0.9, 3.1/2.0, 3.8/0.8, 1.15/0.45, 2.8/1.3, 3.9/1.9, 2.15/2.25} {
+      \fill[navy!20, draw=navy, thin] (\x,\y) circle (0.26);
+      \fill[navy] (\x,\y) circle (0.06);
+    }
+    % Clean engineering dimension arrow below the highlighted sphere (no arrowhead overlap)
+    \draw[ochre, densely dotted, line width=0.55pt] (1.24,1.88) -- (1.24,1.42);
+    \draw[ochre, densely dotted, line width=0.55pt] (1.76,1.88) -- (1.76,1.42);
+    \draw[ochre, line width=0.8pt, {Stealth[length=2.8pt,width=2.1pt]}-{Stealth[length=2.8pt,width=2.1pt]}] (1.24,1.46) -- (1.76,1.46);
+    \node[lblbg=ochre, font=\footnotesize] at (1.50,1.24) {$b$};
+    \node[slate, font=\footnotesize] at (2.3,-0.32) {\texthebrew{כל חלקיק חוסם נפח $b > 0$}};
+  \end{scope}
+
+  % Right panel: Intermolecular attraction near wall
+  \begin{scope}[xshift=6.2cm]
+    \draw[navy, thick, rounded corners=2pt] (0,0) rectangle (4.6,2.7);
+    % Right wall emphasized
+    \draw[burgundy, line width=2.2pt] (4.6,0) -- (4.6,2.7);
+    \node[navy, font=\bfseries\small] at (2.3,3.05) {\texthebrew{משיכה הדדית והפחתת לחץ}};
+    % Bulk molecule (symmetric pull)
+    \fill[navy] (1.65,1.48) circle (0.11);
+    \foreach \ang in {30, 95, 160, 225, 290, 340} {
+      \fill[slate!65] ({1.65 + 0.72*cos(\ang)}, {1.48 + 0.72*sin(\ang)}) circle (0.08);
+      \draw[slate, shortarrow] ({1.65 + 0.14*cos(\ang)}, {1.48 + 0.14*sin(\ang)}) -- ({1.65 + 0.56*cos(\ang)}, {1.48 + 0.56*sin(\ang)});
+    }
+    \node[slate, font=\scriptsize, below] at (1.65,0.52) {\texthebrew{משיכה סימטרית בתווך}};
+
+    % Wall-approaching molecule (net inward pull)
+    \fill[burgundy] (4.15,1.45) circle (0.11);
+    \foreach \ang in {135, 180, 225} {
+      \fill[ochre] ({4.15 + 0.78*cos(\ang)}, {1.45 + 0.78*sin(\ang)}) circle (0.08);
+      \draw[ochre, shortarrow] ({4.15 + 0.14*cos(\ang)}, {1.45 + 0.14*sin(\ang)}) -- ({4.15 + 0.62*cos(\ang)}, {1.45 + 0.62*sin(\ang)});
+    }
+    \draw[burgundy, thick, ->] (4.00,1.90) -- (3.25,1.90);
+    \node[burgundy, font=\scriptsize, above] at (3.62,1.92) {\texthebrew{משיכה פנימה}};
+    \node[burgundy, font=\footnotesize, rotate=90] at (4.92,1.35) {\texthebrew{דופן המכל}};
+    \node[slate, font=\footnotesize] at (2.3,-0.32) {$\Delta P_{\mathrm{attr}} = -a N^2 / V^2 < 0$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{שני המנגנונים המיקרוסקופיים המולידים את משוואת ואן דר ואלס: (משמאל) דחייה קצרת-טווח המקטינה את הנפח הפנוי ל-$V - Nb$; (מימין) משיכה ארוכת-טווח בין מולקולות היוצרת מתיחות פנימית ומפחיתה את מתקף הפגיעה בדופן המכל.}
+\label{fig:vdw_mechanism}
+\end{figure}
+
+נחשב את $\Delta P_{\mathrm{attr}}$ בקירוב מסדר ראשון (שדה ממוצע). בקירוב אחיד, מספר השכנים הממוצע שכל מולקולה חשה בסביבתה פרופורציוני לצפיפות החלקיקים $N/V$. לכן אנרגיית האינטראקציה המשיכתית לחלקיק היא שלילית ושווה ל:
+\begin{equation}
+\label{eq:U_mol}
+U_{\mathrm{mol}} = -a\,\frac{N}{V}, \qquad a > 0,
+\end{equation}
+כאשר $a > 0$ הוא קבוע אופייני לחומר המודד את עוצמת המשיכה. אנרגיית המשיכה הכוללת של $N$ החלקיקים במערכת היא אפוא:
+\begin{equation}
+\label{eq:U_total}
+U_{\mathrm{attr}} = N \cdot U_{\mathrm{mol}} = -a\,\frac{N^2}{V}
+\end{equation}
+(הגורם הקומבינטורי $1/2$ המונע ספירה כפולה של זוגות מולקולות בלוע בהגדרת הקבוע הפנומנולוגי $a > 0$). מתוך הקשר התרמודינמי $\left(\frac{\partial E}{\partial V}\right)_{S,N} = -P$, תרומת אנרגיית המשיכה ללחץ המערכת היא:
+\begin{equation}
+\label{eq:dP_attr}
+\Delta P_{\mathrm{attr}} = -\frac{\partial U_{\mathrm{attr}}}{\partial V}
+= -\frac{\partial}{\partial V}\left(-a\,\frac{N^2}{V}\right)
+= -a\,\frac{N^2}{V^2} < 0.
+\end{equation}
+מהצבת~\eqref{eq:dP_attr} ב-\eqref{eq:P_split} מתקבל $P = P_{\mathrm{ideal}} - a\frac{N^2}{V^2}$, כלומר $P_{\mathrm{ideal}} = P + a\frac{N^2}{V^2}$. הצבת $P_{\mathrm{ideal}}$ ו-$V_{\mathrm{free}} = V - Nb$ לתוך משוואת הגז האידיאלי $P_{\mathrm{ideal}} V_{\mathrm{free}} = N k_B T$ מניבה את \textbf{משוואת ואן דר ואלס}.
+
+\begin{defbox}[breakable=false]{משוואת המצב של ואן דר ואלס (\textenglish{van der Waals Equation of State})}
+עבור גז ממשי בן $N$ מולקולות בעל נפח עצמי לחלקיק $b > 0$ ופרמטר משיכה $a > 0$, הקשר בין הלחץ $P$, הנפח $V$ והטמפרטורה $T$ נתון על-ידי:
+\begin{equation}
+\label{eq:vdw}
+\left(P + a\,\frac{N^2}{V^2}\right)(V - Nb) = N k_B T
+\quad \Longleftrightarrow \quad
+P(T, V) = \frac{N k_B T}{V - Nb} - a\,\frac{N^2}{V^2}.
+\end{equation}
+\end{defbox}
+
+\subsection[איזותרמות ואן דר ואלס והאזור האסור]{איזותרמות ואן דר ואלס והאזור האסור\tssix{00:35:30}}
+
+נבחן את צורת האיזותרמות $P(V)$ של משוואת ואן דר ואלס~\eqref{eq:vdw} ככל שמורידים את הטמפרטורה $T$ (איור~\ref{fig:ideal_vs_vdw}, סעיף~\textenglish{(b)}):
+\begin{itemize}
+  \item \textbf{טמפרטורות גבוהות ($T_1 > T_c$):} האיבר הקינטי $\frac{N k_B T}{V - Nb}$ שולט, והעקומה יורדת מונוטונית ($\frac{\partial P}{\partial V} < 0$ בכל נקודה), בדומה לגז האידיאלי — המערכת קיימת בפאזה זורמת אחידה בלבד.
+  \item \textbf{האיזותרמה הקריטית ($T_2 = T_c$):} מתפתחת \textbf{נקודת פיתול אופקית} שבה $\frac{\partial P}{\partial V} = 0$ ו-$\frac{\partial^2 P}{\partial V^2} = 0$, בעוד שבכל שאר הנקודות עדיין מתקיים $\frac{\partial P}{\partial V} < 0$.
+  \item \textbf{טמפרטורות נמוכות ($T_3 < T_c$):} לעקומת $P(V)$ מופיעים \textbf{מינימום מקומי ומקסימום מקומי}. במקטע שביניהם השיפוע חיובי,
+  \begin{equation}
+  \label{eq:forbidden_region}
+  \left(\frac{\partial P}{\partial V}\right)_{T,N} > 0,
+  \end{equation}
+  בסתירה ישירה לקריטריון היציבות המכנית $\frac{\partial P}{\partial V} \le 0$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_ideal_vs_vdw.pdf}
+\end{english}
+\caption{השוואת איזותרמות $P(V)$ בין שני המודלים. (סעיף~\textenglish{(a)}) בגז אידיאלי מתקיים $\partial P/\partial V < 0$ בכל טמפרטורה ולכן אין מעבר פאזה. (סעיף~\textenglish{(b)}) במשוואת ואן דר ואלס (ביחידות מצומצמות), עבור $T_3 < T_c$ (אדום) מופיע "אזור אסור" (מודגש בכתום) שבו $\partial P/\partial V > 0$, המבשר קפיצת נפח חדה בין $V_\alpha$ ל-$V_\beta$ בלחץ מעבר $\tilde{P}$.}
+\label{fig:ideal_vs_vdw}
+\end{figure}
+
+הופעת ה\textbf{"אזור האסור" (\textenglish{forbidden territory})} אינה פוסלת את משוואת ואן דר ואלס; אדרבה, זהו בדיוק ההישג הגדול שלה. מאחר שהמערכת אינה יכולה להתקיים בשיווי משקל הומוגני בתוך התחום הלא-יציב, היא חייבת \textbf{לקפוץ בחדות} ממצב יציב אחד בנפח $V_\alpha$ (נוזל) אל מצב יציב אחר בנפח $V_\beta$ (גז) בלחץ מעבר $\tilde{P}$.
+
+מניתוח האיזותרמות עולות שתי שאלות מרכזיות עבור טמפרטורה נתונה $T$:
+\begin{enumerate}
+  \item \textbf{האם מתרחש מעבר פאזה בטמפרטורה $T$?} לתנאי זה כבר יש תשובה מיידית: קיים מעבר פאזה אם ורק אם קיים תחום שבו $\left(\frac{\partial P}{\partial V}\right)_T > 0$, כלומר $T < T_c$.
+  \item \textbf{באיזה לחץ $\tilde{P}$ ובאילו נפחים $V_\alpha, V_\beta$ מתרחש המעבר?} משוואת ואן דר ואלס לבדה אינה קובעת את גובה הקו האופקי $\tilde{P}$ — כדי למצוא אותו נדרשת \textbf{בניית מקסוול}, המפותחת בפרק הבא.
+\end{enumerate}
+
+\begin{aibox}[breakable=false]{חישוב הנקודה הקריטית $(V_c, T_c, P_c)$ של משוואת ואן דר ואלס}
+נקודת הפיתול האופקית על האיזותרמה הקריטית $T = T_c$ מוגדרת על-ידי שני התנאים בו-זמנית:
+\[
+\left(\frac{\partial P}{\partial V}\right)_T = -\frac{N k_B T_c}{(V_c - Nb)^2} + \frac{2a N^2}{V_c^3} = 0, \qquad
+\left(\frac{\partial^2 P}{\partial V^2}\right)_T = \frac{2 N k_B T_c}{(V_c - Nb)^3} - \frac{6a N^2}{V_c^4} = 0.
+\]
+חלוקת המשוואה השנייה בראשונה נותנת $\frac{2}{V_c - Nb} = \frac{3}{V_c}$, ומכאן מתקבלים מיד הערכים הקריטיים המדויקים והיחס האוניברסלי (הבלתי תלוי ב-$a$ וב-$b$):
+\[
+V_c = 3Nb, \qquad k_B T_c = \frac{8a}{27b}, \qquad P_c = \frac{a}{27b^2}, \qquad \frac{P_c V_c}{N k_B T_c} = \frac{3}{8}.
+\]
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 4: MAXWELL CONSTRUCTION
+% ==============================================================================
+\clearpage
+
+\section{בניית מקסוול: מהמשיק המשותף באנרגיה החופשית אל שוויון השטחים}
+
+משוואת ואן דר ואלס מנבאת את קיומו של מעבר פאזה מתחת ל-$T_c$ מתוך הפרת תנאי היציבות $\frac{\partial P}{\partial V} \le 0$, אך אינה אומרת בעצמה היכן בדיוק למקם את קו המעבר האופקי. פרק זה פותר שאלה זו במלואה באמצעות \textbf{בניית מקסוול (\textenglish{Maxwell construction})}: תחילה ברמת אנרגיית הלמהולץ החופשית $F(V)$ כבניית משיק משותף, ולאחר מכן בתרגומה לכלל שוויון השטחים במישור $P\text{--}V$ ולמערכת שלוש משוואות בשלושה נעלמים.
+
+\subsection[אנרגיית הלמהולץ החופשית ובניית המשיק המשותף]{אנרגיית הלמהולץ החופשית ובניית המשיק המשותף\tsseven{00:03:45}}
+
+מאחר שאנו חוקרים מעבר פאזה לאורך איזותרמה (טמפרטורה $T$ קבועה) כפונקציה של הנפח $V$, הפוטנציאל התרמודינמי הטבעי הוא \textbf{אנרגיית הלמהולץ החופשית} $F(T, V, N) = E - TS$, שדיפרנציאלה השלם הוא:
+\begin{equation}
+\label{eq:dF_recall}
+dF = -S\,dT - P\,dV + \mu\,dN.
+\end{equation}
+מתוך~\eqref{eq:dF_recall} שיפוע העקומה $F(V)$ בטמפרטורה ומספר חלקיקים קבועים הוא מינוס הלחץ:
+\begin{equation}
+\label{eq:dFdV}
+\left(\frac{\partial F}{\partial V}\right)_{T,N} = -P.
+\end{equation}
+לכן, עבור כל לחץ חיובי $P > 0$, האנרגיה החופשית $F(V)$ יורדת עם הנפח. יתרה מזו, נגזור פעם נוספת ביחס ל-$V$:
+\begin{equation}
+\label{eq:d2FdV2}
+\left(\frac{\partial^2 F}{\partial V^2}\right)_{T,N} = -\left(\frac{\partial P}{\partial V}\right)_{T,N}.
+\end{equation}
+קריטריון היציבות המכנית $\left(\frac{\partial P}{\partial V}\right)_{T,N} \le 0$ שקול אפוא לדרישה כי \textbf{$F(V)$ היא פונקציה קמורה ($\frac{\partial^2 F}{\partial V^2} \ge 0$)}. כאשר משוואת ואן דר ואלס מפרה יציבות בתחום הספינודלי ($\frac{\partial P}{\partial V} > 0$), מתהפכת הקעירות של האנרגיה החופשית ($\frac{\partial^2 F}{\partial V^2} < 0$) ונוצרת בה "בליטה" לא-קמורה מעל המשיק המשותף (איור~\ref{fig:maxwell_construction}, סעיף~\textenglish{(a)}; ובטמפרטורות נמוכות במיוחד, $T < \frac{27}{32}T_c$, שבהן לולאת ואן דר ואלס אף יורדת ללחץ שלילי $P < 0$, השיפוע $-P$ הופך חיובי ו-$F(V)$ אף עולה מקומית).
+
+העיקרון של \textbf{בניית מקסוול} ברמת האנרגיה החופשית הוא להחליף את הקטע הלא-פיזיקלי בין שתי נקודות הדו-קיום $V_A$ ו-$V_B$ ב\textbf{קו ישר שהוא משיק משותף (\textenglish{common tangent})} לעקומת $F(V)$ בשתי הנקודות גם יחד. הקטע הישר מגדיר את קצוות הקפיצה $V_A$ ו-$V_B$ ואת לחץ הדו-קיום $P$ (מינוס שיפוע המשיק); לאורך הקשת הלא-קמורה של ואן דר ואלס שביניהן לא קיימים מצבי שיווי משקל הומוגניים.
+
+\subsection[הוכחה מתמטית של תנאי המשיק המשותף]{הוכחה מתמטית של תנאי המשיק המשותף\tsseven{00:11:45}}
+
+שוויון הלחצים בדו-קיום ($P_A = P_B = P$) מבטיח לפי~\eqref{eq:dFdV} כי שני המשיקים ל-$F(V)$ בנקודות $V_A$ ו-$V_B$ הם \textbf{מקבילים} (בעלי אותו שיפוע $-P$), אך מדוע הם חייבים \textbf{להתלכד לישר אחד ממש}? התשובה נובעת משוויון הפוטנציאלים הכימיים ($\mu_A = \mu_B$).
+
+במצב דו-קיום על איזותרמה קבועה מתקיים $T = \mathrm{const}$ ($dT = 0$), וכן $P = \mathrm{const}$ ו-$\mu = \mathrm{const}$ משני עברי המעבר. נציב זאת בדיפרנציאל~\eqref{eq:dF_recall}:
+\begin{equation}
+\label{eq:dF_coex}
+dF = -P\,dV + \mu\,dN = -d(PV) + d(\mu N),
+\end{equation}
+כאשר הכנסת $P$ ו-$\mu$ לתוך הדיפרנציאלים מותרת משום שהם קבועים בדו-קיום. העברת אגפים נותנת:
+\begin{equation}
+\label{eq:dG_zero}
+d(F + PV - \mu N) = 0 \quad \Longrightarrow \quad F + PV = \mu N + \mathrm{const},
+\end{equation}
+כאשר קבוע האינטגרציה מתבטל בהשוואת שתי הפאזות — ולמעשה, לפי משפט אוילר שנגזר בהרצאה~4, הזהות $G = F + PV = \mu N$ (או בחלוקה ב-$N$ עבור הגדלים לחלקיק $f = F/N$ ו-$v = V/N$: $f + Pv = \mu$) מתקיימת בדיוק עם קבוע אינטגרציה אפס.
+
+מאחר שבשיווי משקל $\mu_A = \mu_B$ (ובמספר חלקיקים קבוע $N$ גם $\mu_A N = \mu_B N$), מתקבל השוויון:
+\begin{equation}
+\label{eq:common_intercept}
+F_A + P V_A = F_B + P V_B.
+\end{equation}
+זהו בדיוק שוויון ה\textbf{חותך האנכי} של שני המשיקים בנקודות $V_A$ ו-$V_B$: משוואת המשיק ב-$V_A$ היא $y(V) = F_A - P(V - V_A) = -PV + (F_A + PV_A)$, ומשוואת המשיק ב-$V_B$ היא $y(V) = -PV + (F_B + PV_B)$. מאחר שלשני הישרים אותו שיפוע ($-P$) ואותו חותך ($F_A + PV_A = F_B + PV_B$), הם \textbf{מתלכדים לישר יחיד}! נסדר מחדש את~\eqref{eq:common_intercept} ונשווה ל-\eqref{eq:dFdV}:
+\begin{equation}
+\label{eq:common_tangent_cond}
+F_B - F_A = -P(V_B - V_A)
+\quad \Longleftrightarrow \quad
+\left.\frac{\partial F}{\partial V}\right|_{V_A} = \frac{F_B - F_A}{V_B - V_A} = \left.\frac{\partial F}{\partial V}\right|_{V_B} = -P.
+\end{equation}
+
+\subsection[מעבר למישור P--V: בניית מקסוול ושוויון השטחים]{מעבר למישור $P\text{--}V$: בניית מקסוול ושוויון השטחים\tsseven{00:20:45}}
+
+השימוש הישיר ב-\eqref{eq:common_tangent_cond} דורש לחשב את האנרגיה החופשית $F(V)$, בעוד שבידינו נתונה בדרך כלל משוואת המצב $P(T, V)$ עצמה. כדי להעביר את תנאי המשיק המשותף אל מישור $P\text{--}V$, נבטא את ההפרש $F_B - F_A$ באמצעות המשפט היסודי של החשבון הדיפרנציאלי והאינטגרלי לאורך האיזותרמה ($T, N$ קבועים):
+\begin{equation}
+\label{eq:F_integral}
+F_B - F_A = \int_{V_A}^{V_B} \left(\frac{\partial F}{\partial V}\right)_{T,N} dV = -\int_{V_A}^{V_B} P(T, V)\,dV.
+\end{equation}
+נשווה את~\eqref{eq:F_integral} אל $F_B - F_A = -P(V_B - V_A)$ מתוך~\eqref{eq:common_tangent_cond} ונכפול ב-$(-1)$:
+\begin{equation}
+\label{eq:maxwell_eq}
+\int_{V_A}^{V_B} P(T, V)\,dV = P(V_B - V_A).
+\end{equation}
+
+\begin{defbox}[breakable=false]{בניית מקסוול — כלל שוויון השטחים (\textenglish{Maxwell Equal-Area Construction})}
+בטמפרטורה קבועה $T < T_c$ ובמספר חלקיקים קבוע $N$, לחץ הדו-קיום $P$ ונפחי שתי הפאזות $V_A, V_B$ מקיימים את השוויון האינטגרלי:
+\begin{equation}
+\label{eq:maxwell_box}
+\int_{V_A}^{V_B} P(T, V)\,dV = P(V_B - V_A)
+\quad \Longleftrightarrow \quad
+\int_{V_A}^{V_B} \bigl[P(T, V) - P\bigr]\,dV = 0.
+\end{equation}
+גאומטרית במישור $P\text{--}V$, השטח הכלוא מתחת לאיזותרמת ואן דר ואלס בין $V_A$ ל-$V_B$ שווה לשטח המלבן $P(V_B - V_A)$; באופן שקול, שטח האונה שמתחת לקו האופקי $P$ ($A_1$) שווה לשטח האונה שמעליו ($A_2$).
+\end{defbox}
+
+איור~\ref{fig:maxwell_construction} ממחיש את השקילות המדויקת בין שני הייצוגים עבור מודל ואן דר ואלס ב-$T/T_c = 0.85$: המשיק המשותף באנרגיית הלמהולץ (למעלה) מגדיר את אותם נפחים $V_A, V_B$ ואת אותו לחץ $P$ שעבורם השטחים $A_1$ ו-$A_2$ במישור $P\text{--}V$ (למטה) שווים במדויק.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_maxwell_construction.pdf}
+\end{english}
+\caption{השקילות המדויקת בין שני ניסוחי בניית מקסוול במודל ואן דר ואלס ($T/T_c = 0.85$). (סעיף~\textenglish{(a)}) המשיק המשותף הכתום מחליף את המקטע הלא-קמור (אדום מקווקו) באנרגיית הלמהולץ החופשית $F(V)$ בשיפוע $-P$. (סעיף~\textenglish{(b)}) על ציר נפח מיושר, הקו האופקי בלחץ $P$ חותך את איזותרמת ואן דר ואלס כך ששטח האונה הכחולה $A_1$ שווה לשטח האונה הכתומה $A_2$.}
+\label{fig:maxwell_construction}
+\end{figure}
+
+\subsection[מערכת שלוש המשוואות לקביעת נקודת המעבר]{מערכת שלוש המשוואות לקביעת נקודת המעבר\tsseven{00:26:39}}
+
+עבור טמפרטורה $T < T_c$ ומספר חלקיקים $N$ הנתונים על-ידי תנאי הניסוי, יש לקבוע \textbf{שלושה נעלמים}: לחץ הדו-קיום $P$, נפח פאזה $A$ ($V_A$) ונפח פאזה $B$ ($V_B$). משוואת מקסוול~\eqref{eq:maxwell_box} מספקת תנאי אחד בלבד. שתי המשוואות החסרות מגיעות ישירות ממשוואת המצב של המודל, שחייבת להתקיים בשתי נקודות הקצה $(V_A, P)$ ו-$(V_B, P)$:
+\begin{align}
+\label{eq:vdw_three_eqs}
+\left(P + a\,\frac{N^2}{V_A^2}\right)(V_A - Nb) &= N k_B T, \nonumber\\
+\left(P + a\,\frac{N^2}{V_B^2}\right)(V_B - Nb) &= N k_B T, \\
+\int_{V_A}^{V_B} P(T, V)\,dV &= P(V_B - V_A). \nonumber
+\end{align}
+כעת בידינו מערכת סגורה של שלוש משוואות בשלושה נעלמים $(V_A, V_B, P)$, הקובעת באופן חד-משמעי את מצב מעבר הפאזה בכל טמפרטורה מתחת ל-$T_c$.
+
+\begin{rulebox}[breakable=false]{נוהל מעשי למציאת מעבר פאזה ממשוואת מצב}
+\begin{enumerate}
+  \item בודקים עבור טמפרטורה נתונה $T$ אם קיים תחום שבו $\left(\frac{\partial P}{\partial V}\right)_T > 0$ (כלומר $T < T_c$). אם לא — המערכת יציבה כפאזה אחידה ואין מעבר פאזה.
+  \item אם $T < T_c$, כותבים את משוואת המצב בשתי נקודות הדו-קיום $P(T, V_A) = P$ ו-$P(T, V_B) = P$.
+  \item מוסיפים את תנאי מקסוול $\int_{V_A}^{V_B} P(T,V)\,dV = P(V_B - V_A)$ ופותרים את שלוש המשוואות עבור $(V_A, V_B, P)$.
+\end{enumerate}
+\end{rulebox}
+
+\begin{aibox}[breakable=false]{ביטוי סגור לאינטגרל מקסוול והבדל בין בקרת לחץ לבקרת נפח}
+האינטגרל במשוואה השלישית של~\eqref{eq:vdw_three_eqs} ניתן לחישוב אנליטי מיידי עבור משוואת ואן דר ואלס:
+\[
+\int_{V_A}^{V_B} \left(\frac{N k_B T}{V - Nb} - \frac{a N^2}{V^2}\right) dV
+= N k_B T \ln\!\left(\frac{V_B - Nb}{V_A - Nb}\right) + a N^2 \left(\frac{1}{V_B} - \frac{1}{V_A}\right) = P(V_B - V_A).
+\]
+בנוסף, כדאי להבחין בין שני מצבי בקרה ניסיוניים בטמפרטורה $T < T_c$:
+\begin{itemize}
+  \item \textbf{בקרת לחץ ($P$):} כאשר משנים את הלחץ החיצוני וחוצים את לחץ הדו-קיום $P(T)$, המערכת קופצת בחדות מנפח הנוזל $V_A$ לנפח הגז $V_B$ (או להפך).
+  \item \textbf{בקרת נפח ($V$):} אם כופים על המערכת נפח כולל $V$ בטווח $V_A < V < V_B$, לא מתקיימת פאזה \emph{אחידה} בנפח זה (לולאת ואן דר ואלס אינה פיזיקלית), אלא המערכת מתפצלת מקרוסקופית לתערובת דו-פאזית של נוזל בצפיפות $N/V_A$ וגז בצפיפות $N/V_B$, שחלקיהם נקבעים לפי כלל המנוף לאורך המשיק המשותף.
+\end{itemize}
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 5: COEXISTENCE DOME, CRITICAL POINT & CLASSIFICATION
+% ==============================================================================
+\clearpage
+
+\section{דיאגרמת הדו-קיום, הנקודה הקריטית וסיווג מעברי פאזה}
+
+פתרון מערכת המשוואות של בניית מקסוול כפונקציה של הטמפרטורה משלים את התמונה התרמודינמית של מעברי פאזה: הוא חושף כיצד קפיצת הנפח דועכת ונעלמת ב\textbf{נקודה הקריטית}, ומוביל לסיווג הכללי של מעברי פאזה ל\textbf{סדר ראשון} (לא-רציפים) ול\textbf{סדר שני} (רציפים).
+
+\subsection[בניית עקומת הדו-קיום במישור T--V והנקודה הקריטית]{בניית עקומת הדו-קיום במישור $T\text{--}V$ והנקודה הקריטית\tsseven{00:30:35}}
+
+עבור מכל בעל מספר חלקיקים קבוע $N$, פתרון מערכת שלוש המשוואות~\eqref{eq:vdw_three_eqs} לכל טמפרטורה $T < T_c$ מניב שלושה גדלים כתלות בטמפרטורה: נפחי הדו-קיום $V_A(T)$ ו-$V_B(T)$ ולחץ הדו-קיום $P(T)$. אם משרטטים במישור $(V, T)$ את זוגות הנפחים $V_A(T)$ ו-$V_B(T)$ עבור סדרת טמפרטורות עולות $T_1 < T_2 < T_3 < \dots$, הנקודות מתקרבות זו לזו ככל שהטמפרטורה עולה, עד שהן מתאחדות לנקודה אחת בקודקוד עקומה בצורת כיפה — \textbf{כיפת הדו-קיום (\textenglish{coexistence dome / binodal curve})}, המוצגת במדויק באיור~\ref{fig:coexistence_dome} (סעיף~\textenglish{(a)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_coexistence_dome.pdf}
+\end{english}
+\caption{דיאגרמות הפאזה המדויקות המחושבות נומרית מבניית מקסוול למשוואת ואן דר ואלס. (סעיף~\textenglish{(a)}) כיפת הדו-קיום במישור $T\text{--}V$ (כחול) וגבול הספינודה (אדום מקווקו); בכל $T < T_c$ מתרחשת קפיצת נפח $V_A(T) \leftrightarrow V_B(T)$ (קווים אפורים מקווקווים), הנעלמת בנקודה הקריטית $(V_c, T_c)$ (אדום). (סעיף~\textenglish{(b)}) קו הדו-קיום המדויק $P(T)$ במישור $P\text{--}T$ (קלאוזיוס--קלפרון), המסתיים בנקודה הקריטית $(T_c, P_c)$.}
+\label{fig:coexistence_dome}
+\end{figure}
+
+מבנה כיפת הדו-קיום מחלק את מישור $(V, T)$ לשלושה אזורים בעלי משמעות פיזיקלית ברורה:
+\begin{itemize}
+  \item \textbf{משמאל לכיפה ($V < V_A(T)$):} פאזה $A$ אחידה ויציבה (נוזל דחוס).
+  \item \textbf{מימין לכיפה ($V > V_B(T)$):} פאזה $B$ אחידה ויציבה (גז דליל).
+  \item \textbf{מתחת לכיפה ($V_A(T) < V < V_B(T)$):} אזור אסור לפאזה הומוגנית — המערכת אינה יכולה להתייצב במצב אחיד בתוך התחום, אלא עוברת הפרדת פאזות בין $V_A(T)$ ל-$V_B(T)$ (ובבקרת לחץ קופצת ישירות מ-$V_A$ אל $V_B$).
+\end{itemize}
+
+בקודקוד הכיפה שוכנת נקודה מיוחדת במינה — \textbf{הנקודה הקריטית $(V_c, T_c, P_c)$}. בעוד שבכל טמפרטורה $T < T_c$ מתקיים $V_B(T) > V_A(T)$ ולכן המעבר מלווה בקפיצת נפח לא-רציפה, בדיוק ב\textbf{טמפרטורה הקריטית} $T = T_c$ שתי הפאזות מתלכדות ($V_A(T_c) = V_B(T_c) = V_c$): \textbf{אין הפרדת פאזות ואין קפיצה בנפח או באנטרופיה}, והמעבר בין פאזה $A$ לפאזה $B$ הופך \textbf{רציף}. במקביל, במישור $P\text{--}T$ (איור~\ref{fig:coexistence_dome}, סעיף~\textenglish{(b)}), קו הדו-קיום $P(T)$ שנגזר מבניית מקסוול אינו נמשך לאינסוף אלא מסתיים בנקודה הקריטית $(T_c, P_c)$ — מעליה ניתן לעבור באופן רציף וחלק בין מצב נוזלי למצב גזי (זורם על-קריטי) מבלי לחצות שום קו מעבר פאזה.
+
+\subsection[מעברי פאזה מסדר ראשון מול סדר שני]{מעברי פאזה מסדר ראשון מול סדר שני\tsseven{00:35:17}}
+
+שילוב התמונה של משוואת גיבס--דוהם $d\mu = -s\,dT + v\,dP$ עם המבנה של כיפת הדו-קיום מוביל ישירות לסיווג היסודי של מעברי פאזה (סיווג ארנפסט), הנקבע לפי \textbf{סדר הנגזרת הנמוך ביותר של הפוטנציאל הכימי $\mu(T, P)$ שבו מופיעה אי-רציפות (או התבדרות)}.
+
+\begin{defbox}[breakable=false]{סיווג מעברי פאזה: סדר ראשון מול סדר שני (\textenglish{First- vs.\ Second-Order Transitions})}
+\begin{itemize}
+  \item \textbf{מעבר פאזה מסדר ראשון (לא-רציף):} הפוטנציאל הכימי $\mu(T,P)$ רציף, אך \textbf{נגזרותיו הראשונות} — האנטרופיה לחלקיק $s = -\left(\frac{\partial \mu}{\partial T}\right)_P$ והנפח לחלקיק $v = \left(\frac{\partial \mu}{\partial P}\right)_T$ — מבצעות קפיצה חדה ($\Delta s \ne 0$, $\Delta v \ne 0$). זהו המצב בכל נקודה לאורך קו הדו-קיום של ואן דר ואלס עבור $T < T_c$, וכן במעברי מוצק--נוזל ונוזל--גז טיפוסיים.
+  \item \textbf{מעבר פאזה מסדר שני (רציף):} הן הפוטנציאל הכימי $\mu$ והן \textbf{נגזרותיו הראשונות} ($s$ ו-$v$) רציפים לחלוטין ($\Delta s = 0$, $\Delta v = 0$, כלומר אין חום כמוס ואין הפרדת פאזות). האי-אנליטיות מופיעה ב\textbf{נגזרות השניות} של $\mu$ (כלומר בנגזרות של $s$ ושל $v$, כגון קיבול החום, הדחיסות והסוסצפטיביליות — פונקציות התגובה של המערכת לכוחות חיצוניים).
+\end{itemize}
+\end{defbox}
+
+במודלים תאורטיים מסוימים ניתן לפגוש גם מעברי פאזה מסדרים גבוהים יותר (סדר שלישי, רביעי ואילך), אך בטבע שולטים שני הסוגים הראשונים: שפע רב של מעברים מסדר ראשון, ונקודות מיוחדות של מעברים רציפים מסדר שני. דוגמה ניסיונית בולטת למעבר רציף מסדר שני היא \textbf{נקודת קירי (\textenglish{Curie point})} בחומרים פרומגנטיים, שבה המערכת עוברת ברציפות ממצב פרומגנטי למצב פרמגנטי ללא קפיצה באנטרופיה או בנפח.
+
+מבחינה ניסיונית, קשה מאוד למקם מערכת נוזל--גז בדיוק בנקודה הקריטית $T_c$, משום שמדובר בנקודה מבודדת במישור $(T, P)$ הדורשת בקרת טמפרטורה ולחץ בדיוק רב: בכל סטייה קלה מ-$T_c$ מתייצבת המערכת בסופו של דבר באחת הפאזות הנפרדות, אך ככל שמתקרבים ל-$T_c$ התערובת הקריטית שורדת לפרקי זמן ארוכים יותר וניתנת למדידה בחלון הזמן הניסיוני. יש להבחין בין תופעות קריטיות לבין מצבים \textbf{מטא-סטביליים} כגון מים בקירור-יתר (\textenglish{supercooled water}) הנשארים נוזליים מתחת ל-$0^\circ\mathrm{C}$ וקופאים בבת אחת בעקבות הפרעה מכנית — שם מדובר בעיכוב קינטי של מעבר פאזה מסדר ראשון (הקשור לענפים המטא-סטביליים של עקומת ואן דר ואלס בין הבינודה לספינודה), ולא בנקודה קריטית.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{R{5.7cm} R{5.7cm} R{3.9cm}}
+\toprule
+\textbf{מעבר פאזה מסדר שני (רציף)} & \textbf{מעבר פאזה מסדר ראשון (לא-רציף)} & \textbf{תכונה} \\
+\midrule
+רציף ($\mu_A = \mu_B$) & רציף ($\mu_A = \mu_B$) & \textbf{הפוטנציאל הכימי $\mu$} \\
+רציפות ($\Delta s = 0$, $\Delta v = 0$) & קופצות ($\Delta s \ne 0$, $\Delta v \ne 0$) & \textbf{נגזרות ראשונות ($s, v$)} \\
+אי-רציפות או התבדרות (פונקציות תגובה) & מוגדרות בנפרד בכל פאזה & \textbf{נגזרות שניות ($C_P, \kappa_T, \chi$)} \\
+אפס ($q_L = T\Delta s = 0$) & שונה מאפס ($q_L = T\Delta s \ne 0$) & \textbf{חום כמוס} \\
+תערובת הומוגנית בנקודה הקריטית (אין הפרדה) & דו-קיום של שתי פאזות מובחנות ($V_A \ne V_B$) & \textbf{מבנה הדו-קיום} \\
+הנקודה הקריטית $(T_c, P_c)$ בנוזל--גז; נקודת קירי בפרומגנט & רתיחה, התכה והמראה לאורך קו קלאוזיוס--קלפרון ($T < T_c$) & \textbf{דוגמאות פיזיקליות} \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין מעבר פאזה מסדר ראשון לבין מעבר פאזה מסדר שני.}
+\label{tab:phase_order_comparison}
+\end{table}
+
+בנקודה זו מושלמת מסגרת \textbf{התרמודינמיקה הקלאסית}: מהחוקים היסודיים והעקרונות הווריאציוניים, דרך הפוטנציאלים התרמודינמיים וקריטריוני היציבות, ועד תיאור מעברי פאזה, משוואת ואן דר ואלס ובניית מקסוול. אולם התרמודינמיקה המקרוסקופית לבדה אינה מסוגלת לגזור את משוואות המצב, את הקבועים $a, b$ או את משמעותה היסודית של האנטרופיה מתוך חוקי המיקרוסקופיה — משימה זו היא לב-ליבה של \textbf{המכניקה הסטטיסטית}, שבה נעסוק בהרצאות הבאות.
+
+\end{document}

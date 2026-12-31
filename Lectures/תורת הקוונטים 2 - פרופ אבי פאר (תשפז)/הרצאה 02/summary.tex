@@ -1,0 +1,744 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{2}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=btuj--hD5wk}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 2: ניסוי שטרן-גרלך והתורה האלגברית של התנע הזוויתי}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+\usetikzlibrary{decorations.markings,arrows.meta,calc}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{19.10.2026}]{ניסוי שטרן--גרלך והתורה האלגברית של התנע הזוויתי}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{ממצאי ניסוי שטרן--גרלך והערכת סדרי גודל:} אלומת אטומים החולפת דרך שדה מגנטי בעל גרדיאנט $\partial B/\partial z$ מתפצלת לשתי אלומות בדידות בלבד (ולא למניפה רציפה קלאסית או למספר אי-זוגי $2\ell+1$ של אלומות). עבור $\mu_B = \frac{e\hbar}{2m_e}$, אורך מגנט $D = 5\,\mathrm{cm}$, מהירות תרמית $v_0 = 500\,\mathrm{m/s}$, מסת פרוטון $m_p$ וגרדיאנט $\partial B/\partial z \sim 1\,\mathrm{T/m}$, מתקבלת הסטה $\Delta v_z \sim 1\,\mathrm{m/s}$ וזווית $\Delta\alpha \approx \Delta v_z / v_0 \sim \frac{1}{500}\,\mathrm{rad}$ --- אפקט עדין אך מדיד.
+  \item \textbf{תנע זוויתי אורביטלי, יחסי חילוף וסימטריה:} מההגדרה $\vec{L} = \vec{r}\times\vec{p}$ ומיחס החילוף הקנוני $[x_i, p_j] = i\hbar\delta_{ij}$ מתקבלים $[L_i, L_j] = i\hbar\varepsilon_{ijk}L_k$ ו-$[L^2, L_i] = 0$. סימטריה סיבובית ($[H, \vec{L}] = 0$) גוררת שימור תנע זוויתי וקיום בסיס עצמי אורתונורמלי משותף ל-$H, L^2, L_z$; בהצגה הכדורית המצבים העצמיים הם ההרמוניות הספריות $Y_{\ell m}(\theta,\phi)$ עם $\ell \in \{0,1,2,\dots\}$ ו-$2\ell+1$ מצבים לכל $\ell$.
+  \item \textbf{הגישה האלגברית המופשטת ואופרטורי סולם:} בהגדרת אופרטור תנע זוויתי כללי $\vec{J}$ אך ורק דרך $[J_i, J_j] = i\hbar\varepsilon_{ijk}J_k$ (עם $[J^2, J_i] = 0$), מגדירים אופרטורי סולם לא-הרמיטיים $J_\pm = J_x \pm i J_y$ ($J_+^\dagger = J_-$) המקיימים $[J_z, J_\pm] = \pm\hbar J_\pm$, $[J_+, J_-] = 2\hbar J_z$ ו-$[J^2, J_\pm] = 0$.
+  \item \textbf{פעולת הסולם ומקדמי הנרמול:} הפעלת $J_\pm$ על מצב עצמי משותף $|j,m\rangle$ משמרת את $j$ ומסיטה את הערך העצמי של $J_z$ ב-$\pm\hbar$, כך ש-$J_\pm|j,m\rangle = C^\pm_{j,m}|j,m\pm 1\rangle$. מהזהויות $J_\mp J_\pm = J^2 - J_z^2 \mp \hbar J_z$ מתקבלים $|C^\pm_{j,m}|^2 = \hbar^2[j(j+1) - m(m\pm 1)]$, המתאפסים ב-$m = j$ (עבור $J_+$) וב-$m = -j$ (עבור $J_-$).
+  \item \textbf{קוונטיזציה לשלמים ולחצי-שלמים ופיזיקת הספין:} חיוביות $J^2 - J_z^2 = J_x^2 + J_y^2 \ge 0$ מחייבת חסם $m^2 \le j(j+1)$ ועצירה דו-צדדית ב-$m_{\max} = j$ וב-$m_{\min} = -j$. דילוג בצעדים של $1$ בין $-j$ ל-$+j$ מחייב $2j \in \mathbb{Z}_{\ge 0}$, ולכן $j \in \{0, \frac{1}{2}, 1, \frac{3}{2}, \dots\}$. הפתרון $j = \frac{1}{2}$ (שני מצבים $|\frac{1}{2}, \pm\frac{1}{2}\rangle$) מסביר את הפיצול הכפול בניסוי שטרן--גרלך ומותר משום שסיבוב $2\pi$ רשאי להפוך את סימן פונקציית הגל ($\psi \to -\psi$) מבלי לשנות הסתברויות $|\psi|^2$.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.4cm} R{4.3cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+מומנט מגנטי של חלקיק או אטום ורכיבו לאורך ציר $z$ & $\vec{\mu},\; \mu_z$ \\
+מגנטון בוהר, $\mu_B = \frac{e\hbar}{2m_e} \approx 9.274\times 10^{-24}\,\mathrm{J/T}$ & $\mu_B$ \\
+אורך אזור השדה המגנטי הבלתי אחיד, מהירות האלומה וזווית ההסטה & $D,\; v_0,\; \Delta\alpha$ \\
+מטען יסודי, קבוע פלאנק המצומצם, מסת האלקטרון ומסת הפרוטון & $e,\; \hbar,\; m_e,\; m_p$ \\
+וקטור מיקום, וקטור תנע קווי והקואורדינטות הכדוריות & $\vec{r},\; \vec{p},\; (r,\theta,\phi)$ \\
+אופרטור התנע הזוויתי האורביטלי ($\vec{L} = \vec{r}\times\vec{p}$) וריבועו & $\vec{L},\; L^2,\; L_x, L_y, L_z$ \\
+טנזור לוי-צ'יוויטה האנטי-סימטרי לחלוטין (בסכימה על אינדקס חוזר) & $\varepsilon_{ijk}$ \\
+הרמוניות ספריות --- הפונקציות העצמיות המשותפות של $L^2$ ו-$L_z$ & $Y_{\ell m}(\theta,\phi)$ \\
+מספרים קוונטיים של תנע זוויתי אורביטלי ($\ell \in \mathbb{Z}_{\ge 0}$, $m \in \{-\ell,\dots,\ell\}$) & $\ell,\; m$ \\
+אופרטור תנע זוויתי כללי (אורביטלי, ספין או כולל) וריבועו & $\vec{J},\; J^2,\; J_x, J_y, J_z$ \\
+אופרטורי הסולם העולה והיורד, $J_\pm = J_x \pm i J_y$ ($J_+^\dagger = J_-$) & $J_+,\; J_-$ \\
+מצבים עצמיים משותפים מנורמלים של $J^2$ ו-$J_z$ (עם $j \in \{0,\frac{1}{2},1,\dots\}$) & $|j,m\rangle$ \\
+מקדמי הנרמול בפעולת אופרטורי הסולם: $J_\pm|j,m\rangle = C^\pm_{j,m}|j,m\pm 1\rangle$ & $C^+_{j,m},\; C^-_{j,m}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: Stern-Gerlach Experiment & Order-of-Magnitude Estimate
+% ==============================================================================
+\section{ניסוי שטרן--גרלך והערכת סדרי גודל}
+
+החקירה הניסיונית והתאורטית של תנע זוויתי במכניקת הקוונטים נפתחת בניתוח כמותי ומושגי של ניסוי שטרן--גרלך (\textenglish{Stern--Gerlach}). ניסוי זה מדגים בצורה ישירה ובלתי תלויה במדידות ספקטרוסקופיות את הקוונטיזציה המרחבית של התנע הזוויתי, ובד בבד חושף תופעה יסודית שאינה מוסברת במסגרת משוואת שרדינגר האורביטלית לבדה: קיומו של תנע זוויתי פנימי חצי-שלם --- ה\textbf{ספין}.
+
+\subsection[המסקנות הניסיוניות מניסוי שטרן--גרלך]{המסקנות הניסיוניות מניסוי שטרן--גרלך\timestamp{00:00:54}}
+
+הקשר בין המומנט המגנטי $\vec{\mu}$ של חלקיק טעון בעל מטען $q$ ומסה $m$ לבין התנע הזוויתי האורביטלי שלו $\vec{L}$ נתון קלאסית בערך מוחלט על ידי
+\begin{equation}
+  |\vec{\mu}| = \frac{|q|}{2m}|\vec{L}|.
+  \label{eq:mu_L_relation}
+\end{equation}
+עוד לפני הנחת קוונטיזציה, קנה המידה הטבעי של תנע זוויתי אטומי הוא מסדר גודל של $\hbar$: ל-$\hbar$ יש בדיוק ממדים של תנע זוויתי, והערכת $m_e v r$ עבור אלקטרון הנע סביב גרעין ברדיוס מסדר גודל של רדיוס בוהר מניבה סדר גודל של $\hbar$. הצבת $|\vec{L}| \sim \hbar$ עבור אלקטרון ($|q| = e$, $m = m_e$) מגדירה את יחידת היסוד של המומנט המגנטי האטומי --- \textbf{מגנטון בוהר}:
+\begin{equation}
+  \mu_B = \frac{e\hbar}{2m_e}.
+  \label{eq:bohr_magneton}
+\end{equation}
+
+בניסוי שטרן--גרלך משגרים אלומה אטומית מרוכזת (קולימציה הדוקה) לאורך ציר $x$ במהירות $\vec{v}_0 = v_0\hat{x}$ אל תוך אזור בעל שדה מגנטי \textbf{בלתי אחיד}, בעל גרדיאנט $\frac{\partial B}{\partial z}$ לאורך ציר $z$ (איור~\ref{fig:stern_gerlach}). אטומים שרכיב המומנט המגנטי שלהם $\mu_z$ מכוון עם השדה נמשכים לעבר האזור שבו השדה חזק יותר, ואילו אטומים בעלי $\mu_z$ הפוך נדחים ממנו.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Beam source
+  \draw[fill=slate!15, draw=slate, thick, rounded corners=1.5pt] (-3.5,-0.45) rectangle (-2.4,0.45);
+  \node[font=\small] at (-2.95,0.0) {\texthebrew{תנור}};
+  % Collimating slit
+  \draw[line width=2pt, slate] (-1.85,0.14) -- (-1.85,0.58);
+  \draw[line width=2pt, slate] (-1.85,-0.14) -- (-1.85,-0.58);
+  % Incoming beam
+  \draw[->, very thick, navy] (-2.4,0) -- (-0.55,0);
+  \node[above, font=\small, navy] at (-1.55,0.68) {\texthebrew{אלומה אטומית}};
+  \node[below, font=\small, navy] at (-1.55,-0.74) {$\vec{v}_0 = v_0\hat{x}$};
+
+  % Magnet box
+  \draw[fill=navy!7, draw=navy, thick] (-0.5,-1.15) rectangle (1.9,1.15);
+  \node[font=\small, align=center, navy] at (1.02,0.58) {\texthebrew{שדה מגנטי}\\\texthebrew{בלתי אחיד}};
+  % z-hat arrow inside magnet
+  \draw[->, thick, burgundy] (-0.15,-0.40) -- (-0.15,0.58);
+  \node[above, font=\small, burgundy] at (-0.15,0.58) {$\hat{z}$};
+  \node[below, font=\footnotesize, burgundy] at (0.14,-0.46) {$\frac{\partial B}{\partial z}>0$};
+  % Magnet length D brace
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, slate] (-0.5,-1.28) -- (1.9,-1.28)
+    node[midway, below=4pt, font=\small, black] {$D$};
+
+  % Optical/beam axis dashed
+  \draw[dashed, slate, thick] (-0.5,0) -- (5.1,0);
+
+  % Deflected beams inside & outside magnet
+  \draw[very thick, navy] (-0.5,0) .. controls (0.6,0.05) and (1.3,0.16) .. (1.9,0.28) -- (4.8,1.15);
+  \draw[very thick, burgundy] (-0.5,0) .. controls (0.6,-0.05) and (1.3,-0.16) .. (1.9,-0.28) -- (4.8,-1.15);
+
+  % Angle arc
+  \draw[thick, ochre] (3.05,0) arc (0:16.7:1.7);
+  \node[font=\small, ochre] at (3.45,0.34) {$\Delta\alpha$};
+
+  % Screen / detector plane
+  \draw[thick, slate] (4.8,-1.65) -- (4.8,1.65);
+  \node[above, font=\small, slate] at (4.8,1.7) {\texthebrew{מסך גילוי}};
+
+  % Classical continuous fan (dashed vertical band next to screen)
+  \draw[dashed, very thick, ochre] (4.8,-1.15) .. controls (5.12,-0.5) and (5.12,0.5) .. (4.8,1.15);
+  \node[right, font=\footnotesize, align=right, ochre] at (5.15,0.0) {\texthebrew{ציפייה קלאסית:}\\\texthebrew{מניפה רציפה}};
+
+  % Two discrete quantum spots
+  \fill[navy] (4.8,1.15) circle (3.2pt);
+  \fill[burgundy] (4.8,-1.15) circle (3.2pt);
+  \node[above right, font=\small, navy] at (4.82,1.12) {$\mu_z = +\mu$};
+  \node[below right, font=\small, burgundy] at (4.82,-1.12) {$\mu_z = -\mu$};
+\end{tikzpicture}
+\end{english}
+\caption{סכימה של מערך ניסוי שטרן--גרלך. אלומת אטומים במהירות $\vec{v}_0 = v_0\hat{x}$ חולפת באזור באורך $D$ שבו קיים גרדיאנט שדה מגנטי $\partial B/\partial z$. בניגוד לציפייה הקלאסית למניפה רציפה (קו כתום מרוסק) בין $+\mu$ ל-$-\mu$, נמדדים על המסך שני כתמים בדידים בלבד (כחול ואדום) בזווית הסטה $\pm\Delta\alpha$.}
+\label{fig:stern_gerlach}
+\end{figure}
+
+לפי המכניקה הקלאסית, כיווני המומנטים המגנטיים באלומה תרמית מפולגים באופן אחיד ורציף בכל הכיוונים במרחב, ולכן ההיטל $\mu_z$ מקבל את כל הערכים ברצף $[-\mu, +\mu]$, ועל המסך הייתה צפויה להתקבל \textbf{מניפה רציפה} של פגיעות. תוצאות הניסוי הפתיעו בשני רבדים מהותיים:
+
+\begin{defbox}[breakable=false]{שתי התגליות היסודיות של ניסוי שטרן--גרלך}
+\begin{enumerate}
+  \item \textbf{קוונטיזציה של התנע הזוויתי:} במקום מניפה רציפה מתקבלים על המסך ערכים בדידים בלבד. מאחר שכיוון ציר $z$ נבחר שרירותית על ידי כיוון המגנט, נובע כי רכיב התנע הזוויתי לאורך כל ציר מדידה הוא מקוונטט.
+  \item \textbf{מספר זוגי של פיצולים (עדות לספין):} האלומה מתפצלת ל\textbf{שני} כתמים בלבד. בפתרון משוואת שרדינגר עבור תנע זוויתי אורביטלי ($\ell = 0, 1, 2, \dots$), לכל $\ell$ מתאימים $2\ell+1$ ערכי $m \in \{-\ell,\dots,\ell\}$ --- תמיד מספר \textbf{אי-זוגי} ($1, 3, 5, \dots$). פיצול לשתי אלומות מעיד על קיומו של תנע זוויתי בעל ערך \textbf{חצי-שלם} ($j = \frac{1}{2}$), שאינו נובע מתנועה אורביטלית במרחב.
+\end{enumerate}
+\end{defbox}
+
+\subsection[הערכת סדרי גודל לזווית ההסטה ולמדידות האפקט]{הערכת סדרי גודל לזווית ההסטה ולמדידות האפקט\timestamp{00:14:14}}
+
+כדי לבחון האם ניתן בכלל להבחין בניסוי מעבדתי בהסטה הקוונטית של האלומה, נבצע הערכת סדרי גודל לזווית ההסטה $\Delta\alpha$ ביציאה מהמגנט. בכניסה למגנט רכיב המהירות האנכי מתאפס ($v_{z,\mathrm{in}} = 0$). ביציאה מהמגנט, זווית ההסטה מקיימת
+\begin{equation}
+  \tan(\Delta\alpha) = \frac{\Delta v_z}{v_0} \approx \Delta\alpha,
+  \label{eq:sg_angle_def}
+\end{equation}
+בקירוב זוויות קטנות ($\Delta v_z \ll v_0$).
+
+השינוי במהירות האנכית נובע מהמתקף שמפעיל הכוח המגנטי הקבוע $F_z$ במשך זמן המעבר $t = D/v_0$ דרך המגנט שאורכו $D$:
+\begin{equation}
+  \Delta v_z = \frac{\Delta p_z}{m} = \frac{F_z \cdot t}{m} = \frac{F_z D}{m v_0}.
+  \label{eq:sg_dvz}
+\end{equation}
+הכוח הפועל על דיפול מגנטי בשדה בעל גרדיאנט קבוע לאורך $z$ הוא
+\begin{equation}
+  F_z = \mu_z \frac{\partial B}{\partial z}.
+  \label{eq:sg_force}
+\end{equation}
+נניח כי המומנט המגנטי הוא מסדר גודל של מגנטון בוהר, $|\mu_z| \sim \mu_B = \frac{e\hbar}{2m_e}$ (המקור לתנע הזוויתי האטומי הוא האלקטרון ולא הגרעין, שמומנטו המגנטי קטן ביחס $m_e/m_p \sim 10^{-3}$), וכי מסת האטום כולו לצורך הערכת סדר הגודל היא מסת פרוטון $m \approx m_p$ (בדומה לאטום מימן; בניסוי ההיסטורי שימשו אטומי כסף כבדים יותר). הצבת~\eqref{eq:sg_force} ו-\eqref{eq:bohr_magneton} לתוך~\eqref{eq:sg_dvz} ו-\eqref{eq:sg_angle_def} נותנת:
+\begin{equation}
+  \Delta v_z \sim \frac{e\hbar\, D\, (\partial B/\partial z)}{2 m_e m_p v_0}, \qquad
+  \Delta\alpha \sim \frac{e\hbar\, D\, (\partial B/\partial z)}{2 m_e m_p v_0^2}.
+  \label{eq:sg_final_scaling}
+\end{equation}
+
+נציב פרמטרים מעבדתיים אופייניים וקבועים פיזיקליים ביחידות \textenglish{SI}: אורך מגנט $D = 5\,\mathrm{cm} = 5\times 10^{-2}\,\mathrm{m}$, מהירות תרמית של אטומים חמים $v_0 \approx 500\,\mathrm{m/s}$, גרדיאנט שדה $\frac{\partial B}{\partial z} \sim 1\,\mathrm{T/m}$, וכן אומדני סדר הגודל $e \sim 10^{-19}\,\mathrm{C}$, $\hbar \sim 10^{-34}\,\mathrm{J\cdot s}$, $m_e \sim 10^{-30}\,\mathrm{kg}$ ו-$m_p \sim 10^{-27}\,\mathrm{kg}$:
+\begin{equation}
+  \Delta v_z \sim \frac{10^{-19} \cdot 10^{-34} \cdot (5\times 10^{-2}) \cdot 1}{2 \cdot 10^{-30} \cdot 10^{-27} \cdot 500}
+  = \frac{10^{-55}}{2\times 10^{-55}} \sim 1\,\mathrm{m/s}.
+  \label{eq:sg_dvz_est}
+\end{equation}
+מכאן מתקבלת זווית הסטה אופיינית
+\begin{equation}
+  \Delta\alpha \approx \frac{\Delta v_z}{v_0} \sim \frac{1}{500}\,\mathrm{rad} = 2\,\mathrm{mrad}.
+  \label{eq:sg_alpha_est}
+\end{equation}
+זווית של כמה אלפיות רדיאן היא הסטה זעירה --- "קשה, אבל מדידה": באמצעות אלומה אטומית מרוכזת היטב בעלת פיזור זוויתי קטן מ-$\Delta\alpha$, ניתן להפריד בבירור בין האלומות על המסך.
+
+\begin{aibox}[breakable=false]{בדיקה נומרית מדויקת והשוואה לאטומי כסף בניסוי המקורי}
+הצבת ערכי הקבועים המדויקים ($\mu_B = 9.274\times 10^{-24}\,\mathrm{J/T}$, $m_p = 1.673\times 10^{-27}\,\mathrm{kg}$) עבור $D = 5\,\mathrm{cm}$, $v_0 = 500\,\mathrm{m/s}$ ו-$\partial B/\partial z = 1\,\mathrm{T/m}$ מניבה עבור מימן:
+\[
+  \Delta v_z = \frac{\mu_B (\partial B/\partial z) D}{m_p v_0} = 0.554\,\mathrm{m/s}, \qquad
+  \Delta\alpha = \frac{\Delta v_z}{v_0} = 1.11\times 10^{-3}\,\mathrm{rad} \approx \frac{1}{900}\,\mathrm{rad},
+\]
+בהתאמה מלאה לסדר הגודל שהוערך במשוואות~\eqref{eq:sg_dvz_est}--\eqref{eq:sg_alpha_est}. עבור אטומי כסף ($m_{\mathrm{Ag}} \approx 107.87\,u \approx 108\,m_p$), המסה גדולה בערך פי $108$, ולכן כדי להשיג הסטה מדידה בתחום המילי-רדיאנים נדרש בניסוי שטרן--גרלך גרדיאנט חזק בהרבה של מאות טסלה למטר ($\partial B/\partial z \sim 10^2\text{--}10^3\,\mathrm{T/m}$), כפי שמודגם באיור~\ref{fig:sg_deflection}.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_sg_deflection.pdf}
+\end{english}
+\caption{זווית ההסטה $\Delta\alpha$ בניסוי שטרן--גרלך כפונקציה של גרדיאנט השדה המגנטי $\partial B/\partial z$ (עבור $D = 5\,\mathrm{cm}$ ו-$v_0 = 500\,\mathrm{m/s}$) עבור אטום מימן (כחול) ואטום כסף (אדום מרוסק). הפס הכתום מסמן תחום הסטה מדיד אופייני של $1\text{--}10\,\mathrm{mrad}$.}
+\label{fig:sg_deflection}
+\end{figure}
+
+\subsection[עבודת שדה מגנטי בלתי אחיד על דיפול מגנטי]{עבודת שדה מגנטי בלתי אחיד על דיפול מגנטי\timestamp{00:26:20}}
+
+סוגיה פיזיקלית חשובה נוגעת לשימור האנרגיה הקינטית של האטומים במגנט: האם השדה המגנטי רק משנה את כיוון המהירות או שהוא מוסיף לאטום אנרגיה קינטית? בניגוד לכוח לורנץ הפועל על מטען נקודתי בשדה מגנטי אחיד (הניצב תמיד למהירות ולכן אינו מבצע עבודה), לדיפול מגנטי בשדה \textbf{בלתי אחיד} יש אנרגיה פוטנציאלית מגנטית $U = -\vec{\mu}\cdot\vec{B}(\vec{r})$. כתוצאה מכך פועל על האטום כוח משמר אמיתי $\vec{F} = -\nabla U = \nabla(\vec{\mu}\cdot\vec{B})$, המאיץ את האטום ומבצע עבודה על חשבון האנרגיה הפוטנציאלית המגנטית.
+
+מבחינה קינמטית, גודל המהירות ביציאה מהמגנט הוא $v = \sqrt{v_0^2 + (\Delta v_z)^2} \approx v_0\left(1 + \frac{1}{2}(\Delta\alpha)^2\right)$. מכיוון ש-$\Delta\alpha \sim 10^{-3}\,\mathrm{rad}$, השינוי בגודל המהירות הכוללת הוא מסדר שני $(\Delta\alpha)^2 \sim 10^{-6}$ וזניח לחלוטין בחישוב זווית ההסטה בקירוב זוויות קטנות.
+
+\clearpage
+
+% ==============================================================================
+% Chapter 2: Orbital Angular Momentum
+% ==============================================================================
+\section{תנע זוויתי אורביטלי --- יחסי חילוף, סימטריה והצגות}
+
+כדי לפענח את מקור הפיצול הזוגי ולהכליל את מושג התנע הזוויתי מעבר למסגרת הגאומטרית של חלקיק הנע במרחב, נסקור תחילה את המבנה האלגברי והדיפרנציאלי של התנע הזוויתי האורביטלי $\vec{L}$ המוכר ממכניקת הקוונטים \textenglish{1}. המפתח להתקדמות הוא הזיהוי שכל התכונות הפיזיקליות של התנע הזוויתי מקודדות ביחסי החילוף שלו.
+
+\subsection[הגדרה קרטזית וקוונטיזציה קנונית]{הגדרה קרטזית וקוונטיזציה קנונית\timestamp{00:28:10}}
+
+במכניקה הקלאסית, התנע הזוויתי האורביטלי של חלקיק הנמצא במיקום $\vec{r}$ ובעל תנע $\vec{p}$ מוגדר כמכפלה הווקטורית
+\begin{equation}
+  \vec{L} = \vec{r} \times \vec{p} =
+  \begin{vmatrix}
+    \hat{x} & \hat{y} & \hat{z} \\
+    x & y & z \\
+    p_x & p_y & p_z
+  \end{vmatrix},
+  \label{eq:L_cross}
+\end{equation}
+ששלושת רכיביה הקרטזיים הם:
+\begin{equation}
+  L_x = y p_z - z p_y, \qquad
+  L_y = z p_x - x p_z, \qquad
+  L_z = x p_y - y p_x.
+  \label{eq:L_cartesian}
+\end{equation}
+במעבר למכניקת הקוונטים (בהצגת המיקום, שבה המצב מיוצג על ידי פונקציית גל $\psi(\vec{r})$), הגדלים הקלאסיים הופכים לאופרטורים הרמיטיים:
+\begin{equation}
+  \hat{x} = x, \qquad
+  \hat{p}_x = -i\hbar\frac{\partial}{\partial x}, \qquad
+  \hat{\mathbf{p}} = -i\hbar\nabla, \qquad
+  \frac{\hat{\mathbf{p}}^2}{2m}\psi = -\frac{\hbar^2}{2m}\nabla^2\psi.
+  \label{eq:canonical_ops}
+\end{equation}
+נשים לב כי בכל אחד מרכיבי~\eqref{eq:L_cartesian}, המיקום והתנע המופיעים יחד במכפלה מתייחסים לצירים \textbf{שונים} (למשל $x$ ו-$p_y$), ולכן הם חילופיים ($x p_y = p_y x$) ואין בעיית סידור אופרטורים בהגדרת $L_x, L_y, L_z$.
+
+התכונה האלגברית היסודית של המיקום והתנע, שאינה תלויה בהצגה מסוימת, היא \textbf{יחס החילוף הקנוני}. מהפעלת הנגזרת על המכפלה $x\psi$, $\frac{\partial}{\partial x}(x\psi) = \psi + x\frac{\partial\psi}{\partial x}$, נובע $[x, \frac{\partial}{\partial x}] = -1$, ולפיכך:
+\begin{equation}
+  [x_i, p_j] = i\hbar\,\delta_{ij}, \qquad [x_i, x_j] = 0, \qquad [p_i, p_j] = 0,
+  \label{eq:canonical_comm}
+\end{equation}
+כאשר $i, j \in \{x, y, z\}$. יחסי חילוף אלו הם המקבילה הקוונטית של סוגרי פואסון הקלאסיים בין משתנים קנוניים צמודים.
+
+\subsection[יחסי החילוף של התנע הזוויתי האורביטלי]{יחסי החילוף של התנע הזוויתי האורביטלי\timestamp{00:36:30}}
+
+מהגדרת הרכיבים~\eqref{eq:L_cartesian} ומיחסי החילוף הקנוניים~\eqref{eq:canonical_comm} ניתן לחשב ישירות את יחס החילוף $[L_x, L_y]$:
+\begin{equation}
+  [L_x, L_y] = [y p_z - z p_y,\; z p_x - x p_z]
+  = (y p_z - z p_y)(z p_x - x p_z) - (z p_x - x p_z)(y p_z - z p_y).
+  \label{eq:LxLy_expand}
+\end{equation}
+בפתיחת הסוגריים מתקבלים ארבעה זוגות של הפרשים. הזוגות שבהם לא מופיעים יחד $z$ ו-$p_z$ (הזוגות של $y p_z$ עם $-x p_z$ ושל $-z p_y$ עם $z p_x$) חילופיים ומתבטלים זה עם זה. נותרים אפוא שני הזוגות הלא-חילופיים בלבד:
+\begin{align}
+  [L_x, L_y] &= y p_x (p_z z - z p_z) + x p_y (z p_z - p_z z) \nonumber \\
+             &= y p_x [p_z, z] + x p_y [z, p_z] \nonumber \\
+             &= y p_x (-i\hbar) + x p_y (i\hbar) = i\hbar(x p_y - y p_x) = i\hbar L_z.
+  \label{eq:LxLy_result}
+\end{align}
+משיקולי סימטריה ציקלית בבחירת צירי הקואורדינטות $(x,y,z)$, תוצאה זו תקפה לכל זוג רכיבים ונכתבת בצורה דחוסה באמצעות טנזור לוי-צ'יוויטה $\varepsilon_{ijk}$ (עם סכימה על $k$):
+\begin{equation}
+  [L_i, L_j] = i\hbar\,\varepsilon_{ijk} L_k.
+  \label{eq:L_comm_general}
+\end{equation}
+
+בנוסף, מגדירים את אופרטור ריבוע התנע הזוויתי הכולל:
+\begin{equation}
+  L^2 = L_x^2 + L_y^2 + L_z^2.
+  \label{eq:L2_def}
+\end{equation}
+אופרטור זה חילופי עם כל אחד מרכיבי התנע הזוויתי בנפרד:
+\begin{equation}
+  [L^2, L_i] = 0 \qquad (i = x, y, z).
+  \label{eq:L2_Li_comm}
+\end{equation}
+
+\begin{aibox}[breakable=false]{הוכחה אלגברית ישירה של $[L^2, L_i] = 0$}
+באמצעות הזהות $[AB, C] = A[B,C] + [A,C]B$, נחשב את $[L^2, L_z]$ מתוך~\eqref{eq:L_comm_general} בלבד (ללא צורך בהצגת מיקום):
+\begin{align*}
+  [L^2, L_z] &= [L_x^2, L_z] + [L_y^2, L_z] + \underbrace{[L_z^2, L_z]}_{0} \\
+             &= L_x[L_x, L_z] + [L_x, L_z]L_x + L_y[L_y, L_z] + [L_y, L_z]L_y \\
+             &= L_x(-i\hbar L_y) + (-i\hbar L_y)L_x + L_y(i\hbar L_x) + (i\hbar L_x)L_y = 0.
+\end{align*}
+משיקולי סימטריה ציקלית התוצאה זהה עבור $L_x$ ו-$L_y$. שימו לב שהוכחה זו מסתמכת אך ורק על יחסי החילוף~\eqref{eq:L_comm_general}, ולכן היא תקפה מיד גם לכל אופרטור תנע זוויתי כללי $\vec{J}$ שיוגדר בפרק~\ref{sec:algebraic_J}.
+\end{aibox}
+
+\subsection[סימטריה סיבובית, חוקי שימור ולכסון משותף]{סימטריה סיבובית, חוקי שימור ולכסון משותף\timestamp{00:46:40}}
+
+במכניקת הקוונטים, היעד המרכזי הוא מציאת המצבים העצמיים והאנרגיות העצמיות של ההמילטוניאן $H$ (המצבים הסטציונריים). החשיבות המעשית של מצבי התנע הזוויתי נובעת מהקשר העמוק בין \textbf{סימטריות}, \textbf{חוקי שימור} ו\textbf{חילופיות אופרטורים} (טבלה~\ref{tab:symmetries}): במערכות בעלות סימטריה סיבובית (כגון פוטנציאל מרכזי באטום המימן), ההמילטוניאן אינו משתנה תחת סיבובים ולכן חילופי עם התנע הזוויתי, $[H, \vec{L}] = 0$.
+
+\begin{table}[htbp]
+\centering
+\caption{הקשר בין סימטריות המערכת, חילופיות עם ההמילטוניאן וגדלים שמורים.}
+\label{tab:symmetries}
+\begin{tabular}{R{4.6cm} R{4.6cm} R{5.2cm}}
+\toprule
+\textbf{גודל שמור / תנאי חילופיות} & \textbf{אופרטור מחולל} & \textbf{סימטריה של המערכת} \\
+\midrule
+אנרגיה ($\partial H / \partial t = 0$) & ההמילטוניאן $H$ & הזזה בזמן \\
+תנע קווי ($[H, \vec{p}] = 0$) & אופרטור התנע $\vec{p}$ & הזזה במרחב \\
+תנע זוויתי ($[H, \vec{L}] = 0$) & אופרטור התנע הזוויתי $\vec{L}$ & סיבוב במרחב \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+כאשר שני אופרטורים הרמיטיים $A$ ו-$B$ חילופיים ($[A, B] = 0$), ניתן ללכסן אותם בו-זמנית. ניווכח בכך ישירות: אם $|x\rangle$ הוא מצב עצמי של $A$ עם ערך עצמי $\alpha$, כלומר $A|x\rangle = \alpha|x\rangle$, ומתקיים $AB = BA$, אזי
+\begin{equation}
+  A(B|x\rangle) = B(A|x\rangle) = B(\alpha|x\rangle) = \alpha(B|x\rangle).
+  \label{eq:commuting_eigen}
+\end{equation}
+מכאן שגם $B|x\rangle$ הוא וקטור עצמי של $A$ עם אותו ערך עצמי $\alpha$, כלומר האופרטור $B$ משמר כל תת-מרחב עצמי של $A$. מאחר שכל אופרטור הרמיטי ניתן ללכסון על ידי בסיס אורתונורמלי, ניתן ללכסן את $B$ בנפרד בתוך כל תת-מרחב עצמי של $A$, ולקבל בסיס אורתונורמלי משותף לשני האופרטורים.
+
+\begin{rulebox}[breakable=false]{דקות אלגברית בלכסון משותף בנוכחות ניוון}
+הטענה $[A,B]=0$ עבור אופרטורים הרמיטיים מבטיחה כי \textbf{קיים} בסיס אורתונורמלי משותף של וקטורים עצמיים ל-$A$ ול-$B$. כאשר ל-$A$ אין ניוון ($\alpha$ פשוט), כל וקטור עצמי של $A$ הוא אוטומטית גם וקטור עצמי של $B$. לעומת זאת, כאשר קיים \textbf{ניוון}, צירוף לינארי שרירותי של מצבים עצמיים של $A$ אינו בהכרח מצב עצמי של $B$, ויש לבחור את הבסיס העצמי המתאים בתוך התת-מרחב המנוון.
+\end{rulebox}
+
+בהקשר של תנע זוויתי, מכיוון ש-$[L^2, L_z] = 0$, ניתן ללכסן את $L^2$ ואת $L_z$ יחד (ואם $[H,\vec{L}]=0$, אז את שלשת האופרטורים $\{H, L^2, L_z\}$ יחד). אולם מאחר ש-$[L_x, L_y] \neq 0$, לא ניתן ללכסן את כל שלושת רכיבי $\vec{L}$ בו-זמנית --- המצבים העצמיים של $L^2$ ו-$L_z$ אינם מצבים עצמיים של $L_x$ ושל $L_y$ (למעט המצב $\ell = 0$).
+
+\subsection[ההצגה הכדורית וההרמוניות הספריות]{ההצגה הכדורית וההרמוניות הספריות\timestamp{00:55:10}}
+
+בעוד שההצגה הקרטזית~\eqref{eq:L_cartesian} נוחה במיוחד לחישוב יחסי החילוף, הביטוי של $L^2 = L_x^2 + L_y^2 + L_z^2$ בקואורדינטות קרטזיות מסורבל. המעבר לקואורדינטות כדוריות $(r, \theta, \phi)$ (איור~\ref{fig:spherical_coords}):
+\begin{equation}
+  x = r\sin\theta\cos\phi, \qquad y = r\sin\theta\sin\phi, \qquad z = r\cos\theta,
+  \label{eq:spherical_transform}
+\end{equation}
+מפשט באופן דרמטי את האופרטורים $L^2$ ו-$L_z$ ומבודד את התלות הזוויתית בלבד (ללא כל תלות ברדיוס $r$, בהתאמה לממדי $\hbar$):
+\begin{align}
+  L^2 &= -\hbar^2 \left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right], \label{eq:L2_sph} \\
+  L_z &= -i\hbar\frac{\partial}{\partial\phi}, \label{eq:Lz_sph} \\
+  L_x &= i\hbar\left(\sin\phi\frac{\partial}{\partial\theta} + \cot\theta\cos\phi\frac{\partial}{\partial\phi}\right), \label{eq:Lx_sph} \\
+  L_y &= i\hbar\left(-\cos\phi\frac{\partial}{\partial\theta} + \cot\theta\sin\phi\frac{\partial}{\partial\phi}\right). \label{eq:Ly_sph}
+\end{align}
+נשים לב כי~\eqref{eq:L2_sph} הוא בדיוק החלק הזוויתי של הלפלסיאן (עד כדי $-\hbar^2$), וכי $L_z = -i\hbar\frac{\partial}{\partial\phi}$ הוא באופן טבעי מחולל הסיבובים בזווית האזימוטלית $\phi$ סביב ציר $z$.
+
+\begin{figure}[htbp]
+\centering
+\vspace{-0.4em}
+\begin{english}
+\begin{tikzpicture}[scale=0.72, >=Stealth]
+  % Axes
+  \draw[->, thick, slate] (0,0) -- (0,2.75) node[above, black] {$z$};
+  \draw[->, thick, slate] (0,0) -- (2.75,0) node[right, black] {$y$};
+  \draw[->, thick, slate] (0,0) -- (-1.45,-1.10) node[below left, black] {$x$};
+
+  % Position vector r
+  \coordinate (P) at (1.45,1.55);
+  \coordinate (Pxy) at (1.45,-0.58);
+  \draw[->, very thick, navy] (0,0) -- (P) node[above right, navy] {$\vec{r}$};
+  \fill[navy] (P) circle (2.2pt);
+
+  % Projection lines
+  \draw[dashed, slate] (P) -- (Pxy);
+  \draw[dashed, slate] (0,0) -- (Pxy);
+  \draw[dashed, slate] (P) -- (0,1.55);
+  \node[left, font=\footnotesize, slate] at (0,1.55) {$z = r\cos\theta$};
+
+  % Angle theta
+  \draw[thick, burgundy] (0,0.78) arc (90:47:0.78);
+  \node[font=\small, burgundy] at (0.34,1.00) {$\theta$};
+
+  % Angle phi
+  \draw[thick, ochre] (-0.58,-0.44) arc (-143:-22:0.74);
+  \node[font=\small, ochre] at (0.20,-0.84) {$\phi$};
+
+  % Rotation sense around z-axis (clean 3D counter-clockwise loop centered on z-axis)
+  \draw[-{Stealth[length=4pt,width=2.8pt]}, thick, ochre]
+    ([shift=(125:0.44 and 0.16)]0,2.24) arc (125:410:0.44 and 0.16);
+  \node[left, font=\footnotesize, ochre] at (-0.54,2.24) {$L_z = -i\hbar\frac{\partial}{\partial\phi}$};
+
+  % Projection label cleanly below the dashed line
+  \node[below, font=\footnotesize, navy] at (1.02,-0.52) {$r\sin\theta$};
+\end{tikzpicture}
+\end{english}
+\vspace{-0.4em}
+\caption{מערכת הקואורדינטות הכדוריות $(r,\theta,\phi)$ לתיאור ההצגה הכדורית של התנע הזוויתי האורביטלי $\vec{L}$. סיבוב סביב ציר $z$ משנה את הזווית $\phi$ בלבד ומחולל על ידי $L_z = -i\hbar\frac{\partial}{\partial\phi}$.}
+\label{fig:spherical_coords}
+\end{figure}
+
+המצבים העצמיים המשותפים של $L^2$ ו-$L_z$ בהצגה זו הם \textbf{ההרמוניות הספריות} (\textenglish{Spherical Harmonics}):
+\begin{equation}
+  \langle\theta,\phi|\ell,m\rangle = Y_{\ell m}(\theta,\phi) \propto P_\ell^m(\cos\theta)\,e^{im\phi},
+  \label{eq:Ylm_def}
+\end{equation}
+המקיימות את משוואות הערכים העצמיים:
+\begin{align}
+  L^2 |\ell, m\rangle &= \hbar^2 \ell(\ell+1) |\ell, m\rangle, \qquad \ell = 0, 1, 2, \dots, \label{eq:L2_eigen} \\
+  L_z |\ell, m\rangle &= \hbar m |\ell, m\rangle, \qquad m = -\ell, -\ell+1, \dots, \ell. \label{eq:Lz_eigen}
+\end{align}
+תנאי השפה של חד-ערכיות הפונקציה בסיבוב מלא ($\phi \to \phi + 2\pi \implies e^{im(\phi+2\pi)} = e^{im\phi}$) ותקינות הפתרונות של משוואת לז'נדר ב-$\theta = 0,\pi$ מכתיבים ש-$\ell$ ו-$m$ הם \textbf{שלמים בלבד}, כך שלכל $\ell$ ישנם בדיוק $2\ell+1$ מצבים --- תמיד מספר אי-זוגי. טבלה~\ref{tab:cart_vs_sph} מסכמת את ההשוואה בין שתי ההצגות של התנע הזוויתי האורביטלי.
+
+\begin{table}[htb!]
+\centering
+\vspace{-0.3em}
+\small
+\caption{השוואה בין ההצגה הקרטזית וההצגה הכדורית של התנע הזוויתי האורביטלי $\vec{L}$.}
+\label{tab:cart_vs_sph}
+\begin{tabular}{R{5.7cm} R{5.5cm} R{3.1cm}}
+\toprule
+\textbf{ההצגה הכדורית $(r,\theta,\phi)$} & \textbf{ההצגה הקרטזית $(x,y,z)$} & \textbf{תכונה} \\
+\midrule
+פשוטים: $L_z = -i\hbar\frac{\partial}{\partial\phi}$ ו-$L^2$ חלק זוויתי של $\nabla^2$ & פשוטים: $L_i = \varepsilon_{ijk} r_j p_k$; ביטוי מסורבל ל-$L^2$ & צורת האופרטורים \\
+בעיות סימטריה מרכזית ומציאת $Y_{\ell m}(\theta,\phi)$ & גזירת יחסי החילוף $[L_i, L_j] = i\hbar\varepsilon_{ijk} L_k$ & שימוש מרכזי \\
+ערכים עצמיים שלמים בלבד ($\ell \in \mathbb{Z}_{\ge 0}$, $2\ell+1$ מצבים) & שקולה לכדורית (תנע זוויתי אורביטלי בלבד) & תחום הפתרונות \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 3: Algebraic Theory of Generalized Angular Momentum & Ladder Operators
+% ==============================================================================
+\section{הגישה האלגברית לתנע זוויתי כללי ואופרטורי סולם}
+\label{sec:algebraic_J}
+
+כעת אנו הופכים את נקודת המבט על ראשה: במקום לגזור את יחסי החילוף מתוך ההגדרה המרחבית $\vec{r}\times\vec{p}$, נגדיר \textbf{תנע זוויתי כללי} $\vec{J}$ באופן אקסיומטי על סמך יחסי החילוף בלבד. גישה אלגברית טהורה זו משחררת את הפתרון מהאילוצים של פונקציות גל במרחב ומגלה באופן טבעי את כל משפחת הפתרונות האפשריים --- כולל הערכים החצי-שלמים.
+
+\subsection[הגדרה אלגברית מופשטת ובסיס עצמי משותף]{הגדרה אלגברית מופשטת ובסיס עצמי משותף\timestamp{01:08:25}}
+
+נגדיר אופרטור וקטורי כללי $\vec{J} = J_x\hat{x} + J_y\hat{y} + J_z\hat{z}$ המורכב משלושה אופרטורים הרמיטיים ($J_i^\dagger = J_i$), ואת ריבועו $J^2 = J_x^2 + J_y^2 + J_z^2$. האקסיומה המגדירה אופרטור זה כ\textbf{תנע זוויתי כללי} היא אלגברת החילוף:
+
+\begin{defbox}[breakable=false]{הגדרה אלגברית של תנע זוויתי כללי}
+שלישיית אופרטורים הרמיטיים $(J_x, J_y, J_z)$ נקראת \textbf{אופרטור תנע זוויתי} אם היא מקיימת את יחסי החילוף
+\begin{equation}
+  [J_i, J_j] = i\hbar\,\varepsilon_{ijk} J_k.
+  \label{eq:J_algebra}
+\end{equation}
+מיחסים אלו לבדם נובע (בזהה להוכחה בפרק הקודם) כי $J^2 = J_x^2 + J_y^2 + J_z^2$ חילופי עם כל שלושת הרכיבים:
+\begin{equation}
+  [J^2, J_i] = 0 \qquad (i = x, y, z).
+  \label{eq:J2_Ji_comm}
+\end{equation}
+\end{defbox}
+
+מאחר ש-$J^2$ ו-$J_z$ הם אופרטורים הרמיטיים וחילופיים ($[J^2, J_z] = 0$), קיים להם בסיס אורתונורמלי משותף של מצבים עצמיים, שאותם נסמן ב-$|j, m\rangle$ (כך ש-$\langle j,m | j,m \rangle = 1$). מכיוון ש-$J^2 = J_x^2 + J_y^2 + J_z^2$ הוא סכום ריבועים של אופרטורים הרמיטיים, ערכיו העצמיים אי-שליליים. את הערך העצמי של $J^2$ נסמן באופן נוח (וללא כל הגבלת כלליות בשלב זה!) בצורה $\hbar^2 j(j+1)$ (שכן כל מספר אי-שלילי $x \ge 0$ ניתן לכתיבה כ-$j(j+1)$ עבור $j \ge 0$ ממשי), ואת הערך העצמי של $J_z$ נסמן ב-$\hbar m$:
+\begin{align}
+  J^2 |j, m\rangle &= \hbar^2 j(j+1) |j, m\rangle, \label{eq:J2_eigen} \\
+  J_z |j, m\rangle &= \hbar m |j, m\rangle. \label{eq:Jz_eigen}
+\end{align}
+\textbf{דגש עקרוני:} בשלב זה אין כל הנחה מוקדמת כי $j$ או $m$ הם מספרים שלמים או חצי-שלמים; אלו הם פרמטרים ממשיים שערכיהם המותרים ייגזרו כעת באופן טהור מתוך~\eqref{eq:J_algebra}.
+
+\subsection[אופרטורי הסולם $J_\pm$ ויחסי החילוף שלהם]{אופרטורי הסולם $J_\pm$ ויחסי החילוף שלהם\timestamp{01:13:20}}
+
+במקום לעבוד עם הרכיבים ההרמיטיים $J_x$ ו-$J_y$ בנפרד, נבצע מעבר לינארי לשני צירופים מרוכבים הפורשים אותו מרחב אופרטורים --- \textbf{אופרטורי הסולם} (\textenglish{Ladder Operators}):
+\begin{equation}
+  J_+ = J_x + i J_y, \qquad J_- = J_x - i J_y.
+  \label{eq:Jpm_def}
+\end{equation}
+המוטיבציה לבחירה זו ניכרת כבר בהצגה הכדורית~\eqref{eq:Lx_sph}--\eqref{eq:Ly_sph}: צירופים מהצורה $\cos\phi \pm i\sin\phi = e^{\pm i\phi}$ קשורים ישירות לפונקציות העצמיות של סיבובים סביב ציר $z$, שהן $e^{im\phi}$.
+
+מאחר ש-$J_x$ ו-$J_y$ הרמיטיים, אופרטורי הסולם אינם הרמיטיים אלא \textbf{צמודים הרמיטית זה לזה}:
+\begin{equation}
+  J_+^\dagger = (J_x + i J_y)^\dagger = J_x^\dagger - i J_y^\dagger = J_x - i J_y = J_-, \qquad
+  J_-^\dagger = J_+.
+  \label{eq:Jpm_dagger}
+\end{equation}
+
+נחשב כעת את יחסי החילוף של $J_\pm$ עם $J_z$, בינם לבין עצמם, ועם $J^2$. ראשית, עבור $[J_z, J_\pm]$:
+\begin{align}
+  [J_z, J_\pm] &= [J_z, J_x] \pm i [J_z, J_y] \nonumber \\
+               &= (i\hbar J_y) \pm i (-i\hbar J_x) \nonumber \\
+               &= i\hbar J_y \pm \hbar J_x = \pm\hbar (J_x \pm i J_y) = \pm\hbar J_\pm.
+  \label{eq:Jz_Jpm_comm}
+\end{align}
+שנית, עבור יחס החילוף בין $J_+$ ל-$J_-$:
+\begin{align}
+  [J_+, J_-] &= [J_x + i J_y,\; J_x - i J_y] \nonumber \\
+             &= -i[J_x, J_y] + i[J_y, J_x] = -2i[J_x, J_y] = -2i(i\hbar J_z) = 2\hbar J_z.
+  \label{eq:Jp_Jm_comm}
+\end{align}
+שלישית, מלינאריות יחס החילוף ומ-\eqref{eq:J2_Ji_comm} נובע מיד:
+\begin{equation}
+  [J^2, J_\pm] = [J^2, J_x] \pm i [J^2, J_y] = 0.
+  \label{eq:J2_Jpm_comm}
+\end{equation}
+
+\begin{aibox}[breakable=false]{הצורה הכדורית של אופרטורי הסולם $L_\pm$}
+הצבת הביטויים המדויקים~\eqref{eq:Lx_sph}--\eqref{eq:Ly_sph} בהגדרה $L_\pm = L_x \pm i L_y$ ממחישה ישירות כיצד מופיע הפקטור המעריכי $e^{\pm i\phi}$:
+\begin{align*}
+  L_\pm &= i\hbar\left[(\sin\phi \mp i\cos\phi)\frac{\partial}{\partial\theta} + \cot\theta(\cos\phi \pm i\sin\phi)\frac{\partial}{\partial\phi}\right] \\
+        &= \hbar\, e^{\pm i\phi}\left(\pm\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\right).
+\end{align*}
+מאחר ש-$Y_{\ell m}(\theta,\phi) \propto P_\ell^m(\cos\theta)\,e^{im\phi}$, הכפלה ב-$e^{\pm i\phi}$ משנה את התלות האזימוטלית מ-$e^{im\phi}$ ל-$e^{i(m\pm 1)\phi}$, כלומר מעלה או מורידה את המספר הקוונטי $m$ ב-$1$.
+\end{aibox}
+
+\subsection[פעולת אופרטורי הסולם על המצבים העצמיים]{פעולת אופרטורי הסולם על המצבים העצמיים\timestamp{01:24:05}}
+
+נבחן עתה מהו המצב החדש $J_+|j,m\rangle$ המתקבל מהפעלת $J_+$ על המצב העצמי $|j,m\rangle$. לשם כך נפעיל עליו את $J_z$ ונשתמש ביחס החילוף $[J_z, J_+] = +\hbar J_+$ (או באופן שקול $J_z J_+ = J_+ J_z + [J_z, J_+] = J_+ J_z - [J_+, J_z]$):
+\begin{align}
+  J_z\bigl(J_+ |j,m\rangle\bigr)
+  &= \bigl(J_+ J_z + [J_z, J_+]\bigr)|j,m\rangle \nonumber \\
+  &= J_+(\hbar m |j,m\rangle) + \hbar J_+ |j,m\rangle \nonumber \\
+  &= \hbar(m+1)\bigl(J_+ |j,m\rangle\bigr).
+  \label{eq:Jz_on_Jp}
+\end{align}
+במקביל, מ-\eqref{eq:J2_Jpm_comm} נובע כי הפעלת $J_+$ אינה משנה את הערך העצמי של $J^2$:
+\begin{equation}
+  J^2\bigl(J_+ |j,m\rangle\bigr) = J_+ J^2 |j,m\rangle = \hbar^2 j(j+1)\bigl(J_+ |j,m\rangle\bigr).
+  \label{eq:J2_on_Jp}
+\end{equation}
+באופן זהה לחלוטין, משימוש ב-$[J_z, J_-] = -\hbar J_-$ מתקבל עבור האופרטור $J_-$:
+\begin{equation}
+  J_z\bigl(J_- |j,m\rangle\bigr) = \hbar(m-1)\bigl(J_- |j,m\rangle\bigr), \qquad
+  J^2\bigl(J_- |j,m\rangle\bigr) = \hbar^2 j(j+1)\bigl(J_- |j,m\rangle\bigr).
+  \label{eq:Jz_on_Jm}
+\end{equation}
+
+לפיכך, $J_+|j,m\rangle$ (כל עוד אינו וקטור האפס) הוא מצב עצמי משותף של $J^2$ (באותו $j$) ושל $J_z$ עם ערך עצמי חדש $\hbar(m+1)$; באופן דומה $J_-|j,m\rangle$ הוא מצב עצמי עם ערך עצמי $\hbar(m-1)$. לכן נקרא $J_+$ \textbf{אופרטור סולם עולה} ו-$J_-$ \textbf{אופרטור סולם יורד}: בהינתן מצב $|j,m\rangle$ אחד, הפעלה חוזרת שלהם יוצרת שרשרת מצבים בעלי $m\pm 1, m\pm 2, \dots$. יתר על כן, מאחר שמצבים אלו שייכים לערכים עצמיים שונים של האופרטור ההרמיטי $J_z$, הם \textbf{אורתוגונליים} זה לזה.
+
+אמנם קבענו את כיוון הווקטורים $J_\pm|j,m\rangle$, אך לא את נרמולם; לכן נכתוב:
+\begin{equation}
+  J_+ |j,m\rangle = C^+_{j,m} |j, m+1\rangle, \qquad
+  J_- |j,m\rangle = C^-_{j,m} |j, m-1\rangle,
+  \label{eq:ladder_action}
+\end{equation}
+כאשר $C^+_{j,m}$ ו-$C^-_{j,m}$ הם קבועי נרמול (מרוכבים באופן כללי) התלויים ב-$j$ וב-$m$.
+
+\subsection[חישוב מקדמי הנרמול $C^\pm_{j,m}$ ותנאי העצירה]{חישוב מקדמי הנרמול $C^\pm_{j,m}$ ותנאי העצירה\timestamp{01:34:50}}
+
+מנרמול המצבים העצמיים ($\langle j,m\pm 1 | j,m\pm 1\rangle = 1$), ריבוע הנורמה של $J_+|j,m\rangle$ שווה בדיוק ל-$|C^+_{j,m}|^2$:
+\begin{equation}
+  |C^+_{j,m}|^2 = \bigl\|C^+_{j,m}|j,m+1\rangle\bigr\|^2
+  = \bigl\|J_+|j,m\rangle\bigr\|^2
+  = \langle j,m | J_+^\dagger J_+ | j,m \rangle
+  = \langle j,m | J_- J_+ | j,m \rangle,
+  \label{eq:Cplus_norm}
+\end{equation}
+כאשר השתמשנו ב-$J_+^\dagger = J_-$ ממשוואה~\eqref{eq:Jpm_dagger}. שימו לב למשמעות הפיזיקלית: $J_+$ מעלה את $m$ ב-$1$ ו-$J_-$ מוריד אותו חזרה ל-$m$, ולכן המכפלה $J_- J_+$ היא אופרטור המשיב את $|j,m\rangle$ לעצמו וניתן לבטאה באמצעות $J^2$ ו-$J_z$ בלבד.
+
+נחשב תחילה את $J_+ J_-$:
+\begin{align}
+  J_+ J_- &= (J_x + i J_y)(J_x - i J_y) \nonumber \\
+          &= J_x^2 + J_y^2 + i(J_y J_x - J_x J_y) \nonumber \\
+          &= (J^2 - J_z^2) + i[J_y, J_x] \nonumber \\
+          &= J^2 - J_z^2 + i(-i\hbar J_z) = J^2 - J_z^2 + \hbar J_z.
+  \label{eq:JpJm_identity}
+\end{align}
+באופן זהה (או מהחסרת $[J_+, J_-] = 2\hbar J_z$ ממשוואה~\eqref{eq:JpJm_identity}) מתקבלת הזהות המשלימה עבור $J_- J_+$:
+\begin{equation}
+  J_- J_+ = J^2 - J_z^2 - \hbar J_z.
+  \label{eq:JmJp_identity}
+\end{equation}
+
+הצבת~\eqref{eq:JmJp_identity} בתוך~\eqref{eq:Cplus_norm} ושימוש בערכים העצמיים~\eqref{eq:J2_eigen}--\eqref{eq:Jz_eigen} נותנים ישירות:
+\begin{align}
+  |C^+_{j,m}|^2 &= \langle j,m | J^2 - J_z^2 - \hbar J_z | j,m \rangle \nonumber \\
+                &= \hbar^2\bigl[j(j+1) - m^2 - m\bigr]\langle j,m | j,m \rangle \nonumber \\
+                &= \hbar^2\bigl[j(j+1) - m(m+1)\bigr].
+  \label{eq:Cplus_sq}
+\end{align}
+באופן סימטרי לחלוטין, עבור האופרטור היורד $J_-$ מתקיים $|C^-_{j,m}|^2 = \langle j,m | J_-^\dagger J_- | j,m \rangle = \langle j,m | J_+ J_- | j,m \rangle$, ומהצבת~\eqref{eq:JpJm_identity} מתקבל:
+\begin{equation}
+  |C^-_{j,m}|^2 = \langle j,m | J^2 - J_z^2 + \hbar J_z | j,m \rangle
+  = \hbar^2\bigl[j(j+1) - m(m-1)\bigr].
+  \label{eq:Cminus_sq}
+\end{equation}
+
+\begin{defbox}[breakable=false]{תוצאות יסודיות עבור אופרטורי הסולם ותנאי העצירה}
+מקדמי הנרמול של אופרטורי הסולם $J_\pm|j,m\rangle = C^\pm_{j,m}|j,m\pm 1\rangle$ מקיימים
+\begin{equation}
+  |C^\pm_{j,m}|^2 = \hbar^2\bigl[j(j+1) - m(m\pm 1)\bigr].
+  \label{eq:Cpm_summary}
+\end{equation}
+מכאן נובעים שני תנאי עצירה (איפוס) מדויקים של הסולם:
+\begin{itemize}
+  \item עבור $m = j$ מתקיים $|C^+_{j,j}|^2 = 0$, ולכן $J_+ |j, j\rangle = 0$ (הטיפוס כלפי מעלה נעצר).
+  \item עבור $m = -j$ מתקיים $|C^-_{j,-j}|^2 = \hbar^2[j(j+1) - (-j)(-j-1)] = 0$, ולכן $J_- |j, -j\rangle = 0$ (הירידה כלפי מטה נעצרת).
+\end{itemize}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{מוסכמת הפאזה של קונדון--שורטלי (\textenglish{Condon--Shortley})}
+משוואה~\eqref{eq:Cpm_summary} קובעת את הגודל $|C^\pm_{j,m}|$ בלבד, ומשאירה חופש בפאזה $e^{i\gamma_{j,m}}$ של כל מצב עצמי $|j,m\rangle$. המוסכמה הסטנדרטית בפיזיקה (מוסכמת קונדון--שורטלי) היא לבחור את הפאזות כך שכל מקדמי הסולם יהיו \textbf{ממשיים ואי-שליליים}:
+\[
+  J_\pm |j,m\rangle = \hbar\sqrt{j(j+1) - m(m\pm 1)}\,|j, m\pm 1\rangle = \hbar\sqrt{(j\mp m)(j\pm m + 1)}\,|j, m\pm 1\rangle.
+\]
+הצורה המפורקת לגורמים $(j-m)(j+m+1)$ (עבור $J_+$) ו-$(j+m)(j-m+1)$ (עבור $J_-$) מבליטה מיד את השורשים $m = j$ ו-$m = -j$ וכן את אי-שליליות הביטוי לכל $-j \le m \le j$.
+\end{aibox}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 4: Quantization of Angular Momentum, Half-Integers & Spin Physics
+% ==============================================================================
+\section{קוונטיזציה של התנע הזוויתי, ערכים חצי-שלמים ופיזיקת הספין}
+
+השלב המכריע בניתוח האלגברי הוא להוכיח כי תנאי העצירה ב-$m = \pm j$ אינם רק אפשריים --- הם \textbf{הכרחיים} פיזיקלית ומתמטית. דרישה זו קובעת באבחה אחת את כל הספקטרום המותר של $j$ ושל $m$, משחזרת את הפתרונות האורביטליים המוכרים ומגלה את המצבים החצי-שלמים המסבירים את ניסוי שטרן--גרלך.
+
+\subsection[חסם חיוביות, עצירת הסולם וקוונטיזציית $j$ ו-$m$]{חסם חיוביות, עצירת הסולם וקוונטיזציית $j$ ו-$m$\timestamp{01:54:18}}
+
+האופרטור $J^2 - J_z^2 = J_x^2 + J_y^2$ הוא סכום ריבועים של אופרטורים הרמיטיים, ולכן הוא אופרטור חיובי למחצה (\textenglish{positive semi-definite}): ערך התצפית שלו בכל מצב $|j,m\rangle$ חייב להיות אי-שלילי:
+\begin{equation}
+  \langle j,m | J^2 - J_z^2 | j,m \rangle
+  = \langle j,m | J_x^2 + J_y^2 | j,m \rangle
+  = \|J_x|j,m\rangle\|^2 + \|J_y|j,m\rangle\|^2 \ge 0.
+  \label{eq:positivity_bound}
+\end{equation}
+מהצבת הערכים העצמיים~\eqref{eq:J2_eigen}--\eqref{eq:Jz_eigen} מתקבל החסם הגאומטרי הפיזיקלי (אי-אפשר שהיטל התנע הזוויתי על ציר $z$ יהיה גדול מהתנע הזוויתי הכולל):
+\begin{equation}
+  m^2 \le j(j+1) \qquad \Longrightarrow \qquad |m| \le \sqrt{j(j+1)}.
+  \label{eq:m_bound}
+\end{equation}
+אילו לא הייתה שרשרת הטיפוס $m, m+1, m+2, \dots$ נתקלת ב-$m_{\max} = j$ שבה $J_+|j,j\rangle = 0$, היא הייתה ממשיכה ללא גבול עד אינסוף ומפרה את החסם~\eqref{eq:m_bound} (וכן גוררת $|C^+_{j,m}|^2 < 0$, בסתירה להיותו ריבוע של נורמה!). באופן זהה, שרשרת הירידה $m, m-1, m-2, \dots$ חייבת להיעצר ב-$m_{\min} = -j$ שבה $J_-|j,-j\rangle = 0$.
+
+מכאן מתקבלת דרישת העקביות העצמית: אם מתחילים מהמצב התחתון $|j, -j\rangle$ ומפעילים את $J_+$ מספר שלם $k \in \mathbb{Z}_{\ge 0}$ של פעמים, חייבים לפגוע בדיוק במצב העליון $|j, +j\rangle$:
+\begin{equation}
+  -j + k = +j \qquad \Longrightarrow \qquad 2j = k \in \{0, 1, 2, 3, \dots\}.
+  \label{eq:quantization_cond}
+\end{equation}
+
+\begin{defbox}[breakable=false]{משפט הקוונטיזציה של התנע הזוויתי הכללי}
+הערכים העצמיים המותרים של כל אופרטור תנע זוויתי $\vec{J}$ המקיים $[J_i, J_j] = i\hbar\varepsilon_{ijk}J_k$ הם:
+\begin{equation}
+  j \in \left\{0,\; \tfrac{1}{2},\; 1,\; \tfrac{3}{2},\; 2,\; \tfrac{5}{2},\; \dots\right\}, \qquad
+  m \in \{-j,\; -j+1,\; \dots,\; j-1,\; j\}.
+  \label{eq:j_m_spectrum}
+\end{equation}
+לכל $j$ נתון קיים מולטיפלט סופי של בדיוק $2j+1$ מצבים אורתונורמליים $|j,m\rangle$:
+\begin{itemize}
+  \item כאשר $j$ \textbf{שלם}, הערכים של $m$ עוברים דרך $m = 0$ ומספר המצבים $2j+1$ הוא \textbf{אי-זוגי}.
+  \item כאשר $j$ \textbf{חצי-שלם}, הערכים של $m$ אינם עוברים דרך $0$ (הם מדלגים מ-$-\frac{1}{2}$ ל-$+\frac{1}{2}$) ומספר המצבים $2j+1$ הוא \textbf{זוגי}.
+\end{itemize}
+\end{defbox}
+
+איור~\ref{fig:ladder_diagram} ממחיש את מבנה הסולם עבור $j = 1$ (שלם, $3$ מצבים) לעומת $j = \frac{3}{2}$ (חצי-שלם, $4$ מצבים) יחד עם מחסומי העצירה בקצוות. איור~\ref{fig:ladder_coeffs} מציג את מקדמי הנרמול המדויקים $|C^+_{j,m}|/\hbar$ (איור~\ref{fig:ladder_coeffs} (סעיף \textenglish{(a)})) ואת המשמעות הגאומטרית של חרוטי הקוונטיזציה עבור $j = \frac{1}{2}$ ו-$j = 1$ (איור~\ref{fig:ladder_coeffs} (סעיף \textenglish{(b)})), שבהם תמיד $|m| \le j < \sqrt{j(j+1)}$ לכל $j > 0$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % ---- Left panel: j = 1 (integer) ----
+  \node[font=\bfseries, navy] at (0, 3.60) {$j = 1$ \texthebrew{(שלם, $3$ מצבים)}};
+
+  % Top & bottom barriers
+  \draw[dashed, burgundy, thick] (-1.35, 2.55) -- (1.35, 2.55);
+  \node[font=\footnotesize, burgundy] at (0, 2.82) {$J_+|1,1\rangle = 0$};
+  \draw[dashed, burgundy, thick] (-1.35, -2.55) -- (1.35, -2.55);
+  \node[font=\footnotesize, burgundy] at (0, -2.82) {$J_-|1,-1\rangle = 0$};
+
+  % States for j=1
+  \foreach \y/\m/\lbl in {1.6/1/{$|1,+1\rangle$}, 0.0/0/{$|1,0\rangle$}, -1.6/-1/{$|1,-1\rangle$}} {
+    \draw[very thick, navy] (-0.95, \y) -- (0.95, \y);
+    \node[lblbg=navy, font=\small] at (0, \y) {\lbl};
+  }
+  % Ladder arrows j=1
+  \draw[->, thick, ochre] (1.05, -1.52) to[bend right=32] node[right, font=\footnotesize, ochre] {$J_+\;(\sqrt{2}\hbar)$} (1.05, -0.08);
+  \draw[->, thick, ochre] (1.05, 0.08) to[bend right=32] node[right, font=\footnotesize, ochre] {$J_+\;(\sqrt{2}\hbar)$} (1.05, 1.52);
+  \draw[->, thick, slate] (-1.05, 1.52) to[bend right=32] node[left, font=\footnotesize, slate] {$J_-$} (-1.05, 0.08);
+  \draw[->, thick, slate] (-1.05, -0.08) to[bend right=32] node[left, font=\footnotesize, slate] {$J_-$} (-1.05, -1.52);
+
+  % Zero reference line
+  \draw[dotted, slate] (2.4, 0.0) -- (5.2, 0.0);
+  \node[font=\footnotesize, slate] at (3.8, 0.22) {$m = 0$};
+
+  % ---- Right panel: j = 3/2 (half-integer) ----
+  \begin{scope}[xshift=7.4cm]
+    \node[font=\bfseries, burgundy] at (0, 3.60) {$j = \frac{3}{2}$ \texthebrew{(חצי-שלם, $4$ מצבים)}};
+
+    \draw[dashed, burgundy, thick] (-1.45, 2.75) -- (1.45, 2.75);
+    \node[font=\footnotesize, burgundy] at (0, 3.00) {$J_+|\frac{3}{2},\frac{3}{2}\rangle = 0$};
+    \draw[dashed, burgundy, thick] (-1.45, -2.75) -- (1.45, -2.75);
+    \node[font=\footnotesize, burgundy] at (0, -3.00) {$J_-|\frac{3}{2},-\frac{3}{2}\rangle = 0$};
+
+    \foreach \y/\lbl in {1.95/{$|\frac{3}{2},+\frac{3}{2}\rangle$}, 0.65/{$|\frac{3}{2},+\frac{1}{2}\rangle$}, -0.65/{$|\frac{3}{2},-\frac{1}{2}\rangle$}, -1.95/{$|\frac{3}{2},-\frac{3}{2}\rangle$}} {
+      \draw[very thick, burgundy] (-1.05, \y) -- (1.05, \y);
+      \node[lblbg=burgundy, font=\small] at (0, \y) {\lbl};
+    }
+
+    \draw[->, thick, ochre] (1.12, -1.87) to[bend right=30] node[right, font=\footnotesize, ochre] {$J_+\;(\sqrt{3}\hbar)$} (1.12, -0.73);
+    \draw[->, thick, ochre] (1.12, -0.57) to[bend right=30] node[right, font=\footnotesize, ochre] {$J_+\;(2\hbar)$} (1.12, 0.57);
+    \draw[->, thick, ochre] (1.12, 0.73) to[bend right=30] node[right, font=\footnotesize, ochre] {$J_+\;(\sqrt{3}\hbar)$} (1.12, 1.87);
+
+    \draw[->, thick, slate] (-1.12, 1.87) to[bend right=30] node[left, font=\footnotesize, slate] {$J_-$} (-1.12, 0.73);
+    \draw[->, thick, slate] (-1.12, 0.57) to[bend right=30] node[left, font=\footnotesize, slate] {$J_-$} (-1.12, -0.57);
+    \draw[->, thick, slate] (-1.12, -0.73) to[bend right=30] node[left, font=\footnotesize, slate] {$J_-$} (-1.12, -1.87);
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מבנה הסולם של אופרטורי $J_+$ (כתום) ו-$J_-$ (אפור) עבור תנע זוויתי שלם ($j=1$, משמאל, עובר דרך $m=0$) ועבור תנע זוויתי חצי-שלם ($j=\frac{3}{2}$, מימין, מדלג מעל $m=0$). בשני המקרים הסולם נחסם משני צדדיו ב-$m = \pm j$.}
+\label{fig:ladder_diagram}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_ladder_coeffs.pdf}
+\end{english}
+\caption{(a) מקדמי הנרמול $|C^+_{j,m}|/\hbar = \sqrt{j(j+1)-m(m+1)}$ עבור $j = \frac{1}{2}, 1, \frac{3}{2}, 2$; כל עקומה מתאפסת בדיוק ב-$m = j$ ועוצרת את הטיפוס. (b) חרוטי הקוונטיזציה של וקטור התנע הזוויתי עבור $j = \frac{1}{2}$ (אדום, שתי הטלות $\pm\frac{1}{2}$ ברדיוס $\sqrt{3}/2$) ועבור $j = 1$ (כחול, שלוש הטלות $-1,0,+1$ ברדיוס $\sqrt{2}$); מכיוון ש-$|m| \le j < \sqrt{j(j+1)}$, וקטור התנע הזוויתי אינו מתיישר לעולם באופן מושלם עם ציר $z$.}
+\label{fig:ladder_coeffs}
+\end{figure}
+
+\subsection[מיון המולטיפלטים והסבר ניסוי שטרן--גרלך]{מיון המולטיפלטים והסבר ניסוי שטרן--גרלך\timestamp{02:01:40}}
+
+טבלה~\ref{tab:multiplets} מפרטת את המולטיפלטים הראשונים של תנע זוויתי כללי. הערכים השלמים ($j = 0, 1, 2, \dots$) משחזרים במדויק את הספקטרום האורביטלי של ההרמוניות הספריות $Y_{\ell m}$ (למשל $j=0$ מתאים למצב הסינגלט $|0,0\rangle \leftrightarrow Y_{00}$ המתאפס תחת $J_+$ ותחת $J_-$ גם יחד). לעומת זאת, הערכים החצי-שלמים ($j = \frac{1}{2}, \frac{3}{2}, \dots$) הם פתרונות חדשים לגמרי של אלגברת התנע הזוויתי.
+
+\begin{table}[htbp]
+\centering
+\caption{מיון המולטיפלטים הראשונים של תנע זוויתי כללי $j$ והתאמתם לניסוי ולמערכות פיזיקליות.}
+\label{tab:multiplets}
+\begin{tabular}{R{4.6cm} C{1.6cm} R{3.9cm} C{2.2cm} C{1.5cm}}
+\toprule
+\textbf{דוגמה פיזיקלית / משמעות} & \textbf{ריבוי $2j+1$} & \textbf{ערכי $m$ המותרים} & \textbf{ערך עצמי $J^2/\hbar^2$} & \textbf{$j$} \\
+\midrule
+מצב סקלרי ($Y_{00}$, חלקיק ספין-$0$) & $1$ & $0$ & $0$ & $0$ \\
+אלקטרון, פרוטון, נייטרון (פיצול שטרן--גרלך) & $2$ & $+\frac{1}{2},\; -\frac{1}{2}$ & $\frac{3}{4}$ & $\frac{1}{2}$ \\
+אורביטלי $p$ ($Y_{1m}$), פוטון & $3$ & $+1,\; 0,\; -1$ & $2$ & $1$ \\
+מערכות מורכבות (חיבור ספינים/אורביטלים) & $4$ & $+\frac{3}{2},\; +\frac{1}{2},\; -\frac{1}{2},\; -\frac{3}{2}$ & $\frac{15}{4}$ & $\frac{3}{2}$ \\
+אורביטלי $d$ ($Y_{2m}$), מערכות מורכבות & $5$ & $+2,\; +1,\; 0,\; -1,\; -2$ & $6$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+במקרה $j = \frac{1}{2}$ קיימים שני מצבים עצמיים בלבד --- $|\frac{1}{2}, +\frac{1}{2}\rangle$ ו-$|\frac{1}{2}, -\frac{1}{2}\rangle$ --- המקיימים:
+\begin{equation}
+  J_+\bigl|\tfrac{1}{2}, +\tfrac{1}{2}\bigr\rangle = 0, \qquad
+  J_-\bigl|\tfrac{1}{2}, +\tfrac{1}{2}\bigr\rangle = \hbar\bigl|\tfrac{1}{2}, -\tfrac{1}{2}\bigr\rangle, \qquad
+  J_-\bigl|\tfrac{1}{2}, -\tfrac{1}{2}\bigr\rangle = 0.
+  \label{eq:spin_half_ladder}
+\end{equation}
+מולטיפלט דובלט זה ($2j+1 = 2$) מספק בדיוק את ההסבר התאורטי לממצא המפתיע של ניסוי שטרן--גרלך: פיצול האלומה לשתי תת-אלומות בדידות מעיד על קיומם בטבע של חלקיקים בעלי תנע זוויתי פנימי $j = \frac{1}{2}$.
+
+\subsection[פאזה גלובלית בסיבוב $2\pi$ וחלקיקים יסודיים מול מורכבים]{פאזה גלובלית בסיבוב $2\pi$ וחלקיקים יסודיים מול מורכבים\timestamp{02:05:15}}
+
+נותרת שאלה מושגית מסקרנת: מדוע נעלמו הפתרונות החצי-שלמים בפתרון משוואת שרדינגר בקואורדינטות כדוריות? בגזירת ההרמוניות הספריות $Y_{\ell m}(\theta,\phi) \propto P_\ell^m(\cos\theta)e^{im\phi}$ דרשנו אינטואיטיבית כי לאחר סיבוב שלם בזווית $2\pi$ תחזור פונקציית הגל בדיוק לעצמה: $\psi(\phi + 2\pi) = \psi(\phi)$. דרישה זו מכריחה $e^{i2\pi m} = 1$, כלומר $m \in \mathbb{Z}$.
+
+אולם במכניקת הקוונטים \textbf{פונקציית הגל עצמה אינה גודל מדיד}; הגדלים המדידים היחידים הם הסתברויות וערכי תצפית התלויים ב-$|\psi|^2$ ובמכפלות פנימיות. לכן, סיבוב שלם ב-$2\pi$ חייב להותיר את כל התוצאות הניסיוניות וההסתברויות בלתי משתנות, אך אינו מחייב את פונקציית הגל לחזור ל-$+\psi$: מותר לה לחזור אל עצמה עד כדי \textbf{פאזה גלובלית} ובפרט עד כדי סימן מינוס ($\psi \to -\psi$ בסיבוב של $2\pi$, וחזרה ל-$+\psi$ לאחר שני סיבובים שלמים, כלומר $4\pi$). עבור $m$ חצי-שלם אכן מתקיים $e^{i2\pi m} = -1$, התנהגות אופיינית לספינורים שתיבחן באופן שיטתי דרך אופרטורי סיבוב בהמשך הקורס.
+
+\begin{rulebox}[breakable=false]{תנע זוויתי פנימי של חלקיקים יסודיים מול מערכות מורכבות}
+מבין אינסוף המולטיפלטים המותרים מתמטית ($j = 0, \frac{1}{2}, 1, \frac{3}{2}, \dots$), חלקיקי היסוד המוכרים בפיזיקה של מערכות אטומיות וגרעיניות נושאים ערכי ספין נמוכים בלבד --- $j = 0$, $j = \frac{1}{2}$ (אלקטרונים, פרוטונים ונייטרונים) ו-$j = 1$ (פוטונים). ערכי $j$ גבוהים יותר ($j = \frac{3}{2}, 2, \dots$) מופיעים באופן טבעי במערכות מורכבות (גרעינים, אטומים ומולקולות) כתוצאה מ\textbf{חיבור תנעים זוויתיים} של מרכיביהן --- נושא שיעמוד במרכז ההרצאה הבאה.
+\end{rulebox}
+
+\end{document}

@@ -1,0 +1,961 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{6}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=RFuHbuEmAUI}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 6 — שדות קריטיים, אנרגיית ממשק ומערבולות}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+\begin{document}
+\thispagestyle{empty}
+\makelectureheader[פרופ' יונתן רוכמן \;|\; אוניברסיטת בר-אילן \;|\; \textenglish{25.6.2024}]{שדות קריטיים, אנרגיית ממשק ומערבולות}
+\begin{glancebox}
+\setlength{\parskip}{.55em}
+\begin{itemize}
+\setlength{\itemsep}{1.05em}
+\item \textbf{מה קובע את שדה המעבר?} כאשר המקור החיצוני קובע את $H$, משווים את אנרגיות גיבס של המצבים האפשריים. במצב מייסנר הרווח ליחידת נפח הוא אנרגיית העיבוי $\mu^2/(2V_0)$, ובמצב הנורמלי הרווח הוא $H^2/(8\pi)$. השוויון מגדיר את השדה התרמודינמי
+\[
+ H_c=\sqrt{\frac{4\pi\mu^2}{V_0}}=\frac{\Phi_0}{2\sqrt{2}\,\pi\lambda\xi}.
+\]
+\item \textbf{האם כדאי להגדיל את שטח המגע בין הפאזות?} בשדה $H_c$ התרומות הנפחיות זהות. צפיפות העודף $\widetilde g=G/L^3+H_c^2/(8\pi)$ קובעת את מחיר הממשק $\sigma=\lim_{L\to\infty}L\widetilde g$. אנרגיה זו חיובית כאשר $\kappa=\lambda/\xi<1/\sqrt{2}$ ושלילית כאשר $\kappa>1/\sqrt{2}$. בגבול שבין הסוגים השדה המנורמל מקיים $B/H_c=1-|\psi|^2/\rho_0$ לאורך הממשק.
+\item \textbf{היכן נעלמת העל-מוליכות בנפח?} בשדה גבוה המשוואה הלינארית של גינצבורג--לנדאו שקולה למשוואת מתנד הרמוני. השוויון $\hbar\omega_c/2=\mu$ נותן $H_{c2}=\Phi_0/(2\pi\xi^2)$. בשדה זה השטח הממוצע למערבולת הוא $2\pi\xi^2$, והמרחק בין הליבות כבר מסדר גודל של אורך הריפוי.
+\item \textbf{כיצד מתפלג השטף?} ליפוף פאזה של $2\pi$ סביב מערבולת מבודדת קובע שטף כולל $\Phi_0=hc/e_*$. כאשר $\xi\ll\lambda$, המשרעת חוזרת כמעט לערכה המלא בעוד השדה עדיין ניכר. מחוץ לליבה מתקבל בקירוב לונדון
+\[
+ B(r)=\frac{\Phi_0}{2\pi\lambda^2}K_0(r/\lambda).
+\]
+\item \textbf{מתי נכנסת המערבולת הראשונה?} יצירת קו באורך $L$ עולה $L\epsilon$, ובשדה חיצוני היא מורידה את אנרגיית גיבס ב-$LH\Phi_0/(4\pi)$ בזכות השטף. מכאן $H_{c1}=4\pi\epsilon/\Phi_0$. עבור $\kappa\gg1$ מתקבל בקירוב לוגריתמי $H_{c1}\simeq\Phi_0\ln\kappa/(4\pi\lambda^2)$.
+\end{itemize}
+\end{glancebox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[above] at (2,1.6) {\texthebrew{מצב מייסנר}};
+\node[above] at (7.25,1.6) {\texthebrew{מצב מעורב}};
+\node[above] at (12.5,1.6) {\texthebrew{מצב נורמלי}};
+\filldraw[fill=navybg,draw=navy,rounded corners=2pt] (0,0) rectangle (4,1.5);
+\filldraw[fill=navybg,draw=navy,rounded corners=2pt] (5.25,0) rectangle (9.25,1.5);
+\filldraw[fill=burgundybg,draw=burgundy,rounded corners=2pt] (10.5,0) rectangle (14.5,1.5);
+\node[navy] at (2,.75) {$B=0$};
+\foreach \x/\y in {5.83/.42,7.25/.42,8.67/.42,6.54/1.08,7.96/1.08}{
+ \fill[ochre!20] (\x,\y) circle (.32);
+ \node[burgundy] at (\x,\y) {$\odot$};
+}
+\foreach \x in {10.9,11.7,...,14.15} \foreach \y in {.4,1.1} \node[burgundy] at (\x,\y) {$\odot$};
+\node[below] at (2,-.04) {$H<H_{c1}$};
+\node[below] at (7.25,-.04) {$H_{c1}<H<H_{c2}$};
+\node[below] at (12.5,-.04) {$H>H_{c2}$};
+\end{tikzpicture}
+\end{english}
+\caption{חתכים בדגם מסוג \textenglish{II} בשדה הולך וגדל משמאל לימין. הנקודות מסמנות שדה היוצא מן הדף. במצב המעורב השטף מרוכז סביב קווי מערבולת.}
+\label{fig:states}
+\end{figure}
+
+\clearpage
+\thispagestyle{plain}
+{\small\setlength{\cftbeforesecskip}{2pt}\setlength{\cftbeforesubsecskip}{0pt}\tableofcontents\par}
+\section*{טבלת סימונים ומוסכמות}
+החישוב נעשה ביחידות גאוס. בפיתוחים הראשונים $\hbar=c=1$. החל מחישוב השדה העליון נשחזר את היחידות במפורש. $e_*$ מציין את גודל מטען הזוג, וכיוון הליפוף נבחר כך ששטף חיובי מתאים ל-$n>0$, ו-$m$ הוא מסת הזוג האפקטיבית.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{R{11.25cm} R{4.1cm}}
+\toprule
+\textbf{משמעות וקשרים} & \textbf{סימון}\\
+\midrule
+פרמטר הסדר המרוכב וצפיפות העיבוי האחידה $\rho_0=\mu/V_0$ בשדה אפס. & $\psi=\sqrt{\rho}\,e^{i\theta},\ \rho_0$\\
+מקדם האיבר הריבועי ומקדם האינטראקציה. $\alpha,V_0>0$ ובתחום הנדון $T<T_c$. & $\mu=\alpha(T_c-T),\ V_0$\\
+שדה חיצוני, השראה מגנטית מקומית ומגנטיזציה ממוצעת. בהזנחת שדות דה-מגנטיזציה $\overline B=H+4\pi M$. & $H,\ \mathbf B=\nabla\times\mathbf A,\ M$\\
+אנרגיה חופשית, אנרגיית גיבס, ממוצע נפחי, עודף מעל הפאזות האחידות ומחיר ליחידת שטח. & $F,\ G,\ g,\ \widetilde g,\ \sigma$\\
+אורך הקוהרנטיות, עומק החדירה ויחס האורכים. & $\xi,\ \lambda,\ \kappa=\lambda/\xi$\\
+משתני הממשק. גרש הוא נגזרת לפי $\eta=x/\lambda$, ו-$b=a'=B/H_c$. & $f=\psi/\sqrt{\rho_0},\ a=A/(\lambda H_c)$\\
+שדה שוויון האנרגיות, סף כניסת המערבולת ושדה היעלמות העיבוי בנפח. & $H_c,\ H_{c1},\ H_{c2}$\\
+קוונטת השטף עבור $e_*=2|e|$, מספר הליפוף וצפיפות קווי המערבולת ליחידת שטח. & $\Phi_0=hc/e_*,\ n,\ n_v$\\
+מרחק מציר הקו, אנרגיה ליחידת אורך ופונקציית בסל מתוקנת מהסוג השני. & $r,\ \epsilon,\ K_\nu$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\pagestyle{fancy}
+\section{שיווי משקל בשדה מגנטי חיצוני}
+\subsection[שני אורכים ושאלה תרמודינמית]{שני אורכים ושאלה תרמודינמית\timestamp{00:00:17}}
+דגם על-מוליך הנתון בשדה חלש מסלק את השדה מתוכו באמצעות זרמי מיסוך. כאשר מעלים את השדה אפשר לאבד את העיבוי בבת אחת, או להכניס שטף בהדרגה ועדיין לשמור על על-מוליכות בחלק ניכר מן הדגם. כדי להבחין בין התרחישים צריך לחשב הן את האנרגיה של כל פאזה אחידה והן את המחיר של יצירת גבול ביניהן.
+
+בהזנחת התנודות בזמן, ובהצבת $\hbar=c=1$, האנרגיה החופשית של גינצבורג--לנדאו היא
+\begin{equation}\label{eq:gl}
+ F=\int d^3r\left[\frac{1}{2m}\left|(-i\nabla-e_*\mathbf A)\psi\right|^2
+ -\mu|\psi|^2+\frac{V_0}{2}|\psi|^4+\frac{B^2}{8\pi}\right],
+ \qquad \mathbf B=\nabla\times\mathbf A .
+\end{equation}
+שתי המשוואות $\delta F/\delta\psi^*=0$ ו-$\delta F/\delta\mathbf A=0$ קובעות יחד את פרמטר הסדר ואת השדה, בכפוף לתנאי השפה. מכל אחת מהן צומח אורך אחר.
+
+\textbf{אורך הקוהרנטיות.} במשוואה ל-$\psi$ משווים את איבר הנגזרות $-\nabla^2\psi/(2m)$ לאיבר $-\mu\psi$. אחרי חלוקה ב-$\mu$ מקדם הלפלסיאן הוא $\xi^2=1/(2m\mu)$. נראה במפורש כיצד המשרעת חוזרת לערכה המלא על פני אורך זה.
+
+\textbf{עומק החדירה.} בדיון במנגנון אנדרסון--היגס מצאנו את התגובה האלקטרומגנטית של העיבוי האחיד, שצפיפותו $\rho_0=\mu/V_0$. מתגובה זו מתקבל $\lambda^2=m/(4\pi e_*^2\rho_0)$. זהו האורך שעל פניו דועכים השדה וזרמי המיסוך. בהצבת הצפיפות ובחלוקה ב-$\xi^2$ מתקבל
+\begin{equation}\label{eq:lengths}
+ \lambda^2=\frac{mV_0}{4\pi e_*^2\mu},\qquad
+ \kappa^2\equiv\frac{\lambda^2}{\xi^2}
+ =\frac{mV_0}{4\pi e_*^2\mu}\,2m\mu
+ =\frac{m^2V_0}{2\pi e_*^2}.
+\end{equation}
+התלות ב-$\mu=\alpha(T_c-T)$ מתבטלת ביחס. ב-$\kappa\gg1$ העיבוי יכול להשתקם בעוד השדה עדיין ניכר. זהו הגבול האופייני לסוג \textenglish{II}, שבו שטף חודר במערבולות ונוצר מצב מעורב (איור~\ref{fig:states}). נתחיל מן הגבול ההפוך, $\kappa\ll1$, שבו שולט מיסוך מייסנר עד המעבר הישיר של סוג \textenglish{I}.
+
+\subsection[מה מחזיקים קבוע כאשר מפעילים שדה?]{מה מחזיקים קבוע כאשר מפעילים שדה?\timestamp{00:09:16}}
+יש להבחין בין השדה החיצוני $\mathbf H$ שקובע מקור השדה ובין $\mathbf B$ שנמדד בכל נקודה בחומר. אפשר לקבע את הראשון ועדיין לקבל $\mathbf B=0$ בחלק מן הדגם ושדה סופי בחלק אחר. בדומה למעבר בין מספר חלקיקים קבוע לפוטנציאל כימי קבוע, טרנספורמציית לז'נדר מתאימה את הפוטנציאל התרמודינמי למשתנה שמחזיקים קבוע.
+\begin{defbox}[breakable=false]{אנרגיית גיבס בשדה חיצוני נתון}
+\begin{equation}\label{eq:gibbs}
+ G=F-\int d^3r\,\frac{\mathbf H\cdot\mathbf B}{4\pi}.
+\end{equation}
+נבדוק את הבחירה בחומר נורמלי ללא תגובה מגנטית משלו. כאשר $\psi=0$ נשארים רק איבר השדה ב-$F$ ועבודת המקור. לכן
+\[
+ \frac{\delta G_{\mathrm N}}{\delta\mathbf B}
+ =\frac{\mathbf B}{4\pi}-\frac{\mathbf H}{4\pi}=0
+ \quad\Longrightarrow\quad \mathbf B=\mathbf H .
+\]
+כך מתקבל בשיווי משקל השדה המופעל כולו, בדיוק כצפוי בהיעדר מיסוך.
+\end{defbox}
+
+\subsection[השוואת שני המצבים האחידים וקביעת השדה הקריטי]{השוואת שני המצבים האחידים וקביעת השדה הקריטי\timestamp{00:12:17}}
+נחשב את משוואה~\eqref{eq:gibbs} בשני מצבים של אותו דגם בנפח $\mathcal V$. נזניח את שכבת הזרמים בשפה לעומת הנפח. במצב מייסנר אחיד $B=0$, התנע הקווריאנטי מתאפס ו-$|\psi|^2=\rho_0$. במצב הנורמלי $\psi=0$ ו-$B=H$. הצבה נפרדת נותנת
+\begin{align*}
+ G_{\mathrm S}&=\mathcal V\left[-\mu\frac{\mu}{V_0}
+       +\frac{V_0}{2}\left(\frac{\mu}{V_0}\right)^2\right]
+       =-\mathcal V\frac{\mu^2}{2V_0},\\
+ G_{\mathrm N}&=\mathcal V\left[\frac{H^2}{8\pi}-\frac{H^2}{4\pi}\right]
+       =-\mathcal V\frac{H^2}{8\pi}.
+\end{align*}
+הסימן השלילי בשורה הראשונה מבטא את הרווח מעיבוי. בשורה השנייה עבודת המקור גדולה פי שניים ממחיר השדה. שני הרווחים משתווים כאשר
+\begin{equation}\label{eq:hc}
+ G_{\mathrm S}=G_{\mathrm N}
+ \quad\Longleftrightarrow\quad
+ g_0\equiv\frac{\mu^2}{2V_0}=\frac{H_c^2}{8\pi}
+ \quad\Longrightarrow\quad H_c=\sqrt{\frac{4\pi\mu^2}{V_0}} .
+\end{equation}
+מכאן $(G_{\mathrm S}-G_{\mathrm N})/\mathcal V=(H^2-H_c^2)/(8\pi)$. מתחת ל-$H_c$ משתלם לעבות ולסלק את השדה. מעליו המצב הנורמלי עדיף על מצב מייסנר האחיד.
+
+\subsection[חיתוך עקומות האנרגיה והקפיצה במגנטיזציה]{חיתוך עקומות האנרגיה והקפיצה במגנטיזציה\timestamp{00:17:50}}
+בהזנחת שדות דה-מגנטיזציה, $\overline B=H+4\pi M$. בסוג \textenglish{I} חציית שתי העקומות באיור~\ref{fig:response} מחליפה בבת אחת את המינימום המועדף. לכן
+\[
+ H<H_c:\quad \overline B=0,\quad M=-H/(4\pi),
+ \qquad H>H_c:\quad\overline B=H,\quad M=0 .
+\]
+הקפיצה ב-$M$ מציינת מעבר מסדר ראשון. בסוג \textenglish{II} יש אפשרות נוספת בין המצבים האחידים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=.93\linewidth]{figures/fig_response.pdf}
+\end{english}
+\caption{משמאל, חיתוך אנרגיות גיבס של מצב מייסנר (כחול) והמצב הנורמלי (אדום). מימין, גודל תגובת המיסוך. הקו הכחול מציג את הקפיצה בסוג \textenglish{I}. הקו האדום המקווקו מתאר באופן סכמטי את סוג \textenglish{II}, עם חדירת שטף רציפה בתחום המוצל.}
+\label{fig:response}
+\end{figure}
+
+בסוג \textenglish{II} השטף מתחיל לחדור כבר ב-$H_{c1}<H_c$. המיסוך נחלש בהדרגה, ורק ב-$H_{c2}>H_c$ החומר נעשה נורמלי בנפח. כדי להבין כיצד תצורה לא אחידה יכולה לנצח את שני המינימים שחישבנו, נבדוק כמה עולה להעמיד את שתי הפאזות זו לצד זו.
+
+\clearpage
+\section{אנרגיית הממשק והגבול בין שני סוגי העל-מוליכים}
+\subsection[מדוע לבחון קיר ישר דווקא בשדה הקריטי?]{מדוע לבחון קיר ישר דווקא בשדה הקריטי?\timestamp{00:21:31}}
+בדגם קובייתי שצלעו $L$ נעמיד זו לצד זו פאזה נורמלית ופאזה על-מוליכה. אילו אחת מהן הייתה עדיפה בנפח, הזזת הגבול לבדה הייתה משנה את $G$. בשדה $H=H_c$ צפיפויות גיבס שלהן שוות לפי משוואה~\eqref{eq:hc}. כעת אפשר לבודד את המחיר של יצירת הממשק ולשאול אם כדאי להגדיל את שטחו.
+
+\paragraph{בחירת הצירים והכיול.}
+הדגם אחיד במישורי $yz$, והשדה מקביל לממשק. נבחר $\mathbf A=A(x)\hat{\mathbf y}$. ברוטור נשאר רק הרכיב $\partial_x A_y-\partial_y A_x$, ולכן
+\begin{equation}\label{eq:geometry}
+ \mathbf B=B(x)\hat{\mathbf z},\qquad B(x)=\frac{dA}{dx},\qquad
+ (\psi,B)\longrightarrow
+ \begin{cases}
+ (0,H_c)&x\to-\infty,\\
+ (\sqrt{\rho_0},0)&x\to+\infty .
+ \end{cases}
+\end{equation}
+בבעיה זו אין מערבולת. בכיול לונדון אפשר לבחור פאזה קבועה ולתאר את כל שינויי המשרעת באמצעות $\psi(x)$ ממשית. עמוק בצד העל-מוליך נדרש גם $A\to0$ כדי שהזרם יתאפס. בצד הנורמלי הנגזרת של $A$ שואפת ל-$H_c$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[font=\small]
+\fill[burgundybg] (0,0) rectangle (6.1,2.13);
+\fill[navybg] (6.1,0) rectangle (12.2,2.13);
+\draw[slate,dashed] (6.1,-.08)--(6.1,2.18);
+\foreach \x in {.6,1.7,2.8,3.9,5} \foreach \y in {.48,1.28} \node[burgundy] at (\x,\y) {$\odot$};
+\foreach \x/\h in {5.6/.55,6.05/1.1,6.5/1.42,6.95/1.02,7.4/.52}
+ \draw[-{Stealth[length=4pt]},navy,thick] (\x,.18)--++(0,\h);
+\node at (2.72,1.84) {\texthebrew{פאזה נורמלית}\quad $B=H_c$};
+\node at (9.85,1.84) {\texthebrew{מצב מייסנר}\quad $B=0$};
+\node[navy,right] at (7.56,.86) {$J_y$};
+\draw[->,slate] (0,-.24)--(12.56,-.24) node[right] {$x$};
+\node[below] at (6.1,-.24) {$0$};
+\end{tikzpicture}
+\end{english}
+\caption{מבט לאורך ציר $z$ על קיר התחום. השדה יוצא מן הדף בצד הנורמלי. החצים הכחולים מייצגים את זרם המיסוך בכיוון $y$ החיובי, בהתאם לסימן הנגזרת במשוואה~\eqref{eq:geometry}.}
+\label{fig:wall}
+\end{figure}
+
+\subsection[בחירת האפס של צפיפות גיבס]{בחירת האפס של צפיפות גיבס\timestamp{00:27:56}}
+בשתי הפאזות האחידות $g=G/L^3=-g_0$. נבחר ערך משותף זה כאפס האנרגיה ונגדיר את צפיפות העודף
+\begin{equation}\label{eq:tilde}
+ \widetilde g=g+\frac{H_c^2}{8\pi}
+ =\frac{G}{L^3}+\frac{\mu^2}{2V_0} .
+\end{equation}
+הצפיפות המקומית $\widetilde g_{\mathrm{loc}}(x)=g_{\mathrm{loc}}(x)+g_0$ מתאפסת הרחק מן הקיר בשני הצדדים. הסימן של הממוצע הנפחי $\widetilde g$ נקבע אפוא בשכבת המעבר.
+
+\subsection[מעבר לאינטגרל חד-ממדי ופיתוח הצימוד לשדה]{מעבר לאינטגרל חד-ממדי ופיתוח הצימוד לשדה\timestamp{00:30:32}}
+נסמן ב-$\mathcal F$ את האינטגרנד במשוואה~\eqref{eq:gl}. נכניס את הקבוע ממשוואה~\eqref{eq:tilde} לתוך האינטגרל. האחידות במישור $yz$ נותנת גורם $L^2$,
+\begin{align*}
+ \widetilde g
+ &=\frac{1}{L^3}\int d^3r\left[\mathcal F-\frac{H_c B}{4\pi}+\frac{H_c^2}{8\pi}\right]\\
+ &=\frac{1}{L}\int_{-L/2}^{L/2}dx\left[\mathcal F-\frac{H_c B}{4\pi}+\frac{H_c^2}{8\pi}\right].
+\end{align*}
+בתוך $\mathcal F$ כבר מופיעה אנרגיית השדה. צירוף שלושת האיברים נותן
+\[
+ \frac{B^2}{8\pi}-\frac{H_c B}{4\pi}+\frac{H_c^2}{8\pi}
+ =\frac{B^2-2BH_c+H_c^2}{8\pi}=\frac{(B-H_c)^2}{8\pi}.
+\]
+
+\paragraph{אילו איברים מכיל הריבוע הקווריאנטי?}
+לפני שנשתמש בגאומטריה נפתח את המכפלה עבור $\psi$ מרוכבת. הצמדה מרוכבת הופכת את סימן $i$ בגורם הראשון,
+\begin{align*}
+ |(-i\nabla-e_*\mathbf A)\psi|^2
+ &=(i\nabla\psi^*-e_*\mathbf A\psi^*)\cdot
+   (-i\nabla\psi-e_*\mathbf A\psi)\\
+ &=|\nabla\psi|^2
+ +i e_*\mathbf A\cdot(\psi^*\nabla\psi-\psi\nabla\psi^*)
+ +e_*^2 A^2|\psi|^2 .
+\end{align*}
+לאחר חלוקה ב-$2m$ האיבר המעורב הוא $-\mathbf A\cdot\mathbf J_{\mathrm p}$, כאשר
+\[
+ \mathbf J_{\mathrm p}=\frac{e_*}{2mi}
+ (\psi^*\nabla\psi-\psi\nabla\psi^*).
+\]
+זהו הצימוד הפרמגנטי, הלינארי ב-$\mathbf A$, לאופרטור הזרם. הוא מופיע למשל בחישוב תגובה להפרעה אלקטרומגנטית. האיבר האחרון ריבועי ב-$\mathbf A$ ומכונה דיאמגנטי.
+
+בממשק שבאיור~\ref{fig:wall}, $\mathbf A$ מצביע לאורך $y$ ואילו המשרעת משתנה לאורך $x$. לפיכך $\mathbf A\cdot\nabla\psi=A_y\partial_y\psi=0$. הרכיב בכיוון $x$ נותן $-i\partial_x\psi$ והרכיב בכיוון $y$ נותן $-e_*A\psi$. כעת אפשר לרכז את כל האיברים.
+\begin{defbox}[breakable=false]{צפיפות העודף של דגם עם ממשק מישורי}
+\begin{equation}\label{eq:realg}
+ \widetilde g=\frac1L\int_{-L/2}^{L/2}\!dx\left[
+ \frac{(\partial_x\psi)^2}{2m}+\frac{e_*^2}{2m}A^2\psi^2
+ -\mu\psi^2+\frac{V_0}{2}\psi^4+\frac{(B-H_c)^2}{8\pi}\right].
+\end{equation}
+בצד הנורמלי $\psi=0$ ו-$B=H_c$. בצד העל-מוליך מתקבל $-\mu^2/(2V_0)+H_c^2/(8\pi)=0$. האינטגרנד מתאפס בשני הגבולות, כפי שדרשנו.
+\end{defbox}
+
+\subsection[שינוי משתנים והוצאת סקלת האנרגיה]{שינוי משתנים והוצאת סקלת האנרגיה\timestamp{00:34:18}}
+כדי לזהות אילו פרמטרים קובעים את סימן האנרגיה במשוואה~\eqref{eq:realg}, נעבור למשתנים חסרי ממדים,
+\[
+ x=\lambda\eta,\qquad \psi=\sqrt{\rho_0}f,\qquad
+ A=\lambda H_c a,\qquad B=H_c b .
+\]
+גרש יסמן נגזרת לפי $\eta$. הגורם $\lambda$ בהגדרת $A$ מבטיח ש-$b=a'$,
+\[
+ B=\frac{d(\lambda H_c a)}{dx}=H_c a',\qquad
+ b=a',\qquad \partial_x\psi=\frac{\sqrt{\rho_0}}{\lambda} f',
+ \qquad \frac{dx}{L}=\frac{\lambda}{L}\,d\eta .
+\]
+הקצוות עוברים ל-$\eta=\pm L/(2\lambda)$. בהצבה ישירה נקבל
+\begin{align*}
+ \widetilde g=\frac{\lambda}{L}\int_{-L/(2\lambda)}^{L/(2\lambda)}d\eta\,
+ \bigg[&\frac{\rho_0}{2m\lambda^2}(f')^2
+ +\frac{e_*^2\lambda^2 H_c^2\rho_0}{2m}a^2 f^2\\
+ &-\mu\rho_0 f^2+\frac{V_0\rho_0^2}{2}f^4
+ +\frac{H_c^2}{8\pi}(a'-1)^2\bigg].
+\end{align*}
+נוציא גורם משותף $g_0=\mu^2/(2V_0)=H_c^2/(8\pi)$. בשני איברי התנע נשתמש במשוואות~\eqref{eq:lengths} ו-\eqref{eq:hc},
+\[
+ \frac{\rho_0}{2m\lambda^2g_0}=\frac{2\xi^2}{\lambda^2}=\frac{2}{\kappa^2},
+ \qquad \frac{e_*^2\lambda^2 H_c^2\rho_0}{2m g_0}
+ =\frac{4\pi e_*^2\rho_0}{m}\lambda^2=1 .
+\]
+
+בהצבת $\rho_0=\mu/V_0$ מקבלים עבור איברי העיבוי $-2f^2+f^4$. יחד מתקבל
+\begin{equation}\label{eq:dimensionless}
+ \widetilde g=
+ \frac{\lambda}{L}\frac{\mu^2}{2V_0}\int_{-L/(2\lambda)}^{L/(2\lambda)}
+ d\eta\left[\frac{2}{\kappa^2}(f')^2+a^2f^2-2f^2+f^4+(a'-1)^2\right] .
+\end{equation}
+נסמן את האינטגרנד ב-$\mathcal E$. הפרמטר היחיד בו הוא $\kappa$. הגורם החיצוני $g_0$ מחזיר ל-$\widetilde g$ יחידות של אנרגיה לנפח ואינו משנה את משוואות המינימום.
+
+\subsection[שתי משוואות גינצבורג--לנדאו של הקיר]{שתי משוואות גינצבורג--לנדאו של הקיר\timestamp{00:36:33}}
+נחפש את נקודת האוכף של משוואה~\eqref{eq:dimensionless}. אפשר לשנות את $f$ ואת $a$ בנפרד, ולכן יש לפתור את $\delta\widetilde g/\delta f=0$ ואת $\delta\widetilde g/\delta a=0$ בו-זמנית. תנאי השפה המנורמלים הם
+\[
+ \begin{array}{c|cc}
+ &\eta\to-\infty &\eta\to+\infty\\ \hline
+ f&0&1\\
+ b=a'&1&0
+ \end{array}
+\]
+השדה המנורמל הוא הנגזרת של הפוטנציאל. בפרט, בצד הנורמלי $a$ משתנה בקירוב כמו $\eta$ אף שהשדה קבוע.
+\begin{aibox}[breakable=false]{ביצוע שתי הווריאציות}
+עבור שינוי מקומי שמתאפס בקצוות אפשר להעביר את הנגזרת מ-$\delta f'$ ומ-$\delta a'$ באינטגרציה בחלקים. הגורם המשותף החיובי נשמט מן המשוואות. מתקבל
+\begin{align*}
+ 0&=\frac{\partial\mathcal E}{\partial f}
+ -\frac{d}{d\eta}\frac{\partial\mathcal E}{\partial f'}
+ =2a^2f-4f+4f^3-\frac{4}{\kappa^2}f'',\\
+ 0&=\frac{\partial\mathcal E}{\partial a}
+ -\frac{d}{d\eta}\frac{\partial\mathcal E}{\partial a'}
+ =2af^2-\frac{d}{d\eta}\big[2(a'-1)\big]=2af^2-2a''.
+\end{align*}
+\end{aibox}
+לאחר בידוד הנגזרות השניות משוואות הקיר הן
+\begin{equation}\label{eq:ode}
+ f''=\kappa^2\left[\left(\frac{a^2}{2}-1\right)f+f^3\right],
+ \qquad a''=af^2 .
+\end{equation}
+
+\subsection[הצירוף שהופך לנגזרת מלאה]{הצירוף שהופך לנגזרת מלאה\timestamp{00:38:34}}
+כדי לקבוע את סימן האנרגיה אין הכרח לפתור תחילה את שתי המשוואות. נעביר את כל האיברים במשוואות~\eqref{eq:ode} לאגף שמאל, ונסמן
+\[
+ E_1=\frac{f''}{\kappa^2}-\left(\frac{a^2}{2}-1\right)f-f^3=0,
+ \qquad E_2=a''-af^2=0 .
+\]
+נכפול את הראשונה ב-$4f'$ ואת השנייה ב-$2a'$. הבחירה מכוונת לכך שהאיברים המכילים את שני השדות יצטרפו לנגזרת אחת,
+\begin{align*}
+ 4f'E_1&=\frac{4}{\kappa^2}f'f''+4ff'-2a^2ff'-4f^3f',\\
+ 2a'E_2&=2a'a''-2aa'f^2,\\
+ -2a^2ff'-2aa'f^2&=-\frac{d}{d\eta}(a^2f^2).
+\end{align*}
+גם כל יתר האיברים הם נגזרות מלאות. מכאן
+\[
+ 0=4f'E_1+2a'E_2=\frac{d}{d\eta}
+ \left[\frac{2}{\kappa^2}(f')^2+(2-a^2)f^2-f^4+(a')^2\right].
+\]
+
+\paragraph{קביעת הקבוע מן הצד הנורמלי.}
+הסוגריים קבועים לכל אורך הפתרון. כאשר $\eta\to-\infty$, המשרעת ונגזרתה דועכות, $af\to0$ ו-$a'\to1$. נשאר רק $(a')^2=1$. גם בקצה השני $a,a',f'\to0$ ו-$f\to1$, ומתקבל $2-1=1$. קיבלנו את האינטגרל הראשון
+\begin{equation}\label{eq:integral}
+ \frac{2}{\kappa^2}(f')^2+(2-a^2)f^2-f^4+(a')^2=1.
+\end{equation}
+
+\subsection[בידוד החזקה הרביעית וחישוב העודף]{בידוד החזקה הרביעית וחישוב העודף\timestamp{00:43:16}}
+נשתמש במשוואה~\eqref{eq:integral} כדי לבטל את האיברים המעורבים באנרגיה. תחילה נבודד את $f^4$,
+\[
+ f^4=\frac{2}{\kappa^2}(f')^2+(2-a^2)f^2+(a')^2-1.
+\]
+במקום $f^4$ בפונקציונל~\eqref{eq:dimensionless} נציב את כל אגף ימין. על פתרון משוואות הקיר מתקבל
+\begin{align*}
+ \mathcal E
+ &=\frac{2}{\kappa^2}(f')^2+(a^2-2)f^2+f^4+(a'-1)^2\\
+ &=\frac{2}{\kappa^2}(f')^2+(a^2-2)f^2
+ +\left[\frac{2}{\kappa^2}(f')^2+(2-a^2)f^2+(a')^2-1\right]+(a'-1)^2\\
+ &=\frac{4}{\kappa^2}(f')^2+(a')^2-1+(a')^2-2a'+1 .
+\end{align*}
+האיברים ב-$f^2$ מתבטלים. שתי התרומות הזהות של $(f')^2$ מסבירות מדוע המקדם כאן כפול ממקדם האינטגרל הראשון. לכן
+\begin{equation}\label{eq:sign}
+ \displaystyle
+ \widetilde g=\frac{\lambda}{L}\frac{\mu^2}{2V_0}
+ \int_{-L/(2\lambda)}^{L/(2\lambda)}
+ \left[\frac{4}{\kappa^2}(f')^2+2a'(a'-1)\right]\,d\eta .
+\end{equation}
+\textbf{מה קובע את הסימן?} האיבר הראשון חיובי בכל מקום שבו המשרעת משתנה. באיבר השני $a'=b$ הוא השדה המנורמל. הוא יורד מ-$1$ ל-$0$, ולכן בתוך שכבת המעבר $a'>0$ אבל $a'-1<0$. המכפלה שלילית. כאשר $\kappa\gg1$ המחיר של שינוי המשרעת קטן והתרומה המגנטית שולטת. כאשר $\kappa\ll1$ הריפוי האיטי נותן תרומה חיובית דומיננטית. נבדוק את הגבול הזה במפורש. באיור~\ref{fig:excess} רואים כיצד שני האיברים מצטברים לאורך הקיר.
+
+\begin{defbox}[breakable=false]{מעבר מצפיפות נפחית לאנרגיה ליחידת שטח}
+האנרגיה העודפת הכוללת היא $L^3\widetilde g$ ושטח הקיר הוא $L^2$. עבור דגם עבה רק שכבה בעובי סופי תורמת לאינטגרל. מכאן
+\begin{equation}\label{eq:sigma}
+ \sigma=\lim_{L\to\infty}L\widetilde g
+ =\lambda g_0\int_{-\infty}^{\infty}
+ \left[\frac{4}{\kappa^2}(f')^2-2b(1-b)\right]d\eta .
+\end{equation}
+הממוצע $\widetilde g$ נעלם כמו $1/L$ גם כאשר לקיר יש מחיר סופי ליחידת שטח.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=.94\linewidth]{figures/fig_excess.pdf}
+\end{english}
+\caption{המחשה מספרית משלימה של משוואה~\eqref{eq:sign}. התרומה החיובית בכחול והשלילית באדום. השטח החתום $I=\int\mathcal E\,d\eta=\sigma/(\lambda g_0)$ הוא סכומן. במרכז הן מתקזזות אף שכל אחת מהן סופית. בכל חלונית $f(0)=1/2$. קנה המידה האופקי משתנה בין החלוניות.}
+\label{fig:excess}
+\end{figure}
+
+\subsection[מה קורה כאשר מעוותים את הממשק?]{מה קורה כאשר מעוותים את הממשק?\timestamp{00:47:47}}
+ניצור בליטה קטנה בקיר בלי לשנות את נפחן הכולל של הפאזות. התוספת לשטח היא $\Delta S>0$. כאשר העקמומיות קטנה, השינוי באנרגיה הוא בקירוב $\Delta G=\sigma\Delta S$. אם $\sigma>0$, יש כוח מחזיר המנסה לשטח את הבליטה. ייתכנו אף גלים המתפשטים לאורך הממשק. אם $\sigma<0$, אותו עיוות מוריד את האנרגיה. הבליטה יכולה לגדול, ליצור אצבעות ולהגדיל עוד יותר את שטח המגע.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[font=\small]
+\foreach \x in {0,5,10}{
+ \fill[navybg] (\x,0) rectangle ++(4,2.35);
+ \draw[slate,thin] (\x,0) rectangle ++(4,2.35);
+ \node[burgundy] at (\x+.46,1.2) {$\mathrm N$};
+ \node[navy] at (\x+3.5,1.2) {$\mathrm S$};}
+\draw[burgundy,thick] (2,0)--(2,2.35);
+\draw[burgundy,thick] (7,0) .. controls (7,.4) and (6,.8) .. (7,1.17) .. controls (8,1.55) and (7,1.95) .. (7,2.35);
+\draw[burgundy,thick] (12,0) .. controls (12,.35) and (9,.43) .. (12,.59) .. controls (15,.78) and (12,.95) .. (12,1.17) .. controls (12,1.4) and (9,1.62) .. (12,1.76) .. controls (15,1.94) and (12,2.1) .. (12,2.35);
+\draw[->,navy,thick] (4.83,1.17)--(4.17,1.17);
+\draw[->,burgundy,thick] (9.17,1.17)--(9.83,1.17);
+\node[below] at (2,0) {$\sigma>0$};
+\node[below] at (7,0) {\texthebrew{הפרעה קטנה}};
+\node[below] at (12,0) {$\sigma<0$};
+\end{tikzpicture}
+\end{english}
+\caption{ממשק בין חומר נורמלי לעל-מוליך. מתחילים בהפרעה שבמרכז. משמאל החלקת הממשק חוסכת אנרגיה, ומימין הגדלת שטחו חוסכת אנרגיה.}
+\label{fig:distort}
+\end{figure}
+
+\paragraph{משמן ומים למצב מעורב.}
+שמן ומים העומדים בכלי נפרדים לשתי שכבות. מתח הפנים החיובי מעודד הקטנה של שטח המגע. הוספת סבון מפחיתה את מתח הפנים, משום שהמולקולות שלו נקשרות בצד אחד למים ובצד השני לשמן. לאחר ערבוב אפשר לקבל טיפות רבות ונוזל עכור, כי מקדם השבירה משתנה במרחב והאור מתפזר. זו המחשה להשפעה של הקטנת מחיר הממשק. בועת אדים במים רותחים, לעומת זאת, עדיין מוקפת ממשק בעל מתח פנים חיובי.
+
+בצד הימני של איור~\ref{fig:distort} אפשר היה לצפות שהחומר ימשיך להתחלק עד שייווצר מבנה נקבובי דק כרצוננו. אלא שחדירת שטף דורשת ליפוף של הפאזה. מספר הליפופים שלם ולכן יש יחידת שטף מזערית. נוסף על כך, סביב כל ליבה דרוש מרחק כדי שפרמטר הסדר ישתקם. התוצאה היא מצב מעורב של מערבולות.
+
+\paragraph{מתי אפשר להשתמש בחישוב המישורי?}
+את משוואה~\eqref{eq:sigma} אפשר להחיל מקומית על ממשק עקום אם רדיוס העקמומיות גדול הן מ-$\lambda$ והן מ-$\xi$. אז קטע ברוחב שכבת המעבר נראה ישר בקירוב. למערבולת בודדת נזדקק לפתרון גלילי.
+
+\subsection[גבול הריפוי האיטי ופתרון הטנגנס ההיפרבולי]{גבול הריפוי האיטי ופתרון הטנגנס ההיפרבולי\timestamp{00:54:25}}
+
+נתחיל ב-$\kappa\ll1$, כלומר $\lambda\ll\xi$. נבחר את ראשית $x$ בקרבת המקום שבו השדה $b=a'$ יורד במהירות. בצד העל-מוליך יש אזור שבו כבר אפשר להזניח הן את $a'$ והן את $a$, אף שהמשרעת $f$ עדיין רחוקה מ-$1$. הקירוב הזה אינו תקף בצד הנורמלי שבו $a'\to1$.
+
+\paragraph{משוואה מסדר ראשון למשרעת.}
+נציב $a\simeq a'\simeq0$ באינטגרל הראשון~\eqref{eq:integral}. זו משוואה מקומית לפתרון. בביטוי לאנרגיה~\eqref{eq:sign} כבר השתמשנו בה פעם אחת, ולכן שם הופיע המקדם $4/\kappa^2$. כאן המקדם הוא $2/\kappa^2$,
+\begin{align*}
+ \frac{2}{\kappa^2}(f')^2+2f^2-f^4&=1,\\
+ \frac{2}{\kappa^2}(f')^2&=1-2f^2+f^4=(1-f^2)^2,\\
+ f'&=\frac{\kappa}{\sqrt2}(1-f^2).
+\end{align*}
+בחרנו בשורש החיובי משום שהמשרעת גדלה לתוך העל-מוליך. נקרב את $f$ לאפס בקצה שכבת השדה ונקבע שם את אפס הפתרון החיצוני. הפרדת משתנים נותנת
+\[
+ \int_0^{f(\eta)}\frac{du}{1-u^2}
+ =\frac{\kappa}{\sqrt2}\int_0^\eta d\eta',
+ \qquad
+ \frac12\ln\frac{1+f}{1-f}=\frac{\kappa\eta}{\sqrt2}.
+\]
+לכן $f=\tanh(\kappa\eta/\sqrt2)$. כעת נחזיר את היחידות באמצעות $\kappa\eta=(\lambda/\xi)(x/\lambda)=x/\xi$,
+\begin{equation}\label{eq:heal}
+ \psi(x)\simeq\sqrt{\rho_0}\tanh\!\left(\frac{x}{\sqrt2\,\xi}\right),\qquad x>0 .
+\end{equation}
+אורך הריפוי $\xi$ מתאר את סקלת החזרה לערך האחיד. לפי משוואה~\eqref{eq:heal} החזרה הדרגתית, ואין נקודה חדה שבה העיבוי נעשה מלא.
+\begin{aibox}[breakable=false]{בדיקת הקירוב וחישוב המחיר המוביל}
+ליד ראשית הפתרון~\eqref{eq:heal} מתקיים $f\simeq x/(\sqrt2\xi)$. מן המשוואה $a''=af^2$ נובע $A_{xx}/A\simeq x^2/(2\lambda^2\xi^2)$. איזון עם $1/\delta^2$ ב-$x\sim\delta$ נותן $\delta\sim\sqrt{\lambda\xi}\ll\xi$. בהזנחת שכבה צרה זו במשוואה~\eqref{eq:sigma}, ועם $u=x/(\sqrt2\xi)$, מתקבל
+\[
+ \sigma\simeq 2\sqrt2\,g_0\xi\int_0^\infty\frac{du}{\cosh^4u}
+ =2\sqrt2\,g_0\xi\int_0^1(1-t^2)\,dt
+ =\frac{4\sqrt2}{3}g_0\xi>0,\qquad t=\tanh u .
+\]
+\end{aibox}
+
+\subsection[נקודת הגבול בין סוג ראשון לסוג שני]{נקודת הגבול בין סוג ראשון לסוג שני\timestamp{01:07:10}}
+הסימנים ההפוכים בשני הגבולות מצביעים על ערך ביניים שבו $\sigma=0$. נבדוק את המועמד $\kappa=1/\sqrt2$. הפעם שני האורכים בני אותו סדר גודל. לכן יש לחזור למשוואות המצומדות ולשמור את $a$ ואת $a'$.
+
+נציב $2/\kappa^2=4$ במשוואה~\eqref{eq:integral} ונעביר אגפים,
+\begin{align*}
+ 4(f')^2+(2-a^2)f^2-f^4+(a')^2&=1,\\
+ 4(f')^2-a^2 f^2&=1-2f^2+f^4-(a')^2\\
+ &=(1-f^2)^2-(a')^2 .
+\end{align*}
+הטענה היא שבפתרון המחבר את שתי הפאזות כל אחד מהפרשי הריבועים מתאפס בפני עצמו. בחילוץ השורשים נבחר את הסימנים המתאימים לתנאי השפה, $a'\ge0$, $a\le0$ ו-$f'\ge0$. זוג המשוואות המתקבל הוא
+\begin{equation}\label{eq:pair}
+ 2f'=-af,\qquad a'=1-f^2 .
+\end{equation}
+השוויון בין שני הפרשי הריבועים לבדו אינו מוכיח שהם מתאפסים. כדי להבין מדוע דווקא הפתרון הזה ממזער את האנרגיה, נבחן את $\mathcal E$ ישירות.
+\begin{aibox}[breakable=false]{השלמת ההוכחה בגבול בין שני הסוגים}
+בנקודת הגבול אפשר להשלים ריבועים באינטגרנד של משוואה~\eqref{eq:dimensionless},
+\[
+ \mathcal E=(2f'+af)^2+(a'-1+f^2)^2-2(af^2)' .
+\]
+איבר השפה מתאפס בשני הקצוות. משוואות~\eqref{eq:pair} מרוות אפוא את החסם התחתון אפס. הן גם נותנות $a''=-2ff'=af^2$ וכן $f''=-a'f/2-af'/2=(a^2/4-1/2)f+f^3/2$, בדיוק כנדרש במשוואות~\eqref{eq:ode}. לחיבור הקצוות נחלק את שתי המשוואות,
+\[
+ a\,da=-2\frac{1-f^2}{f}\,df
+ \quad\Longrightarrow\quad a^2=2(f^2-1-2\ln f),
+\]
+כאשר $a=0$ ב-$f=1$. בענף השלילי $a\to-\infty$ ב-$f\to0$ ו-$f$ גדל עד $1$. שינוי $\kappa$ מוסיף לאינטגרנד $(2/\kappa^2-4)(f')^2$. מתחת לנקודת הגבול התוספת חיובית, ומעליה אותו פרופיל כבר נותן אנרגיה שלילית.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=.97\linewidth]{figures/fig_interface.pdf}
+\end{english}
+\caption{המחשה מספרית משלימה למשוואות~\eqref{eq:ode}. המשרעת $f$ בכחול והשדה $b$ באדום מקווקו. בכל חלונית נקבעה הראשית לפי $f(0)=1/2$. משמאל הריפוי איטי, במרכז $b=1-f^2$, ומימין העיבוי מתאושש במהירות גם בנוכחות שדה.}
+\label{fig:profiles}
+\end{figure}
+
+במרכז איור~\ref{fig:profiles} מתקיים $b=1-f^2$, ובאיור~\ref{fig:excess} רואים את התוצאה האנרגטית. התרומות המקומיות מתקזזות ו-$\sigma=0$. עבור $\kappa<1/\sqrt2$ מתקבל סוג \textenglish{I}, ועבור $\kappa>1/\sqrt2$ סוג \textenglish{II}.
+
+\clearpage
+\section{השדה הקריטי העליון והופעת העיבוי}
+\subsection[שני ספים והופעת פתרון קטן מתוך המצב הנורמלי]{שני ספים והופעת פתרון קטן מתוך המצב הנורמלי\timestamp{01:15:50}}
+בסוג \textenglish{II} יש עיבוי משני עבריו של $H_{c1}$. מעליו מתחילים לחדור קווי שטף, ורק ב-$H_{c2}$ נעלם העיבוי בנפח. בשני הספים התגובה המגנטית רציפה (איור~\ref{fig:response}). הרציפות לבדה אינה קובעת איזו סימטריה נשברת.
+
+\textbf{האם מדידת התנגדות מזהה בהכרח את השדה העליון?}
+בשדה מקביל לפני השטח עשויה לשרוד שכבה על-מוליכה עד שדה גבוה יותר, $H_{c3}$. אם היא מחברת את המגעים, זרם עדיין יכול לזרום דרכה גם כשהנפח נורמלי. נחשב את $H_{c2}$ הרחק מן השפה.
+
+\paragraph{מאיזה צד לגשת למעבר?}
+קשה להתחיל ממצב שבו יש מערבולות רבות ולתאר כיצד הן מתקרבות זו לזו. נתחיל בשדה חזק, כאשר $\psi=0$ בכל הנפח, ונוריד אותו. במעבר רציף הפתרון הראשון שיופיע יהיה קטן כרצוננו. המשוואה הראשונה הנגזרת ממשוואה~\eqref{eq:gl} היא
+\[
+ \frac{1}{2m}(-i\nabla-e_*\mathbf A)^2\psi
+ =\mu\psi-V_0|\psi|^2\psi .
+\]
+היחס בין האיבר המעוקב לאיבר הלינארי בגודלם הוא $V_0|\psi|^2/\mu=|\psi|^2/\rho_0$. לכן בחיפוש הסף אפשר להזניח את האיבר המעוקב. גם במשוואה השנייה יש פישוט. הזרם מכיל מכפלות של $\psi^*$ ב-$\nabla\psi$ או של $|\psi|^2$ ב-$\mathbf A$. הוא מסדר שני במשרעת, ולכן בסדר הראשון אין עדיין מיסוך. מתקבלת בעיית ערכים עצמיים בשדה נתון,
+\begin{equation}\label{eq:linear}
+ \frac{1}{2m}(-i\nabla-e_*\mathbf A)^2\psi=\mu\psi,\qquad
+ \mathbf B\simeq H\hat{\mathbf z}.
+\end{equation}
+\subsection[רצועה בכיול לנדאו וגרעין ממוקם]{רצועה בכיול לנדאו וגרעין ממוקם\timestamp{01:22:10}}
+אם $B$ קבוע, האם גם $\mathbf A$ יכול להיות קבוע? הרוטור של וקטור קבוע מתאפס. נבחר את כיול לנדאו, שבו נוח להשאיר תלות רק בקואורדינטה אחת,
+\[
+ \mathbf A=Bx\hat{\mathbf y},\qquad
+ (\nabla\times\mathbf A)_z=\partial_x(Bx)-\partial_y(0)=B .
+\]
+ננסה תחילה $\psi=u(x)$, כלומר רצועה המשתרעת לאורך $y$ ואחידה לאורך השדה. נחשב כל רכיב של $\mathbf D=-i\nabla-e_*\mathbf A$ בנפרד. אף שהנגזרת לפי $y$ מתאפסת, הרכיב $D_y$ נשאר סופי,
+\begin{align*}
+ D_x^2u&=(-i\partial_x)^2u=-u'',\qquad D_z^2u=0,\\
+ D_y^2u&=(-i\partial_y-e_*Bx)(-e_*Bx u)=e_*^2B^2x^2u .
+\end{align*}
+מכיוון ש-$\partial_y(xu)=0$, אין איבר מעורב. איסוף הרכיבים במשוואה~\eqref{eq:linear} נותן
+\begin{equation}\label{eq:osc}
+ -\frac{1}{2m}\frac{d^2u}{dx^2}+\frac{e_*^2B^2}{2m}x^2u=\mu u .
+\end{equation}
+
+אותו סף מתקבל גם עבור גרעין עגול של עיבוי (איור~\ref{fig:nuc}), שנוח לתאר בכיול הסימטרי $\mathbf A=B(-y,x,0)/2$. לכן די לפתור את המשוואה החד-ממדית.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x in {0,7.4} {
+ \filldraw[fill=navybg,draw=slate] (\x,0) rectangle ++(5.55,2.3);
+ \draw[->] (\x+.38,.32)--++(.83,0) node[right] {$x$};
+ \draw[->] (\x+.38,.32)--++(0,.8) node[above] {$y$};
+ \node[burgundy] at (\x+4.93,1.84) {$\odot\,B$};
+}
+\foreach \w in {.78,.58,.38,.18}{
+ \fill[navy,opacity=.18] (2.8-\w,0) rectangle (2.8+\w,2.3);
+ \fill[navy,opacity=.18] (10.2,1.15) circle (\w);
+}
+\node[below] at (2.8,-.02) {\texthebrew{רצועה מקבילה לציר $y$}};
+\node[below] at (10.2,-.02) {\texthebrew{גרעין ממוקם}};
+\end{tikzpicture}
+\end{english}
+\caption{צורות אפשריות של העיבוי בסף. הכחול מציין את גודל המשרעת. שינוי כיול לבדו אינו משנה את הצפיפות. כדי לעבור מרצועה לגרעין ממוקם יש לבחור צירוף אחר של אופנים מנוונים.}
+\label{fig:nuc}
+\end{figure}
+
+\begin{aibox}[breakable=false]{מדוע צורת הרצועה אינה מגבילה את חישוב הסף?}
+נציב $\psi=e^{i(k_y y+k_z z)}u(x)$. האיבר בכיוון $y$ נהפך ל-$(k_y-e_*Bx)^2/(2m)$, כלומר למתנד שמרכזו $x_0=k_y/(e_*B)$. הזזת המרכז אינה משנה את רמות האנרגיה. בכיוון $z$ נוספת אנרגיה $k_z^2/(2m)$, שמינימום שלה מתקבל ב-$k_z=0$. אפשר לצרף רצועות מנוונות לגרעין ממוקם בלי לשנות את האנרגיה.
+\end{aibox}
+\subsection[כיצד תדירות הציקלוטרון משנה את תנאי העיבוי?]{כיצד תדירות הציקלוטרון משנה את תנאי העיבוי?\timestamp{01:27:00}}
+נזהה במשוואה~\eqref{eq:osc} מתנד הרמוני. מהשוואת המקדמים של $x^2$ מתקבל
+\[
+ \frac{m\omega_c^2}{2}=\frac{e_*^2 B^2}{2m}
+ \quad\Longrightarrow\quad \omega_c=\frac{e_*B}{m},\qquad
+ E_j=\left(j+\frac12\right)\omega_c,\quad j=0,1,\ldots
+\]
+זוהי תדירות הציקלוטרון המוכרת מהתנועה המעגלית של מטען בשדה מגנטי. כאן פתרנו משוואה סטטית. התדירות קובעת את המרווח בין רמות לנדאו.
+
+בשדה אפס אפשר לבחור $\psi$ קבועה. אז המחיר הקינטי מתאפס ועיבוי מתחיל כאשר $\mu=\alpha(T_c-T)$ נעשה חיובי. בשדה סופי גם רמת היסוד עולה $\omega_c/2$. נוריד את $H$ בטמפרטורה קבועה. ברגע שהרמה הנמוכה ביותר פוגשת את $\mu$ (איור~\ref{fig:levels}), מתקיים
+
+\[
+ E_0=\mu\quad\Longrightarrow\quad
+ \frac{\omega_c}{2}=\frac{e_*H_{c2}}{2m}=\mu
+ \quad\Longrightarrow\quad H_{c2}=\frac{2m\mu}{e_*}.
+\]
+מתחת לשדה זה הרווח מעיבוי גדול מהמחיר הקינטי של האופן הראשון. כדי לחשב כמה עיבוי יתקבל בפועל צריך להחזיר את האיבר המעוקב שהשמטנו.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=.93\linewidth]{figures/fig_landau.pdf}
+\end{english}
+\caption{הפוטנציאל האפקטיבי בכחול, אנרגיית היסוד בכתום וערך $\mu$ באדום. בטמפרטורה קבועה הורדת השדה מרחיבה את המתנד ומורידה את אנרגיית היסוד. משמאל $H/H_{c2}=1.34$ ומימין $H/H_{c2}=0.68$, בהמשך לינארי של המצב הנורמלי.}
+\label{fig:levels}
+\end{figure}
+
+\subsection[החזרת היחידות וזיהוי קוונטת השטף]{החזרת היחידות וזיהוי קוונטת השטף\timestamp{01:33:05}}
+נשחזר את $\hbar$ ואת $c$. תדירות הציקלוטרון היא $e_*B/(mc)$ ואנרגיית היסוד היא $\hbar\omega_c/2$. בהתאם, משוואת הסף היא
+\[
+ \frac{\hbar e_*H_{c2}}{2mc}=\mu
+ \quad\Longrightarrow\quad H_{c2}=\frac{2mc\mu}{\hbar e_*}.
+\]
+ביחידות אלו אורכי גינצבורג--לנדאו ממשוואה~\eqref{eq:lengths} מקיימים
+\[
+ \xi^2=\frac{\hbar^2}{2m\mu},\qquad
+ \lambda^2=\frac{mc^2}{4\pi e_*^2\rho_0}.
+\]
+\begin{defbox}[breakable=false]{השדה שבו נעלם העיבוי בנפח}
+נבודד את $1/\xi^2$ ונשתמש ב-$h=2\pi\hbar$. הצירוף $hc/e_*$ הוא קוונטת השטף $\Phi_0$ של זוג שמטענו בגודל $e_*=2|e|$,
+\begin{equation}\label{eq:hc2}
+ H_{c2}=\frac{2m\mu}{\hbar^2}\frac{\hbar c}{e_*}
+ =\frac1{\xi^2}\frac{hc}{2\pi e_*}
+ =\frac{\Phi_0}{2\pi\xi^2} .
+\end{equation}
+מכיוון ש-$1/\xi^2$ פרופורציוני ל-$\mu$, מתקבל $H_{c2}\propto T_c-T$ סמוך ל-$T_c$.
+\end{defbox}
+
+\subsection[כמה מקום נשאר בין המערבולות?]{כמה מקום נשאר בין המערבולות?\timestamp{01:36:25}}
+השטח $2\pi\xi^2$ במכנה של משוואה~\eqref{eq:hc2} הוא שטח עיגול ברדיוס $\sqrt2\,\xi$. מה הקשר בינו לבין ליבת מערבולת? בחתך ריבועי שצלעו $L$ נספור $N_v$ קווים, כל אחד בשטף $\Phi_0$. נוכיח את כימות השטף בפרק הבא. השוואת השטף הכולל למכפלת מספר הקווים בשטף לקו נותנת
+
+\[
+ \Phi_{\mathrm{tot}}=\int_{L^2} B_z\,d^2r
+ =\overline B L^2=N_v\Phi_0
+ \quad\Longrightarrow\quad
+ n_v=\frac{N_v}{L^2}=\frac{\overline B}{\Phi_0}.
+\]
+המרווח האופייני $\ell$ הוא מסדר גודל של שורש השטח לקו. סמוך לסף העליון המיסוך חלש ולכן $\overline B\simeq H_{c2}$,
+\[
+ \ell^2\sim\frac{L^2}{N_v}=\frac1{n_v}
+ =\frac{\Phi_0}{\overline B}
+ \simeq\frac{\Phi_0}{H_{c2}}=2\pi\xi^2 .
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x/\n/\l in {0/2/2.8,7.25/4/1.4}{
+ \begin{scope}[shift={(\x,0)}]
+ \filldraw[draw=navy,fill=navybg] (0,0) rectangle (5.6,2.8);
+ \foreach \i in {1,...,\n}{
+  \pgfmathtruncatemacro{\rows}{\n/2}
+  \foreach \j in {1,...,\rows}{
+   \begin{scope}[shift={({(\i-.5)*\l},{(\j-.5)*\l})}]
+    \foreach \r in {.69,.56,.4,.25} \fill[burgundy,opacity=.13] (0,0) circle (\r);
+    \node[burgundy] at (0,0) {$\odot$};
+   \end{scope}
+  }
+ }
+ \draw[dashed,slate] (0,0) rectangle (\l,\l);
+ \draw[<->,navy] (.5*\l,3.1)--node[above] {$\ell$} (1.5*\l,3.1);
+ \end{scope}
+}
+\node[below] at (2.8,-.02) {$\ell\gg\xi$};
+\node[below] at (10.05,-.02) {$\ell\sim\xi$};
+\end{tikzpicture}
+\end{english}
+\caption{המחשה של ספירת השטף בשני חתכים שווי שטח. הקו המקווקו מקיף תא של קו יחיד. כאשר מספר הקווים גדל פי ארבעה, צלע התא קטנה פי שניים. ההצללה מציינת דיכוי של העיבוי. צורת התא הריבועית נבחרה לשם הספירה.}
+\label{fig:spacing}
+\end{figure}
+
+במרכז מערבולת פרמטר הסדר מתאפס ונדרש מרחק מסדר $\xi$ כדי שישתקם. עם העלאת השדה מצטופפים הקווים (איור~\ref{fig:spacing}). כאשר $\ell$ עצמו מסדר $\xi$ אין עוד מקום לעיבוי להשתקם בין הליבות. כך מתקבל סדר הגודל של $H_{c2}$. את המקדם המספרי קבעה משוואת המתנד.
+
+\clearpage
+\section{מערבולת בודדת והשדה הקריטי התחתון}
+\subsection[מאזן האנרגיה של קו שטף]{מאזן האנרגיה של קו שטף\timestamp{01:41:52}}
+נעלה את השדה מתוך מצב מייסנר. בסף החדירה המערבולות דלילות, ולכן די לבדוק מתי משתלם להוסיף קו ישר אחד באורך $L$. עלותו ליחידת אורך $\epsilon$ כוללת את דיכוי העיבוי בליבה, את הזרם סביבה ואת השדה שהיא יוצרת.
+
+במצב מייסנר $B=0$ ולכן $G_0=F_{\mathrm S}$. בנוכחות קו בכיוון $z$ השדה $B_z$ תלוי במרחק מהציר, ואילו $H$ החיצוני קבוע. ממשוואה~\eqref{eq:gibbs} נקבל
+
+\begin{align*}
+ F_1&=F_{\mathrm S}+L\epsilon,\\
+ G_1&=F_{\mathrm S}+L\epsilon
+       -\frac{1}{4\pi}\int d^3r\,\mathbf H\cdot\mathbf B,\\
+ G_1-G_0&=L\epsilon-\frac{H}{4\pi}\int_0^L dz\int dx\,dy\,B_z(x,y).
+\end{align*}
+האינטגרל על כל חתך ניצב לקו הוא בדיוק השטף $\Phi$. מאחר שהקו ישר והחתכים זהים, האינטגרל הנוסף נותן $L$. מכאן
+\begin{equation}\label{eq:entry}
+ \Delta G=L\epsilon-\frac{HL\Phi}{4\pi}
+ =L\left(\epsilon-\frac{H\Phi}{4\pi}\right).
+\end{equation}
+הרווח מעבודת השדה תלוי רק בשטף הכולל. לחישוב המחיר $\epsilon$ נצטרך לדעת גם כיצד השטף מתפלג.
+\begin{defbox}[breakable=false]{כניסת קו יחיד בשיווי משקל}
+ככל שנעלה את $H$ יגדל הרווח מהכנסת השטף. עבור קו יסודי עם $\Phi=\Phi_0$ נמצא את נקודת האיזון,
+\begin{equation}\label{eq:hc1criterion}
+ G_1=G_0\quad\Longleftrightarrow\quad
+ \epsilon=\frac{H_{c1}\Phi_0}{4\pi}
+ \quad\Longrightarrow\quad H_{c1}=\frac{4\pi\epsilon}{\Phi_0}.
+\end{equation}
+התוצאה אינה תלויה באורך הדגם, מפני שהרווח והמחיר במשוואה~\eqref{eq:entry} גדלים שניהם ביחס ישר ל-$L$. זהו סף תרמודינמי, בהזנחת מחסומי כניסה ונעיצה בפגמים.
+\end{defbox}
+
+\subsection[הליבה, השדה והפאזה שאי אפשר לסלק]{הליבה, השדה והפאזה שאי אפשר לסלק\timestamp{01:47:53}}
+בגבול $\kappa\gg1$, ליבת המערבולת היא אזור קטן ברדיוס מסדר $\xi$. כמעט כל השטף עובר באזור שבו $|\psi|^2\simeq\rho_0$, שכן השדה משתנה על פני מרחק מסדר $\lambda$. קירוב לונדון מנצל הפרדה זו. כותבים $\psi\simeq\sqrt{\rho_0}e^{i\theta}$ מחוץ לליבה ושומרים את מלוא התלות המרחבית של הפאזה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\fill[navybg] (0,0) rectangle (5.8,2.85);
+\draw[navy] (0,0) rectangle (5.8,2.85);
+\foreach \r/\op in {1.26/08,.98/12,.68/16,.42/22} \fill[ochre,opacity=0.\op] (2.9,1.43) circle (\r);
+\filldraw[white,draw=burgundy] (2.9,1.43) circle (.23);
+\node[burgundy] at (2.9,1.43) {$\odot$};
+\draw[navy,thick,->] (3.65,1.43) arc (0:305:.75);
+\draw[slate,dashed] (2.9,1.43) circle (1.23);
+\node at (4.47,2.33) {$\Gamma$};
+\node[navy] at (1.12,1.4) {$J_\varphi$};
+\draw[->,slate] (6.64,.42)--(12.8,.42) node[right] {$r$};
+\fill[burgundy!13] (6.64,.48) rectangle (7.65,1.18);
+\fill[navy!10] (7.65,.48) rectangle (11.58,1.18);
+\draw[slate] (7.65,.3)--(7.65,1.3) (11.58,.3)--(11.58,1.3);
+\node[below] at (7.65,.3) {$\xi$};
+\node[below] at (11.58,.3) {$\lambda$};
+\node at (7.14,.85) {\texthebrew{ליבה}};
+\node at (9.62,.85) {\texthebrew{זרמי מיסוך}};
+\node at (9.6,2.17) {$|\psi|^2\simeq\rho_0$};
+\draw[<->,navy] (7.85,1.68)--(12.57,1.68);
+\end{tikzpicture}
+\end{english}
+\caption{משמאל חתך ניצב לקו. הפאזה מתלפפת סביב המרכז שבו המשרעת מתאפסת. מימין הפרדת התחומים עבור $\xi\ll\lambda$. התחום שבין שני האורכים הוא מקור הגורם הלוגריתמי באנרגיה.}
+\label{fig:core}
+\end{figure}
+
+כדי למצוא את $B(r)$ נשתמש במשוואת מקסוול המתקבלת מווריאציה לפי $\mathbf A$. נציב בה את פרמטר הסדר בקירוב לונדון. מחוץ לליבה מקבלים
+\[
+ \left(-i\hbar\nabla-\frac{e_*}{c}\mathbf A\right)
+ \sqrt{\rho_0}e^{i\theta}
+ =\sqrt{\rho_0}e^{i\theta}\left(\hbar\nabla\theta-\frac{e_*}{c}\mathbf A\right)
+\]
+ולכן
+\begin{equation}\label{eq:current}
+ \frac{c}{4\pi}\nabla\times\mathbf B=\mathbf J
+ =\frac{e_*\rho_0}{m}\left(\hbar\nabla\theta-\frac{e_*}{c}\mathbf A\right).
+\end{equation}
+בקיר הישר בחרנו פאזה קבועה. מדוע נשאר כאן $\nabla\theta$? סביב מערבולת יש סירקולציה של גרדיאנט הפאזה.
+\par כפי שמראה איור~\ref{fig:core}, לולאה המקיפה את הליבה אינה ניתנת לכיווץ לנקודה בלי לחצות אזור שבו הפאזה אינה מוגדרת. טרנספורמציית כיול חלקה וחד-ערכית אינה יכולה להסיר את הליפוף הזה.
+
+\begin{aibox}[breakable=false]{מדוע המשרעת נעלמת בציר?}
+על מעגל ברדיוס $r$ המקיף את הקו נכתוב $\theta=n\varphi$. אז $|\nabla\theta|=|n|/r$. אילו $|\psi|$ נשאר סופי ושונה מאפס עד הציר, בכיול רגולרי האנרגיה הקינטית ליחידת אורך הייתה מכילה אינטגרל מתבדר $\int_0 dr/r$. התאפסות המשרעת במרכז מאפשרת ליפוף לא טריוויאלי באנרגיה סופית. מחיר הדיכוי של העיבוי הוא הסיבה שלליבה עצמה יש אנרגיה.
+\end{aibox}
+
+\subsection[ליפוף הפאזה והשטף בטבעת]{ליפוף הפאזה והשטף בטבעת\timestamp{01:51:45}}
+בספירת המערבולות הנחנו שלכל קו יש שטף מזערי. מה מונע חלוקה של אותו שטף בין מספר גדול יותר של ליבות? נבחן תחילה טבעת על-מוליכה. נניח שהשדה בחומר הטבעת זניח ודרך החור עובר שטף. נחשב את האנרגיה \emph{בחומר הטבעת בלבד}. נחסר את אנרגיית העיבוי האחיד $F_0=-\mathcal V_{\mathrm{ring}}\mu^2/(2V_0)$. בהנחה שהצפיפות קבועה נשאר
+\[
+ \Delta F=F-F_0=\int_{\mathrm{ring}}d^3r\left[
+ \frac{\rho_0}{2m}\left(\hbar\nabla\theta-\frac{e_*}{c}\mathbf A\right)^2
+ +\frac{B^2}{8\pi}\right].
+\]
+האיבר האחרון מתאפס בקירוב זה. האם מותר להשמיט גם את $\mathbf A$? על מסלול $\Gamma$ המקיף את החור נבחן שני אינטגרלים,
+\begin{equation}\label{eq:winding}
+ \oint_\Gamma\mathbf A\cdot d\boldsymbol\ell
+ =\int_{S_\Gamma}\mathbf B\cdot d\mathbf S=\Phi,\qquad
+ \oint_\Gamma\nabla\theta\cdot d\boldsymbol\ell
+ =\theta(2\pi)-\theta(0)=2\pi n .
+\end{equation}
+הראשון יכול להיות שונה מאפס כי המשטח עובר דרך החור. השני נקבע מחד-ערכיות $\psi$. הפאזה יכולה להשתנות בסיבוב, ובלבד ש-$e^{i\theta}$ יחזור לערכו. המספר השלם $n$ הוא מספר הליפוף. הצירוף המופיע באנרגיה נותן בהקפה
+\[
+ 2\pi\hbar n-\frac{e_*}{c}\Phi
+ =2\pi\hbar\left(n-\frac{\Phi}{\Phi_0}\right).
+\]
+מכאן שבטבעת דקה ואחידה $\Delta F$ פרופורציונית ל-$(n-\Phi/\Phi_0)^2$.
+
+\begin{aibox}[breakable=false]{החזרת רדיוס הטבעת ובדיקת תלות האנרגיה בשטף}
+ברדיוס $R$ נציב $\theta=n\varphi$ ו-$A_\varphi=\Phi/(2\pi R)$. הצפיפות הקינטית קבועה לאורך הטבעת ולכן
+\[
+ \frac{\Delta F}{\mathcal V_{\mathrm{ring}}}
+ =\frac{\rho_0}{2m}\left(\frac{\hbar n}{R}-\frac{e_*\Phi}{2\pi cR}\right)^2
+ =\frac{\hbar^2\rho_0}{2mR^2}\left(n-\frac{\Phi}{\Phi_0}\right)^2.
+\]
+לדוגמה, אם $\Phi=\Phi_0/4$, הליפוף המועדף הוא $n=0$ ועדיין זורם זרם. אם $\Phi=\Phi_0$, אפשר לבחור $n=1$ והמחיר הקינטי מתאפס.
+\end{aibox}
+\textbf{מה חסר בטיעון?} בטבעת אפשר לקבוע מבחוץ שטף כלשהו. הליפוף קובע אז את הזרם, אך עדיין לא הוכחנו מהו השטף של מערבולת מבודדת. לשם כך נשלב את תנאי הליפוף במשוואת הזרם.
+
+\subsection[ממשוואת הזרם לאינטגרל על מסלול סגור]{ממשוואת הזרם לאינטגרל על מסלול סגור\timestamp{02:00:18}}
+נכפול את משוואה~\eqref{eq:current} ב-$mc/(e_*^2\rho_0)$ ונעביר את הפוטנציאל הווקטורי לאגף שמאל,
+\begin{align*}
+ \frac{mc^2}{4\pi e_*^2\rho_0}\nabla\times\mathbf B
+ &=\frac{\hbar c}{e_*}\nabla\theta-\mathbf A,\\
+ \lambda^2\nabla\times\mathbf B+\mathbf A
+ &=\frac{\Phi_0}{2\pi}\nabla\theta .
+\end{align*}
+נבחר מסלול $\Gamma$ בחומר מחוץ לליבה. נבצע אינטגרל קווי על שני האגפים ונשתמש במשוואה~\eqref{eq:winding}. את האינטגרל על $\mathbf A$ נהפוך לאינטגרל משטח לפי משפט סטוקס,
+\begin{align*}
+ \lambda^2\oint_\Gamma(\nabla\times\mathbf B)\cdot d\boldsymbol\ell
+ +\oint_\Gamma\mathbf A\cdot d\boldsymbol\ell
+ &=\frac{\Phi_0}{2\pi}\oint_\Gamma\nabla\theta\cdot d\boldsymbol\ell\\
+ &=\frac{\Phi_0}{2\pi}\,2\pi n .
+\end{align*}
+לכן, אם $\Phi(\Gamma)=\int_{S_\Gamma}\mathbf B\cdot d\mathbf S$, אז
+\begin{equation}\label{eq:fluxoid}
+ \Phi(\Gamma)+\lambda^2\oint_\Gamma(\nabla\times\mathbf B)\cdot d\boldsymbol\ell
+ = n\Phi_0 .
+\end{equation}
+
+\begin{rulebox}[breakable=false]{מה בדיוק מקוונטט?}
+הסכום במשוואה~\eqref{eq:fluxoid} נקרא פלוקסואיד. במסלול רחוק ממערבולת מבודדת, במרחק גדול מ-$\lambda$, הזרם דועך והשטף עצמו שואף ל-$n\Phi_0$. במסלול קרוב יותר חלק מן הסכום מגיע מהזרם. לכן השטף דרך מעגל קטן סביב הליבה עשוי להיות קטן בהרבה מ-$\Phi_0$.
+\end{rulebox}
+
+\subsection[מדוע מופיעה פונקציית דלתא במשוואת לונדון?]{מדוע מופיעה פונקציית דלתא במשוואת לונדון?\timestamp{02:02:47}}
+נבחר את הליפוף החיובי המזערי $n=1$. נרצה לכתוב את כל האיברים במשוואה~\eqref{eq:fluxoid} תחת אותו אינטגרל משטח. לאיבר הזרם נפעיל את משפט סטוקס פעם נוספת,
+\[
+ \oint_\Gamma(\nabla\times\mathbf B)\cdot d\boldsymbol\ell
+ =\int_{S_\Gamma}\big[\nabla\times(\nabla\times\mathbf B)\big]\cdot d\mathbf S .
+\]
+כיצד נכניס לאינטגרל גם את $\Phi_0$? כאשר המסלול מקיף את הציר פעם אחת, התרומה צריכה להיות $\Phi_0$ בלי תלות בצורת המסלול. אם נזיז אותו כך שהציר בחוץ, היא צריכה להתאפס, כפי שרואים באיור~\ref{fig:loops}. במישור המאונך לקו, $\mathbf r_\perp=(x,y)$, אלו בדיוק התכונות של מקור נקודתי,
+\[
+ \int_{S_\Gamma}\delta^{(2)}(\mathbf r_\perp)\hat{\mathbf z}\cdot d\mathbf S
+ =\begin{cases}1&\mathbf 0\in S_\Gamma,\\0&\mathbf 0\notin S_\Gamma.\end{cases}
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \shift/\offset/\winding in {0/0/1,7.1/1.96/0}{
+ \begin{scope}[xshift=\shift cm]
+ \filldraw[draw=slate!55,fill=navybg] (0,0) rectangle (6.2,2.55);
+ \fill[ochre!20] (2.05,1.27) circle (.84);
+ \filldraw[draw=burgundy,fill=white] (2.05,1.27) circle (.22);
+ \node[burgundy] at (2.05,1.27) {$\odot$};
+ \begin{scope}[xshift=\offset cm]
+ \draw[navy,thick] (2.05,1.27) ellipse (1.42 and 1.02);
+ \draw[navy,thick,->] (3.47,1.27) arc[start angle=0,end angle=32,x radius=1.42,y radius=1.02];
+ \node[navy] at (3.76,1.27) {$\Gamma$};
+ \end{scope}
+ \node at (3.1,-.37) {$n=\winding$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{english}
+\caption{שני מסלולים סביב אותו אזור בחומר. משמאל המסלול מקיף את ציר המערבולת ומספר הליפוף הוא אחד. מימין חלק מן השדה עדיין חוצה את המשטח, אך הציר מחוץ לו. תרומת הזרם מאזנת את השטף והפלוקסואיד מתאפס.}
+\label{fig:loops}
+\end{figure}
+
+הדלתא דו-ממדית כי המקור נמשך לאורך כל ציר $z$. לאחר העברה לאותו אגף מתקבל
+\[
+ \int_{S_\Gamma}\!\left[
+ \lambda^2\nabla\times(\nabla\times\mathbf B)+\mathbf B
+ -\Phi_0\delta^{(2)}(\mathbf r_\perp)\hat{\mathbf z}
+ \right]\cdot d\mathbf S=0 .
+\]
+\paragraph{מזהות אינטגרלית למשוואה מקומית.}
+לא בחרנו רדיוס מסוים. אפשר להקטין את המשטח סביב כל נקודה, ולכן על האינטגרנד בכיוון $z$ להתאפס מקומית. למעשה צריך להישאר מחוץ לליבה שגודלה $\xi$. בגבול $\xi\ll\lambda$ מתארים אותה כנקודה ביחס לסקלת השינוי של השדה. כעת נשתמש בכך שאין מטען מגנטי,
+\[
+ \nabla\times(\nabla\times\mathbf B)
+ =\nabla(\nabla\cdot\mathbf B)-\nabla^2\mathbf B
+ =-\nabla^2\mathbf B .
+\]
+
+\begin{defbox}[breakable=false]{משוואת לונדון למערבולת יסודית}
+לקו ישר $\mathbf B=B(r)\hat{\mathbf z}$, ולכן משוואת השדה סקלרית,
+\begin{equation}\label{eq:london}
+ \left(1-\lambda^2\nabla_\perp^2\right)B(r)=\Phi_0\delta^{(2)}(\mathbf r_\perp) .
+\end{equation}
+עוצמת המקור נקבעת מליפוף הפאזה. באינטגרציה על כל המישור איבר הלפלסיאן נותן איבר שפה שמתאפס עקב דעיכת הזרם באינסוף. מכאן $\int B\,d^2r=\Phi_0$.
+\end{defbox}
+
+\textbf{האם אפשר להכניס גם שתיים או שלוש קוונטות?} כן. עבור $n$ ליפופים המקור הוא $n\Phi_0$. אז גדל הרווח מעבודת השדה במשוואה~\eqref{eq:entry}, אבל גם עולה המחיר של יצירת הקו. כדי להכריע מה עדיף נצטרך לחשב את המחיר הזה.
+
+\subsection[השדה רחוק מן הליבה ובתחום הביניים]{השדה רחוק מן הליבה ובתחום הביניים\timestamp{02:06:10}}
+\textbf{רחוק מן הליבה, $r\gg\lambda$.} במשוואה~\eqref{eq:london} אין מקור באזור זה. בסימטריה גלילית נותרים
+\[
+ -\lambda^2\left(\frac{d^2B}{dr^2}+\frac1r\frac{dB}{dr}\right)+B=0 .
+\]
+במרחקים גדולים התלות המובילה היא דעיכה מעריכית על פני $\lambda$, כפי שקיבלנו בבעיית המיסוך. הגורם המעריכי הוא $e^{-r/\lambda}$, והגאומטריה הגלילית מוסיפה מקדם המשתנה לאט יותר.
+
+\textbf{קרוב ביחס לעומק החדירה, $\xi\ll r\ll\lambda$.} כעת איבר הנגזרות הוא הדומיננטי ויש לשמור את המקור שקובע את עוצמת השדה. בבעיית המקור הנקודתי נקבל בקירוב
+\[
+ -\lambda^2\nabla_\perp^2 B=\Phi_0\delta^{(2)}(\mathbf r_\perp).
+\]
+בשלושה ממדים פונקציית גרין של הלפלסיאן פרופורציונית ל-$1/r$. כאן יש שני ממדים בלבד, ולכן התלות היא לוגריתמית. משתמשים ב-$\nabla_\perp^2\ln r=2\pi\delta^{(2)}(\mathbf r_\perp)$ ומתאימים לסקלת המיסוך,
+\[
+ B(r)\simeq\frac{\Phi_0}{2\pi\lambda^2}\ln\frac{\lambda}{r}
+ \qquad (\xi\ll r\ll\lambda).
+\]
+הפתרון המחבר את שני הגבולות נכתב בעזרת פונקציית בסל המתוקנת מהסוג השני,
+\begin{equation}\label{eq:bessel}
+ B(r)=\frac{\Phi_0}{2\pi\lambda^2}K_0\!\left(\frac r\lambda\right) .
+\end{equation}
+ ההתבדרות בראשית נקטעת כאשר מגיעים לליבה וקירוב הצפיפות הקבועה נכשל.
+\begin{aibox}[breakable=false]{כיצד נקבע המקדם של פונקציית בסל?}
+נציב $s=r/\lambda$. מחוץ למקור $s^2 B_{ss}+sB_s-s^2 B=0$. הפתרון $I_0$ גדל באינסוף, ולכן נשאר רק $K_0$. אינטגרציה של משוואה~\eqref{eq:london} על דיסקה נותנת
+\[
+ \Phi(r)-2\pi r\lambda^2\frac{dB}{dr}=\Phi_0,\qquad
+ \Phi(r)=2\pi\int_0^r r'B(r')\,dr'.
+\]
+כאשר $\xi\ll r\ll\lambda$ השטף הכלוא קטן, ולכן $dB/dr\simeq-\Phi_0/(2\pi\lambda^2r)$. מכיוון ש-$K_0(s)\simeq\ln(2/s)-\gamma$ בגבול זה, השוואת הנגזרות קובעת את המקדם במשוואה~\eqref{eq:bessel}. רחוק מן הליבה $K_0(s)\sim\sqrt{\pi/(2s)}\,e^{-s}$.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=.90\linewidth]{figures/fig_vortex.pdf}
+\end{english}
+\caption{משמאל, שדה לונדון והקירוב הלוגריתמי, כאשר $\gamma$ הוא קבוע אוילר. מימין, השטף המצטבר בכחול ותרומת הזרם באדום מקווקו. סכומם הוא קוונטת שטף אחת בכל רדיוס במודל המקור הנקודתי.}
+\label{fig:bessel}
+\end{figure}
+
+מכיוון ש-$K_0'(s)=-K_1(s)$, חלקו של הזרם בפלוקסואיד הוא $sK_1(s)$ וחלקו של השטף הוא $1-sK_1(s)$. באיור~\ref{fig:bessel} רואים כיצד במרחקים גדולים השטף לבדו מתקרב ל-$\Phi_0$.
+
+\subsection[אנרגיית הקו ומקור הלוגריתם]{אנרגיית הקו ומקור הלוגריתם\timestamp{02:08:50}}
+בתנאי~\eqref{eq:hc1criterion} נותר לחשב את $\epsilon=(F_1-F_{\mathrm S})/L$. בחיסור מתבטלת אנרגיית העיבוי האחיד מחוץ לליבה,
+\[
+ F_1-F_{\mathrm S}\simeq\int_{r>\xi}d^3r
+ \left[\frac{\rho_0}{2m}\left(\hbar\nabla\theta-\frac{e_*}{c}\mathbf A\right)^2
+ +\frac{B^2}{8\pi}\right]+L\epsilon_{\mathrm{core}} .
+\]
+עיקר התרומה בא מהזרם בתחום $\xi\ll r\ll\lambda$, שבו השדה לוגריתמי.
+\begin{aibox}[breakable=false]{מעבר מאנרגיית התנועה לנגזרת של השדה}
+ממשוואה~\eqref{eq:current} ומחוק אמפר נקבל
+\[
+ \frac{\rho_0}{2m}\left|\hbar\nabla\theta-\frac{e_*}{c}\mathbf A\right|^2
+ =\frac{m|\mathbf J|^2}{2e_*^2\rho_0}
+ =\frac{\lambda^2}{8\pi}|\nabla\times\mathbf B|^2 .
+\]
+
+לקו ישר $\nabla\times\mathbf B=-\hat{\boldsymbol\varphi}\,dB/dr$. נחלק באורך ונבצע את האינטגרל הזוויתי,
+\[
+ \epsilon=\epsilon_{\mathrm{core}}+\frac1{8\pi}\int_\xi^\infty
+ 2\pi r\,dr\left[B^2+\lambda^2\left(\frac{dB}{dr}\right)^2\right].
+\]
+גזירת הלוגריתם נותנת
+\[
+ \frac{dB}{dr}\simeq-\frac{\Phi_0}{2\pi\lambda^2r}
+ \quad\Longrightarrow\quad
+ r\lambda^2\left(\frac{dB}{dr}\right)^2
+ \simeq\frac{\Phi_0^2}{4\pi^2\lambda^2}\frac1r .
+\]
+\end{aibox}
+
+הזרם דועך כמו $1/r$, ולכן טבעת דקה תורמת לאנרגיה ביחס ל-$r\,dr/r^2=dr/r$. ב-$r\sim\xi$ קירוב הצפיפות הקבועה נכשל, ומעבר ל-$r\sim\lambda$ השדה דועך מעריכית. שני החיתוכים נותנים עבור $\kappa\gg1$
+\begin{equation}\label{eq:energy}
+ \epsilon\simeq\frac{2\pi\lambda^2}{8\pi}
+ \left(\frac{\Phi_0}{2\pi\lambda^2}\right)^2
+ \int_\xi^\lambda\frac{dr}{r}
+ =\left(\frac{\Phi_0}{4\pi\lambda}\right)^2\ln\frac{\lambda}{\xi}.
+\end{equation}
+הגורם $\ln(\lambda/\xi)=\ln\kappa$ מגיע אפוא מזרמי המיסוך בתחום שבין שני הרדיוסים באיור~\ref{fig:core}.
+\begin{aibox}[breakable=false]{מדוע עדיפים קווים נפרדים?}
+האינטגרל המגנטי $\int_\xi^\lambda r\ln^2(\lambda/r)\,dr$ מתכנס גם בגבול $\xi\to0$. לכן רק הזרם תורם את הגורם הגדול $\ln\kappa$. משוואת לונדון לינארית, ולכן עבור $n$ ליפופים הזרם גדל פי $n$ והאנרגיה המובילה גדלה פי $n^2$. פיצול ל-$n$ קווים יסודיים רחוקים עולה רק פי $n$ ומשאיר את הרווח מעבודת השדה ללא שינוי.
+\end{aibox}
+
+\subsection[השדה התחתון והשוואת שלושת השדות]{השדה התחתון והשוואת שלושת השדות\timestamp{02:10:35}}
+נציב את אנרגיית הקו~\eqref{eq:energy} בתנאי הכניסה~\eqref{eq:hc1criterion}.
+\begin{defbox}[breakable=false]{השדה הקריטי התחתון בקירוב הלוגריתמי}
+\[
+ H_{c1}=\frac{4\pi\epsilon}{\Phi_0}
+ \simeq\frac{4\pi}{\Phi_0}\frac{\Phi_0^2}{16\pi^2\lambda^2}\ln\frac{\lambda}{\xi}
+ =\frac{\Phi_0}{4\pi\lambda^2}\ln\kappa .
+\]
+הקירוב תקף עבור $\kappa\gg1$, כאשר אפשר להפריד בין רדיוס הליבה לעומק החדירה.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{מהו השטח האופייני לשדה התרמודינמי?}
+מכפלת ריבועי האורכים עם $\rho_0=\mu/V_0$ נותנת
+\[
+ \lambda^2\xi^2=\frac{mc^2V_0}{4\pi e_*^2\mu}\frac{\hbar^2}{2m\mu}
+ =\frac{\Phi_0^2}{8\pi^2}\frac{V_0}{4\pi\mu^2}
+ =\frac{\Phi_0^2}{8\pi^2 H_c^2}.
+\]
+לכן $H_c=\Phi_0/(2\sqrt2\,\pi\lambda\xi)$ תלוי במכפלה של שני האורכים.
+\end{aibox}
+
+טבלה~\ref{tab:critical} מרכזת את שלושת תנאי הסף. כל שדה מתקבל מחלוקת קוונטת שטף בשטח אופייני.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.85}
+\begin{tabular}{R{5.05cm} R{7.32cm} R{2.03cm}}
+\toprule
+\textbf{ערך השדה} & \textbf{תנאי פיזיקלי} & \textbf{סימון}\\
+\midrule
+$\displaystyle\frac{\Phi_0}{4\pi\lambda^2}\ln\kappa$ & עלות גיבס של הוספת מערבולת מתאפסת. הקירוב תקף עבור $\kappa\gg1$. & $H_{c1}$\\
+$\displaystyle\frac{\Phi_0}{2\sqrt2\,\pi\lambda\xi}$ & שוויון אנרגיות גיבס של הפאזות האחידות, לפי משוואה~\eqref{eq:hc}. & $H_c$\\
+$\displaystyle\frac{\Phi_0}{2\pi\xi^2}$ & הופעת פתרון לינארי בנפח מתוך המצב הנורמלי, לפי משוואה~\eqref{eq:hc2}. & $H_{c2}$\\
+\bottomrule
+\end{tabular}
+\caption{שלושת השדות הקריטיים ביחידות גאוס.}
+\label{tab:critical}
+\end{table}
+
+נחלק את שני שדות הסף ב-$H_c$ ונשתמש ב-$\kappa=\lambda/\xi$,
+\[
+ \frac{H_{c1}}{H_c}\simeq\frac{\xi}{\sqrt2\,\lambda}\ln\kappa
+ =\frac{\ln\kappa}{\sqrt2\,\kappa},\qquad
+ \frac{H_{c2}}{H_c}=\frac{\sqrt2\,\lambda}{\xi}=\sqrt2\,\kappa .
+\]
+ב-$\kappa=1/\sqrt2$ מתקבל $H_{c2}=H_c$, בדיוק בנקודה שבה מתאפסת אנרגיית הממשק. הקירוב הלוגריתמי ל-$H_{c1}$ אינו תקף שם. בגבול $\kappa\gg1$ שני הספים מתרחקים מ-$H_c$ ככל ש-$\kappa$ גדל.
+
+\begin{rulebox}[breakable=false]{סדר השדות בסוג השני}
+\[
+ H_{c1}<H_c<H_{c2}.
+\]
+בין שני הספים המערבולות מאפשרות לשדה לחדור בלי לוותר על העיבוי בכל הדגם. ב-$H_c$ משתוות אנרגיות שתי הפאזות האחידות, אך המצב המעורב כבר עדיף על שתיהן. לכן אין שם מעבר נוסף.
+\end{rulebox}
+\end{document}

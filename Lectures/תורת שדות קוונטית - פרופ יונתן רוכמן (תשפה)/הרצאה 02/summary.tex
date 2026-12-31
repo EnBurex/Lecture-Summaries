@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{2}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=SjW5QP3-1ng}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 2: משוואת דיראק, מטריצות גאמה וקוונטיזציה פרמיונית}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+% Centered Feynman slash macro (\fslash{\partial}, \fslash{p})
+\newcommand{\fslash}[1]{\mathord{\ooalign{\hfil$/$\hfil\crcr$#1$}}}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.15cm}
+  {\color{navy}\rule{\textwidth}{1.6pt}}\\[0.55em]
+  {\Large\color{navy} תורת שדות קוונטית}\\[0.35em]
+  {\LARGE\bfseries\color{navy} הרצאה 2: משוואת דיראק, מטריצות גאמה וקוונטיזציה פרמיונית}\\[0.55em]
+  {\normalsize\color{slate} פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 27.3.2025}\\[0.45em]
+  {\color{navy}\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.42cm}
+
+\begin{glancebox}
+  \begin{itemize}
+    \item \textbf{כשל צפיפות ההסתברות בקליין--גורדון והמעבר למשוואת דיראק:} זרם נתר של שדה קליין--גורדון מרוכב $j^\mu = i(\varphi\partial^\mu\varphi^* - \varphi^*\partial^\mu\varphi)$ מניב צפיפות $j^0 = i(\varphi\dot{\varphi}^* - \varphi^*\dot{\varphi})$ שאינה חיובית מוגדרת (ומייצגת מטען ולא הסתברות). משוואה ליניארית ומקומית מסדר ראשון בזמן ובמרחב,
+    \[
+      i\partial_t\psi = \bigl[\vec{\alpha}\cdot(-i\nabla) + m\beta\bigr]\psi\,, \qquad \{\alpha_i,\alpha_j\} = 2\delta_{ij}\idop\,,\quad \{\alpha_j,\beta\} = 0\,,\quad \beta^2 = \idop\,,
+    \]
+    כופה אלגברת קליפורד שהצגתה המינימלית ב-$3+1$ ממדים היא מטריצות הרמיטיות $4\times 4$, וכך נולדים במקביל ספין $1/2$, אנטי-חלקיקים וצימוד ספין--מסילה.
+    \item \textbf{פתרונות גלים מישוריים --- מפרמיוני וייל למקרה המסיבי:} בגבול חסר המסה ($m=0$) טרנספורמציית הדמרד $U_H$ מפרקת את המשוואה לשני פרמיוני וייל כיראליים $(p_0 \mp \vec{\sigma}\cdot\vec{p})\psi_{R,L} = 0$ בעלי חרוטי דיראק $p_0 = \pm|\vec{p}|$ ונעילת ספין--תנע מלאה. עבור $m>0$ נפתח פער אנרגיה $2m$ עם $E_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$, והספינורים האורתונורמליים $\chi_\pm(\vec{p}), \eta_\pm(\vec{p})$ מבצעים אינטרפולציה רציפה ממצבי חלקיק/אנטי-חלקיק במנוחה ($|\vec{p}|\ll m$) לבסיס וייל האולטרה-יחסותי ($|\vec{p}|\gg m$).
+    \item \textbf{ניסוח קוואריאנטי, זרם הסתברות ובסיס $16$ מטריצות דיראק:} הגדרת $\gamma^0 = \beta$, $\gamma^j = \beta\alpha^j$ ו-$\bar{\psi} = \psi^\dagger\gamma^0$ מביאה את משוואת דיראק לצורה הקוואריאנטית $(i\fslash{\partial} - m)\psi = 0$ עם אלגברה $\{\gamma^\mu,\gamma^\nu\} = 2\eta^{\mu\nu}\idop$, זרם הסתברות שמור וחיובי מוגדר $j^\mu = \bar{\psi}\gamma^\mu\psi = (\psi^\dagger\psi,\; \psi^\dagger\vec{\alpha}\psi)$, וטרנספורמציית לורנץ $S^{-1}(\Lambda)\gamma^\mu S(\Lambda) = \Lambda^\mu{}_\nu\gamma^\nu$ המבטיחה ש-$\bar{\psi}\psi$ הוא סקלר לורנץ. צירופי מטריצות הגאמה פורשים בסיס אורתוגונלי של $16$ מטריצות הרמיטיות המסווגות לפי סימטריות שיקוף והיפוך זמן.
+    \item \textbf{קוונטיזציה שנייה וסטטיסטיקה פרמיונית:} מהלגרנז'יאן $\mathcal{L} = \bar{\psi}(i\fslash{\partial}-m)\psi$ מתקבל המילטוניאן הכולל ענפי אנרגיה חיוביים ושליליים $H = \int\frac{d^3p}{(2\pi)^3}\sum_{\alpha=\pm}\alpha E_{\vec{p}}(a^\dagger_{\vec{p}\alpha}a_{\vec{p}\alpha} + b^\dagger_{\vec{p}\alpha}b_{\vec{p}\alpha})$. קוונטיזציה בוזונית מותירה את האנרגיה בלתי חסומה מלמטה; קוונטיזציה באמצעות יחסי אנטי-קומוטציה $\{a_{\vec{p}\alpha}, a^\dagger_{\vec{q}\beta}\} = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\delta_{\alpha\beta}$ אוכפת את עקרון פאולי, מייצבת את הוואקום (ים דיראק) ומזהה חורים בים כאנטי-חלקיקים.
+    \item \textbf{סיבתיות יחסותית של שדות פרמיוניים:} האנטי-קומוטטור של שדה דיראק בזמנים שונים מתבטא באמצעות פרופגטור קליין--גורדון:
+    \[
+      \{\psi_a(x), \bar{\psi}_b(y)\} = (i\fslash{\partial}_x + m)_{ab}\bigl[D(x-y) - D(y-x)\bigr] = 0 \qquad \forall\,(x-y)^2 < 0\,,
+    \]
+    ולכן אופרטורים פיזיקליים (ביליניאריים בשדה) חלופיים מחוץ לקונוס האור.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה מרחיב את תורת השדות הקוונטית היחסותית משדות סקלריים לשדות ספינוריים מספין ${1/2}$ דרך משוואת דיראק והקוונטיזציה הפרמיונית.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\vspace{0.25cm}
+
+\section*{טבלת סימונים ומוסכמות}
+\vspace{0.02cm}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{} p{12.1cm} >{$}c<{$} @{}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרות} & \multicolumn{1}{c@{}}{\textbf{סימון}} \\
+\midrule
+יחידות טבעיות $\hbar = c = 1$, ארבע-מיקום $x^\mu = (t,\vec{x})$, ארבע-תנע $p^\mu = (p_0,\vec{p})$ ומטריקה $\eta_{\mu\nu} = \mathrm{diag}(1,-1,-1,-1)$. & x^\mu,\, p^\mu,\, \eta_{\mu\nu} \\
+אנרגיה על מעטפת המסה $E_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$ ווקטור יחידה בכיוון התנע $\hat{p} = \vec{p}/|\vec{p}|$ עם זוויות כדוריות $(\theta_{\vec{p}},\phi_{\vec{p}})$. & E_{\vec{p}},\, \hat{p} \\
+מטריצות פאולי $2\times 2$ במרחב הספין ($\sigma_j$) ובמרחב חלקיק/אנטי-חלקיק ($\tau_j$); מטריצת היחידה $\idop$ (בממד $2\times 2$ או $4\times 4$ לפי ההקשר). & \sigma_j,\, \tau_j,\, \idop \\
+מטריצות דיראק ההרמיטיות $4\times 4$ בהמילטוניאן $\hat{H}_D = \vec{\alpha}\cdot(-i\nabla) + m\beta$, המקיימות את אלגברת קליפורד. & \vec{\alpha},\, \beta \\
+ספינור דיראק בן ארבעה רכיבים $\psi(x) = (\psi_1,\psi_2,\psi_3,\psi_4)^T$ ופירוקו לשני דו-ספינורים $u, v$. & \psi(x),\, u,\, v \\
+ספינורים עצמיים אורתונורמליים של $\hat{H}_D(\vec{p})$ עם ערכים עצמיים $\pm E_{\vec{p}}$ ומקדמי הערבוב $c_\pm = \sqrt{1 \pm m/E_{\vec{p}}}$. & \chi_\pm(\vec{p}),\, \eta_\pm(\vec{p}),\, c_\pm \\
+מטריצות גאמה $\gamma^0 = \beta$, $\gamma^j = \beta\alpha^j$, המטריצה הכיראלית $\gamma^5 = i\gamma^0\gamma^1\gamma^2\gamma^3$ וסימון פיינמן $\fslash{a} = \gamma^\mu a_\mu$. & \gamma^\mu,\, \gamma^5,\, \fslash{\partial},\, \fslash{p} \\
+ספינור דיראק הצמוד $\bar{\psi} \equiv \psi^\dagger\gamma^0$ (ובדומה $\bar{\chi}_\alpha = \chi_\alpha^\dagger\gamma^0$, $\bar{\eta}_\alpha = \eta_\alpha^\dagger\gamma^0$). & \bar{\psi},\, \bar{\chi}_\alpha,\, \bar{\eta}_\alpha \\
+ארבע-זרם ההסתברות/מטען השמור של דיראק $j^\mu = \bar{\psi}\gamma^\mu\psi = (\psi^\dagger\psi,\, \psi^\dagger\vec{\alpha}\psi)$. & j^\mu \\
+הצגת טרנספורמציית לורנץ $\Lambda$ במרחב הספינורים: $\psi'(x') = S(\Lambda)\psi(x)$, המקיימת $S^{-1}\gamma^\mu S = \Lambda^\mu{}_\nu\gamma^\nu$. & \Lambda,\, S(\Lambda) \\
+בסיס $16$ מטריצות דיראק ההרמיטיות ($\Gamma_\ell^2 = \idop$, $\mathrm{Tr}\,\Gamma_\ell = 4\delta_{\ell 1}$) הפורשות את מרחב המטריצות $4\times 4$. & \Gamma_\ell\ (\ell=1,\dots,16) \\
+לגרנז'יאן דיראק $\mathcal{L} = \bar{\psi}(i\fslash{\partial}-m)\psi$, תנע קנוני צמוד $\pi = i\psi^\dagger$ וצפיפות המילטוניאן $\mathcal{H}$. & \mathcal{L},\, \pi,\, \mathcal{H} \\
+אופרטורי השמדה ויצירה פרמיוניים בענפי האנרגיה $\alpha = \pm$, ואופרטורי אנטי-חלקיקים (חורים) $\tilde{a}^\dagger_{\vec{p}} = a_{\vec{p}-}$, $\tilde{b}^\dagger_{\vec{p}} = b_{\vec{p}-}$. & a_{\vec{p}\alpha},\, b_{\vec{p}\alpha},\, \tilde{a}^\dagger_{\vec{p}} \\
+פונקציית הקורלציה הדו-נקודתית של קליין--גורדון $D(z) = \int\frac{d^3p}{(2\pi)^3}\frac{1}{2E_{\vec{p}}}e^{-ip\cdot z}$. & D(x-y) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+
+\section{מבעיית צפיפות ההסתברות בקליין--גורדון למשוואת דיראק}
+\label{sec:kg_to_dirac}
+
+\subsection[סקירת תורת קליין--גורדון ובעיית זרם נתר המרוכב]{סקירת תורת קליין--גורדון ובעיית זרם נתר המרוכב\timestamp{00:01:45}{105}}
+
+בהמשך לדיון בהרצאה הקודמת על שדות קלאסיים וקוונטיזציה של שדה קליין--גורדון, נזכיר את המבנה הפורמלי של שדה סקלרי ממשי ומרוכב ביחידות טבעיות ($\hbar = c = 1$). צפיפות הלגרנז'יאן של תורת קליין--גורדון המרוכבת היא:
+\begin{equation}
+  \mathcal{L}_{\mathrm{KG}} = \partial_\mu\varphi^*\,\partial^\mu\varphi - m^2|\varphi|^2\,,
+  \label{eq:kg_complex_lagrangian}
+\end{equation}
+כאשר עבור שדה ממשי נוסף פקטור $1/2$ לפני כל איבר כדי להימנע מספירה כפולה בגזירה. מהמילטוניאן של השדה הממשי $\mathcal{H} = \frac{1}{2}\bigl(\pi^2 + (\nabla\varphi)^2 + m^2\varphi^2\bigr)$ עם תנע קנוני צמוד $\pi = \dot{\varphi}$ ויחסי חילוף קנוניים בזמן שווה $[\varphi(\vec{x}), \pi(\vec{y})] = i\delta^{(3)}(\vec{x}-\vec{y})$, מפרקים את השדות לאופרטורי סולם המקיימים $[a_{\vec{p}}, a^\dagger_{\vec{q}}] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})$:
+\begin{align}
+  \varphi(\vec{x}) &= \int\frac{d^3p}{(2\pi)^3}\frac{1}{\sqrt{2\omega_{\vec{p}}}}\left(a_{\vec{p}} + a^\dagger_{-\vec{p}}\right)e^{i\vec{p}\cdot\vec{x}}\,, \nonumber\\
+  \pi(\vec{x}) &= -i\int\frac{d^3p}{(2\pi)^3}\sqrt{\frac{\omega_{\vec{p}}}{2}}\left(a_{\vec{p}} - a^\dagger_{-\vec{p}}\right)e^{i\vec{p}\cdot\vec{x}}\,,
+  \label{eq:kg_mode_exp}
+\end{align}
+עם יחס הנפיצה היחסותי $\omega_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}$. הצבת~\eqref{eq:kg_mode_exp} בהמילטוניאן מלכסנת אותו לצורה $H = \int\frac{d^3p}{(2\pi)^3}\,\omega_{\vec{p}}\,a^\dagger_{\vec{p}} a_{\vec{p}} + \mathrm{const}$, בעל מצב ואקום יציב המוגדר על ידי $a_{\vec{p}}|0\rangle = 0$ ופונקציית קורלציה סיבתית.
+
+נבחן כעת מחדש את \textbf{משפט נתר} עבור שדה קליין--גורדון המרוכב~\eqref{eq:kg_complex_lagrangian}. הלגרנז'יאן אינווריאנטי תחת טרנספורמציית כיול גלובלית $U(1)$:
+\begin{equation}
+  \varphi(x) \;\longrightarrow\; \varphi'(x) = e^{i\alpha}\varphi(x)\,, \qquad \varphi^*(x) \;\longrightarrow\; \varphi'^*(x) = e^{-i\alpha}\varphi^*(x)\,,
+  \label{eq:u1_phase}
+\end{equation}
+עבור פרמטר ממשי קבוע $\alpha$. מאחר ש-$\Delta\mathcal{L} = 0$, איבר השפה $J^\mu$ במשפט נתר מתאפס זהותית. סיכום התרומות של שני השדות הבלתי תלויים $\varphi$ ו-$\varphi^*$ (עם הווריאציות האינפיניטסימליות $\Delta\varphi = i\varphi$ ו-$\Delta\varphi^* = -i\varphi^*$) מניב את ארבע-הזרם השמור ($\partial_\mu j^\mu = 0$):
+\begin{equation}
+  j^\mu = \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi)}\Delta\varphi + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\varphi^*)}\Delta\varphi^* = i\left(\varphi^*\partial^\mu\varphi - \varphi\,\partial^\mu\varphi^*\right),
+  \label{eq:kg_noether_current}
+\end{equation}
+או בסימן הפוך (עד כדי מוסכמת כיוון הפאזה $\alpha \to -\alpha$): $j^\mu = i(\varphi\partial^\mu\varphi^* - \varphi^*\partial^\mu\varphi)$. משוואת הרציפות $\partial_\mu j^\mu = \partial_t j^0 + \nabla\cdot\vec{j} = 0$ מזהה את הרכיב הזמני $j^0$ כצפיפות הגודל השמור ואת $\vec{j}$ כצפיפות הזרם שלו.
+
+ואולם, קיימת בעיה פיזיקלית עמוקה בניסיון לפרש את~\eqref{eq:kg_noether_current} כ\textbf{זרם הסתברות} חד-חלקיקי: הצפיפות הזמנית היא
+\begin{equation}
+  j^0 = i\left(\varphi\dot{\varphi}^* - \varphi^*\dot{\varphi}\right) = 2\,\mathrm{Im}\!\left(\varphi^*\dot{\varphi}\right),
+  \label{eq:kg_charge_density}
+\end{equation}
+ומכיוון ש-$\varphi$ ו-$\dot{\varphi}$ ניתנים לבחירה בלתי תלויה כתנאי התחלה של משוואה דיפרנציאלית מסדר שני בזמן, הגודל $j^0$ \textbf{אינו חיובי מוגדר} ועלול לקבל גם ערכים שליליים. משמעות הדבר היא ש-$j^0$ אינו יכול לייצג צפיפות הסתברות; בתורת שדות קוונטית הוא מייצג את \textbf{צפיפות המטען החשמלי (או מספר החלקיקים נטו)} --- ההפרש בין מספר החלקיקים למספר האנטי-חלקיקים, העשוי בהחלט להיות שלילי.
+
+\subsection[פתרון בעיית הצפיפות בלגרנז'יאן מסדר ראשון והאתגר ההיסטורי]{פתרון בעיית הצפיפות בלגרנז'יאן מסדר ראשון והאתגר ההיסטורי\timestamp{00:12:00}{720}}
+
+מדוע הופיעה הבעיה ב-$j^0$? מקורה הוא בכך שצפיפות הלגרנז'יאן של קליין--גורדון ריבועית בנגזרת הזמנית ($\dot{\varphi}^*\dot{\varphi}$), כלומר משוואת התנועה היא משוואת גלים מסדר שני בזמן. לאחר אינטגרציה בחלקים, הלגרנז'יאן~\eqref{eq:kg_complex_lagrangian} שקול (עד כדי איבר שפה) ל-$\mathcal{L}_{\mathrm{KG}} \simeq -\varphi^*(\partial_t^2 - \nabla^2 + m^2)\varphi$, כך שגזירה לפי $\varphi^*$ מניבה מיד את משוואת קליין--גורדון $(\partial_t^2 - \nabla^2 + m^2)\varphi = 0$.
+
+לעומת זאת, בלגרנז'יאן שהוא \textbf{ליניארי בנגזרת הזמנית} (סדר ראשון בזמן), מהצורה
+\begin{equation}
+  \mathcal{L}[\psi^*, \psi] = i\psi^*\partial_t\psi - \mathcal{H}[\psi^*, \psi]\,,
+  \label{eq:first_order_lagrangian}
+\end{equation}
+מתקבלת משוואת תנועה דמוית משוואת שרדינגר. בפרט, כאשר מנסחים בהמשך הקורס את ההמילטוניאן המלוכסן של קליין--גורדון $H = \sum_{\vec{p}}\omega_{\vec{p}}\,a^\dagger_{\vec{p}} a_{\vec{p}}$ במונחי אינטגרל מסלול במצבים קוהרנטיים (שבהם $a_{\vec{p}}, a^*_{\vec{p}}$ הופכים לשדות מרוכבים), מתקבל לגרנז'יאן מסדר ראשון מהצורה $\mathcal{L} = \sum_{\vec{p}}\bigl(i a^*_{\vec{p}}\dot{a}_{\vec{p}} - \omega_{\vec{p}} a^*_{\vec{p}} a_{\vec{p}}\bigr)$. הפעלת משפט נתר תחת טרנספורמציית פאזה $a_{\vec{p}} \to e^{i\alpha}a_{\vec{p}}$ (כלומר $\Delta a_{\vec{p}} = i a_{\vec{p}}$) על~\eqref{eq:first_order_lagrangian} נותנת (עד כדי סימן מוסכמתי):
+\begin{equation}
+  j^0 = -\frac{\partial\mathcal{L}}{\partial\dot{\psi}}\Delta\psi = -(i\psi^*)(i\psi) = \psi^*\psi = |\psi|^2 \ge 0\,,
+  \label{eq:positive_density}
+\end{equation}
+וכן עבור צפיפות זרם המרחב $j^k = -\frac{\partial\mathcal{L}}{\partial(\partial_k\psi)}\Delta\psi - \frac{\partial\mathcal{L}}{\partial(\partial_k\psi^*)}\Delta\psi^*$. מכאן שבמסגרת תורת שדות קוונטית, שימור ההסתברות אינו קשור לזרם נתר של השדה היסודי $\varphi$, אלא ל\textbf{אופרטור מספר החלקיקים} $\hat{N} = \sum_{\vec{p}} a^\dagger_{\vec{p}} a_{\vec{p}}$, שצפיפותו חיובית מוגדרת.
+
+עם זאת, בשנת $1928$, כשפול דיראק ניגש לבעיה, פורמליזם הקוונטיזציה השנייה ותורת השדות הקוונטית טרם היו מבוססים. דיראק שאף לבנות \textbf{מכניקת קוונטים יחסותית} בעלת משוואת התפתחות מסדר ראשון בזמן --- בדומה למשוואת שרדינגר $i\partial_t\psi = -\frac{\nabla^2}{2m}\psi$ (אשר יחד עם צמודה $-i\partial_t\psi^* = -\frac{\nabla^2}{2m}\psi^*$ מבטיחה צפיפות הסתברות חיובית $|\psi|^2$) --- אך מקיימת את יחס הנפיצה היחסותי $E = \sqrt{\vec{p}^2 + m^2}$.
+
+ניסיון נאיבי להחליף את ההמילטוניאן הלא יחסותי בשורש של אופרטור התנע מוביל למשוואה:
+\begin{equation}
+  i\partial_t\psi = \sqrt{-\nabla^2 + m^2}\,\psi\,.
+  \label{eq:naive_sqrt_eq}
+\end{equation}
+אולם גישה זו סובלת משלושה כשלים חמורים:
+\begin{enumerate}
+  \item \textbf{אי-מקומיות:} פיתוח טיילור של השורש סביב $m$ מניב נגזרות מרחביות מכל הסדרים ($\nabla^2, \nabla^4, \nabla^6, \dots$), ולכן האופרטור אינו מקומי במרחב.
+  \item \textbf{אסימטריה בין זמן למרחב ואי-קוואריאנטיות לורנץ גלויה:} המשוואה מסדר ראשון בזמן אך מכילה סדרים אינסופיים במרחב, מה שמקשה מאוד על הבטחת אינווריאנטיות לורנץ.
+  \item \textbf{קושי בניסוח תורת שדות:} לא ברור כיצד לגזור משוואה זו מצפיפות לגרנז'יאן מקומית ולבנות עבורה תורת שדות אינטראקטיבית.
+\end{enumerate}
+
+\subsection[הרעיון של דיראק ואלגברת קליפורד]{הרעיון של דיראק ואלגברת קליפורד\timestamp{00:22:15}{1335}}
+
+הפריצה הגאונית של דיראק הייתה לחפש "הוצאת שורש" אלגברית, \textbf{ליניארית ומקומית}, של האופרטור $-\nabla^2 + m^2$. לשם כך הוא הציע המילטוניאן ליניארי הן בתנע $\hat{\vec{p}} = -i\nabla$ והן במסה $m$, עם מקדמים בלתי ידועים $\vec{\alpha} = (\alpha_x, \alpha_y, \alpha_z)$ ו-$\beta$:
+\begin{equation}
+  i\frac{\partial\psi}{\partial t} = \hat{H}_D\psi = \bigl[\vec{\alpha}\cdot(-i\nabla) + \beta m\bigr]\psi\,.
+  \label{eq:dirac_hamiltonian_eq}
+\end{equation}
+כדי שכל פתרון של~\eqref{eq:dirac_hamiltonian_eq} יקיים את יחס הנפיצה היחסותי (כלומר את משוואת קליין--גורדון), דורשים שהפעלה כפולה של האופרטור $\hat{H}_D$ תניב בדיוק את $-\nabla^2 + m^2$:
+\begin{equation}
+  -\frac{\partial^2\psi}{\partial t^2} = \hat{H}_D^2\psi = \bigl[\vec{\alpha}\cdot(-i\nabla) + \beta m\bigr]^2\psi \;\stackrel{!}{=}\; \left(-\nabla^2 + m^2\right)\psi\,.
+  \label{eq:dirac_square_demand}
+\end{equation}
+נפתח במפורש את הריבוע באגף שמאל, \textbf{מבלי להניח שהמקדמים $\alpha_j$ ו-$\beta$ חלופיים זה עם זה}:
+\begin{align}
+  \bigl[\vec{\alpha}\cdot(-i\nabla) + \beta m\bigr]^2
+  &= -\alpha_x^2\partial_x^2 - \alpha_y^2\partial_y^2 - \alpha_z^2\partial_z^2 + \beta^2 m^2 \nonumber\\
+  &\quad - (\alpha_x\alpha_y + \alpha_y\alpha_x)\partial_x\partial_y
+         - (\alpha_x\alpha_z + \alpha_z\alpha_x)\partial_x\partial_z
+         - (\alpha_y\alpha_z + \alpha_z\alpha_y)\partial_y\partial_z \nonumber\\
+  &\quad - i m(\alpha_x\beta + \beta\alpha_x)\partial_x
+         - i m(\alpha_y\beta + \beta\alpha_y)\partial_y
+         - i m(\alpha_z\beta + \beta\alpha_z)\partial_z\,.
+  \label{eq:dirac_square_expanded}
+\end{align}
+השוואת המקדמים של כל נגזרת ב-\eqref{eq:dirac_square_expanded} לאופרטור $-\partial_x^2 - \partial_y^2 - \partial_z^2 + m^2$ מובילה לתנאים האלגבריים ההכרחיים והמספיקים:
+
+\begin{defbox}{אלגברת קליפורד של משוואת דיראק}
+כדי שמשוואת דיראק $i\partial_t\psi = \bigl[\vec{\alpha}\cdot(-i\nabla) + \beta m\bigr]\psi$ תיתן בהפעלה כפולה את משוואת קליין--גורדון, על ארבעת האובייקטים $(\alpha_x, \alpha_y, \alpha_z, \beta)$ לקיים את \textbf{אלגברת קליפורד} (\textenglish{Clifford algebra}):
+\begin{equation}
+  \{\alpha_i, \alpha_j\} = 2\delta_{ij}\,\idop\,, \qquad \{\alpha_j, \beta\} = 0\,, \qquad \beta^2 = \idop\,,
+  \label{eq:clifford_alpha_beta}
+\end{equation}
+כאשר $\{A, B\} \equiv AB + BA$ הוא האנטי-קומוטטור. בנוסף, דרישת ההרמיטיות של ההמילטוניאן $\hat{H}_D^\dagger = \hat{H}_D$ (הכרחית להתפתחות אוניטרית ולשימור הסתברות) מחייבת כי $\alpha_j^\dagger = \alpha_j$ ו-$\beta^\dagger = \beta$.
+\end{defbox}
+
+מאלגברה~\eqref{eq:clifford_alpha_beta} עולה מיידית כי $\alpha_j$ ו-$\beta$ \textbf{אינם יכולים להיות מספרים רגילים} (\textenglish{c-numbers}), שכן מספרים שאינם אפס לעולם אינם אנטי-חלופיים זה עם זה. עצמים אנטי-חלופיים ניתנים למימוש באמצעות מטריצות (וגם באמצעות משתני גרסמן במבנים אלגבריים אחרים, כפי שיופיע בהמשך הקורס באינטגרלי מסלול פרמיוניים).
+
+\subsection[הצגה מטריציונית מינימלית ב-3+1 ממדים]{הצגה מטריציונית מינימלית ($4\times 4$) ב-$3+1$ ממדים\timestamp{00:30:15}{1815}}
+
+אם מייצגים את ארבעת האובייקטים $\alpha_x, \alpha_y, \alpha_z, \beta$ כמטריצות הרמיטיות $N\times N$, מהו הממד המינימלי $N$ האפשרי בשלושה ממדי מרחב? שלוש מטריצות פאולי $(\sigma_x, \sigma_y, \sigma_z)$ מקיימות אומנם $\{\sigma_i, \sigma_j\} = 2\delta_{ij}\idop_2$, אך אין מטריצת $2\times 2$ רביעית בלתי תלויה האנטי-חלופית עם שלושתן (שכן מטריצות פאולי יחד עם $\idop_2$ פורשות את כל מרחב המטריצות $2\times 2$). הממד המינימלי האפשרי ב-$3+1$ ממדים הוא לפיכך \textbf{$4\times 4$}.
+
+\begin{aibox}{השלמה: הוכחה קצרה מדוע הממד המינימלי הוא $N = 4$}
+ראשית, נבדוק את העקבה של כל אחת מהמטריצות. מתוך $\alpha_j\beta = -\beta\alpha_j$ ו-$\beta^2 = \idop$ מתקיים $\alpha_j = -\beta\alpha_j\beta$, ולכן מתכונת הציקליות של העקבה:
+\[
+  \mathrm{Tr}(\alpha_j) = -\mathrm{Tr}(\beta\alpha_j\beta) = -\mathrm{Tr}(\beta^2\alpha_j) = -\mathrm{Tr}(\alpha_j) \implies \mathrm{Tr}(\alpha_j) = 0\,,
+\]
+ובאופן זהה $\mathrm{Tr}(\beta) = 0$. מאחר ש-$\alpha_j^2 = \beta^2 = \idop$, כל הערכים העצמיים של המטריצות הם $+1$ או $-1$. כדי שסכומם (העקבה) יהיה אפס, מספר הערכים העצמיים $+1$ חייב להשתוות למספר הערכים העצמיים $-1$, ולכן \textbf{הממד $N$ חייב להיות זוגי} (מה שפוסל מיד גם ממד $3\times 3$). עבור $N=2$ קיימות לכל היותר שלוש מטריצות אנטי-חלופיות ($\sigma_x, \sigma_y, \sigma_z$), ולכן $N = 4$ הוא הממד הזוגי המינימלי המכיל ארבע מטריצות כאלה.
+\end{aibox}
+
+אחת ההצגות הסטנדרטיות והשימושיות ביותר לאלגברת קליפורד~\eqref{eq:clifford_alpha_beta} --- המכונה \textbf{הצגת דיראק} --- נבנית כמכפלה טנזורית של שני עותקים של אלגברת פאולי: $\tau_i$ (הפועלות במרחב הבלוקים $2\times 2$) ו-$\sigma_j$ (הפועלות בתוך כל בלוק $2\times 2$, במרחב הספין):
+\begin{equation}
+  \beta = \begin{pmatrix} \idop_2 & 0 \\ 0 & -\idop_2 \end{pmatrix} = \tau_z \otimes \idop_2\,,
+  \qquad
+  \alpha_j = \begin{pmatrix} 0 & \sigma_j \\ \sigma_j & 0 \end{pmatrix} = \tau_x \otimes \sigma_j\,, \quad j \in \{x,y,z\}\,.
+  \label{eq:dirac_rep_alpha_beta}
+\end{equation}
+קל לוודא ישירות מהמכפלה הטנזורית כי $\{\alpha_i, \alpha_j\} = \tau_x^2 \otimes \{\sigma_i, \sigma_j\} = 2\delta_{ij}\idop_4$, $\{\alpha_j, \beta\} = \{\tau_x, \tau_z\} \otimes \sigma_j = 0$ ו-$\beta^2 = \tau_z^2 \otimes \idop_2 = \idop_4$.
+מבנה מכפלה טנזורית דומה מופיע גם בפיזיקה של חומר מעובה, למשל בגרפן, שם פונקציית הגל ארבע-רכיבית משלבת דרגת חופש של תת-סריג ($\sigma$) ודרגת חופש של עמק ($\tau$). במשוואת דיראק היחסותית, כפי שנראה בפרק~\ref{sec:wave_solutions}, שתי דרגות החופש מתפרשות כ\textbf{ספין $1/2$} וכ\textbf{חלקיק מול אנטי-חלקיק}. טבלה~\ref{tab:wave_eq_compare} מסכמת את ההשוואה בין שלוש המשוואות היחסותיות שנדונו עד כה.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\raggedleft\arraybackslash}p{3.6cm} >{\raggedleft\arraybackslash}p{3.6cm} >{\raggedleft\arraybackslash}p{3.8cm} >{\raggedleft\arraybackslash}p{3.0cm} @{}}
+\toprule
+\textbf{משוואת דיראק} & \textbf{משוואת השורש הנאיבית} & \textbf{קליין--גורדון (מרוכב)} & \textbf{מאפיין} \\
+\midrule
+ראשון ($i\partial_t\psi$) & ראשון ($i\partial_t\psi$) & שני ($\partial_t^2\varphi$) & סדר נגזרת בזמן \\
+מקומית וליניארית & אי-מקומית (כל הסדרים) & מקומית & מקומיות במרחב \\
+גלויה (קוואריאנטית) & לא גלויה & גלויה (סקלרית) & אינווריאנטיות לורנץ \\
+$\psi^\dagger\psi \ge 0$ (הסתברות) & $|\psi|^2 \ge 0$ & $i(\varphi\dot{\varphi}^* - \varphi^*\dot{\varphi})$ (סימן משתנה) & צפיפות $j^0$ \\
+$4$ רכיבים (ספין $1/2$) & רכיב $1$ (סקלרי) & רכיב $1$ (סקלרי) & מבנה השדה \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין ניסיונות הבנייה של משוואת גלים קוונטית יחסותית: משוואת קליין--גורדון, משוואת השורש הנאיבית~\eqref{eq:naive_sqrt_eq} ומשוואת דיראק~\eqref{eq:dirac_hamiltonian_eq}.}
+\label{tab:wave_eq_compare}
+\end{table}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+
+\section{פתרונות גלים מישוריים: פרמיוני וייל, מקרה מסיבי ותכונות הספינורים}
+\label{sec:wave_solutions}
+
+\subsection[אנסץ גל מישורי ופתרונות במנוחה]{אנסץ גל מישורי ופתרונות במנוחה ($\vec{p} = 0$)\timestamp{00:36:35}{2195}}
+
+מאחר שהאופרטורים $\vec{\alpha}$ ו-$\beta$ הם מטריצות $4\times 4$, פונקציית הגל $\psi(x)$ היא וקטור עמודה בעל ארבעה רכיבים המכונה \textbf{ספינור דיראק} (\textenglish{Dirac spinor}), שניתן לכתוב כזוג של דו-ספינורים $u$ ו-$v$:
+\begin{equation}
+  \psi(x) = \begin{pmatrix} \psi_1(x) \\ \psi_2(x) \\ \psi_3(x) \\ \psi_4(x) \end{pmatrix} = \begin{pmatrix} u \\ v \end{pmatrix} e^{-i p_\mu x^\mu} = U(\vec{p})\,e^{-i(p_0 t - \vec{p}\cdot\vec{x})}\,,
+  \label{eq:plane_wave_ansatz}
+\end{equation}
+כאשר $p^\mu = (p_0, \vec{p}) = (E, \vec{p})$ ו-$p_\mu = \eta_{\mu\nu}p^\nu = (E, -\vec{p})$. בהצבת האנסץ~\eqref{eq:plane_wave_ansatz} למשוואת דיראק~\eqref{eq:dirac_hamiltonian_eq}, הנגזרות מתחלפות ב-$i\partial_t \to p_0$ וב-$-i\nabla \to \vec{p}$, ומקבלים את בעיית הערכים העצמיים במרחב התנע:
+\begin{equation}
+  \hat{H}_D(\vec{p})\,U(\vec{p}) \equiv \bigl(\vec{\alpha}\cdot\vec{p} + m\beta\bigr)U(\vec{p}) = p_0\,U(\vec{p})
+  \;\Longleftrightarrow\;
+  \begin{pmatrix} (p_0 - m)\idop_2 & -\vec{\sigma}\cdot\vec{p} \\ -\vec{\sigma}\cdot\vec{p} & (p_0 + m)\idop_2 \end{pmatrix}
+  \begin{pmatrix} u \\ v \end{pmatrix} = 0\,.
+  \label{eq:momentum_dirac_eq}
+\end{equation}
+
+נפתח במקרה הפשוט ביותר --- \textbf{חלקיק במנוחה} ($\vec{p} = 0$). הבלוקים שמחוץ לאלכסון מתאפסים, והמשוואה מתפרקת למשוואה אלכסונית:
+\begin{equation}
+  \begin{pmatrix} (p_0 - m)\idop_2 & 0 \\ 0 & (p_0 + m)\idop_2 \end{pmatrix}
+  \begin{pmatrix} u \\ v \end{pmatrix} = 0\,.
+  \label{eq:rest_frame_eq}
+\end{equation}
+מכאן מתקבלים שני ענפי אנרגיה מנוונים פי שניים כל אחד:
+\begin{itemize}
+  \item \textbf{ענף האנרגיה החיובית ($p_0 = +m$):} שני פתרונות בסיס אורתונורמליים בחלק העליון $u$, $U_1(0) = (1,0,0,0)^T$ ו-$U_2(0) = (0,1,0,0)^T$, המתאימים לשני מצבי הספין ($\uparrow, \downarrow$) של \textbf{חלקיק} במנוחה.
+  \item \textbf{ענף האנרגיה השלילית ($p_0 = -m$):} שני פתרונות בסיס בחלק התחתון $v$, $U_3(0) = (0,0,1,0)^T$ ו-$U_4(0) = (0,0,0,1)^T$, המובילים לאחר קוונטיזציה שנייה לתיאור שני מצבי הספין של \textbf{אנטי-חלקיק}.
+\end{itemize}
+מכאן שלחלקיק במנוחה קיים \textbf{פער אנרגיה} (\textenglish{mass gap}) בגודל $2m$ בין ענף החלקיקים לענף האנרגיות השליליות.
+
+\subsection[הגבול חסר המסה: פרמיוני וייל ונעילת ספין--תנע]{הגבול חסר המסה ($m = 0$): פרמיוני וייל ונעילת ספין--תנע\timestamp{00:41:15}{2475}}
+
+נבחן כעת את הגבול ההפוך --- \textbf{חלקיק חסר מסה} ($m = 0$, $\vec{p} \neq 0$), המתאר גם את הגבול האולטרה-יחסותי $|\vec{p}| \gg m$. משוואה~\eqref{eq:momentum_dirac_eq} מצטמצמת למערכת המצומדת:
+\begin{equation}
+  \begin{pmatrix} p_0\idop_2 & -\vec{\sigma}\cdot\vec{p} \\ -\vec{\sigma}\cdot\vec{p} & p_0\idop_2 \end{pmatrix}
+  \begin{pmatrix} u \\ v \end{pmatrix} = 0
+  \;\Longrightarrow\;
+  \begin{cases}
+    p_0 u - (\vec{\sigma}\cdot\vec{p})\,v = 0\,, \\
+    p_0 v - (\vec{\sigma}\cdot\vec{p})\,u = 0\,.
+  \end{cases}
+  \label{eq:weyl_coupled}
+\end{equation}
+כדי ללכסן את המבנה הבלוקי, מפעילים את הטרנספורמציה האוניטרית ($4\times 4$ \textbf{שער הדמרד}) המגדירה את בסיס \textbf{וייל (הבסיס הכיראלי)}:
+\begin{equation}
+  U_H = \frac{1}{\sqrt{2}}\begin{pmatrix} \idop_2 & \idop_2 \\ \idop_2 & -\idop_2 \end{pmatrix},
+  \qquad
+  \chi \equiv \frac{1}{\sqrt{2}}(u + v)\,,
+  \qquad
+  \eta \equiv \frac{1}{\sqrt{2}}(u - v)\,.
+  \label{eq:weyl_hadamard}
+\end{equation}
+חיבור וחיסור של שתי המשוואות ב-\eqref{eq:weyl_coupled} מפריד את המערכת לשתי \textbf{משוואות וייל} (\textenglish{Weyl equations}) בלתי תלויות עבור דו-ספינורים חסרי מסה:
+\begin{equation}
+  \bigl(p_0 - \vec{\sigma}\cdot\vec{p}\bigr)\chi = 0\,, \qquad \bigl(p_0 + \vec{\sigma}\cdot\vec{p}\bigr)\eta = 0\,.
+  \label{eq:weyl_decoupled}
+\end{equation}
+פתרונות המשוואות~\eqref{eq:weyl_decoupled} מכונים \textbf{פרמיוני וייל} (\textenglish{Weyl fermions}): ימני ($\chi$) ושמאלי ($\eta$).
+
+כדי למצוא את הערכים והווקטורים העצמיים, נכתוב את אופרטור ההליסיטי (הטל הספין על כיוון התנע, עד כדי פקטור $1/2$ שמקורו ב-$\vec{S} = \frac{1}{2}\vec{\sigma}$) בקואורדינטות כדוריות $\hat{p} = (\sin\theta_{\vec{p}}\cos\phi_{\vec{p}},\; \sin\theta_{\vec{p}}\sin\phi_{\vec{p}},\; \cos\theta_{\vec{p}})$:
+\begin{equation}
+  \vec{\sigma}\cdot\hat{p} = \begin{pmatrix} \cos\theta_{\vec{p}} & e^{-i\phi_{\vec{p}}}\sin\theta_{\vec{p}} \\ e^{i\phi_{\vec{p}}}\sin\theta_{\vec{p}} & -\cos\theta_{\vec{p}} \end{pmatrix}.
+  \label{eq:sigma_dot_phat}
+\end{equation}
+מאחר ש-$(\vec{\sigma}\cdot\hat{p})^2 = \idop_2$ ועקבתו אפס, ערכיו העצמיים הם $\pm 1$, ולכן האנרגיות העצמיות של $\vec{\sigma}\cdot\vec{p} = |\vec{p}|\,(\vec{\sigma}\cdot\hat{p})$ הן
+\begin{equation}
+  p_0 = \pm |\vec{p}|\,,
+  \label{eq:weyl_dispersion}
+\end{equation}
+המגדירות שני \textbf{חרוטי דיראק} (\textenglish{Dirac cones}) ששיפועם הוא מהירות האור ($c=1$). המטריצה האוניטרית המלכסנת את~\eqref{eq:sigma_dot_phat} (המממשת את ההעתקה בין סיבובי מרחב ב-$\mathrm{SO}(3)$ לבין ספינורים ב-$\mathrm{SU}(2)$) היא:
+\begin{equation}
+  \mathcal{U}(\hat{p}) = \begin{pmatrix} \cos\frac{\theta_{\vec{p}}}{2} & -e^{-i\phi_{\vec{p}}}\sin\frac{\theta_{\vec{p}}}{2} \\[4pt] e^{i\phi_{\vec{p}}}\sin\frac{\theta_{\vec{p}}}{2} & \cos\frac{\theta_{\vec{p}}}{2} \end{pmatrix},
+  \label{eq:su2_diag_matrix}
+\end{equation}
+שעמודותיה הן הדו-ספינורים המנורמלים $|+\hat{p}\rangle$ (ספין מקביל לכיוון $\vec{p}$, ערך עצמי $+1$) ו-$|-\hat{p}\rangle$ (ספין אנטי-מקביל ל-$\vec{p}$, ערך עצמי $-1$). מתוך~\eqref{eq:weyl_decoupled} נובעת \textbf{נעילת ספין--תנע} (\textenglish{spin--momentum locking}) מוחלטת, המומחשת באיור~\ref{fig:weyl_helicity}:
+\begin{itemize}
+  \item ב\textbf{פרמיון וייל הימני ($\chi$):} בענף האנרגיה החיובית $p_0 = +|\vec{p}|$ הספין מכוון לאורך $\vec{p}$ ($\vec{\sigma}\cdot\hat{p} = +1$, הליסיטי חיובית), ובענף השלילי $p_0 = -|\vec{p}|$ הספין מכוון נגד $\vec{p}$ ($\vec{\sigma}\cdot\hat{p} = -1$).
+  \item ב\textbf{פרמיון וייל השמאלי ($\eta$):} הכיראליות הפוכה --- בענף $p_0 = +|\vec{p}|$ הספין מכוון נגד $\vec{p}$ ($\vec{\sigma}\cdot\hat{p} = -1$, הליסיטי שלילית), ובענף $p_0 = -|\vec{p}|$ הספין מכוון לאורך $\vec{p}$ ($\vec{\sigma}\cdot\hat{p} = +1$).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.88\textwidth]{figures/fig_weyl_helicity.pdf}
+  \end{english}
+  \caption{חרוטי דיראק ($p_0 = \pm|\vec{p}|$) ומבנה הספין ההליקלי במישור $p_z = 0$ עבור פרמיוני וייל חסרי מסה. משמאל: פרמיון ימני $\chi$ שבו הספין מופנה החוצה (בכיוון $\vec{p}$) בענף החיובי ופנימה בענף השלילי. מימין: פרמיון שמאלי $\eta$ בעל מבנה הליקלי הפוך.}
+  \label{fig:weyl_helicity}
+\end{figure}
+
+ראוי לשים לב לנקודה מושגית מרכזית: בעוד שבמנוחה ($\vec{p}=0$) הפתרונות העצמיים שוכנים בבלוק העליון $u$ (חלקיק) או בתחתון $v$ (אנטי-חלקיק), הרי שבבסיס וייל ($m=0$) כל מצב עצמי $\chi, \eta$ הוא \textbf{סופרפוזיציה שוות-משקל} של $u$ ו-$v$.
+
+\subsection[המקרה המסיבי הכללי ומבנה הפער]{המקרה המסיבי הכללי ($\vec{p} \neq 0,\; m \neq 0$) ומבנה הפער\timestamp{00:55:50}{3350}}
+
+כאשר גם המסה וגם התנע שונים מאפס, שני הבלוקים במשוואה~\eqref{eq:momentum_dirac_eq} מצומדים זה לזה:
+\begin{equation}
+  (p_0 - m)u = (\vec{\sigma}\cdot\vec{p})\,v\,, \qquad (p_0 + m)v = (\vec{\sigma}\cdot\vec{p})\,u
+  \;\Longrightarrow\;
+  u = \frac{\vec{\sigma}\cdot\vec{p}}{p_0 - m}\,v\,, \quad v = \frac{\vec{\sigma}\cdot\vec{p}}{p_0 + m}\,u\,.
+  \label{eq:massive_uv_relations}
+\end{equation}
+הצבת המשוואה השנייה בראשונה ושימוש בזהות $(\vec{\sigma}\cdot\vec{p})^2 = \vec{p}^2\idop_2$ מניבים את יחס הנפיצה ההיפרבולואידי:
+\begin{equation}
+  (p_0^2 - m^2)u = \vec{p}^2 u \;\Longrightarrow\; p_0 = \pm E_{\vec{p}}\,, \qquad E_{\vec{p}} \equiv \sqrt{\vec{p}^2 + m^2}\,.
+  \label{eq:massive_dispersion}
+\end{equation}
+נמצא במפורש ארבעה ספינורים עצמיים אורתונורמליים של $\hat{H}_D(\vec{p}) = \vec{\alpha}\cdot\vec{p} + m\beta$, אותם נסמן ב-$\chi_\pm(\vec{p})$ וב-$\eta_\pm(\vec{p})$ (לפי ענף האנרגיה $\pm E_{\vec{p}}$):
+\begin{equation}
+  \bigl(\vec{\alpha}\cdot\vec{p} + m\beta\bigr)\chi_\pm(\vec{p}) = \pm E_{\vec{p}}\,\chi_\pm(\vec{p})\,,
+  \qquad
+  \bigl(\vec{\alpha}\cdot\vec{p} + m\beta\bigr)\eta_\pm(\vec{p}) = \pm E_{\vec{p}}\,\eta_\pm(\vec{p})\,.
+  \label{eq:massive_eigen_eq}
+\end{equation}
+נגדיר את מקדמי הערבוב המנורמלים ורכיבי וקטור היחידה $\hat{p} = \vec{p}/|\vec{p}|$:
+\begin{equation}
+  c_\pm \equiv \sqrt{1 \pm \frac{m}{E_{\vec{p}}}}\,, \qquad \hat{p}_z \equiv \frac{p_z}{|\vec{p}|}\,, \qquad \hat{p}_\pm \equiv \frac{p_x \pm i p_y}{|\vec{p}|}\,,
+  \label{eq:c_pm_defs}
+\end{equation}
+המקיימים את הזהויות השימושיות $c_+^2 + c_-^2 = 2$, $c_+^2 - c_-^2 = 2m/E_{\vec{p}}$ ו-$c_+ c_- = |\vec{p}|/E_{\vec{p}}$. באמצעותם נרשמים ארבעת הפתרונות העצמיים המנורמלים במפורש:
+\begin{align}
+  \chi_+(\vec{p}) &= \frac{1}{\sqrt{2}}\begin{pmatrix} c_+\hat{p}_- \\ -c_+\hat{p}_z \\ 0 \\ c_- \end{pmatrix}, &
+  \chi_-(\vec{p}) &= \frac{1}{\sqrt{2}}\begin{pmatrix} -c_-\hat{p}_- \\ c_-\hat{p}_z \\ 0 \\ c_+ \end{pmatrix}, \nonumber\\
+  \eta_+(\vec{p}) &= \frac{1}{\sqrt{2}}\begin{pmatrix} c_+\hat{p}_z \\ c_+\hat{p}_+ \\ c_- \\ 0 \end{pmatrix}, &
+  \eta_-(\vec{p}) &= \frac{1}{\sqrt{2}}\begin{pmatrix} -c_-\hat{p}_z \\ -c_-\hat{p}_+ \\ c_+ \\ 0 \end{pmatrix}.
+  \label{eq:massive_spinors_explicit}
+\end{align}
+
+\begin{aibox}{בדיקת ישירה של משוואת הערכים העצמיים ושני גבולות הקצה}
+נוודא עבור $\chi_+(\vec{p})$ כי מתקיים $(\vec{\sigma}\cdot\vec{p})v = (E_{\vec{p}} - m)u$: עבור $v = \frac{c_-}{\sqrt{2}}\binom{0}{1}$, כפל ב-$\vec{\sigma}\cdot\vec{p} = \begin{pmatrix} p_z & p_x - ip_y \\ p_x + ip_y & -p_z \end{pmatrix}$ נותן $\frac{c_- |\vec{p}|}{\sqrt{2}}\binom{\hat{p}_-}{-\hat{p}_z}$. מאחר ש-$\frac{|\vec{p}|}{E_{\vec{p}}-m}\,c_- = \sqrt{\frac{E_{\vec{p}}^2-m^2}{(E_{\vec{p}}-m)^2}\cdot\frac{E_{\vec{p}}-m}{E_{\vec{p}}}} = \sqrt{\frac{E_{\vec{p}}+m}{E_{\vec{p}}}} = c_+$, מתקבל בדיוק $u = \frac{c_+}{\sqrt{2}}\binom{\hat{p}_-}{-\hat{p}_z}$.
+\begin{itemize}
+  \item \textbf{גבול המנוחה ($|\vec{p}| \ll m$):} כאן $E_{\vec{p}} \approx m + \frac{\vec{p}^2}{2m}$, ולכן $c_+ \to \sqrt{2}$ ו-$c_- \to 0$. הרכיב התחתון של $\chi_+, \eta_+$ מתאפס והם מתלכדים עם מרחב החלקיקים $u$, ואילו $\chi_-, \eta_-$ שוכנים כולם במרחב $v$.
+  \item \textbf{הגבול האולטרה-יחסותי ($|\vec{p}| \gg m$):} כאן $c_+ \approx c_- \to 1$, והחלקים העליון והתחתון נכנסים במשקל שווה $1/2$ --- בדיוק כמו פרמיוני וייל!
+\end{itemize}
+\end{aibox}
+
+איור~\ref{fig:massive_dispersion} ממחיש הן את פתיחת הפער $2m$ והמעבר מהקירוב הפרבולי הניוטוני לחרוט וייל הליניארי, והן את האינטרפולציה הרציפה של משקלי הרכיבים $c_\pm^2/2$ ושל הצפיפות הסקלרית $\bar{\chi}_+\chi_+ = m/E_{\vec{p}}$ כפונקציה של $|\vec{p}|/m$.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.90\textwidth]{figures/fig_massive_dispersion.pdf}
+  \end{english}
+  \caption{משמאל: יחס הנפיצה של משוואת דיראק המסיבית $E/m = \pm\sqrt{(p/m)^2 + 1}$ עם פער האנרגיה $2m$, בהשוואה לאסימפטוטות וייל חסרות המסה ($\pm|p|/m$) ולקירוב הלא יחסותי הפרבולי $\pm(1 + p^2/(2m^2))$. מימין: משקלי החלק העליון ($c_+^2/2$) והתחתון ($c_-^2/2$) של מצב בעל אנרגיה חיובית והסקלר $\bar{\chi}_+\chi_+ = m/E_{\vec{p}}$ כפונקציה של $|\vec{p}|/m$.}
+  \label{fig:massive_dispersion}
+\end{figure}
+
+\subsection[אורתוגונליות, זהויות מכפלה חיצונית ומקור הצימוד ספין--מסילה]{אורתוגונליות, זהויות מכפלה חיצונית ומקור הצימוד ספין--מסילה\timestamp{01:03:00}{3780}}
+
+הספינורים המפורשים~\eqref{eq:massive_spinors_explicit} מקיימים מערכת עשירה של יחסי אורתונורמליות ושלמות, אשר ישמשו ישירות בלכסון ההמילטוניאן ובבדיקת הסיבתיות בפרק~\ref{sec:quantization}. עבור $\alpha, \beta \in \{+, -\}$ (אינדקסי ענף האנרגיה, להבדיל ממטריצות דיראק) מתקיים:
+\begin{equation}
+  \chi_\alpha^\dagger(\vec{p})\,\chi_\beta(\vec{p}) = \delta_{\alpha\beta}\,, \qquad
+  \eta_\alpha^\dagger(\vec{p})\,\eta_\beta(\vec{p}) = \delta_{\alpha\beta}\,, \qquad
+  \chi_\alpha^\dagger(\vec{p})\,\eta_\beta(\vec{p}) = 0\,.
+  \label{eq:spinor_orthonorm}
+\end{equation}
+נגדיר את \textbf{הספינורים הצמודים לפי דיראק} באמצעות כפל במטריצה $\beta = \gamma^0$:
+\begin{equation}
+  \bar{\chi}_\alpha(\vec{p}) \equiv \chi_\alpha^\dagger(\vec{p})\,\beta\,, \qquad \bar{\eta}_\alpha(\vec{p}) \equiv \eta_\alpha^\dagger(\vec{p})\,\beta\,.
+  \label{eq:spinor_bar_def}
+\end{equation}
+חישוב ישיר מ-\eqref{eq:massive_spinors_explicit} ומהזהויות $c_+^2 - c_-^2 = 2m/E_{\vec{p}}$ ו-$c_+ c_- = |\vec{p}|/E_{\vec{p}}$ מניב את המכפלות הפנימיות הצמודות:
+\begin{align}
+  \bar{\chi}_\pm(\vec{p})\,\chi_\pm(\vec{p}) &= \bar{\eta}_\pm(\vec{p})\,\eta_\pm(\vec{p}) = \pm\frac{m}{E_{\vec{p}}}\,, \nonumber\\
+  \bar{\chi}_\pm(\vec{p})\,\chi_\mp(\vec{p}) &= \bar{\eta}_\pm(\vec{p})\,\eta_\mp(\vec{p}) = -\frac{|\vec{p}|}{E_{\vec{p}}}\,, \nonumber\\
+  \bar{\chi}_\alpha(\vec{p})\,\eta_\beta(\vec{p}) &= \bar{\eta}_\alpha(\vec{p})\,\chi_\beta(\vec{p}) = 0\,.
+  \label{eq:spinor_bar_inner}
+\end{align}
+בנוסף, סיכום \textbf{המכפלות החיצוניות} (שהן מטריצות $4\times 4$) על שני מצבי הספין בכל ענף אנרגיה $\pm E_{\vec{p}}$ מניב זהות שלמות-הטלה יסודית:
+
+\begin{defbox}{זהויות המכפלה החיצונית (אופרטורי הטלה ספינוריים)}
+בכל תנע $\vec{p}$, סיכום המכפלות החיצוניות על ענף האנרגיה $\pm E_{\vec{p}}$ מקיים:
+\begin{equation}
+  \chi_\pm(\vec{p})\,\bar{\chi}_\pm(\vec{p}) + \eta_\pm(\vec{p})\,\bar{\eta}_\pm(\vec{p})
+  = \frac{1}{2E_{\vec{p}}}\Bigl(E_{\vec{p}}\beta \mp \vec{p}\cdot(\beta\vec{\alpha}) \pm m\,\idop\Bigr)
+  = \frac{1}{2E_{\vec{p}}}\Bigl(E_{\vec{p}}\gamma^0 \mp \vec{p}\cdot\vec{\gamma} \pm m\,\idop\Bigr)\,,
+  \label{eq:outer_product_id}
+\end{equation}
+ובסימון פיינמן $\fslash{p} = E_{\vec{p}}\gamma^0 - \vec{p}\cdot\vec{\gamma}$ (שיוגדר במלואו בפרק~\ref{sec:gamma_lorentz}):
+\begin{equation}
+  \chi_+(\vec{p})\bar{\chi}_+(\vec{p}) + \eta_+(\vec{p})\bar{\eta}_+(\vec{p}) = \frac{\fslash{p} + m\idop}{2E_{\vec{p}}}\,,
+  \qquad
+  \chi_-(-\vec{p})\bar{\chi}_-(-\vec{p}) + \eta_-(-\vec{p})\bar{\eta}_-(-\vec{p}) = \frac{\fslash{p} - m\idop}{2E_{\vec{p}}}\,.
+  \label{eq:outer_product_slash}
+\end{equation}
+\end{defbox}
+
+\begin{rulebox}{תוצאה פיזיקלית: מקור הצימוד ספין--מסילה}
+משוואת דיראק אינה מסבירה רק את קיום הספין והאנטי-חומר, אלא גם את \textbf{מקור הצימוד ספין--מסילה} (\textenglish{spin--orbit coupling}): איבר התנע $\vec{\alpha}\cdot\vec{p}$ שואף לנעול את הספין לכיוון התנע (כמו בפרמיוני וייל), בעוד איבר המסה $m\beta$ מתחרה בו. כתוצאה מכך, הספין לבדו אינו מספר קוונטי טוב (אינו חלופי עם $\hat{H}_D$). פיתוח המשוואה בגבול הלא יחסותי $|\vec{p}|/m \ll 1$ (בנוכחות שדה אלקטרומגנטי) מפיק באופן טבעי את משוואת שרדינגר, את צימוד זימן (עם $g=2$) ואת תיקון ספין--מסילה.
+\end{rulebox}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+
+\section{מטריצות גאמה של דיראק, זרם הסתברות ואינווריאנטיות לורנץ}
+\label{sec:gamma_lorentz}
+
+\subsection[ניסוח קוואריאנטי באמצעות מטריצות גאמה וסימון פיינמן]{ניסוח קוואריאנטי באמצעות מטריצות $\gamma^\mu$ וסימון פיינמן\timestamp{01:09:05}{4145}}
+
+כדי להפוך את הקוואריאנטיות היחסותית של משוואת דיראק לגלויה ולטפל בזמן ובמרחב באופן סימטרי לחלוטין, מגדירים את \textbf{ארבע מטריצות גאמה של דיראק}:
+\begin{equation}
+  \gamma^0 \equiv \beta\,, \qquad \gamma^j \equiv \beta\alpha^j \;\; (j = 1,2,3)\,, \qquad \gamma^\mu = (\gamma^0, \vec{\gamma})\,, \qquad \gamma_\mu = \eta_{\mu\nu}\gamma^\nu = (\gamma^0, -\vec{\gamma})\,.
+  \label{eq:gamma_defs}
+\end{equation}
+נכפול את משוואת דיראק $(i\partial_t + i\vec{\alpha}\cdot\nabla - m\beta)\psi = 0$ משמאל במטריצה $\beta$. מאחר ש-$\beta^2 = \idop$, $\beta\alpha^j = \gamma^j$ ו-$\partial_\mu = (\partial_t, \nabla)$, מתקבלת \textbf{משוואת דיראק הקוואריאנטית}:
+\begin{equation}
+  \bigl(i\gamma^\mu\partial_\mu - m\bigr)\psi = 0
+  \;\Longleftrightarrow\;
+  \bigl(i\fslash{\partial} - m\bigr)\psi = 0\,,
+  \label{eq:dirac_covariant}
+\end{equation}
+כאשר הונהג \textbf{סימון הנטוי של פיינמן} (\textenglish{Feynman slash notation}) להתכווצות כל ארבע-וקטור $a_\mu$ עם מטריצות גאמה:
+\begin{equation}
+  \fslash{\partial} \equiv \gamma^\mu\partial_\mu = \gamma^0\partial_t + \vec{\gamma}\cdot\nabla\,, \qquad
+  \fslash{p} \equiv \gamma^\mu p_\mu = p_0\gamma^0 - \vec{p}\cdot\vec{\gamma}\,.
+  \label{eq:feynman_slash}
+\end{equation}
+יש לזכור כי $\fslash{p}$ ו-$\fslash{\partial}$ הן \textbf{מטריצות $4\times 4$}, וכי איבר המסה $m$ משמעותו $m\,\idop_4$.
+
+תכונות האלגברה וההרמיטיות של מטריצות $\gamma^\mu$ נובעות ישירות מתכונות $\beta$ ו-$\alpha^j$:
+\begin{enumerate}
+  \item \textbf{אלגברת קליפורד הקוואריאנטית:} מתוך $\beta^2 = \idop$, $\{\alpha^i, \alpha^j\} = 2\delta^{ij}\idop$ ו-$\{\beta, \alpha^j\} = 0$ מקבלים
+  \begin{equation}
+    \{\gamma^\mu, \gamma^\nu\} = \gamma^\mu\gamma^\nu + \gamma^\nu\gamma^\mu = 2\eta^{\mu\nu}\,\idop_{4\times 4}\,.
+    \label{eq:clifford_gamma}
+  \end{equation}
+  בפרט, $(\gamma^0)^2 = +\idop$ ואילו $(\gamma^j)^2 = \beta\alpha^j\beta\alpha^j = -\beta^2(\alpha^j)^2 = -\idop$.
+  \item \textbf{תכונת הרמיטיות:} מאחר ש-$\beta$ ו-$\alpha^j$ הרמיטיות ואנטי-חלופיות, $\gamma^0$ \textbf{הרמיטית}, ואילו $\gamma^j$ \textbf{אנטי-הרמיטיות}:
+  \begin{equation}
+    (\gamma^0)^\dagger = \gamma^0\,, \qquad
+    (\gamma^j)^\dagger = (\beta\alpha^j)^\dagger = (\alpha^j)^\dagger\beta^\dagger = \alpha^j\beta = -\beta\alpha^j = -\gamma^j\,.
+    \label{eq:gamma_hermiticity_split}
+  \end{equation}
+  שתי התכונות מתאחדות לזהות קוואריאנטית אחת תקפה לכל $\mu = 0,1,2,3$:
+  \begin{equation}
+    (\gamma^\mu)^\dagger = \gamma^0 \gamma^\mu \gamma^0\,.
+    \label{eq:gamma_hermiticity}
+  \end{equation}
+\end{enumerate}
+
+\subsection[משוואת דיראק הצמודה וארבע-זרם ההסתברות השמור]{משוואת דיראק הצמודה וארבע-זרם ההסתברות השמור\timestamp{01:15:45}{4545}}
+
+כעת ניתן לממש את המטרה שפתחה את ההרצאה: גזירת ארבע-זרם הסתברות שמור וחיובי מוגדר. ניקח את הצמוד ההרמיטי של משוואת דיראק~\eqref{eq:dirac_covariant}:
+\begin{equation}
+  \bigl(i\gamma^\mu\partial_\mu\psi - m\psi\bigr)^\dagger = -i(\partial_\mu\psi^\dagger)(\gamma^\mu)^\dagger - m\psi^\dagger = 0\,.
+\end{equation}
+נציב את הזהות~\eqref{eq:gamma_hermiticity}, $(\gamma^\mu)^\dagger = \gamma^0\gamma^\mu\gamma^0$, ונכפול את כל המשוואה מימין ב-$\gamma^0$ (תוך שימוש ב-$(\gamma^0)^2 = \idop$). הגדרת \textbf{ספינור דיראק הצמוד} $\bar{\psi} \equiv \psi^\dagger\gamma^0$ מניבה את \textbf{משוואת דיראק הצמודה}:
+\begin{equation}
+  -i(\partial_\mu\bar{\psi})\gamma^\mu - m\bar{\psi} = 0\,, \qquad \bar{\psi} \equiv \psi^\dagger\gamma^0\,.
+  \label{eq:dirac_adjoint_eq}
+\end{equation}
+נכפול כעת את משוואת דיראק~\eqref{eq:dirac_covariant} משמאל ב-$\bar{\psi}$, את המשוואה הצמודה~\eqref{eq:dirac_adjoint_eq} מימין ב-$\psi$, ונחסר את השנייה מהראשונה כדי לבטל את איבר המסה $m\bar{\psi}\psi$:
+\begin{align*}
+  &\bar{\psi}\bigl(i\gamma^\mu\partial_\mu\psi - m\psi\bigr) - \bigl(-i(\partial_\mu\bar{\psi})\gamma^\mu - m\bar{\psi}\bigr)\psi = 0 \\
+  &\Longrightarrow\; i\Bigl[(\partial_\mu\bar{\psi})\gamma^\mu\psi + \bar{\psi}\gamma^\mu(\partial_\mu\psi)\Bigr] = i\,\partial_\mu\bigl(\bar{\psi}\gamma^\mu\psi\bigr) = 0\,.
+\end{align*}
+
+\begin{defbox}{ארבע-זרם ההסתברות השמור של דיראק}
+הארבע-זרם של שדה דיראק מקיים משוואת רציפות $\partial_\mu j^\mu = 0$ ונתון על ידי:
+\begin{equation}
+  j^\mu = \bar{\psi}\gamma^\mu\psi = \bigl(\psi^\dagger\psi,\; \psi^\dagger\vec{\alpha}\psi\bigr)\,,
+  \label{eq:dirac_current}
+\end{equation}
+כאשר $j^0 = \bar{\psi}\gamma^0\psi = \psi^\dagger(\gamma^0)^2\psi = \psi^\dagger\psi = \sum_{a=1}^4 |\psi_a|^2 \ge 0$ היא \textbf{צפיפות הסתברות חיובית מוגדרת}, ו-$\vec{j} = \bar{\psi}\vec{\gamma}\psi = \psi^\dagger(\gamma^0\beta\vec{\alpha})\psi = \psi^\dagger\vec{\alpha}\psi$ הוא וקטור צפיפות זרם ההסתברות (ולכן $\vec{\alpha}$ ממלא את תפקיד אופרטור המהירות).
+\end{defbox}
+
+\subsection[טרנספורמציית לורנץ של ספינורים ואינווריאנטיות של הסקלר]{טרנספורמציית לורנץ של ספינורים ואינווריאנטיות של $\bar{\psi}\psi$\timestamp{01:21:05}{4865}}
+
+אם $j^\mu = \bar{\psi}\gamma^\mu\psi$ הוא אכן ארבע-וקטור אמיתי, תחת טרנספורמציית לורנץ (סיבוב או בוסט) $x'^\mu = \Lambda^\mu{}_\nu x^\nu$ עליו להשתנות לפי:
+\begin{equation}
+  j'^\mu(x') = \Lambda^\mu{}_\nu\, j^\nu(x)\,.
+  \label{eq:current_lorentz}
+\end{equation}
+כיצד משתנה הספינור $\psi(x)$ עצמו? מכיוון ש-$\psi$ הוא אובייקט ארבע-רכיבי, הטרנספורמציה פועלת הן על הקואורדינטה והן במטריצה $4\times 4$ הפיכה $S(\Lambda)$ המערבבת את רכיבי הספינור (במרחב התנע: $\psi'_j(p') = S_{jl}(\Lambda)\psi_l(p)$):
+\begin{equation}
+  \psi'(x') = S(\Lambda)\,\psi(x)\,, \qquad x' = \Lambda x\,.
+  \label{eq:spinor_lorentz_trans}
+\end{equation}
+כדי שמשוואת דיראק תשמור על צורתה בכל מערכת אינרציאלית, $(i\gamma^\mu\partial'_\mu - m)\psi'(x') = 0$, נשתמש בכלל השרשרת $\partial'_\mu = (\Lambda^{-1})^\nu{}_\mu \partial_\nu$:
+\[
+  \bigl(i\gamma^\mu(\Lambda^{-1})^\nu{}_\mu\partial_\nu - m\bigr)S(\Lambda)\psi(x)
+  = S(\Lambda)\Bigl(i\,S^{-1}(\Lambda)\gamma^\mu S(\Lambda)(\Lambda^{-1})^\nu{}_\mu\partial_\nu - m\Bigr)\psi(x) = 0\,.
+\]
+מכאן מתקבל התנאי היסודי על ההצגה הספינורית $S(\Lambda)$ של חבורת לורנץ:
+\begin{equation}
+  S^{-1}(\Lambda)\,\gamma^\mu\,S(\Lambda) = \Lambda^\mu{}_\nu\,\gamma^\nu\,.
+  \label{eq:lorentz_S_cond}
+\end{equation}
+
+\begin{aibox}{מדוע $\bar{\psi}\psi$ הוא סקלר לורנץ בעוד $\psi^\dagger\psi$ אינו סקלר}
+עבור סיבובים מרחביים טהורים המטריצה $S(\Lambda)$ היא אוניטרית ($S^\dagger = S^{-1}$), אך עבור \textbf{בוסטים של לורנץ} $S(\Lambda)$ \textbf{אינה אוניטרית} (שכן חבורת לורנץ אינה קומפקטית ואין לה הצגות אוניטריות נאמנות בממד סופי). במקום זאת, מן הזהות~\eqref{eq:gamma_hermiticity} מתקיים לכל טרנספורמציית לורנץ אורתוכרונית נאותה התנאי הפסאודו-אוניטרי:
+\begin{equation}
+  \gamma^0 S^\dagger(\Lambda)\gamma^0 = S^{-1}(\Lambda)\,.
+  \label{eq:S_pseudo_unitary}
+\end{equation}
+מכאן נובע אופן ההשתנות של הספינור הצמוד $\bar{\psi}'(x') = \psi'^\dagger(x')\gamma^0 = \psi^\dagger(x)S^\dagger(\Lambda)\gamma^0 = \bar{\psi}(x)\gamma^0 S^\dagger(\Lambda)\gamma^0 = \bar{\psi}(x)S^{-1}(\Lambda)$, ומתקבלות מיידית שתי תוצאות מרכזיות:
+\begin{itemize}
+  \item \textbf{$\bar{\psi}\psi$ הוא סקלר לורנץ:} $\bar{\psi}'(x')\psi'(x') = \bar{\psi}(x)S^{-1}(\Lambda)S(\Lambda)\psi(x) = \bar{\psi}(x)\psi(x)$. לעומת זאת, $\psi'^\dagger\psi' = \psi^\dagger S^\dagger S\psi \neq \psi^\dagger\psi$, שכן $\psi^\dagger\psi = j^0$ הוא הרכיב הזמני של ארבע-וקטור (הגדל בפקטור $\gamma$ תחת בוסט עקב התכווצות אורך הנפח).
+  \item \textbf{$j^\mu = \bar{\psi}\gamma^\mu\psi$ הוא ארבע-וקטור לורנץ:} $j'^\mu(x') = \bar{\psi}(x)S^{-1}(\Lambda)\gamma^\mu S(\Lambda)\psi(x) = \Lambda^\mu{}_\nu\,j^\nu(x)$.
+\end{itemize}
+לפיכך, כל צפיפות לגרנז'יאן לורנץ-אינווריאנטית (כגון איבר המסה $-m\bar{\psi}\psi$) חייבת להיכתב באמצעות $\bar{\psi}$ ולא באמצעות $\psi^\dagger$.
+\end{aibox}
+
+\subsection[בסיס 16 מטריצות דיראק, סיווג סימטריות ויישומים בחומר מעובה]{בסיס $16$ מטריצות דיראק, סיווג סימטריות ויישומים בחומר מעובה\timestamp{01:24:55}{5095}}
+
+מרחב כל המטריצות המרוכבות $4\times 4$ הוא ממימד $16$ (וכן מרחב המטריצות ההרמיטיות $4\times 4$ מעל $\mathbb{R}$ הוא ממימד $16$: מטריצת היחידה $\idop_4$ ועוד $15$ יוצרי אלגברת $\mathrm{SU}(4)$). באמצעות מטריצות גאמה והמטריצה הכיראלית (\textbf{גאמה חמש})
+\begin{equation}
+  \gamma^5 \equiv i\gamma^0\gamma^1\gamma^2\gamma^3\,, \qquad (\gamma^5)^\dagger = \gamma^5\,, \qquad (\gamma^5)^2 = \idop\,, \qquad \{\gamma^5, \gamma^\mu\} = 0\,,
+  \label{eq:gamma5_def}
+\end{equation}
+ניתן לבנות בסיס מלא של \textbf{$16$ מטריצות בלתי תלויות} $\{\Gamma_\ell\}_{\ell=1}^{16}$, המנורמלות עם פקטורי $i$ מתאימים כך שכל אחת מהן הרמיטית ומעלתה השנייה היא $\idop_4$:
+\begin{equation}
+  \bigl\{\Gamma_\ell\bigr\}_{\ell=1}^{16} = \Bigl\{\, \idop,\;\; \gamma^0,\;\; i\gamma^j,\;\; \gamma^0\gamma^j,\;\; i\gamma^i\gamma^j\ (i<j),\;\; \gamma^5,\;\; i\gamma^5\gamma^0,\;\; \gamma^5\gamma^j \,\Bigr\}\,.
+  \label{eq:16_gamma_basis}
+\end{equation}
+מטריצות הבסיס~\eqref{eq:16_gamma_basis} מקיימות את התכונות האלגבריות הבאות:
+\begin{enumerate}
+  \item[(a)] \textbf{סגירות עד כדי פאזה:} $\Gamma_\ell\Gamma_m = a_{\ell m}\Gamma_n$ כאשר $a_{\ell m} \in \{\pm 1, \pm i\}$.
+  \item[(b)] \textbf{אינבולוטוריות והרמיטיות:} $\Gamma_\ell^\dagger = \Gamma_\ell$ ו-$\Gamma_\ell^2 = \idop_{4\times 4}$ לכל $\ell = 1,\dots,16$.
+  \item[(c)] \textbf{חילופיות או אנטי-חילופיות:} כל זוג מטריצות בבסיס הוא חלופי או אנטי-חלופי ($\Gamma_\ell\Gamma_m = \pm\Gamma_m\Gamma_\ell$).
+  \item[(d)] \textbf{קיום שותף אנטי-חלופי:} לכל $\Gamma_\ell \neq \idop$ קיימת לפחות מטריצה אחת $\Gamma_k$ המקיימת $\Gamma_k\Gamma_\ell\Gamma_k = -\Gamma_\ell$.
+  \item[(e)] \textbf{עקבה:} מתכונה (d) וציקליות העקבה נובע מיידית כי
+  \begin{equation}
+    \mathrm{Tr}(\Gamma_\ell) = \begin{cases} 4\,, & \Gamma_\ell = \idop\,, \\ 0\,, & \Gamma_\ell \neq \idop\,, \end{cases}
+    \qquad\Longrightarrow\qquad
+    \mathrm{Tr}(\Gamma_\ell\Gamma_m) = 4\delta_{\ell m}\,.
+    \label{eq:gamma_trace_ortho}
+  \end{equation}
+  \item[(f)] \textbf{שלמות:} כל מטריצה $X$ מממד $4\times 4$ ניתנת לפיתוח יחיד בבסיס~\eqref{eq:16_gamma_basis}:
+  \begin{equation}
+    X = \sum_{\ell=1}^{16} x_\ell\,\Gamma_\ell\,, \qquad x_\ell = \frac{1}{4}\mathrm{Tr}(\Gamma_\ell X)\,.
+    \label{eq:gamma_completeness}
+  \end{equation}
+\end{enumerate}
+
+סיווג $16$ מטריצות הבסיס לפי תכונות הסימטריה שלהן --- בפרט תחת \textbf{שיקוף מרחבי} ($\mathcal{P}$, אינוורסיה) ו\textbf{היפוך זמן} ($\mathcal{T}$) --- הוא כלי ניתוח רב-עוצמה לא רק בפיזיקת חלקיקים אלא גם בפיזיקה של חומר מעובה (כגון חצי-מתכות דיראק ומוליכות-על טופולוגית). מאחר שבהמילטוניאן מופיע האיבר $i\gamma^j\partial_j$, למטריצות $i\gamma^j$ אותן סימטריות כמו לתנע $\vec{p}$ (אי-זוגיות תחת $\mathcal{P}$ ותחת $\mathcal{T}$). דוגמה מעשית בולטת היא צימוד פונונים פולריים (השוברים אינוורסיה כווקטור מרחבי אך שומרים על סימטריית היפוך זמן) לפרמיוני דיראק בחצי-מתכות: משיקולי סימטריה בלבד ניתן לזהות מיד איזו שלישיית מטריצות מצומדת לפונון הפולרי, מבלי לבצע חישובי מיקרוסקופיה ראשונית (\textenglish{ab initio}) של עיוותי הסריג. בדומה לכך, $\gamma^5$ (או $i\gamma^5$ בביליניאר $\bar{\psi}i\gamma^5\psi$) מתנהג כ\textbf{פסאודו-סקלר} --- גודל חסר כיוון מועדף במרחב אך אי-זוגי תחת שיקוף מרחבי --- בעוד מטריצות אי-זוגיות תחת היפוך זמן מתארות מגנטיזציה ספינית ומגנטיזציה אורביטלית. טבלה~\ref{tab:16_dirac_matrices} מסכמת את שבע הקבוצות המרכיבות את הבסיס המלא.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedleft\arraybackslash}p{6.6cm} >{\centering\arraybackslash}p{3.1cm} >{\centering\arraybackslash}p{1.0cm} >{$}c<{$} @{}}
+\toprule
+\textbf{תפקיד פיזיקלי וסימטריה אופיינית (בביליניאר $\bar{\psi}\cdots\psi$ או בהמילטוניאן)} & \textbf{אופי סימטריה} & \textbf{כמות} & \multicolumn{1}{c@{}}{\textbf{מטריצות}} \\
+\midrule
+סקלר מסה ($\bar{\psi}\psi$) וצפיפות מטען/מספר חלקיקים ($\psi^\dagger\psi$) & סקלר / רכיב $0$ & $2$ & \idop,\; \gamma^0 \\
+צימוד לשדה וקטורי אי-זוגי ב-$\mathcal{P}$ וב-$\mathcal{T}$ (כמו תנע $\vec{p}$) & וקטור מרחבי & $3$ & i\gamma^j \\
+איבר מהירות $\vec{\alpha} = \gamma^0\vec{\gamma}$ וזרם מרחבי $\bar{\psi}\vec{\gamma}\psi = \psi^\dagger\vec{\alpha}\psi$ & וקטור זרם / מהירות & $3$ & \gamma^0\gamma^j \\
+מחוללי סיבובי ספין ($\Sigma_k = \frac{i}{2}\epsilon_{kij}\gamma^i\gamma^j$); אי-זוגי ב-$\mathcal{T}$ (מגנטיזציה ספינית) & פסאודו-וקטור / טנזור & $3$ & i\gamma^i\gamma^j\ (i<j) \\
+שבירת שיקוף מרחבי סקלרית ($\mathcal{P}$-אי-זוגי, אינווריאנטי לסיבובים) & פסאודו-סקלר & $1$ & \gamma^5 \\
+רכיב זמני של זרם אקסיאלי / שובר $\mathcal{P}$ ו-$\mathcal{T}$ & פסאודו-וקטור ($0$) & $1$ & i\gamma^5\gamma^0 \\
+צימוד לפונונים פולריים (שוברי $\mathcal{P}$) או מגנטיזציה אורביטלית/אקסיאלית & וקטור אקסיאלי & $3$ & \gamma^5\gamma^j \\
+\bottomrule
+\end{tabular}
+\caption{פירוק $16$ מטריצות הבסיס ההרמיטיות של דיראק~\eqref{eq:16_gamma_basis} (סה"כ $2+3+3+3+1+1+3 = 16$) וסיווגן הפיזיקלי.}
+\label{tab:16_dirac_matrices}
+\end{table}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+
+\section{קוונטיזציה שנייה של שדה דיראק, ים דיראק וסיבתיות יחסותית}
+\label{sec:quantization}
+
+\subsection[לגרנז'יאן דיראק, המילטוניאן קנוני וכישלון הקוונטיזציה הבוזונית]{לגרנז'יאן דיראק, המילטוניאן קנוני וכישלון הקוונטיזציה הבוזונית\timestamp{01:37:10}{5830}}
+
+כדי לבצע קוונטיזציה שנייה של שדה דיראק, מתייחסים ל-$\psi(x)$ ול-$\bar{\psi}(x)$ כשדות קלאסיים בלתי תלויים ורושמים את \textbf{צפיפות הלגרנז'יאן של דיראק} (הלורנץ-אינווריאנטית, בזכות הופעת $\bar{\psi}$):
+\begin{equation}
+  \mathcal{L} = \bar{\psi}\bigl(i\fslash{\partial} - m\bigr)\psi = \bar{\psi}\bigl(i\gamma^0\partial_t + i\vec{\gamma}\cdot\nabla - m\bigr)\psi\,.
+  \label{eq:dirac_lagrangian}
+\end{equation}
+מאחר שנגזרות של $\bar{\psi}$ אינן מופיעות ב-\eqref{eq:dirac_lagrangian}, משוואת אוילר--לגרנז' עבור $\bar{\psi}$ מצטמצמת מיד למשוואת דיראק~\eqref{eq:dirac_covariant}:
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial\bar{\psi}} = \partial_\mu\frac{\partial\mathcal{L}}{\partial(\partial_\mu\bar{\psi})} = 0 \;\Longrightarrow\; \bigl(i\fslash{\partial} - m\bigr)\psi = 0\,.
+  \label{eq:dirac_el}
+\end{equation}
+בדומה לכך, התנע הקנוני הצמוד לשדה $\psi$ (לכל רכיב ספינורי $a = 1,\dots,4$) וצפיפות ההמילטוניאן הם:
+\begin{align}
+  \pi &= \frac{\partial\mathcal{L}}{\partial\dot{\psi}} = i\bar{\psi}\gamma^0 = i\psi^\dagger\,, \label{eq:dirac_pi}\\
+  \mathcal{H} &= \pi\dot{\psi} - \mathcal{L} = i\psi^\dagger\partial_t\psi - \bar{\psi}\bigl(i\gamma^0\partial_t + i\vec{\gamma}\cdot\nabla - m\bigr)\psi \nonumber\\
+  &= \bar{\psi}\bigl(-i\vec{\gamma}\cdot\nabla + m\bigr)\psi = \psi^\dagger\bigl(-i\vec{\alpha}\cdot\nabla + m\beta\bigr)\psi\,.
+  \label{eq:dirac_hamiltonian_density}
+\end{align}
+ניתן לראות שההמילטוניאן $H = \int d^3x\,\mathcal{H} = \int d^3x\,\psi^\dagger\hat{H}_D\psi$ הוא בדיוק ערך התצפית של המילטוניאן דיראק החד-חלקיקי~\eqref{eq:dirac_hamiltonian_eq}.
+
+נפתח את השדה במצבים העצמיים האורתונורמליים~\eqref{eq:massive_spinors_explicit} של $\hat{H}_D(\vec{p})$:
+\begin{equation}
+  \psi(\vec{x}, t) = \int\frac{d^3p}{(2\pi)^3}\Bigl[e^{-ip\cdot x}\bigl(a_{\vec{p}+}\chi_+(\vec{p}) + b_{\vec{p}+}\eta_+(\vec{p})\bigr)
+  + e^{+ip\cdot x}\bigl(a_{\vec{p}-}\chi_-(-\vec{p}) + b_{\vec{p}-}\eta_-(-\vec{p})\bigr)\Bigr],
+  \label{eq:dirac_field_expansion}
+\end{equation}
+כאשר $p\cdot x = E_{\vec{p}}t - \vec{p}\cdot\vec{x}$. בכל רכיב ב-\eqref{eq:dirac_field_expansion} מתקיים $(i\fslash{\partial}-m)\psi = 0$ (עבור האיבר הראשון $i\partial_t \to +E_{\vec{p}}$ ו-$-i\nabla \to +\vec{p}$, ועבור האיבר השני $i\partial_t \to -E_{\vec{p}}$ ו-$-i\nabla \to -\vec{p}$, המתאימים בדיוק לערכים העצמיים $\pm E_{\vec{p}}$ של $\hat{H}_D(\pm\vec{p})$). ב-$t=0$ (לאחר החלפת משתנה $\vec{p} \to -\vec{p}$ באיבר השני) מתקבל הפיתוח המרחבי:
+\begin{equation}
+  \psi(\vec{x}) = \int\frac{d^3p}{(2\pi)^3}\,e^{i\vec{p}\cdot\vec{x}}\Bigl[a_{\vec{p}+}\chi_+(\vec{p}) + b_{\vec{p}+}\eta_+(\vec{p}) + a_{-\vec{p},-}\chi_-(\vec{p}) + b_{-\vec{p},-}\eta_-(\vec{p})\Bigr]\,.
+  \label{eq:dirac_field_t0}
+\end{equation}
+הצבת~\eqref{eq:dirac_field_t0} בהמילטוניאן~\eqref{eq:dirac_hamiltonian_density} ושימוש באורתונורמליות הספינורים~\eqref{eq:spinor_orthonorm} מלכסנים את ההמילטוניאן לצורה:
+\begin{equation}
+  H = \int\frac{d^3p}{(2\pi)^3}\sum_{\alpha = \pm} \alpha E_{\vec{p}}\left(a^\dagger_{\vec{p}\alpha}a_{\vec{p}\alpha} + b^\dagger_{\vec{p}\alpha}b_{\vec{p}\alpha}\right), \qquad E_{\vec{p}} = \sqrt{\vec{p}^2 + m^2}\,.
+  \label{eq:dirac_H_diagonal}
+\end{equation}
+
+ננסה תחילה לקוונטז את השדה \textbf{בדרך הנאיבית} --- בדיוק כפי שנעשה עבור שדה קליין--גורדון --- באמצעות \textbf{יחסי חילוף בוזוניים}:
+\begin{equation}
+  [\psi_a(\vec{x}), \pi_b(\vec{y})] = i\delta_{ab}\delta^{(3)}(\vec{x}-\vec{y})
+  \;\Longleftrightarrow\;
+  [a_{\vec{p}\alpha}, a^\dagger_{\vec{q}\beta}] = [b_{\vec{p}\alpha}, b^\dagger_{\vec{q}\beta}] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\delta_{\alpha\beta}\,.
+  \label{eq:naive_bosonic_cr}
+\end{equation}
+אולם ניסיון זה מסתיים ב\textbf{אסון פיזיקלי}: אם $|0\rangle$ הוא המצב המושמד על ידי כל אופרטורי ההשמדה ($a_{\vec{p}\alpha}|0\rangle = b_{\vec{p}\alpha}|0\rangle = 0$), הרי שיצירת עירור בענף $\alpha = -$ --- כלומר המצבים $a^\dagger_{\vec{p}-}|0\rangle$ או $b^\dagger_{\vec{p}-}|0\rangle$ --- נושאת \textbf{אנרגיה שלילית} $-E_{\vec{p}} < 0$ הנמוכה מאנרגיית הוואקום! מאחר שבוזונים יכולים לאכלס את אותו מצב קוונטי בכמות בלתי מוגבלת, המערכת תייצר ספונטנית עוד ועוד חלקיקים בענף השלילי ($(a^\dagger_{\vec{p}-})^n|0\rangle$), והאנרגיה תצנח ללא גבול תחתון ($E \to -\infty$). הוואקום בלתי יציב לחלוטין.
+
+\subsection[יחסי אנטי-קומוטציה, עקרון פאולי וים דיראק]{יחסי אנטי-קומוטציה, עקרון פאולי וים דיראק\timestamp{01:50:20}{6620}}
+
+המוצא היחיד מייצב את ההמילטוניאן~\eqref{eq:dirac_H_diagonal} באמצעות החלפת יחסי הקומוטציה ב\textbf{יחסי אנטי-קומוטציה קנוניים} (סטטיסטיקה פרמיונית):
+
+\begin{defbox}{קוונטיזציה פרמיונית של שדה דיראק}
+השדה $\psi$ והתנע הצמוד $\pi = i\psi^\dagger$ מקיימים בזמן שווה יחסי אנטי-קומוטציה:
+\begin{equation}
+  \{\psi_a(\vec{x},t), \pi_b(\vec{y},t)\} = i\delta_{ab}\delta^{(3)}(\vec{x}-\vec{y})\,, \qquad
+  \{\psi_a(\vec{x},t), \psi_b(\vec{y},t)\} = \{\psi^\dagger_a(\vec{x},t), \psi^\dagger_b(\vec{y},t)\} = 0\,,
+  \label{eq:dirac_car_fields}
+\end{equation}
+השקולים לאלגברת האנטי-קומוטציה של אופרטורי הסולם:
+\begin{equation}
+  \{a_{\vec{p}\alpha}, a^\dagger_{\vec{q}\beta}\} = \{b_{\vec{p}\alpha}, b^\dagger_{\vec{q}\beta}\} = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\delta_{\alpha\beta}\,,
+  \label{eq:dirac_car_modes}
+\end{equation}
+כשכל יתר האנטי-קומוטטורים ($\{a,a\}$, $\{a^\dagger,a^\dagger\}$, $\{a,b^\dagger\}$ וכדומה) מתאפסים. בפרט נובע כי $(a^\dagger_{\vec{p}\alpha})^2 = (b^\dagger_{\vec{p}\alpha})^2 = 0$ --- \textbf{עקרון האיסור של פאולי}.
+\end{defbox}
+
+מדוע סטטיסטיקה פרמיונית פותרת את קריסת הוואקום? מכיוון שלא ניתן לאכלס יותר מפרמיון אחד בכל מצב קוונטי, \textbf{מצב היסוד (הואקום הפיזיקלי $|\Omega\rangle$)} מתקבל כאשר כל מצבי האנרגיה השלילית ($\alpha = -$) \textbf{מאוכלסים במלואם} וכל מצבי האנרגיה החיובית ($\alpha = +$) ריקים --- תמונה המכונה \textbf{ים דיראק} (\textenglish{Dirac sea}), בדומה להזזת הוואקום אל פני פרמי בחומר מעובה. אף שסכום אנרגיות הים אינסופי (קבוע אנרגיית ואקום, בדומה לקליין--גורדון), \textbf{המערכת אינה מסוגלת עוד להוריד את האנרגיה שלה}, משום שכל המצבים השליליים חסומים על ידי עקרון פאולי.
+
+בניסוח מודרני ושקול, ניתן להפוך את תפקיד אופרטורי היצירה וההשמדה בענף השלילי ולהגדיר \textbf{אופרטורי יצירה והשמדה של אנטי-חלקיקים (חורים בים דיראק)}:
+\begin{equation}
+  \tilde{a}^\dagger_{\vec{p}} \equiv a_{\vec{p}-}\,, \qquad \tilde{a}_{\vec{p}} \equiv a^\dagger_{\vec{p}-}\,, \qquad
+  \tilde{b}^\dagger_{\vec{p}} \equiv b_{\vec{p}-}\,, \qquad \tilde{b}_{\vec{p}} \equiv b^\dagger_{\vec{p}-}\,.
+  \label{eq:antiparticle_redef}
+\end{equation}
+הפעלת $a_{\vec{p}-} = \tilde{a}^\dagger_{\vec{p}}$ על הים המלא מסלקת פרמיון בעל אנרגיה $-E_{\vec{p}}$, כלומר \textbf{יוצרת חור (אנטי-חלקיק) בעל אנרגיה חיובית $+E_{\vec{p}}$} ומטען הפוך! החלפת הסדר באמצעות יחסי האנטי-קומוטציה~\eqref{eq:dirac_car_modes},
+\[
+  -E_{\vec{p}}\,a^\dagger_{\vec{p}-}a_{\vec{p}-} = -E_{\vec{p}}\,\tilde{a}_{\vec{p}}\tilde{a}^\dagger_{\vec{p}}
+  = +E_{\vec{p}}\,\tilde{a}^\dagger_{\vec{p}}\tilde{a}_{\vec{p}} - E_{\vec{p}}\,\{\tilde{a}_{\vec{p}},\tilde{a}^\dagger_{\vec{p}}\}\,,
+\]
+הופכת את ההמילטוניאן~\eqref{eq:dirac_H_diagonal} לחיובי מוגדר לחלוטין (עד כדי קבוע ואקום אינסופי $E_0$):
+\begin{equation}
+  H = \int\frac{d^3p}{(2\pi)^3}\,E_{\vec{p}}\left(a^\dagger_{\vec{p}+}a_{\vec{p}+} + b^\dagger_{\vec{p}+}b_{\vec{p}+} + \tilde{a}^\dagger_{\vec{p}}\tilde{a}_{\vec{p}} + \tilde{b}^\dagger_{\vec{p}}\tilde{b}_{\vec{p}}\right) + E_0\,,
+  \label{eq:dirac_H_positive}
+\end{equation}
+כאשר הוואקום הפיזיקלי $|\Omega\rangle$ מושמד על ידי כל אופרטורי ההשמדה של החלקיקים ושל האנטי-חלקיקים ($a_{\vec{p}+}|\Omega\rangle = b_{\vec{p}+}|\Omega\rangle = \tilde{a}_{\vec{p}}|\Omega\rangle = \tilde{b}_{\vec{p}}|\Omega\rangle = 0$). כך מתגלה בצורה טבעית \textbf{משפט הספין--סטטיסטיקה}: שדות דיראק מספין $1/2$ חייבים להיות פרמיונים. איור~\ref{fig:dirac_sea} וטבלה~\ref{tab:bose_vs_fermi_dirac} מסכמים את הניגוד בין שתי הקוונטיזציות.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_dirac_sea.pdf}
+  \end{english}
+  \caption{משמאל: קוונטיזציה בוזונית נאיבית של שדה דיראק --- קריסה בלתי חסומה של בוזונים אל ענף האנרגיה השלילית ($E \to -\infty$). מימין: קוונטיזציה פרמיונית --- עקרון פאולי ממלא וחוסם את ים דיראק; עירור זוג חלקיק--אנטי-חלקיק (חור) דורש אנרגיה מינימלית $\Delta E \ge 2m$.}
+  \label{fig:dirac_sea}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} >{\raggedleft\arraybackslash}p{5.4cm} >{\raggedleft\arraybackslash}p{5.2cm} >{\raggedleft\arraybackslash}p{3.2cm} @{}}
+\toprule
+\textbf{קוונטיזציה פרמיונית (תקפה)} & \textbf{קוונטיזציה בוזונית (נאיבית)} & \textbf{מאפיין} \\
+\midrule
+$\{a_{\vec{p}\alpha}, a^\dagger_{\vec{q}\beta}\} = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\delta_{\alpha\beta}$ & $[a_{\vec{p}\alpha}, a^\dagger_{\vec{q}\beta}] = (2\pi)^3\delta^{(3)}(\vec{p}-\vec{q})\delta_{\alpha\beta}$ & אלגברת אופרטורים \\
+$(a^\dagger_{\vec{p}\alpha})^2 = 0$ (עד חלקיק $1$ למצב) & אכלוס בלתי מוגבל למצב & עקרון פאולי \\
+חסומה מלמטה לאחר מילוי ים דיראק / הגדרה מחדש~\eqref{eq:antiparticle_redef} & בלתי חסומה מלמטה ($E \to -\infty$) & יציבות הוואקום \\
+$\{\psi_a(x), \bar{\psi}_b(y)\} = 0$ ל-$(x-y)^2 < 0$ & $[\psi_a(x), \bar{\psi}_b(y)]$ אינו מתאפס מחוץ לקונוס האור & סיבתיות יחסותית \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין קוונטיזציה בוזונית לפרמיונית של שדה דיראק.}
+\label{tab:bose_vs_fermi_dirac}
+\end{table}
+
+\subsection[קורלציות, אנטי-קומוטטור בזמנים שונים וסיבתיות יחסותית]{קורלציות, אנטי-קומוטטור בזמנים שונים וסיבתיות יחסותית\timestamp{01:56:00}{6960}}
+
+נותר לוודא כי תורת השדות הפרמיונית מכבדת את \textbf{עקרון הסיבתיות היחסותית}. בעוד שעבור שדה בוזוני סקלרי הסיבתיות נבחנת באמצעות הקומוטטור $[\varphi(x), \varphi(y)]$, עבור שדות פרמיוניים הגודל היסודי הוא \textbf{האנטי-קומוטטור} $\{\psi_a(x), \bar{\psi}_b(y)\}$ (שכן כל אופרטור פיזיקלי נמדד, כגון צפיפות המטען $\bar{\psi}\gamma^0\psi$ או ההמילטוניאן, הוא \textbf{ביליניארי} בשדות $\psi, \bar{\psi}$; אם $\{\psi(x), \bar{\psi}(y)\} = 0$ אזי כל זוג ביליניארים חלופי זה עם זה).
+
+נחשב את $\{\psi(x), \bar{\psi}(y)\}$ בזמנים שונים $z \equiv x - y$ על בסיס הפיתוח~\eqref{eq:dirac_field_expansion} (הצמוד $\bar{\psi}(y) = \psi^\dagger(y)\gamma^0$) ויחסי האנטי-קומוטציה~\eqref{eq:dirac_car_modes}:
+\begin{align}
+  \{\psi(x), \bar{\psi}(y)\}
+  &= \int\frac{d^3p}{(2\pi)^3}\Bigl[
+    e^{-ip\cdot(x-y)}\bigl(\chi_+(\vec{p})\bar{\chi}_+(\vec{p}) + \eta_+(\vec{p})\bar{\eta}_+(\vec{p})\bigr) \nonumber\\
+  &\hspace{2.1cm}
+    + e^{+ip\cdot(x-y)}\bigl(\chi_-(-\vec{p})\bar{\chi}_-(-\vec{p}) + \eta_-(-\vec{p})\bar{\eta}_-(-\vec{p})\bigr)
+  \Bigr].
+  \label{eq:anticomm_step1}
+\end{align}
+נציב את זהויות המכפלה החיצונית~\eqref{eq:outer_product_slash} לתוך~\eqref{eq:anticomm_step1}:
+\begin{align}
+  \{\psi(x), \bar{\psi}(y)\}
+  &= \int\frac{d^3p}{(2\pi)^3}\left[\frac{e^{-ip\cdot z}}{2E_{\vec{p}}}\bigl(\fslash{p} + m\idop\bigr)
+  + \frac{e^{+ip\cdot z}}{2E_{\vec{p}}}\bigl(\fslash{p} - m\idop\bigr)\right].
+  \label{eq:anticomm_step2}
+\end{align}
+כעת נבחין כי פעולת האופרטור הדיפרנציאלי המטריציוני $(i\fslash{\partial}_x + m\idop)$ על האקספוננטים נותנת:
+\[
+  (i\fslash{\partial}_x + m\idop)\,e^{-ip\cdot(x-y)} = (\fslash{p} + m\idop)\,e^{-ip\cdot z}\,, \qquad
+  (i\fslash{\partial}_x + m\idop)\bigl(-e^{+ip\cdot(x-y)}\bigr) = (\fslash{p} - m\idop)\,e^{+ip\cdot z}\,.
+\]
+לפיכך ניתן להוציא את האופרטור $(i\fslash{\partial}_x + m\idop)$ אל מחוץ לאינטגרל ולקבל תוצאה סגורה ומדויקת במונחי פונקציית הקורלציה הדו-נקודתית של קליין--גורדון $D(z) = \int\frac{d^3p}{(2\pi)^3}\frac{1}{2E_{\vec{p}}}e^{-ip\cdot z}$:
+
+\begin{defbox}{אנטי-קומוטטור דיראק וסיבתיות יחסותית}
+האנטי-קומוטטור של שדה דיראק ושדהו הצמוד בכל שני מאורעות $x, y$ במרחב--זמן הוא:
+\begin{align}
+  \{\psi_a(x), \bar{\psi}_b(y)\}
+  &= \bigl(i\fslash{\partial}_x + m\idop\bigr)_{ab}\int\frac{d^3p}{(2\pi)^3}\frac{1}{2E_{\vec{p}}}\left(e^{-ip\cdot(x-y)} - e^{+ip\cdot(x-y)}\right) \nonumber\\
+  &= \bigl(i\fslash{\partial}_x + m\idop\bigr)_{ab}\bigl[D(x-y) - D(y-x)\bigr]\,.
+  \label{eq:dirac_causality}
+\end{align}
+מאחר שכפי שהוכח בהרצאה הקודמת, הקומוטטור של קליין--גורדון $D(x-y) - D(y-x)$ מתאפס זהותית בכל מרווח דמוי-מרחב $(x-y)^2 < 0$, גם נגזרותיו מתאפסות שם, ולכן $\{\psi_a(x), \bar{\psi}_b(y)\} = 0$ לכל שני מאורעות מחוץ לקונוס האור.
+\end{defbox}
+
+\begin{aibox}{אימות עקביות סימן המסה וחיבור למדידות פיזיקליות}
+ניתן לוודא מיד מדוע חייב להופיע $+m$ ולא $-m$ בנוסחה~\eqref{eq:dirac_causality}: השדה $\psi(x)$ מקיים $(i\fslash{\partial}_x - m)\psi(x) = 0$, ולכן גם האנטי-קומוטטור חייב להתאפס תחת $(i\fslash{\partial}_x - m)$. ואכן, מאלגברת קליפורד~\eqref{eq:clifford_gamma} מתקיים $\fslash{\partial}^2 = \partial_\mu\partial^\mu\,\idop$, כך ש:
+\[
+  (i\fslash{\partial}_x - m)(i\fslash{\partial}_x + m) = -\bigl(\partial_\mu\partial^\mu + m^2\bigr)\idop\,,
+\]
+אשר מאפס בדיוק את $D(x-y) - D(y-x)$ (פתרון משוואת קליין--גורדון). בנוסף, עבור כל שני אופרטורים ביליניאריים $\mathcal{O}_1(x) = \bar{\psi}(x)\Gamma_1\psi(x)$ ו-$\mathcal{O}_2(y) = \bar{\psi}(y)\Gamma_2\psi(y)$, הזהות האלגברית
+\[
+  [AB, CD] = A\{B,C\}D - AC\{B,D\} + \{A,C\}BD - C\{A,D\}B
+\]
+מוכיחה מיד כי $[\mathcal{O}_1(x), \mathcal{O}_2(y)] = 0$ מחוץ לקונוס האור (איור~\ref{fig:dirac_lightcone}).
+\end{aibox}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=0.92, >=Stealth]
+      % Light-cone regions
+      \fill[navy!12] (0,0) -- (2.3,2.3) -- (-2.3,2.3) -- cycle;
+      \fill[navy!12] (0,0) -- (2.3,-2.3) -- (-2.3,-2.3) -- cycle;
+      \fill[ochre!14] (0,0) -- (2.3,2.3) -- (3.3,2.3) -- (3.3,-2.3) -- (2.3,-2.3) -- cycle;
+      \fill[ochre!14] (0,0) -- (-2.3,2.3) -- (-3.3,2.3) -- (-3.3,-2.3) -- (-2.3,-2.3) -- cycle;
+
+      % Axes
+      \draw[->, slate, thick] (-3.5,0) -- (3.6,0) node[right, black] {$\vec{x} - \vec{y}$};
+      \draw[->, slate, thick] (0,-2.5) -- (0,2.65) node[above, black] {$x^0 - y^0$};
+
+      % Light cone lines
+      \draw[burgundy, very thick] (-2.3,-2.3) -- (2.3,2.3);
+      \draw[burgundy, very thick] (-2.3,2.3) -- (2.3,-2.3);
+
+      % Event y at origin and spacelike event x
+      \fill[navy] (0,0) circle (2.2pt) node[below right=2pt, fill=white, inner sep=1.2pt] {\footnotesize $y$};
+      \fill[ochre!90!black] (2.4,0.45) circle (2.2pt) node[above=2pt, fill=white, inner sep=1.2pt] {\footnotesize $x$};
+      \draw[dashed, ochre!90!black, thick] (0,0) -- (2.4,0.45);
+
+      % Region labels with white background
+      \node[fill=white, inner sep=2pt, text=navy] at (0, 1.78) {\footnotesize $(x-y)^2 > 0$: Causal};
+      \node[fill=white, inner sep=2pt, text=navy] at (0, -1.62) {\footnotesize $\{\psi(x),\bar{\psi}(y)\} \neq 0$};
+      \node[fill=white, inner sep=2pt, text=ochre!85!black, align=center] at (-2.38, 0.85) {\footnotesize $(x-y)^2 < 0$\\[-1pt]\footnotesize $\{\psi(x),\bar{\psi}(y)\}=0$};
+      \node[fill=white, inner sep=1.8pt, text=burgundy] at (2.48, 1.38) {\footnotesize Light cone};
+    \end{tikzpicture}
+  \end{english}
+  \caption{מבנה הסיבתיות היחסותית של שדה דיראק במרחב--זמן: האנטי-קומוטטור $\{\psi(x), \bar{\psi}(y)\}$ מתאפס זהותית באזור דמוי-המרחב $(x-y)^2 < 0$ מחוץ לקונוס האור, ומבטיח חלופיות של מדידות פיזיקליות במרחקים דמויי-מרחב.}
+  \label{fig:dirac_lightcone}
+\end{figure}
+
+\begin{rulebox}{מבט קדימה: ממסגרת המילטוניאנית לאינטגרלי מסלול מרובי-חלקיקים}
+עד כה תוארה תורת השדות החופשית (קליין--גורדון ודיראק) באמצעות פורמליזם המילטוניאני וקוונטיזציה קנונית. בהרצאה הבאה נעבור מפורמליזם המילטוניאני אל \textbf{אינטגרלי מסלול של פיינמן} עבור מערכות מרובות-חלקיקים (שדות קוהרנטיים ומשתני גרסמן), כבסיס לחישוב פונקציות קורלציה, ממוצעים קוונטיים ותורת הפרעות אינטראקטיבית.
+\end{rulebox}
+
+\end{document}

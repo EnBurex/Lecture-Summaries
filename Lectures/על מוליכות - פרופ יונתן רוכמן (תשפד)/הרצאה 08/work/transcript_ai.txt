@@ -1,0 +1,463 @@
+[00:00:00]
+[Lecturer]: So let me remind you where we were last time. We're talking about the BCS Hamiltonian. This is the first brilliant step that BCS did. They assumed that what controls electrons at low energy, close to the Fermi surface, is this Hamiltonian that we write here.
+
+[00:00:56]
+[Lecturer]: It is nothing generic, in the sense that, first of all, it has an effective attractive interaction, which is a question to itself, because electrons repel each other very strongly. And second, this interaction term is a very special type of interaction. It only takes pairs which are antipodal and scatters them to some other antipodal pair, and the generic interaction has many other processes which were just thrown away.
+
+[00:01:38]
+[Lecturer]: And the idea is that $\epsilon_{\mathbf{k}}$ and $\epsilon_{\mathbf{p}}$ are smaller or equal to $\omega_D$. So they're in some energy window. So this $\mathbf{p}$ and $\mathbf{k}$ here correspond to energies where $\epsilon_{\mathbf{p}}$ is $v_F (p - k_F)$. That's what we mean by $\epsilon_{\mathbf{p}}$. It's the energy relative to the Fermi energy.
+
+[00:02:27]
+[Lecturer]: So now the next brilliant step that they did was the mean-field they chose. So they said, let's assume that the following takes a finite expectation value. Okay?
+
+[00:03:04]
+[Lecturer]: And this is a very strange order parameter because, first of all, we don't have any field. It's not like a magnetic field, for example, would couple to $c_{\mathbf{k}s}^\dagger \sigma_{ss'} c_{\mathbf{k}s'}$, right? This would be the bilinear that, for example, a magnetic field would couple to. And the reason that real fields can couple to these kind of things is because they're gauge invariant. We don't have a field which is not gauge invariant; that would be very weird, but this is what we have here.
+
+[00:04:01]
+[Lecturer]: So I just want you to appreciate the fact that they did a very bold step when they assumed such an order parameter, which is nontrivial at all. They said, let's go along with this, in the spirit of the Ginzburg-Landau theory where global gauge invariance is spontaneously broken. By the way, I didn't mention, but this theory can also hold for neutral particles, like a cold atom gas with, for example, lithium atoms in a cold atom trap, or helium-3. Okay?
+
+[00:04:50]
+[Lecturer]: And then everything I'm going to do will have no gauge fields in it. Of course, later on we can add gauge fields, we can charge this, but everything we're doing is actually relevant also to neutral particles. So you can really think about this as a spontaneous symmetry breaking, and the symmetry that we're breaking here is global gauge invariance.
+
+[00:05:25]
+[Lecturer]: Okay. Then, so how do we do this mean field? So if this is the case, we can rewrite this sum, $\sum_{\mathbf{k}} c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow}$, as $\Delta/V$ plus $\frac{1}{L^3} \sum_{\mathbf{k}} c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} - \Delta/V$. Okay, this is trivial, this is obvious.
+
+[00:06:12]
+[Lecturer]: But now imagine that we call this guy $\delta$. Okay? This is some operator $\delta$, which denotes the distance of what we're taking the expectation value of from its assumed mean-field value. So this is really the deviations from the mean-field solution, this $\delta$.
+
+[00:06:46]
+[Lecturer]: Okay. And now let's assume that $\delta^\dagger \delta$ is much, much smaller than $|\Delta/V|^2$. Okay? Now when can we assume this? This basically defines when mean field is a good approximation. It's well established also—I didn't mention this in the Ginzburg-Landau theory, but for example, we saw in the Ginzburg-Landau theory that we have a new minimum, and then we had a Higgs mode and a phase mode. And the Higgs mode, you can think about it as amplitude fluctuations, and you can look at the variance of the amplitude fluctuations. And when the amplitude fluctuations are much, much smaller than the mean, then it makes sense to do some sort of mean-field analysis like this.
+
+[00:08:01]
+[Lecturer]: Okay? It's similar to also what you've studied in crystals. I don't know if you remember your basic solid-state courses, but when you develop the theory of crystals and phonons, there is this harmonic approximation. And maybe you remember that there is something called the Lindemann criterion for the melting of a crystal—did you ever study that?—where you compute the zero-point motion of each ion, and you ask yourself when is the zero-point motion of each ion as large as the inter-ionic distance. And that was a very crude and initial estimate for the melting point of crystals.
+
+[00:08:46]
+[Lecturer]: So basically it's the same thing. When you say, "Okay, I'm doing a phonon expansion of the crystal. I know that the interactions are nonlinear and all this, but I'm making a harmonic approximation," in the end what we're doing is we're writing a quadratic theory for a much more complicated problem. And here we're doing exactly the same. So we have a problem which is not quadratic, and we're making it into a quadratic, and this is exactly the condition for this harmonic approximation. It means that the fluctuations are small. Okay, this is the idea.
+
+[00:09:25]
+[Lecturer]: Now we can write—maybe we can write it here—we can write this as $\sum_{\mathbf{k},\sigma} v_F (k - k_F) c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma}$. And this guy, let's see what he becomes.
+
+[00:09:45]
+[Lecturer]: So we can just write: $V L^3 (\Delta^*/V + \delta^\dagger)(\Delta/V + \delta)$, right? Okay. And now this thing we can basically open it up. Okay, maybe I'll write it down here. So we can write:
+$H_{\text{BCS}} \approx \sum_{\mathbf{k},\sigma} \epsilon_{\mathbf{k}} c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma} - V L^3 \left( \frac{|\Delta|^2}{V^2} + \frac{\Delta^*}{V} \delta + \frac{\Delta}{V} \delta^\dagger \right)$.
+Oh, by the way, let's call this $\Delta^*$. $\Delta$ in principle can be complex. So this is $|\Delta|^2/V^2$ plus $(\Delta^*/V) \delta + (\Delta/V) \delta^\dagger$. Okay? So this is the approximation we make.
+
+[00:11:38]
+[Lecturer]: Now let's open up these terms. So you see that this guy, for example, is going to have $\frac{1}{L^3}$—ah, sorry, you didn't stop me, there's a mistake here. This is $V \cdot L^3$, okay? Here there is $\frac{1}{L^3} \sum_{\mathbf{k}} c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} - \Delta/V$. So when I open this thing, you see this and this is going to cancel with this, and I'm going to be left only with that, right? Times this $\Delta^*/V$. On the other hand, this guy is going to give me the same thing.
+
+[00:12:43]
+[Lecturer]: So overall I'm going to get:
+$\sum_{\mathbf{k},\sigma} \epsilon_{\mathbf{k}} c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma} - \sum_{\mathbf{k}} (\Delta^* c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} + \Delta c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger) - \frac{|\Delta|^2 L^3}{V}$.
+Wait—maybe I made some—ah, sorry, no, minus. This is minus $\sum_{\mathbf{k}} (\Delta^* c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} + \Delta c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger)$, okay? And then we're left with $- \frac{|\Delta|^2 L^3}{V}$.
+
+[00:13:50]
+[Lecturer]: So now the last step is I want to write this in a matrix form. So I want to write it like this: $\sum_{\mathbf{k}} \begin{pmatrix} c_{\mathbf{k}\uparrow}^\dagger & c_{-\mathbf{k}\downarrow} \end{pmatrix}$ times a matrix times $\begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}$, and then I have here additional terms.
+
+[00:14:30]
+[Lecturer]: So we'll see in a moment which terms we have. First of all, here we have $-\Delta$ and $-\Delta^*$. That's the first thing. Then here we're going to have $\epsilon(\mathbf{k})$, and here we're going to have $-\epsilon(-\mathbf{k})$, right? Because in order to get the second term, we have to flip their positions and take $\mathbf{k}$ to $-\mathbf{k}$.
+
+[00:15:15]
+[Lecturer]: And then when we flip the positions, because they don't commute trivially, we get $1$. Basically what I'm saying is that this is $1 - c_{\mathbf{k}\sigma} c_{\mathbf{k}\sigma}^\dagger$, okay? So this $1$ will contribute an $\epsilon(\mathbf{k})$. So what I get here is $\sum_{\mathbf{k}} \epsilon_{\mathbf{k}} - \frac{|\Delta|^2 L^3}{V}$.
+
+[00:16:25]
+[Lecturer]: Did I make a mistake here? Oh, wait a second, wait a second. Wait, we need to be more careful. I messed up with the signs. Because here I have a minus. Let me see. I messed up the signs. Hold on, let me do this more carefully.
+
+[00:17:08]
+[Student]: The sum over $\mathbf{k}$...?
+
+[00:17:12]
+[Lecturer]: What, what? No, no, yeah, hold on one moment. So here, this is indeed $-\Delta/V$, so these indeed cancel like we said, but this overall has a plus sign. That's what I wanted to say. It's one thing which is important. Right? And these guys, they have a plus sign because when this, for example, multiplies that, it comes with a plus, but then you get a minus. So this gives us minus here and plus here. So that's the mistake. Okay? Is that clear? Questions?
+
+[00:18:25]
+[Lecturer]: I think everything is fine. Okay, so now what we want to do is we want to diagonalize this Hamiltonian.
+
+[00:19:07]
+[Lecturer]: So we can call this $H_{\text{MF}}$, okay, and this is our Hamiltonian, and now we want to diagonalize it.
+
+[00:19:20]
+[Lecturer]: Okay? So to diagonalize this Hamiltonian, we use a very useful trick, which I expect you to know, which is the fact that if you have $\hat{\mathbf{n}}$ as a vector which is $\sin\theta \cos\phi \,\hat{x} + \sin\theta \sin\phi \,\hat{y} + \cos\theta \,\hat{z}$, then the matrix $\hat{\mathbf{n}} \cdot \boldsymbol{\sigma}$, where these are the Pauli matrices, is diagonalized by—first of all, let's call this $\sigma_z$, meaning that this is $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, these are the eigenvalues.
+
+[00:20:42]
+[Lecturer]: And this $U$ here is:
+$U = \begin{pmatrix} \cos(\theta/2) & e^{-i\phi}\sin(\theta/2) \\ e^{i\phi}\sin(\theta/2) & -\cos(\theta/2) \end{pmatrix}$.
+
+[00:21:35]
+[Lecturer]: Okay? So how is this helpful to us? Because that Hamiltonian over there, the matrix we can always write the matrix $\begin{pmatrix} \epsilon(\mathbf{k}) & -\Delta \\ -\Delta^* & -\epsilon(-\mathbf{k}) \end{pmatrix}$—this matrix is actually given by $\begin{pmatrix} v_F(k - k_F) & -\Delta \\ -\Delta^* & -v_F(|-\mathbf{k}| - k_F) \end{pmatrix}$. Okay, which this we can remove this and then just write...
+
+[00:22:30]
+[Lecturer]: Yeah. Oh. No, it looks like I made a mistake. Hold on. Let's see here.
+
+[00:23:10]
+[Lecturer]: [Long silent pause as the lecturer checks the board and equations.]
+
+[00:24:10]
+[Lecturer]: I think I wrote this in a confusing way and I confused myself about this guy, because in the end it's supposed to be—it's supposed to be, this matrix is supposed to appear like $\epsilon_{\mathbf{k}} \sigma_z +$—sorry, $-\operatorname{Re}(\Delta)\sigma_x - \operatorname{Im}(\Delta)\sigma_y$. Maybe plus, actually. Um, but I made a mistake here, hold on. Because... yeah, because this is not correct.
+
+[00:25:15]
+[Lecturer]: Um, so $\epsilon$—okay, so let's define what we mean by $\epsilon_{\mathbf{k}}$. $\epsilon_{\mathbf{k}}$ originally—okay, let's understand this because this is often confusing. So $\epsilon_{\mathbf{k}}$, let's take for example something like $\frac{k^2}{2m} - \frac{k_F^2}{2m}$, for example. That could be—where this is what we call $\mu$, this is the chemical potential. Um, and this indeed we can write it...
+
+[00:26:15]
+[Lecturer]: Yeah, we can define—we can define something like, say, $p = k - k_F$, then $k = p + k_F$. And then we plug this in here, we get $\frac{(p + k_F)^2}{2m} - \frac{k_F^2}{2m}$. And now let's assume that $p$ is small. So we're imagining a situation where we have some parabolic dispersion like this, okay? And then we're making a linear expansion around the... so this is $\mu$, okay, this is $k$, this is $k_F$, say $-k_F$, this is $k_x$ or something.
+
+[00:27:15]
+[Lecturer]: So, um, the point is that this is—uh, sorry, this $k$ over here is the total $k$. It's not... sorry, it's not the total $k$, it's the magnitude of the vector $\mathbf{k}$. Okay? So, um... yeah. So this parameter, for example, it can't be negative in the sense that, you know, if I'm looking at a Fermi surface, okay, and I'm looking at two points, say vector $\mathbf{k}$ and vector $-\mathbf{k}$, they basically have the same energy. Um...
+
+[00:28:15]
+[Lecturer]: Okay? So when I do this expansion, I want $-\mathbf{k}$ and $\mathbf{k}$ to be the same. So basically the energy—what I'm trying to say, okay, so let me complete this thing. When I do this and I neglect small fluctuations, I basically get $p$—right, I get $\frac{2 k_F}{2m} p + O(p^2)$. Okay, and this thing is what we call $v_F p$, which is $v_F (k - k_F)$, which is what appears over there.
+
+[00:29:00]
+[Lecturer]: But the point is that when we take $\mathbf{k}$ to $-\mathbf{k}$, the $k$ here—this is like vector $\mathbf{k}$, if you like—and this $k$ here shouldn't flip sign; it's just the magnitude, okay. So basically what you get here is $v_F$—minus $v_F (k - k_F)$. Okay? So in other words, you could view this—maybe the best way to think about it is like this: that here you have $\mathbf{k}$ and here you have $-\mathbf{k}$. Okay, and in this Hamiltonian that I wrote before, this BCS Hamiltonian, when we said, you know, pairs of $\mathbf{k}$ and $-\mathbf{k}$, or when we took the expectation value $\mathbf{k}$ and $-\mathbf{k}$, we were talking about antipodal points on the Fermi surface. But they're the same energy. Okay? So it's not, uh, you know, if I would take this $k$ to be $-k$, we'd get suddenly a huge energy compared to the Fermi energy. Okay? So that's not the point. So now you see what I mean.
+
+[00:30:10]
+[Lecturer]: So this thing then becomes $v_F (k - k_F) \sigma_z$, okay, which we can call $\epsilon_{\mathbf{k}}$ times these things. Okay? And, um, now what we see is that $\phi$ is equal to minus the argument of $\Delta$, $\cos\theta$ is equal to $\epsilon_{\mathbf{k}}$ divided by the—ah, sorry, sorry, let me... no, no, no, one more step, one more step. Now I can take out, um, $\epsilon$—let's write it like this. I can take out $\sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2}$, and then I get inside the brackets: $\cos\theta \, \sigma_z + \sin\theta (\cos\phi \, \sigma_x + \sin\phi \, \sigma_y)$, as written above. Okay? Like this.
+
+[00:32:05]
+[Lecturer]: Okay? And under the assumption that $\cos\theta = \frac{\epsilon_{\mathbf{k}}}{\sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2}}$, $\sin\theta = \frac{-|\Delta|}{\sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2}}$, and $\arg(\Delta) = -\phi$. And it's useful to denote $E_{\mathbf{k}} = \sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2}$.
+
+[00:33:05]
+[Lecturer]: Now, what does this imply? It implies that we can use this formula to diagonalize the Hamiltonian, because we can basically write that
+$$H_{\mathrm{MF}} = \sum_{\mathbf{k}} E_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{\mathbf{k}}^\dagger \beta_{\mathbf{k}}) + \sum_{\mathbf{k}} \epsilon_{\mathbf{k}} + \frac{|\Delta|^2 L^3}{V}.$$
+
+[00:33:50]
+[Lecturer]: Oh, uh, no, no, sorry, sorry. This is also a mistake. Let's do this, um... sorry, divided by—okay, $\sum_{\mathbf{k}} (\epsilon_{\mathbf{k}} - E_{\mathbf{k}}) + \frac{|\Delta|^2 L^3}{V}$. I'll explain to you where this $E_{\mathbf{k}}$ comes from in a moment. Um, this thing is what we call the ground state energy, and I'll explain that also in a moment. Uh, but before that, let me explain to you what these $\alpha$'s are.
+
+[00:35:05]
+[Lecturer]: Um, $\begin{pmatrix} \alpha_{\mathbf{k}} \\ \beta_{\mathbf{k}}^\dagger \end{pmatrix}$—so basically what we do is, okay, look at this equation. Okay, so we take this equation, okay, and we plug in here—we put in here $U U^\dagger$, and here we plug $U U^\dagger$. Okay? Then the matrix in the center is going to get $U^\dagger$ and $U$, which will exactly diagonalize it. Okay? And these guys—so what we're going to get, so let me write it above, we're going to get
+$$\begin{pmatrix} c_{\mathbf{k}\uparrow}^\dagger & c_{-\mathbf{k}\downarrow} \end{pmatrix} U \begin{pmatrix} E_{\mathbf{k}} & 0 \\ 0 & -E_{\mathbf{k}} \end{pmatrix} U^\dagger \begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}.$$
+
+[00:36:25]
+[Lecturer]: Okay? And this guy here is what we're going to call $\begin{pmatrix} \alpha_{\mathbf{k}} \\ \beta_{\mathbf{k}}^\dagger \end{pmatrix}$, okay? And this guy is what we're going to call $\begin{pmatrix} \alpha_{\mathbf{k}}^\dagger & \beta_{\mathbf{k}} \end{pmatrix}$—sorry, the other way around, this is dagger, $\beta_{\mathbf{k}}^\dagger$. Okay? So, and now, and this is $0, 0$. Okay? So this is—now if you flip the $\beta$'s, you're going to get a minus sign, but then you're going to get an additional $-E_{\mathbf{k}}$ here because you flipped them. So this is what you see here.
+
+[00:37:15]
+[Lecturer]: Now the only thing left is to write down what these $U$'s are, or what the transformation is. So I'm just taking this what's written here. So $\alpha_{\mathbf{k}}$, you see, $\begin{pmatrix} \alpha_{\mathbf{k}} \\ \beta_{\mathbf{k}}^\dagger \end{pmatrix} = U^\dagger \begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}$, which in our case is:
+$$\begin{pmatrix} \cos(\theta/2) c_{\mathbf{k}\uparrow} + e^{-i\phi}\sin(\theta/2) c_{-\mathbf{k}\downarrow}^\dagger \\ e^{i\phi}\sin(\theta/2) c_{\mathbf{k}\uparrow} - \cos(\theta/2) c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}.$$
+And similarly, the inverse transformation, $\begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix} = U \begin{pmatrix} \alpha_{\mathbf{k}} \\ \beta_{\mathbf{k}}^\dagger \end{pmatrix}$, which will also be useful for us, is going to be:
+$$\begin{pmatrix} \cos(\theta/2) \alpha_{\mathbf{k}} + e^{-i\phi}\sin(\theta/2) \beta_{\mathbf{k}}^\dagger \\ e^{i\phi}\sin(\theta/2) \alpha_{\mathbf{k}} - \cos(\theta/2) \beta_{\mathbf{k}}^\dagger \end{pmatrix}.$$
+
+[00:39:05]
+[Lecturer]: Okay? And also we need to write what are these—so now I'm going to erase all this, and let me write explicitly what is $\cos(\theta/2)$:
+$$\cos(\theta/2) = \frac{1}{\sqrt{2}}\sqrt{1 + \cos\theta} = \frac{1}{\sqrt{2}}\sqrt{1 + \frac{\epsilon_{\mathbf{k}}}{E_{\mathbf{k}}}},$$
+and
+$$\sin(\theta/2) = \frac{1}{\sqrt{2}}\sqrt{1 - \cos\theta} = \frac{1}{\sqrt{2}}\sqrt{1 - \frac{\epsilon_{\mathbf{k}}}{E_{\mathbf{k}}}}.$$
+Okay, so this is just—this is generally useful to diagonalize $2\times 2$ Hamiltonians, which is about 30% of what you do in physics, so you should know this. This is a good example, but this is kind of generic.
+
+[00:40:25]
+[Lecturer]: This transformation is known as the Bogoliubov transformation. Okay, and we've already encountered a Bogoliubov transformation when we did the superfluid problem. We did mean field; it was very similar in spirit. We took small fluctuations, neglected the fluctuations squared, and so on and so forth. But if you remember, then we used $\cosh$ and $\sinh$ functions, and the reason was because we needed a transformation which is canonical in the sense that it preserves the commutation relations. For bosons, you need to use hyperbolic cosine and hyperbolic sine functions when you do a Bogoliubov transformation. For fermions, you can use $\cos$ and $\sin$, which is more convenient because the canonical transformation is also unitary. Okay, just a rotation.
+
+[00:41:30]
+[Lecturer]: Um, okay, so we diagonalized the Hamiltonian, that's nice. Um, let me say something about the dispersion. So the point is, if we look at this Hamiltonian, okay, and we draw—basically we draw $\epsilon_{\mathbf{k}}$ versus $k$, then we're going to have something like this, okay, where this is basically $k_F$, okay. This is, you know, this is like, I don't know, $\frac{k^2}{2m} - \mu$, something like that.
+
+[00:42:20]
+[Lecturer]: Then we can draw also $-\epsilon_{-\mathbf{k}}$, would basically look something like this. And that's what sits here; these are the holes. So this would be like the down particle, and this would be the up particle. And what we see is that superconductivity is essentially—you can view it as a hybridization between two bands. Okay? Now it's engineered in a way that we have this kind of symmetry because we took the same band and just flipped it. Inherently it has what we call a particle-hole symmetry, which is special for these cases. So once we add $\Delta$, what does $\Delta$ do? It creates an avoided crossing between these bands. So instead of having this crossing here, we're going to have some hybridization here and here, okay? And here we have $\Delta$, and here we have $\Delta$. Where this lower branch is now what we would call $\beta^\dagger$, and this upper branch is what we would call $\alpha$. Okay? Once we switched and—
+
+[00:43:30]
+[Lecturer]: would call $\beta^\dagger$, and this upper branch is what we would call $\alpha$. Okay? Once we switched and or took $\beta^\dagger$ the way we decided to, then actually you can see that it's like flipping this dispersion and then all the excitations are positive in energy. Because for fermionic systems, I don't know if you ever thought about it, fermionic systems are such that everything below zero is occupied, everything above zero is not occupied at zero temperature. So if the dispersion looks like this, it means that everything here is occupied, and then we have a lot of Bogoliubov excitations that are occupied and a bunch of Bogoliubov excitations that are not occupied.
+
+[00:44:15]
+[Lecturer]: This is a useful way to interpret it if we want to think about it like a semiconductor kind of model. So you have everything occupied, you have a band gap, which is $\Delta$. Okay? By the way, this is $2\Delta$, this is not $\Delta$, this is $2\Delta$. You have a band gap of $2\Delta$, which is exactly what you need, the energy you need to break a Cooper pair. But there is another—but I chose to write it the other way around. By the way, the only thing you really need to do in order to do this semiconductor description is just call this $\beta$ and this $\beta^\dagger$, and that's it, you're done. But then you'll have a minus sign, and the problem with this interpretation is that whatever you're left here is not the ground state energy anymore, because you need to occupy all these states.
+
+[00:45:10]
+[Lecturer]: Now, why did I choose to write it like this? Because then you see that at zero temperature, we have no excitations. And each excitation can be interpreted as breaking a Cooper pair, and then the ground state energy is what is written here. That's basically the energy with no Bogoliubov excitations. And what these excitations describe—they describe basically fermionic excitations. Every time we break a Cooper pair, we create two fermions. And these fermions have energy, and this energy is denoted by these excitations. And that's something that Ginzburg-Landau theory does not capture. There are no fermions in Ginzburg-Landau theory. These excitations don't exist in Ginzburg-Landau theory. In fact, the Ginzburg-Landau theory that we wrote assumes no Bogoliubov excitations. They don't exist.
+
+[00:46:05]
+[Lecturer]: Okay? So this is what BCS theory gives us that Ginzburg-Landau theory doesn't give us: it gives us the fermionic side of the picture. Okay? Now, often, in many cases—for example, if you would take a superfluid which is not a superconductor, like helium-3. It starts from fermions, you cool it down, it turns out that below, I don't know, 100 mK or whatever, helium-3 becomes a superfluid. So first they pair, then they create a—then the low-energy excitations would be the Goldstone mode of this superfluid. And it would be much lower in energy than this gap. And then it's fine, then the Ginzburg-Landau theory, basically if you really focus on the low-energy physics, it's just that.
+
+[00:47:05]
+[Lecturer]: But in a superconductor, once you charge them, then this Goldstone mode gets Higgsed away and it becomes actually the plasma frequency. So suddenly it becomes huge in energy. And then the lowest-energy excitations can sometimes be the fermions. And this is what happens in BCS theory. So in BCS theory, suddenly it's much more important: if you want to capture the low-energy asymptotic behavior, you know, you want to focus on what you expect to see, like the lowest-energy excitations which you can capture, then suddenly the fermions, the fermionic excitations become important. And this is why BCS theory also was so important, because all this wasn't captured by Ginzburg-Landau theory. So for example, we will, at the end of this lecture, we will see the specific heat, for example. So people measured the specific heat of superconductors, and Ginzburg-Landau theory wasn't anything near that. Couldn't explain this phenomenon.
+
+[00:48:15]
+[Lecturer]: Okay. Um. So, okay, so all this is nice and good, but there is an elephant in the room. Okay? And the elephant is the fact that we don't know what $\Delta$ is. Okay, we just assumed some $\Delta$. But in order to complete the story, we need to determine $\Delta$ self-consistently. So how do we do that? This is the basics of mean-field theory.
+
+[00:48:50]
+[Lecturer]: What we do is we write $\Delta$ is equal—we defined it. So it's basically $\frac{1}{L^3} \sum_{\mathbf{k}} V \langle c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} \rangle$. There is a $V$ here: $c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow}$. Okay? And here it's very important to be exact, so I'm writing exactly what we wrote before. Every time someone leaves the room, it's like two-thirds of the class just got up and left. It's a dramatic effect.
+
+[00:49:40]
+[Lecturer]: Okay, so now, how do we solve this guy? Well, I remind you that these $c$'s do not diagonalize the Hamiltonian. The Hamiltonian that is diagonal is this. You see, the beauty of this Hamiltonian is that these guys will be occupied according to the Fermi-Dirac distribution, because they're fermionic excitations. That's actually the meaning of quasiparticles: the fact that we wrote some effective theory that has these kind of excitations, basically like a quadratic Hamiltonian, and at low energy these are the excitations that you start populating as if they're like free fermions. They're not really free fermions—they emerge from some interacting Hamiltonian as a mean-field solution, they have some inherent interaction effect in them, which is this gap and so on and so forth—but on top of this interacting ground state, there is, you know, bubbling are these excitations, and we take advantage of that.
+
+[00:50:45]
+[Lecturer]: So now we write, you see, instead of this $c_{-\mathbf{k}\downarrow}$, we will take this guy dagger. Okay? And instead of this $c_{\mathbf{k}\uparrow}$, we will take this guy. Now, I'm also going to assume that $\phi = 0$. Why can I assume that $\phi = 0$? Assuming that $\phi = 0$ is like assuming that this $\Delta$ is real. Now I can always do that because I have—sorry, this is a—I remind you that if this is a superfluid, this is a spontaneous symmetry breaking. If this is a real superconductor, then I can just do a gauge transformation. In any case, I can get rid of this, and that's just going to be convenient because then I don't need to track these guys.
+
+[00:51:40]
+[Lecturer]: Anyways, I get $\frac{V}{L^3}$ expectation value of this guy, this guy daggered, so I have:
+$$\left\langle \left( \sin\frac{\theta}{2} \alpha_{\mathbf{k}}^\dagger - \cos\frac{\theta}{2} \beta_{\mathbf{k}} \right) \left( \cos\frac{\theta}{2} \alpha_{\mathbf{k}} + \sin\frac{\theta}{2} \beta_{\mathbf{k}}^\dagger \right) \right\rangle$$
+Okay? Now, because this Hamiltonian—the advantage of doing this in the diagonal basis is that now there are no correlations between $\alpha$ and $\beta$. So, you know, this expectation value will give me the Fermi-Dirac distribution, and this will give me $1$ minus the Fermi-Dirac distribution of the $\beta$'s. Okay?
+
+[00:52:55]
+[Lecturer]: So I get—what do I get? I get $\frac{V}{L^3}$—oh, this is $\frac{V}{L^3} \sum_{\mathbf{k}}$. Eh, blah blah blah blah blah. So I get $\sum_{\mathbf{k}} \sin\frac{\theta}{2} \cos\frac{\theta}{2}$, and then I get $n_{\mathrm{FD}}(E_{\mathbf{k}})$, this is from these guys, and then I get $+ (1 - n_{\mathrm{FD}}(E_{\mathbf{k}}))$ coming from these guys. Okay?
+
+[00:53:55]
+[Lecturer]: And then I want to point out that this guy, according to everything we wrote on this board, okay, is $-\sin\theta$. Right? Because I remind you that $\sin\theta$ had this minus here.
+
+[00:54:25]
+[Student]: Why $-\sin\theta$?
+
+[00:54:30]
+[Lecturer]: Because of this $\Delta$. Because the way we defined these guys, you multiply them.
+
+[00:54:40]
+[Student]: Ah, okay.
+
+[00:54:42]
+[Lecturer]: Okay? Um, and this guy is—what is this? This is the hyperbolic tangent of $E_{\mathbf{k}} / (2T)$, $\tanh\left(\frac{E_{\mathbf{k}}}{2T}\right)$. As Joseph did. Okay.
+
+[00:55:20]
+[Lecturer]: So overall we get that this is equal to $\frac{V}{L^3} \sum_{\mathbf{k}}$...
+
+[00:56:00]
+[Lecturer]: Um, let's write here $\frac{\Delta}{E_{\mathbf{k}}} \tanh\left(\frac{E_{\mathbf{k}}}{2T}\right)$. So we get—this is what we call the gap equation. Okay, and now we need to solve this gap equation in order to determine what $\Delta$ is. And notice that this gap equation is not a linear equation. Okay? But let's solve it, and then maybe we can go on a break.
+
+[00:56:55]
+[Lecturer]: So, I first want to mention that $\frac{1}{L^3} \sum_{\mathbf{k}}$, I will write this as $\int_{-k_D}^{k_D} dk \, k_F^2$, which means that I'm going to do a small integral over the relevant range. So I remind you, all the sums over $\mathbf{k}$ and so on and so forth are just in this ring. Okay, so we have like this is $k_F$, and we have a ring, and this is like, you know, the width of this thing is like $2k_D$. Okay? And maybe I shouldn't call this $k$, let's call it $q$, I don't know. $q$ is like, you know, the distance from the Fermi energy. Okay, so this is some small—um, yeah.
+
+[00:58:10]
+[Lecturer]: So then I obtain the equation: $V$, and then I have $k_F^2$—ah, sorry, and this is divided by $2\pi^2$. Right, in 3D. Let's assume that we're doing 3D for now. Um, is this clear why it's $2\pi^2$? Or any questions? Okay, let me do this a little bit slower. So this thing is $\frac{d^3k}{(2\pi)^3}$. But now we're assuming that everything is spherically symmetric, because in the integral, you see, everything depends only on the magnitude of $k$. This is $k$.
+
+[00:59:15]
+[Lecturer]: So we can make an expansion around the Fermi surface, so we have basically $k_F^2$, okay, divided by—now imagine that we did an integral over $\phi$, the angle $\phi$ of $\mathbf{k}$, from $0$ to $2\pi$, so we get $2\pi$. We did an integral over $\cos\theta$ from $-1$ to $1$, so we get $2$. So we get $2\pi^2$ left, that's what we get. And then we have an integral from $k_F - k_D$ to $k_F + k_D$ of $dk$. That's what we have left. That's it. Okay?
+
+[01:00:10]
+[Lecturer]: And this thing, I will call this $q$, so $q$ will be relative to this thing. So I have here $\frac{1}{2\pi^2} \int_{-k_D}^{k_D} dq$, and then I have $\frac{\Delta}{\sqrt{(v_F q)^2 + \Delta^2}}$—oh, so now $\Delta$ is real, so just let's call it $\Delta^2$—times $\tanh\left(\frac{\sqrt{(v_F q)^2 + \Delta^2}}{2T}\right)$. $T$ is the temperature.
+
+[01:01:00]
+[Lecturer]: Yeah, I want you to notice—so a few things to notice. First of all, we can of course cancel this here and here, and then just make this into $1$. Um, second thing I want to point out is that if we take $\Delta$ to zero—okay, maybe let's leave that for later. Second thing, let's define $v_F q$ as equal to $\epsilon$. Okay? Then, if we define this, then we get the equation is equal to $\lambda \int_{-\omega_D}^{\omega_D} d\epsilon$... Oh, wait a second. Probably I made a mistake with the $1/2$ here. Hold on one moment, one moment.
+
+[01:02:50]
+[Lecturer]: This is important. This is a factor of two. Factor of two is always very important. I made some sort of mistake here with the factor of two. One second. Where did I define $\lambda$? Where did I define $\lambda$? $\lambda, \lambda, \lambda, \lambda$. No.
+
+[01:03:30]
+[Lecturer]: Okay, so let's call this $\frac{\lambda}{2}$. I'll explain in a moment. And here we have $d\epsilon \frac{1}{\sqrt{\epsilon^2 + \Delta^2}} \tanh\left(\frac{\sqrt{\epsilon^2 + \Delta^2}}{2T}\right)$. Okay, this is a nice compact form, where $\lambda$ is equal to $\frac{k_F^2}{\pi^2 v_F} V$, which is the density of states times $V$: $\nu(0) V$.
+
+[01:04:30]
+[Lecturer]: Okay, this is this $\lambda$, and this has no dimensions—it's a dimensionless parameter. Okay? And by the way, the density of states, I remind you, tells us how many states are in a small window $\delta\epsilon$. Okay? And $V$ has units of one over density of states—energy times volume, basically. So the product of these two tells us something about the ability of the interaction to mix states.
+
+[01:05:20]
+[Lecturer]: Okay? When $V$ is much smaller than the inverse density of states, it means that if you take a small piece of the system, a small volume, then you're going to get some quantization of states there, and the effective interaction strength at that volume is going to be smaller than the level spacing. So it can't mix states; it means that the interaction is probably not going to do anything dramatic. On the other hand, if $V$ is much larger than one over the density of states ($\lambda > 1$), it means that it mixes—it will have a dramatic effect.
+
+[01:06:00]
+[Lecturer]: So we know that in order to have some interaction effect, $\lambda$ needs to be of order $1$. Okay? So when we do perturbation theory, for example, we can only say something asymptotic in the limit of small $\lambda$. Then we can try and make some expansion of all sorts of results in terms of small $\lambda$. Okay, so we could imagine trying to do some sort of power series in $\lambda$. Okay. Now let's continue. So let me continue it here.
+
+[01:06:45]
+[Lecturer]: Oh, hold on, let me write here above something. Let me write somewhere that $H_{\text{MF}} = \sum_{\mathbf{k}} E_{\mathbf{k}} (\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{\mathbf{k}}^\dagger \beta_{\mathbf{k}}) + E_{\text{GS}}$, and this $E_{\text{GS}}$ is equal to $\sum_{\mathbf{k}} (\epsilon_{\mathbf{k}} - E_{\mathbf{k}}) + \frac{\Delta^2 L^3}{V}$. This is just—let's keep that. Now let's solve this integral, and let's start from zero temperature.
+
+[01:07:55]
+[Lecturer]: So in the limit $T = 0$, this $\tanh$ just becomes $1$. So we just need to do this integral, and that is very easy because the integral of this is the inverse hyperbolic sine function. First of all, one thing I want to point out is that let's erase this, put $\lambda$ here, and put $0$ [as the lower limit]. We can always do that because everything here is symmetric in $\pm\epsilon$. And then we get $\frac{1}{\lambda}$—okay, so we can also erase $\lambda$ here and write $\frac{1}{\lambda}$ is equal to that, which is nice.
+
+[01:09:00]
+[Lecturer]: Okay, so we get $\frac{1}{\lambda} = \operatorname{arsinh}\left(\frac{\omega_D}{\Delta}\right)$. And that implies that $\frac{\omega_D}{\Delta} = \sinh\left(\frac{1}{\lambda}\right)$. Or in other words, $\Delta = \frac{\omega_D}{\sinh(1/\lambda)}$. But we didn't discuss this—it turns out that this theory is only valid when $\lambda$ is small, for reasons that you can't understand right now; I didn't explain it.
+
+[01:10:00]
+[Lecturer]: So in that limit, we can say that this is $2\omega_D e^{-1/\lambda}$, right? Because the $\sinh$ has an exponential and an exponential of minus this, and if we take $\lambda$ to be small, then it's going to be dominated by that. Okay, so this is a very well-known result. Ah, there's a $2$ here—why $2$? Because it's $1/\sinh$. Right, $\sinh(1/\lambda) = \frac{e^{1/\lambda} - e^{-1/\lambda}}{2}$. This is this $2$. So this is a well-known result of BCS theory. This is the size of the gap.
+
+[01:10:50]
+[Lecturer]: And I want you to notice something very important. Do you know how you call this? What is this form? If I would want to think about this in the space of $\lambda$—let's say I want to think about this function as a function in the space of $\lambda$—what does this function have at $\lambda = 0$? How is this...?
+
+[01:11:15]
+[Student]: It's a... it's going to zero...
+
+[01:11:20]
+[Lecturer]: Well, it's going to zero, but it's a singularity. It has a singularity, right? How do you call this singularity, do you know?
+
+[01:11:30]
+[Student]: Essential singularity.
+
+[01:11:32]
+[Lecturer]: It's an essential singularity, exactly. And what does an essential singularity mean? What do we mean when we say essential singularity?
+
+[01:11:40]
+[Student]: That we cannot expand around zero.
+
+[01:11:45]
+[Lecturer]: Exactly. So you can't write this as a power series; you cannot write an asymptotic power series, okay, around this. And this tells us that this is a non-perturbative result. We couldn't have obtained this, we couldn't have imagined obtaining this from some sort of perturbation theory expansion in $\lambda$. Okay? Because as you make $\lambda$ smaller and smaller, basically higher and higher terms become more and more important.
+
+[01:12:40]
+[Lecturer]: And this is something that you will find common in mean-field theory. Mean-field theory is non-perturbative. Okay, it gives us non-perturbative results, but still this result is actually only accurate at small $\lambda$. And we could never imagine obtaining this result from perturbation theory. Okay, what we have—okay, so we arrived at this result. Now let's also use this to compute $T_c$.
+
+[01:13:15]
+[Lecturer]: Okay, so how do we compute $T_c$? So regarding what we talked about before, Joseph, all your integrals should in the end come up somehow to integrals like this, which you can do at temperature zero because it's just the inverse hyperbolic sine function. Okay, so to obtain $T_c$, we assume $\Delta = 0$.
+
+[01:14:05]
+[Lecturer]: So basically what this equation is telling us—this is a self-consistency equation—and if you remember, we started with $\Delta$ here and $\Delta$ there. And as we teach any high school student, or even before that, if you eliminate something from the function, you need to remember that zero is also a solution. Okay, so you can't divide by zero. Okay? So $\Delta = 0$ is always a solution of this equation.
+
+[01:14:45]
+[Lecturer]: But what we're searching for is not just the $\Delta = 0$ solution, but the first non-trivial solution. And the way you can imagine doing this is that we're looking for the other branch, which is this branch. So once we eliminate $\Delta$, we want to know when this branch develops a solution, but we want to set $\Delta$ here and $\Delta$ here to zero. So basically we can obtain $T_c$ by solving the equation:
+$$\frac{1}{\lambda} = \int_0^{\omega_D} \frac{d\epsilon}{\epsilon} \tanh\left(\frac{\epsilon}{2T_c}\right).$$
+
+[01:15:40]
+[Lecturer]: And here you can see something important, which I should have already mentioned before, is that there's always a solution. There's always a solution in the sense that if you have fermions and they have an attractive interaction, they will always become superconducting. Okay? And you can see this from here, because what this function does is that when $\epsilon \ll T_c$, okay, then this is linear—right, if I draw the hyperbolic tangent, it looks like this.
+
+[01:16:25]
+[Lecturer]: So then this $\epsilon$ and this $\epsilon$ cancel, and you get a finite result. Now, if $\epsilon \gg T_c$, then it diverges—sorry, then it goes like $1/\epsilon$. And what that tells you is that this $T_c$ here basically cuts off the integral. Now, the range here is basically of order $2T_c$. Okay? So once we take $T_c$ to be smaller and smaller and smaller, the cutoff for this divergence—this $1/\epsilon$ logarithmic divergence—becomes smaller and smaller and smaller. So it means that, you know, no matter how tiny $\lambda$ is, we can always find a $T_c$ such that this integral would be large enough and satisfy the equation.
+
+[01:17:40]
+[Lecturer]: And this is a very important result because it's not very easy to destabilize a Fermi liquid. I'm not teaching Fermi liquid theory, but in Fermi liquid theory, one can show—or argue—for the stability of the Fermi surface with interactions. This was basically one of Landau's huge contributions: to notice that if you take into account interaction effects on top of a Fermi liquid, you find that as you lower and lower the energy around the Fermi surface, then the phase space for scattering becomes more and more limited. And as a result, the quasiparticles have a lifetime which becomes longer and longer and longer, until you get sharp quasiparticle excitations at the Fermi surface, which was an argument for the stability of the Fermi surface.
+
+[01:18:45]
+[Lecturer]: But Landau did not think about these kind of processes—these scattering processes that scatter antipodal states across the Fermi surface—and these actually lead to an instability. They destroy the Fermi liquid. The Fermi liquid is unstable to these kind of processes, and basically it means that it's unstable to any attractive interaction. Given an attractive interaction, it will also have attraction in this channel. By the way, that's another thing you should notice: that this equation doesn't have a solution if $\lambda$ is negative. $\lambda$ is negative means a repulsive interaction.
+
+[01:19:30]
+[Lecturer]: So that's another thing that it might be good to point out, and this is something that, for example, Amir is studying right now: if you take a generic screened interaction, you will find that there is always some high angular momentum channel. Okay? So here we took $\Delta$ to be a constant, which is like the $s$-wave singlet superconductivity. By the way, the interaction we took was singlet-singlet interaction, but a generic interaction will contain also triplet-triplet and so on and so forth, and you can have higher angular momentum channels, and we neglected all of these. But if you allow all these things to happen, you'll find that for a generic screened interaction, there is always some attractive channel at high angular momentum.
+
+[01:20:20]
+[Lecturer]: And then it implies that at low enough temperature any metal becomes superconducting because of this. So what it implies is that as long as you have time-reversal symmetry—and you're not thinking about quantum Hall states and all sorts of stuff like that—at least this is common knowledge, which is what Amir is trying to challenge right now: that the superconducting ground state is inevitable. Any metal, at least from the conceptual point of view, is a superconductor at zero temperature.
+
+[01:20:55]
+[Lecturer]: Now, what you see from this expression is that if $\lambda$ is tiny, $T_c$ might need to be also very, very, very tiny in order to obtain it. But it's always there. So it means that these kind of processes always destabilize the Fermi surface. And if I already talked about the stability of a Fermi surface, there is another way to destabilize a Fermi surface, and that is if you couple the fermions at the Fermi surface to a soft boson—in the sense of a Goldstone boson, for example—and you couple it to the Fermi surface in a way that can alter the Fermi surface. This is what happens near quantum critical points, for example. I don't want to get too much into the details, then this is another way to destabilize the Fermi surface.
+
+[01:21:55]
+[Lecturer]: But it's very hard to destabilize Fermi surfaces, and this is one of the ways. And then this equation—okay, so we can solve this equation kind of in a rough way. So maybe a rough way would be to say that the integral from $0$ to $\omega_D$ of $\frac{d\epsilon}{\epsilon} \tanh\left(\frac{\epsilon}{2T_c}\right)$ is more or less like an integral from $0$ to $2T_c$, which is the small-$\epsilon$ regime, $d\epsilon$, plus the integral from $2T_c$...
+
+[01:22:10]
+[Lecturer]: ...$0$ to $2T_c$, which is the small $\epsilon$ regime, $d\epsilon$, plus the integral from $2T_c$ to $\omega_D$, $\frac{d\epsilon}{\epsilon}$. Which is basically like, you know, it's basically like approximating this function like a line, you know, and making a sharp transition to a constant which is $1$. And then this thing gives us $2T_c + \ln(\omega_D / 2T_c)$. And, you know, and then you can see that you get—so we can move this to the other side—we get that $\ln(\omega_D / 2T_c) = 1/\lambda - 2T_c$, and then we invert this and we get that $T_c = (\omega_D / 2) e^{-1/\lambda + 2T_c}$.
+
+[01:23:25]
+[Lecturer]: Ah, sorry, this is—no, no, no, no, no. Ah, this is, yeah, this is going to be a bit more tough to calculate. Then we need to do a—wait a second. Now then it's a bit—yeah, how would I do this? One moment.
+
+[01:24:10]
+[Lecturer]: Oh, wait a second, wait a second. No, no, no, no, no. Something here is problematic. Oh, no, no, no, I can't—wait, wait, wait. I'm doing שטויות, I'm doing שטויות and you're not stopping me. This guy here is—sorry, this is $d\epsilon / 2T_c$. $d\epsilon / 2T_c$, right? Because when I do a linear expansion, this has to have no dimensions.
+
+[01:24:55]
+[Lecturer]: Sorry, so this gives $1/\lambda = 1 + \ln(\omega_D / 2T_c)$, which gives us that $T_c = (\omega_D / 2) \cdot e \cdot e^{-1/\lambda}$. Okay, or maybe we can write here $+1$. Okay, this is like a rough way of doing this integral. But you can do better than that, and the result that we get from doing some more sophisticated integration is this result, where $\gamma$ is the Euler constant, $0.577\dots$. Okay?
+
+[01:26:05]
+[Lecturer]: So this is the result for $T_c$, and this leads to one of the famous predictions of BCS theory. This leads to one of the famous predictions of BCS theory: that $T_c / \Delta$, right, is equal to $e^\gamma / \pi$—this is $\pi$ by the way, this is not $p$—$e^\gamma / \pi$, which is $1 / 1.764$. Or in other words, $\Delta / T_c = 1.764\dots$. Okay?
+
+[01:27:10]
+[Lecturer]: And this is a well-known prediction of BCS theory. And in my notes there is a comparison between a bunch of superconductors like aluminum, tin, niobium, all sitting on the line. But if you look at some unconventional superconductors, like—so you can take first of all cold atom gases that are close to the Feshbach resonance where the coupling is very strong, or you can look at whatchamacallit, high-$T_c$ superconductors, organic superconductors, and so on and so forth—and you'll see that they deviate from this relationship, and typically it's above.
+
+[01:28:15]
+[Lecturer]: In the sense that what happens in a strongly correlated superconductor is that $\Delta > 1.764 T_c$. So for a strongly correlated superconductor, this is what we have. And the idea is that you can imagine that the interactions are very strong, so they lead to a very strong gap. But what destroys superconductivity and gives us $T_c$ is not the closing of the gap, but some other fluctuations which are not taken into account. So for example, like phase fluctuations, for example, can lead to a BKT-type transition, and that's just an example. Okay? But the stiffness—say the stiffness of the superconductor is much weaker, and then we get that $\Delta$ is actually larger than this relationship.
+
+[01:29:25]
+[Lecturer]: Okay, now let's talk about the BCS wave function. Any questions about this?
+
+[01:29:45]
+[Lecturer]: So we can derive the BCS wave function by demanding that it has no Bogoliubov quasiparticles, that $\alpha_{\mathbf{k}} |\text{GS}\rangle = \beta_{\mathbf{k}} |\text{GS}\rangle = 0$. So this is basically our ground state. Our ground state is a state that if we act on it with the destruction operators of Bogoliubov, then it gives us zero.
+
+[01:30:20]
+[Lecturer]: And then I remind you—what I erased already, let's see—is that $\alpha_{\mathbf{k}}$, the operator, is $\cos(\theta_{\mathbf{k}}/2) c_{\mathbf{k}\uparrow} + \sin(\theta_{\mathbf{k}}/2) c^\dagger_{-\mathbf{k}\downarrow}$. Okay? Yes. Okay. So let's call this $|\text{GS}\rangle$, ground state. Okay? So what we find therefore is that the condition is that $\cos(\theta_{\mathbf{k}}/2) c_{\mathbf{k}\uparrow} |\text{GS}\rangle = -\sin(\theta_{\mathbf{k}}/2) c^\dagger_{-\mathbf{k}\downarrow} |\text{GS}\rangle$. So let's work with that.
+
+[01:32:00]
+[Lecturer]: So if we look at this structure, okay, we can make an ansatz that the ground state is a coherent state of the $c_{\mathbf{k}\uparrow}$'s. Okay, because we're acting with $c_{\mathbf{k}\uparrow}$ and we get something. Okay, actually we can read it from here: we can say that $c_{\mathbf{k}\uparrow} |\text{GS}\rangle = -\tan(\theta_{\mathbf{k}}/2) c^\dagger_{-\mathbf{k}\downarrow} |\text{GS}\rangle$.
+
+[01:32:50]
+[Lecturer]: And therefore we can conclude that the ground state—okay, so first of all let me remind you that we had this relation, so this is a reminder: $c |\eta\rangle = \eta |\eta\rangle$, where the state $|\eta\rangle = e^{-\eta c^\dagger} |0\rangle$ acting on the total vacuum. The vacuum in our case is going to be the Fermi sea state.
+
+[01:34:00]
+[Lecturer]: So using this, we can just, you see, we can just plug this guy here, where instead of $c^\dagger$, we have this $c^\dagger_{\mathbf{k}\uparrow}$. So all we really have is just $e^{\tan(\theta_{\mathbf{k}}/2) c^\dagger_{-\mathbf{k}\downarrow} c^\dagger_{\mathbf{k}\uparrow}}$ acting on the vacuum. Okay, and we also need some sort of—so this is the ground state. Now this is of course supposed to be relevant for every $\mathbf{k}$, so we need to add here some normalization and a product over all $\mathbf{k}$.
+
+[01:35:00]
+[Lecturer]: Okay, and $\tan(\theta_{\mathbf{k}}/2)$, you know, we know it. This is basically $\sqrt{(1 - \cos\theta_{\mathbf{k}}) / (1 + \cos\theta_{\mathbf{k}})}$, right? So now the only thing we have left to verify is the normalization. So assuming this state is normalized, we can just compute the normalization by looking at $\langle \text{GS} | \text{GS} \rangle$ and demanding that this is $1$. But this gives us $\frac{1}{\mathcal{N}^2} \prod_{\mathbf{k}} (1 + \tan^2(\theta_{\mathbf{k}}/2))$.
+
+[01:36:15]
+[Lecturer]: So we can conclude that this $1/\mathcal{N}$—each factor of $1/\mathcal{N}$—is, okay, so we can conclude that $\mathcal{N} = \sqrt{1 + \tan^2(\theta_{\mathbf{k}}/2)}$.
+
+[01:36:50]
+[Lecturer]: And then—sorry, so let's write it the other way around. Let's assume that the $\prod_{\mathbf{k}}$ has the $1/\mathcal{N}$ here, so we have all these factors for all $\mathbf{k}$. But this guy just gives us $\cos$, right? This gives us $\cos(\theta_{\mathbf{k}}/2)$. What is this? This is $\sqrt{1 + \sin^2(\theta_{\mathbf{k}}/2) / \cos^2(\theta_{\mathbf{k}}/2)}$, which is $1 / \cos(\theta_{\mathbf{k}}/2)$. Okay?
+
+[01:37:55]
+[Lecturer]: So we get that the normalized BCS ground state is $|\text{GS}\rangle = \prod_{\mathbf{k}} \left( \cos(\theta_{\mathbf{k}}/2) - \sin(\theta_{\mathbf{k}}/2) c^\dagger_{\mathbf{k}\uparrow} c^\dagger_{-\mathbf{k}\downarrow} \right) |0\rangle$. And this is sometimes helpful. So if you want to compute, you can do all sorts of computations just with this wave function. Sometimes it's useful; for example, you can compute expectation values in the original Hamiltonian just using this ground state, because this, you see, allows us to go from the ground state in terms of the Bogoliubons—which is destroyed by, you know, $\alpha$ and $\beta$—to the state that is the ground state of the original Fermi liquid, which is destroyed by the $c$'s. So that's sometimes useful if you need it.
+
+[01:39:25]
+[Lecturer]: Another important result is the ground state energy. So what is the energy gain from the condensate? Which is something we also estimated in the Ginzburg-Landau theory. So in the ground state at $T = 0$, we have no excitations, and therefore we just need to compute $E_{\text{GS}}$, which is $\sum_{\mathbf{k}} \left( v_F (k - k_F) - E_{\mathbf{k}} \right) + L^3 \Delta^2 / V$.
+
+[01:40:55]
+[Lecturer]: But this has, you know, some energy, this will give us some result, but this is not what we're really interested in. We want to know the energy gain from forming the condensate, so we want to compare this to the original energy. So we also have the normal state energy, which is a sum over $\mathbf{k}$, basically $2 \sum_{\mathbf{k}} v_F (k - k_F) \theta(\dots)$
+
+[01:41:30]
+[Lecturer]: ...$k$, basically $2 \times v_F (k - k_F) \times \theta(k - k_F)$—uh, $\theta(k_F - k)$. $k_F$ minus $k$. Okay? So then the energy $\Delta E$ is equal to $E_{\text{GS}} - E_N$. And if it's beneficiary, you know, we gain energy from this, this should come out to be some negative number. And that tells us how much energy the system gains from forming this superconducting state.
+
+[01:42:30]
+[Lecturer]: So let's work that out. By the way, just as a comment—and this is how BCS did it in their paper, the original work—you could also do the same computation using this ground state over the original Hamiltonian. Just take the original interacting Hamiltonian, you can work through—and this appears in the BCS paper—and you can do the same thing. Here we used the mean-field Hamiltonian, which is easier just to have an expression for the ground state energy.
+
+[01:43:05]
+[Lecturer]: Okay, so what do we have? So we have that $\Delta E$ is equal to a sum over $k > k_F$ of $v_F(k - k_F) - E_k$. But for $k < k_F$ we have minus, so we have minus sum over $k > k_F$, and then we have $v_F(k - k_F) + E_k$. Plus this $\Delta^2 L^3 / V$.
+
+[01:43:45]
+[Lecturer]: Okay, so now what do we do now? What do we do? So assuming, you know, all these integrals again are computed up to $\omega_D$, and there's symmetry to, you know, energies above and below $\omega_D$, then what do I want to say? What do I want to say?
+
+[01:44:35]
+[Lecturer]: Yeah, so, okay, so I want to treat this guy, let's call it $p$, okay? And I'm taking $p$ from, you know, $-k_D$ to $+k_D$. So what I want to argue is that this thing is equal to two times—what?
+[Student]: Doesn't that term cancel with the first one?
+[Lecturer]: Which term?
+[Student]: That $p$ with the first—in the first sum, you have the same...
+[Lecturer]: Oh, sorry, this is smaller ($k < k_F$). It's a mistake. Okay? So this is the region of $k > k_F$, the region of $k < k_F$.
+
+[01:45:25]
+[Lecturer]: Okay? So this thing becomes equal to two times the integral—the sum over $k$—which one do I want to take? Hold on, let me see. Ah, yeah, of $k > k_F$. So I'm converting this guy into $k > k_F$. And $E_k$ doesn't depend on $k$ larger or smaller than $k_F$, it's symmetric about that point. So we get $v_F(k - k_F) - E_k$. Okay? Plus this $\Delta^2 L^3 / V$.
+
+[01:46:20]
+[Lecturer]: So now we can make this integral into something. So we can write that this is equal to $2 \times L^3$, the density of states which is $k_F^2 / ((2\pi)^2 v_F)$, the integral from $0$ to $\omega_D$, $d\epsilon$ of $\epsilon - \sqrt{\epsilon^2 + \Delta^2}$, plus $\Delta^2 L^3 / V$.
+
+[01:47:20]
+[Lecturer]: Okay? So what I did—so this is basically this. So here I've just used the fact that $\epsilon = v_F(k - k_F)$, and I made the integral over $0$ to $2\pi$ over the angle $\phi$, and from $-1$ to $1$ of $\cos\theta$, and all the rest just follows like before. Okay? This is not $k$, this is $p$.
+
+[01:47:55]
+[Lecturer]: Now we can just perform this integral, and what we obtain is the following result. So this is an integral one can solve. One gets $L$—okay, and now let's call this guy, let's call him $N(0)$. This is basically the density of states per spin at the Fermi level. Yeah. Okay?
+
+[01:48:35]
+[Lecturer]: So then I get $L^3 N(0) \omega_D^2 \left(1 - \sqrt{1 + \Delta^2 / \omega_D^2}\right) + L^3 N(0) \Delta^2 \ln\left(\frac{\Delta}{\omega_D + \sqrt{\omega_D^2 + \Delta^2}}\right)$. So I swear to you that if you just plug this in Mathematica or something, you'll get this result, it's a straightforward integral. Plus $\Delta^2 L^3 / V$.
+
+[01:50:00]
+[Lecturer]: And now we can just plug in $\Delta = 2\omega_D e^{-1/\lambda}$, okay? And $\lambda = N(0) V$. Okay? So, and here, what you see here, we can neglect—this thing is approximately $\Delta / (2\omega_D)$. You see that? So that means that this gives us minus—basically this whole log just gives us $-1/\lambda$.
+
+[01:50:55]
+[Lecturer]: Okay? Here, what do we have here? So here we can expand this. Okay, so let me start from this. So here we get $-1/\lambda$. Yeah, so we get minus $1/(N(0) V)$.
+
+[01:51:15]
+[Lecturer]: But then the $N(0)$ here cancels with the $N(0)$ there, and then this basically cancels with that. So we're left only with this. So we get that this is equal to $L^3 N(0) \omega_D^2 \left[1 - \left(1 - \frac{\Delta^2}{2\omega_D^2}\right)\right]$. Okay? And then this and this cancel, and we get $-L^3$—oh, sorry, there's $N(0)$ here, forgot $N(0)$. $N(0)$. So we get $-L^3 N(0) \Delta^2 / 2$.
+
+[01:52:20]
+[Lecturer]: Okay? And this gives us the condensation energy. Okay? It is exactly the size of the gap $\Delta$ times the density of states—it's basically the amount of states we can put in $\Delta$. That's what we gain from condensing. And this is a very important result, because for example, if we had the energy—you remember that when we computed $H_{c1}$? That was a very messy calculation that I did back then, but basically we had a vortex, and then there was a line energy, which was built out of two contributions: one was the core energy, and the other one was basically the phase winding, this logarithmic term, whatever.
+
+[01:53:15]
+[Lecturer]: And the core energy is exactly this. So the core energy can be taken to be $\frac{N(0)\Delta^2}{2} \xi^2$. That would be the core energy. This is energy per length. Per length, because when you multiply it by $L^3$ you get energy, and this is, for example, core energy of the vortex. It's the core of the vortex where we need to nullify the order parameter in order to have a vortex.
+
+[01:53:55]
+[Lecturer]: Oh, I seem kind of out of time now. So the last thing I wanted to do is entropy and specific heat. I have 10 minutes, right?
+[Student]: Yeah.
+[Lecturer]: Okay, so let's try and do that in 10 minutes.
+
+[01:54:20]
+[Lecturer]: Another important prediction of BCS theory is the specific heat. So one of the advantages of having these Bogoliubov quasiparticles is that we can treat the problem as if these Bogoliubov quasiparticles are some non-interacting particles that bubble on top of this interacting ground state. And then for example, the change in free energy due to these excitations is just $-T \sum_k \ln(1 + e^{-E_k/T})$.
+
+[01:55:00]
+[Lecturer]: What is this? This is the result that I remind you we got way, way back when, when we computed—when we talked about field integrals, we estimated the free energy of the free particles, free fermions. Now we have these free fermions, and by the way this $k$, we also need to, you know, have this $\alpha, \beta$ thing, so we integrate over two types of particles.
+
+[01:55:30]
+[Lecturer]: And then we can get basically $S$, the entropy, is $-\frac{\partial F}{\partial T}$, right? So we can compute $-\frac{\partial F}{\partial T}$, and this comes out to be $\sum_k \left[\ln(1 + e^{-E_k/T}) + \frac{E_k}{T} n_{FD}(E_k)\right]$.
+
+[01:56:08]
+[Lecturer]: This is just straightforward calculation. And then we can use the fact that $E_k/T = \ln(1 - n_{FD}(E_k)) - \ln(n_{FD}(E_k))$. You can just check this. And that $\ln(1 + e^{-E_k/T}) = -\ln(1 - n_{FD}(E_k))$.
+
+[01:57:05]
+[Lecturer]: And then we can rewrite this $S$, the entropy, as $-2 \sum_k$—this is the sum over $\alpha$ and $\beta$ gives us this $2$, so we have $2$ now because they're identical—$\left[(1 - n_{FD}(E_k))\ln(1 - n_{FD}(E_k)) + n_{FD}(E_k)\ln(n_{FD}(E_k))\right]$.
+
+[01:57:50]
+[Lecturer]: And this is by the way generic for any dispersion relation. It doesn't matter if it's superconducting, due to a magnet, if it's just a regular metal—this is the entropy of a free fermion system. And what it basically counts is, you see, if $n_{FD}$ is only $1$ or $0$—so imagine at zero temperature, $n_{FD}$ is just $1$ or $0$ for example—then you're not going to have any entropy at all. Because, you see, when say $n_{FD}$ is $0$, then this gives $1$ and $1$, it gives us $0$ because it's $\ln(1)$, and here it's $0 \times \ln(0)$ which is also $0$. So basically it just gives us $0$. But only in between, when we have some excitations which are partially occupied, then we start to have entropy.
+[Student]: It's like saying at $T=0$ there's no uncertainty of how the system will arrange.
+[Lecturer]: Yes, exactly. Exactly. Or at least it's to some extent.
+
+[01:59:10]
+[Lecturer]: Okay, now we can compute $C_V$, the specific heat at constant volume, which is $T \frac{\partial S}{\partial T}$, which in our case is $2 \sum_k \frac{\operatorname{sech}^2(E_k / (2T))}{4T^2} \left(E_k - T \frac{dE_k}{d\Delta} \frac{d\Delta}{dT}\right) E_k$—fun times!
+
+[02:00:00]
+[Lecturer]: And this is equal to $2 \sum_k \frac{\operatorname{sech}^2(E_k/(2T))}{4T^2} \left(E_k^2 - \frac{T}{2} \frac{d}{dT}(\Delta^2)\right)$. Okay, so this is a much more useful term, and now we can estimate this term in two different limits. One limit is where $T$ goes to $0$.
+
+[02:00:45]
+[Lecturer]: So in the limit—yeah, actually I now noticed that I forgot to mention something. So, our general equation before was $1/\lambda$ was equal to a sum over $k$—or maybe let's write it like this: $\int_0^{\omega_D} d\epsilon \frac{\tanh(\sqrt{\epsilon^2 + \Delta^2}/(2T))}{\sqrt{\epsilon^2 + \Delta^2}}$, right?
+[Student]: Right.
+
+[02:01:25]
+[Lecturer]: So we solved this in two distinct limits: we got here $\Delta(0)$—this is $T$, this is $\Delta(T)$, okay?—and we obtained here $T_c$, and here we obtained $2\omega_D e^{-1/\lambda}$, right? This is the result we got. But in between, it does something like this. Okay, which is something that Yael saw many times. Okay? She's not even smiling, she's suffering that much. You see?
+
+[02:02:00]
+[Lecturer]: But what you can notice is that in this regime the dependence on temperature is very weak. So we can look at this term where we have $\frac{d}{dT}(\Delta^2)$. At small $T$, that basically cancels. So at $T \ll T_c$, $\Delta(T)$ is more or less $\Delta(0)$, and it's a constant of $\Delta$. And then we obtain that $C_V = 2 \int_\Delta^{\sqrt{\omega_D^2 + \Delta^2}} \frac{\operatorname{sech}^2(\epsilon/(2T))}{4T^2} \epsilon^2 \nu(\epsilon) d\epsilon$.
+
+[02:03:20]
+[Lecturer]: Oh, wait a second, I didn't do the density of states. Did I skip the density of states? Oh shoot, I skipped the density of states. So this was supposed to be the superconducting density of states, which I was supposed to do, but I'm out of time. Okay, we can continue this next time. I'll remind you where we were. I will first show you the density of states and then we will continue, but remember this expression, we will use this next time. Okay.
+
+[02:03:55]
+[Lecturer]: So you know, this density of states—just before we conclude, I just want to point out that this $\nu(\epsilon)$ is also something you may encounter many times. If you divide this by $N(0)$, which is the density of states at, you know, the normal state, then here you have $1$, and here you have $\Delta$, here you have $-\Delta$. What you'll find is that this basically diverges [at $\pm\Delta$], and if there's something that smears it, then—and when they do these STM experiments, they see these BCS-like structures. So that's a prediction of BCS theory, and we'll derive this $\nu(\epsilon)$, and we'll derive the specific heat next time, and then we'll do the Gor'kov derivation of the Ginzburg-Landau theory, and with that we'll end the course this year. Unfortunately, not so much, but at least we did something.
+
+[02:05:10]
+[No speech / packing up, end of recording]

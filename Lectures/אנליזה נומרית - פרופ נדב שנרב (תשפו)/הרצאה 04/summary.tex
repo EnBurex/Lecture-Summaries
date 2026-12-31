@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{אנליזה נומרית לפיזיקאים}
+\newcommand{\lecturelabel}{הרצאה \textenglish{4}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=hMpmS4jRU6U}
+\newcommand{\pdftitletext}{אנליזה נומרית לפיזיקאים — הרצאה 4: מציאת שורשים ואופטימיזציה}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURE AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' נדב שנרב \textenglish{|} 16.11.2025]{מציאת שורשים ואופטימיזציה}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{מציאת שורשים בממד אחד ללא נגזרות:} כל משוואה חד-ממדית ניתנת לכתיבה כ-$f(x)=0$. לאחר כליאת השורש (\textenglish{bracketing}) בקטע $[a,b]$ המקיים $f(a)f(b)<0$, \textbf{שיטת הביסקציה} מקטינה את הקטע פי $2$ בכל צעד ($\epsilon_n = \epsilon_0 / 2^n$, התכנסות ליניארית הדורשת $n=\log_2(\epsilon_0/\epsilon)$ צעדים) עד למגבלת דיוק המכונה $\epsilon \approx \epsilon_m \frac{|a|+|b|}{2}$. \textbf{שיטת המיתר} (\textenglish{Secant}) מתכנסת סופר-ליניארית ($\epsilon_{n+1}=C\epsilon_n^{\Phi}$ עם $\Phi=\frac{\sqrt{5}+1}{2}\approx 1.618$) אך עלולה לברוח מן הקטע באזורים שטוחים — כשל שאותו מתקנת \mbox{\textenglish{False Position}}.
+  \item \textbf{מקרים פתולוגיים בכליאת שורש:} שיטות המבוססות על שינוי סימן אינן מאתרות שורשי השקה ללא החלפת סימן, מתכנסות באופן לא צפוי לשורש יחיד כאשר ישנם מספר שורשים בקטע, ועלולות להתכנס בטעות לנקודת אי-רציפות (כגון קוטב $f(x)=\frac{1}{x-x_0}$) שבה מתחלף הסימן.
+  \item \textbf{אופטימיזציה בממד אחד — שיטת חתך הזהב:} למציאת מינימום מקומי ללא נגזרות כולאים את הנקודה באמצעות שלשה $a<b<c$ המקיימת $f(a)>f(b)<f(c)$. דרישת סימטריית צמצום במקרה הגרוע ($Z=2W-1$) ודמיון עצמי בין צעדים ($Z=W-W^2$) מניבות את יחס הזהב $W=\phi=\frac{\sqrt{5}-1}{2}\approx 0.618$, כך שאורך הקטע קטן ליניארית כמו $\epsilon_n = \phi^n \epsilon_0$ תוך הערכה חדשה אחת של $f$ בכל צעד.
+  \item \textbf{שיטת ניוטון–רפסון (\textenglish{Newton--Raphson}) בממד אחד וב-$d$ ממדים:} ליניאריזציית טיילור לסדר ראשון נותנת $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$ עם התכנסות ריבועית סביב שורש פשוט, $\epsilon_{n+1}=\frac{f''(x^*)}{2f'(x^*)}\epsilon_n^2$. לריסון קפיצות גדולות ליד $f'\approx 0$ בודקים ירידה בפונקציית העזר $F=\frac{1}{2}\|\mathbf{f}\|^2$ ומקטינים את הצעד בפקטור $\lambda\in(0,1]$. בממדים גבוהים פותרים בכל צעד מערכת ליניארית עם מטריצת היעקוביאן $J_{ij}=\frac{\partial f_i}{\partial x_j}$: $J(\mathbf{x}_n)\,\delta\mathbf{x}_n = -\mathbf{f}(\mathbf{x}_n)$.
+  \item \textbf{ירידת גרדיאנט (\textenglish{Gradient Descent}):} למינימיזציה מבוססת נגזרות מתקדמים נגד כיוון הגרדיאנט לפי $\mathbf{x}_{n+1}=\mathbf{x}_n-\eta\nabla f(\mathbf{x}_n)$, כאשר $\eta>0$ הוא קצב הלמידה. סביב מינימום חלק הגרדיאנט דועך והצעדים קטנים אוטומטית; שיטה זו מהווה את עמוד השדרה של אופטימיזציה בממדים גבוהים ושל אימון רשתות נוירונים.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{ספר עזר מרכזי:} \textenglish{W. H. Press et al., \textit{Numerical Recipes}} — פרקים בנושא מציאת שורשים של משוואות לא-ליניאריות (פרק~9) ומינימיזציה ואופטימיזציה של פונקציות (פרק~10).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.8em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.6cm} R{4.2cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+פונקציה סקלרית או מערכת פונקציות שאת שורשיה או מינימומה מחפשים & $f(x),\; g(x,y),\; \mathbf{f}(\mathbf{x})$ \\
+נקודת השורש המדויקת ($f(x^*)=0$) או נקודת המינימום המקומי המדויקת & $x^*,\; \mathbf{x}^*$ \\
+קצות קטע הכליאה בביסקציה ($a<b$) או שלשת הכליאה בחתך הזהב ($a<b<c$) & $a,\; b,\; c$ \\
+אורך קטע אי-הוודאות (או השגיאה) התחלתי ובצעד ה-$n$-י, $\epsilon_n = x_n - x^*$ & $\epsilon_0,\; \epsilon_n$ \\
+דיוק המכונה בנקודה צפה ($2^{-23}\approx 1.19\cdot 10^{-7}$ ב-$32$ ביט; $2^{-52}\approx 2.22\cdot 10^{-16}$ ב-$64$ ביט) & $\epsilon_m$ \\
+יחס הזהב הגדול מאחד — סדר ההתכנסות של שיטת המיתר ($\Phi = \frac{\sqrt{5}+1}{2} \approx 1.6180$) & $\Phi$ \\
+יחס הזהב הקטן מאחד — פקטור הצמצום בשיטת חתך הזהב ($\phi = \frac{\sqrt{5}-1}{2} \approx 0.6180$) & $\phi$ \\
+היחסים המנורמלים בחתך הזהב: $W=\frac{b-a}{c-a}$, $1-W=\frac{c-b}{c-a}$, $Z=\frac{b-x}{c-a}$ & $W,\; Z$ \\
+צעד העדכון בשיטת ניוטון–רפסון: $\delta x = x_{n+1}-x_n$ או $\delta\mathbf{x} = \mathbf{x}_{n+1}-\mathbf{x}_n$ & $\delta x,\; \delta\mathbf{x}$ \\
+מטריצת היעקוביאן של מערכת משוואות: $J_{ij} = \partial f_i / \partial x_j$ & $J$ \\
+פונקציית העזר (פונקציית מטרה) לריסון צעדי ניוטון–רפסון: $F(\mathbf{x}) = \frac{1}{2}\sum_i f_i(\mathbf{x})^2$ & $F(\mathbf{x})$ \\
+פקטור ריסון הצעד ($\lambda\in(0,1]$) וקבוע תנאי הירידה המספקת ($\alpha \sim 10^{-4}$) & $\lambda,\; \alpha$ \\
+גודל הצעד / קצב הלמידה (\textenglish{learning rate}) בשיטת ירידת הגרדיאנט & $\eta$ \\
+וקטור הגרדיאנט של פונקציה רב-ממדית: $\nabla f = (\partial f/\partial x_1,\dots,\partial f/\partial x_d)$ & $\nabla f$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: 1D DERIVATIVE-FREE ROOT FINDING
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מציאת שורשים בממד אחד ללא נגזרות}
+
+שתי בעיות יסודיות חוזרות שוב ושוב בפיזיקה חישובית ובלמידת מכונה: \textbf{מציאת שורשים} של משוואות לא-ליניאריות ו\textbf{אופטימיזציה} (מציאת נקודות קיצון של פונקציה). בפרק זה נעסוק תחילה במציאת שורשים במשתנה בודד בשיטות הדורשות את הערכת ערכי הפונקציה בלבד, ללא כל צורך בנגזרותיה.
+
+\subsection[ניסוח הבעיה וכליאת השורש (\textenglish{Bracketing})]{ניסוח הבעיה וכליאת השורש (\textenglish{Bracketing})\timestamp{00:02:47}}
+
+עבור משוואות פולינומיות ממעלה שנייה (כגון $x^2+x+1=0$), שלישית ורביעית קיימות נוסחאות אלגבריות סגורות. לעומת זאת, ממשפט אבל–רופיני ותורת גלואה ידוע כי למשוואה פולינומית כללית ממעלה חמישית ומעלה, כדוגמת
+\begin{equation}
+\label{eq:quintic_example}
+x^5 + x = 1,
+\end{equation}
+אין פתרון כללי באמצעות רדיקלים. הדבר נכון על אחת כמה וכמה עבור משוואות טרנסצנדנטיות, כגון $e^x = \sin x$.
+
+כל משוואה סקלרית ניתנת לניסוח אחיד באמצעות העברת אגפים לצורה התקנית
+\begin{equation}
+\label{eq:root_problem}
+f(x) = 0.
+\end{equation}
+כך, המשוואה $e^x = \sin x$ נכתבת כ-$f(x) = e^x - \sin x = 0$. מטרת האלגוריתם היא לאתר נקודה $x^*$ המקיימת $f(x^*)=0$ בדיוק נומרי נדרש. כאשר למשוואה קיימים מספר שורשים (למשל $\sin x = 0$), השיטות החד-ממדיות שנציג מאתרות שורש יחיד מתוך אזור חיפוש מוגדר.
+
+השלב הראשון במציאת שורש בממד אחד הוא \textbf{כליאת השורש} (\textenglish{bracketing}): איתור שתי נקודות $a < b$ שבהן לפונקציה סימנים מנוגדים, כלומר
+\begin{equation}
+\label{eq:bracketing_cond}
+f(a)\,f(b) < 0.
+\end{equation}
+אם $f$ רציפה בקטע $[a,b]$, משפט ערך הביניים מבטיח קיומו של לפחות שורש אחד $x^* \in (a,b)$.
+
+\subsection[שיטת הביסקציה (חציה) ומגבלת הדיוק הנומרי]{שיטת הביסקציה (חציה) ומגבלת הדיוק הנומרי\timestamp{00:07:53}}
+
+לאחר שהשורש כלוא בקטע $[a,b]$ המקיים $f(a)f(b)<0$, \textbf{שיטת הביסקציה} (\textenglish{bisection}, חציה) מצמצמת את הקטע באופן איטרטיבי על ידי חלוקתו לשניים:
+\begin{enumerate}
+  \item מחשבים את נקודת האמצע $x = \frac{a+b}{2}$ ואת ערך הפונקציה $f(x)$.
+  \item אם $f(x)$ שווה בסימנו ל-$f(a)$ (כלומר $f(a)f(x) > 0$), השורש נמצא בחצי הימני ומעדכנים $a \leftarrow x$; אחרת ($f(a)f(x) < 0$) השורש נמצא בחצי השמאלי ומעדכנים $b \leftarrow x$.
+  \item חוזרים על התהליך עד שאורך הקטע קטן מסף הדיוק הנדרש.
+\end{enumerate}
+
+\begin{defbox}[breakable=false]{התכנסות שיטת הביסקציה}
+יהי $\epsilon_0 = b - a$ אורך הקטע ההתחלתי. לאחר $n$ צעדי חציה, אורך קטע אי-הוודאות הוא
+\begin{equation}
+\label{eq:bisection_conv}
+\epsilon_n = \frac{\epsilon_0}{2^n} \quad \Longleftrightarrow \quad \epsilon_{n+1} = \frac{1}{2}\,\epsilon_n.
+\end{equation}
+מספר הצעדים הנדרש כדי להגיע לדיוק $\epsilon$ נתון אפוא על ידי
+\begin{equation}
+\label{eq:bisection_steps}
+n = \log_2\!\left(\frac{\epsilon_0}{\epsilon}\right).
+\end{equation}
+\end{defbox}
+
+בכל צעד חציה מתווספת בדיוק ספרה בינארית (ביט) אחת מדויקת לייצוג השורש (למשל, צמצום מ-$[0.0_2, 1.0_2]$ ל-$[0.0_2, 0.1_2]$ ואז ל-$[0.01_2, 0.10_2]$). אף שהשגיאה דועכת מעריכית עם $n$, במדעי המחשב ובאנליזה נומרית מכונה יחס מהצורה $\epsilon_{n+1} = C\epsilon_n$ ($0<C<1$) \textbf{התכנסות ליניארית}, שכן מספר הספרות המדויקות גדל ליניארית עם מספר הצעדים. השיטה אמנם איטית יחסית, אך היא \textbf{בטוחה לחלוטין}: כל עוד $f$ רציפה, השורש אינו יכול לברוח מן הקטע הכלוא.
+
+\begin{aibox}[breakable=false]{מגבלת דיוק המכונה וקריטריון העצירה בביסקציה}
+בהמשך לייצוג בנקודה צפה מהרצאה~3, המחשב שומר כל מספר ממשי בצורה $x = a_{\mathrm{m}} \cdot 2^b$, שבה המנטיסה $a_{\mathrm{m}}$ ידועה רק עד כדי דיוק המכונה $\pm \epsilon_m$ ($\epsilon_m \approx 2.22\cdot 10^{-16}$ בדיוק כפול). לפיכך, סביב שורש שגודלו $x^*$, המרווח הקטן ביותר שניתן להבחין בו במחשב הוא
+\begin{equation}
+\label{eq:float_limit}
+(a_{\mathrm{m}} \pm \epsilon_m)\,2^b \sim x^* \pm \epsilon_m x^*.
+\end{equation}
+מכאן שאין טעם לדרוש דיוק מוחלט טוב מ-$\epsilon_m |x^*|$. כקריטריון עצירה יחסי לגודל הקטע בוחרים
+\begin{equation}
+\label{eq:stopping_criterion}
+\epsilon = \epsilon_m \,\frac{|a| + |b|}{2}.
+\end{equation}
+למשל, אם $x^* \sim 1$ ניתן להגיע ל-$\Delta x^* \sim \epsilon_m$, ואילו אם $x^* \sim 10^{20}$ הדיוק המוחלט המיטבי האפשרי הוא $\epsilon_m \cdot 10^{20} \gg 1$ (דרישה לדיוק מוחלט קטן מ-$1$ תגרום ללולאה אינסופית). מנגד, כאשר $x^* \approx 0$ יחסית לסדר הגודל של הבעיה, הנוסחה~\eqref{eq:stopping_criterion} שואפת לאפס ויש לעבור לסף עצירה מוחלט.
+\end{aibox}
+
+\subsection[שיטת המיתר (\textenglish{Secant}) ו-\textenglish{False Position}]{שיטת המיתר (\textenglish{Secant}) ו-\textenglish{False Position}\timestamp{00:13:26}}
+
+כאשר מבקשים להאיץ את ההתכנסות מבלי לחשב נגזרות, ניתן לנצל לא רק את \emph{סימן} הפונקציה אלא גם את \emph{ערכיה}. ב\textbf{שיטת המיתר} (\textenglish{secant method}) מעבירים קו ישר דרך שתי הנקודות האחרונות $(x_{n-1}, f(x_{n-1}))$ ו-$(x_n, f(x_n))$, ובוחרים את הניחוש הבא $x_{n+1}$ כנקודת החיתוך של המיתר עם ציר ה-$x$:
+\begin{equation}
+\label{eq:secant_rule}
+x_{n+1} = x_n - f(x_n)\,\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}.
+\end{equation}
+משוואה~\eqref{eq:secant_rule} מתקבלת מיידית מהשוואת משוואת הישר $y = f(x_n) + \frac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}(x-x_n)$ לאפס. לאחר מציאת $x_3$ מן הזוג $(x_1, x_2)$, מעדכנים ומחברים את $(x_2, x_3)$ למציאת $x_4$, וכן הלאה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_bisection_secant.pdf}
+\end{english}
+\caption{שיטת המיתר (\textenglish{Secant}) ומגבלותיה. (a)~בפונקציה חלקה ומונוטונית, חיבור הנקודות העוקבות $x_1, x_2, x_3$ במיתרים (קווים מרוסקים אדום וכתום) מתכנס במהירות לשורש $x^*$ (נקודה כחולה). (b)~כאשר לפונקציה אזור כמעט שטוח, המיתר דרך $x_2$ ו-$x_3$ (אדום מרוסק) משליך את הניחוש הבא הרחק מחוץ לקטע הכלוא; שיטת \textenglish{False Position} (קו כתום) שומרת על נקודות בעלות סימנים מנוגדים ($x_1$ ו-$x_3$) וכך מונעת בריחה.}
+\label{fig:bisection_secant}
+\end{figure}
+
+קצב ההתכנסות של שיטת המיתר סביב שורש פשוט מהיר משמעותית מן הביסקציה:
+\begin{equation}
+\label{eq:secant_rate}
+\epsilon_{n+1} = C\,\epsilon_n^{\Phi}, \qquad \Phi = \frac{\sqrt{5}+1}{2} \approx 1.618034,
+\end{equation}
+כאשר המעריך הוא בדיוק יחס הזהב שהופיע בהקשר הרקורסיה בהרצאה~3. מכיוון ש-$\Phi > 1$, זוהי \textbf{התכנסות סופר-ליניארית}: כאשר $\epsilon_n \ll 1$, העלאה בחזקה $1.618$ מקטינה את השגיאה בקצב דרמטי לעומת חלוקה ב-$2$.
+
+\begin{aibox}[breakable=false]{מדוע מופיע יחס הזהב בסדר ההתכנסות של שיטת המיתר?}
+מפיתוח טיילור של~\eqref{eq:secant_rule} סביב שורש פשוט $x^*$ ($f'(x^*)\neq 0$) מתקבלת נוסחת הנסיגה האסימפטוטית לשגיאה $\epsilon_n = x_n - x^*$:
+\[
+\epsilon_{n+1} \approx \frac{f''(x^*)}{2f'(x^*)}\,\epsilon_n \epsilon_{n-1}.
+\]
+אם מניחים התנהגות חזקתית $\epsilon_{n+1} \sim C\,\epsilon_n^{p}$, הרי ש-$\epsilon_n \sim C\,\epsilon_{n-1}^{p}$ ולכן $\epsilon_{n-1} \sim (\epsilon_n / C)^{1/p}$. הצבה ביחס $\epsilon_{n+1} \propto \epsilon_n \epsilon_{n-1}$ נותנת $\epsilon_n^{p} \propto \epsilon_n^{1 + 1/p}$, ומכאן המשוואה הריבועית $p^2 - p - 1 = 0$, שפתרונה החיובי הוא $p = \Phi = \frac{\sqrt{5}+1}{2} \approx 1.618$.
+\end{aibox}
+
+החיסרון המרכזי של שיטת המיתר מודגם באיור~\ref{fig:bisection_secant} (סעיף~\textenglish{(b)}): מאחר שמתחברים תמיד לשתי הנקודות \emph{האחרונות} לפי הסדר $(x_{n-1}, x_n)$, אין חובה שסימני הפונקציה בהן יהיו מנוגדים. כאשר שתי הנקודות נופלות באזור שבו הפונקציה כמעט שטוחה ($f(x_n) \approx f(x_{n-1})$), המכנה ב-\eqref{eq:secant_rule} קטן והניחוש הבא עלול להיזרק הרחק מחוץ לקטע שבו היה השורש כלוא.
+
+כדי לתקן זאת משתמשים בשיטת \textbf{\textenglish{False Position}} (\textenglish{Regula Falsi}): מעבירים מיתר בדומה לשיטת המיתר, אך תמיד שומרים על שתי הנקודות האחרונות שלהן \textbf{סימנים הפוכים}. כך השורש נותר כלוא בדומה לביסקציה, במחיר של האטת קצב ההתכנסות (העלול לרדת לליניארי כאשר אחד מקצות הקטע "נתקע" בצד אחד של עקומה קמורה).
+
+\subsection[מקרים פתולוגיים ומלכודות בכליאת שורש]{מקרים פתולוגיים ומלכודות בכליאת שורש\timestamp{00:19:40}}
+
+אף ששיטת הביסקציה יציבה ביותר עבור פונקציה רציפה בעלת שורש יחיד שחוצה את ציר ה-$x$, קיימות שלוש תקלות עקרוניות שבהן הכליאה נכשלת או מטעה (איור~\ref{fig:root_pitfalls}):
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.84\textwidth]{figures/fig_root_pitfalls.pdf}
+\end{english}
+\caption{שלוש מלכודות אופייניות בכליאת שורש: (a)~השקה או כמעט-אפס ללא שינוי סימן; (b)~ריבוי שורשים בקטע $[a,b]$; (c)~סינגולריות $f(x)=\frac{1}{x-x_0}$ המחליפה סימן סביב הקוטב $x_0$.}
+\label{fig:root_pitfalls}
+\end{figure}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{השקה או "כמעט אפס" ללא שינוי סימן:} כאשר $f(x)$ נוגעת בציר ה-$x$ מבלי לחצות אותו (למשל $f(x)=x^2$), או יורדת עד כדי $+10^{-10}$ ועולה חזרה (איור~\ref{fig:root_pitfalls}, סעיף~\textenglish{(a)}), לא מתקיים $f(a)f(b)<0$ והאלגוריתם אינו יכול להתחיל. בהקשרים פיזיקליים, ערך זעיר כגון $+10^{-10}$ עשוי להיות שקול מעשית לאפס ודורש בדיקת סף פיזיקלי.
+  \item \textbf{ריבוי שורשים בקטע הכליאה:} אם בתוך $[a,b]$ קיימים מספר שורשים (איור~\ref{fig:root_pitfalls}, סעיף~\textenglish{(b)}), הביסקציה תתכנס בוודאות לאחד מהם אך לא ניתן לדעת מראש לאיזה. לפולינום ממעלה $n$ ידוע מראש מספר השורשים (עד $n$ שורשים ממשיים), אך לפונקציה כללית אין דרך לדעת כמה שורשים קיימים ללא סריקה או שיקול פיזיקלי.
+  \item \textbf{נקודת אי-רציפות (סינגולריות):} עבור פונקציה בעלת קוטב כגון $f(x) = \frac{1}{x - x_0}$, הסימן מתחלף משני צידי $x_0$ (איור~\ref{fig:root_pitfalls}, סעיף~\textenglish{(c)}). הביסקציה מצמצמת את הקטע עד ש-$|b-a| < \epsilon$ ומדווחת על הקוטב כאילו היה שורש; לכן חובה לוודא בתום ההתכנסות ש-$|f(x^*)|$ קטן ולא מתבדר.
+\end{enumerate}
+
+\begin{rulebox}[breakable=false]{כלל אצבע לעבודה עם ביסקציה}
+לפני אימוץ תוצאת אלגוריתם ביסקציה יש לבצע תמיד בדיקת שפיות לערך הפונקציה בנקודה שהתקבלה ($|f(x^*)| \ll 1$ ולא התבדרות של סינגולריות), ובחישובים פיזיקליים להשתמש בסריקה גסה ראשונית כדי לבודד קטעי כליאה נפרדים לכל שורש רצוי.
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 2: 1D DERIVATIVE-FREE OPTIMIZATION (GOLDEN SECTION)
+% ==============================================================================
+\clearpage
+
+\section{אופטימיזציה בממד אחד ללא נגזרות — שיטת חתך הזהב}
+
+בעיות פיזיקליות וחישוביות רבות מנוסחות כבעיות \textbf{אופטימיזציה} (מינימיזציה): מציאת נקודת שיווי משקל של אנרגיה פוטנציאלית $V(x)$, התאמת פרמטרים לנתונים ניסיוניים, או אימון רשתות נוירונים. בפרק זה נפתח את המקבילה הישירה של שיטת הביסקציה עבור מציאת מינימום בממד אחד ללא שימוש בנגזרות.
+
+\subsection[ניסוח בעיית המינימיזציה וכליאה באמצעות שלשה]{ניסוח בעיית המינימיזציה וכליאה באמצעות שלשה\timestamp{00:24:11}}
+
+נתונה פונקציה $f(x)$, ומטרתנו למצוא נקודת מינימום $x^*$ שלה. יצוין מיד כי מציאת \emph{מקסימום} של $f(x)$ שקולה לחלוטין למציאת \emph{מינימום} של $-f(x)$, ולכן די לדון במינימיזציה.
+
+על פניו ניתן היה להמיר בעיית מינימיזציה לבעיית מציאת שורש באמצעות חיפוש $f'(x)=0$. אולם בבעיות מסובכות גישה זו בעייתית: פתרונות של $f'(x)=0$ כוללים גם נקודות מקסימום ונקודות פיתול (מה שמחייב בדיקה נוספת של $f''(x)$), ויתרה מכך — חישוב נגזרות נומריות חשוף לשגיאות קטימה ועיגול (הרצאה~3) ועלול להיות יקר או בלתי זמין.
+
+לכן, בדומה לכליאת שורש באמצעות זוג נקודות, כולאים מינימום בממד אחד באמצעות \textbf{שלשת נקודות} $a < b < c$ המקיימת
+\begin{equation}
+\label{eq:min_triplet}
+f(a) > f(b) < f(c).
+\end{equation}
+אם $f$ רציפה בקטע $[a,c]$, תנאי~\eqref{eq:min_triplet} מבטיח כי קיימת לפחות נקודת מינימום אחת בתוך הקטע הפתוח $(a,c)$.
+
+כדי לצמצם את הקטע בוחרים נקודת ניסיון חדשה $x$ באחד מתתי-הקטעים — נניח בלי הגבלת הכלליות כי $x \in (a,b)$ — ומחשבים בה את $f(x)$. מתקבלות שתי אפשרויות (ראו איור~\ref{fig:golden_section}, סעיף~\textenglish{(a)}):
+\begin{itemize}
+  \item \textbf{מקרה~1 ($f(x) > f(b)$):} הנקודה $x$ גבוהה מ-$b$ (כמו $x_1$ באיור), ולכן המינימום כלוא בין $x$ ל-$c$. מעדכנים $a \leftarrow x$ והשלשה החדשה היא $(x, b, c)$.
+  \item \textbf{מקרה~2 ($f(x) < f(b)$):} הנקודה $x$ נמוכה מ-$b$ (כמו $x_2$ באיור), ולכן המינימום כלוא בין $a$ ל-$b$. מעדכנים $c \leftarrow b$ ו-$b \leftarrow x$, והשלשה החדשה היא $(a, x, b)$.
+\end{itemize}
+בשני המקרים מתקבלת שלשה חדשה המקיימת את תנאי הכליאה~\eqref{eq:min_triplet} על קטע קצר יותר, וחזרה איטרטיבית על התהליך מצמצמת את הקטע סביב נקודת המינימום.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_golden_section.pdf}
+\end{english}
+\caption{אופטימיזציה חד-ממדית בשיטת חתך הזהב. (a)~שלשת כליאה $a<b<c$ המקיימת $f(a)>f(b)<f(c)$ עם היחסים המנורמלים $W$, $1-W$ ו-$Z$: נקודת ניסיון $x_1$ המקיימת $f(x_1)>f(b)$ מעדכנת לשלשה $(x_1,b,c)$, ואילו $x_2$ המקיימת $f(x_2)<f(b)$ מעדכנת לשלשה $(a,x_2,b)$. (b)~נוף אנרגיה עם מינימה מקומיים (כתום) ומינימום גלובלי צר וחד (אדום) — המחשה לכך שאין אלגוריתם כללי המבטיח איתור של המינימום הגלובלי.}
+\label{fig:golden_section}
+\end{figure}
+
+\subsection[מינימום מקומי לעומת מינימום גלובלי]{מינימום מקומי לעומת מינימום גלובלי\timestamp{00:30:35}}
+
+כשם שביסקציה מבטיחה מציאת שורש יחיד אך לא את כל השורשים, כך גם כליאת שלשה מבטיחה התכנסות ל\textbf{מינימום מקומי} בלבד, ואין בה ערובה למציאת ה\textbf{מינימום הגלובלי}. כפי שמודגם באיור~\ref{fig:golden_section} (סעיף~\textenglish{(b)}), פונקציה כללית עשויה להכיל מספר מינימה מקומיים ואף בור גלובלי צר וחד מאוד בין נקודות הדגימה.
+
+עקרונית, \textbf{אין אלגוריתם כללי המבטיח מציאת מינימום גלובלי} עבור פונקציה שרירותית ללא מידע נוסף. בפרקטיקה מתמודדים עם מגבלה זו בשתי דרכים: הפעלת האלגוריתם מהרבה שלשות התחלה שונות והשוואת עומק המינימה המקומיים המתקבלים, או הסתמכות על שיקולים פיזיקליים וגבולות תחתונים ידועים של המערכת.
+
+\subsection[גזירת יחס חתך הזהב וקצב ההתכנסות]{גזירת יחס חתך הזהב וקצב ההתכנסות\timestamp{00:32:45}}
+
+נותרת השאלה האופטימלית: היכן בתוך $[a,c]$ יש למקם את נקודת הניסיון $x$?
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{בחירת תת-הקטע הגדול:} מאחר שאנו שואפים לחתוך אורך גדול ככל האפשר מן הקטע, מציבים את $x$ בתת-הקטע הארוך יותר מבין $[a,b]$ ו-$[b,c]$. נניח בלי הגבלת הכלליות ש-$b-a > c-b$, וננרמל את אורך הקטע הכולל $c-a$ ליחידה על ידי הגדרת היחסים חסרי הממדים:
+  \begin{equation}
+  \label{eq:gs_defs}
+  W = \frac{b - a}{c - a}, \qquad 1 - W = \frac{c - b}{c - a}, \qquad Z = \frac{b - x}{c - a}.
+  \end{equation}
+  \item \textbf{סימטריית צמצום במקרה הגרוע:} במקרה~1 ($f(x)>f(b)$) נפסל הקטע $[a,x]$ ואנו חוסכים חלק יחסי השווה ל-$W - Z$. במקרה~2 ($f(x)<f(b)$) נפסל הקטע $[b,c]$ ואנו חוסכים חלק יחסי השווה ל-$1 - W$. כדי למנוע מקרה גרוע שבו הקטע כמעט אינו מצטמצם, דורשים ששני הרווחים יהיו שווים:
+  \begin{equation}
+  \label{eq:gs_minimax}
+  1 - W = W - Z \quad \Longrightarrow \quad Z = 2W - 1.
+  \end{equation}
+  \item \textbf{דמיון עצמי (\textenglish{self-similarity}) בין צעדים:} דרישה~\eqref{eq:gs_minimax} קושרת את $Z$ ל-$W$, אך טרם קובעת את $W$ עצמו. נדרוש שהגאומטריה היחסית של הנקודות תישמר מצעד לצעד. נניח שבצעד הקודם הייתה השלשה $(a, c, d)$ עם נקודת הניסיון $b$ (ולאחר פסילת $[c,d]$ התקבלה השלשה הנוכחית $(a,b,c)$). היחסים בצעד הקודם היו
+  \begin{equation}
+  \label{eq:gs_prev}
+  W' = \frac{c - a}{d - a}, \qquad Z' = \frac{c - b}{d - a} \quad \Longrightarrow \quad \frac{Z'}{W'} = \frac{c - b}{c - a} = 1 - W.
+  \end{equation}
+  מדמיון עצמי, היחס $\frac{Z}{W}$ זהה בכל צעד, ולכן
+  \begin{equation}
+  \label{eq:gs_selfsim}
+  \frac{Z}{W} = 1 - W \quad \Longrightarrow \quad Z = W - W^2.
+  \end{equation}
+\end{enumerate}
+
+השוואת משוואות~\eqref{eq:gs_minimax} ו-\eqref{eq:gs_selfsim} מניבה משוואה ריבועית ל-$W$:
+\begin{equation}
+\label{eq:gs_quadratic}
+2W - 1 = W - W^2 \quad \Longrightarrow \quad W^2 + W - 1 = 0.
+\end{equation}
+
+\begin{defbox}[breakable=false]{שיטת חתך הזהב (\textenglish{Golden Section Search})}
+הפתרון החיובי של~\eqref{eq:gs_quadratic} הוא יחס הזהב הקטן מאחד:
+\begin{equation}
+\label{eq:golden_ratio_opt}
+W = \phi = \frac{\sqrt{5} - 1}{2} \approx 0.618034, \qquad 1 - W = \phi^2 = \frac{3 - \sqrt{5}}{2} \approx 0.381966.
+\end{equation}
+כאשר נקודת הפנים $b$ ונקודת הניסיון $x$ מחלקות את הקטע ביחסים $\phi$ ו-$1-\phi$, קטע אי-הוודאות קטן בכל צעד בפקטור קבוע $W = \phi$ (תוך פסילת שבר $1-\phi \approx 38.2\%$ מן הקטע), ומתקבלת \textbf{התכנסות ליניארית}:
+\begin{equation}
+\label{eq:gs_conv}
+\epsilon_n = \phi^n \,\epsilon_0 \approx (0.618)^n \,\epsilon_0.
+\end{equation}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{השוואת יעילות: חתך הזהב מול ביסקציה}
+מאחר שבכל צעד של חתך הזהב נזקקים רק ל\textbf{הערכה אחת חדשה} של הפונקציה $f(x)$ (שאר הערכים כבר חושבו בצעדים הקודמים), ניתן להשוות ישירות את מספר הצעדים הנדרש לדיוק $\epsilon$:
+\[
+n_{\mathrm{GS}} = \frac{\ln(\epsilon_0/\epsilon)}{\ln(1/\phi)} = \frac{\log_2(\epsilon_0/\epsilon)}{\log_2(1/\phi)} \approx 1.440 \, \log_2\!\left(\frac{\epsilon_0}{\epsilon}\right) = 1.440 \, n_{\mathrm{bisect}}.
+\]
+שיטת חתך הזהב דורשת אפוא כ-$44\%$ יותר צעדים מביסקציה להשגת אותו צמצום בקטע — מחיר מתון עבור העובדה שכליאת מינימום דורשת שלוש נקודות במקום שתיים. יתרה מזו, מכיוון שליד מינימום חלק $f(x) \approx f(x^*) + \frac{1}{2}f''(x^*)(x-x^*)^2$, שגיאת העיגול $\sim \epsilon_m |f|$ מגבילה את הדיוק הנגיש במיקום המינימום $x^*$ לסדר גודל של $\sqrt{\epsilon_m} \approx 10^{-8}$ בדיוק כפול (בניגוד ל-$\epsilon_m \approx 10^{-16}$ במציאת שורש פשוט).
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 3: NEWTON-RAPHSON IN 1D AND HIGHER DIMENSIONS
+% ==============================================================================
+\clearpage
+
+\section{שיטת ניוטון–רפסון בממד אחד ובממדים גבוהים}
+
+שתי השיטות שראינו עד כה — ביסקציה וחתך הזהב — הסתמכו על הערכת ערכי הפונקציה $f$ בלבד. אולם כאשר בנוסף ל-$f$ ניתן לחשב גם את \textbf{הנגזרת} $f'$ (אנליטית או באמצעים נומריים מדויקים), נפתחות שתי אפשרויות מכריעות: קפיצת מדרגה במהירות ההתכנסות, והיכולת לפתור משוואות בממדים גבוהים שבהם מושג הכליאה (\textenglish{bracketing}) קורס.
+
+\subsection[גזירת השיטה בממד אחד ודוגמה מפורשת]{גזירת השיטה בממד אחד ודוגמה מפורשת\timestamp{00:45:10}}
+
+ב\textbf{שיטת ניוטון–רפסון} (\textenglish{Newton--Raphson}) מתחילים מניחוש יחיד $x_n$ ומחשבים בו את $f(x_n)$ ואת הנגזרת $f'(x_n) = \left.\frac{df}{dx}\right|_{x_n}$. מפתחים את הפונקציה לטור טיילור סביב $x_n$ עם $\delta x = x - x_n$:
+\begin{equation}
+\label{eq:nr_taylor}
+f(x) = f(x_n) + f'(x_n)\,\delta x + \frac{1}{2}f''(x_n)\,(\delta x)^2 + \cdots.
+\end{equation}
+מזניחים את הסדר השני ומעלה (כלומר מקרבים את $f$ בסביבת $x_n$ באמצעות המשיק הליניארי שלה) ודורשים $f(x_{n+1}) = 0$:
+\begin{equation}
+\label{eq:nr_linear_cond}
+0 = f(x_n) + f'(x_n)\,\delta x \quad \Longrightarrow \quad \delta x = -\frac{f(x_n)}{f'(x_n)}.
+\end{equation}
+
+\begin{defbox}[breakable=false]{נוסחת האיטרציה של ניוטון–רפסון בממד אחד}
+בהינתן ניחוש התחלתי $x_0$, מתקדמים אל השורש לפי כלל הנסיגה
+\begin{equation}
+\label{eq:nr_1d}
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+\end{equation}
+גאומטרית, בכל צעד מעבירים משיק לגרף הפונקציה בנקודה $(x_n, f(x_n))$, ונקודת החיתוך שלו עם ציר ה-$x$ משמשת כניחוש הבא $x_{n+1}$.
+\end{defbox}
+
+\paragraph{דוגמה מפורשת: $f(x) = x^3$.}
+עבור $f(x) = x^3$ (ששורשה המדויק הוא $x^* = 0$) הנגזרת היא $f'(x) = 3x^2$. נתחיל מן הניחוש $x_0 = 1$:
+\begin{itemize}
+  \item בצעד הראשון: $f(1) = 1$, $f'(1) = 3$, ולכן $x_1 = 1 - \frac{1}{3} = \frac{2}{3}$.
+  \item בצעד השני: $f\!\left(\frac{2}{3}\right) = \frac{8}{27}$, $f'\!\left(\frac{2}{3}\right) = 3\cdot\frac{4}{9} = \frac{4}{3}$, ולכן
+  \[
+  x_2 = \frac{2}{3} - \frac{8/27}{4/3} = \frac{2}{3} - \frac{2}{9} = \frac{4}{9}.
+  \]
+  \item באופן כללי לכל $n$: $\frac{f(x_n)}{f'(x_n)} = \frac{x_n^3}{3x_n^2} = \frac{x_n}{3}$, ומכאן $x_{n+1} = \frac{2}{3}x_n = \left(\frac{2}{3}\right)^{n+1} \to 0$.
+\end{itemize}
+בדוגמה זו ההתכנסות היא ליניארית בלבד ($\epsilon_{n+1} = \frac{2}{3}\epsilon_n$) — מדוע? משום ש-$x^*=0$ הוא שורש מרובה שבו גם הנגזרת מתאפסת ($f'(0)=0$), בניגוד למקרה הגנרי של שורש פשוט שננתח כעת.
+
+\subsection[התכנסות ריבועית והשוואת שיטות בממד אחד]{התכנסות ריבועית והשוואת שיטות בממד אחד\timestamp{01:03:35}}
+
+נניח כי $x^*$ הוא \textbf{שורש פשוט} של $f$, כלומר $f(x^*)=0$ ו-$f'(x^*)\neq 0$, ונגדיר את השגיאה בצעד ה-$n$-י על ידי $\epsilon_n = x_n - x^*$. בהיותנו קרובים לשורש ($|\epsilon_n| \ll 1$), נפתח את $f(x_n)$ ואת $f'(x_n)$ לטור טיילור סביב $x^*$:
+\begin{align}
+f(x_n) &= \epsilon_n f'(x^*) + \frac{1}{2}\epsilon_n^2 f''(x^*) + O(\epsilon_n^3), \label{eq:nr_conv_f} \\
+f'(x_n) &= f'(x^*) + \epsilon_n f''(x^*) + O(\epsilon_n^2). \label{eq:nr_conv_df}
+\end{align}
+נציב את~\eqref{eq:nr_conv_f}--\eqref{eq:nr_conv_df} בנוסחת ניוטון–רפסון~\eqref{eq:nr_1d} ונוציא $f'(x^*)$ גורם משותף מן המכנה:
+\begin{equation}
+\label{eq:nr_conv_step1}
+x_{n+1} = x_n - \frac{\epsilon_n f'(x^*) + \frac{1}{2}\epsilon_n^2 f''(x^*) + O(\epsilon_n^3)}{f'(x^*)\!\left[1 + \epsilon_n \frac{f''(x^*)}{f'(x^*)} + O(\epsilon_n^2)\right]}.
+\end{equation}
+בעזרת הקירוב $\frac{1}{1+u} = 1 - u + O(u^2)$ עבור $u = \epsilon_n \frac{f''(x^*)}{f'(x^*)}$ נקבל
+\begin{align}
+x_{n+1} &= x_n - \left(\epsilon_n + \frac{1}{2}\epsilon_n^2 \frac{f''(x^*)}{f'(x^*)}\right)\left(1 - \epsilon_n \frac{f''(x^*)}{f'(x^*)}\right) + O(\epsilon_n^3) \nonumber \\
+&= (x_n - \epsilon_n) + \frac{f''(x^*)}{2f'(x^*)}\,\epsilon_n^2 + O(\epsilon_n^3) = x^* + \frac{f''(x^*)}{2f'(x^*)}\,\epsilon_n^2 + O(\epsilon_n^3). \label{eq:nr_conv_step2}
+\end{align}
+מכאן מתקבל חוק ה\textbf{התכנסות הריבועית} של ניוטון–רפסון:
+\begin{equation}
+\label{eq:nr_quadratic}
+\epsilon_{n+1} \equiv x_{n+1} - x^* = \frac{f''(x^*)}{2f'(x^*)}\,\epsilon_n^2 + O(\epsilon_n^3).
+\end{equation}
+
+כאשר המקדם $\frac{f''(x^*)}{2f'(x^*)}$ הוא מסדר $O(1)$, השגיאה מועלית בריבוע בכל צעד: $\epsilon \to \epsilon^2 \to \epsilon^4 \to \epsilon^8$. משמעות הדבר היא ש\textbf{מספר הספרות הנכונות מוכפל בכל איטרציה}: החל משגיאה של $10^{-1}$, ניוטון–רפסון מגיע ל-$10^{-8}$ בתוך שלושה צעדים בלבד (ולדיוק מכונה כפול ב-$4$ צעדים), בעוד שבאותם שלושה צעדים ביסקציה מגיעה ל-$\frac{1}{80}$ בלבד. ההשוואה המדויקת עבור המשוואה $\cos x = x$ ($x^* \approx 0.7391$) מוצגת באיור~\ref{fig:nr_convergence} (סעיף~\textenglish{(a)}) ובטבלה~\ref{tab:1d_roots}.
+
+\begin{aibox}[breakable=false]{התכנסות ניוטון–רפסון בשורש מרובה}
+כאשר ל-$f(x)$ שורש מריבוי $m \geq 2$ ב-$x^*$, כלומר $f(x) = (x - x^*)^m h(x)$ עם $h(x^*) \neq 0$, מתקיים בקרבת $x^*$ כי $f'(x) \approx m(x-x^*)^{m-1}h(x^*)$, ולכן
+\[
+\epsilon_{n+1} = \epsilon_n - \frac{\epsilon_n^m h(x^*)}{m\epsilon_n^{m-1} h(x^*)} + O(\epsilon_n^2) = \frac{m - 1}{m}\,\epsilon_n + O(\epsilon_n^2).
+\]
+ההתכנסות יורדת מריבועית לליניארית בפקטור $\frac{m-1}{m}$. עבור הדוגמה $f(x)=x^3$ ($m=3$) מתקבל בדיוק $\frac{3-1}{3}=\frac{2}{3}$, כפי שראינו ישירות.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_nr_convergence.pdf}
+\end{english}
+\caption{יתרונות ומגבלות שיטת ניוטון–רפסון בממד אחד. (a)~השוואת השגיאה $|x_n - x^*|$ עבור המשוואה $\cos x = x$ ($x^* \approx 0.7391$): ניוטון–רפסון (אדום) מגיע לדיוק מכונה בתוך $4$ צעדים, המיתר (כתום) בתוך $6$ צעדים, ואילו הביסקציה (כחול) דועכת בקו ישר בסקלה לוגריתמית. (b)~המחשת כשל המשיק כאשר $f'(x_0) \approx 0$ סביב נקודת הפיתול של $f(x)=\frac{1}{5}x^3+1$: המשיק (אדום מרוסק) זורק את הניחוש הבא הרחק שמאלה מן השורש $x^*$.}
+\label{fig:nr_convergence}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{השוואת השיטות העיקריות למציאת שורשים בממד אחד.}
+\label{tab:1d_roots}
+\begin{tabular}{R{2.6cm} R{3.5cm} R{2.7cm} R{3.3cm} R{2.7cm}}
+\toprule
+\textbf{הכללה לממד גבוה} & \textbf{קצב התכנסות} & \textbf{שמירה על כליאה} & \textbf{מידע נדרש} & \textbf{שיטה} \\
+\midrule
+לא & ליניארי ($\epsilon_{n+1}=\frac{1}{2}\epsilon_n$) & כן (מובטחת) & $f(x)$ בלבד & \textbf{ביסקציה} \\
+לא & סופר-ליניארי ($\epsilon_n^{1.618}$) & לא & $f(x)$ בלבד & \textbf{מיתר (\textenglish{Secant})} \\
+לא & ליניארי / בינוני & כן & $f(x)$ בלבד & \textbf{\textenglish{False Position}} \\
+כן (יעקוביאן) & ריבועי ($\epsilon_n^2$, שורש פשוט) & לא (דורש ריסון) & $f(x)$ ו-$f'(x)$ & \textbf{ניוטון–רפסון} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[כשלים של ניוטון–רפסון וריסון צעד (\textenglish{Damped Newton})]{כשלים של ניוטון–רפסון וריסון צעד (\textenglish{Damped Newton})\timestamp{00:54:40}}
+
+לצד ההתכנסות המהירה, לשיטת ניוטון–רפסון הגולמית שלושה חסרונות מרכזיים:
+\begin{enumerate}
+  \item \textbf{היעדר כליאה (\textenglish{bracketing}):} אין ערובה שהניחוש הבא יישאר בקרבת השורש.
+  \item \textbf{קפיצה גדולה ליד $f'(x) \approx 0$:} בכל נקודה שבה הפונקציה משתנה לאט — למשל סביב נקודת הפיתול $x=0$ של $f(x) = x^3 + 5$ (איור~\ref{fig:nr_convergence}, סעיף~\textenglish{(b)}) — המכנה $f'(x_n)$ קטן מאוד, והצעד $\delta x = -f(x_n)/f'(x_n)$ משליך את התהליך למרחק עצום.
+  \item \textbf{לכידה במחזור:} בפונקציות מסוימות (למשל אנטי-סימטריות או בממדים גבוהים) האיטרציות עלולות להיכנס למסלול מחזורי שאינו מתכנס כלל לשום שורש.
+\end{enumerate}
+
+הדרך הסטנדרטית לבלום חריגות אלה מבוססת על הגדרת פונקציית עזר אי-שלילית:
+\begin{equation}
+\label{eq:merit_func}
+F(x) = \frac{1}{2}f(x)^2, \qquad F(\mathbf{x}) = \frac{1}{2}\sum_{i=1}^{d} f_i(\mathbf{x})^2 \quad (\hebmath{בממד}\;d).
+\end{equation}
+לפונקציה $F \geq 0$ יש אפסים בדיוק בשורשים של $f$ (למשל, עבור $f(x)=x^3$, מתקבל $F(x)=\frac{1}{2}x^6 \geq 0$). מכאן עולה השאלה המתבקשת: \emph{מדוע לא להפוך את מציאת השורש פשוט לבעיית אופטימיזציה של $F$?} התשובה היא כי לפונקציה $F = \frac{1}{2}f^2$ עלולים להיות \textbf{מינימומים מקומיים שבהם $f \neq 0$} ($F > 0$). אלגוריתם מינימיזציה טהור עלול להיתקע במינימום מקומי כזה שאינו פותר את המשוואה.
+
+לכן משתמשים ב-$F$ רק כ\textbf{מנגנון בקרה וריסון} לצעד של ניוטון–רפסון. כפי שמוכח בתיבה להלן, צעד ניוטון–רפסון $\delta\mathbf{x}$ מצביע תמיד בכיוון שבו $F$ \emph{יורדת} ($\nabla F \cdot \delta\mathbf{x} < 0$). אם לאחר ביצוע הצעד המלא $\mathbf{x}_{n+1} = \mathbf{x}_n + \delta\mathbf{x}$ מתקיים $F(\mathbf{x}_{n+1}) > F(\mathbf{x}_n)$, משמעות הדבר שהכיוון נכון אך הצעד היה גדול מדי. במקרה כזה מקצרים את הצעד באמצעות פקטור ריסון $\lambda \in (0, 1)$:
+\begin{equation}
+\label{eq:damped_nr}
+\mathbf{x}_{n+1} = \mathbf{x}_n + \lambda\,\delta\mathbf{x}, \qquad x_{n+1} = x_n - \lambda\,\frac{f(x_n)}{f'(x_n)} \quad (\hebmath{בממד אחד}).
+\end{equation}
+בפועל מתחילים מ-$\lambda = 1$ ודורשים לא רק ירידה מזערית אלא \textbf{ירידה מספקת} (תנאי ארמיחו):
+\begin{equation}
+\label{eq:armijo}
+F(\mathbf{x}_n + \lambda\,\delta\mathbf{x}) \leq F(\mathbf{x}_n) + \alpha\,\lambda\,\nabla F(\mathbf{x}_n) \cdot \delta\mathbf{x}, \qquad \alpha \sim 10^{-4},
+\end{equation}
+ומקטינים את $\lambda$ בהדרגה עד שהתנאי מתקיים. כך נשמרת יציבות גלובלית מבלי לוותר על ההתכנסות הריבועית ($\lambda = 1$) בקרבת השורש.
+
+\begin{aibox}[breakable=false]{הוכחה שצעד ניוטון–רפסון הוא תמיד כיוון ירידה של $F = \frac{1}{2}\|\mathbf{f}\|^2$}
+בממד כללי $d$, נסמן את מטריצת היעקוביאן $J_{ij} = \partial f_i / \partial x_j$. רכיבי הגרדיאנט של $F(\mathbf{x}) = \frac{1}{2}\sum_i f_i(\mathbf{x})^2$ הם
+\[
+(\nabla F)_j = \frac{\partial F}{\partial x_j} = \sum_{i=1}^{d} f_i\,\frac{\partial f_i}{\partial x_j} = (J^{\mathsf{T}}\mathbf{f})_j \quad \Longrightarrow \quad \nabla F = J^{\mathsf{T}}\mathbf{f}.
+\]
+צעד ניוטון–רפסון מקיים $J\,\delta\mathbf{x} = -\mathbf{f}$ (משוואה~\eqref{eq:nr_nd} להלן). לכן הנגזרת הכיוונית של $F$ לאורך $\delta\mathbf{x}$ היא
+\[
+\nabla F \cdot \delta\mathbf{x} = (J^{\mathsf{T}}\mathbf{f})^{\mathsf{T}}\delta\mathbf{x} = \mathbf{f}^{\mathsf{T}} (J\,\delta\mathbf{x}) = -\mathbf{f}^{\mathsf{T}}\mathbf{f} = -\|\mathbf{f}\|^2 = -2F(\mathbf{x}) < 0
+\]
+בכל נקודה שאינה שורש ($\mathbf{f}\neq\mathbf{0}$). מכאן שמובטח תמיד קיומו של $\lambda \in (0,1]$ קטן מספיק שעבורו $F$ אכן יורדת.
+\end{aibox}
+
+\subsection[הכללה לממדים גבוהים ומטריצת היעקוביאן]{הכללה לממדים גבוהים ומטריצת היעקוביאן\timestamp{01:06:35}}
+
+היתרון העמוק ביותר של ניוטון–רפסון מתגלה במעבר לממד $d \geq 2$, שבו שיטות כליאה אינן ישימות כלל. לשם המחשה, נתונה בדו-ממד מערכת של שתי משוואות לא-ליניאריות בשני נעלמים:
+\begin{equation}
+\label{eq:2d_system}
+f(x,y) = 0, \qquad g(x,y) = 0.
+\end{equation}
+כל משוואה מגדירה \emph{עקומה} במישור $xy$, והשורשים המשותפים הם נקודות החיתוך של שתי העקומות. לדוגמה, משוואת המעגל $f(x,y) = x^2 + y^2 - 9 = 0$ (רדיוס $3$) ומשוואת האליפסה $g(x,y) = 3x^2 + 2y^2 - 24 = 0$ (חצאי-צירים $\sqrt{8}$ ו-$\sqrt{12}$) נחתכות בארבע נקודות ממשיות $(\pm\sqrt{6}, \pm\sqrt{3})$ (איור~\ref{fig:newton_2d}). עבור מערכות כלליות בממד גבוה אין כל דרך "לכלוא" חיתוך של על-משטחים בקופסה, ולכן ניוטון–רפסון הוא הכלי הבסיסי היחיד.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.76\textwidth]{figures/fig_newton_2d.pdf}
+\end{english}
+\caption{המחשה מחושבת של ניוטון–רפסון הדו-ממדי עבור המעגל $f(x,y)=x^2+y^2-9=0$ (כחול) והאליפסה $g(x,y)=3x^2+2y^2-24=0$ (אדום מרוסק). מ-$(x_0,y_0)=(1.2,\,2.8)$, המסלול (כתום) מתכנס ל-$(\sqrt{6},\,\sqrt{3})\approx (2.449,\,1.732)$ בתוך $4$ איטרציות.}
+\label{fig:newton_2d}
+\end{figure}
+
+מתחילים מניחוש $(x_0, y_0)$ ומפתחים את $f$ ו-$g$ לטור טיילור לסדר ראשון סביבו, עם $\delta x = x - x_0$ ו-$\delta y = y - y_0$:
+\begin{equation}
+\label{eq:taylor_2d}
+f(x,y) \approx f(x_0, y_0) + \delta x\,f_x + \delta y\,f_y, \qquad
+g(x,y) \approx g(x_0, y_0) + \delta x\,g_x + \delta y\,g_y,
+\end{equation}
+כאשר $f_x \equiv \left.\frac{\partial f}{\partial x}\right|_{x_0,y_0}$ וכן הלאה. הדרישה ששתי הפונקציות הליניאריות יתאפסו בו-זמנית מניבה מערכת ליניארית עבור וקטור הצעד $(\delta x, \delta y)^{\mathsf{T}}$:
+\begin{equation}
+\label{eq:nr_2d_matrix}
+\underbrace{\begin{pmatrix} f_x & f_y \\ g_x & g_y \end{pmatrix}}_{J(x_0,y_0)} \begin{pmatrix} \delta x \\ \delta y \end{pmatrix} = -\begin{pmatrix} f(x_0,y_0) \\ g(x_0,y_0) \end{pmatrix}
+\;\Longrightarrow\;
+\begin{pmatrix} \delta x \\ \delta y \end{pmatrix} = -\frac{1}{\det J}\begin{pmatrix} g_y & -f_y \\ -g_x & f_x \end{pmatrix}\begin{pmatrix} f(x_0,y_0) \\ g(x_0,y_0) \end{pmatrix}.
+\end{equation}
+באופן זהה בשלושה ממדים עבור מערכת $(f, g, h)$ ב-$(x_0,y_0,z_0)$ מקבלים
+\begin{equation}
+\label{eq:nr_3d_matrix}
+\begin{pmatrix}
+f_x & f_y & f_z \\
+g_x & g_y & g_z \\
+h_x & h_y & h_z
+\end{pmatrix}_{x_0,y_0,z_0}
+\begin{pmatrix} \delta x \\ \delta y \\ \delta z \end{pmatrix}
+=
+-\begin{pmatrix} f \\ g \\ h \end{pmatrix}_{x_0,y_0,z_0}.
+\end{equation}
+
+\begin{defbox}[breakable=false]{שיטת ניוטון–רפסון ב-$d$ ממדים}
+עבור מערכת של $d$ משוואות לא-ליניאריות $\mathbf{f}(\mathbf{x}) = \mathbf{0}$, מגדירים את \textbf{מטריצת היעקוביאן} $J_{ij}(\mathbf{x}) = \frac{\partial f_i}{\partial x_j}$. בכל איטרציה פותרים מערכת ליניארית (בשיטות האלגברה הליניארית מהרצאה~1) למציאת הצעד $\delta\mathbf{x}_n$:
+\begin{equation}
+\label{eq:nr_nd}
+J(\mathbf{x}_n)\,\delta\mathbf{x}_n = -\mathbf{f}(\mathbf{x}_n), \qquad \mathbf{x}_{n+1} = \mathbf{x}_n + \lambda\,\delta\mathbf{x}_n
+\end{equation}
+(עם $\lambda = 1$ כברירת מחדל, או ריסון לפי~\eqref{eq:armijo} במידת הצורך).
+\end{defbox}
+
+% ==============================================================================
+% CHAPTER 4: DERIVATIVE-BASED OPTIMIZATION (GRADIENT DESCENT)
+% ==============================================================================
+\clearpage
+
+\section{אופטימיזציה מבוססת נגזרות — שיטת ירידת הגרדיאנט}
+
+בפרקים הקודמים ראינו כי בממד אחד קיימות שיטות כליאה למציאת שורש (ביסקציה) ולמציאת מינימום (חתך הזהב), ואילו בממדים גבוהים פותרים בעיית שורשים באמצעות ניוטון–רפסון. כעת נשלים את הפינה הרביעית של המפה: \textbf{אופטימיזציה מבוססת נגזרות בממד אחד ובממדים גבוהים} באמצעות \textbf{שיטת ירידת הגרדיאנט} (\mbox{\textenglish{Gradient Descent}}).
+
+\subsection[ירידת גרדיאנט בממד אחד והתנהגות הצעד]{ירידת גרדיאנט בממד אחד והתנהגות הצעד\timestamp{01:15:45}}
+
+נתונה פונקציה גזירה $f(x)$ שאת המינימום שלה אנו מחפשים. מתחילים מנקודת פתיחה $x_0$ וקובעים פרמטר קבוע חיובי $\eta > 0$ (גודל הצעד או \textbf{קצב הלמידה}, \textenglish{learning rate}, שערכו תלוי בקנה המידה של הבעיה). הנגזרת $f'(x_n)$ מציינת את כיוון העלייה של הפונקציה, ולכן כדי \emph{לרדת} אל המינימום נעים נגד כיוון הנגזרת:
+
+\begin{defbox}[breakable=false]{כלל העדכון של ירידת הגרדיאנט בממד אחד}
+\begin{equation}
+\label{eq:gd_1d}
+x_{n+1} = x_n - \left.\eta\,\frac{df}{dx}\right|_{x_n}.
+\end{equation}
+\end{defbox}
+
+\paragraph{דוגמה מפורשת: $f(x) = x^2$.}
+עבור $f(x) = x^2$ (מינימום ב-$x^*=0$) הנגזרת היא $f'(x) = 2x$. עבור $x_0 = 1$ ו-$\eta = 0.2$:
+\begin{align*}
+x_1 &= 1 - 0.2 \cdot (2\cdot 1) = 1 - 0.4 = 0.6, \\
+x_2 &= 0.6 - 0.2 \cdot (2\cdot 0.6) = 0.6 - 0.24 = 0.36,
+\end{align*}
+ובאופן כללי לכל $n$:
+\begin{equation}
+\label{eq:gd_parabola}
+x_{n+1} = x_n - 2\eta x_n = (1 - 2\eta)\,x_n \quad \Longrightarrow \quad x_n = (1 - 2\eta)^n x_0 = 0.6^n \xrightarrow[n\to\infty]{} 0.
+\end{equation}
+
+יתרונה המובנה של הנוסחה~\eqref{eq:gd_1d} הוא \textbf{מנגנון הבלימה העצמי}: רחוק מן המינימום השיפוע $|f'(x_n)|$ גדול ולכן האלגוריתם מתקדם בצעדים גדולים; ככל שמתקרבים לנקודת המינימום הנגזרת קטנה ושואפת לאפס, הצעדים מצטמצמים בהדרגה, והתהליך "נלכד" ונעצר בנקודת המינימום.
+
+\subsection[הכללה לממדים גבוהים: הגרדיאנט ככיוון הירידה המקסימלית]{הכללה לממדים גבוהים: הגרדיאנט ככיוון הירידה המקסימלית\timestamp{01:20:50}}
+
+עבור פונקציה של שלושה משתנים $f(x,y,z)$ (ובאופן כללי של $d$ משתנים $\mathbf{x} = (x_1,\dots,x_d) \in \mathbb{R}^d$), מפעילים את אותו היגיון על כל קואורדינטה בנפרד. בהינתן נקודה $(x_0, y_0, z_0)$, כל נגזרת חלקית מורה את כיוון העלייה לאורך הציר שלה, ולכן צעד הירידה הוא
+\begin{equation}
+\label{eq:gd_3d_comp}
+x_1 = x_0 - \eta\left.\frac{\partial f}{\partial x}\right|_{x_0,y_0,z_0}, \qquad
+y_1 = y_0 - \eta\left.\frac{\partial f}{\partial y}\right|_{x_0,y_0,z_0}, \qquad
+z_1 = z_0 - \eta\left.\frac{\partial f}{\partial z}\right|_{x_0,y_0,z_0}.
+\end{equation}
+מאחר שאוסף הנגזרות החלקיות הוא בדיוק וקטור ה\textbf{גרדיאנט} $\nabla f$, מתקבלת צורה וקטורית קומפקטית וכללית לכל ממד $d$:
+
+\begin{defbox}[breakable=false]{שיטת ירידת הגרדיאנט ב-$d$ ממדים}
+\begin{equation}
+\label{eq:gd_nd}
+\mathbf{x}_{n+1} = \mathbf{x}_n - \eta\,\nabla f(\mathbf{x}_n), \qquad
+\nabla f = \left(\frac{\partial f}{\partial x_1},\;\frac{\partial f}{\partial x_2},\;\dots,\;\frac{\partial f}{\partial x_d}\right).
+\end{equation}
+\end{defbox}
+
+גאומטרית, וקטור הגרדיאנט $\nabla f$ ניצב לקווי (או למשטחי) השווה-גובה של $f$ ומצביע בכיוון \textbf{העלייה המקסימלית}; על כן מינוס הגרדיאנט $-\nabla f$ הוא כיוון \textbf{הירידה המקסימלית} המקומי (איור~\ref{fig:gradient_descent}, סעיף~\textenglish{(b)}). אכן, לשינוי ראשון $df \approx \nabla f \cdot \delta\mathbf{x} = -\eta\|\nabla f\|^2 \leq 0$, כך שעבור $\eta$ קטן מספיק הפונקציה יורדת בוודאות בכל צעד כל עוד $\nabla f(\mathbf{x}_n) \neq \mathbf{0}$.
+
+\subsection[תנאי החלקות, בחירת קצב הלמידה $\eta$ וסיכום כללי]{תנאי החלקות, בחירת קצב הלמידה $\eta$ וסיכום כללי\timestamp{01:24:35}}
+
+הפעלה מוצלחת של ירידת גרדיאנט תלויה בשני היבטים מרכזיים:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{חלקות הפונקציה:} האלגוריתם מניח כי הנגזרות קיימות ורציפות בסביבת המינימום. בנקודה שאינה גזירה — כגון ה"שפיץ" של $f(x) = |x|$ ב-$x=0$, שבה הנגזרת קופצת בבת אחת בין $-1$ ל-$+1$ — גודל הצעד אינו דועך לאפס אלא נשאר קבוע בגודל $\eta$, כך שהתהליך קופץ הלוך ושוב סביב האפס מבלי להיעצר.
+  \item \textbf{בחירת קצב הלמידה $\eta$:} אם $\eta$ \textbf{גדול מדי}, הצעדים מדלגים מעבר לעמק המינימום ועלולים להוביל לתנודות מתבדרות (איור~\ref{fig:gradient_descent}, סעיף~\textenglish{(a)}); אם $\eta$ \textbf{קטן מדי}, ההתקדמות בטוחה אך איטית ביותר ומבזבזת איטרציות רבות.
+\end{itemize}
+
+\begin{aibox}[breakable=false]{תנאי היציבות המדויק של $\eta$ עבור פוטנציאל ריבועי}
+עבור הפרבולה $f(x) = x^2$ (משוואה~\eqref{eq:gd_parabola}), מתקיים $x_n = (1 - 2\eta)^n x_0$. התהליך מתכנס ל-$0$ אם ורק אם $|1 - 2\eta| < 1$, כלומר
+\[
+0 < \eta < 1, \qquad 0 < \eta < \frac{2}{k} \quad \Big(\hebmath{עבור}\;f(x)=\frac{1}{2}kx^2\Big).
+\]
+בתחום $0 < \eta < \frac{1}{2}$ הדעיכה מונוטונית (כגון $\eta = 0.2$ באיור~\ref{fig:gradient_descent}); בתחום $\frac{1}{2} < \eta < 1$ מתקבלות תנודות דועכות סביב המינימום; ואילו עבור $\eta > 1$ (כגון $\eta = 1.05$) מתרחשת התבדרות מעריכית. בעקמומיות גבוהה יותר ($k$ גדול יותר), סף היציבות $\eta_{\max} = 2/k$ צר יותר.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.77\textwidth]{figures/fig_gradient_descent.pdf}
+\end{english}
+\caption{ירידת גרדיאנט: (a)~בממד אחד על $f(x)=x^2$ מ-$x_0=1$ עבור $\eta=0.2$ (כתום, $x_n=0.6^n$) לעומת $\eta=1.05$ (אדום מרוסק, התבדרות); (b)~בדו-ממד על $f(x,y)=x^2+4y^2$ — קווי שווה-גובה (אפור) ומסלול הירידה $-\eta\nabla f$ (אדום) אל המינימום $(0,0)$ (כחול).}
+\label{fig:gradient_descent}
+\end{figure}
+
+\subsection[סיכום המפה האלגוריתמית וחיבור ללמידת מכונה]{סיכום המפה האלגוריתמית וחיבור ללמידת מכונה\timestamp{01:29:35}}
+
+שתי המשפחות שנדונו — מציאת שורשים ואופטימיזציה — קשורות זו בזו (שורש של $f$ הוא המינימום המוחלט של $F = \frac{1}{2}f^2$, אם כי מינימה מקומיים מונעים החלפה אוטומטית ביניהן). טבלה~\ref{tab:master_map} מסכמת את השיטות לפי ממד הבעיה: בעוד שבממד אחד קיימות שיטות כליאה ללא נגזרות, \textbf{בממדים גבוהים אין תחליף} לניוטון–רפסון למציאת שורשים ול\textbf{ירידת גרדיאנט} למציאת מינימום — המהווה את הבסיס לאימון רשתות נוירונים במערכות בינה מלאכותית (\textenglish{AI}).
+
+\begin{table}[htb!]
+\centering\small
+\caption{מפת השיטות הנומריות למציאת שורשים ולאופטימיזציה לפי ממד הבעיה.}
+\label{tab:master_map}
+\begin{tabular}{R{6.2cm} R{6.2cm} R{2.8cm}}
+\toprule
+\textbf{ממדים גבוהים ($d \geq 2$)} & \textbf{ממד אחד ($d = 1$)} & \textbf{סוג הבעיה} \\
+\midrule
+ניוטון–רפסון רב-ממדי עם יעקוביאן ($J\,\delta\mathbf{x}=-\mathbf{f}$) וריסון צעד באמצעות $F=\frac{1}{2}\|\mathbf{f}\|^2$ & ביסקציה (בטוחה, ליניארית), מיתר / \mbox{\textenglish{False Position}}, וניוטון–רפסון (ריבועית) & \textbf{מציאת שורש} \newline $f(\mathbf{x}) = 0$ \\
+\addlinespace[3pt]
+ירידת גרדיאנט ($\mathbf{x}_{n+1}=\mathbf{x}_n-\eta\nabla f(\mathbf{x}_n)$) — בסיס אימון מודלי \textenglish{AI} & חתך הזהב (ללא נגזרות, כליאת שלשה, $\phi\approx 0.618$) וירידת גרדיאנט & \textbf{אופטימיזציה} \newline $\min_{\mathbf{x}} f(\mathbf{x})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

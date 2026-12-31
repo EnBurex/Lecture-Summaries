@@ -1,0 +1,866 @@
+[
+ {
+  "id": "C01R01",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "מטריצת מקדמים ריבועית מסדר $N \\times N$, וקטור נעלמים ווקטור אגף ימין בבעיה $A\\mathbf{x}=\\mathbf{b}$",
+  "symbol": "$A,\\; \\mathbf{x},\\; \\mathbf{b}$"
+ },
+ {
+  "id": "C01R02",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "מטריצת היחידה מסדר $N \\times N$",
+  "symbol": "$\\idop$"
+ },
+ {
+  "id": "C01R03",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "המטריצה ההופכית של $A$, המקיימת $AS = \\idop$",
+  "symbol": "$S = A^{-1}$"
+ },
+ {
+  "id": "C01R04",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "גורמי פירוק \\textenglish{LU}: מטריצה משולשית תחתונה (עם $L_{ii}=1$) ומשולשית עליונה",
+  "symbol": "$L,\\; U$"
+ },
+ {
+  "id": "C01R05",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "וקטור ביניים בפתרון מערכת באמצעות פירוק \\textenglish{LU} ($L\\mathbf{y}=\\mathbf{b},\\; U\\mathbf{x}=\\mathbf{y}$)",
+  "symbol": "$\\mathbf{y} \\equiv U\\mathbf{x}$"
+ },
+ {
+  "id": "C01R06",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "מתחי מקורות, התנגדויות וזרמי לולאה וענף ברשת הנגדים",
+  "symbol": "$V_1, V_2;\\; R_k;\\; I_1, I_2, I_3$"
+ },
+ {
+  "id": "C01R07",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "הסתברות ההינצלות של הולך אקראי המתחיל בנקודה $n \\in \\{0,\\dots,N\\}$",
+  "symbol": "$\\pi_n$ (או $\\pi(n)$)"
+ },
+ {
+  "id": "C01R08",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "הסתברויות קפיצה שמאלה (לכיוון הכריש) וימינה (לכיוון ההצלה)",
+  "symbol": "$q,\\; 1-q$"
+ },
+ {
+  "id": "C01R09",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "מטריצה סינגולרית (לא הפיכה) ומטריצה כמעט-סינגולרית (מותנית-רע)",
+  "symbol": "$S,\\; S_\\varepsilon$"
+ },
+ {
+  "id": "C01R10",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "מרחב האפס (גרעין) והדרגה של מטריצה $S$, המקיימים $\\dim(\\ker S)+\\operatorname{rank}(S)=N$",
+  "symbol": "$\\ker S,\\; \\operatorname{rank}(S)$"
+ },
+ {
+  "id": "C01R11",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "מספר התניה של מטריצה הפיכה (יחס הערכים הסינגולריים הקיצוניים)",
+  "symbol": "$\\kappa(A) = \\sigma_{\\max}/\\sigma_{\\min}$"
+ },
+ {
+  "id": "C01R12",
+  "chapter": 1,
+  "lecture": "1",
+  "lecture_dir": "הרצאה 01",
+  "meaning": "סדר גודל אסימפטוטי של מספר הפעולות האריתמטיות או נפח הזיכרון",
+  "symbol": "$O(N^k)$"
+ },
+ {
+  "id": "C02R01",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "האינטגרל המדויק $I = \\int_a^b f(x)\\,dx$",
+  "symbol": "$I$"
+ },
+ {
+  "id": "C02R02",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "גודל הצעד האחיד בסריג ($h = \\frac{b-a}{N}$)",
+  "symbol": "$h$"
+ },
+ {
+  "id": "C02R03",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "קירוב שיטת הטרפז הסגורה בצעד $h$ (וב-$N$ מקטעים, $T_N$)",
+  "symbol": "$S(h),\\; T_N$"
+ },
+ {
+  "id": "C02R04",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "קירוב נוסחת נקודת האמצע הפתוחה בצעד $h$",
+  "symbol": "$M(h)$"
+ },
+ {
+  "id": "C02R05",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "מספרי ברנולי ($B_0=1,\\; B_1=-\\frac{1}{2},\\; B_2=\\frac{1}{6},\\; B_4=-\\frac{1}{30},\\; B_6=\\frac{1}{42}$)",
+  "symbol": "$B_k$"
+ },
+ {
+  "id": "C02R06",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "נפח או שטח תיבת הדגימה המקיפה את תחום האינטגרציה",
+  "symbol": "$S$"
+ },
+ {
+  "id": "C02R07",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "מספר דגימות כולל ומספר הצלחות (\"פגיעות\") במונטה קרלו",
+  "symbol": "$N,\\; m$"
+ },
+ {
+  "id": "C02R08",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "קונפיגורציה רב-חלקיקית, אנרגיית האינטראקציה ופוטנציאל זוגי",
+  "symbol": "$\\alpha,\\; E_\\alpha,\\; U(\\mathbf{r}_i-\\mathbf{r}_j)$"
+ },
+ {
+  "id": "C02R09",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "פונקציית החלוקה הקנונית והטמפרטורה ההפוכה $\\beta = (k_B T)^{-1}$",
+  "symbol": "$Z,\\; \\beta$"
+ },
+ {
+  "id": "C02R10",
+  "chapter": 2,
+  "lecture": "2",
+  "lecture_dir": "הרצאה 02",
+  "meaning": "הפרש האנרגיה בצעד מטרופוליס ($\\Delta E = E_{\\mathrm{new}} - E_{\\mathrm{old}}$)",
+  "symbol": "$\\Delta E$"
+ },
+ {
+  "id": "C03R01",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "מספר הביטים המוקצה לייצוג מספר במחשב ($32$ או $64$)",
+  "symbol": "$S$"
+ },
+ {
+  "id": "C03R02",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "מנטיסה (ספרות משמעותיות) ומעריך (מיקום הנקודה) בייצוג $x = a \\cdot 2^b$",
+  "symbol": "$a,\\; b$"
+ },
+ {
+  "id": "C03R03",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "דיוק המכונה (\\textenglish{machine accuracy}): $2^{-23} \\approx 10^{-7}$ ($32$ ביט) או $2^{-52} \\approx 2.2 \\cdot 10^{-16}$ ($64$ ביט)",
+  "symbol": "$\\epsilon_m$"
+ },
+ {
+  "id": "C03R04",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "מספר הפעולות האריתמטיות בנקודה צפה בחישוב",
+  "symbol": "$N$"
+ },
+ {
+  "id": "C03R05",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "פולינום ממעלה $n$ המוערך ישירות או בשיטת הורנר",
+  "symbol": "$p(x)$"
+ },
+ {
+  "id": "C03R06",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "משתנה העזר היציב בפתרון משוואה ריבועית, $q = -b - \\mathrm{sgn}(b)\\sqrt{b^2-4ac}$",
+  "symbol": "$q$"
+ },
+ {
+  "id": "C03R07",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "יחס הזהב ($\\phi = \\frac{\\sqrt{5}-1}{2} \\approx 0.618034$) והשורש הצמוד המתבדר ($\\theta = -\\frac{\\sqrt{5}+1}{2} \\approx -1.618034$)",
+  "symbol": "$\\phi,\\; \\theta$"
+ },
+ {
+  "id": "C03R08",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "מטריצת המעבר של הרקורסיה ($M = BDA$), המטריצה האלכסונית $D = \\mathrm{diag}(\\theta,\\phi)$ ומטריצות הלכסון ($AB = BA = \\idop$)",
+  "symbol": "$M,\\; D,\\; A,\\; B$"
+ },
+ {
+  "id": "C03R09",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "גודל הצעד בגזירה נומרית וגודל הצעד האופטימלי הממזער את השגיאה הכוללת",
+  "symbol": "$h,\\; h_{\\mathrm{opt}}$"
+ },
+ {
+  "id": "C03R10",
+  "chapter": 3,
+  "lecture": "3",
+  "lecture_dir": "הרצאה 03",
+  "meaning": "השגיאה המוחלטת הכוללת בחישוב נומרי של הנגזרת (סכום טעות קטימה וטעות עיגול)",
+  "symbol": "$\\Delta(h)$"
+ },
+ {
+  "id": "C04R01",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "פונקציה סקלרית או מערכת פונקציות שאת שורשיה או מינימומה מחפשים",
+  "symbol": "$f(x),\\; g(x,y),\\; \\mathbf{f}(\\mathbf{x})$"
+ },
+ {
+  "id": "C04R02",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "נקודת השורש המדויקת ($f(x^*)=0$) או נקודת המינימום המקומי המדויקת",
+  "symbol": "$x^*,\\; \\mathbf{x}^*$"
+ },
+ {
+  "id": "C04R03",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "קצות קטע הכליאה בביסקציה ($a<b$) או שלשת הכליאה בחתך הזהב ($a<b<c$)",
+  "symbol": "$a,\\; b,\\; c$"
+ },
+ {
+  "id": "C04R04",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "אורך קטע אי-הוודאות (או השגיאה) התחלתי ובצעד ה-$n$-י, $\\epsilon_n = x_n - x^*$",
+  "symbol": "$\\epsilon_0,\\; \\epsilon_n$"
+ },
+ {
+  "id": "C04R05",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "דיוק המכונה בנקודה צפה ($2^{-23}\\approx 1.19\\cdot 10^{-7}$ ב-$32$ ביט; $2^{-52}\\approx 2.22\\cdot 10^{-16}$ ב-$64$ ביט)",
+  "symbol": "$\\epsilon_m$"
+ },
+ {
+  "id": "C04R06",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "יחס הזהב הגדול מאחד — סדר ההתכנסות של שיטת המיתר ($\\Phi = \\frac{\\sqrt{5}+1}{2} \\approx 1.6180$)",
+  "symbol": "$\\Phi$"
+ },
+ {
+  "id": "C04R07",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "יחס הזהב הקטן מאחד — פקטור הצמצום בשיטת חתך הזהב ($\\phi = \\frac{\\sqrt{5}-1}{2} \\approx 0.6180$)",
+  "symbol": "$\\phi$"
+ },
+ {
+  "id": "C04R08",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "היחסים המנורמלים בחתך הזהב: $W=\\frac{b-a}{c-a}$, $1-W=\\frac{c-b}{c-a}$, $Z=\\frac{b-x}{c-a}$",
+  "symbol": "$W,\\; Z$"
+ },
+ {
+  "id": "C04R09",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "צעד העדכון בשיטת ניוטון–רפסון: $\\delta x = x_{n+1}-x_n$ או $\\delta\\mathbf{x} = \\mathbf{x}_{n+1}-\\mathbf{x}_n$",
+  "symbol": "$\\delta x,\\; \\delta\\mathbf{x}$"
+ },
+ {
+  "id": "C04R10",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "מטריצת היעקוביאן של מערכת משוואות: $J_{ij} = \\partial f_i / \\partial x_j$",
+  "symbol": "$J$"
+ },
+ {
+  "id": "C04R11",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "פונקציית העזר (פונקציית מטרה) לריסון צעדי ניוטון–רפסון: $F(\\mathbf{x}) = \\frac{1}{2}\\sum_i f_i(\\mathbf{x})^2$",
+  "symbol": "$F(\\mathbf{x})$"
+ },
+ {
+  "id": "C04R12",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "פקטור ריסון הצעד ($\\lambda\\in(0,1]$) וקבוע תנאי הירידה המספקת ($\\alpha \\sim 10^{-4}$)",
+  "symbol": "$\\lambda,\\; \\alpha$"
+ },
+ {
+  "id": "C04R13",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "גודל הצעד / קצב הלמידה (\\textenglish{learning rate}) בשיטת ירידת הגרדיאנט",
+  "symbol": "$\\eta$"
+ },
+ {
+  "id": "C04R14",
+  "chapter": 4,
+  "lecture": "4",
+  "lecture_dir": "הרצאה 04",
+  "meaning": "וקטור הגרדיאנט של פונקציה רב-ממדית: $\\nabla f = (\\partial f/\\partial x_1,\\dots,\\partial f/\\partial x_d)$",
+  "symbol": "$\\nabla f$"
+ },
+ {
+  "id": "C05R01",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "וקטור הקלט לרשת (זוג $(x_1,x_2)$ ב-\\textenglish{XOR}/מיון, או $784$ פיקסלים ב-\\textenglish{MNIST})",
+  "symbol": "$\\vec{x}=(x_1,\\dots,x_n)$"
+ },
+ {
+  "id": "C05R02",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "משקל מקלט $x_i$ לנוירון נסתר $j$; הטיה (\\textenglish{bias}) של הנוירון הנסתר $j$",
+  "symbol": "$w_{ij},\\; b_j$"
+ },
+ {
+  "id": "C05R03",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "קלט ליניארי לשכבה הנסתרת ($A,B$ ב-\\textenglish{XOR}; $A_j=\\sum_i w_{ij}x_i+b_j$ במיון)",
+  "symbol": "$A,\\,B,\\; A_j$"
+ },
+ {
+  "id": "C05R04",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "פלט הנוירון הנסתר לאחר אקטיבציה ($h_1=\\sigma(A)$, $h_2=\\sigma(B)$ או $\\mathrm{ReLU}(A_i)$)",
+  "symbol": "$h_i,\\; \\vec{h}$"
+ },
+ {
+  "id": "C05R05",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "משקלות והטיית היציאה ב-\\textenglish{XOR} ($D=v_1 h_1+v_2 h_2+c$, $z=\\sigma(D)$)",
+  "symbol": "$v_i,\\; c,\\; D,\\; z$"
+ },
+ {
+  "id": "C05R06",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "משקל מ-$h_i$ ליציאה $j$, הטיית יציאה $c_j$, וקלט יציאה $B_j=\\sum_i Q_{ij}h_i+c_j$",
+  "symbol": "$Q_{ij},\\; c_j,\\; B_j$"
+ },
+ {
+  "id": "C05R07",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "סיגמואיד $\\sigma(a)=(1+e^{-a})^{-1}$; \\textenglish{ReLU} ($\\max(0,a)$) ונגזרתה $\\theta(a)$",
+  "symbol": "$\\sigma,\\; \\mathrm{ReLU},\\; \\theta$"
+ },
+ {
+  "id": "C05R08",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "הסתברויות \\textenglish{Softmax}: $P_i = e^{B_i}/\\sum_l e^{B_l}$ (עם טמפרטורה $T$: $e^{B_i/T}/\\sum_l e^{B_l/T}$)",
+  "symbol": "$P_i,\\; \\vec{P},\\; T$"
+ },
+ {
+  "id": "C05R09",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "וקטור היעד (\\textenglish{one-hot}: $1$ במחלקה $k$ ו-$0$ בשאר) או יעד סקלרי $y^{(s)}$",
+  "symbol": "$\\vec{y},\\; y_i,\\; y^{(s)}$"
+ },
+ {
+  "id": "C05R10",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "פונקציית ההפסד (\\textenglish{Loss}): ריבועית $\\sum_s(z^{(s)}-y^{(s)})^2$ או $-\\sum_i y_i\\ln P_i$",
+  "symbol": "$L$"
+ },
+ {
+  "id": "C05R11",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "וקטור פרמטרי הרשת בצעד $n$, מספרם הכולל $P$, וקצב הלמידה (\\textenglish{lr})",
+  "symbol": "$p^{(n)},\\; P,\\; \\eta$"
+ },
+ {
+  "id": "C05R12",
+  "chapter": 5,
+  "lecture": "5--6",
+  "lecture_dir": "הרצאות 05-06",
+  "meaning": "אות השגיאה האחורי בשיטת $\\delta$, ונגזרות המיון $\\alpha_i=\\partial L/\\partial B_i$, $\\beta_i=\\partial L/\\partial b_i$",
+  "symbol": "$\\delta^{(l)},\\; \\vec{\\alpha},\\; \\vec{\\beta},\\; M$"
+ },
+ {
+  "id": "C06R01",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "משתנה הזמן (ב-\\textenglish{IVP}) או משתנה המרחב (ב-\\textenglish{BVP}) וגודל הצעד / מרווח הסריג",
+  "symbol": "$t,\\; x,\\; h$"
+ },
+ {
+  "id": "C06R02",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "פונקציית הנעלם הסקלרית (או וקטור מצב במערכת מצומדת) ותנאי ההתחלה",
+  "symbol": "$y(t),\\; \\vec{x}(t),\\; y_0$"
+ },
+ {
+  "id": "C06R03",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "נגזרות זמן ראשונה ושנייה ($\\mathrm{d}y/\\mathrm{d}t$, $\\mathrm{d}^2 y/\\mathrm{d}t^2$) ומהירות $v\\equiv \\dot{x}$",
+  "symbol": "$\\dot{y},\\; \\ddot{y},\\; v$"
+ },
+ {
+  "id": "C06R04",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "אגף ימין של משוואת ה-\\textenglish{ODE} מסדר ראשון ($\\dot{y}=f(y,t)$, או $\\dot{x}_1=f,\\;\\dot{x}_2=g$)",
+  "symbol": "$f(y,t),\\; g(x_1,x_2)$"
+ },
+ {
+  "id": "C06R05",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "מקדמי ביניים (שיפועים כפול $h$) בשיטות \\textenglish{Runge--Kutta} (\\textenglish{RK2}, \\textenglish{RK4}, \\textenglish{RK45})",
+  "symbol": "$k_1, k_2, k_3, k_4,\\; k_6$"
+ },
+ {
+  "id": "C06R06",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "אומדן השגיאה המקומית בצעד ויעד הסבילות הרצוי בצעד זמן מסתגל",
+  "symbol": "$\\Delta_1,\\; \\Delta_0$"
+ },
+ {
+  "id": "C06R07",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "קבוע קצב הדעיכה במודלים $\\dot{y}=-cy$, $\\dot{y}=-cy^2$, $\\dot{y}=-cy^3$",
+  "symbol": "$c$"
+ },
+ {
+  "id": "C06R08",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "מטריצת המקדמים במערכת ליניארית $\\vec{\\dot{x}}=C\\vec{x}$, ומטריצת הלכסון ($S^{-1}CS=\\Lambda$)",
+  "symbol": "$C,\\; c_{ij},\\; S$"
+ },
+ {
+  "id": "C06R09",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "ערכים עצמיים של מטריצת המערכת $C$ (בפרק~4) או של מטריצת העדכון $M$ (בפרק~5)",
+  "symbol": "$\\lambda_1,\\; \\lambda_2$"
+ },
+ {
+  "id": "C06R10",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "מטריצת המעבר האימפליסיטית $B = I - hC$, יעקוביאן $J$, ומטריצת העדכון $A = I - hJ$",
+  "symbol": "$B,\\; J,\\; A$"
+ },
+ {
+  "id": "C06R11",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "עקבה ודטרמיננטה של מטריצת עדכון $2\\times 2$ ($\\lambda^2 - \\mathrm{Tr}\\,\\lambda + \\mathrm{Det}=0$)",
+  "symbol": "$\\mathrm{Tr},\\; \\mathrm{Det}$"
+ },
+ {
+  "id": "C06R12",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "פונקציית הנעלם ונגזרתה הראשונה בבעיית שפה ($S(x)\\equiv y'(x)$), וניחוש השיפוע ההתחלתי",
+  "symbol": "$y(x),\\; S(x),\\; S_0$"
+ },
+ {
+  "id": "C06R13",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "פונקציית הסטייה בשפה הימנית בשיטת הירי ($F(S_0)=y(1;S_0)-y_{\\mathrm{target}}$) והכללתה הווקטורית",
+  "symbol": "$F(S_0),\\; \\vec{F}(\\vec{S}_0)$"
+ },
+ {
+  "id": "C06R14",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "נקודות הסריג בשיטת הרלקסציה ($x_n = nh,\\; n=0,\\dots,N$) וערכי הנעלמים הדיסקרטיים",
+  "symbol": "$x_n,\\; y_n,\\; S_n,\\; N$"
+ },
+ {
+  "id": "C06R15",
+  "chapter": 6,
+  "lecture": "7--9",
+  "lecture_dir": "הרצאות 07-09",
+  "meaning": "וקטור השאריות של משוואות ההפרשים בשיטת הרלקסציה ווקטור התיקון בניוטון–רפסון",
+  "symbol": "$F_1,\\dots,F_{2N},\\; \\Delta\\vec{V}$"
+ },
+ {
+  "id": "C07R01",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "הפונקציה הנעלמת (שדה גל או צפיפות דיפוזיה) בממד אחד או בשני ממדי מרחב ($x,z$)",
+  "symbol": "$y(x,t),\\; y(x,z,t)$"
+ },
+ {
+  "id": "C07R02",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "מרווחי הדיסקרטיזציה במרחב ובזמן (המפצלים את צעד $h$ מפרקי ה-\\textenglish{ODE})",
+  "symbol": "$\\Delta x,\\; \\Delta z,\\; \\Delta t$"
+ },
+ {
+  "id": "C07R03",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "נגזרות חלקיות בזמן ($\\partial/\\partial t$) ובמרחב ($\\partial/\\partial x$) בכתיב מקוצר",
+  "symbol": "$\\dot{y},\\;\\ddot{y},\\; y',\\; y''$"
+ },
+ {
+  "id": "C07R04",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "מהירות הגל במשוואת הגלים ($v$) ומהירות ההסעה החד-כיוונית ($c>0$, שמאלה)",
+  "symbol": "$v,\\; c$"
+ },
+ {
+  "id": "C07R05",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "מקדם הדיפוזיה הפיזיקלי ומקדם הדיפוזיה הנומרית האפקטיבי במשוואה המותאמת",
+  "symbol": "$D,\\; D_{\\mathrm{eff}}$"
+ },
+ {
+  "id": "C07R06",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "מספר הגל המרחבי ($k=2\\pi/\\lambda$), אורך הגל ותדירות זוויתית ביחס הדיספרסיה",
+  "symbol": "$k,\\; \\lambda,\\; \\omega(k)$"
+ },
+ {
+  "id": "C07R07",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "פרמטר קוראנט חסר הממדים למשוואת ההסעה ($r \\equiv c\\Delta t/\\Delta x$)",
+  "symbol": "$r$"
+ },
+ {
+  "id": "C07R08",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "הפרמטר חסר הממדים למשוואת הדיפוזיה ($q \\equiv D\\Delta t/(\\Delta x)^2$)",
+  "symbol": "$q$"
+ },
+ {
+  "id": "C07R09",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "אמפליטודת מוד פורייה דיסקרטי $k$ בזמן $t$, ופקטור ההגברה של פון נוימן ($a_k(t+\\Delta t)=G\\,a_k(t)$)",
+  "symbol": "$a_k(t),\\; G(k)$"
+ },
+ {
+  "id": "C07R10",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "פונקציית הגל הקוונטית, ההמילטוניאן ההרמיטי ואופרטור ההתפתחות בזמן האוניטרי",
+  "symbol": "$\\psi(x,t),\\; \\hat{H},\\; \\hat{U}(\\Delta t)$"
+ },
+ {
+  "id": "C07R11",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "מטריצות המערכת האימפליסיטית והמפורשת ב-\\textenglish{Crank--Nicolson} ($A\\vec{y}(t+\\Delta t)=B\\vec{y}(t)$)",
+  "symbol": "$A,\\; B$"
+ },
+ {
+  "id": "C07R12",
+  "chapter": 7,
+  "lecture": "10--11",
+  "lecture_dir": "הרצאות 10-11",
+  "meaning": "מטריצות הפיצול החד-ממדיות ומצב הביניים $\\vec{\\tilde{y}} = A_x^{-1}B_x\\vec{y}(t)$ ב-\\textenglish{Operator Splitting}",
+  "symbol": "$A_x, B_x,\\; A_z, B_z,\\; \\vec{\\tilde{y}}$"
+ },
+ {
+  "id": "C08R01",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "המשתנה הסטוכסטי (מיקום חלקיק, הון או מחיר נכס) ונגזרתו הפורמלית בזמן",
+  "symbol": "$x(t),\\; X(t),\\; \\dot{x}$"
+ },
+ {
+  "id": "C08R02",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "מרווח זמן בדיד (זמן מהלך חופשי ממוצע או צעד נומרי), זמן כולל ומספר צעדים $N=T/\\Delta t$",
+  "symbol": "$\\Delta t,\\; T,\\; N$"
+ },
+ {
+  "id": "C08R03",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "ממוצע אנסמבל (תוחלת) ושונות $\\mathrm{Var}(X) = \\overline{X^2} - (\\overline{X})^2$",
+  "symbol": "$\\overline{X},\\; \\mathrm{Var}(X)$"
+ },
+ {
+  "id": "C08R04",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "רעש אקראי בדיד (מהירות אקראית במקטע $i$) ורעש לבן רציף ($\\overline{\\eta(t)\\eta(t')}=\\delta(t-t')$)",
+  "symbol": "$\\eta_i,\\; \\eta_t,\\; \\eta(t)$"
+ },
+ {
+  "id": "C08R05",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "משתנה מקרי נורמלי בעל תוחלת $\\mu_0$ ושונות $v$ (ובפרט תקני $\\mathcal{N}(0,1)$)",
+  "symbol": "$\\mathcal{N}(\\mu_0, v),\\; \\mathcal{N}(0,1)$"
+ },
+ {
+  "id": "C08R06",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "עוצמת הרעש (סטיית תקן אפקטיבית) ותוספת וינר בדידה $\\delta_k = \\sigma\\sqrt{\\Delta t}\\,\\mathcal{N}(0,1)$",
+  "symbol": "$\\sigma,\\; \\delta_k$"
+ },
+ {
+  "id": "C08R07",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "תהליך וינר (תנועה בראונית מתמטית תקנית) והדיפרנציאל הסטוכסטי שלו ($\\overline{(dW)^2}=dt$)",
+  "symbol": "$W(t),\\; dW$"
+ },
+ {
+  "id": "C08R08",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "דלתא של קרונקר ($\\delta_{ij}=1$ ל-$i=j$ ואפס אחרת) ופונקציית הדלתא של דיראק",
+  "symbol": "$\\delta_{ij},\\; \\delta(t-t')$"
+ },
+ {
+  "id": "C08R09",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "עצרת כפולה למספרים אי-זוגיים: $(p-1)!! = 1\\cdot 3\\cdot 5\\cdots(p-1)$",
+  "symbol": "$(p-1)!!$"
+ },
+ {
+  "id": "C08R10",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "סכום ההימור ($Z = zX$), שבר ההון המושקע $z\\in[0,1]$, הסתברויות הצלחה/הפסד ($p,q$) ושיעור קלי $z^*$",
+  "symbol": "$Z,\\; z,\\; p,q,\\; z^*$"
+ },
+ {
+  "id": "C08R11",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "מקדם הסחיפה הדטרמיניסטי (דריפט) ופונקציית משרעת הרעש במד\"ס הכללית",
+  "symbol": "$g(x,t),\\; f(x,t)$"
+ },
+ {
+  "id": "C08R12",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "קצב גידול דטרמיניסטי ועוצמת תנודתיות בתנועה בראונית גאומטרית $\\dot{x}=\\lambda x+\\mu x\\eta(t)$",
+  "symbol": "$\\lambda,\\; \\mu$"
+ },
+ {
+  "id": "C08R13",
+  "chapter": 8,
+  "lecture": "11--12",
+  "lecture_dir": "הרצאות 11-12",
+  "meaning": "משתנה מוחלף $y=y(x)$ בלמת איטו ונגזרותיו לפי $x$: $y' = dy/dx$, $y'' = d^2y/dx^2$",
+  "symbol": "$y(x),\\; y',\\; y''$"
+ },
+ {
+  "id": "C09R01",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "שדה רציף (למשל במשוואת הדיפוזיה) וסדרת דגימות בדידה באורך $N$ ($n=0,\\dots,N-1$)",
+  "symbol": "$\\phi(x,t),\\; \\phi_n$"
+ },
+ {
+  "id": "C09R02",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "מקדם פורייה הבדיד (\\textenglish{DFT}) של המוד $k$ ($k=0,\\dots,N-1$)",
+  "symbol": "$A_k$"
+ },
+ {
+  "id": "C09R03",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "מספר הדגימות הכולל (באלגוריתם \\textenglish{FFT} בסיס-$2$: חזקת שתיים $N=2^m$)",
+  "symbol": "$N$"
+ },
+ {
+  "id": "C09R04",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "שורש יחידה פרימיטיבי מסדר $N$ בבניית מטריצת ה-\\textenglish{DFT} ($x \\equiv e^{-2\\pi i/N}$)",
+  "symbol": "$x$"
+ },
+ {
+  "id": "C09R05",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "מטריצת ה-\\textenglish{DFT} (מטריצת ונדרמונדה סימטרית שאיבריה $F_{kn}=x^{kn}$)",
+  "symbol": "$F$"
+ },
+ {
+  "id": "C09R06",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "תת-הטרנספורמים הבדידים באורך $N/2$ של האינדקסים הזוגיים ($\\phi_{2n}$) והאי-זוגיים ($\\phi_{2n+1}$)",
+  "symbol": "$A_k^{\\mathrm{even}},\\; A_k^{\\mathrm{odd}}$"
+ },
+ {
+  "id": "C09R07",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "פקטור הסיבוב (\\textenglish{twiddle factor}) בשלב הפרפר של ה-\\textenglish{FFT} ($W_k \\equiv e^{-2\\pi i k/N}$)",
+  "symbol": "$W_k$"
+ },
+ {
+  "id": "C09R08",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "אות רציף בזמן, זמן מחזור ($T=1/f_0$) ומרווח הדגימה האחיד בזמן",
+  "symbol": "$f(t),\\; x(t),\\; T,\\; \\Delta t$"
+ },
+ {
+  "id": "C09R09",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "התדר המרבי (רוחב הפס) באות חסום-פס ותדר נייקוויסט ($f_N \\equiv \\frac{1}{2\\Delta t}$)",
+  "symbol": "$f_c,\\; f_N$"
+ },
+ {
+  "id": "C09R10",
+  "chapter": 9,
+  "lecture": "13",
+  "lecture_dir": "הרצאה 13",
+  "meaning": "פונקציית האינטרפולציה המנורמלת $\\operatorname{sinc}(u) \\equiv \\frac{\\sin(\\pi u)}{\\pi u}$ (עם $\\operatorname{sinc}(0)=1$)",
+  "symbol": "$\\operatorname{sinc}(u)$"
+ }
+]

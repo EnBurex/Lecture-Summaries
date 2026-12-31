@@ -1,0 +1,545 @@
+[00:00:00]
+[Lecturer]: For those who don't know me, let me start from the basics. Quantum Many-Body Field Theory. Okay. My name is Jonathan Ruhman. And this is my email. There is a web page with the same name. If you just search this name online, then there's a web page, and on the web page there's also a link to a page devoted to this course.
+
+[00:00:45]
+[Lecturer]: Before we start—okay, maybe I'll start with the topics, and then I want to ask you something about the timing of the course. Let me see. Okay, so the first thing I want to say, a disclaimer: I don't consider myself an expert in quantum field theory. I'm barely someone who uses it. Okay, now this is a problem here in this specific university: we don't have high-energy physics, and someone needs to teach it.
+
+[00:01:30]
+[Lecturer]: So the way I'm going to do it is every week I'm going to choose a different topic, try to cover it. Maybe each topic will take two weeks—sorry, maybe some of the topics might take longer than one week. And I really want to view it as an open discussion. Okay, maybe some topics I know better, maybe some topics I know less, but I want to view it as if we're all learning together. I gave a course two years ago; I think it wasn't very good. I was very busy when I gave it, I'm very busy now, so I really hope to improve it this time.
+
+[00:02:15]
+[Lecturer]: So the topics I chose are: the first topic we're going to cover today is the Klein-Gordon field theory, today. Then the next topic is going to be the Dirac theory. The main reason I'm doing the Dirac theory is because I understood that in the Advanced Quantum Mechanics course you took with Efrat, Dirac wasn't covered.
+[Student]: Right.
+[Lecturer]: Okay. So you need to study it at some point, so I'll do that.
+
+[00:03:00]
+[Lecturer]: Then we're going to do many-body path integral approach to compute the partition function. So this is using quantum field theory to compute partition functions for quantum theories in thermal equilibrium. Okay.
+
+[00:03:50]
+[Lecturer]: Then we're going to do perturbation theory. Perturbation theory. And this includes, you know, Feynman diagrams, symmetry breaking—although symmetry breaking is not exactly perturbation theory, it will connect nicely—disorder, disordered field theories.
+
+[00:04:40]
+[Lecturer]: Okay, then topic five is going to be renormalization group. Okay. Renormalization group is a classic example of something that, for example, I'm going to teach you, you know, thumb rules, the way I understand it, but it's much more—you know, when it's done properly with gauge invariance and all that, it's done much more rigorously, and I don't know how to do that. Maybe we'll try to even take care of that; we'll learn together. And then topology in quantum field theory.
+
+[00:05:30]
+[Lecturer]: And, you know, if there's anything you want to cover that interests you—this will probably cover the entire course, but maybe if we have time, or if you feel there's something more interesting you want to look into, this might change. Okay, so these are the topics I want to cover. Now, I just wanted to ask, is there any chance you have a problem with changing the time of this lecture? Because for me it's a bit too early in the morning. Is it a problem for anyone here at least to push it to the afternoon today, for example? Not a problem?
+
+[00:06:20]
+[Student]: חושב שהכיתה מתפנה רק בשתיים.
+[Student]: אין בעיה.
+[Lecturer]: So we can do it at, I don't know, post—4:00 p.m., I don't know, like 3:00 p.m. 3:00 p.m. to 6:00 p.m., is that okay?
+[Student]: Mm-hmm.
+[Lecturer]: Okay? Okay. Great. Okay, so that—I need to still, it's not final, because I need to verify with the other three students that are registered for the course. Okay.
+
+[00:07:05]
+[Lecturer]: Yeah, and—okay, so books. So these two topics, I'm going to use Peskin and—this is this book—Schroeder. This here, these two topics, I'm going to use Altland and Simons. And these, I might also use another book like Doniach. Doniach, we'll see. And here also I think I'm going to use Altland and Simons.
+
+[00:07:50]
+[Lecturer]: And in these books there are exercises. Because I don't have time to write an exercise every week and so on, so what we're going to do is after class, either I send you an email or at the end of the class, I'll tell you which exercises at the end of the chapter to solve, and you can hand that in. You know, I'm not going to be super strict, but I think like a two-week period is reasonable. Okay? Sounds good? Okay, so now, unless you have any other questions, we can start.
+
+[00:08:30]
+[Student]: Yes. Will the recordings of the lectures be uploaded to YouTube?
+[Lecturer]: That—okay, naturally yes. I wouldn't expect otherwise. So I think yes, but in any case, on my web page I'll have links to all these things. All you really need to know is my name. Anything else? And I don't know if every lecture will be exactly the whole three periods. For example, today we might cover in a shorter time, but that's what I prepared for today. Okay. Can I erase this?
+
+[00:09:20]
+[Lecturer]: Okay, so what we want to do is the Klein-Gordon theory, which is a good introduction to quantum field theory. Now, what's the point? The point is that I don't need to explain the advantages of field theory. Okay.
+
+[00:10:00]
+[Lecturer]: So for example, classical—let's say classical field theory—there are a lot of advantages, right? We have hydrodynamics, electrodynamics, wave phenomena, what else? I don't know, like elasticity—what?
+[Student]: Classical optics.
+[Lecturer]: Classical optics. Yeah, well, that goes in electrodynamics—classical optics. Elasticity. Anything else? There are much more.
+[Student]: Gravity.
+[Lecturer]: Gravity. Gravity. Wow, that's an exotic one. Liquid crystals. Anything else? I don't know, any ideas?
+
+[00:10:55]
+[Lecturer]: There are probably much, much more. But the point is that just from classical theory, we enjoy the ability, the power to describe many, many different phenomena using fields. Fields are very, very important. Okay? We can't describe everything in terms of particles.
+
+[00:11:45]
+[Lecturer]: And quantum field theory is basically about, you know, using the same notions, using the same thing in quantum theory—basically quantizing. So if you remember when you started quantum mechanics—I don't know how quantum mechanics was taught to each and every one of you—but, you know, you start from classical mechanics, you take these position and momentum, or position and velocity depending, which are the basic—right, you started basically from Lagrangian and Hamiltonian classical mechanics. There you have $p$ and $q$, which are the position and the momentum, and you quantize them. And the idea is the same thing: we want to do the same thing for this Klein-Gordon theory.
+
+[00:12:35]
+[Lecturer]: Okay, so this gives us a reason, like a motivation to use quantum field theory, is just to have the same power to describe phenomena like this, but quantum. Okay, so imagine that—I don't know—quantum elasticity, you know, okay? Quantum phenomena in waves. We would really want to have quantum gravity, for example. Okay? So this is a general challenge, and it's always very, very exciting and interesting.
+
+[00:13:25]
+[Lecturer]: And when it becomes quantum, it shows new phenomena. So it really is typical that when we go quantum, we have more. Okay, we get things that are unique. And I think there are two things. One of them is that, you know, as physicists we're always striving to understand new phenomena. But also, an interesting thing is that unlike classical physics, for quantum physics we don't have good intuition. We need to develop it with time. And that's also something that is very important.
+
+[00:14:15]
+[Lecturer]: But in any case, all this is kind of very powerful motivation, but a bit vague. So following Peskin, there is a very concrete motivation that we can give, and that is a challenge that was faced early on is writing a relativistic quantum theory.
+
+[00:15:00]
+[Lecturer]: So it turns out that just trying to write, you know, trying to have a relativistic quantum theory—you know, we have Schrödinger's equation, you know it's not relativistic, right? I'll show you in a moment, but it's obvious that it's not relativistic—just wanting to have a relativistic theory already pushed scientists, physicists, to develop quantum field theory. So that gives us another motivation.
+
+[00:15:45]
+[Lecturer]: So why is this so? So one thing we can look at—so by the way, when I said that you didn't learn Dirac, I was under the impression that you did learn path integrals.
+[Student]: Mm-hmm.
+[Lecturer]: So you know what the propagator is.
+[Student]: Yes.
+[Lecturer]: So if I write the propagator $K(x, t; x', t')$, okay, this is basically the quantity that—$e^{-i H (t - t')}$, $x$, $x$.
+
+[00:16:30]
+[Lecturer]: So what this quantity represents is initiating a particle at $x$, let's say, certainly located at time $t$ at location $x$, then evolving it up to time $t'$, okay, and then asking what is the probability of observing it at $x'$. And this is not a probability; this is a probability amplitude. Okay, so it can be complex. And this can be computed very easily, because this propagator is—you know the answer? Does anyone remember? Do you remember it?
+
+[00:17:15]
+[Lecturer]: Let me ask you a different question. If I ask you what the propagator of the diffusion equation is, do you know to tell me?
+[Student]: You need to expand in the eigenvalues of the energy.
+[Lecturer]: You need to expand in the eigenvalues. No, well, I'm asking more than that. I'm asking not how to compute this—so this can be computed in many different ways, okay? I'll show you a quick way now, but I was just wondering if anyone remembers by heart.
+[Student]: You need to sum over all the trajectories.
+[Lecturer]: It is—okay, we can cast this into a path integral. When it's a path integral, it's a sum over all trajectories, with each one weighted with its action.
+[Student]: Mm-hmm.
+[Lecturer]: Yeah. That's—okay, that's something I'll put in your exercise to remind you some path [integrals].
+
+[00:18:05]
+[Lecturer]: But there is a quicker way, is to identify that this is basically a propagator of the Schrödinger equation. Okay, so if I write the Schrödinger equation, it's $\partial_t$, right, minus—or—ah, sorry! By the way, I forgot to mention—it's not fair to even ask you this question because I forgot to mention that I mean that I'm looking for this propagator for a free particle.
+[Student]: Okay.
+[Lecturer]: For a general particle, of course you don't [know]. Okay, sorry. So now that I said that it's a free particle, now anyone knows the answer?
+
+[00:18:50]
+[Student]: Right, it's just to put the $i p$—minus, well, it's one...
+[Lecturer]: You mean that I just put here $p^2 / 2m$?
+[Student]: Right.
+[Lecturer]: Right, but do you know the answer in terms of $t - t'$ and $x - x'$?
+[Student]: You need to open it to Taylor series where $p^2$ and $x$ are not commuting, but they have the relation of $i \hbar$, and that gives you...
+[Lecturer]: No, you don't have to do that. You don't have to do it. So there are many different methods.
+[Student]: You can use Baker-Campbell.
+
+[00:19:35]
+[Lecturer]: You can use—okay, so if you use path integral, if I would do a path integral, then I would basically write $e^{-i \frac{p^2}{2m} (t - t')}$, I would write this as $\left(e^{-i \frac{p^2}{2m} \Delta}\right)^N$, where $N$ is equal to—sorry, $(t - t') / \Delta$, okay? Then when I take $N \to \infty$, this $\Delta$ becomes tiny. And then I can basically open up this into a product of these guys and stick in, you know, resolutions of identity and, you know, do all this trick which gives you a path integral.
+
+[00:20:25]
+[Lecturer]: But what I wanted to say is that there is a quick and dirty way to compute this, which is to identify—using prior knowledge, of course—using the fact that—sorry, this is $i \hbar$, $\hbar / 2m$, Laplacian ($\nabla^2$), right, acting on $\psi(x, t)$ is equal to $0$. And you can identify that this is related to the diffusion equation, right? $\rho(x, t)$. Okay? And we know that the propagator is basically the Green's function—they're the same thing. And the Green's function is the solution to a delta function.
+
+[00:21:15]
+[Lecturer]: And I don't know if you remember this, but the propagator of this guy—let's denote it by $D(x, \tau)$—is equal to $\frac{1}{\sqrt{4\pi D t}}$—$e$ to the minus—ah, and this is to the power of $d$, whatever your dimension is—minus, let's say, $x^2 / (4 D \tau)$. Ah, sorry, this is $\tau$, I said $\tau$. I'm sure that you saw this expression before, right?
+
+[00:22:05]
+[Lecturer]: So now all you really need to do to compute this thing is to identify that—okay, so there are two ways to do that. So we can identify that $D$ is equal to $\hbar / 2m$. That's the first thing, right? And the second—
+[Student]: Divided by $i$.
+[Lecturer]: Divided by $i$. We can do that also. We can do that. Okay, maybe we can do that... divided by $i$.
+
+[00:22:55]
+[Lecturer]: Okay, so what we want to say—okay, let's do this properly. So, sorry, let's call this $\partial_\tau$. So if we do $\partial_\tau$, Laplacian ($\nabla^2$) acting on this $D(x, \tau)$, the claim is that we get $\delta^3(x - x')$—okay, so let's put this $3$—$\delta(t - t')$. Okay?
+
+[00:23:40]
+[Lecturer]: So now all we really need to do is make a change of variables. So we can do analytic continuation on $\tau$, and we need to multiply everything by $\hbar$, right? So we can write, say, $\hbar$, $\hbar$, and then we get an $\hbar$ here. And then $D$ takes this value.
+
+[00:24:10]
+[Lecturer]: Okay, and $\tau$ is equal to — here the sign is always confusing — $\tau$ is $i t$. Okay? So then it means that in this expression, all I really need to do is write $D(x, i t)$ and substitute this $D$. So I get $1$ over square root of $4\pi$ — so, sorry, so let me write it like this: $\left(\frac{m}{2 \hbar i t}\right)^{d/2}$, exponent of minus $x^2$ — again we have here, wait — so we have a $2m$, so it's $m x^2$ divided by $2 \hbar$, and this whole thing comes with an $i$, so it's $i t$. Like that.
+
+[00:25:00]
+[Lecturer]: Okay? And that's indeed your propagator. So here this $x$, maybe I'll write it like this: $D(x - x', i(t - t'))$. Okay? So then this is $t - t'$, and this is $(x - x')^2$, and this is $t - t'$. And you can open your notebooks from Advanced Quantum Mechanics and you'll find that this is exactly the expression.
+
+[00:25:45]
+[Lecturer]: Okay, so this is basically using analytic continuation, right? Solution of this equation and of this equation are the same. But in the exercise, I'll give you to also solve this using the path integral, to remind yourself. But one of the things that we see in this expression is that if I look at the probability amplitude, okay? There is a probability for a particle to be anywhere in space. Okay? That means that, you know, except exactly at $t = 0$ where it's a delta function, okay? Afterwards, it can be infinitely far away. There is a finite, exponentially small, but finite probability to find the particle infinitely far away. So this is obviously not relativistic.
+
+[00:26:45]
+[Lecturer]: Okay, and now we want to write it in a relativistic form, and one of the first things that people thought was — maybe I'll... where's the eraser? Okay. Maybe I'll remind you how this result is obtained. So the way you obtain this propagator is you write the Fourier transform $\int \frac{d^3 k}{(2\pi)^2} e^{i k (x - x')} e^{-i \frac{\hbar^2 k}{2m}}$ —
+
+[00:27:45]
+[Lecturer]: Sorry, this is... I erase one $\hbar$, and then we have $(t - t')$. Okay? So this integral gives you — you know, if you calculate this integral, you're going to get exactly this $D(x - x', i(t - t'))$.
+
+[00:28:40]
+[Lecturer]: Okay? And one of the things that people thought that could help is that if instead of this — this, we can view this thing as a dispersion relation. $E(k)$ is equal to $\frac{\hbar k^2}{2m}$. People thought, okay, maybe if you write a dispersion that is relativistic, okay, $E(k)$ which is equal to, say, $\sqrt{(c k)^2 + (c^2 m)^2}$, something like this, then you would obtain a better result, a result that decays.
+
+[00:29:35]
+[Lecturer]: And it does help. It does help in the sense that what you will find then is that there is a light cone. Okay? You'll find that if you look at space-time, this is say $t$ and this is $x$, okay? You'll find that there is a light cone, $c t$ or $x / c$, where here you have, you know, oscillations, or you know, some finite probability, and here you have exponential decay.
+
+[00:30:20]
+[Lecturer]: So at least you have a light cone in this propagator if you compute it. Maybe we'll also give this as an exercise. But you still have a finite probability of finding particles outside the light cone, which seems to violate the most basic notion of a relativistic theory. Okay? So this is, if you like, the problem, and now this motivates us — this is basically the motivation I was talking about to develop a quantum field theory. And what we'll see both at the end of this class, or at least I'll give you a path how this is solved in quantum field theory, and in the exercise you will make it happen. Okay? So this was also just a motivation. Any questions?
+
+[00:31:10]
+[Student]: Can you use, instead of thinking about the momentum, the four-momentum?
+[Lecturer]: You can. We will see that. But in what sense? You're asking if instead of doing a Fourier transform in three dimensions, I'll do it in a four-dimensional space?
+[Student]: Right. Instead — here we assumed that we are living in the 3D momentum, right? We can just translate it in...
+
+[00:32:00]
+[Lecturer]: The answer is that won't solve your problem. We will write expressions like that. In the end, what really solves the problem is — we'll get to that in the end of the class, but you need to ask yourself: what do you mean by causality? And for that, we will need to introduce fields. What we will do is we will introduce fields, and we will see that what really vanishes outside the light cone is the commutation relation between fields. And if the commutation relation — you know, if they commute, if they're outside the light cone — it means that they can't affect each other. They're not... they're not connected. That's basically the answer. Thank you for the spoiler.
+[Student]: *(laughs)*
+[Lecturer]: No, but we'll get to that. Okay? Okay, good.
+
+[00:32:55]
+[Lecturer]: So let's start. So what we're going to start with is the essentials of classical field theory. I'm going to do a short reminder: Essentials of Classical Field Theory. So the first thing I'm going to remind you is Lagrangian formalism.
+
+[00:33:40]
+[Lecturer]: Okay? So in Lagrangian formalism, we have this object which is called the action. Okay? The action is a scalar, basically. And it's an integral over this object called the Lagrangian.
+
+[00:34:10]
+[Lecturer]: And typically if we're describing a field theory, then the Lagrangian is a spatial integral over what we call the Lagrangian density. We have an integral from $0$ to $t$, $dt' \, d^d x$ over all space, over the Lagrangian: $\mathcal{L}(t', x)$, Lagrangian density.
+
+[00:34:55]
+[Lecturer]: And then the idea is that the classical equations of motion — basically this action and this Lagrangian are constructed in a way that the saddle point of this action, minimum action — in this case it's not even a saddle point, it's just the minimum — the minimum of this action gives us the equations of motion. So if you remember, the idea is to write $\delta S$. Okay, so I'm reminding you, I'm varying $S$ by — oh, yeah, this is also important before I write that: so I want to assume that this $\mathcal{L}$, okay, it is a function of some field. So we have $\phi$, and then we have $\partial_\mu \phi$. Okay? And $\partial_\mu$, right, $\partial_\mu$ is basically like $\partial_t$ and $\nabla$. So I'm going to use this notation. Did you ever see this notation?
+[Student]: Yes.
+[Lecturer]: All right. Cool.
+
+[00:35:55]
+[Lecturer]: So now I want to vary $S$ with respect to these fields. Basically I'm going to change $\phi$ a little bit. Okay? And if I change $\phi$ a little bit, I'm going to get that this guy is $\int d^4 x$ — $d^4 x$ now denotes both integral over time and space — and then I have: so the obvious one is $\frac{\partial \mathcal{L}}{\partial \phi}$, plus $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)}$ — okay, oh, sorry — $\delta \phi$, plus $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \delta(\partial_\mu \phi)$. Okay? So it's kind of like I change both. But now I'm going to do integration by parts on this one.
+
+[00:36:55]
+[Lecturer]: It's funny that, I don't know, a couple of weeks ago I had to compute a saddle point of some functional, and it took me a while to remind myself that actually this is how you take the saddle point. You have both derivatives and the field. But now we do integration by parts, and we get three terms. We get an integral $\int d^4 x$, probably $\frac{\partial \mathcal{L}}{\partial \phi}$ — you guys can help me — minus, now I'm doing the integration by parts, so I get $\partial_\mu \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)}$.
+
+[00:37:50]
+[Lecturer]: Okay? This whole thing is proportional to $\delta \phi$. This is the bulk term. Okay? And in addition to that, we have some boundary term, $\int_{\text{boundary}} d^3 x$ — I'm not even specifying exactly what that is — which would, yeah, which would be...
+
+[00:38:45]
+[Lecturer]: Yeah, the boundary — so the boundary term is where we multiply both of them. I'll talk about these boundary terms later. So it's something like $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \delta \phi$ on the boundary. Okay? So it depends: if you have a boundary, then it's going to be some perpendicular — so this thing is actually like a vector. Okay, maybe I should write $d^3_\mu$, like that. Okay? And this is like a vector product between the two because it's like a boundary term. But we'll talk about these boundary terms in a second.
+
+[00:39:25]
+[Lecturer]: Now, assuming there are no boundary terms, then we see that the vanishing $\frac{\delta S}{\delta \phi} = 0$ gives us that $\frac{\partial \mathcal{L}}{\partial \phi} = \partial_\mu \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)}$. And these are the equations of motion. Okay? Good. So that's the first thing.
+
+[00:40:00]
+[Lecturer]: Now, maybe we should do an example. Let's do a quick example, and then... So let's take $\mathcal{L} = \frac{\rho}{2} \left( \dot{\phi}^2 - c^2 (\nabla \phi)^2 - \omega_0^2 \phi \right)$. And this is the Klein-Gordon field theory. But just as a comment, so this guy here is like mass density of the field. This is the velocity — velocity, right? And this is the mass. Now, not to confuse with mass density; you can think about this as like frequency.
+
+[00:40:50]
+[Lecturer]: What do I mean? So this field theory, for example, shows up — I just had a dispute with some scientists about something and I wrote a comment on arXiv, and this is exactly the theory I used to describe optical phonons close to the zone center. So if you're looking at a crystal, then of course if you go to very short wavelengths, meaning you go close to the edge of the Brillouin zone, then there are a lot of issues that have to do with the symmetry of the crystal. But if it's a cubic crystal, for example, it turns out that close to the zone center, this is all you have. So you can write a theory for very long-wavelength optical phonons — this is this theory. So it doesn't — it's not only some relativistic field theory, high energy, blah blah blah. It has even applications in condensed matter and many other fields.
+
+[00:41:55]
+[Lecturer]: It's a very, very — what I'm trying to say is that it's a very generic theory. Okay? It appears a lot.
+[Student]: Shouldn't it be $\phi^2$ near the $\omega$?
+[Lecturer]: $\phi^2$, yes.
+[Student]: Oh, okay.
+[Lecturer]: Yeah, if it would be $\phi$, that would be problematic. Okay? Yeah.
+
+[00:42:35]
+[Lecturer]: So let's obtain the equations. So first of all, we can write $\dot{\phi}^2 - c (\nabla \phi)^2$ as $\partial_\mu \phi \, \partial^\mu \phi$. Okay? Assuming that this, I don't know how to call it, $g_{\mu\nu}$ is something like $(1, -c, -c, -c)$, something like that. Okay? And, yeah, please stop me for any mistakes.
+
+[00:43:40]
+[Lecturer]: And then $\frac{\partial \mathcal{L}}{\partial \phi}$ is just $-\rho \omega_0^2 \phi$. This thing should be equal to $\partial_\mu \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)}$, which in our case is just $\partial_\mu \partial^\mu \phi$.
+
+[00:44:35]
+[Lecturer]: Okay? So our equation of motion is basically $(\partial_t^2 - c^2 \nabla^2) \phi$ — this whole thing times $\phi$ — equals... yeah, equals $\rho \omega_0^2 \phi$. This is our equation. Or I can just put this here: $+\omega_0^2$ — oh, ah, yeah, I forgot there's a $\rho$ here on everything, and then this thing multiplies $\phi$ equals $0$. This is $\rho$, forgot the $\rho$ here. Okay?
+
+[00:45:35]
+[Lecturer]: Okay, now next thing is I want to discuss Noether's theorem. You all encountered this as well? Okay. Where, by the way?
+[Student]: In the first course.
+[Lecturer]: Nice.
+
+[00:46:35]
+[Lecturer]: Okay. So the idea behind this Noether theorem is that we have a symmetry. Okay? So if the Hamiltonian has a continuous symmetry, then the statement is that there is going to be an associated conserved current — four-current — which means that there is a conserved charge and a conserved vector current in three dimensions. Okay? And now we're going to show that. So for example, for this theory that we wrote here, you can notice — oh, wait... Oh, sorry, okay. Yeah.
+
+[00:47:30]
+[Lecturer]: So, okay, let me write this: if the Lagrangian has a continuous symmetry — okay, and I'll explain in a moment what that means — then there is an associated conserved four-current. So what I mean is that there is a current $J^\mu$ such that $\partial_\mu J^\mu = 0$.
+
+[00:48:20]
+[Lecturer]: So first of all, what do we mean by a symmetry? Imagine that we perform some change. Okay, so $\phi$ of, say, $x$—or $\phi(x^\mu)$—goes to some $\phi'(x)$, which is equal to $\phi(x) + \alpha \, \delta\phi(x)$. Okay? So this is a small variation of the field. Then we expect that under this transformation, $\delta(x)$—ah, okay. This is an example. Example.
+
+[00:49:10]
+[Lecturer]: Why do I say that it's an example? Because it doesn't have to be a variation of the field; it can also be a variation of the coordinate. Maybe I'll write this. So you can also have $x$ going to some $x'$, which is equal to the original $x$ minus $\alpha$—minus some $\alpha$. Okay? And the point is that this $\alpha$ here is going to be small. We want to assume that it's a small variation. Okay. Under these assumptions—sorry, under this transformation—we expect $\delta(x)$ to go to some $\delta'(x)$, which is the original... not $\delta$, what am I talking about? The Lagrangian density will go to some Lagrangian density plus some $\alpha \, \delta\mathcal{L}$.
+
+[00:50:00]
+[Lecturer]: And how do I know that this is a symmetry? This is a symmetry if $\delta\mathcal{L}$ is a boundary term. Okay? So it means that I can associate this $\delta\mathcal{L}$: if the transformation is a symmetry, then $\delta\mathcal{L}$ is equal to... it's also some derivative of some current. Okay? This is not the conserved current; this is a different current. But the point is that if it has this form, when I integrate it over all space, it's going to be a boundary term. Okay?
+[Student]: You use Gauss's theorem, right? That's what you're using to convert to a boundary term? Like you have the—you're integrating over all space—
+[Lecturer]: Yes.
+[Student]: —then you have the derivative, so you can exchange it—
+[Lecturer]: Yeah, yeah, exactly, exactly. Like before, it'll be a boundary term, right.
+
+[00:51:00]
+[Lecturer]: Sorry, sorry, sorry. No, no, actually... Okay, okay. Now, why do we say that this is a symmetry? This is a symmetry because then the equations of motion—remember that also in the equations of motion, we did not care about this boundary term. So if this is the case, it implies that the equations of motion are not changed under this transformation, and therefore the physics will be the same, and therefore we call it a symmetry.
+
+[00:51:50]
+[Lecturer]: Now, if this is true, then we can also make a... we can also vary directly. So, for example, let's imagine... let's imagine... Ah, actually, what I said here is not exactly accurate. Actually, the two important things are this and this. And in fact, this can be... you know, if I do a coordinate transformation, I can actually infer what is $\delta\phi$ due to the coordinate transformation. Okay?
+
+[00:52:45]
+[Lecturer]: So that was... now I recall that actually, basically, if you want to find the Noether current, you need to know this $\delta\mathcal{L}$ and this $\delta\phi$. These are—this is the challenge. Okay? What we're going to need to figure out is what is this and what is this. And I know, if you haven't seen this before, or if you don't remember, I know it sounds very vague right now, but we'll make it concrete in a moment.
+
+[00:53:25]
+[Lecturer]: But the point is that what I can do is I can also derive this $\delta\mathcal{L}$ by using this variation, exactly like we did before, right? Because what we're going to have is that $\alpha \, \delta\mathcal{L}$, okay, just from that variation, we know already that it's going to be $\alpha \left( \frac{\partial \mathcal{L}}{\partial \phi} - \partial_\mu \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \right) \delta\phi$ plus the boundary term. So the boundary term is just $\partial_\mu \left( \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \delta\phi \right)$, including everything. Okay? So this is the boundary term, and this is the equations of motion.
+
+[00:54:25]
+[Lecturer]: And the point is—this was a discovery by Emmy Noether—is that this vanishes, and therefore we can identify this term with this term. Okay? So basically what we say is that $j^\mu$ is going to be equal to $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \delta\phi$... So, imagine that we equate—we equate this... Okay, maybe I'll do this a little bit slower. By the way, what I'm doing right now is something you know, or am I wasting too much time on this? Is this not familiar? So, okay, so let's say I equate this to that. Okay? So I write... let me remind myself.
+
+[00:55:20]
+[Lecturer]: So I equate—so I write $\alpha \, \partial_\mu \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)}$, okay, times—sorry, yeah, sorry, times $\delta\phi$, okay? This thing has to be equal to this $\alpha \, \delta\mathcal{L}$. That's basically what I'm saying. I'm saying that here we varied it specifically from how the fields transform, and here we did it directly from the Lagrangian, and therefore if what I'm doing right now makes sense, then these two should be the same. Okay?
+
+[00:56:00]
+[Lecturer]: Now, this of course cancels out. And you see that I can move this to the other side, use this notation, and therefore I get that $\partial_\mu \left( \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \delta\phi - J^\mu \right)$, okay, this whole thing is equal to zero. So everything that's in this bracket is what I'm going to call $j^\mu$, and this is the conserved current. Okay, and now let's see a few examples. Maybe it's a good time to take a break before the examples? I don't know. Let's do a few examples.
+
+[00:56:55]
+[Lecturer]: So the first one is: assume $m$ is equal to zero. Okay, so I'm looking at this theory... ah, not $m$, let's say, sorry. I will... okay. I will probably interchange between $\omega_0^2$ and $m^2$ a bit. Okay. So...
+
+[00:57:45]
+[Lecturer]: Oh, oh, sorry, sorry, no, no, no, no, no. Let's assume—assume $\phi$ is a complex theory—field. Or, in other words, it could be... imagine that you would have this theory just with $\phi_1$ and $\phi_2$. Okay? Then you would have something like a continuous rotation between them if they're symmetric, but you can also write them as a complex field, like $\phi_1 + i\phi_2$. And then this theory becomes—$\mathcal{L}$ becomes $\rho$ times basically $|\partial_\mu \phi|^2$ minus, say, this $\omega_0^2 |\phi|^2$. Okay? Then in this case we see that there is a continuous symmetry that we can...
+
+[00:58:45]
+[Lecturer]: Now what we want to infer is basically what is this $\delta\mathcal{L}$ and what is this $\delta\phi$. And what is the symmetry? So the symmetry, we see, is $\phi$ goes to $\phi'$, which is equal to $e^{i\alpha} \phi$. Right? And this obviously doesn't change this theory. Trivial.
+[Student]: Is $\alpha$ a constant?
+[Lecturer]: $\alpha$ is a constant. Okay? Yeah. If I would want to make it not constant, I'd have to gauge the theory.
+
+[00:59:45]
+[Lecturer]: Okay. And therefore—now remember that I didn't mention this before, but this term: if we have multiple fields, then it has to repeat itself for all these fields. So for example, now we have $\phi_1$ and $\phi_2$, or $\phi$ and $\phi^*$, then we have to repeat it for $\phi$ and $\phi^*$. So we need two $\delta\phi$'s that we need to find. So $\delta\phi$ is basically—we can infer it by expanding here, right? We can write $\phi + i\alpha\phi$. Okay? And therefore $\delta\phi$ is $i\alpha\phi$, and $\delta\phi^*$ is $-i\alpha\phi^*$. Okay?
+
+[01:00:40]
+[Lecturer]: And $\delta\mathcal{L}$ in this case is what?
+[Student]: Zero.
+[Lecturer]: Yes, zero. So this is a very simple case where $\delta\mathcal{L}$ is zero. In the next example we'll see an example where it's not. But this makes things much easier because then $j^\mu$ doesn't have a contribution from this capital $J^\mu$; it's only this guy. Okay?
+
+[01:01:20]
+[Lecturer]: So then we have that $j^\mu$, right, is $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \delta\phi + \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi^*)} \delta\phi^*$. Okay? So now let's take these terms one by one. Oh, sorry, by the way: this is not $\delta\phi$, I made a mistake. This is $\delta\phi$, right? Because $\alpha$ is not part of the $\delta\phi$. Okay, $\alpha$ is the small variation. Good.
+
+[01:02:05]
+[Lecturer]: Okay, so now this guy gives us... so we can infer, because we're taking a derivative with respect to $\partial_\mu \phi$, it's going to be like this: $\partial^\mu \phi^*$, and then multiplied by $\delta\phi$, which is $i\phi$. And then this guy is going to be plus, again, $\partial^\mu \phi$, okay, but now I multiply by this: this is $-i\phi^*$. Okay? Or in other words, what I wrote here is just $i(\phi \, \partial^\mu \phi^* - \phi^* \, \partial^\mu \phi)$, which is nothing but...
+[Student]: The current.
+[Lecturer]: The probability current. Right?
+
+[01:03:00]
+[Lecturer]: So, if we write this... Yeah, you can also identify this with a continuity... so you can—I don't want to erase this—but you can identify this with the continuity equation, right? Because the zero term, it's going to be like $\partial_0$... you could write this as $\partial_0$... let me see.
+
+[01:03:50]
+[Lecturer]: Yes, so without a doubt, when $\mu = j$ ($1, 2, 3$), this gives us the probability current from quantum mechanics. But I think that it should—okay, it should be so, if I remember correctly, I didn't check this when I prepared this class—that if you write, I don't know, say $n$ is something like $|\phi|^2$, it's like the probability of this field, then this $n$—because what this transformation really tells us is that there is a conservation of probability, conservation of particle numbers—particle number—then we should get a continuity equation: $-\nabla \cdot \vec{j}$, where this $\vec{j}$ is something like $v n$. So that should—and this current is basically...
+
+[01:04:50]
+[Lecturer]: Okay, maybe I shouldn't write this. This is like probability current and this is density, right? So, and that's related to this symmetry. Okay, and then we can associate... yeah. I don't know if I had anything else to say about that, let me see. Okay, no, I didn't have anything. Any questions before we do the second example?
+
+[01:05:45]
+[Lecturer]: We will encounter this when we do, for example, symmetry breaking. Okay? We're going to use this result. Because there is a famous symmetry breaking—for example, the Higgs mechanism is associated with... well, condensation, let's say superfluidity and condensation is associated with breaking, spontaneous breaking of this symmetry.
+
+[01:06:35]
+[Lecturer]: Okay, now let's do a second example. A second example is... we also have another symmetry. Another symmetry of, for example, Klein-Gordon is translation. Translation. So we want to write something like $x^\mu \to x'^\mu = x^\mu - \alpha^\mu$. So $\alpha^\mu$ is like a tiny vector. Let me draw this for a moment.
+
+[01:07:35]
+[Lecturer]: So what we imagine is we have some $y$ and $x$, and then we have some $\alpha$, this is $\alpha$, and here we have a new $x'$ and $y'$. So if I had, you know, at a certain location, say this is $x_0$ and this is $y_0$, and here I have $f$—$\phi$, sorry—of $x_0$ and $y_0$, you see that in the new coordinates, this would be $x_0 + \alpha_0$, and this is—sorry, this is $y_0 + \alpha_0$... what am I talking about, not $\alpha_0$, this is $\alpha_1$ and this is $\alpha_2$.
+
+[01:08:35]
+[Lecturer]: Okay? So that implies that $\phi(x'^\mu)$ is equal to $\phi(x')$—of $x^\mu$, sorry—$\phi(x^\mu + \alpha^\mu)$, which is approximately $\phi(x^\mu)$—okay, so this plus here comes exactly because of this drawing that I made here—plus $\alpha^\mu \partial_\mu \phi$. And then this guy is basically our $\alpha \, \delta\phi$.
+
+[01:09:30]
+[Lecturer]: Now, here is a perfect example where you see that this $J$ doesn't vanish. Because now when we do this coordinate transformation, we see that $\mathcal{L}$ is going to change. So $\delta\mathcal{L}$ is not zero in this case. Okay, so how do we see that? Yeah.
+
+[01:10:15]
+[Lecturer]: So, one thing we can do is we can really work it out. But on the other hand, we can say that $\mathcal{L}$ is a scalar, okay? Sorry, oy. $\mathcal{L}$ is scalar, and therefore we know that the only way that $\mathcal{L}$ can transform under this is the same way $\phi$ transforms. So $\mathcal{L}$—remember that this $\mathcal{L}$ is also a... it's a function of $x$. Okay? So we have the same story. So basically $\mathcal{L}$ goes to this $x^\mu + \alpha^\mu$ in the same way, and therefore we get that it's equal to $\mathcal{L}(x^\mu) + \alpha^\mu \partial_\mu \mathcal{L}$. So this guy is $\alpha \, \delta\mathcal{L}$. And now we're ready to equate the two sides.
+
+[01:11:15]
+[Lecturer]: Okay. So we say that $\partial_\mu$ of $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)}$ times this $\delta\phi$, minus—and you see very nicely now that this thing is our current, this is this $J$... $\delta\mathcal{L}$... sorry.
+[Student]: This is kind of a Taylor series, right, in $\alpha$?
+[Lecturer]: Yeah, yeah, both of them are Taylor series. Taylor series, yes. $\alpha$ is small.
+
+[01:12:00]
+[Lecturer]: This thing is equal to $\partial_\mu$, we have $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)}$ times... what do we have here? We have something like $\alpha^\nu \partial_\nu \phi$.
+
+[01:12:30]
+[Lecturer]: Now I plug this $\delta$ guy in, $\alpha$, and then I have minus $\partial_\nu$—sorry, again $\alpha^\nu \partial_\nu \mathcal{L}$. Okay? So, now to make—okay, this was from before, okay? And now to make a connection to this equation, to make a connection with this equation, I want to take out this $\alpha$.
+
+[01:13:15]
+[Lecturer]: So I have something like $\alpha^\nu \partial_\mu$, and then inside I have $\frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \partial_\nu \phi$ minus—now I need to write something like $\delta$ of... oh, oh my god. Sorry. No, no, no, this was like this. Okay? Sorry, I want to take out this—sorry, I made a mistake. This is just this, okay? And now I want to take out this derivative and the $\alpha$. I take them both out, but you see that here the derivative is with respect to $\nu$, not $\mu$. So I need to do something like $\delta^\mu{}_\nu$ and then $\mathcal{L}$.
+
+[01:14:10]
+[Lecturer]: Okay? And this guy, this whole guy is equal to zero. So this guy is a tensor, right? It's $T^\mu{}_\nu$. And you know what this is?
+[Student]: Energy-momentum tensor.
+[Lecturer]: Yes. So it's not surprising that this is the energy-momentum tensor, because we made a translation in space and time. So the $00$ component of this will be the Hamiltonian, the energy density; the $0j$ terms are going to be the total momentum of the system; and the $ij$ terms are the stress, strain, whatever no one ever remembers. Okay?
+
+[01:15:05]
+[Lecturer]: Now I can erase this. So this gives you a good, I think, understanding of how to use the Noether theorem. You basically need to very carefully verify what is $\delta \mathcal{L}$ and what is $\delta \phi$. That's the job. Okay? So this is the $T^\mu{}_\nu$: $T^\mu{}_\nu = \frac{\partial \mathcal{L}}{\partial (\partial_\mu \phi)} \partial_\nu \phi - \delta^\mu{}_\nu \mathcal{L}$.
+
+[01:15:50]
+[Lecturer]: And now let's look at an example for the Klein-Gordon theory. So $T^{00}$, for example, would be $\frac{\partial \mathcal{L}}{\partial (\partial_t \phi)} \partial_t \phi - \delta^0{}_0$—which is just $1$—minus $\mathcal{L}$. And then the claim would be that this term—if I associate this guy with... you'll see in a moment, if I associated this with a generalized momentum, or conjugate momentum, then this would be a term like $\pi \dot{\phi} - \mathcal{L}$. So this is the energy, this is the Hamiltonian density, and we'll see this in a moment. Okay?
+
+[01:16:50]
+[Lecturer]: And similarly, we can write $T^{0j}$, for example, would be something like $\frac{\partial \mathcal{L}}{\partial (\partial_t \phi)}$, okay, which again would be our generalized $\pi$, times the gradient of $\phi$, minus—yeah, just that. Basically just that, okay?
+
+[01:17:40]
+[Lecturer]: And if we look at that, that gives us $\pi \nabla \phi$. This is going to be our total momentum. Maybe there's a minus sign, I don't know. Don't catch me with a minus sign. Okay? So now, the last thing I want to remind you before we quantize is to do the Hamiltonian—Hamiltonian formalism of classical field theory. Questions about that?
+
+[01:18:35]
+[Lecturer]: By the way, I was talking to Assaf, and he told me that you guys actually never saw the quantization of the electromagnetic field. Is that true?
+[Student]: No, we saw it in...
+[Student]: We saw it in Advanced Quantum Mechanics.
+[Lecturer]: You saw it in Advanced Quantum Mechanics. So you know what a photon is, you saw that. So all this is just kind of a... So the last thing is Hamiltonian classical field theory.
+
+[01:19:30]
+[Lecturer]: So in order to transform from the Lagrangian field theory we just described to a Hamiltonian, we need to perform a Legendre transform, but now we're doing it for a field instead of a particle. So we define this as $\frac{\partial \mathcal{L}}{\partial (\partial_t \phi)}$, exactly what I wrote just there. Okay? And write $H = \int d^3x \left(\pi(x) \partial_t \phi - \mathcal{L}\right)$. Okay?
+
+[01:20:25]
+[Lecturer]: So let's do an example. So if we take our field theory from before, so to remind you, $\mathcal{L} = \frac{\rho}{2}\left(\dot{\phi}^2 - c^2 (\nabla \phi)^2 - \omega^2 \phi^2\right)$, okay? Then $\pi = \frac{\partial \mathcal{L}}{\partial \dot{\phi}}$, which in our case is $\rho \dot{\phi}$. And therefore $\dot{\phi}$ will be associated with $\frac{\pi}{\rho}$.
+
+[01:21:15]
+[Lecturer]: So we just plug that in, and we get that $\mathcal{H}$, the Hamiltonian density, is $\pi \dot{\phi}$ minus—or maybe I can just write this as $\frac{\pi^2}{\rho}$. This is this first term. And then minus—this guy again is $\rho \frac{\pi^2}{2\rho}$—sorry, over $2\rho$—plus $c^2 (\nabla\phi)^2$ plus $\omega_0^2 \phi^2$. Okay?
+
+[01:22:00]
+[Lecturer]: And then this cancels with that and gives me a square, so overall what I get is just the energy density that we expect, which is... plus $\rho c^2$—$\frac{\rho}{2}$, sorry, $\frac{\rho}{2} c^2 (\nabla\phi)^2 + \frac{\rho \omega_0^2}{2} \phi^2$. And this is the Hamiltonian which is associated with this Lagrangian, which is just the energy density. Okay? So that's the Hamiltonian.
+
+[01:22:30]
+[Lecturer]: Now everything we did up to now was just a reminder of classical field theory. Okay? And all the theories we took were very simple and quadratic. Now what we're going to do is we're going to quantize this Hamiltonian. Okay?
+
+[01:23:25]
+[Lecturer]: Okay, so in quantum mechanics, right, we had $x$, say $[x_l, p_j] = i \delta_{lj}$, and $[x_l, x_j] = [p_l, p_j] = 0$, say we have a bunch of particles, then this is how we quantize it. We basically take the original Hamiltonian and introduce these operators that obey this algebra. So now, in analogy for fields, we're going to say that $[\phi(x), \pi(y)] = i \delta(x - y)$, and this is a three-dimensional delta.
+
+[01:24:20]
+[Lecturer]: And similarly, $\phi(x)$ and $\phi(y)$ commute, and also $\pi(x)$ and $\pi(y)$ commute. So now we have these operators, and the Hamiltonian also becomes an operator. Okay? So the Hamiltonian that we have here is just an operator. Okay? That's it, we quantized it.
+
+[01:25:10]
+[Lecturer]: Okay, but now let's see what that means. So we can diagonalize the Hamiltonian. So we write $H = \int \frac{d^3p}{(2\pi)^3}$... so I'm using, the first step is to Fourier transform this guy. And when I Fourier transform—this is say a continuous symmetry, it's not on a lattice or anything fancy like that—then I get $\frac{\pi_q^2}{2\rho}$ plus—sorry, yeah, plus $\rho$, yeah sorry, $\rho c^2$...
+
+[01:26:05]
+[Lecturer]: Okay, maybe I'll write it like this: I'll write $\omega$... $\frac{\rho}{2}$, let's write it like this: $\frac{\rho \omega_q^2}{2} \phi_q^2$. Okay? Where this $\omega_q = \sqrt{(cq)^2 + \omega_0^2}$.
+
+[01:26:50]
+[Lecturer]: And then we have some—this is $q$, this is $\omega_q$—we have like $\omega_0$ as a mass, that's why I call it an optical phonon, and then it becomes linearly dispersing at high $q$, and this mass kind of cuts it off.
+
+[01:27:25]
+[Lecturer]: Okay, so that's the first step. The second step is to use ladder operators. So we write something like $\phi_q$ is equal to square root—so now I'm going to use $\hbar = 1$, okay, because I'm lazy—and I write $\sqrt{\frac{1}{2\omega_q}}$, and $a^\dagger(q)$—sorry, $a(q) + a^\dagger(-q)$. Okay? And $\pi(q)$—sorry, $\pi(q) = \sqrt{\frac{\omega_q}{2}}$, $a(q)$—yeah, something like $\frac{a(q) - a^\dagger(-q)}{i}$.
+
+[01:28:15]
+[Student]: Yonatan, what happened to the second term in the Hamiltonian?
+[Lecturer]: Second term. Which term?
+[Student]: The $c$ term, the $c$-dependent...
+[Student]: It's in the $\omega_q$.
+[Student]: In $\omega_q$. Okay.
+[Lecturer]: You mean this?
+[Student]: Yeah, I see, I see.
+[Lecturer]: $c$-dependent. And then, under this transformation, right, we have that $[a(q), a^\dagger(q')]$, for example, is $(2\pi)^3 \delta^{(3)}(q - q')$.
+
+[01:29:05]
+[Lecturer]: And the Hamiltonian then assumes the form $\int \frac{d^3q}{(2\pi)^3} \, \omega_q \left(a^\dagger_q a_q + \frac{1}{2} a_q a^\dagger_q\right)$. Okay. Now this is—okay, maybe that's confusing like that. Now, okay, everything looks familiar, like harmonic oscillators.
+
+[01:30:00]
+[Lecturer]: Basically, what did we do here? We first—we had a field. Okay, if I look at this Hamiltonian, what is it telling me? If I, for example, wouldn't have this $c$ term, $c = 0$, then it would be like I have in each point in space, I just have a harmonic oscillator with frequency $\omega_0$. Okay? It's basically like an infinite, infinitely dense set of Einstein phonons. This term, what it represents is basically that the field is basically some rigidity. Means that if I change $\phi$ in some location here, there is some stiffness—it doesn't want to develop derivative. Too fast derivatives, they cost a lot of energy.
+
+[01:30:55]
+[Lecturer]: And therefore, it's kind of like imagine that you have, I don't know, like rubber, or a bunch of masses on springs: if I move one of them, the other one also wants to move, otherwise there's a lot of potential energy stored in this thing. So this is what this term represents. Okay, now why am I saying that? I'm saying that because once we transform to momentum space, now it became exactly like this case where $c = 0$: we have a bunch of, you know, disconnected or non-interacting harmonic oscillators. Just these harmonic oscillators, instead of being in real space, okay, they're infinitely dense, but they're in momentum space.
+
+[01:31:45]
+[Lecturer]: So for each mode momentum, each one of them is not talking to the other one, and they're just like a harmonic oscillator. And the frequencies of these harmonic oscillators are given by this dispersion relation. That's basically what we did. And everything looks fine and good, but the only problem is that you see this term?
+
+[01:32:20]
+[Lecturer]: This term is like $\pi$, right, it's like $4\pi^3 \delta^{(3)}(0)$—and integrated over all space. So that's a lot of infinity right there. Yeah. But what people typically say is that this is just a constant, okay? So it's an infinite energy—very infinite—but it doesn't change the physics of the problem, so we just disregard it. Okay?
+
+[01:32:50]
+[Student]: You can think like the theory must be normal ordered, right, at the beginning?
+[Lecturer]: Yes.
+[Student]: So from the beginning it was normal ordered and this term doesn't exist.
+[Lecturer]: Yeah. That's another way to avoid it. So what Joseph is talking about is that we can write our theories—instead of writing the theory just the way we did, you can write the theory minus... how does it go? You subtract the average, right?
+[Student]: Right.
+[Lecturer]: And that's equivalent to doing what is called normal ordering. That means that the only terms that appear are where $a^\dagger$ is to the left and $a$ is to the right. And then you avoid these infinities.
+
+[01:33:45]
+[Lecturer]: Yeah, okay. Now another comment is, you know, because this is a course on quantum field theory, then I need to say that basically these—you know, we understand now that these operators, $a^\dagger$ and $a$, are creation and destruction operators of these kind of eigenmodes of the system, these waves. And this is what we call particles in quantum field theory. So for example, when you quantize the electromagnetic field, you also have these $a$ and $a^\dagger$, and they were the creation and annihilation operators of photons. Okay? If I was describing optical phonons before, then this would be the creation and annihilation operators of phonons. Okay?
+
+[01:34:45]
+[Lecturer]: And that's why we call them phonons. Call them phonons because we took a field that was classical, we quantized it, and then we got this bunch of sharp excitations, and we call them phonons, in analogy to, say, photons. But these are not really point-like particles, right? They are actually extended waves, okay, with well-defined energy, living in all space. So you shouldn't think of them as like a small—like we want to think about a particle, like a point. Unless you want to think in momentum space, then you can think of a point. But in real space, they're nothing close to a point. Okay.
+
+[01:35:35]
+[Lecturer]: So now let's talk a little bit about Lorentz invariance, because one of the properties of this theory—where is it, this theory—is that, at least when we wrote it in Lagrange formalism it was obvious, is that it's Lorentz invariant. So remember that anytime you obtain a Lagrangian of a bosonic theory that has a second derivative in time and a second derivative in space, okay, then we usually associate it with some sort of Lorentz invariance. So to take advantage of this Lorentz invariance, we need to say a few words about Lorentz invariance.
+
+[01:36:15]
+[Lecturer]: So the first thing I want to comment is—or let's put it this way: a state that we might want to consider often is... one state is the vacuum state. Vacuum state. This is the state that, you know, if you act with $a$ on it, it vanishes. And then we have $|p\rangle$ is the state where we created one excitation with momentum $p$, and naively we would want that to be $a^\dagger_p$ acting on $|0\rangle$, right?
+
+[01:36:40]
+[Lecturer]: And then that would imply that, say, $\langle q | p \rangle$ is equal to $(2\pi)^3 \delta^{(3)}(p - q)$, which looks great, but the problem with it is it's not Lorentz invariant. It's not Lorentz invariant because a Lorentz boost, unlike a translation, for example, changes space. And if it changes space, there's going to be like warping of these momenta, and this warping will show up.
+
+[01:37:25]
+[Lecturer]: So now, you know, it's been a while since I did Lorentz transformations, so please correct me if I'm wrong. Let's assume we're doing a boost along the $z$ direction. So then we have something like $p_3' = \gamma(p_3 + \beta E)$—let's call it $E$. Okay, what I mean is that $p$ is a four-momentum with $(E, \mathbf{p})$. Okay? And then $E'$, the transformed energy, is $\gamma(E + \beta p_3)$. Okay, and $\gamma$ is $1 + p^2 / (mc)^2$. Okay?
+
+[01:38:20]
+[Lecturer]: And then that implies that $\delta^{(3)}(p - q)$ is equal to $\frac{E'}{E} \delta^{(3)}(p' - q')$. So let's see if we can work that out.
+
+[Student]: Supposed to be minus in the $\gamma$.
+
+[Lecturer]: Minus?
+
+[Student]: One minus.
+
+[Lecturer]: Minus, minus.
+
+[01:39:05]
+[Lecturer]: Okay, ah, and yeah, and $\beta$, by the way, is—what is $\beta$? $\beta$ is this thing.
+
+[Student]: It's $v/c$.
+
+[Lecturer]: $p^2 / (mc)$... like this, right?
+
+[Student]: I think it's supposed to be $1$ divided by the square root.
+
+[Lecturer]: Ah, $\gamma$ is $1$ divided by the square root! Like that?
+
+[Student]: Right.
+
+[Lecturer]: Okay, yeah, I told you it's been a while. Okay.
+
+[01:39:50]
+[Lecturer]: So now... yeah, so how do we see this? We see this because we use, you know, we use $\delta^{(3)}(p' - q')$ is something like $\delta(p - q)$ divided by $d(p' - q')$—or maybe I'll write it, let's do it easier: $\delta(p')$ is something like $\delta(p_3)$ divided by $\left|\frac{dp'}{dp}\right|$, absolute value.
+
+[01:40:45]
+[Lecturer]: And that turns out to be this $\gamma$, I guess, right? Yeah.
+
+[01:41:15]
+[Lecturer]: So instead—so to fix this, what we say is that the state $|p\rangle$ that we want to define is $\sqrt{2\omega_p}$—which is our $A$—$a^\dagger_p$ acting on the vacuum.
+
+[01:41:50]
+[Lecturer]: And this turns out to be Lorentz invariant because—well, okay, let's see why. So first of all, $\langle p | q \rangle$ now is going to be $2\omega_p (2\pi)^3 \delta^{(3)}(p - q)$. That's one thing.
+
+[01:42:35]
+[Lecturer]: And if we define a unitary transformation that imposes the Lorentz boost on $p$—oops, sorry—then we have that this thing, $U(\Lambda) a^\dagger_p U^\dagger(\Lambda) = \sqrt{\frac{\omega_{\Lambda p}}{\omega_p}} a^\dagger_{\Lambda p}$, where this $\Lambda$ is the matrix that imposes the transformation. Yeah, and maybe I'll just give this as an exercise to show these different things. Yeah.
+
+[01:43:35]
+[Lecturer]: And then to finish off today's lecture, let's talk about what we started from, which is the Lorentz invariance—so, expectation values and correlation functions. Questions before I start? No questions, comments, complaints?
+
+[01:44:30]
+[Lecturer]: Okay, so now, with all this in hand, we can write the operator $\varphi(x)$ as some sort of sum over operators, right? So I can write this as an integral $\int \frac{d^3p}{(2\pi)^3} e^{ipx} \varphi_p$, which is equal to $\int \frac{d^3p}{(2\pi)^3} e^{ipx} \frac{1}{\sqrt{2\omega_p}} (a_p + a^\dagger_{-p})$.
+
+[01:45:25]
+[Lecturer]: And therefore, $\varphi(x)$ acting on the vacuum is equal to $\int \frac{d^3p}{(2\pi)^3} \frac{e^{ipx}}{2\omega_p} (a_p + a^\dagger_{-p})$ acting on the vacuum.
+
+[01:46:10]
+[Lecturer]: Now, this guy destroys the vacuum. So we have a state here with $-p$, so we can associate this whole thing as $\frac{1}{\sqrt{2\omega_p}}$—because $\omega$ is even under $p$ going to $-p$, then this thing is just that. Okay?
+
+[01:46:50]
+[Lecturer]: And then we have that $\varphi$ acting on the vacuum is an integral $\int \frac{d^3p}{(2\pi)^3} e^{-ipx}$—here I took $p \to -p$—and then I get $\frac{1}{2\omega_p}$ times the state $|p\rangle$ that I just defined before. And from here you can conclude that $\langle 0 | \varphi(x) | p \rangle$ is just $e^{ipx}$. Okay.
+
+[01:47:35]
+[Lecturer]: Now we can also do time evolution—time evolution of these fields. So we write $\varphi(x, t) = e^{iHt} \varphi(x) e^{-iHt}$, and you'll find that it follows the same equations that you know and love. Namely, okay, so let's say we want to compute this thing. So the way to compute it is to use the eigenmodes that diagonalize the system: $e^{iHt} a_p e^{-iHt}$.
+
+[01:48:25]
+[Lecturer]: This guy is equal to $e^{-i\omega_p t} a_p$, and $e^{iHt} a^\dagger_p e^{-iHt}$ is equal to $e^{i\omega_p t} a^\dagger_p$. Uh-huh. We'll do this in the exercise too.
+
+[01:49:10]
+[Lecturer]: And therefore, $\varphi(x, t) = \int \frac{d^3p}{(2\pi)^3} \frac{1}{\sqrt{2\omega_p}} \left( a_p e^{ipx - i\omega_p t} + a^\dagger_{-p} e^{-ipx + i\omega_p t} \right)$. Okay, ah, sorry, this is plus... plus. So I substituted the plus and minus here. Everything else transforms accordingly.
+
+[01:50:00]
+[Lecturer]: So what people like to say is that this creates a particle propagating, you know, like a plane wave propagating, and this creates an antiparticle propagating in the opposite direction. Okay? Yeah. Also, we can—
+
+[01:50:40]
+[Student]: How can you say it's an antiparticle? What is the charge?
+
+[Lecturer]: Well, hold on. No, charge should be easy to see because this creates a particle, and this destroys a particle. Okay? So for example, if, you know, if you have... well, we need to have a concrete example, but say we have some sort of concrete example where you create a particle at some point, and then you destroy it at a different point, that would be like,
+
+[01:51:20]
+[Lecturer]: you know, creating the particle, letting it propagate, and then meeting an antiparticle and destroying it. It's a matter of interpretation. That's—the charge is kind of the obvious part, I would say, but... okay. Yeah. Yeah, so maybe... yeah, okay, this is less important.
+
+[01:52:10]
+[Lecturer]: Okay, so now let's compute a correlation function. So using these results—you know, what I wrote before and this—we can look at the vacuum expectation value of $\varphi(x)\varphi(y)$, $\langle 0 | \varphi(x) \varphi(y) | 0 \rangle$. Okay? And this thing we will define as $D(x - y)$. Oh, sorry, that's not what I meant.
+
+[01:52:55]
+[Lecturer]: Let's say these are four-vectors. So what I mean by four-vector, I mean that I evolve both in $(x, t)$ and, say, $(y, t')$. Then this guy is equal to the integral $\int \frac{d^3p}{(2\pi)^3} \frac{1}{2\omega_p} e^{-i p_\mu (x^\mu - y^\mu)}$. And now I'm going to use the notation that this guy is like $p_\mu x^\mu$, okay? So what I get in this case is $p_\mu (x^\mu - y^\mu)$. And this thing is evidently Lorentz invariant.
+
+[01:53:50]
+[Lecturer]: Okay, and in fact, I don't remember if I have this as a comment, but one can introduce... how does it go? Well, okay, I don't remember the details, but one can transform this integral into an integral over space-time where this disappears and it just becomes this exponent. I don't remember the details, but maybe I'll also give that...
+
+[01:54:35]
+[Lecturer]: Okay, but the point is that this thing—this thing is exactly the propagator that we had. This is basically $K(x^\mu, y^\mu)$, but instead of for the, say, Schrödinger equation that we had in the beginning of the class, this is for this Klein-Gordon theory. Okay, but it's exactly the same thing. Yeah.
+
+[01:55:20]
+[Lecturer]: Now, okay, so now the last comment I'd like to make is causality. So I see that we're going to finish a little bit early today, but that's fine. So we started today's class by claiming—ah, sorry, this is actually... oh yeah, sorry, what I meant is that this is the propagator—Feynman propagator for Klein-Gordon equation.
+
+[01:56:08]
+[Lecturer]: Okay, so to conclude today's discussion, let's talk about this issue of causality. So, for example, we could take this expression and try to look at it and see if it respects causality. But because it's exactly the same propagator we had in the beginning of the class, you see that we have the same issue. So it means that the correlations can still be finite outside the light cone.
+
+[01:56:45]
+[Lecturer]: But as—I don't remember who asked, Joseph I think—the real thing we want to look at is not the correlations, but the expectation value of the commutation relation. Okay? So if instead we look at the expectation value of $[\varphi(x^\mu), \varphi(y^\mu)]$, then we find $D(x^\mu - y^\mu) - D(y^\mu - x^\mu)$.
+
+[01:57:30]
+[Lecturer]: And it turns out that this expression—and this I'll give it also in the exercise—this expression vanishes identically outside the light cone. For space—so when this difference is spacelike, this is identically zero, and when this expression is timelike, then it's nonzero. So that's how field theory basically solves this problem of causality. Okay?
+
+[01:58:15]
+[Lecturer]: And yeah, so this is kind of a generic quantization for a Lorentz-invariant scalar field. And I understand that you did see the quantization of the electromagnetic field, which is good. So in the exercise, I'll give exercises related to this and to the electromagnetic field, along the different things that we've discussed, and I'll send an email [with] the exercise. Okay? And if I don't, please remind me, because unfortunately these days I get very busy. I think it's important that you exercise this, because if we just talk here, you know, hand-wave and stuff, you won't really learn anything. Okay? Any other questions? Okay. Ah, and this is the book.
+
+[01:59:15]
+[Student]: יונתן, יש מבחן?
+
+[Lecturer]: כן. כן, יש מבחן. נעשה—we'll do 50% of the grade is exercises and 50% is the exam. Okay? And the exam is... it's not going to be too difficult.
+
+[01:59:55]
+[Student]: [inaudible question]
+
+[Lecturer]: כן, כן, אפשר... אתה מדבר עברית, נכון? כן, אפשר להשתמש כמובן בזהות הזאתי, אבל...
+
+[Student]: כי העניין שלנו מהפעם... [inaudible]
+
+[Lecturer]: בוא, בוא אני אראה לך, בוא נסתכל. לא, לא, אז הדרך הנכונה לעשות את זה זה באמת לקחת את ה...

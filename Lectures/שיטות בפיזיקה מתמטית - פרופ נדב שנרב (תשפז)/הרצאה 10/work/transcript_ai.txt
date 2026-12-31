@@ -1,0 +1,425 @@
+[00:00:00]
+[Lecturer]: Okay, so let's start. Um, today we are going to continue with WKB, and uh, our main goal now, today, is to develop approximation for the solutions of Schrödinger equation using WKB. In order to do that, we have to remind ourselves how the basic principles are going, and then we will, um, continue with the Schrödinger equation.
+
+[00:00:45]
+[Lecturer]: So let's remind ourselves our—ah, okay, it's not good enough. Basically, we have an equation of the form $\epsilon y'' = Q(x) y$, right? This is the equation we have with some boundary conditions on $y$. And $\epsilon$ is a small parameter, and we suggested that the solution may be written as $e^{\frac{1}{\epsilon} S_0 + S_1 + \epsilon S_2 + \cdots}$.
+
+[00:01:28]
+[Lecturer]: And now, uh, if $\epsilon$ is very small, then all these terms will be negligible, and we can use still the asymptotic sign here, although it is an exponential of—provided that $S_2$ and higher orders are not diverging, are not $\ln(x)$ when $x$ goes to infinity or something like that.
+
+[00:01:55]
+[Lecturer]: Under this assumption, we were able to show that $y$ takes the form:
+$y \sim \frac{A}{Q^{1/4}} e^{\frac{1}{\epsilon} \int^x \sqrt{Q(t)}\,dt} + \frac{B}{Q^{1/4}} e^{-\frac{1}{\epsilon} \int^x \sqrt{Q(t)}\,dt}$.
+
+[00:02:40]
+[Lecturer]: Right? These are the two solutions, okay, we should write here, um, the asymptotic sign. While as $\epsilon$ goes to zero, $y$ will be asymptotic to this expression, and then we have the constants $A$ and $B$ that we should determine by solving the boundary conditions. Okay?
+
+[00:03:08]
+[Lecturer]: Now, given that, let us... okay, now let's think about the Schrödinger equation. The Schrödinger equation has, in general, the form: minus—the time-independent Schrödinger equation—$-\frac{\hbar^2}{2m} \frac{d^2 y}{dx^2}$ ($y$ is the $\psi$; for the moment I took it to be $y$ in order to speak at the same language with this side of the blackboard) $+ V(x) y = E y$, with again some boundary conditions regarding $y$.
+
+[00:04:00]
+[Lecturer]: And in order to write it in that form, I will define $\epsilon^2$ as $\frac{\hbar^2}{2m}$, this stuff, right? And this will take the form $\epsilon^2 y'' = (V(x) - E) y$. Now I multiply everything by $-1$, and I'm taking the $V$ to the other side, so I have here $(V(x) - E)$ times $y$.
+
+[00:04:36]
+[Lecturer]: So now I know that the Schrödinger equation takes the form of the form I wrote here, if $\epsilon^2 = \frac{\hbar^2}{2m}$ and $Q(x) = V(x) - E$. Okay?
+
+[00:04:55]
+[Lecturer]: So everything I did here, I can do here. Now the question is: can I, may I consider $\epsilon$ to be in fact small? Right? The answer is, it depends on the energies, and if $V$ or $E$ or both are much larger than this quantity, then $\epsilon$ is small. So for example, if $V$ is about, you know, one electron volt, right, so it's $10^{-19}$ joules so to speak, and here I have $(10^{-34})^2$, so it's $10^{-68}$ divided by the mass of the electron which is $10^{-30}$, so I still have $10^{-38}$. So this is smaller by many orders of magnitude than that.
+
+[00:05:45]
+[Lecturer]: Okay? So in case where—and in any case, the higher energies will be governed by this one. So we have to solve the boundary value problem, and this is an analogy for the Schrödinger equation. Good.
+
+[00:06:06]
+[Lecturer]: So the question is now: the first question, which is simple, is what are the boundary conditions? We will deal with it in a moment. Um, note that, okay... first of all, what is this quantity? This is the potential energy, and this is the total energy. Okay? The difference between the potential energy and the total energy is the... right? The difference between the potential energy and the total energy is the kinetic energy! Right?
+
+[00:06:55]
+[Lecturer]: In classical problems, right, I have the potential energy, I can find the velocity. How do I find the velocity? Usually I'm saying that $\frac{1}{2} m v^2$ is $E - V(x)$, and therefore $v(x)$ is $\sqrt{\frac{2}{m}(E - V)}$. Right? You used it in your first-year studies. And now if I want $p(x)$, what $p(x)$ is: $p = mv$, so I have $p(x) = \sqrt{2m(E - V)}$. Okay? Just to remind.
+
+[00:08:05]
+[Lecturer]: Good. So now let's assume, let's take a very simple example in which I want to calculate the eigenenergies of a particle in an infinite potential well. Infinite potential well means this is $0$, this is $L$. This is $V$ as a function of $x$, right? Now, wait, wait, wait—I want $V$ to be infinite here and here. So this implies that I want to solve the Schrödinger equation subject to the boundary conditions $y(0) = y(L) = 0$. Right? This is the relevant boundary condition for the Schrödinger equation.
+
+[00:08:54]
+[Lecturer]: Now, I do not say that here—potential well is usually where here the potential is constant. But let's be more free, and say that here the potential is like that. Right? So the potential is $V(x)$: it is infinity for $x > L$, it's some function $V(x)$ for $x$ between $0$ and $L$, and is infinity for $x < 0$. (Wait, sorry, I wrote $0$—yes, infinity.) Right? I didn't specify this, but what I want to specify is the energy. I want to say that the energy I'm looking for is an energy that is way above the maximum of the potential. In a moment you will understand why. Right?
+
+[00:09:57]
+[Lecturer]: So if this is the case, then okay, let's use the prescription. I can use this prescription, you see, the solution for $y$, where instead of $Q$, I should plug $V - E$. However, note that since $E$ is much larger than $V$, this quantity all over between $0$ and $L$ will be positive or negative?
+
+[00:10:30]
+[Student]: Negative.
+
+[00:10:31]
+[Lecturer]: What?
+
+[00:10:32]
+[Student]: Negative.
+
+[00:10:33]
+[Lecturer]: Negative. Right? $E$ is larger than $V$ all over between $0$ and $L$. So this quantity $Q$ is negative. Now let's go to here. What happens when $Q$ is negative?
+
+[00:10:47]
+[Student]: Sir, is $V$ zero or infinity for...
+
+[00:10:51]
+[Lecturer]: $V$ is infinite—ah, sorry. Oh no, sorry, sorry, sorry. Yes. So. Okay?
+
+[00:11:01]
+[Lecturer]: Now I'm using this prescription, the WKB prescription. All my problem is the $\sqrt{Q}$. So you convinced me now that $Q$ is indeed negative. What should I do? When I have the square root of a negative number, what am I doing?
+
+[00:11:22]
+[Student]: Use an imaginary number.
+
+[00:11:24]
+[Lecturer]: What? I don't hear you.
+
+[00:11:28]
+[Student]: Imaginary number.
+
+[00:11:30]
+[Lecturer]: Yes, exactly. It's $i$ times the square root of the positive, of the minus of this. So I can write that the solution for $y$ is:
+$y = \frac{A}{(E - V(x))^{1/4}} e^{\frac{i}{\epsilon} \int^x \sqrt{E - V(t)}\,dt} + \frac{B}{(E - V(x))^{1/4}} e^{-\frac{i}{\epsilon} \int^x \sqrt{E - V(t)}\,dt}$.
+
+[00:11:52]
+[Lecturer]: Now, here I can do it for free. Why? Because if I have $iQ$ or $Q$ and I have to multiply it by $i^{1/4}$, it doesn't matter; I can absorb the $i^{1/4}$ into the $A$. There is no problem in changing the $E$ and the $V$ here. So I changed the $E$ and the $V$—instead of writing $V - E$, I wrote $E - V$—because I can absorb the $i$ into the capital $A$. So I don't care. In the exponent I don't have this freedom, so I should write $e^{\frac{i}{\epsilon} \int^x \sqrt{E - V(t)}\,dt}$.
+
+[00:12:43]
+[Lecturer]: You see? So because everywhere $E$ is larger than $V$, I can write $E - V$ and put the $i$ here. There is another $i^{1/4}$ from here that I absorbed into the $A$. Okay? And plus $\frac{B}{(E - V)^{1/4}} e^{-\frac{i}{\epsilon} \int^x \sqrt{E - V(t)}\,dt}$, right, up to $x$.
+
+[00:13:22]
+[Lecturer]: Now, another point: if I want to define the lower bound here, I can put whatever I like. Why? Because this is just changing constants that again I can absorb into $A$ and $B$.
+
+[00:13:38]
+[Lecturer]: Good. Now, so I have the sum of two exponents with $e^{i\text{ something}}$. $e^{i\text{ something}} + e^{-i\text{ something}}$ may be written as a sine or cosine. So another way to write the same solution is as the form, let's call it $C$:
+$y = \frac{C}{(E - V)^{1/4}} \sin\left(\frac{1}{\epsilon} \int^x \sqrt{E - V(t)}\,dt + \phi\right)$.
+
+[00:14:40]
+[Lecturer]: You see? It's a sine of constant plus a phase. So instead of $A$ and $B$ as the constants, I have $C$ and $\phi$. This equation and this equation are the same; you can move from one to the other by using the formula for the sine of the sum.
+
+[00:15:05]
+[Lecturer]: Now, okay. Now that I have the solution, all I have to do is to take care of the boundary conditions. What are the boundary conditions? I want zero at $0$ and zero at $L$. How do I do that? First of all, I can put here $0$ [as the lower bound of the integral], which means that when $x = 0$, this term cancels. And then I want everything to cancel, which means that I should choose $\phi = 0$. If I choose $\phi = 0$, and I choose the lower bound here to $0$, then when $x = 0$, the argument of the sine is $0$, and therefore the wave function is $0$.
+
+[00:15:56]
+[Lecturer]: Okay? So I determined one condition. How do I determine the other condition? Right, so I have a check about $y(0) = 0$, check. But now I want $y(L)$ to be zero. In order for $y(L)$ to be zero, I should work harder. Okay. For $y(L)$ to be zero, what should I do? I want $\frac{C}{(E - V(x))^{1/4}} \sin\left(\frac{1}{\epsilon} \int_0^L \sqrt{E - V(t)}\,dt\right) = 0$. So I want that if the upper bound here is $L$, the answer will be zero.
+
+[00:17:01]
+[Lecturer]: Now, this gives me a condition on $E$, right? This is an eigenenergy problem. I have to find an equation for $E$. And you see now that the condition for $E$ is that the integral from $0$ to $L$ of $\sqrt{E - V(t)}\,dt$ should be what? Can this integral be zero? No. Why it cannot be zero?
+
+[00:17:41]
+[Student]: Positive.
+
+[00:17:42]
+[Lecturer]: Because $E - V$ is positive all over, so I'm integrating over a positive thing, I should get something. Right? So how I can make the sine to be zero?
+
+[00:18:01]
+[Student]: $2\pi$?
+
+[00:18:03]
+[Lecturer]: Sorry?
+
+[00:18:04]
+[Student]: $2\pi$.
+
+[00:18:05]
+[Lecturer]: Exactly. I know that the sine of $2\pi$ is zero, and $4\pi$, right, and so on and so forth. Right? So I can write here, this should be equal to $2\pi n$—also $\pi$, $n\pi$, right? $n\pi$ for $n = 1, 2, 3, \dots$.
+
+[00:18:30]
+[Student]: Don't you have $\epsilon$?
+
+[00:18:32]
+[Lecturer]: What? The $\epsilon$ doesn't matter... ah, sorry, $\epsilon$, yes! Right? This is my quantization:
+$\int_0^L \sqrt{E_n - V(t)}\,dt = \epsilon n \pi$.
+So the $n$-th energy, the $n$-th value of the energy, will satisfy that.
+
+[00:18:54]
+[Lecturer]: Okay, let's examine. What can we... ah, very bad. Okay. In the simplest case is where I will take $V(x)$ to be infinite, infinite, and here zero. You see? A square well. What I'm going to get? If I have taken $V$ to be zero everywhere, then my quantization condition is that the integral from $0$ to $L$ of $\sqrt{E_n}\,dt$ is equal to $\epsilon n \pi$.
+
+[00:19:40]
+[Lecturer]: But this integral is just $L$, right? Because the $\sqrt{E}$ goes out. So I got $\sqrt{E_n} L = \epsilon n \pi$. Therefore, the $n$-th eigenvalue will be $E_n = \frac{\epsilon^2 n^2 \pi^2}{L^2}$. And now I have to substitute $\epsilon$. What $\epsilon$ is: $\epsilon^2 = \frac{\hbar^2}{2m}$. So what I got is:
+$E_n = \frac{\hbar^2 \pi^2 n^2}{2mL^2}$,
+which is indeed the spectrum of the potential well, right? This is what you were told in the first quantum mechanics course.
+
+[00:20:40]
+[Lecturer]: Okay? Now, here it turns out that this is the exact solution for every $n$. But this is an incident. This is not general. If I will take here instead of zero, I will take $V(x) = \sin(\pi x/L)$ or something like that between $0$ and $L$, then it will not be an exact solution, right? It will be an approximation. But the approximation will become better and better as I'm going up in the energy. Right? Why it becomes better for high energies? Because taking the energy high is like taking $\epsilon$ small. That's it.
+
+[00:21:33]
+[Lecturer]: So this is a way by which I can use the WKB approximation in order to solve every quantum mechanical problem, provided that—what? Provided—and get an approximation, right? And the approximation will become better and better as $\epsilon$ is smaller or as the energy is higher. Provided... what may become problematic in this treatment? Only one thing. But this is a very bad thing.
+
+[00:22:15]
+[Lecturer]: Suppose that the potential here, let's say, is something like that. Okay? And that the energy is here. Now I have a problem. Why do I have a problem? I have a problem because there is a point in which the energy is equal to the potential. When the energy is equal to the potential, $Q$ is what?
+
+[00:22:50]
+[Student]: Zero.
+
+[00:22:51]
+[Lecturer]: Zero. When $Q$ is zero, okay, what happens? The solution blows up, because the solution has $\frac{1}{Q^{1/4}}$. The solution blows up. So I cannot use—unfortunately I erased the WKB, so I will write it again—right, I have the WKB solution:
+$y = \frac{A}{Q^{1/4}} e^{\frac{1}{\epsilon} \int^x \sqrt{Q(t)}\,dt} + \frac{B}{Q^{1/4}} e^{-\frac{1}{\epsilon} \int^x \sqrt{Q(t)}\,dt}$.
+
+[00:23:51]
+[Lecturer]: I cannot use it when $Q$ is zero. WKB blows up when the value of $Q$ is strictly zero. Now, what does it mean physically? This point, the point where the total energy is equal to the potential energy. What's the physical meaning of such a point?
+
+[Student]: It stops.
+
+[Lecturer]: Yes. It's a point where the kinetic energy is zero. So if you throw it up, you see, the highest point is a point where the kinetic energy is zero. If you have a particle on a spring, it goes like that—this point and that point are points in which the kinetic energy is zero. And at the point where the kinetic energy is zero, what happened? You see, at the maximum point, the pen was going up; at the maximum point, it stopped going up and started going down. If you have something on a spring, it's the endpoint.
+
+[00:25:00]
+[Lecturer]: So these are called turning points. A turning point is a point in which the particle changes its velocity. So it had positive velocity, now it has negative velocity, and at the turning point it has zero velocity. So these points where the WKB breaks down are turning points. So if we want to use WKB without getting involved in the turning point problem, we must solve only problems in which the energy is much larger—the total energy is much larger than the potential energy or smaller than the potential energy. We can do both, but we cannot use WKB when there is a point on the trajectory in which the kinetic energy is zero, so the potential energy is equal to the total energy.
+
+[00:26:00]
+[Student]: Can we separate the regions?
+
+[Lecturer]: Sorry?
+
+[Student]: Can we separate, I mean divide the regions into three parts, and each of the parts you can...
+
+[Lecturer]: Thank you very much. This is exactly what I am going to do. Actually, I will divide it into six parts. But the problem is that in any case, at the turning point, you cannot use WKB. You have to do something else. If you remember, two lectures ago, when we were speaking about the theory of boundary layers, I told you there was an $a(x)$ function, and I told you that if $a(x)$ crosses zero between the two sides—in the region we are interested in—we have a trouble. This is the same trouble, but I wanted to show you how to deal with that in WKB and not in boundary layer theory, but it's the same problem with the same solution. Essentially the same, of course, with the *mutatis mutandis*, with the appropriate changes.
+
+[00:27:10]
+[Lecturer]: Okay. So, in general, we never have—I mean, we may have such a problem, but this is very non-generic. So for example, if we want to solve for the harmonic oscillator, okay? Then we are going to find something like, you know, $Q(x)$ is $x^2/4 - E$, right? And the boundary conditions are what? Are at plus-minus infinity, right? We want $y(\pm\infty)$ to be zero. So essentially we have something like that, right? This is $Q(x)$. This is $E$. And you see, and the boundary conditions are at plus-minus infinity, so I have two turning points for any closed trajectory. Which makes sense, because if it's a closed trajectory, it must go here, go back, here, back, so it must have two turning points.
+
+[00:28:15]
+[Lecturer]: So essentially any closed trajectory has two turning points, and we have to deal with it. So the question is: how can we implement WKB at a turning point? This is the problem which we are going to analyze today. To begin, I will start with one turning point. Right? So I am not going to solve for the two turning points at once; I will start with one turning point, and then I will introduce the other.
+
+[00:29:00]
+[Lecturer]: So let us assume for the moment—and of course, this will be $Q(x)$, this will be $x$. Now, here $E$ is smaller than $V$, so here $Q$ is positive. You see? $Q$ is $V - E$. Here $E$ is smaller than $V$, so here $Q$ is positive, and here $Q$ is negative. So I will take this turning point, I will take it to be zero for the moment, right? For the sake of convenience, I will take the turning point to be zero, and I assume that $Q$ is doing something like that.
+
+[00:29:45]
+[Lecturer]: Now it can be any other line, but okay, so this $Q$ is the green thing. It's positive here and negative here, like here. You see, in this region $E$ is smaller than $V$, in this region $E$ is larger than $V$. Are you okay with this? Good. So now we want, first of all, to write the WKB solution here. Here is the region—I mean, here, right? In the outer regime. So what will be the WKB solution here? Very simple: $Q$ is positive, so here is the WKB solution. I don't have to put the $i$, you see?
+
+[00:30:40]
+[Lecturer]: Now, that's it. Here is the WKB solution. Ah, but now I told you that $Q$ is positive, okay? However, I want to take the boundary condition that $y$ goes to zero as $x$ goes to infinity. Okay? Ah, first of all, I want to tell you that for the sake of convenience again, I will take it from zero. Again, it doesn't matter; if you write here $5$ instead of $0$, this is just changing $A$ and $B$, multiplying them by a factor. Right? Now I want $y$ at infinity to be zero. Note that $Q$ is positive, so these integrals are going to be infinite when $x$ goes to infinity. So how can I make sure that the wave function goes to zero as $x$ goes to infinity?
+
+[00:31:45]
+[Lecturer]: As $x$ goes to infinity, this integral will be infinite, and so this term will be zero, and this term will blow up as $x$ goes to infinity. So the only way to make sure that as $x$ goes to infinity, if I want $y(\infty) = 0$, it implies that $A$ must be zero. That's it. Okay? So this goes away—I don't want to erase it, but this goes away—and this will be the solution, with one constant that I cannot determine yet, because to determine the other constant I have to use the other boundary condition. But the other boundary condition is at minus infinity, which is, you know, the other side of the moon, and we have to find out a connection between this side and that side in order to implement the other boundary condition.
+
+[00:32:55]
+[Lecturer]: Okay? So this is step one. We can say that $y$ here, $y_{\mathrm{out}}$, is
+$$y_{\mathrm{out}} \sim \frac{B}{Q^{1/4}} e^{-\frac{1}{\epsilon} \int_0^x \sqrt{Q(t)}\,dt}.$$
+Okay, this is the WKB condition. Now what happens? Now I should match it to the solution, say—I have to use colors now—now I should match it to the solution here.
+
+[00:34:00]
+[Lecturer]: This is the region that includes the—one little comment: I put it zero, although the red region cannot touch zero. This is not a problem; because it's just a constant of integration, I can do whatever I want. So what about the blue region? In the blue region, I cannot use WKB, because $Q$ is going to zero at the turning point. So in the blue region I cannot use WKB. What I can do: I can say that—remember we started with the equation $\epsilon^2 y'' = Q(x) y$, okay?—and I can say that now I am in the vicinity of zero.
+
+[00:35:00]
+[Lecturer]: And since I am in the vicinity of zero, I can do something: I can expand $Q(x)$ at small $x$. So my assumption here is that $Q(x)$, when $x \ll 1$, say, is $a x + b x^2 + c x^3 + \dots$. It shouldn't be the case [always], but this is the generic situation, right? If for some reason the first order vanishes, you have to do something else. But for the moment, assume that this and this are gone, and this is my approximation. So in the blue region, I write another equation. In the blue region I am writing $\epsilon^2 y'' = a x y$.
+
+[00:35:50]
+[Lecturer]: Hey, this sounds familiar! Because what is that? Up to constants, it's Airy. What constants? No problem. Let's define $\tilde{x}$ as $\gamma x$. Okay? And this implies that $\frac{dy}{dx} = \frac{dy}{d\tilde{x}} \frac{d\tilde{x}}{dx}$, which is $\gamma \frac{dy}{d\tilde{x}}$, right? So what I discovered is $\epsilon^2 \gamma^2 y''_{\tilde{x}}$—I put a tilde here to make sure that this derivative is with respect to $\tilde{x}$, right?—is equal to $a \frac{\tilde{x}}{\gamma} y$.
+
+[00:37:00]
+[Lecturer]: Just the chain rule. And with that, I know that I can write $y''_{\tilde{x}} = \tilde{x} y$, provided that $\frac{\gamma^3 \epsilon^2}{a} = 1$. So this is a choice of $\gamma$, right? $\gamma$ was an arbitrary parameter that I put here, and now I see that $\gamma$ is equal to what? Is equal to $a^{1/3} / \epsilon^{2/3}$. Okay? So I can say that I know this is the solution in the outer regime.
+
+[00:38:40]
+[Lecturer]: Okay, let's... I have no other choice. Let's make sure that we do not lose anything. [Erasing the board]
+
+[00:39:30]
+[Lecturer]: Again, this is $Q(x)$, this is $x$. We have something like that, right? And we divided it into regions. We have the red region, the outer, and in the red region the solution is $y \sim \frac{B}{Q^{1/4}} e^{-\frac{1}{\epsilon}\int_0^x \sqrt{Q(t)}\,dt}$. Okay?
+
+[00:40:15]
+[Lecturer]: Now we have the blue region. The blue region goes up to very close to zero. Now I have the blue region that includes the prohibited point at zero. Now in the blue region I cannot use the WKB, but what I can say is that I can expand $Q$ to the first order, because it's very close to zero, and I can use the solution. Now we found that the equation now is the Airy equation. This is not WKB; this is just the equation close to the origin at the first order approximation. And we can write in the blue region: we can say that $y$ is $C_1 \mathrm{Ai}(\tilde{x}) + C_2 \mathrm{Bi}(\tilde{x})$, because this is the most general solution of the Airy equation. And what's important here is that $\tilde{x} = \gamma x = \frac{a^{1/3} x}{\epsilon^{2/3}}$. Okay?
+
+[00:41:55]
+[Lecturer]: Now, so this is the blue, and now let's—I have the red, I have the blue, and now I have no other color but black. Black is the solution here, right? Now here again I can use the WKB, because the dangerous point is not here. Right? I will make the dangerous point bigger. Since the dangerous point is out of the black region, I can use WKB, but now what's the difference between the red and the black?
+
+[Student]: One is real and the other is imaginary.
+
+[Lecturer]: Yes, exactly. The only difference is the sign of $Q$, because now $Q$ is negative, and when $Q$ is negative I should put an $i$ there. So I can say that the black solution, you see, is of the form, let's call it $D$ divided by $(-Q)^{1/4}$...
+
+[00:43:35]
+[Lecturer]: ...I want things to be positive, so I will write $(-Q)^{1/4}$. The minus is just because I can take the minus out and absorb it into the $D$, so there's nothing to see.
+$$\sin\left( \frac{1}{\epsilon} \int_x^0 \sqrt{-Q(t)}\,dt + \phi \right).$$
+Right? Now what about the limits of this integral? I think from $x$ to $0$. $x$ now is negative, right? So I will take them from $x$ to $0$ in order to integrate in the positive direction. Yes, exactly. This is what I want. Okay?
+
+[00:45:00]
+[Lecturer]: Fine. Now what is my problem? My problem is to determine $B$, say. I killed this term because of the right boundary condition, but now I want to somehow cross the Rubicon—cross one river here and one river here in order to get to the negative region. So I want to determine, from $B$, I would like to determine $C_1$ and $C_2$, and from $C_1$ and $C_2$ I want to determine $D$, and from $D$ I will continue, right? So for the moment, I want to make sure that $B$ tells me something about $C_1$ and $C_2$. How do I do that?
+
+[00:45:45]
+[Lecturer]: Okay? So in order to do that, I have to match, the way we did before. I have to match the red and the blue in the region they overlap. Where do they overlap? So the red was for $x > 0$. The blue is for $x \ll 1$. So there is an overlap region, right? The overlap region is here, say. Okay? This is the overlap region.
+
+[00:46:40]
+[Lecturer]: Now, what can I say in the overlap region? I will first do it and then I will justify it. First of all, I will implement the $x \ll 1$ to the outer solution, right? Although $x > 0$, it can still be much smaller than $1$. And if $x \ll 1$, then I can say that—I want to do it in red, because I have to match them, okay? So what happens when $x$ is also much smaller than $1$? Okay? Then I have $B$, and when $x \ll 1$ we know that $Q$ is what? Is $ax$, right? So I have divided by $(ax)^{1/4}$, so I am writing it as $a^{1/4} x^{1/4}$. Okay? Times $e$ to the minus, and now when $x \ll 1$ I can say that $Q$ between $0$ and $x$ is still $ax$, right? So I have $e^{-\frac{1}{\epsilon} \sqrt{a} \int_0^x t^{1/2}\,dt}$. And when I integrate over $t^{1/2}$, it's $\frac{2}{3} x^{3/2}$.
+
+[00:48:20]
+[Lecturer]: $t$ to the one half, it's $t$ to the three halves divided by two thirds. So I have here $\frac{2}{3} x^{3/2}$. This is the asymptotics of the outer solution in the overlap regime. The overlap regime is a regime where both $x$ larger than zero and $x$ much smaller than one.
+
+[00:48:52]
+[Lecturer]: Now I would like to match it to the blue solution. How do I match this to these quantities? Very simple. These quantities were driven under the assumption that $x$ is much smaller than one. But if $x$ is much smaller than one, $\tilde{x}$ still goes to infinity. So now I am taking the asymptotics of this function as $\tilde{x}$ goes to infinity. There is no contradiction between $x \ll 1$ and $\tilde{x} \to \infty$ if $\epsilon$ is going to zero.
+
+[00:49:35]
+[Lecturer]: So what happens when $\tilde{x}$ goes to infinity? Then I have to implement the asymptotics of the Airy function that we already know and love. And we know that what happens to the Bairy function ($\mathrm{Bi}$) when $x$ goes to infinity?
+
+[00:49:50]
+[Student]: Diverges.
+
+[00:49:51]
+[Lecturer]: Diverges. So we cannot use it. Right? So $C_2$ must be zero, right? By the same token that $A$ must be zero, $C_2$ must be zero. This is gone. And I have $C_1$. Now what is the asymptotic of the Airy? The asymptotic of the Airy, if you remember, is $\tilde{x}^{-1/4} e^{-\frac{2}{3} \tilde{x}^{3/2}}$.
+
+[00:50:32]
+[Lecturer]: There is only one point here. Of course I can absorb everything into $C_1$, but just to use this Airy in the sense that it is written in the books, in the holy books, right? In the holy books, the asymptotic of the Airy is this times $2\sqrt{\pi}$ here. It matters for nothing, this is just to make our convention the convention of the books. Right? You can always absorb it into $C_1$. No problem. Just... Okay. Good.
+
+[00:51:12]
+[Lecturer]: So matching means that I want this red expression to match the blue expression. Do they match? Looks good. But we have to make sure. So let's translate now the $\tilde{x}$ into $x$ back in order to be able to compare them. Right? So now I want to make $\tilde{x}$ into $x$, and how do I do that? $\tilde{x}$ here, right? $\tilde{x}$ is this expression.
+
+[00:51:50]
+[Lecturer]: So what I have: I have $\frac{C_1}{2\sqrt{\pi}}$ times... ah! Times $a^{1/12}$ — you've never seen such a thing, the twelfth root in your studies, I'm sure — times $x^{1/4}$, and here I have $\epsilon$ to the two thirds divided by four, so it's $1/6$. This is just from here. I translated this $\tilde{x}$ to $x$ using this.
+
+[00:52:32]
+[Lecturer]: And now we have the exponent: $e^{-\frac{2}{3}}$ times... now we have $\tilde{x}^{3/2}$. So I have $\sqrt{a}$, because it's $a^{1/3}$ to the power of $3/2$, divided by $\epsilon$ to the $(2/3)(3/2)$, which is $\epsilon$, $\epsilon$ to the power of one, times $x^{3/2}$.
+
+[00:53:04]
+[Lecturer]: Wow. Wow. You have to admire the fact that what is written here in the exponent and what is written here in the exponent is exactly the same. And this must be the case. If this will not work, the function didn't match. Right? So this thing is equal to that thing. This is amazing. So we don't have to take care of this.
+
+[00:53:38]
+[Lecturer]: What we have to take care of are the coefficients. Right? First of all, we have here $x^{1/4}$ and here $x^{1/4}$, so we are fine with that. And so finally we find that
+$$\frac{C_1}{2\sqrt{\pi} a^{1/12}} = \frac{B}{a^{1/4}}$$
+Okay? Wait, wait, wait, wait, no — I have also $\epsilon^{1/6}$.
+
+[00:54:18]
+[Lecturer]: Which means that at the end of the day,
+$$C_1 = 2\sqrt{\pi} (\epsilon a)^{-1/6} B$$
+So once we have $B$, we know what $C_1$ is. Okay?
+
+[00:54:49]
+[Lecturer]: Now, to continue, we have to do the same. So we matched now the red and the blue. Now we have to match the blue and the black, where? In this region. Okay? Now what is this region? Okay, now I should take... aha.
+
+[00:55:19]
+[Lecturer]: First of all, the blue. Right? In this region I am taking not $\tilde{x}$ to infinity, but minus $\tilde{x}$ to infinity. And if you remember, the Airy function has different functional forms. It is going like that, the Airy: it goes like that, but here it does things like that. Right? So the asymptotic of the Airy function — first of all, of course we cannot use the Bairy, because we said the Bairy is not in the game. But now we should use another asymptotic of the Airy that I cannot... okay.
+
+[00:56:00]
+[Lecturer]: So I am taking this and now I am taking $-\tilde{x} \to \infty$. Okay? So as $-\tilde{x} \to \infty$, I should use the asymptotics of the Airy, right? And then what I will get is
+$$\frac{C_1}{\sqrt{\pi}} \frac{1}{(-\tilde{x})^{1/4}} \sin\left(\frac{2}{3}(-\tilde{x})^{3/2} + \frac{\pi}{4}\right)$$
+Again, this is just, right? We derived this in the... and we have $\sin$ of $\frac{2}{3}(-\tilde{x})^{3/2} + \frac{\pi}{4}$. Right? This is the asymptotic of this when $\tilde{x}$ is large and negative. Okay?
+
+[00:57:32]
+[Lecturer]: And this should match, right? This function should match this function when $|x|$ is small. Right? Now when $x$ is small, what I have here is $D$ divided by... now $Q$ is now $-ax$ and the minus kills the... okay, so sorry, $Q$ is $ax$, so I have here $a^{1/4} (-x)^{1/4}$.
+
+[00:58:18]
+[Lecturer]: And I have the $\sin$ of $\frac{1}{\epsilon}$ and now again, I have here $\sqrt{a}$ of course, and $\frac{2}{3}(-x)^{3/2}$, by the same token, plus $\phi$. Okay? So this is the asymptotic of this when $|x| \ll 1$.
+
+[00:59:00]
+[Lecturer]: And now I have to match this and that. Again, if I take the $\tilde{x}$ to be according to that, then I will have here... I can put here $x$ and multiply by $(a/\epsilon)^{3/2}$... no, so I get here $\sqrt{a}$ and I get here $\epsilon$. So you see that this and that are the same. Okay?
+
+[00:59:42]
+[Lecturer]: Now, here I have $-\tilde{x}$, so I will write it as $-x$, and again I will have here $a^{1/12}$ and here I have $\epsilon^{1/6}$. Same thing as we had before. And that's it.
+
+[01:00:15]
+[Lecturer]: So now I want to match this to that, and I can determine two things. First of all, what is $\phi$? So $\phi$ must be $\pi/4$. Right? Otherwise I'm in troubles. So $\phi$ must be $\pi/4$. Okay?
+
+[01:00:40]
+[Lecturer]: And what is written here is exactly what is written here. And $D$, what about $D$? So we have something like, let's write it here:
+$$\frac{D}{a^{1/4}} = \frac{C_1 \epsilon^{1/6}}{a^{1/12} \sqrt{\pi}}$$
+Good. So $D$ is equal to
+$$D = \frac{C_1 (\epsilon a)^{1/6}}{\sqrt{\pi}}$$
+Right? Let me write the $C_1$ here.
+
+[01:02:04]
+[Lecturer]: Okay? So now after having the matching here and the matching here, I know two things. One of them is that the phase here is $\pi/4$. Okay? And the other one is that there is a connection between $D$ and $B$. What's the connection? Now I can plug $C_1$ here, and you see that the $\epsilon a$ cancels out and the $\sqrt{\pi}$ cancels out, so all I can say is that $D = 2B$. Very good.
+
+[01:02:50]
+[Lecturer]: Okay? This was the difficult part. Now that we won against the difficult part, we can try the easier part.
+
+[01:03:20]
+[Lecturer]: So what we really want to find are the eigenenergies of the harmonic oscillator, say. Or maybe not harmonic, the anharmonic, or who knows what. Right? The eigenenergies of something.
+
+[01:03:50]
+[Lecturer]: Suppose, right, I have a potential $V(x)$ that... I don't know, I want it to have only... looks like this. Shouldn't be symmetric or something. Okay? Now I have some energy $E$. Okay? With the boundary condition at $\pm\infty$. In this case, I have two turning points: one of them at $a$ and the other one at $b$.
+
+[01:04:40]
+[Lecturer]: All what we did until now was for one turning point. Right? We have one turning point like here and we make a contact between this and that. Okay? Now for two turning points, let's first of all write the black solution. The equivalent of the black solution here, right, is something that starts here and goes into... Now what's the range of validity of the black solution now? It will go, go, go, go until the vicinity of this point. Because here it blows up again, and we have to do the same work here. But we don't do it because it's already been done.
+
+[01:05:30]
+[Lecturer]: So we have the black solution here. Let's write the black solution. The black solution is:
+$$y = \frac{D}{(-Q)^{1/4}} \sin\left(\frac{1}{\epsilon} \int_x^a \sqrt{-Q(t)}\,dt + \phi\right)$$
+Wait: instead of integrating from $-x$ to $0$, I move the $0$ to $a$. That's all. Right? So I have an integral here from $x$ to $a$, over square root of $Q(t)\,dt$ plus $\phi$. But we have determined $\phi$: $\phi$ is $\pi/4$.
+
+[01:06:22]
+[Lecturer]: This is the black solution. The only difference is that instead of $0$ I put an $a$ here, just because I moved the $0$ to $a$. And I know that $D = 2B$, where $B$ is the solution here. Okay?
+
+[01:06:50]
+[Lecturer]: Now, by the same token, I was able to make the same calculation around this point. I will write the solution here, the solution here, blah blah blah blah, and I will find a blue solution. The blue solution will be the equivalent of this, but when I am coming from $-\infty$ to it. Okay? So instead of $D$ maybe I'll write $2B$. Okay? Now the blue solution will be $2\tilde{B}$, let's call $\tilde{B}$ the constant here. Right?
+
+[01:07:40]
+[Lecturer]: ...B, $2\tilde{B}$, let's call $\tilde{B}$ is the constant here. Right? Something like that. Divided by $(-Q)^{1/4} \sin\left(\frac{1}{\epsilon} \int \sqrt{Q(t)}\,dt + \frac{\pi}{4}\right)$. And now the only difference will be the limits of the integral. So now the integral will go from—I have to think about it—$\sqrt{Q(t)}\,dt + \pi/4$. The only point here is the limits of the integral, which are...
+
+[01:08:30]
+[Lecturer]: Yes. So now it will be from $b$ to $x$. See? $b$ is this point, to $x$. It's like from $x$ to $a$ and from $b$ to $x$. So, of course, I'm not saying that the potential is symmetric. All I am saying is that what I did around this point, I can do around this point. Now, so this is a completely well, if you want... yes. Well, the solution here is $B$ and the solution here is $\tilde{B}$. Okay?
+
+[01:09:10]
+[Lecturer]: Now, the point is that I must, because now this thing and this thing must be the same. Right? Because both of them are valid through this region. Right? So I have a condition. My condition is that the black and the blue are exactly the same. What does it mean? Can I see what are the conditions for the black and the blue to be the same?
+[Student]: $B$ equal to $\tilde{B}$?
+[Lecturer]: What?
+[Student]: $B$ equal to $\tilde{B}$.
+[Lecturer]: Uh... this is the most pronounced fact, which is actually problematic. Right?
+
+[01:10:05]
+[Lecturer]: So again, what I want is this to be equal to that. Here is my trick. I will take the blue solution, I will write it as $\frac{2\tilde{B}}{(-Q)^{1/4}} \sin\left(\frac{1}{\epsilon} \int_b^a \sqrt{Q(t)}\,dt - \frac{1}{\epsilon} \int_x^a \sqrt{Q(t)}\,dt\right)$. Do you agree that these two are exactly that? Right? Because I took the integral from $b$ to $a$, and subtracted from $x$ to $a$, so what remains is from $b$ to $x$.
+
+[01:11:10]
+[Lecturer]: And now I would like to write it... $-\frac{\pi}{4} + \frac{\pi}{2}$. You agree that these two are $+\frac{\pi}{4}$. Okay? So this is exactly the same. No news. Now, this is exactly the argument of the black thing. You see? However, it comes with a minus sign. Okay?
+
+[01:11:55]
+[Lecturer]: So in order for this and that—for the argument of the sine to be the same all over, to be the same all over—what I want is to make sure that $\frac{1}{\epsilon} \int_b^a \sqrt{Q(t)}\,dt + \frac{\pi}{2}$, right, will be equal to $n\pi$.
+
+[01:12:40]
+[Lecturer]: I claim that this is my condition. This is the glorious result of all our efforts. This one. Because, first of all, what values $n$ can take? Note that $Q$ is always—sorry, this is $Q$ or $-Q$? This is $-Q$.
+
+[01:13:30]
+[Lecturer]: This is $-Q$. Right. So, and this is $-Q$. $-Q$ is positive all over. So I am taking a positive number and I add $\pi/2$, I cannot get zero. So $n$ can be $1, 2, 3$, and so on.
+
+[01:14:00]
+[Lecturer]: If $n$ is even, then this is $2\pi$: $2\pi, 4\pi, 6\pi$, and so on. And adding $2\pi$ to the argument of a sine makes no change. So if $n$ is even, right, then this plus that is a $2\pi$, so I can throw it out, and I end up with the sine of minus of the argument of this. Sine of minus something is minus sine. So if $n$ is even, I should take $\tilde{B}$ to be $-B$. If $n$ is odd, I should take $\tilde{B}$ to be $B$. Right?
+
+[01:14:55]
+[Lecturer]: But the quantization condition is here. That's—this is... yes. So, okay, let's see what we can do with this quantization condition.
+
+[01:15:40]
+[Lecturer]: What can we do with this quantization condition? Suppose, suppose $V(x) = x^2/4$, harmonic oscillator. So now our condition is $\frac{1}{\epsilon} \int \dots$ ah, remind you, this is $V(x) = x^2/4$, and this is $E$. Now, what are $a$ and $b$? It is when $E = x^2/4$, which means that $x = \pm 2\sqrt{E}$. These are the turning points.
+
+[01:16:40]
+[Lecturer]: Therefore, I have here an integral from $-2\sqrt{E}$ to $2\sqrt{E}$ over $\sqrt{E - t^2/4}\,dt$. Right? This must be equal to $n\pi - \pi/2$—I took this $\pi/2$ out—where this $n$ is $1, 2, 3$, and so on.
+
+[01:17:20]
+[Lecturer]: Another way of writing it: so if $n$ is $1$, then I have $\pi/2$; if $n$ is $2$, then I have $3\pi/2$, and so on, right? So I can write it as $(n + \frac{1}{2})\pi$, where this $n$ is going from $0, 1, 2, \dots$. Right?
+
+[01:17:55]
+[Lecturer]: So this is the boundary condition. So I have to solve this integral, right? And for every $n$, I have an eigenenergy—no, that comes from this integral, it also involves the boundaries. And now this is a trivial integral, and you can solve it to find that—yes—to find that this integral, I don't want to spend time on this, is $\pi E$.
+
+[01:18:45]
+[Lecturer]: So what we obtain is that $\pi E_n = (n + \frac{1}{2})\epsilon\pi$. Okay? So $\pi$ cancels out, sorry. And we find that $E_n = (n + \frac{1}{2})\epsilon$. Right? And if $\epsilon = 1$, it's $n + \frac{1}{2}$. Which is the correct thing, and we have also of course the eigenfunctions, not only the eigenvalues.
+
+[01:19:25]
+[Lecturer]: Note that here again we have a miracle. What's the miracle? That we got the exact solution. But this is an exact solution for the eigenenergies, it's not the exact solution for the eigenfunctions. But again, this is a miracle, it's not generic. Okay?
+
+[01:19:50]
+[Lecturer]: One can ask now, by the same token, what will happen if we have a quartic potential? A quartic potential is a potential of the form, say, $x^4/4$. So a quartic potential looks like that: it's more flat here, and it goes up more fast further away. Right? And for a quartic potential we have to solve for $\frac{1}{\epsilon} \int \dots$ Ah, first of all we have to solve $x^4/4 = E$, so now $x = \pm (4E)^{1/4}$. Right?
+
+[01:20:40]
+[Lecturer]: So $\int_{-(4E)^{1/4}}^{(4E)^{1/4}} \sqrt{E - t^4/4}\,dt$, instead of $t^2$, and this should be equal to $(n + \frac{1}{2})\pi$. Yes, the same thing. And you can solve it and find that the solution for this integral is... okay, it involves all kind of gamma functions, but it goes like $E^{3/4}$.
+
+[01:21:30]
+[Lecturer]: So this integral goes like the energy to the $3/4$, times all kind of gamma functions here, times some garbage. So the eigenenergies are going like—in the case $\epsilon = 1$, right, if I take $\epsilon = 1$—the eigenenergies go like $(n + \frac{1}{2})^{4/3}$. Right? So while here we have $E_n \sim n$, so the difference between the eigenenergies is exactly the same—that's the harmonic oscillator—in the anharmonic oscillator, the differences are growing.
+
+[01:22:20]
+[Lecturer]: Note that an infinite potential, something like that, is simply the limit of $V(x) = x^{\infty}/4$. Right, you see? Right, because $x^{\infty}$ is $0$ between $-1$ and $1$ and infinite out of this region. And now we know—here we know that the energies are going like $n^2$. So that's the connection between the physical facts.
+
+[01:22:55]
+[Lecturer]: Okay. Now, this condition, right, is known in the literature—yes, this condition, this one—is known in the literature as the quantization condition of Bohr and Sommerfeld. So what happened was, there was classical physics, everybody were happy. Then Planck showed that this is wrong, right, we must have a correction.
+
+[01:23:30]
+[Lecturer]: And first people did not have the imagination of Schrödinger and Heisenberg, that say let's throw everything out of the window and write some peculiar equation, Schrödinger equation. Instead they tried to, you know, to put a patch on classical physics that will be compatible with quantum mechanics. So the idea of Bohr and Sommerfeld was to say that $\epsilon$ is essentially $\hbar$, $\sqrt{-Q}$ is essentially the momentum, and I take from all the trajectories suggested by classical physics, the only legal ones are the trajectories that satisfy this condition. Right?
+
+[01:24:15]
+[Lecturer]: So this is the quantization condition of Bohr and Sommerfeld. People were very interested in that during the, you know, time between I don't know 1913 and 1926. And in 1926, when it fails—and there are whole stories about how it fails—but when this one failed, because this is only an approximation, it's a WKB approximation, only then Schrödinger and Heisenberg moved to analyze—to present quantum physics. Okay.
+
+[01:24:50]
+[Student]: This is not need to be quantum, right? This can happen in a classical system?
+[Lecturer]: No, because this $\epsilon$ is $\hbar$.
+[Student]: Yeah.
+[Lecturer]: We arrived at this from Schrödinger equation. I mean what we did now in this lecture is we tried to go backward in time. We took Schrödinger equation as is, without any tricks, and say that if we implement WKB to the Schrödinger equation and solve for the eigenenergies, we find that the only allowed eigenenergies satisfy the Bohr-Sommerfeld quantization condition.
+
+[01:25:35]
+[Lecturer]: Now Bohr and Sommerfeld didn't know the Schrödinger equation. They started from Newtonian physics, and they knew something about the eigenenergies of the harmonic oscillator and things because Planck told them. So they tried to say: in classical physics, you can ride the swing with whatever amplitude you want. So they said, okay, now we are saying no, no, no, you cannot do that, there are only certain classical trajectories that are allowed. Which ones of these? Those who satisfy that. Where here in $E$ they put the Planck constant because they already knew that there is an $\hbar$ in the world.
+
+[01:26:15]
+[Lecturer]: But what we did was to justify them based on Schrödinger equation, and now we can understand what are the limitations of this, because you see, what we did was to take the optical physics approximation of the WKB. Maybe you want to take other approximations, and I mean, you can find where it fails and so on.
+
+[01:26:35]
+[Lecturer]: Okay, what I didn't have time to explain to you is... ah, and I already... okay. No, I'm not going to waste your time anymore. Good night and see you next week. And I'm sorry I cannot stay here to answer questions today because I am running to a meeting in Jerusalem, and I still have to make up my mind if I want to take a bus or to drive my car. Both options are very bad.

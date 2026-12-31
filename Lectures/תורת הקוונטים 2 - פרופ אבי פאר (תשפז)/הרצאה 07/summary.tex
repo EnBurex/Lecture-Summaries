@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{7}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=M8qYYbJxMbg}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 7: מבוא לתורת ההפרעות הבלתי תלויה בזמן}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+\usepackage{cancel}
+\usetikzlibrary{decorations.markings}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{23.11.2026}]{מבוא לתורת ההפרעות הבלתי תלויה בזמן}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{עקרון הפירוק ההפרעתי:} כאשר המילטוניאן בלתי תלוי בזמן אינו פתיר אנליטית, מפרקים אותו לצורה $H = H_0 + V$, כאשר $H_0$ פתיר במדויק ($H_0|\phi_i\rangle = \varepsilon_i|\phi_i\rangle$) וההפרעה $V$ "קטנה" במובן שתיקוני האנרגיה קטנים מהמרווחים הטבעיים בין רמות $H_0$.
+  \item \textbf{דוגמאות פיזיקליות מרכזיות:} מתנד אנהרמוני בתיאור רמות ויברציוניות של מולקולה דו-אטומית ($H = \frac{p^2}{2m} + \frac{1}{2}kx^2 + \alpha x^3$), אפקט זימן באטום המימן ($V_Z = \frac{e}{2m_e}(\vec{L}+g\vec{S})\cdot\vec{B}$ עם $g\approx 2$), וצימוד ספין-מסלול (המבנה הדק, $V_{\mathrm{SO}} \propto \frac{1}{r^3}\vec{L}\cdot\vec{S}$).
+  \item \textbf{פיתוח הפרעתי ותנאי נרמול ביניים:} מציגים פרמטר עזר $H = H_0 + \lambda V$ ומפתחים $|\psi_i\rangle = |\phi_i\rangle + \lambda|\phi_i^{(1)}\rangle + \lambda^2|\phi_i^{(2)}\rangle + \dots$ ו-$E_i = \varepsilon_i + \lambda E_i^{(1)} + \lambda^2 E_i^{(2)} + \dots$ תחת תנאי האורתוגונליות $\langle \phi_i | \phi_i^{(k)} \rangle = 0$ לכל $k \ge 1$.
+  \item \textbf{תיקונים מסדר ראשון (ללא ניוון):} השוואת מקדמי $\lambda^1$ והטלה על בסיס $H_0$ מניבות את תיקון האנרגיה $E_i^{(1)} = \langle \phi_i | V | \phi_i \rangle$ (ערך התצפית של ההפרעה במצב הבלתי מופרע) ואת תיקון המצב $|\phi_i^{(1)}\rangle = \sum_{j\neq i}\frac{\langle \phi_j | V | \phi_i \rangle}{\varepsilon_i - \varepsilon_j}|\phi_j\rangle$, התלוי בתנאי התקפות $|\langle \phi_j | V | \phi_i \rangle| \ll |\varepsilon_i - \varepsilon_j|$.
+  \item \textbf{יישום למתנד אנהרמוני קובי ($V = \lambda x^3$):} בייצוג אופרטורי סולם $x = \sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger)$, כל $8$ האיברים ב-$(a+a^\dagger)^3$ משנים את $n$ במספר אי-זוגי ולכן $E_n^{(1)} = 0$; התיקון למצב מערבב בדיוק ארבעה מצבים שכנים ($|n\pm 1\rangle, |n\pm 3\rangle$) ומסיט את צפיפות ההסתברות אל הצד הרך של הבור.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.5cm} R{4.2cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+המילטוניאן מלא, חלק בלתי מופרע פתיר, והפרעה בלתי תלויה בזמן & $H = H_0 + V$ \\
+פרמטר עזר חסר ממדים להפרדת סדרי הפיתוח (בסוף מציבים $\lambda = 1$) & $\lambda$ \\
+מצבים עצמיים ואנרגיות עצמיות של $H_0$ (סדר אפס) & $|\phi_i\rangle,\; \varepsilon_i$ \\
+מצבים עצמיים ואנרגיות עצמיות מדויקים של ההמילטוניאן המופרע $H$ & $|\psi_i\rangle,\; E_i$ \\
+תיקונים מסדר $k$ למצב העצמי ולאנרגיה העצמית של הרמה ה-$i$ & $|\phi_i^{(k)}\rangle,\; E_i^{(k)}$ \\
+מקדמי הפריסה של התיקון הראשון $|\phi_i^{(1)}\rangle = \sum_{j\neq i} c_j^{(1)}|\phi_j\rangle$ & $c_j^{(1)}$ \\
+מרחק בין-גרעיני ומרחק שיווי משקל במולקולה דו-אטומית & $R,\; R_0$ \\
+תנע זוויתי אורביטלי, ספין, מומנט מגנטי ומקדם ג'ירומגנטי ($g \approx 2$) & $\vec{L},\; \vec{S},\; \vec{\mu},\; g$ \\
+מסת האלקטרון, מטענו היסודי ($q=-e$), קבועי הוואקום $\varepsilon_0, \mu_0$ & $m_e,\; e,\; \varepsilon_0,\; \mu_0$ \\
+אופרטורי הסולם של האוסילטור ההרמוני ($[a,a^\dagger] = 1$) & $a,\; a^\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: Motivation and Physical Examples
+% ==============================================================================
+\section{מוטיבציה ודוגמאות פיזיקליות להפרעות בלתי תלויות בזמן}
+
+הרוב המוחלט של המילטוניאנים במערכות פיזיקליות אמיתיות אינו ניתן לפתרון אנליטי מדויק. מערכות ספורות בלבד --- כגון חלקיק חופשי, בור פוטנציאל אינסופי, האוסילטור ההרמוני ואטום המימן האידיאלי --- מאפשרות מציאת פונקציות עצמיות ואנרגיות עצמיות בצורה סגורה. פרק זה פותח את הדיון בשיטות קירוב בתורת הקוונטים, ומתמקד ב\textbf{תורת ההפרעות הבלתי תלויה בזמן} (\textenglish{Time-Independent Perturbation Theory}).
+
+\subsection[עקרון הפירוק ההפרעתי ומשמעות "הפרעה קטנה"]{עקרון הפירוק ההפרעתי ומשמעות "הפרעה קטנה"\timestamp{00:03:54}}
+
+כדי להתמודד עם המילטוניאן בלתי תלוי בזמן $H$ שאינו פתיר במדויק, מפרקים אותו לסכום של שני חלקים:
+\begin{equation}
+  H = H_0 + V,
+  \label{eq:H_decomp}
+\end{equation}
+כאשר $H_0$ הוא ההמילטוניאן \textbf{הבלתי מופרע} --- חלק אידיאלי שאת מצביו העצמיים ואת אנרגיותיו העצמיות אנו יודעים לפתור במדויק --- ואילו $V$ היא \textbf{ההפרעה} (לרוב איבר פוטנציאלי נוסף, פנימי או חיצוני, שאינו תלוי בזמן) שעימה הבעיה מאבדת את פתירותה המדויקת.
+
+הנחת היסוד של תורת ההפרעות היא שההפרעה $V$ "קטנה" ביחס ל-$H_0$, כך שניתן לפתח את המצבים והאנרגיות העצמיות במעין טור טיילור בסדרי ההפרעה. אולם $H_0$ ו-$V$ הם אופרטורים ולא מספרים, ולכן יש להגדיר במדויק למה הכוונה במונח "קטנה": השוואת הגודל נעשית באמצעות הספקטרום של $H_0$.
+
+\begin{rulebox}[breakable=false]{משמעות הקוטן של הפרעה קוונטית}
+ההפרעה $V$ נחשבת קטנה כל עוד הסטות האנרגיה ורכיבי הצימוד שהיא משרה בין מצבים עצמיים של $H_0$ קטנים בהרבה מהמרווחים הטבעיים בין רמות האנרגיה הבלתי מופרעות $|\varepsilon_i - \varepsilon_j|$. בפרט, אם הרמות מנוונות ($\varepsilon_i = \varepsilon_j$), תנאי זה מופר מיד ונדרש טיפול מיוחד (תורת הפרעות מנוונת).
+\end{rulebox}
+
+בפיזיקה ניסויית אין מערכת החופשית לחלוטין מהפרעות (כגון התנגשויות בגז, שדות רקע או רעש במלכודת). בחירת $H_0$ היא החלטה פיזיקלית התלויה ברמת הדיוק הנדרשת: איברים שתיקוניהם זניחים מתחת לסף המדידה מושמטים, ואילו איברים משמעותיים אך קטנים מטופלים הפרעתית.
+
+\subsection[אוסילטור אנהרמוני ופוטנציאל במולקולה דו-אטומית]{אוסילטור אנהרמוני ופוטנציאל במולקולה דו-אטומית\timestamp{00:06:12}}
+
+דוגמה בסיסית ונפוצה להפרעה פנימית מופיעה בתיאור מתנד לא-הרמוני. ההמילטוניאן של אוסילטור הרמוני חד-ממדי פתיר במדויק, אך במערכות פיזיקליות אמיתיות הפוטנציאל מתקרב לפרבולה רק בסביבת נקודת המינימום, וסוטה ממנה באמפליטודות גדולות יותר:
+\begin{equation}
+  H = \underbrace{\frac{p^2}{2m} + \frac{1}{2}kx^2}_{H_0} + \underbrace{\alpha x^3}_{V} + \cdots.
+  \label{eq:anharm_intro}
+\end{equation}
+
+מקור מוחשי וחשוב ביותר להתנהגות כזו הוא התנועה הוויברציונית של \textbf{מולקולה דו-אטומית} (כגון $\mathrm{H}_2$, המורכבת משני פרוטונים ושני אלקטרונים). זוהי בעיית ארבעה גופים שאין לה פתרון אנליטי, אך ניתן לפרק אותה בשלבים באמצעות \textbf{הקירוב האדיאבטי} (קירוב בורן-אופנהיימר):
+
+\begin{enumerate}
+  \item \textbf{הפרדת סקאלות זמן (גרעינים קבועים):} מאחר שמסת הגרעינים גדולה בהרבה ממסת האלקטרונים ($M_p \gg m_e$), תנועת הגרעינים איטית בהרבה מזו של האלקטרונים. בשלב הראשון מניחים שהגרעינים מקובעים במרחק $R$ זה מזה (בנקודות $\pm\frac{R}{2}\hat{x}$), ופותרים את בעיית שני האלקטרונים בשדה הגרעינים הקבועים.
+  \item \textbf{פוטנציאל אלקטרוני אפקטיבי:} כל אלקטרון חש משיכה קולונית אל שני הגרעינים
+  \begin{equation}
+    V_{e\mathrm{-nuc}}(\vec{r}; R) = -\frac{e^2}{4\pi\varepsilon_0}\left(\frac{1}{\left|\vec{r} - \frac{R}{2}\hat{x}\right|} + \frac{1}{\left|\vec{r} + \frac{R}{2}\hat{x}\right|}\right),
+    \label{eq:h2_coulomb}
+  \end{equation}
+  בנוסף לדחייה בין האלקטרונים ולדחייה הגרעינית $\frac{e^2}{4\pi\varepsilon_0 R}$. פתרון הבעיה האלקטרונית (לרוב נומרית) עבור כל פרמטר $R$ מניב את פונקציית הגל האלקטרונית $\psi_e(\vec{r}_1, \vec{r}_2; R)$ ואת האנרגיה הכוללת $E_e(R)$.
+  \item \textbf{שימור אנרגיה ועקום הפוטנציאל הגרעיני:} כאשר מאפשרים לגרעינים לנוע לאט, שינוי המרחק $R$ משנה את $E_e(R)$. מאחר שהאנרגיה הכוללת של המולקולה המבודדת נשמרת, כל עלייה באנרגיה האלקטרונית באה על חשבון האנרגיה הקינטית של הגרעינים --- כלומר, העקומה $V(R) \equiv E_e(R)$ משמשת כ\textbf{פוטנציאל האפקטיבי} לתנועת הגרעינים.
+\end{enumerate}
+
+צורת העקומה $V(R)$ (המודגמת באיור~\ref{fig:morse_potential}) משקפת מאזן בין שני מנגנונים: בטווח קצר ($R \to 0$) שולטת הדחייה האלקטרוסטטית בין הגרעינים והפוטנציאל מטפס בחדות כמו $1/R$; בטווח בינוני ענן האלקטרונים משמש כ"דבק" היוצר בור פוטנציאל עם מינימום יציב ב-$R_0$; ובטווח רחוק ($R \to \infty$) הקשר נקרע והפוטנציאל מתייצב על אנרגיית שני אטומי מימן בלתי תלויים (המנורמלת ל-$V(\infty)=0$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.86\textwidth]{figures/fig_morse_potential.pdf}
+\end{english}
+\caption{פוטנציאל אפקטיבי ויברציוני $V(R)$ של מולקולה דו-אטומית (כחול, מודל מורס) לעומת הקירוב ההרמוני הפרבולי $V_0(R)$ סביב מרחק שיווי המשקל $R_0$ (אדום מקווקו). סביב תחתית הבור הרמות הוויברציוניות (כתום) קרובות לרווח אחיד $\hbar\omega$, אך ככל שמתקרבים לסף הפירוק $V \to 0$ זמן המחזור מתארך והרמות מצטופפות בחדות.}
+\label{fig:morse_potential}
+\end{figure}
+
+פיתוח טיילור של $V(R)$ סביב נקודת המינימום $R_0$ (במונחי ההעתק $x = R - R_0$, כאשר $V'(R_0) = 0$) מפריד את החלק ההרמוני הפתיר מן ההפרעה האנהרמונית:
+\begin{equation}
+  V(R) = V(R_0) + \underbrace{\frac{1}{2}k(R - R_0)^2}_{\hebmath{חלק הרמוני}\;(H_0)} + \underbrace{\alpha(R - R_0)^3 + \beta(R - R_0)^4 + \cdots}_{\hebmath{הפרעה אנהרמונית}\;V_{\mathrm{pert}}},
+  \label{eq:taylor_morse}
+\end{equation}
+כאשר $k = V''(R_0) > 0$. עבור רמות נמוכות בתחתית הבור ההפרעה קטנה והקירוב ההרמוני מדויק למדי; אולם באנרגיות גבוהות יותר, הגרעינים מבלים זמן ממושך באזור השטוח של הפוטנציאל, תדר התנודה האפקטיבי $\omega$ קטן, והרמות הוויברציוניות מצטופפות עד לסף הפירוק --- תופעה שאינה קיימת באוסילטור ההרמוני האידיאלי וניתנת לחישוב מסודר באמצעות תורת ההפרעות.
+
+\subsection[אפקט זימן באטום המימן (ללא ספין ועם ספין)]{אפקט זימן באטום המימן (ללא ספין ועם ספין)\timestamp{00:29:11}}
+
+דוגמה מרכזית שנייה היא \textbf{הפרעה חיצונית קבועה בזמן}: אטום מימן המוצב בשדה מגנטי חיצוני אחיד $\vec{B} = B_0\hat{z}$ (\textbf{אפקט זימן}, \textenglish{Zeeman Effect}). בחירת כיוון השדה כציר $\hat{z}$ מותרת מתוך איזו-טרופיות המרחב ונוחות האלגברה.
+
+ראשית, בהזנחת הספין, ההמילטוניאן הבלתי מופרע הוא המילטוניאן אטום המימן הפתיר, ואליו מתווספת אנרגיית האינטראקציה בין המומנט המגנטי האורביטלי של האלקטרון לשדה החיצוני. מאחר שמטען האלקטרון שלילי ($q = -e$), המומנט המגנטי האורביטלי שלו הוא $\vec{\mu}_L = -\frac{e}{2m_e}\vec{L}$, ולכן איבר ההפרעה הוא:
+\begin{equation}
+  H = \underbrace{\frac{\vec{p}^2}{2m_e} - \frac{e^2}{4\pi\varepsilon_0 r}}_{H_0} \underbrace{- \vec{\mu}_L \cdot \vec{B}}_{V_Z} = H_0 + \frac{e}{2m_e}\vec{L}\cdot\vec{B}.
+  \label{eq:zeeman_nospin}
+\end{equation}
+עבור שדה בכיוון $\hat{z}$ מקבלים $H = H_0 + \frac{e}{2m_e} B_0 L_z$. אם השדה $B_0$ חלש דיו, ההפרעה קטנה ביחס להפרשי הרמות של אטום המימן.
+
+בהכללה למציאות הפיזיקלית, לאלקטרון יש גם תנע זוויתי פנימי --- \textbf{ספין} $\vec{S}$ --- התורם מומנט מגנטי נוסף. בדומה להבדל במומנט המגנטי של גופים טעונים בעלי גאומטריה שונה (טבעת, דיסקה, כדור), היחס בין המומנט המגנטי של הספין לבין $\vec{S}$ אינו זהה ליחס האורביטלי, אלא מוכפל ב\textbf{מקדם הג'ירומגנטי} $g$ של האלקטרון ($g \approx 2$, או במדויק יותר $g \approx 2.0023$ מתורת השדות הקוונטית). מכאן שהמומנט המגנטי הכולל הוא $\vec{\mu} = -\frac{e}{2m_e}(\vec{L} + g\vec{S})$, והפרעת זימן המלאה היא:
+\begin{equation}
+  V_Z = -\vec{\mu}\cdot\vec{B} = \frac{e}{2m_e}\left(\vec{L} + g\vec{S}\right)\cdot\vec{B}.
+  \label{eq:zeeman_spin}
+\end{equation}
+בפרט, גם במצבים בעלי תנע זוויתי אורביטלי מתאפס ($l=0$, שבהם $\vec{L}$ אינו תורם כלל), הספין ($m_s = \pm\frac{1}{2}$) יוצר פיצול מובחן של רמות האנרגיה בשדה מגנטי חיצוני.
+
+\subsection[צימוד ספין-מסלול (המבנה הדק)]{צימוד ספין-מסלול (המבנה הדק)\timestamp{00:40:05}}
+
+גם בהיעדר כל שדה מגנטי חיצוני, קיימת באטום אינטראקציה מגנטית פנימית בין ספין האלקטרון לבין השדה המגנטי שנוצר עקב תנועתו המסלולית סביב הגרעין. תופעה זו נקראת \textbf{צימוד ספין-מסלול} (או צימוד סחרור-מסילה, \textenglish{Spin-Orbit Coupling}), והיא אחראית ל\textbf{פיצול המבנה הדק} (\textenglish{Fine Splitting}) של קווי הספקטרום האטומי.
+
+ניתן לגזור את צורת ההפרעה בגישה חצי-קלאסית פשוטה על ידי מעבר מ\textbf{מערכת המעבדה} (שבה הגרעין נייח והאלקטרון מקיף אותו) אל \textbf{מערכת המנוחה של האלקטרון}: מנקודת מבטו של האלקטרון, הגרעין בעל המטען $+e$ מקיף אותו במסלול מעגלי ברדיוס $r$ ובמהירות $v$, כלומר האלקטרון נמצא במרכזה של טבעת זרם (איור~\ref{fig:spin_orbit_frames}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % --- Left panel: Lab frame ---
+  \begin{scope}[xshift=-3.6cm]
+    \node[font=\bfseries, text=navy] at (0, 2.15) {\texthebrew{מערכת המעבדה}};
+    \draw[slate, dashed, line width=0.9pt] (0,0) circle (1.35cm);
+    % Proton at center
+    \fill[burgundy] (0,0) circle (4.2pt);
+    \node[burgundy, below=4pt, font=\small] at (0,0) {$+e$};
+    % Electron on orbit
+    \fill[navy] (1.35, 0) circle (3.2pt);
+    \node[navy, right=4pt, font=\small] at (1.35, 0) {$-e$};
+    % Velocity arrow (counterclockwise)
+    \draw[navy, ->, line width=1.1pt] (1.35, 0.12) -- (1.35, 1.05) node[right, font=\small] {$\vec{v}$};
+    % Radius vector
+    \draw[slate, ->, line width=0.8pt] (0.14, 0) -- (1.22, 0) node[midway, below, font=\small] {$r$};
+    % Angular momentum L
+    \draw[ochre, ->, line width=1.3pt] (0, 0.22) -- (0, 1.60) node[left=2pt, font=\small] {$\vec{L}$};
+  \end{scope}
+
+  % Transformation arrow
+  \draw[slate, <->, line width=1.1pt] (-1.05, 0) -- (1.05, 0)
+    node[midway, above=3pt, font=\small, text=slate] {\texthebrew{מעבר מערכת}}
+    node[midway, below=3pt, font=\small, text=slate] {\texthebrew{ייחוס}};
+
+  % --- Right panel: Electron rest frame ---
+  \begin{scope}[xshift=3.6cm]
+    \node[font=\bfseries, text=navy] at (0, 2.15) {\texthebrew{מערכת מנוחת האלקטרון}};
+    % Current loop of proton
+    \draw[burgundy, line width=1.2pt, postaction={decorate},
+          decoration={markings, mark=at position 0.18 with {\arrow{Stealth}},
+                      mark=at position 0.68 with {\arrow{Stealth}}}]
+      (0,0) circle (1.35cm);
+    \fill[burgundy] (-1.35, 0) circle (4.2pt);
+    \node[burgundy, left=4pt, font=\small] at (-1.35, 0) {$+e$};
+    \node[burgundy, font=\small] at (1.58, 0.92) {$I = \frac{e}{T}$};
+    % Electron at center with spin
+    \fill[navy] (0,0) circle (3.4pt);
+    \node[navy, below=4pt, font=\small] at (0,0) {$-e$};
+    % Magnetic field B and spin S
+    \draw[ochre, ->, line width=1.3pt] (0.18, 0.15) -- (0.18, 1.62) node[right=2pt, font=\small] {$\vec{B} \propto \vec{L}$};
+    \draw[navy, ->, line width=1.2pt] (-0.18, 0.15) -- (-0.65, 1.32) node[left=1pt, font=\small] {$\vec{S}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{המחשת מקור צימוד ספין-מסלול: במערכת המעבדה (משמאל) האלקטרון מקיף את הגרעין בתנע זוויתי $\vec{L}$; במערכת המנוחה של האלקטרון (מימין) הגרעין הטעון יוצר טבעת זרם $I = e/T$ המשרה במרכז שדה מגנטי פנימי $\vec{B} \propto \vec{L}$, הפועל על ספין האלקטרון $\vec{S}$.}
+\label{fig:spin_orbit_frames}
+\end{figure}
+
+זמן המחזור של סיבוב הגרעין הוא $T = \frac{2\pi r}{v}$, ולכן הזרם האפקטיבי בטבעת הוא $I = \frac{e}{T} = \frac{ev}{2\pi r}$. על פי חוק ביו-סבר, השדה המגנטי במרכז טבעת זרם ברדיוס $r$ הוא $B = \frac{\mu_0 I}{2r}$. הצבת הזרם ושימוש בקשר הקלאסי לתנע הזוויתי $L = m_e v r$ (כלומר $v = \frac{L}{m_e r}$) נותנים את השדה המגנטי הפנימי שחש האלקטרון:
+\begin{equation}
+  \vec{B} = \frac{\mu_0 I}{2r}\,\hat{L} = \frac{\mu_0 e v}{2r \cdot 2\pi r}\,\hat{L} = \frac{\mu_0 e}{4\pi m_e r^3}\,\vec{L}.
+  \label{eq:B_spin_orbit}
+\end{equation}
+אינטראקציית המומנט המגנטי של ספין האלקטרון $\vec{\mu}_S = -\frac{ge}{2m_e}\vec{S}$ עם שדה פנימי זה מניבה את הערכת הצימוד החצי-קלאסית:
+\begin{equation}
+  V_{\mathrm{SO}}^{\hebmath{קלאסי}} = -\vec{\mu}_S \cdot \vec{B} = \frac{\mu_0 e^2 g}{8\pi m_e^2 r^3}\,\vec{L}\cdot\vec{S}.
+  \label{eq:V_SO_classical}
+\end{equation}
+ניתן לוודא כי ליחידות הביטוי ממד אנרגיה תקין: $\mu_0 e^2 / (m_e^2 r^3)$ כפול $\hbar^2$ (ממדי $\vec{L}\cdot\vec{S}$) מניב יחידות ג'אול.
+
+\begin{aibox}[breakable=false]{תיקון יחסותי: נקיפת תומאס (\textenglish{Thomas Precession})}
+מערכת המנוחה של האלקטרון הנע במסלול עקום אינה מערכת אינרציאלית אלא מערכת מאיצה. מעבר יחסותי מדויק בין מערכת המעבדה למערכת המאיצה (או גזירה ישירה ממשוואת דיראק) מוסיף אפקט קינמטי בשם \textbf{נקיפת תומאס}, הכופל את התוצאה החצי-קלאסית~\eqref{eq:V_SO_classical} בפקטור מדויק של $\frac{1}{2}$. בהצבת $g \approx 2$ והזהות האלקטרומגנטית $\mu_0 = \frac{1}{\varepsilon_0 c^2}$, פקטור $\frac{g}{2} = 1$ מצטמצם ומתקבל אופרטור צימוד הספין-מסלול המדויק באטום המימן:
+\[
+  V_{\mathrm{SO}} = \frac{1}{2}\,V_{\mathrm{SO}}^{\hebmath{קלאסי}} = \frac{\mu_0 e^2}{8\pi m_e^2 r^3}\,\vec{L}\cdot\vec{S} = \frac{e^2}{8\pi\varepsilon_0 m_e^2 c^2}\,\frac{1}{r^3}\,\vec{L}\cdot\vec{S}.
+\]
+\end{aibox}
+
+אף כי בתוך תת-מרחב בעל $l$ קבוע ניתן לטפל בחלק הזוויתי $\vec{L}\cdot\vec{S}$ באמצעות חיבור תנע זוויתי ($\vec{J} = \vec{L} + \vec{S}$), האופרטור המלא תלוי גם בפקטור הרדיאלי $1/r^3$ ואינו מתלכסן אנליטית יחד עם $H_0$ במרחב הכולל --- ולכן מטפלים בו כהפרעה. טבלה~\ref{tab:perturbations_summary} מסכמת את שלוש הדוגמאות שנבחנו.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואת שלוש דוגמאות מרכזיות להפרעות בלתי תלויות בזמן.}
+\label{tab:perturbations_summary}
+\begin{tabular}{R{4.6cm} R{4.4cm} R{3.3cm} R{3.0cm}}
+\toprule
+\textbf{אופי ההפרעה וקריטריון קוטן} & \textbf{אופרטור ההפרעה $V$} & \textbf{המילטוניאן $H_0$} & \textbf{מערכת} \\
+\midrule
+פנימית; תקפה בקרבת תחתית הבור ($|R - R_0|$ קטן) & $\alpha x^3 + \beta x^4 + \cdots$ & $\frac{p^2}{2m} + \frac{1}{2}kx^2$ & מתנד אנהרמוני (מולקולה דו-אטומית) \\
+\addlinespace[0.3em]
+חיצונית; תקפה עבור שדה חלש ($\mu_B B_0 \ll \Delta\varepsilon$) & $\frac{e}{2m_e}(\vec{L} + g\vec{S})\cdot\vec{B}$ & $\frac{\vec{p}^2}{2m_e} - \frac{e^2}{4\pi\varepsilon_0 r}$ & אפקט זימן (אטום מימן בשדה $\vec{B}$) \\
+\addlinespace[0.3em]
+פנימית יחסותית; קטנה מסדר $\alpha^2 \sim 10^{-4}$ ביחס ל-$H_0$ & $\frac{e^2}{8\pi\varepsilon_0 m_e^2 c^2 r^3}\vec{L}\cdot\vec{S}$ & $\frac{\vec{p}^2}{2m_e} - \frac{e^2}{4\pi\varepsilon_0 r}$ & צימוד ספין-מסלול (מבנה דק) \\
+\addlinespace[0.2em]
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% Chapter 2: Formalism & First-Order Energy Correction
+% ==============================================================================
+\clearpage
+\section{הפורמליזם ההפרעתי והתיקון מסדר ראשון לאנרגיה}
+
+לאחר שביססנו את המוטיבציה הפיזיקלית, ננסח את הפורמליזם המתמטי של תורת ההפרעות הבלתי תלויה בזמן עבור רמות אנרגיה \textbf{בלתי מנוונות}. המטרה היא לפתור בקירוב שיטתי את משוואת שרדינגר הבלתי תלויה בזמן של ההמילטוניאן המלא ולמצוא את מצביו העצמיים ואת אנרגיותיו העצמיות איבר אחר איבר.
+
+\subsection[ההנחה ההפרעתית ופיתוח בטור חזקות]{ההנחה ההפרעתית ופיתוח בטור חזקות\timestamp{00:58:00}}
+
+כדי לעקוב באופן מסודר אחר סדרי הגודל של האיברים השונים בפיתוח, מכניסים פרמטר עזר ממשי וחסר ממדים $\lambda \in [0,1]$ הכופל את ההפרעה:
+\begin{equation}
+  H(\lambda) = H_0 + \lambda V.
+  \label{eq:H_lambda}
+\end{equation}
+הפרמטר $\lambda$ מאפשר "לכוונן" ברציפות את עוצמת ההפרעה: עבור $\lambda = 0$ חוזרים לבעיה הבלתי מופרעת הפתירה $H_0$, ועבור $\lambda = 1$ מתקבל ההמילטוניאן הפיזיקלי המלא $H = H_0 + V$. תפקידו של $\lambda$ הוא טכני בלבד --- לעקוב אחר סדר ההפרעה של כל איבר --- ובתום הגזירה מציבים $\lambda = 1$.
+
+אנו מניחים כי הפתרונות הבלתי מופרעים של $H_0$ ידועים במלואם, ונסמנם באמצעות בסיס אורתונורמלי שלם $\{|\phi_i\rangle\}$ עם אנרגיות עצמיות $\{\varepsilon_i\}$ (לא מנוונות):
+\begin{equation}
+  H_0 |\phi_i\rangle = \varepsilon_i |\phi_i\rangle, \qquad \langle \phi_i | \phi_j \rangle = \delta_{ij}.
+  \label{eq:H0_eigen}
+\end{equation}
+המשימה היא לפתור את משוואת הערכים העצמיים של ההמילטוניאן המלא:
+\begin{equation}
+  (H_0 + \lambda V)|\psi_i\rangle = E_i |\psi_i\rangle.
+  \label{eq:full_schrodinger}
+\end{equation}
+
+\begin{defbox}[breakable=false]{ההנחה ההפרעתית (פיתוח בטור חזקות של $\lambda$)}
+מניחים כי עבור הפרעה קטנה, המצבים העצמיים והאנרגיות העצמיות של $H(\lambda) = H_0 + \lambda V$ הם פונקציות חלקות של $\lambda$ שניתן לפתח בטור חזקות סביב הפתרון הבלתי מופרע:
+\begin{align}
+  |\psi_i\rangle &= |\psi_i^{(0)}\rangle + \lambda |\psi_i^{(1)}\rangle + \lambda^2 |\psi_i^{(2)}\rangle + \cdots, \label{eq:psi_series}\\
+  E_i &= E_i^{(0)} + \lambda E_i^{(1)} + \lambda^2 E_i^{(2)} + \cdots, \label{eq:E_series}
+\end{align}
+כאשר איברי הסדר האפס הם הפתרונות הידועים של $H_0$: $|\psi_i^{(0)}\rangle \equiv |\phi_i\rangle$ ו-$E_i^{(0)} \equiv \varepsilon_i$. התיקונים $|\psi_i^{(k)}\rangle$ (או בסימון שקול $|\phi_i^{(k)}\rangle$) ו-$E_i^{(k)}$ הם תיקוני הסדר ה-$k$ למצב ולאנרגיה.
+\end{defbox}
+
+\subsection[הצבה במשוואת שרדינגר והשוואת חזקות]{הצבה במשוואת שרדינגר והשוואת חזקות\timestamp{01:11:00}}
+
+מציבים את הטורים~\eqref{eq:psi_series}--\eqref{eq:E_series} אל תוך משוואת שרדינגר המלאה~\eqref{eq:full_schrodinger}:
+\begin{align}
+  (H_0 + \lambda V)&\Bigl(|\phi_i\rangle + \lambda |\phi_i^{(1)}\rangle + \lambda^2 |\phi_i^{(2)}\rangle + \cdots\Bigr) \nonumber\\
+  &= \Bigl(\varepsilon_i + \lambda E_i^{(1)} + \lambda^2 E_i^{(2)} + \cdots\Bigr)\Bigl(|\phi_i\rangle + \lambda |\phi_i^{(1)}\rangle + \lambda^2 |\phi_i^{(2)}\rangle + \cdots\Bigr).
+  \label{eq:expanded_schrodinger}
+\end{align}
+מאחר ששוויון זה נדרש להתקיים כזהות לכל ערך של $\lambda$ (בסביבת $0$), פותחים את המכפלות בשני האגפים ומשווים את המקדמים של כל חזקה של $\lambda$ בנפרד:
+
+\begin{itemize}
+  \item \textbf{סדר $\lambda^0$:} אוספים את כל האיברים ללא $\lambda$:
+  \begin{equation}
+    H_0 |\phi_i\rangle = \varepsilon_i |\phi_i\rangle.
+    \label{eq:order_0}
+  \end{equation}
+  זוהי משוואת שרדינגר הבלתי מופרעת~\eqref{eq:H0_eigen}, המתקיימת מעצם הגדרת $|\phi_i\rangle$ ו-$\varepsilon_i$.
+  \item \textbf{סדר $\lambda^1$:} באגף שמאל מתקבלים שני איברים ליניאריים ב-$\lambda$ ($H_0$ הפועל על $\lambda|\phi_i^{(1)}\rangle$ ו-$\lambda V$ הפועל על $|\phi_i\rangle$), ובאגף ימין שני איברים מקבילים ($\varepsilon_i$ כפול $\lambda|\phi_i^{(1)}\rangle$ ו-$\lambda E_i^{(1)}$ כפול $|\phi_i\rangle$). לאחר צמצום $\lambda$:
+  \begin{equation}
+    H_0 |\phi_i^{(1)}\rangle + V |\phi_i\rangle = \varepsilon_i |\phi_i^{(1)}\rangle + E_i^{(1)} |\phi_i\rangle.
+    \label{eq:order_1}
+  \end{equation}
+  \item \textbf{סדר $\lambda^2$ (למען השלמות):} השוואת מקדמי $\lambda^2$ מניבה
+  \begin{equation}
+    H_0 |\phi_i^{(2)}\rangle + V |\phi_i^{(1)}\rangle = \varepsilon_i |\phi_i^{(2)}\rangle + E_i^{(1)} |\phi_i^{(1)}\rangle + E_i^{(2)} |\phi_i\rangle,
+    \label{eq:order_2}
+  \end{equation}
+  משוואה שתשמש בהמשך הקורס לחישוב התיקון השני לאנרגיה $E_i^{(2)}$.
+\end{itemize}
+
+\subsection[תנאי נרמול הביניים והתיקון הראשון לאנרגיה]{תנאי נרמול הביניים והתיקון הראשון לאנרגיה\timestamp{01:19:10}}
+
+משוואת הסדר הראשון~\eqref{eq:order_1} היא משוואה וקטורית המכילה שני נעלמים: המספר $E_i^{(1)}$ והווקטור $|\phi_i^{(1)}\rangle$. כדי לחלץ תחילה את $E_i^{(1)}$, מבצעים מכפלה פנימית של שני אגפי המשוואה משמאל עם המצב הבלתי מופרע $\langle \phi_i |$:
+\begin{equation}
+  \langle \phi_i | H_0 | \phi_i^{(1)} \rangle + \langle \phi_i | V | \phi_i \rangle
+  = \varepsilon_i \langle \phi_i | \phi_i^{(1)} \rangle + E_i^{(1)} \underbrace{\langle \phi_i | \phi_i \rangle}_{=1}.
+  \label{eq:proj_phi_i}
+\end{equation}
+כעת משתמשים בעובדה שהמילטוניאן $H_0$ הוא \textbf{אופרטור הרמיטי} ($H_0 = H_0^\dagger$), ולכן ניתן להפעילו שמאלה על הברא $\langle \phi_i |$:
+\begin{equation}
+  \langle \phi_i | H_0 | \phi_i^{(1)} \rangle = \langle H_0^\dagger \phi_i | \phi_i^{(1)} \rangle = \langle H_0 \phi_i | \phi_i^{(1)} \rangle = \varepsilon_i \langle \phi_i | \phi_i^{(1)} \rangle.
+  \label{eq:hermitian_act}
+\end{equation}
+בהצבה חזרה למשוואה~\eqref{eq:proj_phi_i} מקבלים:
+\begin{equation}
+  \cancel{\varepsilon_i \langle \phi_i | \phi_i^{(1)} \rangle} + \langle \phi_i | V | \phi_i \rangle = \cancel{\varepsilon_i \langle \phi_i | \phi_i^{(1)} \rangle} + E_i^{(1)}.
+  \label{eq:cancel_first_order}
+\end{equation}
+שני האיברים המכילים את $|\phi_i^{(1)}\rangle$ זהים לחלוטין ומתקזזים מיד, גם מבלי שנצטרך לדעת עדיין את $|\phi_i^{(1)}\rangle$! בנוסף, כפי שמיד נראה, בבחירת נרמול נוחה הם אף מתאפסים בנפרד. מתקבלת אפוא התוצאה המרכזית הראשונה של תורת ההפרעות:
+
+\begin{defbox}[breakable=false]{התיקון מסדר ראשון לאנרגיה}
+התיקון מסדר ראשון לאנרגיה של רמה בלתי מנוונת $i$ שווה לערך התצפית (הממוצע) של אופרטור ההפרעה $V$ במצב העצמי הבלתי מופרע $|\phi_i\rangle$:
+\begin{equation}
+  E_i^{(1)} = \langle \phi_i | V | \phi_i \rangle.
+  \label{eq:E1_formula}
+\end{equation}
+\end{defbox}
+
+לפני שנמשיך למציאת התיקון למצב $|\phi_i^{(1)}\rangle$, עלינו לטפל בחופש הבחירה של הנרמול. כל מצב עצמי $|\psi_i\rangle$ מוגדר עד כדי קבוע כפלי שרירותי, וניתן לפרוס אותו בבסיס השלם $\{|\phi_j\rangle\}$ כ-$|\psi_i\rangle = \alpha_i |\phi_i\rangle + \sum_{j \neq i} \alpha_j |\phi_j\rangle$. אם התיקון $|\phi_i^{(k)}\rangle$ היה מכיל רכיב לא-אפס בכיוון $|\phi_i\rangle$, ניתן היה תמיד להוציא רכיב זה החוצה, לאחדו עם המקדם של $|\phi_i\rangle$, ולחלק את המצב הכולל בקבוע כך שהמקדם של $|\phi_i\rangle$ יהיה בדיוק $1$ (ראו המחשה גאומטרית באיור~\ref{fig:intermediate_norm}). בחירה זו נקראת \textbf{נרמול ביניים} (\textenglish{Intermediate Normalization}):
+\begin{equation}
+  \langle \phi_i | \psi_i \rangle = 1 \quad \Longleftrightarrow \quad \langle \phi_i | \phi_i^{(k)} \rangle = 0 \qquad \forall\, k \ge 1.
+  \label{eq:interm_norm}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Subspace axes
+  \draw[slate, ->, line width=0.9pt] (-0.3, 0) -- (5.2, 0)
+    node[right, font=\small, text=slate] {$\mathrm{span}\{|\phi_i\rangle\}$};
+  \draw[slate, ->, line width=0.9pt] (0, -0.3) -- (0, 2.7)
+    node[above, font=\small, text=slate] {$\mathcal{H}_\perp = \mathrm{span}\{|\phi_j\rangle : j \neq i\}$};
+
+  % Right angle mark
+  \draw[slate, line width=0.7pt] (0.22, 0) -- (0.22, 0.22) -- (0, 0.22);
+
+  % Unperturbed unit vector |phi_i>
+  \draw[navy, ->, line width=1.6pt] (0,0) -- (3.1, 0)
+    node[below=3pt, midway, font=\small] {$|\phi_i\rangle$};
+
+  % Arbitrary (non-orthogonal) perturbation vector
+  \draw[ochre, ->, dashed, line width=1.1pt] (3.1, 0) -- (4.05, 1.85)
+    node[midway, right=4pt, font=\small, align=center] {\texthebrew{תיקון כללי}\\\texthebrew{(לא מאונך)}};
+
+  % Rescaled ray (same physical state)
+  \draw[burgundy, ->, line width=1.4pt] (0,0) -- (4.05, 1.85)
+    node[above right, font=\small] {$\tilde{\alpha}|\psi_i\rangle$};
+
+  % Intermediate-normalized state |psi_i> = |phi_i> + |psi_i^\perp>
+  \draw[navy, ->, line width=1.6pt] (0,0) -- (3.1, 1.416)
+    node[above left=1pt, font=\small] {$|\psi_i\rangle$};
+
+  % Orthogonal correction |psi_i^\perp>
+  \draw[navy, ->, line width=1.3pt] (3.1, 0) -- (3.1, 1.416);
+
+  % Projection line and clean left-side label on H_\perp axis
+  \draw[slate, dotted, line width=0.9pt] (3.1, 1.416) -- (0, 1.416);
+  \draw[navy, ->, line width=1.1pt] (0, 0) -- (0, 1.416)
+    node[midway, left=4pt, font=\small, text=navy] {$\lambda|\phi_i^{(1)}\rangle + \cdots$};
+  \fill[navy] (3.1, 1.416) circle (2.2pt);
+  \fill[burgundy] (4.05, 1.85) circle (2.2pt);
+\end{tikzpicture}
+\end{english}
+\caption{פירוש גאומטרי של תנאי נרמול הביניים: כל מצב עצמי מופרע $\tilde{\alpha}|\psi_i\rangle$ (אדום) מייצג את אותה קרן במרחב הילברט כמו המצב המנורמל-ביניים $|\psi_i\rangle = |\phi_i\rangle + \lambda|\phi_i^{(1)}\rangle + \cdots$ (כחול), שבו כל התיקונים שוכנים בתת-המרחב האורתוגונלי $\mathcal{H}_\perp$ ומקיימים $\langle \phi_i | \phi_i^{(k)} \rangle = 0$.}
+\label{fig:intermediate_norm}
+\end{figure}
+
+במילים אחרות, משום שהתיקון אמור לתאר את הסטייה של המצב החדש מן המצב המקורי $|\phi_i\rangle$, אנו מנצלים את חופש הנרמול כדי לדרוש שכל התיקונים $|\phi_i^{(k)}\rangle$ יהיו אורתוגונליים ל-$|\phi_i\rangle$.
+
+\begin{aibox}[breakable=false]{דקויות בתנאי נרמול הביניים ושיחזור הנרמול המדויק}
+חשוב להבחין בשתי נקודות מתמטיות עדינות לגבי משוואה~\eqref{eq:interm_norm}:
+\begin{enumerate}
+  \item \textbf{אורתוגונליות ל-$|\phi_i\rangle$ בלבד:} התנאי $\langle \phi_i | \phi_i^{(k)} \rangle = 0$ מחייב שכל תיקון יהיה אורתוגונלי למצב \textbf{סדר האפס} $|\phi_i\rangle$, אך תיקונים מסדרים שונים (למשל $|\phi_i^{(1)}\rangle$ ו-$|\phi_i^{(2)}\rangle$) \textbf{אינם} נדרשים ואינם בהכרח אורתוגונליים זה לזה --- באופן כללי $\langle \phi_i^{(1)} | \phi_i^{(2)} \rangle \neq 0$.
+  \item \textbf{נורמת המצב המופרע:} תחת נרמול ביניים מתקיים
+  \[
+    \langle \psi_i | \psi_i \rangle = \langle \phi_i | \phi_i \rangle + \lambda^2 \langle \phi_i^{(1)} | \phi_i^{(1)} \rangle + \mathcal{O}(\lambda^3) = 1 + \mathcal{O}(\lambda^2).
+  \]
+  כלומר, עד סדר ראשון ב-$\lambda$ המצב $|\phi_i\rangle + \lambda|\phi_i^{(1)}\rangle$ נותר מנורמל ליחידה! רק החל מסדר $\lambda^2$ יש לחלק בנורמה $\sqrt{1 + \lambda^2\|\phi_i^{(1)}\|^2}$ אם דרושה פונקציית גל מנורמלת בדיוק.
+\end{enumerate}
+\end{aibox}
+
+% ==============================================================================
+% Chapter 3: First-Order State Correction & Structural Analysis
+% ==============================================================================
+\clearpage
+\section{התיקון מסדר ראשון למצבים העצמיים וניתוח מבני}
+
+בפרק הקודם חילצנו את התיקון הראשון לאנרגיה מבלי למצוא את $|\phi_i^{(1)}\rangle$. כעת נגזור את התיקון הראשון למצבים העצמיים, נבין מתי יש הכרח להתקדם לסדר השני, ונבחן את התנאים המתמטיים והפיזיקליים לתקפותה של התיאוריה.
+
+\subsection[מבנה סדרי הפיתוח ומוטיבציה לסדר שני]{מבנה סדרי הפיתוח ומוטיבציה לסדר שני\timestamp{01:40:05}}
+
+כמו בכל פיתוח בטור אסימפטוטי או טור טיילור בפיזיקה, התועלת של תורת ההפרעות מותנית בהתכנסות מהירה: אם נדרש לחשב סדר חמישי כדי לקבל תוצאה סבירה, סימן שההפרעה אינה קטנה ושהקירוב ההפרעתי אינו מתאים לבעיה. ברוב היישומים הפיזיקליים נעצרים ב\textbf{תיקון המשמעותי הראשון שאינו מתאפס}.
+
+מדוע אפוא מעניינים במיוחד שלושת הביטויים הבאים: התיקון הראשון לאנרגיה $E_i^{(1)}$, התיקון הראשון למצבים $|\phi_i^{(1)}\rangle$, והתיקון השני לאנרגיה $E_i^{(2)}$? הסיבה היא שפעמים רבות --- למשל עקב שיקולי סימטריה וזוגיות, כפי שנראה במתנד האנהרמוני הקובי בפרק~4 --- מתקיים $E_i^{(1)} = 0$. במקרים אלה האנרגיה אינה משתנה בסדר ראשון, וכדי למצוא את הסטת האנרגיה המובילה מוכרחים להמשיך ל-$E_i^{(2)}$, שממנו נגזרת תלות ישירה בתיקון הראשון למצב $|\phi_i^{(1)}\rangle$.
+
+\subsection[גזירת התיקון מסדר ראשון למצבים העצמיים]{גזירת התיקון מסדר ראשון למצבים העצמיים\timestamp{01:44:02}}
+
+חוזרים אל משוואת הסדר הראשון~\eqref{eq:order_1}:
+\begin{equation}
+  H_0 |\phi_i^{(1)}\rangle + V |\phi_i\rangle = \varepsilon_i |\phi_i^{(1)}\rangle + E_i^{(1)} |\phi_i\rangle.
+  \label{eq:order_1_revisited}
+\end{equation}
+התיקון $|\phi_i^{(1)}\rangle$ אינו מצב עצמי של $H_0$, אך מאחר שמצבי הבסיס הבלתי מופרעים $\{|\phi_j\rangle\}$ פורסים את מרחב הילברט כולו, ומתקיים תנאי האורתוגונליות $\langle \phi_i | \phi_i^{(1)} \rangle = 0$ (משוואה~\eqref{eq:interm_norm}), ניתן לפרוס את $|\phi_i^{(1)}\rangle$ כצירוף ליניארי של כל שאר המצבים העצמיים של $H_0$:
+\begin{equation}
+  |\phi_i^{(1)}\rangle = \sum_{j \neq i} c_j^{(1)} |\phi_j\rangle.
+  \label{eq:phi1_expansion}
+\end{equation}
+כאשר $H_0$ פועל על סכום זה, הוא פועל על כל איבר $|\phi_j\rangle$ ומוציא את האנרגיה העצמית $\varepsilon_j$. בהצבת הפריסה~\eqref{eq:phi1_expansion} אל תוך משוואה~\eqref{eq:order_1_revisited} מתקבלת המשוואה:
+\begin{equation}
+  \sum_{j \neq i} c_j^{(1)} \varepsilon_j |\phi_j\rangle + V |\phi_i\rangle
+  = \sum_{j \neq i} c_j^{(1)} \varepsilon_i |\phi_j\rangle + E_i^{(1)} |\phi_i\rangle.
+  \label{eq:order_1_expanded}
+\end{equation}
+
+כדי "לדוג" מקדם יחיד $c_k^{(1)}$, בוחרים אינדקס כלשהו $k \neq i$ וכופלים את משוואה~\eqref{eq:order_1_expanded} משמאל במצב הבלתי מופרע $\langle \phi_k |$. מאורתונורמליות הבסיס ($\langle \phi_k | \phi_j \rangle = \delta_{kj}$ ו-$\langle \phi_k | \phi_i \rangle = 0$ עבור $k \neq i$), האיבר האחרון באגף ימין מתאפס משום ש-$E_i^{(1)}$ הוא מספר סקלרי:
+\begin{equation}
+  c_k^{(1)} \varepsilon_k + \langle \phi_k | V | \phi_i \rangle
+  = c_k^{(1)} \varepsilon_i + \cancel{E_i^{(1)}\langle \phi_k | \phi_i \rangle}.
+  \label{eq:proj_phi_k}
+\end{equation}
+לעומת זאת, האיבר $\langle \phi_k | V | \phi_i \rangle$ אינו מתאפס בהכרח, משום ש-$V$ הוא אופרטור שיכול לחבר בין המצב $|\phi_i\rangle$ למצב $|\phi_k\rangle$. העברת אגפים נותנת $c_k^{(1)}(\varepsilon_i - \varepsilon_k) = \langle \phi_k | V | \phi_i \rangle$. תחת ההנחה שהרמה $i$ אינה מנוונת ($\varepsilon_i \neq \varepsilon_k$ לכל $k \neq i$), מחלקים בהפרש האנרגיות ומקבלים כל מקדם בנפרד:
+\begin{equation}
+  c_k^{(1)} = \frac{\langle \phi_k | V | \phi_i \rangle}{\varepsilon_i - \varepsilon_k} \qquad (k \neq i).
+  \label{eq:ck1_formula}
+\end{equation}
+הצבת מקדמים אלו חזרה לפריסה~\eqref{eq:phi1_expansion} משלימה את גזירת התיקון הראשון למצב העצמי.
+
+\begin{defbox}[breakable=false]{התיקון מסדר ראשון למצבים העצמיים}
+עבור רמה בלתי מנוונת $i$, התיקון מסדר ראשון למצב העצמי $|\phi_i\rangle$ והמצב המופרע עד סדר ראשון (בהצבת $\lambda = 1$) הם:
+\begin{equation}
+  |\phi_i^{(1)}\rangle = \sum_{j \neq i} \frac{\langle \phi_j | V | \phi_i \rangle}{\varepsilon_i - \varepsilon_j}\,|\phi_j\rangle,
+  \qquad
+  |\psi_i\rangle \approx |\phi_i\rangle + \sum_{j \neq i} \frac{\langle \phi_j | V | \phi_i \rangle}{\varepsilon_i - \varepsilon_j}\,|\phi_j\rangle.
+  \label{eq:phi1_formula}
+\end{equation}
+\end{defbox}
+
+\subsection[משמעות המכנה האנרגטי, תנאי התקפות וגבולות התיאוריה]{משמעות המכנה האנרגטי, תנאי התקפות וגבולות התיאוריה\timestamp{01:55:07}}
+
+נוסחה~\eqref{eq:phi1_formula} חושפת במדויק את המבנה הפיזיקלי של עירוב המצבים תחת הפרעה ואת גבולות התקפות של תורת ההפרעות הלא-מנוונת:
+
+\begin{enumerate}
+  \item \textbf{מידת הערבוב בין רמות:} ההפרעה $V$ "מערבבת" לתוך המצב $|\phi_i\rangle$ מצבים אחרים $|\phi_j\rangle$ במשקל שנקבע על ידי יחס שני גדלים: רכיב המטריצה הלא-אלכסוני $\langle \phi_j | V | \phi_i \rangle$ (עוצמת הצימוד) חלקי הפרש האנרגיות $\varepsilon_i - \varepsilon_j$. ככל שמצב $|\phi_j\rangle$ קרוב יותר באנרגיה למצב $|\phi_i\rangle$, כך תרומתו לעירוב חזקה יותר; מצבים מרוחקים מאוד באנרגיה מדוכאים על ידי המכנה הגדול.
+  \item \textbf{תנאי התקפות הכמותי:} כדי שהפיתוח ההפרעתי יהיה תקף, התיקון למצב חייב להיות קטן מהמצב המקורי ($|c_j^{(1)}| \ll 1$), כלומר:
+  \begin{equation}
+    \left|\frac{\langle \phi_j | V | \phi_i \rangle}{\varepsilon_i - \varepsilon_j}\right| \ll 1 \qquad \forall\, j \neq i.
+    \label{eq:validity_cond}
+  \end{equation}
+  זהו הניסוח המתמטי המדויק לאמירה האיכותית מפרק~1 שההפרעה "קטנה" ביחס להפרשי האנרגיות הטבעיים של $H_0$.
+  \item \textbf{קריסה בנוכחות ניוון (\textenglish{Degeneracy}):} אם קיים מצב $j \neq i$ בעל אותה אנרגיה בלתי מופרעת ($\varepsilon_j = \varepsilon_i$) כך ש-$\langle \phi_j | V | \phi_i \rangle \neq 0$, המכנה בנוסחה~\eqref{eq:phi1_formula} מתאפס והתיקון מתבדר. במקרה זה יש ללכסן את $V$ תחילה בתוך התת-מרחב המנוון (נושא תורת ההפרעות המנוונת בהמשך הקורס).
+\end{enumerate}
+
+\begin{aibox}[breakable=false]{מבט קדימה: מבנה התיקון השני לאנרגיה $E_i^{(2)}$}
+מכפלה פנימית של משוואת סדר $\lambda^2$~\eqref{eq:order_2} ב-$\langle \phi_i |$ תחת הרמיטיות $H_0$ ונרמול ביניים ($\langle \phi_i | \phi_i^{(1)} \rangle = \langle \phi_i | \phi_i^{(2)} \rangle = 0$) מניבה $E_i^{(2)} = \langle \phi_i | V | \phi_i^{(1)} \rangle$, ובהצבת~\eqref{eq:phi1_formula}:
+\[
+  E_i^{(2)} = \sum_{j \neq i} \frac{\left|\langle \phi_j | V | \phi_i \rangle\right|^2}{\varepsilon_i - \varepsilon_j}.
+\]
+עבור מצב היסוד ($\varepsilon_0 < \varepsilon_j$ לכל $j > 0$), כל המכנים שליליים ולכן $E_0^{(2)} \le 0$ תמיד ("דחיית רמות").
+\end{aibox}
+
+טבלה~\ref{tab:pert_orders} מסכמת את ההיררכיה של תורת ההפרעות הבלתי תלויה בזמן ללא ניוון.
+
+\begin{table}[htb!]
+\centering
+\caption{סיכום משוואות ונוסחאות הפיתוח ההפרעתי (רמות בלתי מנוונות).}
+\label{tab:pert_orders}
+\begin{tabular}{R{4.5cm} R{6.2cm} R{4.2cm}}
+\toprule
+\textbf{תפקיד ופירוש פיזיקלי} & \textbf{נוסחה מרכזית} & \textbf{סדר / גודל} \\
+\midrule
+הבעיה הבלתי מופרעת הפתירה & $H_0 |\phi_i\rangle = \varepsilon_i |\phi_i\rangle$ & סדר אפס ($\lambda^0$) \\
+\addlinespace[0.15em]
+ממוצע ההפרעה במצב הבלתי מופרע & $E_i^{(1)} = \langle \phi_i | V | \phi_i \rangle$ & אנרגיה, סדר ראשון ($\lambda^1$) \\
+\addlinespace[0.15em]
+ערבוב מצבים שכנים (מאונך ל-$|\phi_i\rangle$) & $|\phi_i^{(1)}\rangle = \sum_{j\neq i} \frac{\langle \phi_j | V | \phi_i \rangle}{\varepsilon_i - \varepsilon_j}|\phi_j\rangle$ & מצב, סדר ראשון ($\lambda^1$) \\
+\addlinespace[0.15em]
+נדרש במיוחד כאשר $E_i^{(1)} = 0$ & $E_i^{(2)} = \langle \phi_i | V | \phi_i^{(1)} \rangle$ & אנרגיה, סדר שני ($\lambda^2$) \\
+\addlinespace[0.15em]
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% Chapter 4: Application — Cubic Anharmonic Oscillator
+% ==============================================================================
+\clearpage
+\section{יישום מפורט: המתנד האנהרמוני הקובי}
+
+כעת ניישם את נוסחאות הסדר הראשון על דוגמה קונקרטית וחשובה: אוסילטור הרמוני חד-ממדי המופרע על ידי פוטנציאל קובי $V(x) = \lambda x^3$. הדוגמה ממחישה הן את כוחם של אופרטורי הסולם בחישוב רכיבי מטריצה, הן מקרה טבעי שבו התיקון הראשון לאנרגיה מתאפס, והן את אופן העיוות המרחבי של המצב העצמי.
+
+\subsection[ניסוח הבעיה באופרטורי סולם]{ניסוח הבעיה באופרטורי סולם\timestamp{01:58:53}}
+
+מתבוננים בהמילטוניאן של המתנד האנהרמוני הקובי:
+\begin{equation}
+  H = \underbrace{\frac{p^2}{2m} + \frac{1}{2}kx^2}_{H_0} + \underbrace{\lambda x^3}_{V},
+  \label{eq:anharm_cubic_H}
+\end{equation}
+כאשר $k = m\omega^2$, והקבוע $\lambda$ (בעל ממדי אנרגיה חלקי אורך בשלישית) מייצג כאן במישרין את עוצמת ההפרעה הפיזיקלית. הפתרונות הבלתי מופרעים של $H_0$ הם מצבי פוק $|n\rangle$ ($n = 0,1,2,\dots$) בעלי האנרגיות:
+\begin{equation}
+  H_0 |n\rangle = \varepsilon_n |n\rangle, \qquad \varepsilon_n = \hbar\omega\left(n + \frac{1}{2}\right).
+  \label{eq:ho_eigen}
+\end{equation}
+במונחי אופרטורי ההורדה וההעלאה $a, a^\dagger$ (המקיימים $a|n\rangle = \sqrt{n}\,|n-1\rangle$ ו-$a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle$), אופרטור המקום $x$ מבוטא כ:
+\begin{equation}
+  x = \sqrt{\frac{\hbar}{2m\omega}}\left(a + a^\dagger\right).
+  \label{eq:x_ladder}
+\end{equation}
+מכאן שאופרטור ההפרעה מקבל צורה אלגברית נוחה במיוחד:
+\begin{equation}
+  V = \lambda x^3 = \lambda\left(\frac{\hbar}{2m\omega}\right)^{3/2}\left(a + a^\dagger\right)^3.
+  \label{eq:V_ladder}
+\end{equation}
+
+\subsection[התאפסות התיקון הראשון לאנרגיה משיקולי זוגיות]{התאפסות התיקון הראשון לאנרגיה משיקולי זוגיות\timestamp{02:03:00}}
+
+מחשבים תחילה את התיקון מסדר ראשון לאנרגיה של הרמה ה-$n$-ית לפי נוסחה~\eqref{eq:E1_formula}:
+\begin{equation}
+  E_n^{(1)} = \langle n | V | n \rangle = \lambda\left(\frac{\hbar}{2m\omega}\right)^{3/2} \langle n | \left(a + a^\dagger\right)^3 | n \rangle.
+  \label{eq:E1_anharm_setup}
+\end{equation}
+פתיחת החזקה השלישית (תוך הקפדה על אי-חילופיות $[a,a^\dagger]=1$) מניבה שמונה מכפלות אופרטורים:
+\begin{equation}
+  \left(a + a^\dagger\right)^3 = a^3 + \left(a^2 a^\dagger + a a^\dagger a + a^\dagger a^2\right) + \left(a (a^\dagger)^2 + a^\dagger a a^\dagger + (a^\dagger)^2 a\right) + (a^\dagger)^3.
+  \label{eq:ladder_cube_expand}
+\end{equation}
+בכל אחד משמונה האיברים מופיע מספר אי-זוגי כולל של אופרטורי $a$ ו-$a^\dagger$ (שלושה):
+\begin{itemize}
+  \item $a^3$ מוריד את מספר הקוונטים ב-$3$ ($|n\rangle \to |n-3\rangle$).
+  \item שלושת האיברים $a^2 a^\dagger,\; a a^\dagger a,\; a^\dagger a^2$ מורידים ב-$1$ ($|n\rangle \to |n-1\rangle$).
+  \item שלושת האיברים $a (a^\dagger)^2,\; a^\dagger a a^\dagger,\; (a^\dagger)^2 a$ מעלים ב-$1$ ($|n\rangle \to |n+1\rangle$).
+  \item $(a^\dagger)^3$ מעלה ב-$3$ ($|n\rangle \to |n+3\rangle$).
+\end{itemize}
+מאחר שאף איבר אינו מכיל מספר שווה של $a$ ושל $a^\dagger$, הפעלת $(a+a^\dagger)^3$ על $|n\rangle$ אינה מחזירה שום רכיב בכיוון $|n\rangle$ עצמו. מאורתוגונליות המצבים ($\langle n | n \pm 1 \rangle = \langle n | n \pm 3 \rangle = 0$) נובע מיד:
+\begin{equation}
+  E_n^{(1)} = 0 \qquad \forall\, n \ge 0.
+  \label{eq:E1_anharm_zero}
+\end{equation}
+ניתן להבין תוצאה זו גם משיקולי סימטריה פשוטים: מצבי האוסילטור ההרמוני $|n\rangle$ הם בעלי זוגיות מוגדרת (ולכן $|\phi_n(x)|^2$ היא פונקציה זוגית של $x$), בעוד $x^3$ היא פונקציה אי-זוגית; לכן האינטגרל $\int_{-\infty}^{\infty} x^3 |\phi_n(x)|^2\,dx$ מתאפס זהותית. המשמעות הפיזיקלית היא שהסטת האנרגיה של מתנד תחת הפרעה קובית מתחילה רק מסדר שני ($\propto \lambda^2$).
+
+\subsection[חישוב התיקון הראשון למצבים והעיוות הפיזיקלי]{חישוב התיקון הראשון למצבים והעיוות הפיזיקלי\timestamp{02:09:20}}
+
+אף שהאנרגיות אינן משתנות בסדר ראשון, המצבים העצמיים עצמם משתנים כבר בסדר $\lambda^1$. מציבים את~\eqref{eq:V_ladder} ואת הפרש האנרגיות $\varepsilon_n - \varepsilon_j = \hbar\omega(n - j)$ בנוסחה~\eqref{eq:phi1_formula}:
+\begin{equation}
+  |\phi_n^{(1)}\rangle = \lambda\left(\frac{\hbar}{2m\omega}\right)^{3/2} \sum_{j \neq n} \frac{\langle j | (a + a^\dagger)^3 | n \rangle}{\hbar\omega(n - j)}\,|j\rangle.
+  \label{eq:phi1_anharm_sum}
+\end{equation}
+מתוך הפירוק~\eqref{eq:ladder_cube_expand} ברור כי מכל הסכום האינסופי על $j \neq n$ שורדים \textbf{ארבעה ערוצי ערבוב בלבד}: $j \in \{n-3,\; n-1,\; n+1,\; n+3\}$ (כאשר איברים עם אינדקס שלילי אינם קיימים).
+
+\begin{aibox}[breakable=false]{חישוב רכיבי המטריצה המדויקים של $(a + a^\dagger)^3$}
+מפעילים כל קבוצת איברים בפירוק~\eqref{eq:ladder_cube_expand} על $|n\rangle$ באמצעות $a|n\rangle = \sqrt{n}\,|n-1\rangle$ ו-$a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle$:
+\begin{align*}
+  a^3 |n\rangle &= \sqrt{n(n-1)(n-2)}\,|n-3\rangle, \\
+  (a^2 a^\dagger + a a^\dagger a + a^\dagger a^2)|n\rangle &= \bigl[(n+1) + n + (n-1)\bigr]\sqrt{n}\,|n-1\rangle = 3n^{3/2}|n-1\rangle, \\
+  (a(a^\dagger)^2 + a^\dagger a a^\dagger + (a^\dagger)^2 a)|n\rangle &= \bigl[(n+2) + (n+1) + n\bigr]\sqrt{n+1}\,|n+1\rangle = 3(n+1)^{3/2}|n+1\rangle, \\
+  (a^\dagger)^3 |n\rangle &= \sqrt{(n+1)(n+2)(n+3)}\,|n+3\rangle.
+\end{align*}
+נשים לב כי עבור $n = 0$ שני האיברים הראשונים מתאפסים אוטומטית, ועבור $n = 1, 2$ האיבר הראשון מתאפס אוטומטית (וב-$n=1$ גם $a^\dagger a^2|1\rangle = 0$ והסכום נותר $3\cdot 1^{3/2} = 3$).
+\end{aibox}
+
+טבלה~\ref{tab:cubic_channels} מרכזת את ארבעת רכיבי המטריצה, המכנים האנרגטיים $\varepsilon_n - \varepsilon_j = \hbar\omega(n-j)$ ומקדמי הערבוב המתקבלים.
+
+\begin{table}[htbp]
+\centering
+\caption{ערוצי הערבוב הלא-מתאפסים בתיקון מסדר ראשון $|\phi_n^{(1)}\rangle$ למתנד אנהרמוני קובי.}
+\label{tab:cubic_channels}
+\begin{tabular}{R{4.8cm} R{2.8cm} R{4.6cm} R{2.4cm}}
+\toprule
+\textbf{תרומה ל-$|\phi_n^{(1)}\rangle$ (ללא הקבוע המשותף)} & \textbf{מכנה $\varepsilon_n - \varepsilon_j$} & \textbf{רכיב מטריצה $\langle j | (a+a^\dagger)^3 | n \rangle$} & \textbf{ערוץ $j$} \\
+\midrule
+$+\frac{\sqrt{n(n-1)(n-2)}}{3\hbar\omega}\,|n-3\rangle$ & $+3\hbar\omega$ & $\sqrt{n(n-1)(n-2)}$ & $j = n - 3$ \\
+\addlinespace[0.3em]
+$+\frac{3n^{3/2}}{\hbar\omega}\,|n-1\rangle$ & $+\hbar\omega$ & $3n^{3/2}$ & $j = n - 1$ \\
+\addlinespace[0.3em]
+$-\frac{3(n+1)^{3/2}}{\hbar\omega}\,|n+1\rangle$ & $-\hbar\omega$ & $3(n+1)^{3/2}$ & $j = n + 1$ \\
+\addlinespace[0.3em]
+$-\frac{\sqrt{(n+1)(n+2)(n+3)}}{3\hbar\omega}\,|n+3\rangle$ & $-3\hbar\omega$ & $\sqrt{(n+1)(n+2)(n+3)}$ & $j = n + 3$ \\
+\addlinespace[0.25em]
+\bottomrule
+\end{tabular}
+\end{table}
+
+סיכום ארבע התרומות מניב את הנוסחה הסגורה לתיקון מסדר ראשון למצב העצמי $|n\rangle$:
+\begin{align}
+  |\phi_n^{(1)}\rangle = \frac{\lambda}{\hbar\omega}\left(\frac{\hbar}{2m\omega}\right)^{3/2}\Bigg[
+    &\frac{\sqrt{n(n-1)(n-2)}}{3}\,|n-3\rangle + 3n^{3/2}\,|n-1\rangle \nonumber\\
+    &- 3(n+1)^{3/2}\,|n+1\rangle - \frac{\sqrt{(n+1)(n+2)(n+3)}}{3}\,|n+3\rangle
+  \Bigg].
+  \label{eq:phi1_anharm_exact}
+\end{align}
+ראוי לשים לב להבדל הסימנים: מצבים נמוכים יותר ($j < n$) נכנסים בסימן חיובי ($\varepsilon_n - \varepsilon_j > 0$), ואילו מצבים גבוהים יותר ($j > n$) נכנסים בסימן שלילי ($\varepsilon_n - \varepsilon_j < 0$). בנוסף, המקדמים גדלים עם $n$ כמו $n^{3/2}$ --- דבר הממחיש מדוע הקירוב ההפרעתי טוב לרמות הנמוכות בתחתית הבור אך הולך ונשבר ברמות גבוהות שבהן האמפליטודה גדולה והפוטנציאל הקובי אינו קטן עוד.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_anharmonic_state.pdf}
+\end{english}
+\caption{השפעת הפרעה קובית $V = \lambda x^3$ ($\lambda > 0$) על המצבים העצמיים של המתנד ההרמוני. בסעיף \textenglish{(a)}: הפוטנציאל המופרע (כתום) תלול יותר ב-$x > 0$ ורך יותר ב-$x < 0$ ביחס לפוטנציאל ההרמוני (אפור מקווקו); בהתאמה, צפיפות ההסתברות של מצב היסוד המופרע $|\psi_0(x)|^2$ (כחול) מוסטת אל הצד השלילי ($\langle x \rangle < 0$) ביחס ל-$|\phi_0(x)|^2$ (אדום מקווקו). בסעיף \textenglish{(b)}: מקדמי הערבוב המנורמלים $\tilde{c}_j^{(1)}$ בתיקון הראשון עבור $n=3$, הממחישים ערבוב בארבעת הערוצים $n\pm 1, n\pm 3$ בלבד עם סימנים מנוגדים מתחת ומעל $n$, והיעדר רכיב ב-$j=n$.}
+\label{fig:anharmonic_state}
+\end{figure}
+
+במקרה הפרטי של \textbf{מצב היסוד} ($n=0$), שני הערוצים היורדים מתאפסים ומתקבל:
+\begin{equation}
+  |\psi_0\rangle \approx |0\rangle - \frac{\lambda}{\hbar\omega}\left(\frac{\hbar}{2m\omega}\right)^{3/2}\left(3|1\rangle + \frac{\sqrt{6}}{3}|3\rangle\right).
+  \label{eq:psi0_cubic}
+\end{equation}
+איור~\ref{fig:anharmonic_state} (סעיף \textenglish{(a)}) ממחיש את משמעות הסימן השלילי לפני $|1\rangle$: כאשר $\lambda > 0$, קיר הפוטנציאל ב-$x > 0$ נעשה תלול יותר והקיר ב-$x < 0$ נעשה רך יותר, ולכן החלקיק "גולש" שמאלה. חישוב ישיר של ערך התצפית של המקום במצב~\eqref{eq:psi0_cubic} עד סדר ראשון ב-$\lambda$ מאמת זאת כמותית:
+\begin{equation}
+  \langle \psi_0 | x | \psi_0 \rangle \approx 2\,\mathrm{Re}\,\langle 0 | x | \phi_0^{(1)} \rangle = -\frac{3\lambda\hbar}{2m^2\omega^3} < 0 \qquad (\lambda > 0).
+  \label{eq:x_shift_cubic}
+\end{equation}
+כך מאשרת בדיקה פיזיקלית פשוטה הן את הסימנים והן את המבנה הכמותי של התיקון מסדר ראשון למצבים.
+
+\end{document}

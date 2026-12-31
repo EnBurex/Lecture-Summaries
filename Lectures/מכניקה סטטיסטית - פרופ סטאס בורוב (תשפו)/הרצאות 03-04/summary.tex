@@ -1,0 +1,756 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{3--4}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=Fg8zyLg03F8}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 3–4: עקרונות וריאציוניים, שיווי משקל תרמי, התמרת לז'נדר ומשוואת גיבס–דוהם}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlthree}{https://www.youtube.com/watch?v=Fg8zyLg03F8}
+\newcommand{\urlfour}{https://www.youtube.com/watch?v=DbRwzv8hkYc}
+\newcommand{\tsthree}[1]{\timestampfor{\urlthree}{L3}{#1}}
+\newcommand{\tsfour}[1]{\timestampfor{\urlfour}{L4}{#1}}
+
+% Inexact thermodynamic differential (crossed d: d-bar)
+\DeclareRobustCommand{\dbar}{{\mathchoice%
+  {d\mkern-6.5mu\mathchar'26}%
+  {d\mkern-6.5mu\mathchar'26}%
+  {d\mkern-6.0mu\mathchar'26}%
+  {d\mkern-6.0mu\mathchar'26}}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{עקרונות וריאציוניים, שיווי משקל תרמי, התמרת לז'נדר ומשוואת גיבס--דוהם}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{עקרונות וריאציוניים כפולים לשיווי משקל:} מן החוק השני של התרמודינמיקה ($S_B \ge S_A$ במעבר אדיאבטי) נובע \textbf{עקרון מקסימום האנטרופיה}: במערכת מבודדת באנרגיה פנימית $E$ קבועה, מצב שיווי המשקל ממקסם את $S(E,x)$ ביחס לאילוץ הפנימי $x$, כלומר $\left(\frac{\partial S}{\partial x}\right)_E = 0$ ו-$\left(\frac{\partial^2 S}{\partial x^2}\right)_E < 0$. מכאן נגזר אנליטית \textbf{עקרון מינימום האנרגיה}: באנטרופיה $S$ קבועה, האנרגיה הפנימית מקיימת $\left(\frac{\partial E}{\partial x}\right)_S = -T\left(\frac{\partial S}{\partial x}\right)_E = 0$ ו-$\left(\frac{\partial^2 E}{\partial x^2}\right)_S = -T\left(\frac{\partial^2 S}{\partial x^2}\right)_E > 0$.
+  \item \textbf{גזירת החוק האפס וכיוון זרימת החום:} הפעלת עקרון מקסימום האנטרופיה על שתי תת-מערכות במגע תרמי (באנרגיה כוללת קבועה, $\delta E^{(1)} = -\delta E^{(2)}$) מניבה בשיווי משקל $\Delta S = \left(\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}}\right)\delta E^{(1)} \le 0$ לכל $\delta E^{(1)}$, ולכן $T^{(1)} = T^{(2)}$. מחוץ לשיווי משקל במעטפת אדיאבטית מתקיים $\Delta S > 0$, המכתיב זרימת חום ספונטנית מן המערכת החמה אל הקרה ($\delta E^{(1)} > 0 \iff T^{(2)} > T^{(1)}$).
+  \item \textbf{משתנים טבעיים, כוחות מוכללים ופוטנציאל כימי:} מתוך הדיפרנציאל השלם של האנרגיה, $dE = T\,dS - P\,dV + \tau\,dL + \sum_i \mu_i\,dN_i$, נקראים ישירות המשתנים האקסטנסיביים הטבעיים $(S, V, L, N_i)$ והכוחות המוכללים האינטנסיביים הצמודים להם כנגזרות חלקיות, ובפרט הפוטנציאל הכימי $\mu_i = \left(\frac{\partial E}{\partial N_i}\right)_{S,V,L,N_{j\ne i}}$.
+  \item \textbf{התמרת לז'נדר ומשפחת הפוטנציאלים התרמודינמיים:} כדי להחליף משתנים שקשה לבקרם במעבדה (כגון $S$) בכוחות המוכללים הצמודים להם (כגון $T$) מבלי לאבד מידע, מפעילים את \textbf{התמרת לז'נדר} $B(x_1, y_2, y_3) = A - y_2 x_2 - y_3 x_3$, ההופכת את סימן הנגזרות הצמודות ($\frac{\partial B}{\partial y_k} = -x_k$). כך נבנים אנרגיית הלמהולץ $F(T,V,N) = E - TS$, האנתלפיה $H(S,P,N) = E + PV$, אנרגיית גיבס $G(T,P,N) = E - TS + PV$, והפוטנציאל הגרנד-קנוני $\Psi(T,V,\mu) = E - TS - \mu N$ --- כולם מינימליים בשיווי משקל במשתניהם הטבעיים הקבועים.
+  \item \textbf{משפט אוילר, משוואת גיבס--דוהם ואחידות הכוחות המוכללים:} אקסטנסיביות $E(S,V,N)$ כהומגניות מסדר $1$ מניבה באמצעות משפט אוילר את הזהות $E = TS - PV + \mu N$, שממנה נובעים \textbf{משוואת גיבס--דוהם} $S\,dT - V\,dP + N\,d\mu = 0$ והפרשנות הפיזיקלית של אנרגיית גיבס $G = \mu N$ (כלומר $\mu = G/N$). בשיווי משקל מקרוסקופי כל הכוחות המוכללים ($T, P, \mu$) אחידים במרחב לאורך כל המערכת, ולכן אין בה זרמים סיסטמטיים של חום, נפח או חלקיקים.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת מוסכמות וסימונים:} בהמשך למוסכמות הרצאות~1--2, הקשר היסודי הוא $dE = T\,dS - P\,dV + \mu\,dN$ (ועם כוחות מוכללים נוספים לפי הצורך), והפוטנציאל הגרנד-קנוני מסומן ב-$\Psi(T,V,\mu) = E - TS - \mu N$. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~3 (\textenglish{L3}) או בהרצאה~4 (\textenglish{L4}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.0pt}\setlength{\cftbeforesubsecskip}{0.0pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.6em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+אנרגיה פנימית, אנטרופיה וטמפרטורה מוחלטת ($T = (\partial E/\partial S)_{V,N} > 0$) & $E,\; S,\; T$ \\
+אילוץ פנימי כללי (כגון מיקום ממברנה ניידת) וערכו בשיווי משקל & $x,\; x_0$ \\
+משתנים של שתי תת-מערכות במגע תרמי ושינויי אנרגיה ואנטרופיה קטנים & $E^{(1)}, T^{(1)}, S^{(1)},\; \delta E^{(1)},\; \Delta S$ \\
+נפח, לחץ (כוח מוכלל $-P$), אורך ומתיחות (כוח מוכלל $+\tau$) & $V,\; P,\; L,\; \tau$ \\
+מספר חלקיקים (של סוג יחיד $N$ או מסוג $i$: $N_i$) והפוטנציאל הכימי הצמוד & $N,\; N_i,\; \mu,\; \mu_i$ \\
+אנרגיית הלמהולץ החופשית: $F(T,V,N) = E - TS$ & $F$ \\
+אנתלפיה: $H(S,P,N) = E + PV$ & $H$ \\
+אנרגיית גיבס החופשית: $G(T,P,N) = E - TS + PV = \mu N$ & $G$ \\
+הפוטנציאל הגרנד-קנוני: $\Psi(T,V,\mu) = E - TS - \mu N$ & $\Psi$ \\
+פונקציה כללית של $m$ משתנים, נגזרותיה הצמודות $y_i = \partial A/\partial x_i$, והתמרת לז'נדר שלה & $A(\{x_i\}),\; y_i,\; B$ \\
+פונקציה הומוגנית מסדר $k$ וגורם קנה-מידה חיובי ($g(\lambda x_1,\dots,\lambda x_m) = \lambda^k g$) & $g,\; k,\; \lambda$ \\
+תת-מערכות בחלוקה מקרוסקופית של מערכת בשיווי משקל ($T_1=T_2=T_3$ וכו') & $A, B, C;\; (T_j, P_j, \mu_j)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: VARIATIONAL PRINCIPLES AT EQUILIBRIUM
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{עקרונות וריאציוניים בשיווי משקל: ממקסימום אנטרופיה למינימום אנרגיה}
+
+בהרצאות הקודמות נוסחו הקשר התרמודינמי היסודי $dE = T\,dS - P\,dV$ (ובכלליות $dE = T\,dS + \vec{f}\cdot d\vec{x}$) ושלוש התכונות המאפיינות מצב שיווי משקל (אי-תלות בזמן, תיאור באמצעות מספר קטן של משתנים מקרוסקופיים, ואי-תלות בהיסטוריה). עם זאת, תכונות אלה מגדירות \emph{מהו} מצב שיווי משקל, אך טרם מספקות שיטה חישובית למציאתו. פרק זה מבסס את שתי צורות היסוד של \textbf{העקרונות הווריאציוניים בתרמודינמיקה} --- מקסימום האנטרופיה באנרגיה קבועה ומינימום האנרגיה באנטרופיה קבועה --- ומוכיח את שקילותן האנליטית והגאומטרית.
+
+\subsection[עקרונות וריאציוניים בפיזיקה ועקרון מקסימום האנטרופיה]{עקרונות וריאציוניים בפיזיקה ועקרון מקסימום האנטרופיה\tsthree{00:01:02}}
+
+שימוש ב\textbf{עקרון וריאציוני} --- כלומר קביעת המצב הפיזיקלי או המסלול הממשי כנקודת קיצון (מינימום או מקסימום) של פונקציונל מתאים --- הוא מכלי היסוד החזקים ביותר בפיזיקה התאורטית. באופטיקה גאומטרית קובע \textbf{עקרון פרמה} כי האור נע במסלול הממזער את זמן המעבר; במכניקה האנליטית מניח \textbf{עקרון הפעולה המינימלית (הסטציונרית)} קיומו של פונקציונל פעולה שהתאפסות הווריאציה שלו מולידה את כל המבנה הלגרנז'יאני, ההמילטוניאני ומשוואות התנועה.
+
+בדומה לכך, בתרמודינמיקה של שיווי משקל נובע העקרון הווריאציוני הראשון ישירות מן החוק השני: בכל מעבר אדיאבטי ספונטני ממצב $A$ למצב $B$ מתקיים
+\begin{equation}
+\label{eq:second_law_recap}
+S_B \ge S_A.
+\end{equation}
+נתבונן במערכת דוגמה מוחשית: קופסה סגורה המכילה תערובת גזים ובתוכה ממברנה ניידת שמיקומה מוגדר באמצעות קואורדינטה פנימית $x$. המערכת נתונה ב\textbf{תנאי שפה אדיאבטיים} ($\dbar Q = 0$) ואינה מקיימת אינטראקציה חיצונית או עבודה עם הסביבה ($\dbar W = 0$), ולכן האנרגיה הפנימית הכוללת $E$ נשמרת קבועה. אם מציבים את הממברנה בתחילה במיקום שרירותי $x$ ומשחררים אותה, ההתנגשויות עם המולקולות משני עבריה גורמות לממברנה לנוע עד שהמערכת מתייצבת לבסוף ב\textbf{מצב שיווי המשקל} שבו מיקומה הממוצע הוא $x_0$.
+
+מאחר שההתפתחות הספונטנית אל שיווי המשקל מתרחשת תחת תנאי שפה אדיאבטיים, האנטרופיה $S(E,x)$ אינה יכולה לקטון לאורך התהליך --- היא גדלה מונוטונית עד שהיא מגיעה לערך המרבי האפשרי תחת האילוץ של אנרגיה קבועה.
+
+\begin{defbox}[breakable=false]{עקרון מקסימום האנטרופיה (\textenglish{Maximum Entropy Principle})}
+במערכת מבודדת בעלת אנרגיה פנימית כוללת קבועה $E$, ערך שיווי המשקל $x_0$ של כל אילוץ פנימי חופשי $x$ הוא הנקודה שבה האנטרופיה $S(E,x)$ מגיעה ל\textbf{מקסימום}:
+\begin{equation}
+\label{eq:max_entropy_cond}
+\left(\frac{\partial S}{\partial x}\right)_{E}\bigg|_{x=x_0} = 0, \qquad \left(\frac{\partial^2 S}{\partial x^2}\right)_{E}\bigg|_{x=x_0} < 0.
+\end{equation}
+\end{defbox}
+
+התיאור כולו הוא \textbf{מקרוסקופי בלבד}: אין צורך לעקוב אחר מצבים מיקרוסקופיים של מולקולות בודדות או להניח מודל אטומי כדי לנסח את~\eqref{eq:max_entropy_cond}. בדיוק כשם שהתרמודינמיקה של המאה ה-19 נבנתה לפני ההוכחה הניסיונית של קיום האטומים, די באקסיומות המקרוסקופיות על $E$ ועל $S$ ובמספר קטן של משתנים מוכללים כדי לקבוע את מצב שיווי המשקל.
+
+\subsection[התיאור הגאומטרי של משטח האנטרופיה ותנאי הקיצון]{התיאור הגאומטרי של משטח האנטרופיה $S(E,x)$ ותנאי הקיצון\tsthree{00:08:40}}
+
+מבחינה גאומטרית, הפונקציה $S(E,x)$ מגדירה משטח דו-ממדי במרחב התלת-ממדי $(E, x, S)$. מהחוק השני ידוע כי לכל ערך קבוע של האילוץ הפנימי $x$, האנטרופיה עולה מונוטונית עם האנרגיה, $\left(\frac{\partial S}{\partial E}\right)_x = \frac{1}{T} > 0$. אילוץ של אנרגיה קבועה $E = E_0$ שקול לחיתוך המשטח $S(E,x)$ במישור המקביל למישור $S\text{--}x$. עקומת החיתוך המתקבלת, $x \mapsto S(E_0, x)$, היא קמורה כלפי מטה (קעורה) ומגיעה למקסימום יציב בדיוק בנקודה $x = x_0$ (איור~\ref{fig:variational_surface}, סעיף~\textenglish{(b)}).
+
+שתי שאלות עקרוניות עולות מיד מן התמונה הגאומטרית:
+\begin{enumerate}
+  \item \textbf{מדוע פסגת העקומה יציבה ולא בלתי-יציבה?} בניגוד לאנרגיה פוטנציאלית מכנית שבה מערכת "מתגלגלת מטה" אל מינימום, באנטרופיה החוק השני מכתיב תנועה ספונטנית דווקא \emph{כלפי מעלה} ($\Delta S \ge 0$). לכן כל תנודה מקרית המסיטה את המערכת מ-$x_0$ מורידה את $S$, והדינמיקה הספונטנית משיבה את המערכת בחזרה אל הפסגה $x_0$. עקביות היציבות התרמודינמית תטיל בהמשך תנאי קעירות מדויקים גם על נגזרות האנטרופיה לפי $E$ ולפי $x$.
+  \item \textbf{מה מתרחש כאשר קיימות מספר נקודות מקסימום מקומיות?} מצב שיווי המשקל היציב העולמי מתאים למקסימום הגלובלי הגבוה ביותר. כאשר קיימים שני מקסימה מתחרים שגובהם משתווה, המערכת יכולה לשהות בשני מצבי שיווי משקל מקרוסקופיים --- תופעה המבשרת \textbf{מעבר פאזה} (\textenglish{Phase Transition}).
+\end{enumerate}
+
+\subsection[גזירת עקרון מינימום האנרגיה באנטרופיה קבועה]{גזירת עקרון מינימום האנרגיה באנטרופיה קבועה\tsthree{00:20:16}}
+
+חרף עוצמתו העקרונית של עקרון מקסימום האנטרופיה, האנטרופיה עצמה היא גודל מופשט יחסית בתיאור התרמודינמי הפנומנולוגי. לשם שימושיות פיזיקלית וחישובית נגזור עתה עקרון וריאציוני שקול עבור \textbf{האנרגיה הפנימית} $E$, באמצעות שינוי משתנה המוחזק קבוע: במקום לקבע את $E$ ולמקסם את $S$, נקבע את האנטרופיה
+\begin{equation}
+\label{eq:S_const}
+S(E, x) = \mathrm{const} \qquad \Longrightarrow \qquad dS = 0.
+\end{equation}
+נרשום את הדיפרנציאל השלם של $S(E,x)$ לאורך משפחת המצבים שבהם $S$ קבועה:
+\begin{equation}
+\label{eq:dS_zero_var}
+dS = \left(\frac{\partial S}{\partial E}\right)_{x} dE + \left(\frac{\partial S}{\partial x}\right)_{E} dx = 0.
+\end{equation}
+בידוד $dE$ נותן
+\begin{equation}
+\label{eq:dE_at_const_S}
+dE = -\frac{\left(\dfrac{\partial S}{\partial x}\right)_{E}}{\left(\dfrac{\partial S}{\partial E}\right)_{x}}\,dx.
+\end{equation}
+מאחר ש-$dS = 0$, המקדם של $dx$ הוא בדיוק הנגזרת החלקית של האנרגיה לפי $x$ באנטרופיה קבועה. נסמן נגזרת זו ב-$A(E,x)$ ונשתמש בזהות $\left(\frac{\partial S}{\partial E}\right)_x = \frac{1}{T}$:
+\begin{equation}
+\label{eq:first_deriv_E}
+A \equiv \left(\frac{\partial E}{\partial x}\right)_{S} = -\frac{\left(\dfrac{\partial S}{\partial x}\right)_{E}}{\left(\dfrac{\partial S}{\partial E}\right)_{x}} = -T\left(\frac{\partial S}{\partial x}\right)_{E}.
+\end{equation}
+במצב שיווי המשקל $x = x_0$ מתקיים לפי~\eqref{eq:max_entropy_cond} כי $\left(\frac{\partial S}{\partial x}\right)_E = 0$, ולכן גם הנגזרת הראשונה של האנרגיה מתאפסת:
+\begin{equation}
+\label{eq:E_extremum}
+\left(\frac{\partial E}{\partial x}\right)_{S}\bigg|_{x=x_0} = 0.
+\end{equation}
+
+כדי לקבוע אם נקודת קיצון זו היא מינימום או מקסימום, נחשב את הנגזרת השנייה $\left(\frac{\partial^2 E}{\partial x^2}\right)_S = \left(\frac{\partial A}{\partial x}\right)_S$. מכיוון ש-$A = A(E,x)$ תלוי ב-$x$ הן ישירות והן בעקיפין דרך $E(S,x)$ (באנטרופיה $S$ קבועה), נפעיל את כלל השרשרת:
+\begin{equation}
+\label{eq:second_deriv_chain}
+\left(\frac{\partial^2 E}{\partial x^2}\right)_{S} = \left(\frac{\partial A}{\partial x}\right)_{S} = \left(\frac{\partial A}{\partial E}\right)_{x}\left(\frac{\partial E}{\partial x}\right)_{S} + \left(\frac{\partial A}{\partial x}\right)_{E}\frac{\partial x}{\partial x} = \left(\frac{\partial A}{\partial E}\right)_{x} A + \left(\frac{\partial A}{\partial x}\right)_{E}.
+\end{equation}
+בנקודת שיווי המשקל מתקיים $A = \left(\frac{\partial E}{\partial x}\right)_S = 0$, ולכן האיבר הראשון מתאפס לחלוטין ונותרת הנגזרת באנרגיה קבועה בלבד:
+\begin{equation}
+\label{eq:second_deriv_reduced}
+\left(\frac{\partial^2 E}{\partial x^2}\right)_{S}\bigg|_{x=x_0} = \left(\frac{\partial A}{\partial x}\right)_{E}\bigg|_{x=x_0} = \left(\frac{\partial}{\partial x}\left[-\frac{\left(\frac{\partial S}{\partial x}\right)_{E}}{\left(\frac{\partial S}{\partial E}\right)_{x}}\right]\right)_{E}\Bigg|_{x=x_0}.
+\end{equation}
+נגזור את המנה לפי $x$ ב-$E$ קבוע:
+\begin{equation}
+\label{eq:quotient_rule_E}
+\left(\frac{\partial^2 E}{\partial x^2}\right)_{S} = -\frac{\left(\dfrac{\partial^2 S}{\partial x^2}\right)_{E}}{\left(\dfrac{\partial S}{\partial E}\right)_{x}} + \frac{\left(\dfrac{\partial S}{\partial x}\right)_{E}}{\left[\left(\dfrac{\partial S}{\partial E}\right)_{x}\right]^2}\frac{\partial^2 S}{\partial x\,\partial E}.
+\end{equation}
+בהצבה בנקודת שיווי המשקל $x = x_0$, האיבר השני מתאפס שוב בזכות $\left(\frac{\partial S}{\partial x}\right)_E = 0$. מאחר ש-$\left(\frac{\partial S}{\partial E}\right)_x = \frac{1}{T} > 0$ ו-$\left(\frac{\partial^2 S}{\partial x^2}\right)_E < 0$, מתקבל:
+\begin{equation}
+\label{eq:min_energy_proof}
+\left(\frac{\partial^2 E}{\partial x^2}\right)_{S}\bigg|_{x=x_0} = -T\left(\frac{\partial^2 S}{\partial x^2}\right)_{E}\bigg|_{x=x_0} > 0.
+\end{equation}
+
+\begin{defbox}[breakable=false]{עקרון מינימום האנרגיה (\textenglish{Minimum Energy Principle})}
+באנטרופיה כוללת קבועה $S$, האנרגיה הפנימית $E(S,x)$ מגיעה בנקודת שיווי המשקל $x_0$ ל\textbf{מינימום}:
+\begin{equation}
+\label{eq:min_energy_cond}
+\left(\frac{\partial E}{\partial x}\right)_{S}\bigg|_{x=x_0} = 0, \qquad \left(\frac{\partial^2 E}{\partial x^2}\right)_{S}\bigg|_{x=x_0} = -T\left(\frac{\partial^2 S}{\partial x^2}\right)_{E}\bigg|_{x=x_0} > 0.
+\end{equation}
+\end{defbox}
+
+\subsection[פרשנות גאומטרית ואופרטיבית של אנטרופיה קבועה]{פרשנות גאומטרית ואופרטיבית של אנטרופיה קבועה\tsthree{00:34:25}}
+
+השקילות בין שני העקרונות הווריאציוניים מתגלה בשקיפות מלאה במישור המצבים $(x, E)$ (איור~\ref{fig:variational_surface}). מאחר שהאנטרופיה עולה עם $E$, כל קו שווה-אנטרופיה $S(E,x) = S_0$ הוא עקומה קמורה בעלת מינימום ב-$x_0$. חתך האנרגיה הקבועה $E = E_0$ (קו אופקי כחול) משיק לקו שווה-האנטרופיה $S = S_0$ (עקומה אדומה) בדיוק בנקודת שיווי המשקל $(x_0, E_0)$:
+\begin{itemize}
+  \item לאורך הקו האופקי $E = E_0$, כל תזוזה מ-$x_0$ חוצה אל קווי אנטרופיה נמוכים יותר, ולכן $S(E_0, x)$ מקסימלי ב-$x_0$ (סעיף~\textenglish{(b)}).
+  \item לאורך הקו $S = S_0$, כל תזוזה מ-$x_0$ מעלה את $E$, ולכן $E(S_0, x)$ מינימלי בדיוק באותה נקודה $x_0$ (סעיף~\textenglish{(c)}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_variational_surface.pdf}
+\end{english}
+\caption{השקילות הגאומטרית של שני העקרונות הווריאציוניים עבור מערכת מודל (גז אידיאלי המחולק באמצעות ממברנה ניידת במיקום $x$): (סעיף \textenglish{(a)}) קווי שווה-אנטרופיה $S = \mathrm{const}$ במישור $(x, E)$ (אפור, והעקומה $S=S_0$ באדום) וחתך האנרגיה הקבועה $E = E_0$ (כחול מקווקו) המשיקים בנקודת שיווי המשקל $(x_0, E_0)$ (כתום); (סעיף \textenglish{(b)}) פרופיל האנטרופיה $S(E_0, x)$ המגיע למקסימום ב-$x_0$; (סעיף \textenglish{(c)}) פרופיל האנרגיה $E(S_0, x)$ המגיע למינימום באותה נקודה בדיוק.}
+\label{fig:variational_surface}
+\end{figure}
+
+מבחינה מתמטית, החזקת $S$ קבוע פירושה גזירה חלקית על משפחת המצבים המקיימים $S(E,x) = \mathrm{const}$. מבחינה פיזיקלית-אופרטיבית, מאחר שבתהליך קוואזי-סטטי הפיך מתקיים $\dbar Q_{\mathrm{rev}} = T\,dS$, שמירה על אנטרופיה קבועה ($dS = 0$) תואמת מניעת חילופי חום הפיכים עם הסביבה (בידוד אדיאבטי קוואזי-סטטי). טבלה~\ref{tab:variational_compare} מסכמת את ההשוואה בין שני העקרונות.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{5.1cm} R{5.1cm} R{4.6cm}}
+\toprule
+\textbf{עקרון מינימום האנרגיה} & \textbf{עקרון מקסימום האנטרופיה} & \textbf{מאפיין} \\
+\midrule
+אנטרופיה כוללת קבועה ($dS = 0$) & אנרגיה פנימית קבועה ($dE = 0$) & \textbf{גודל מוחזק קבוע} \\
+$\left(\dfrac{\partial E}{\partial x}\right)_{S} = 0$ & $\left(\dfrac{\partial S}{\partial x}\right)_{E} = 0$ & \textbf{תנאי קיצון (סדר ראשון)} \\
+$\left(\dfrac{\partial^2 E}{\partial x^2}\right)_{S} = -T\left(\dfrac{\partial^2 S}{\partial x^2}\right)_{E} > 0$ & $\left(\dfrac{\partial^2 S}{\partial x^2}\right)_{E} < 0$ & \textbf{תנאי יציבות (סדר שני)} \\
+חיתוך המשטח במישור $S = S_0$ & חיתוך המשטח במישור $E = E_0$ & \textbf{פירוש גאומטרי} \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין עקרון מקסימום האנטרופיה לעקרון מינימום האנרגיה לקביעת מצב שיווי המשקל של אילוץ פנימי $x$.}
+\label{tab:variational_compare}
+\end{table}
+
+\begin{aibox}[breakable=false]{תפקיד סימן הטמפרטורה $T > 0$ בשקילות שני העקרונות}
+שקילות המקסימום של $S$ למינימום של $E$ במשוואה~\eqref{eq:min_energy_proof} נשענת במפורש על החיוביות של הטמפרטורה המוחלטת, $T = \left(\frac{\partial E}{\partial S}\right)_x > 0$ (כלומר על היות האנטרופיה עולה מונוטונית באנרגיה). במערכות פיזיקליות מיוחדות בעלות חסם עליון על האנרגיה (כגון מערכות ספינים מבודדות בטמפרטורה שלילית אפקטיבית, $T < 0$), הסימן ב-\eqref{eq:min_energy_proof} מתהפך, ומקסימום האנטרופיה מתאים דווקא למקסימום של האנרגיה באנטרופיה קבועה.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 2: THERMAL EQUILIBRIUM, NATURAL VARIABLES & CHEMICAL POTENTIAL
+% ==============================================================================
+\clearpage
+
+\section{שיווי משקל תרמי, כיוון זרימת החום, משתנים טבעיים ופוטנציאל כימי}
+
+לאחר שביססנו את העקרונות הווריאציוניים, נדגים תחילה את כוחם הגזירתי בשתי דוגמאות יסודיות על זוג מערכות במגע תרמי: גזירת \textbf{החוק האפס} (שוויון הטמפרטורות בשיווי משקל) וגזירת \textbf{כיוון זרימת החום הספונטנית} (מן החם אל הקר). בהמשך נבהיר כיצד מזהים מתוך הדיפרנציאל של $E$ מהם המשתנים הטבעיים של המערכת ומהם הכוחות המוכללים הצמודים להם, ונרחיב את הפורמליזם למערכות מרובות-סוגי חלקיקים באמצעות \textbf{הפוטנציאל הכימי}.
+
+\subsection[גזירת החוק האפס: שוויון טמפרטורות במגע תרמי בשיווי משקל]{גזירת החוק האפס: שוויון טמפרטורות במגע תרמי בשיווי משקל\tsthree{00:40:00}}
+
+נתבונן בשתי תת-מערכות המוצמדות במגע תרמי בתוך מעטפת אדיאבטית סגורה: לתת-מערכת~1 אנרגיה $E^{(1)}$, טמפרטורה $T^{(1)}$ ואנטרופיה $S^{(1)}$, ולתת-מערכת~2 אנרגיה $E^{(2)}$, טמפרטורה $T^{(2)}$ ואנטרופיה $S^{(2)}$ (איור~\ref{fig:thermal_contact}, סעיף~\textenglish{(a)}). נפחי שתי התת-מערכות ושאר המשתנים האקסטנסיביים מוחזקים קבועים. נניח כי המערכת המשולבת כבר מצויה ב\textbf{שיווי משקל תרמודינמי}.
+
+נבצע כעת הפרעה (ווריאציה) קטנה ושרירותית בחלוקת האנרגיה בין שתי התת-מערכות, $\delta E^{(1)}$ ו-$\delta E^{(2)}$, תוך שמירה על בידוד המערכת הכוללת. מכיוון שהאנרגיה הכוללת $E = E^{(1)} + E^{(2)}$ קבועה (בזכות אקסטנסיביות ובידוד), מתקיים:
+\begin{equation}
+\label{eq:energy_conservation_two}
+\delta E^{(1)} + \delta E^{(2)} = 0 \qquad \Longrightarrow \qquad \delta E^{(2)} = -\delta E^{(1)}.
+\end{equation}
+מן האקסטנסיביות של האנטרופיה ($S = S^{(1)} + S^{(2)}$), שינוי האנטרופיה הכולל (לסדר ראשון בווריאציה) הוא:
+\begin{equation}
+\label{eq:delta_S_linear}
+\Delta S = \Delta S^{(1)} + \Delta S^{(2)} = \frac{\partial S^{(1)}}{\partial E^{(1)}}\,\delta E^{(1)} + \frac{\partial S^{(2)}}{\partial E^{(2)}}\,\delta E^{(2)}.
+\end{equation}
+נציב את הגדרת הטמפרטורה $\frac{\partial S^{(k)}}{\partial E^{(k)}} = \frac{1}{T^{(k)}}$ ואת תנאי שימור האנרגיה~\eqref{eq:energy_conservation_two}:
+\begin{equation}
+\label{eq:delta_S_temps}
+\Delta S = \frac{1}{T^{(1)}}\,\delta E^{(1)} + \frac{1}{T^{(2)}}\bigl(-\delta E^{(1)}\bigr) = \left(\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}}\right)\delta E^{(1)}.
+\end{equation}
+על פי עקרון מקסימום האנטרופיה, מאחר שהמערכת מצויה בשיווי משקל, כל הפרעה מסביבו אינה יכולה להגדיל את האנטרופיה הכוללת, כלומר
+\begin{equation}
+\label{eq:equil_ineq}
+\Delta S = \left(\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}}\right)\delta E^{(1)} \le 0.
+\end{equation}
+השינוי $\delta E^{(1)}$ הוא שרירותי לחלוטין --- הוא יכול להיות חיובי או שלילי. אילו היה המקדם $\left(\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}}\right)$ שונה מאפס, ניתן היה לבחור את סימן $\delta E^{(1)}$ כך שהמכפלה תהיה חיובית ממש, בסתירה ל-\eqref{eq:equil_ineq}. לפיכך, התנאי היחיד המקיים את האי-שוויון לכל $\delta E^{(1)}$ הוא התאפסות המקדם:
+\begin{equation}
+\label{eq:zeroth_law_derived}
+\frac{1}{T^{(1)}} = \frac{1}{T^{(2)}} \qquad \Longleftrightarrow \qquad T^{(1)} = T^{(2)}.
+\end{equation}
+תוצאה זו משחזרת את \textbf{החוק האפס של התרמודינמיקה} (שוויון טמפרטורות של גופים בשיווי משקל תרמי) לא כהנחה אמפירית ראשונית, אלא כמסקנה מתמטית ישירה של אקסיומת האנטרופיה ועקרון המקסימום.
+
+\begin{aibox}[breakable=false]{הבהרה מתמטית: תפקיד הסדר הראשון והסדר השני בפיתוח $\Delta S \le 0$}
+בפיתוח טיילור מדויק של האנטרופיה סביב מצב שיווי משקל, השינוי הכולל עבור הפרעה $\delta E^{(1)}$ הוא:
+\[
+\Delta S = \underbrace{\left(\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}}\right)\delta E^{(1)}}_{\delta S \;\hebmath{(סדר ראשון)}} + \underbrace{\frac{1}{2}\left(\frac{\partial^2 S^{(1)}}{\partial (E^{(1)})^2} + \frac{\partial^2 S^{(2)}}{\partial (E^{(2)})^2}\right)\bigl(\delta E^{(1)}\bigr)^2}_{\frac{1}{2}\delta^2 S \;\hebmath{(סדר שני)}} + \mathcal{O}\bigl((\delta E^{(1)})^3\bigr).
+\]
+דרישת המקסימום $\Delta S \le 0$ לכל $\delta E^{(1)}$ קטן (חיובי ושלילי) מחייבת תחילה כי האיבר הליניארי יתאפס ($\delta S = 0 \implies T^{(1)} = T^{(2)}$), ואז הסימן של $\Delta S$ נקבע על ידי הסדר השני, הדורש $\delta^2 S \le 0$ --- זהו בדיוק \textbf{תנאי היציבות התרמית} (קעירות האנטרופיה, שממנה נובעת חיוביות קיבול החום $C_V > 0$).
+\end{aibox}
+
+\subsection[מערכות מחוץ לשיווי משקל וכיוון זרימת החום הספונטנית]{מערכות מחוץ לשיווי משקל וכיוון זרימת החום הספונטנית\tsthree{00:50:10}}
+
+נתבונן כעת במצב שני: שתי התת-מערכות אינן בשיווי משקל הדדי בתחילה, והן מוצמדות זו לזו במגע תרמי בתוך מעטפת אדיאבטית סגורה (איור~\ref{fig:thermal_contact}, סעיף~\textenglish{(b)}). מאחר שהמערכת המשולבת מתפתחת ספונטנית תחת תנאי שפה אדיאבטיים אל עבר שיווי משקל, החוק השני קובע כי שינוי האנטרופיה אינו שלילי אלא חיובי:
+\begin{equation}
+\label{eq:out_of_eq_dS}
+\Delta S = \Delta S^{(1)} + \Delta S^{(2)} > 0.
+\end{equation}
+שימור האנרגיה הכוללת ($\delta E^{(1)} + \delta E^{(2)} = 0$) וחישוב אותו דיפרנציאל בדיוק מניבים כעת אי-שוויון הפוך בכיוונו ל-\eqref{eq:equil_ineq}:
+\begin{equation}
+\label{eq:heat_flow_ineq}
+\left(\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}}\right)\delta E^{(1)} > 0.
+\end{equation}
+מאי-שוויון~\eqref{eq:heat_flow_ineq} נובע מיד כיוון זרימת החום הפיזיקלי:
+\begin{itemize}
+  \item אם חום זורם מתת-מערכת~2 אל תת-מערכת~1 ($\delta E^{(1)} > 0$), חייב להתקיים $\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}} > 0$, כלומר $T^{(2)} > T^{(1)}$.
+  \item אם חום זורם מתת-מערכת~1 אל תת-מערכת~2 ($\delta E^{(1)} < 0$), חייב להתקיים $\frac{1}{T^{(1)}} - \frac{1}{T^{(2)}} < 0$, כלומר $T^{(1)} > T^{(2)}$.
+\end{itemize}
+בשני המקרים, \textbf{חום זורם ספונטנית תמיד מן המערכת בעלת הטמפרטורה הגבוהה יותר אל המערכת בעלת הטמפרטורה הנמוכה יותר}, עד להשוואת הטמפרטורות ($T^{(1)} = T^{(2)}$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+  sysbox/.style={draw=navy, thick, fill=navybg, rounded corners=2pt, minimum width=1.95cm, minimum height=2.05cm, align=center},
+  hotbox/.style={draw=burgundy, thick, fill=burgundybg, rounded corners=2pt, minimum width=1.95cm, minimum height=2.05cm, align=center},
+  adiab/.style={draw=slate, thick, dashed, rounded corners=4pt}
+]
+  % ---- Panel (a): Equilibrium ----
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries, text=navy] at (3.05, 2.85) {\texthebrew{\textenglish{(a)} בשיווי משקל ($\Delta S \le 0$)}};
+    \draw[adiab] (-0.25,-0.25) rectangle (6.35,2.35);
+    \node[font=\footnotesize, text=slate, anchor=north] at (3.05,-0.32) {\texthebrew{מעטפת אדיאבטית ($E^{(1)}+E^{(2)}=\mathrm{const}$)}};
+
+    \node[sysbox] (a1) at (0.98,1.05) {$E^{(1)},\; S^{(1)}$\\[3pt]$\color{navy}\mathbf{T^{(1)}}$};
+    \node[sysbox] (a2) at (5.12,1.05) {$E^{(2)},\; S^{(2)}$\\[3pt]$\color{navy}\mathbf{T^{(2)}}$};
+
+    % Thermal bridge
+    \draw[navy, thick] (1.96,1.18) -- (4.14,1.18);
+    \draw[navy, thick] (1.96,0.92) -- (4.14,0.92);
+    \draw[ochre, thick, <->] (2.45,1.58) -- (3.65,1.58);
+    \node[font=\scriptsize, text=ochre, anchor=south] at (3.05,1.62) {$\delta E^{(1)}$};
+    \node[font=\footnotesize\bfseries, text=navy] at (3.05,0.34) {$T^{(1)} = T^{(2)}$};
+  \end{scope}
+
+  % ---- Panel (b): Out of equilibrium ----
+  \begin{scope}[xshift=7.45cm]
+    \node[font=\bfseries, text=burgundy] at (3.05, 2.85) {\texthebrew{\textenglish{(b)} מחוץ לשיווי משקל ($\Delta S > 0$)}};
+    \draw[adiab] (-0.25,-0.25) rectangle (6.35,2.35);
+    \node[font=\footnotesize, text=slate, anchor=north] at (3.05,-0.32) {\texthebrew{מעטפת אדיאבטית ($\delta E^{(1)} = -\delta E^{(2)}$)}};
+
+    \node[sysbox] (b1) at (0.98,1.05) {$E^{(1)},\; S^{(1)}$\\[3pt]$\color{navy}\mathbf{T^{(1)}}$};
+    \node[hotbox] (b2) at (5.12,1.05) {$E^{(2)},\; S^{(2)}$\\[3pt]$\color{burgundy}\mathbf{T^{(2)}}$};
+
+    % Thermal bridge + spontaneous heat flow from 2 (hot) to 1 (cold)
+    \draw[slate, thick] (1.96,1.18) -- (4.14,1.18);
+    \draw[slate, thick] (1.96,0.92) -- (4.14,0.92);
+    \draw[burgundy, very thick, ->] (3.68,1.58) -- (2.42,1.58);
+    \node[font=\scriptsize, text=burgundy, anchor=south] at (3.05,1.62) {$\delta E^{(1)} > 0$};
+    \node[font=\footnotesize\bfseries, text=burgundy] at (3.05,0.34) {$T^{(2)} > T^{(1)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{שתי תת-מערכות במגע תרמי בתוך מעטפת אדיאבטית: (סעיף \textenglish{(a)}) סביב שיווי משקל, תנודה שרירותית $\delta E^{(1)}$ מקיימת $\Delta S \le 0$ ומכתיבה $T^{(1)} = T^{(2)}$; (סעיף \textenglish{(b)}) מחוץ לשיווי משקל, הדרישה $\Delta S > 0$ מכתיבה זרימת חום ספונטנית מן המערכת החמה (אדום, $T^{(2)}$) אל המערכת הקרה (כחול, $T^{(1)}$).}
+\label{fig:thermal_contact}
+\end{figure}
+
+\subsection[זיהוי המשתנים הטבעיים והכוחות המוכללים מתוך הדיפרנציאל השלם]{זיהוי המשתנים הטבעיים והכוחות המוכללים מתוך הדיפרנציאל השלם\tsthree{00:57:30}}
+
+במהלך הווריאציה ב-\eqref{eq:delta_S_linear} נגזרה האנטרופיה $S$ לפי האנרגיה $E$ בלבד, ולא לפי הטמפרטורה $T$ או הלחץ $P$. עובדה זו מעוררת שאלה מתודולוגית מרכזית: \textbf{כיצד יודעים מהם המשתנים העצמאיים ("המשתנים הטבעיים") של פונקציה תרמודינמית?}
+
+התשובה נקראת ישירות מתוך \textbf{הדיפרנציאל השלם} של הפונקציה. כאשר הקשר התרמודינמי היסודי עבור מערכת בעלת אנטרופיה, נפח ואורך אלסטי נכתב בצורה
+\begin{equation}
+\label{eq:dE_SVL}
+dE = T\,dS - P\,dV + \tau\,dL,
+\end{equation}
+\textbf{המשתנים הטבעיים} של האנרגיה הם אך ורק הגדלים המופיעים בתוך הדיפרנציאלים באגף ימין --- כלומר $E = E(S, V, L)$. לעומתם, הגדלים $T$, $-P$ ו-$\tau$ אינם משתנים עצמאיים של $E$, אלא \textbf{הנגזרות החלקיות} שלה לפי המשתנים הטבעיים:
+\begin{equation}
+\label{eq:generalized_forces_def}
+T = \left(\frac{\partial E}{\partial S}\right)_{V,L}, \qquad -P = \left(\frac{\partial E}{\partial V}\right)_{S,L}, \qquad \tau = \left(\frac{\partial E}{\partial L}\right)_{S,V}.
+\end{equation}
+מקדמים אלה מכונים \textbf{כוחות מוכללים} (\textenglish{Generalized Forces}), באנלוגיה ישירה למכניקה קלאסית שבה הכוח הוא נגזרת האנרגיה הפוטנציאלית לפי הקואורדינטה ($F = -\frac{dU}{dx}$): כל כוח מוכלל מודד את קצב השינוי של האנרגיה הפנימית בעקבות שינוי אינפיניטסימלי בקואורדינטה המוכללת הצמודה לו. באותו אופן, בדיפרנציאל האנטרופיה $dS = \frac{1}{T}\,dE + \frac{P}{T}\,dV - \frac{\tau}{T}\,dL$, המשתנים הטבעיים של $S$ הם $(E, V, L)$ בלבד (ולא $T$ או $P$).
+
+\subsection[מערכות מרובות-סוגי חלקיקים והפוטנציאל הכימי]{מערכות מרובות-סוגי חלקיקים והפוטנציאל הכימי\tsthree{01:01:30}}
+
+הפורמליזם התרמודינמי אינו מוגבל לנפח ולאורך בלבד. כל גודל אקסטנסיבי מקרוסקופי המשפיע על האנרגיה הפנימית --- כגון מגנטיזציה או \textbf{מספרי החלקיקים מסוגים שונים} --- מצטרף כקואורדינטה מוכללת נוספת.
+
+נתבונן במערכת המכילה מספר סוגים (מינים) של מולקולות או חלקיקים, שמספריהם הם $N_1, N_2, N_3$ (ובאופן כללי $N_1,\dots,N_r$). הוספת חלקיקים או גריעתם משנה את האנרגיה הפנימית של המערכת (תיתכן עלייה או ירידה באנרגיה, בהתאם לאינטראקציות), ולכן האנרגיה תלויה בהם: $E = E(S, V, L, N_1, N_2, N_3)$. הדיפרנציאל השלם מתרחב בהתאמה לצורה:
+\begin{equation}
+\label{eq:dE_multispecies}
+dE = T\,dS - P\,dV + \tau\,dL + \mu_1\,dN_1 + \mu_2\,dN_2 + \mu_3\,dN_3.
+\end{equation}
+הכוחות המוכללים הצמודים למספרי החלקיקים מוגדרים כ\textbf{פוטנציאלים הכימיים} (\textenglish{Chemical Potentials}) של כל מין:
+\begin{equation}
+\label{eq:chem_pot_def}
+\mu_i \equiv \left(\frac{\partial E}{\partial N_i}\right)_{S,V,L,N_{j\ne i}}, \qquad i = 1, 2, 3.
+\end{equation}
+חשוב להדגיש כי האינטראקציות בין המינים השונים כלולות במלואן בהגדרה זו: באופן כללי הפוטנציאל הכימי $\mu_1$ של מין~1 תלוי לא רק ב-$N_1$ אלא גם במספרי החלקיקים $N_2, N_3$ של שאר המינים במערכת.
+
+\begin{rulebox}[breakable=false]{כלל אקסטנסיביות--אינטנסיביות של משתנים צמודים}
+מאחר שהאנרגיה $E$ וכל המשתנים הטבעיים שלה ($S, V, L, N_1, N_2, N_3$) הם גדלים \textbf{אקסטנסיביים} (הגדלים ליניארית עם גודל המערכת), כל נגזרת חלקית של גודל אקסטנסיבי לפי גודל אקסטנסיבי אחר היא גודל \textbf{אינטנסיבי} (בלתי תלוי בגודל המערכת). לפיכך, כל הכוחות המוכללים --- $T$, $P$, $\tau$ ו-$\mu_i$ --- הם גדלים אינטנסיביים (טבלה~\ref{tab:conjugate_pairs}).
+\end{rulebox}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{5.5cm} R{3.6cm} R{3.0cm} R{3.0cm}}
+\toprule
+\textbf{הגדרה כנגזרת חלקית של $E$} & \textbf{כוח מוכלל (אינטנסיבי)} & \textbf{משתנה טבעי (אקסטנסיבי)} & \textbf{ערוץ אנרגיה} \\
+\midrule
+$T = \left(\dfrac{\partial E}{\partial S}\right)_{V,L,\{N_i\}}$ & $T$ (טמפרטורה) & $S$ (אנטרופיה) & תרמי \\
+$-P = \left(\dfrac{\partial E}{\partial V}\right)_{S,L,\{N_i\}}$ & $-P$ (לחץ) & $V$ (נפח) & מכני (גז/נוזל) \\
+$\tau = \left(\dfrac{\partial E}{\partial L}\right)_{S,V,\{N_i\}}$ & $+\tau$ (מתיחות) & $L$ (אורך) & אלסטי \\
+$\mu_i = \left(\dfrac{\partial E}{\partial N_i}\right)_{S,V,L,\{N_{j\ne i}\}}$ & $\mu_i$ (פוטנציאל כימי) & $N_i$ (מספר חלקיקים) & כימי / חלקיקי \\
+\bottomrule
+\end{tabular}
+\caption{זוגות המשתנים הטבעיים האקסטנסיביים והכוחות המוכללים האינטנסיביים הצמודים להם בקשר התרמודינמי היסודי.}
+\label{tab:conjugate_pairs}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 3: LEGENDRE TRANSFORM & THERMODYNAMIC POTENTIALS
+% ==============================================================================
+\clearpage
+
+\section{התמרת לז'נדר ומשפחת הפוטנציאלים התרמודינמיים}
+
+עד כה תוארו המערכת והעקרון הווריאציוני באמצעות האנרגיה הפנימית $E(S, V, N)$. ואולם, בפרקטיקה הניסיונית (וגם בחלק גדול מן החישובים התאורטיים) אין זה מעשי לקבע את האנטרופיה $S$ של מערכת במעבדה; הרבה יותר טבעי לשלוט ב\textbf{טמפרטורה} $T$ (באמצעות אמבט תרמי), ב\textbf{לחץ} $P$, או ב\textbf{פוטנציאל הכימי} $\mu$. פרק זה מציג את \textbf{התמרת לז'נדר} (\textenglish{Legendre Transform}) ככלי המתמטי המדויק להחלפת משתנים טבעיים במשתנים הצמודים להם ללא איבוד מידע, ובונה באמצעותה את משפחת הפוטנציאלים התרמודינמיים.
+
+\subsection[המוטיבציה הניסיונית והבנייה הגאומטרית של התמרת לז'נדר]{המוטיבציה הניסיונית והבנייה הגאומטרית של התמרת לז'נדר\tsthree{01:06:10}}
+
+נתבונן תחילה בתלות האנרגיה באנטרופיה, $E = E(S)$ (כאשר שאר המשתנים, כגון $V$ ו-$N$, מוחזקים קבועים). כל המידע הפיזיקלי של המערכת מקודד בצורת העקומה $E(S)$ במישור $(S, E)$. אנו מבקשים לתאר את אותה עקומה בדיוק, אך להחליף את המשתנה הבלתי-תלוי $S$ בשיפוע של העקומה, שהוא הטמפרטורה $T = \frac{\partial E}{\partial S}$.
+
+אין די בידיעת השיפוע $T$ בלבד כדי לשחזר את העקומה, שכן לכל משפחת עקומות המוסטות אנכית זו מזו יש אותו שיפוע בכל נקודה. כדי לקבוע את העקומה באופן חד-ערכי כ\textbf{מעטפת של ישרים משיקים} (\textenglish{Envelope of Tangents}), נצמיד לכל נקודה $(S_1, E_1)$ על העקומה שני גדלים (איור~\ref{fig:legendre_transform}, סעיף~\textenglish{(a)}):
+\begin{enumerate}
+  \item שיפוע המשיק בנקודה, $T_1 = \left(\frac{\partial E}{\partial S}\right)_{S_1}$;
+  \item נקודת החיתוך של אותו משיק עם הציר האנכי ($S = 0$), שנסמנה ב-$F_1$.
+\end{enumerate}
+ממשולש השיפוע בין הנקודה $(S_1, E_1)$ לנקודת החיתוך $(0, F_1)$ מתקיים:
+\begin{equation}
+\label{eq:legendre_slope}
+T_1 = \frac{\partial E}{\partial S}\bigg|_{S_1} = \frac{\Delta E}{\Delta S} = \frac{E_1 - F_1}{S_1 - 0} \qquad \Longrightarrow \qquad E_1 - F_1 = T_1 S_1.
+\end{equation}
+בידוד נקודת החיתוך $F_1$ לכל נקודה כללית $(S, E)$ לאורך העקומה מגדיר את \textbf{התמרת לז'נדר} של האנרגיה ביחס לאנטרופיה --- \textbf{אנרגיית הלמהולץ החופשית}:
+\begin{equation}
+\label{eq:helmholtz_def}
+F \equiv E - TS.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_legendre_transform.pdf}
+\end{english}
+\caption{הבנייה הגאומטרית של התמרת לז'נדר $E(S) \mapsto F(T) = E - TS$: (סעיף \textenglish{(a)}) העקומה הקמורה $E(S)$ (כחול) כמעטפת משיקים (אפור); המשיק בנקודה $(S_1, E_1)$ ששיפועו $T_1 = \partial E/\partial S$ (אדום מקווקו) חותך את הציר האנכי בגובה $F_1 = E_1 - T_1 S_1$; (סעיף \textenglish{(b)}) הפוטנציאל המותמר $F(T)$ (אדום), ששיפועו בכל נקודה הוא $\left(\frac{\partial F}{\partial T}\right)_{V,N} = -S$ (כחול מקווקו).}
+\label{fig:legendre_transform}
+\end{figure}
+
+\subsection[אנרגיית הלמהולץ והאנתלפיה: מעבר בין משתנים צמודים]{אנרגיית הלמהולץ והאנתלפיה: מעבר בין משתנים צמודים\tsthree{01:14:15}}
+
+כדי לוודא שהפונקציה $F = E - TS$ אכן מחליפה את המשתנה הטבעי $S$ בטמפרטורה $T$, נחשב את הדיפרנציאל השלם שלה. נציב $dE = T\,dS - P\,dV + \mu\,dN$ ונפתח את נגזרת המכפלה $d(TS) = T\,dS + S\,dT$:
+\begin{equation}
+\label{eq:dF_derivation}
+dF = d(E - TS) = \bigl(\cancel{T\,dS} - P\,dV + \mu\,dN\bigr) - \bigl(\cancel{T\,dS} + S\,dT\bigr) = -S\,dT - P\,dV + \mu\,dN.
+\end{equation}
+האיבר $T\,dS$ מתבטל בדיוק, והמשתנים המופיעים בדיפרנציאלים הם כעת $(T, V, N)$, כלומר $F = F(T, V, N)$ (ובמקרה של $N$ קבוע, $dF = -S\,dT - P\,dV$). מכאן נקראות מיד הנגזרות החלקיות של אנרגיית הלמהולץ:
+\begin{equation}
+\label{eq:helmholtz_derivs}
+\left(\frac{\partial F}{\partial T}\right)_{V,N} = -S, \qquad \left(\frac{\partial F}{\partial V}\right)_{T,N} = -P, \qquad \left(\frac{\partial F}{\partial N}\right)_{T,V} = \mu.
+\end{equation}
+
+באותו אופן בדיוק, אם מעוניינים להשאיר את האנטרופיה $S$ כמשתנה טבעי אך להחליף את הנפח $V$ בלחץ $P$, מחסרים מ-$E$ את מכפלת הכוח המוכלל הצמוד ל-$V$ (שהוא $-P$, כולל סימן המינוס!) ב-$V$ עצמו. כך מוגדרת \textbf{האנתלפיה} (\textenglish{Enthalpy}):
+\begin{equation}
+\label{eq:enthalpy_def}
+H \equiv E - (-P)V = E + PV.
+\end{equation}
+חישוב הדיפרנציאל השלם מאמת כי $H = H(S, P, N)$ (ול-$N$ קבוע, $H = H(S,P)$):
+\begin{equation}
+\label{eq:dH_derivation}
+dH = dE + d(PV) = \bigl(T\,dS - \cancel{P\,dV} + \mu\,dN\bigr) + \bigl(\cancel{P\,dV} + V\,dP\bigr) = T\,dS + V\,dP + \mu\,dN.
+\end{equation}
+
+\subsection[הניסוח הכללי של התמרת לז'נדר למספר משתנים וכלל היפוך הסימן]{הניסוח הכללי של התמרת לז'נדר למספר משתנים וכלל היפוך הסימן\tsfour{00:03:15}}
+
+ננסח כעת את התמרת לז'נדר באופן כללי עבור פונקציה חלקה $A(x_1, x_2, x_3)$ של מספר משתנים, שדיפרנציאלה השלם הוא
+\begin{equation}
+\label{eq:general_dA}
+dA = y_1\,dx_1 + y_2\,dx_2 + y_3\,dx_3, \qquad y_i \equiv \frac{\partial A}{\partial x_i}.
+\end{equation}
+נניח כי אנו מבקשים לשמר את המשתנה $x_1$, אך להחליף את המשתנים $x_2$ ו-$x_3$ במשתנים הצמודים להם $y_2$ ו-$y_3$. לשם כך מגדירים את הפונקציה החדשה $B$ באמצעות חיסור מכפלות הזוגות הצמודים המוחלפים:
+\begin{equation}
+\label{eq:general_legendre_B}
+B(x_1, y_2, y_3) \equiv A - y_2 x_2 - y_3 x_3.
+\end{equation}
+נפתח את הדיפרנציאל השלם $dB$:
+\begin{align}
+\label{eq:general_dB}
+dB &= dA - d(y_2 x_2) - d(y_3 x_3) \nonumber \\
+   &= \bigl(y_1\,dx_1 + \cancel{y_2\,dx_2} + \cancel{y_3\,dx_3}\bigr) - \bigl(\cancel{y_2\,dx_2} + x_2\,dy_2\bigr) - \bigl(\cancel{y_3\,dx_3} + x_3\,dy_3\bigr) \nonumber \\
+   &= y_1\,dx_1 - x_2\,dy_2 - x_3\,dy_3.
+\end{align}
+מתוך~\eqref{eq:general_dB} נחשפים שני מאפיינים מבניים חשובים:
+\begin{enumerate}
+  \item \textbf{משתנה שלא הותמר ($x_1$):} הנגזרת החלקית נותרת זהה בסימנה ובערכה, $\frac{\partial B}{\partial x_1} = y_1 = \frac{\partial A}{\partial x_1}$ (כאשר המשתנים הקבועים הם עתה $y_2, y_3$).
+  \item \textbf{משתנים שהותמרו ($x_2 \to y_2$, $x_3 \to y_3$):} מתקיים \textbf{כלל היפוך הסימן} בנגזרות הצמודות:
+  \begin{equation}
+  \label{eq:legendre_sign_flip}
+  \frac{\partial A}{\partial x_2} = +y_2 \quad \longleftrightarrow \quad \frac{\partial B}{\partial y_2} = -x_2, \qquad \frac{\partial A}{\partial x_3} = +y_3 \quad \longleftrightarrow \quad \frac{\partial B}{\partial y_3} = -x_3.
+  \end{equation}
+\end{enumerate}
+
+\begin{aibox}[breakable=false]{תנאי קמירות והפיכות התמרת לז'נדר}
+כדי שהמעבר מ-$x$ אל $y = \partial A/\partial x$ יהיה חד-חד-ערכי והפיך (ללא איבוד מידע), נדרש שהנגזרת $y(x)$ תהיה פונקציה מונוטונית ממש --- כלומר ש-$A(x)$ תהיה קמורה ממש ($\partial^2 A/\partial x^2 > 0$) או קעורה ממש ($\partial^2 A/\partial x^2 < 0$). בתרמודינמיקה תנאי זה מובטח על ידי יציבות שיווי המשקל (קמירות האנרגיה הפנימית ב-$S$ וב-$V$), וממנו נובע גם כי ההתמרה $F(T)$ היא קעורה ב-$T$ ($\partial^2 F/\partial T^2 = -(\partial^2 E/\partial S^2)^{-1} < 0$), כפי שמודגם באיור~\ref{fig:legendre_transform} (סעיף~\textenglish{(b)}).
+\end{aibox}
+
+\subsection[משפחת הפוטנציאלים התרמודינמיים ועקרון המינימום הכללי]{משפחת הפוטנציאלים התרמודינמיים ועקרון המינימום הכללי\tsthree{01:18:55}}
+
+התמרת לז'נדר אינה מאפשרת להחליף משתנה אקסטנסיבי במשתנה שרירותי אחר (כגון $S$ ב-$V$), אלא אך ורק להמיר כל משתנה ב\textbf{משתנה הצמוד לו} מתוך הקשר היסודי $dE = T\,dS - P\,dV + \mu\,dN$:
+\[
+S \longleftrightarrow T, \qquad V \longleftrightarrow -P, \qquad N \longleftrightarrow \mu.
+\]
+מכל בחירה של משתנה אחד מכל זוג צמוד מתקבל \textbf{פוטנציאל תרמודינמי} --- גודל בעל ממדי אנרגיה המקודד את מלוא המידע התרמודינמי של המערכת במערכת המשתנים הנבחרת (איור~\ref{fig:potentials_map} וטבלה~\ref{tab:potentials_master}). בנוסף ל-$E$, $F$ ו-$H$ שפגשנו, שני פוטנציאלים מרכזיים נוספים הם:
+\begin{itemize}
+  \item \textbf{אנרגיית גיבס החופשית (\textenglish{Gibbs Free Energy}):} התמרת $S \to T$ וגם $V \to P$:
+  \begin{equation}
+  \label{eq:gibbs_def}
+  G(T, P, N) \equiv E - TS - (-P)V = E - TS + PV, \qquad dG = -S\,dT + V\,dP + \mu\,dN.
+  \end{equation}
+  \item \textbf{הפוטנציאל הגרנד-קנוני (\textenglish{Grand Canonical Potential}):} התמרת $S \to T$ וגם $N \to \mu$:
+  \begin{equation}
+  \label{eq:grand_pot_def}
+  \Psi(T, V, \mu) \equiv E - TS - \mu N, \qquad d\Psi = -S\,dT - P\,dV - N\,d\mu.
+  \end{equation}
+\end{itemize}
+במכניקה סטטיסטית של מערכות רבות-חלקיקים בולטים במיוחד שני פוטנציאלים: אנרגיית הלמהולץ $F(T,V,N)$ (הצבר הקנוני) והפוטנציאל הגרנד-קנוני $\Psi(T,V,\mu)$ (הצבר הגרנד-קנוני), ואילו בכימיה ובפיזיקה כימית נפוצים במיוחד אנרגיית גיבס $G(T,P,N)$ והאנתלפיה $H(S,P,N)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\small,
+  pot/.style={draw=navy, thick, fill=navybg, rounded corners=3pt, minimum width=3.2cm, minimum height=1.22cm, align=center},
+  pot2/.style={draw=burgundy, thick, fill=burgundybg, rounded corners=3pt, minimum width=3.2cm, minimum height=1.22cm, align=center},
+  pot3/.style={draw=ochre, thick, fill=ochrebg, rounded corners=3pt, minimum width=3.2cm, minimum height=1.22cm, align=center},
+  trarrow/.style={->, thick, slate}
+]
+  \node[pot]  (E)   at (0, 3.15)    {\textbf{\texthebrew{אנרגיה פנימית}}\\$E(S,V,N)$};
+  \node[pot2] (F)   at (-4.15, 1.3) {\textbf{\texthebrew{הלמהולץ}}\\$F(T,V,N) = E - TS$};
+  \node[pot]  (H)   at (4.15, 1.3)  {\textbf{\texthebrew{אנתלפיה}}\\$H(S,P,N) = E + PV$};
+  \node[pot3] (Psi) at (-4.15, -1.15){\textbf{\texthebrew{גרנד-קנוני}}\\$\Psi(T,V,\mu) = E - TS - \mu N$};
+  \node[pot2] (G)   at (4.15, -1.15) {\textbf{\texthebrew{גיבס}}\\$G(T,P,N) = E - TS + PV$};
+
+  \draw[trarrow] (E.west) -| node[pos=0.30, above, font=\footnotesize, text=burgundy] {$-TS\;\;(S\to T)$} (F.north);
+  \draw[trarrow] (E.east) -| node[pos=0.30, above, font=\footnotesize, text=navy] {$+PV\;\;(V\to P)$} (H.north);
+  \draw[trarrow] (F.south) -- node[left, font=\footnotesize, text=ochre] {$-\mu N\;(N\to\mu)$} (Psi.north);
+  \draw[trarrow] (H.south) -- node[right, font=\footnotesize, text=burgundy] {$-TS\;(S\to T)$} (G.north);
+  \draw[trarrow, dashed] (F.south east) -- node[lblbg=navy, font=\footnotesize] {$+PV\;\;(V\to P)$} (G.north west);
+\end{tikzpicture}
+\end{english}
+\caption{מפת התמרות לז'נדר מן האנרגיה הפנימית $E(S,V,N)$ אל שאר הפוטנציאלים התרמודינמיים. כל חץ מייצג חיסור של מכפלת זוג משתנים צמודים ומעבר ממשתנה אקסטנסיבי אל הכוח המוכלל האינטנסיבי הצמוד לו.}
+\label{fig:potentials_map}
+\end{figure}
+
+\begin{defbox}[breakable=false]{עקרון המינימום הכללי של הפוטנציאלים התרמודינמיים}
+בדומה להוכחה עבור האנרגיה הפנימית $E$ באנטרופיה קבועה, \textbf{כל פוטנציאל תרמודינמי המתקבל מהתמרת לז'נדר של $E$ מגיע לערך מינימלי בשיווי משקל} כאשר משתניו הטבעיים מוחזקים קבועים:
+\begin{itemize}
+  \item $E(S,V,N)$ מינימלי ב-$(S,V,N)$ קבועים;
+  \item $F(T,V,N)$ מינימלי ב-$(T,V,N)$ קבועים;
+  \item $H(S,P,N)$ מינימלי ב-$(S,P,N)$ קבועים;
+  \item $G(T,P,N)$ מינימלי ב-$(T,P,N)$ קבועים;
+  \item $\Psi(T,V,\mu)$ מינימלי ב-$(T,V,\mu)$ קבועים.
+\end{itemize}
+\end{defbox}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{R{4.6cm} R{4.7cm} R{2.4cm} R{3.3cm}}
+\toprule
+\textbf{דיפרנציאל שלם} & \textbf{הגדרה (התמרת לז'נדר)} & \textbf{משתנים טבעיים} & \textbf{פוטנציאל} \\
+\midrule
+$dE = T\,dS - P\,dV + \mu\,dN$ & $E$ & $(S, V, N)$ & אנרגיה פנימית \\
+$dF = -S\,dT - P\,dV + \mu\,dN$ & $F = E - TS$ & $(T, V, N)$ & אנרגיית הלמהולץ \\
+$dH = T\,dS + V\,dP + \mu\,dN$ & $H = E + PV$ & $(S, P, N)$ & אנתלפיה \\
+$dG = -S\,dT + V\,dP + \mu\,dN$ & $G = E - TS + PV$ & $(T, P, N)$ & אנרגיית גיבס \\
+$d\Psi = -S\,dT - P\,dV - N\,d\mu$ & $\Psi = E - TS - \mu N$ & $(T, V, \mu)$ & פוטנציאל גרנד-קנוני \\
+\bottomrule
+\end{tabular}
+\caption{סיכום משפחת הפוטנציאלים התרמודינמיים, הגדרותיהם באמצעות התמרת לז'נדר, משתניהם הטבעיים והדיפרנציאלים השלמים שלהם.}
+\label{tab:potentials_master}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 4: HOMOGENEOUS FUNCTIONS, GIBBS-DUHEM & UNIFORM FORCES
+% ==============================================================================
+\clearpage
+
+\section{פונקציות הומוגניות, משוואת גיבס--דוהם ואחידות הכוחות המוכללים}
+
+מלבד הנוחות האלגברית בהחלפת משתנים, לכל פוטנציאל תרמודינמי יש משמעות פיזיקלית מובהקת. כדי לחשוף משמעות זו (ובפרט עבור אנרגיית גיבס $G$) ולגזור קשרים יסודיים בין המשתנים האינטנסיביים, ננצל את העובדה שבתרמודינמיקה של שיווי משקל הפוטנציאלים הם פונקציות חלקות ואקסטנסיביות, ונפעיל עליהם את \textbf{משפט אוילר לפונקציות הומוגניות}. לסיום נציג את תכונת \textbf{האחידות המרחבית של הכוחות המוכללים} בשיווי משקל ומשמעותה הפיזיקלית כהיעדר זרמים מקרוסקופיים.
+
+\subsection[פונקציות הומוגניות ומשפט אוילר]{פונקציות הומוגניות ומשפט אוילר\tsfour{00:16:00}}
+
+פונקציה $g(x)$ של משתנה יחיד נקראת \textbf{הומוגנית מסדר $k$} (\textenglish{Homogeneous of Order $k$}) אם לכל גורם קנה-מידה חיובי $\lambda > 0$ מתקיים:
+\begin{equation}
+\label{eq:homog_1d}
+g(\lambda x) = \lambda^k g(x).
+\end{equation}
+ההגדרה מוכללת ישירות לפונקציה של $m$ משתנים, $g(x_1, x_2, \dots, x_m)$: הפונקציה הומוגנית מסדר $k$ אם הכפלת \emph{כל} משתניה ב-$\lambda$ מכפילה את ערך הפונקציה ב-$\lambda^k$:
+\begin{equation}
+\label{eq:homog_nd}
+g(\lambda x_1, \lambda x_2, \dots, \lambda x_m) = \lambda^k g(x_1, x_2, \dots, x_m).
+\end{equation}
+המקרה המרכזי בתרמודינמיקה הוא הומוגניות מסדר $k = 1$ (המבטאת אקסטנסיביות), שעליו חל משפט יסודי מאנליזה רב-משתנית.
+
+\begin{defbox}[breakable=false]{משפט אוילר לפונקציות הומוגניות מסדר \textenglish{1} (\textenglish{Euler's Homogeneous Function Theorem})}
+אם הפונקציה הגזירה $g(x_1, \dots, x_m)$ היא הומוגנית מסדר $1$, כלומר
+\begin{equation}
+\label{eq:homog_order1}
+g(\lambda x_1, \lambda x_2, \dots, \lambda x_m) = \lambda\,g(x_1, x_2, \dots, x_m),
+\end{equation}
+אזי היא מקיימת זהותית את ההצגה הליניארית בנגזרותיה החלקיות:
+\begin{equation}
+\label{eq:euler_theorem}
+g(x_1, \dots, x_m) = \sum_{i=1}^{m} \frac{\partial g}{\partial x_i}\,x_i.
+\end{equation}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{הוכחה קצרה של משפט אוילר (לסדר כללי $k$ ובפרט $k=1$)}
+נגזור את הזהות $g(\lambda x_1, \dots, \lambda x_m) = \lambda^k g(x_1, \dots, x_m)$ לפי הפרמטר $\lambda$ באמצעות כלל השרשרת (נסמן $u_i \equiv \lambda x_i$):
+\[
+\sum_{i=1}^{m} \frac{\partial g}{\partial u_i}\,\frac{du_i}{d\lambda} = \sum_{i=1}^{m} \frac{\partial g(\lambda x_1,\dots,\lambda x_m)}{\partial (\lambda x_i)}\,x_i = k\,\lambda^{k-1} g(x_1, \dots, x_m).
+\]
+הצבת $\lambda = 1$ בשני האגפים מניבה מיד $\sum_{i=1}^{m} \frac{\partial g}{\partial x_i}\,x_i = k\,g(x_1, \dots, x_m)$, ובמקרה $k = 1$ מתקבלת משוואה~\eqref{eq:euler_theorem}.
+\end{aibox}
+
+\subsection[אקסטנסיביות האנרגיה הפנימית וזהות אוילר התרמודינמית]{אקסטנסיביות האנרגיה הפנימית וזהות אוילר התרמודינמית\tsfour{00:19:50}}
+
+נתבונן עתה באנרגיה הפנימית $E(S, V, N)$ ונבחן את התנהגותה תחת הגדלת המערכת בפקטור $\lambda$. מאחר ש-$S$, $V$ ו-$N$ הם משתנים אקסטנסיביים, הגדלת המערכת מכפילה כל אחד מהם ב-$\lambda$, ואנו שואלים מהו ערך האנרגיה המוגדלת $E' \equiv E(\lambda S, \lambda V, \lambda N)$.
+
+נחשב את הדיפרנציאל $dE'$ של המערכת המוגדלת:
+\begin{equation}
+\label{eq:dE_scaled}
+dE' = T\,d(\lambda S) - P\,d(\lambda V) + \mu\,d(\lambda N).
+\end{equation}
+המעבר אל~\eqref{eq:dE_scaled} נשען על הנחה פיזיקלית עמוקה: הכוחות המוכללים $T$, $P$ ו-$\mu$ הם גדלים \textbf{אינטנסיביים} ואינם משתנים כלל כאשר משנים את קנה המידה של המערכת בפקטור $\lambda$. הוצאת הקבוע $\lambda$ מחוץ לדיפרנציאלים נותנת:
+\begin{equation}
+\label{eq:dE_prime_lambda}
+dE' = \lambda\bigl(T\,dS - P\,dV + \mu\,dN\bigr) = \lambda\,dE \qquad \Longrightarrow \qquad E(\lambda S, \lambda V, \lambda N) = \lambda\,E(S, V, N).
+\end{equation}
+לפיכך, האנרגיה הפנימית $E(S, V, N)$ היא \textbf{פונקציה הומוגנית מסדר $1$} במשתניה הטבעיים האקסטנסיביים.
+
+\begin{aibox}[breakable=false]{הערה על קבוע האינטגרציה במעבר מ-$dE' = \lambda\,dE$ אל $E' = \lambda E$}
+מבחינה פורמלית, אינטגרציה של $dE' = \lambda\,dE$ (ב-$\lambda$ קבוע) נותנת $E(\lambda S, \lambda V, \lambda N) = \lambda E(S, V, N) + C(\lambda)$. הקבוע $C(\lambda)$ מתאפס בזכות תנאי הגבול הפיזיקלי של מערכת ריקה, $E(0,0,0) = 0$ (או לחלופין ישירות מאקסיומת אקסטנסיביות האנרגיה שהונחה כבר בפרק המבוא).
+\end{aibox}
+
+הפעלת משפט אוילר~\eqref{eq:euler_theorem} על $E(S, V, N)$ מניבה:
+\begin{equation}
+\label{eq:euler_energy_derivs}
+E = \left(\frac{\partial E}{\partial S}\right)_{V,N} S + \left(\frac{\partial E}{\partial V}\right)_{S,N} V + \left(\frac{\partial E}{\partial N}\right)_{S,V} N.
+\end{equation}
+נזהה את שלוש הנגזרות החלקיות מתוך הקשר היסודי $dE = T\,dS - P\,dV + \mu\,dN$ ($\frac{\partial E}{\partial S} = T$, $\frac{\partial E}{\partial V} = -P$, $\frac{\partial E}{\partial N} = \mu$), ונקבל את \textbf{זהות אוילר התרמודינמית} (הצורה האינטגרלית של האנרגיה הפנימית):
+\begin{equation}
+\label{eq:euler_energy}
+E = TS - PV + \mu N.
+\end{equation}
+במערכת המכילה מספר מינים של חלקיקים $N_1,\dots,N_r$, האיבר האחרון מוכלל לסכום $\sum_{i=1}^r \mu_i N_i$.
+
+\subsection[משוואת גיבס--דוהם והמשמעות הפיזיקלית של אנרגיית גיבס]{משוואת גיבס--דוהם והמשמעות הפיזיקלית של אנרגיית גיבס\tsfour{00:26:35}}
+
+מזהות אוילר~\eqref{eq:euler_energy} נובעות שתי תוצאות מרכזיות ובעלות משקל פיזיקלי רב.
+
+ראשית, נגזור את הדיפרנציאל השלם של שני אגפי~\eqref{eq:euler_energy} ונשווה אותו לקשר התרמודינמי היסודי $dE = T\,dS - P\,dV + \mu\,dN$:
+\begin{align}
+\label{eq:gibbs_duhem_deriv}
+T\,dS - P\,dV + \mu\,dN &= d(TS) - d(PV) + d(\mu N) \nonumber \\
+                        &= \bigl(S\,dT + T\,dS\bigr) - \bigl(V\,dP + P\,dV\bigr) + \bigl(N\,d\mu + \mu\,dN\bigr).
+\end{align}
+צמצום שלושת האיברים הזהים ($T\,dS$, $-P\,dV$ ו-$\mu\,dN$) משני האגפים מותיר קשר דיפרנציאלי טהור בין הכוחות המוכללים האינטנסיביים בלבד.
+
+\begin{defbox}[breakable=false]{משוואת גיבס--דוהם (\textenglish{Gibbs--Duhem Equation})}
+בכל מערכת תרמודינמית אקסטנסיבית חד-רכיבית בשיווי משקל, השינויים הדיפרנציאליים של המשתנים האינטנסיביים $(T, P, \mu)$ אינם בלתי-תלויים אלא מקיימים את האילוץ:
+\begin{equation}
+\label{eq:gibbs_duhem}
+S\,dT - V\,dP + N\,d\mu = 0.
+\end{equation}
+\end{defbox}
+
+משמעותה העמוקה של משוואת גיבס--דוהם היא כי במערכת חד-רכיבית אין ניתן לשנות את $T$, את $P$ ואת $\mu$ באופן בלתי-תלוי זה בזה: מתוך שלושת המשתנים האינטנסיביים, שניים בלבד הם עצמאיים, והשלישי נקבע על ידם (למשל $d\mu = -\frac{S}{N}\,dT + \frac{V}{N}\,dP$, ומכאן שאין פוטנציאל תרמודינמי לא-טריוויאלי שמשתניו הטבעיים הם $(T, P, \mu)$ בלבד --- התמרת לז'נדר של כל המשתנים האקסטנסיביים יחד מתאפסת זהותית לפי~\eqref{eq:euler_energy}).
+
+שנית, נציב את זהות אוילר~\eqref{eq:euler_energy} לתוך ההגדרה של אנרגיית גיבס החופשית~\eqref{eq:gibbs_def}:
+\begin{equation}
+\label{eq:gibbs_equals_muN}
+G = E - TS + PV = \bigl(\cancel{TS} - \cancel{PV} + \mu N\bigr) - \cancel{TS} + \cancel{PV} = \mu N \qquad \Longrightarrow \qquad \mu = \frac{G}{N}.
+\end{equation}
+תוצאה פשוטה ומפתיעה זו חושפת מיד את \textbf{המשמעות הפיזיקלית של אנרגיית גיבס}: במערכת חד-רכיבית, הפוטנציאל הכימי $\mu$ הוא פשוט \textbf{אנרגיית גיבס לחלקיק} --- כלומר, אנרגיית גיבס $G$ מודדת ישירות את תוספת האנרגיה הכרוכה בהוספת חלקיקים למערכת (בטמפרטורה ובלחץ קבועים). הדבר ממחיש כי הפוטנציאלים התרמודינמיים אינם רק טריק מתמטי להחלפת קואורדינטות, אלא לכל אחד מהם משמעות פיזיקלית מובהקת המתאימה לתהליך הניסיוני הרלוונטי.
+
+\begin{aibox}[breakable=false]{תוצאת לוואי מיידית מזהות אוילר: הפוטנציאל הגרנד-קנוני $\Psi = -PV$}
+הצבה זהה של זהות אוילר $E = TS - PV + \mu N$ לתוך $\Psi = E - TS - \mu N$ מניבה מיד (לאחר צמצום $TS$ ו-$\mu N$) כי $\Psi = -PV$. זהות זו ($P = -\Psi/V$) מהווה בהמשך הקורס את הגשר הישיר בין פונקציית החלוקה הגרנד-קנונית לבין משוואת המצב של גזים קלאסיים וקוונטיים.
+\end{aibox}
+
+\subsection[אחידות הכוחות המוכללים בשיווי משקל והיעדר זרמים מקרוסקופיים]{אחידות הכוחות המוכללים בשיווי משקל והיעדר זרמים מקרוסקופיים\tsfour{00:33:22}}
+
+בסיום פרק זה נחזור אל שאלה פיזיקלית כללית: \textbf{אילו אילוצים מטיל מצב שיווי המשקל על ערכי הכוחות המוכללים ברחבי המערכת?} נחלק מערכת מקרוסקופית סגורה הנמצאת בשיווי משקל למספר תת-מערכות שרירותיות $A, B, C$ (איור~\ref{fig:uniform_forces}), שלכל אחת מהן טמפרטורה $T_j$, לחץ $P_j$ ופוטנציאל כימי $\mu_j$ ($j=1,2,3$), ובאופן כללי כל כוח מוכלל אינטנסיבי נוסף (כגון שדה מגנטי אפקטיבי הצמוד למגנטיזציה).
+
+בפרק~2 הוכחנו כי במגע תרמי בין שתי תת-מערכות בשיווי משקל מתקיים $T^{(1)} = T^{(2)}$. בהכללה ישירה של אותו טיעון וריאציוני לכל זוג תת-מערכות ולכל משתנה אקסטנסיבי הניתן להחלפה ביניהן (אנרגיה/חום, נפח, ומספר חלקיקים), מתקבלת תכונת היסוד של הכוחות המוכללים בשיווי משקל:
+\begin{equation}
+\label{eq:uniform_forces}
+T_1 = T_2 = T_3, \qquad P_1 = P_2 = P_3, \qquad \mu_1 = \mu_2 = \mu_3.
+\end{equation}
+
+\begin{defbox}[breakable=false]{אחידות הכוחות המוכללים והיעדר זרמים בשיווי משקל}
+במצב שיווי משקל תרמודינמי, \textbf{כל הכוחות המוכללים האינטנסיביים קבועים ואחידים מרחבית לאורך המערכת כולה} (עד כדי תנודות מיקרוסקופיות אקראיות סביב הממוצע). המסקנה הפיזיקלית המיידית היא כי \textbf{בשיווי משקל אין שום זרם מקרוסקופי סיסטמטי} בין חלקי המערכת השונים --- לא זרם חום, לא תנועה מקרוסקופית של שפות/נפח, ולא זרם חלקיקים נטו (טבלה~\ref{tab:uniform_currents}).
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Left side: partitioned equilibrium system
+  \begin{scope}[xshift=0cm]
+    \draw[navy, very thick, fill=navybg!60] (0,0) ellipse (2.45cm and 1.68cm);
+    % Internal partition lines
+    \draw[navy, thick] (-2.18, 0.72) .. controls (-0.7, 0.30) and (0.3, 0.22) .. (2.08, 0.85);
+    \draw[navy, thick] (-0.10, 0.30) .. controls (-0.25, -0.45) and (-0.15, -1.10) .. (0.05, -1.67);
+
+    % Subsystem labels (well clear of internal boundaries & arrows)
+    \node[align=center, text=navy] at (0.0, 1.06) {\textbf{$A$}\\[-2pt]\footnotesize $T_1,\; P_1,\; \mu_1$};
+    \node[align=center, text=burgundy] at (-1.28, -0.52) {\textbf{$B$}\\[-2pt]\footnotesize $T_2,\; P_2,\; \mu_2$};
+    \node[align=center, text=ochre] at (1.24, -0.48) {\textbf{$C$}\\[-2pt]\footnotesize $T_3,\; P_3,\; \mu_3$};
+
+    % Bidirectional micro-fluctuation arrows (zero net current)
+    \draw[slate, shortarrow, <->] (-1.02, 0.22) -- (-1.02, 0.64);
+    \draw[slate, shortarrow, <->] (1.02, 0.28) -- (1.02, 0.70);
+    \draw[slate, shortarrow, <->] (-0.42, -0.92) -- (0.12, -0.92);
+
+    \node[font=\footnotesize\bfseries, text=navy] at (0, -2.02) {\texthebrew{מערכת מקרוסקופית בשיווי משקל}};
+  \end{scope}
+
+  % Arrow to equilibrium consequences
+  \draw[burgundy, very thick, ->] (2.82, 0.0) -- (3.95, 0.0);
+
+  % Right side: summary card
+  \begin{scope}[xshift=4.22cm]
+    \node[draw=burgundy, thick, fill=burgundybg, rounded corners=4pt, text width=5.6cm, inner sep=7pt, align=center] at (3.0, 0.0) {
+      {\bfseries\color{burgundy}\texthebrew{אחידות הכוחות המוכללים}}\\[4pt]
+      $T_1 = T_2 = T_3 = T$\\[1pt]
+      $P_1 = P_2 = P_3 = P$\\[1pt]
+      $\mu_1 = \mu_2 = \mu_3 = \mu$\\[4pt]
+      $\Downarrow$\\[3pt]
+      {\bfseries\color{navy}\texthebrew{אין זרמים סיסטמטיים במערכת}}\\[1pt]
+      {\footnotesize\color{slate}\texthebrew{(קיימות תנודות מיקרוסקופיות בלבד)}}
+    };
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{חלוקת מערכת מקרוסקופית בשיווי משקל לתת-מערכות $A, B, C$: אחידות הטמפרטורה, הלחץ והפוטנציאל הכימי מבטיחה היעדר זרם נטו של חום, נפח או חלקיקים, בעוד שחילופים מיקרוסקופיים אקראיים מתקזזים בממוצע.}
+\label{fig:uniform_forces}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{R{6.6cm} R{4.0cm} R{4.2cm}}
+\toprule
+\textbf{תוצאה פיזיקלית בשיווי משקל} & \textbf{תנאי אחידות} & \textbf{כוח מוכלל} \\
+\midrule
+אין זרם חום סיסטמטי בין תת-מערכות & $T_1 = T_2 = T_3$ & טמפרטורה ($T$) \\
+אין שינוי נפח נטו (שיווי משקל מכני של שפות) & $P_1 = P_2 = P_3$ & לחץ ($P$) \\
+אין זרם חלקיקים נטו (חילופים אקראיים מתקזזים) & $\mu_1 = \mu_2 = \mu_3$ & פוטנציאל כימי ($\mu$) \\
+\bottomrule
+\end{tabular}
+\caption{תנאי האחידות של הכוחות המוכללים בשיווי משקל והיעדר הזרמים המקרוסקופיים הנגזר מהם.}
+\label{tab:uniform_currents}
+\end{table}
+
+\begin{rulebox}[breakable=false]{מבט קדימה: מקיצון אל יציבות}
+אחידות הכוחות המוכללים ($T_1=T_2$, $P_1=P_2$, $\mu_1=\mu_2$) היא תוצאה של התאפסות \textbf{הווריאציה הראשונה} של האנטרופיה (נקודת קיצון). ואולם, תנאי זה לבדו אינו מספיק כדי להבטיח ששיווי המשקל הוא \textbf{יציב} (כלומר שהמערכת אכן חוזרת אליו לאחר הפרעה קטנה). בהרצאה הבאה יוכחו פורמלית תנאי האחידות הכלליים וייגזרו מתנאי הנגזרת השנייה \textbf{קריטריוני היציבות התרמודינמית} (למשל חיוביות קיבול החום והדחיסות האיזותרמית).
+\end{rulebox}
+
+\end{document}

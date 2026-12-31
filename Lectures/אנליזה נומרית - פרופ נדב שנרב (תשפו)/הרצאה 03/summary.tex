@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{אנליזה נומרית לפיזיקאים}
+\newcommand{\lecturelabel}{הרצאה \textenglish{3}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=6Rzn3pmJz0w}
+\newcommand{\pdftitletext}{אנליזה נומרית לפיזיקאים — הרצאה 3: טעויות נומריות, יציבות וגזירה נומרית}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURE AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' נדב שנרב \textenglish{|} 9.11.2025]{טעויות נומריות, יציבות וגזירה נומרית}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{ייצוג מספרים וטעויות עיגול (\textenglish{Roundoff Errors}):} מספרים שלמים ב-$S$ ביטים מכסים את הטווח $0,\dots,2^S-1$ (או עד $2^{S-1}-1$ עם ביט סימן) וגולשים מחזורית מעבר לגבול. מספרים ממשיים מיוצגים בנקודה צפה $x = a\cdot 2^b$ בדיוק יחסי סופי המוגדר על ידי דיוק המכונה $\epsilon_m$: בדיוק רגיל ($32$ ביט) $\epsilon_m = 2^{-23} \approx 1.19 \cdot 10^{-7}$, ובדיוק כפול ($64$ ביט) $\epsilon_m = 2^{-52} \approx 2.22 \cdot 10^{-16}$.
+  \item \textbf{הצטברות שגיאות, שיטת הורנר וחיסור מספרים קרובים:} לאורך $N$ פעולות, שגיאות עיגול אקראיות מצטברות כהילוך אקראי ($\sim \sqrt{N}\,\epsilon_m$), אך שגיאות בעלות סימן אחיד מצטברות ליניארית ($\sim N\epsilon_m$). שיטת הורנר מקטינה את מספר הפעולות בהערכת פולינום, ובפתרון משוואה ריבועית $ax^2+bx+c=0$ נמנעים מביטול קטסטרופלי באמצעות $q = -b - \mathrm{sgn}(b)\sqrt{b^2-4ac}$, $x_1 = q/(2a)$ ו-$x_2 = 2c/q$.
+  \item \textbf{טעויות קטימה (\textenglish{Truncation Errors}):} שגיאות אלגוריתמיות הנובעות מהחלפת תהליך גבולי בצעד סופי $h$ ומתקיימות גם בדיוק ביטים אינסופי. בקירוב חד-צדדי לנגזרת, $f'(x) = \frac{f(x+h)-f(x)}{h} - \frac{1}{2}hf''(x) + O(h^2)$, השגיאה המובילה היא $O(h)$.
+  \item \textbf{אי-יציבות נומרית (\textenglish{Numerical Instability}):} מצב שבו אלגוריתם מגביר אקספוננציאלית טעויות עיגול זעירות. ברקורסיית חזקות יחס הזהב $\phi^n = \phi^{n-2} - \phi^{n-1}$ ($\phi = \frac{\sqrt{5}-1}{2} \approx 0.618$), לכסון מטריצת המעבר $M = B\,\mathrm{diag}(\theta,\phi)\,A$ חושף מצב עצמי מתבדר $\theta = -\frac{\sqrt{5}+1}{2} \approx -1.618$, כך שכל הפרעה זעירה $\epsilon$ גדלה כמו $\epsilon |\theta|^{n-1}$ והורסת לחלוטין את הדיוק עד $n \approx 40$.
+  \item \textbf{גזירה נומרית וגודל הצעד האופטימלי:} איזון בין טעות הקטימה לטעות העיגול $\sim \epsilon_m |f|/h$ קובע צעד אופטימלי: בנגזרת חד-צדדית $h_{\mathrm{opt}} = \sqrt{2\epsilon_m |f|/|f''|} \sim \sqrt{\epsilon_m}$ ושגיאה מינימלית $\Delta \sim \sqrt{\epsilon_m} \approx 10^{-8}$, ואילו בנגזרת סימטרית $\frac{f(x+h)-f(x-h)}{2h}$ מתבטלים האיברים הזוגיים ומתקבלים $h_{\mathrm{opt}} = (3\epsilon_m |f|/|f'''|)^{1/3} \sim \epsilon_m^{1/3}$ ושגיאה $\Delta \sim \epsilon_m^{2/3} \approx 10^{-11}$. בנגזרות חלקיות מעורבות מסדר שני מתקבל $h_{\mathrm{opt}} \sim \epsilon_m^{1/4}$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{ספר עזר מרכזי:} \textenglish{W. H. Press et al., \textit{Numerical Recipes}} — פרקים בנושא ייצוג מספרים, יציבות נומרית, פתרון משוואות ריבועיות וגזירה נומרית.
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.8em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.6cm} R{4.2cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+מספר הביטים המוקצה לייצוג מספר במחשב ($32$ או $64$) & $S$ \\
+מנטיסה (ספרות משמעותיות) ומעריך (מיקום הנקודה) בייצוג $x = a \cdot 2^b$ & $a,\; b$ \\
+דיוק המכונה (\textenglish{machine accuracy}): $2^{-23} \approx 10^{-7}$ ($32$ ביט) או $2^{-52} \approx 2.2 \cdot 10^{-16}$ ($64$ ביט) & $\epsilon_m$ \\
+מספר הפעולות האריתמטיות בנקודה צפה בחישוב & $N$ \\
+פולינום ממעלה $n$ המוערך ישירות או בשיטת הורנר & $p(x)$ \\
+משתנה העזר היציב בפתרון משוואה ריבועית, $q = -b - \mathrm{sgn}(b)\sqrt{b^2-4ac}$ & $q$ \\
+יחס הזהב ($\phi = \frac{\sqrt{5}-1}{2} \approx 0.618034$) והשורש הצמוד המתבדר ($\theta = -\frac{\sqrt{5}+1}{2} \approx -1.618034$) & $\phi,\; \theta$ \\
+מטריצת המעבר של הרקורסיה ($M = BDA$), המטריצה האלכסונית $D = \mathrm{diag}(\theta,\phi)$ ומטריצות הלכסון ($AB = BA = \idop$) & $M,\; D,\; A,\; B$ \\
+גודל הצעד בגזירה נומרית וגודל הצעד האופטימלי הממזער את השגיאה הכוללת & $h,\; h_{\mathrm{opt}}$ \\
+השגיאה המוחלטת הכוללת בחישוב נומרי של הנגזרת (סכום טעות קטימה וטעות עיגול) & $\Delta(h)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: NUMBER REPRESENTATION AND ROUNDOFF ERRORS
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{ייצוג מספרים במחשב וטעויות עיגול}
+
+בכל חישוב נומרי בממשיים קיימים שני מקורות עקרוניים של שגיאה: \textbf{טעויות עיגול} (\textenglish{roundoff errors}), הנובעות מן המגבלה הפיזית של ייצוג מספרים באמצעות מספר סופי של ביטים, ו\textbf{טעויות קטימה} (\textenglish{truncation errors}), הנובעות מן האלגוריתם המתמטי עצמו. אף שהמעבר המודרני לדיוק כפול ($64$ ביט) צמצם במידה ניכרת את חריפותן של טעויות העיגול לעומת מחשבים מוקדמים, הבנת מנגנון היווצרותן חיונית למניעת אובדן דיוק ואי-יציבות בחישובים פיזיקליים ממושכים.
+
+\subsection[ייצוג מספרים שלמים בבינארי וגלישה]{ייצוג מספרים שלמים בבינארי וגלישה\timestamp{00:01:05}}
+
+יחידת הזיכרון הבסיסית במחשב היא הביט (\textenglish{bit}), היכול לקבל אחד משני ערכים בלבד: $0$ או $1$. לפיכך נשמרים מספרים שלמים בייצוג בינארי (בסיס $2$). כל מחרוזת באורך $S$ ביטים $[b_{S-1}, \dots, b_1, b_0]$ מייצגת את המספר השלם
+\begin{equation}
+\label{eq:binary_int}
+m = \sum_{k=0}^{S-1} b_k \, 2^k, \qquad b_k \in \{0, 1\}.
+\end{equation}
+למשל, עבור ביט יחיד ($S=1$) ניתן לייצג שני מספרים בלבד ($0$ ו-$1$); עבור $S=2$ ניתן לייצג ארבעה מספרים ($00 \mapsto 0$, $01 \mapsto 1$, $10 \mapsto 2$, $11 \mapsto 3$); עבור $S=3$ מתקבלים שמונה המספרים $000,\dots,111$ המייצגים את $0,\dots,7$; והמספר $[1,0,1,1]_2$ (בסדר מהביט המשמעותי ביותר לפחות משמעותי, או $1\cdot 2^0 + 1\cdot 2^1 + 0\cdot 2^2 + 1\cdot 2^3$) מייצג את המספר $11$.
+
+באופן כללי, מילה בת $S$ ביטים מייצגת בדיוק $2^S$ ערכים שונים:
+\begin{itemize}
+  \item \textbf{שלמים אי-שליליים (\textenglish{unsigned}):} הטווח הוא מ-$0$ ועד $2^S - 1$.
+  \item \textbf{שלמים עם סימן (\textenglish{signed}):} הקצאת ביט אחד לסימן (חיובי או שלילי) מצמצמת את הגבול העליון ל-$2^{S-1} - 1$.
+\end{itemize}
+
+במחשבים ישנים (ובמערכות משובצות מדור קודם) הוקצו $S = 32$ ביטים למספר שלם, כך שהערך המרבי ללא סימן היה $2^{32} - 1 = 4{,}294{,}967{,}295 \approx 4.29 \cdot 10^9$ (ועם סימן: $2^{31} - 1 = 2{,}147{,}483{,}647$). במחשבים מודרניים מקצים כברירת מחדל $S = 64$ ביטים, מה שמאפשר לייצג שלמים אי-שליליים עד $2^{64} - 1 \approx 1.84 \cdot 10^{19}$ (ושלמים עם סימן עד $2^{63} - 1 \approx 9.22 \cdot 10^{18}$).
+
+כל עוד נשארים בתוך הטווח המותר, אריתמטיקת שלמים היא \textbf{מדויקת לחלוטין} ואינה מכניסה טעות עיגול. עם זאת, חריגה מן הגבול העליון גורמת ל\textbf{גלישת שלמים} (\textenglish{integer overflow}): המונה "מסתובב" במחזוריות וחוזר ל-$0$ (בייצוג ללא סימן) או לערך השלילי הקיצוני (בייצוג משלים ל-$2$). גם במערכות של $64$ ביט יש להישמר מגלישה בספירות עצומות או במכפלות של מספרים גדולים, ובמערכות קשיחות בעלות ייצוג קצר יותר הצטברות שגיאות תזמון ועיגול הובילה אף לכשלים הנדסיים חמורים (כגון כשל היירוט של מערכת הפטריוט במלחמת המפרץ הראשונה, שנבע משמירת זמן בייצוג בינארי מוגבל).
+
+\subsection[ייצוג בנקודה צפה ודיוק המכונה]{ייצוג בנקודה צפה ודיוק המכונה\timestamp{00:07:40}}
+
+לייצוג מספרים שאינם שלמים — וכן לייצוג מספרים הגדולים בהרבה מ-$2^{64}$ או קרובים מאוד לאפס — משתמש המחשב בשיטת \textbf{הנקודה הצפה} (\textenglish{floating point}), המבוססת על כתיב מדעי בינארי:
+\begin{equation}
+\label{eq:fp_rep}
+x = \pm \, a \cdot 2^b.
+\end{equation}
+כאן $a$ הוא \textbf{המנטיסה} (\textenglish{mantissa}, אוסף הספרות המשמעותיות של המספר) ו-$b$ הוא \textbf{המעריך} (\textenglish{exponent}, הקובע את מיקום הנקודה הבינארית). בדומה לכתיב עשרוני $a \cdot 10^b$, שינוי $b$ מזיז את הנקודה ימינה או שמאלה מבלי לשנות את מספר הספרות המשמעותיות השמורות ב-$a$. חלוקת הביטים בתקן \textenglish{IEEE 754} עבור דיוק רגיל ($32$ ביט) ודיוק כפול ($64$ ביט) מוצגת באיור~\ref{fig:fp_layout} ובטבלה~\ref{tab:ieee_precision}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % --- 32-bit Single Precision ---
+  \node[anchor=west, font=\bfseries, text=navy] at (0, 2.35) {\texthebrew{דיוק רגיל (\textenglish{Single Precision}, 32 ביט)}};
+  \draw[thick, draw=burgundy, fill=burgundybg] (0, 1.35) rectangle (0.95, 2.05);
+  \node[text=burgundy, font=\bfseries] at (0.475, 1.70) {$1$};
+  \draw[thick, draw=ochre, fill=ochrebg] (0.95, 1.35) rectangle (3.55, 2.05);
+  \node[text=ochre, font=\bfseries] at (2.25, 1.70) {\texthebrew{8 ביט ($b$)}};
+  \draw[thick, draw=navy, fill=navybg] (3.55, 1.35) rectangle (11.2, 2.05);
+  \node[text=navy, font=\bfseries] at (7.375, 1.70) {\texthebrew{23 ביט למנטיסה ($a$)}};
+  \node[anchor=west, text=slate] at (11.45, 1.70) {$\epsilon_m = 2^{-23} \approx 10^{-7}$};
+
+  % --- 64-bit Double Precision ---
+  \node[anchor=west, font=\bfseries, text=navy] at (0, 0.85) {\texthebrew{דיוק כפול (\textenglish{Double Precision}, 64 ביט)}};
+  \draw[thick, draw=burgundy, fill=burgundybg] (0, -0.15) rectangle (0.95, 0.55);
+  \node[text=burgundy, font=\bfseries] at (0.475, 0.20) {$1$};
+  \draw[thick, draw=ochre, fill=ochrebg] (0.95, -0.15) rectangle (3.15, 0.55);
+  \node[text=ochre, font=\bfseries] at (2.05, 0.20) {\texthebrew{11 ביט ($b$)}};
+  \draw[thick, draw=navy, fill=navybg] (3.15, -0.15) rectangle (11.2, 0.55);
+  \node[text=navy, font=\bfseries] at (7.175, 0.20) {\texthebrew{52 ביט למנטיסה ($a$)}};
+  \node[anchor=west, text=slate] at (11.45, 0.20) {$\epsilon_m = 2^{-52} \approx 2.2\cdot 10^{-16}$};
+
+  % Bottom legend annotations
+  \node[text=burgundy, font=\footnotesize] at (0.475, -0.55) {\texthebrew{סימן}};
+  \node[text=ochre, font=\footnotesize] at (2.05, -0.55) {\texthebrew{מעריך ($b$)}};
+  \node[text=navy, font=\footnotesize] at (7.175, -0.55) {\texthebrew{מנטיסה ($a$ — דיוק יחסי)}};
+\end{tikzpicture}
+\end{english}
+\caption{מבנה שדות הביטים בייצוג נקודה צפה לפי תקן \textenglish{IEEE 754}: ביט הסימן (אדום), שדה המעריך $b$ (כתום) ושדה המנטיסה $a$ (כחול) בדיוק רגיל ($32$ ביט) ובדיוק כפול ($64$ ביט).}
+\label{fig:fp_layout}
+\end{figure}
+
+כדי להמחיש את משמעות המנטיסה הסופית, נתבונן במספר $\frac{1}{3} = 0.3333\dots$, שאין לו ייצוג סופי לא בבסיס $10$ ולא בבסיס $2$. אילו פעל המחשב בבסיס עשרוני עם $23$ ספרות מנטיסה בלבד, הוא לא יכול היה להבחין בין $\frac{1}{3}$ לבין $\frac{1}{3} + 10^{-23}$. בייצוג בינארי של $32$ ביט ($23$ ביטים למנטיסה), סף ההבחנה היחסי הוא $2^{-23} \approx 1.19 \cdot 10^{-7}$, כלומר המחשב אינו מבחין בין $\frac{1}{3}$ לבין $\frac{1}{3} + 2^{-23}$. בייצוג של $64$ ביט ($52$ ביטים למנטיסה) יורדת שגיאת הייצוג היחסית ל-$2^{-52} \approx 2.22 \cdot 10^{-16}$.
+
+\begin{defbox}[breakable=false]{דיוק המכונה (\textenglish{Machine Accuracy})}
+כל מספר ממשי $x$ הנשמר בנקודה צפה מיוצג במחשב עד כדי שגיאה יחסית אופיינית הנקראת \textbf{דיוק המכונה} $\epsilon_m$:
+\begin{equation}
+\label{eq:machine_eps}
+x_{\mathrm{fl}} = x\,(1 \pm \delta), \qquad |\delta| \lesssim \epsilon_m,
+\end{equation}
+כאשר $\epsilon_m$ הוא המספר החיובי הקטן ביותר (עד כדי פקטור של $2$ בהתאם להגדרה) המקיים שבמחשב $1 + \epsilon_m \neq 1$:
+\begin{align}
+\label{eq:eps_values}
+\text{\hebmath{דיוק רגיל ($32$ ביט):}}\quad \epsilon_m &= 2^{-23} \approx 1.19 \cdot 10^{-7}, \nonumber\\
+\text{\hebmath{דיוק כפול ($64$ ביט):}}\quad \epsilon_m &= 2^{-52} \approx 2.22 \cdot 10^{-16}.
+\end{align}
+\end{defbox}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{C{3.6cm} C{2.6cm} C{2.6cm} C{2.1cm} R{4.1cm}}
+\toprule
+\textbf{דיוק המכונה $\epsilon_m$} & \textbf{ביטים למנטיסה ($a$)} & \textbf{ביטים למעריך ($b$)} & \textbf{ביט סימן} & \textbf{תקן ייצוג} \\
+\midrule
+$2^{-23} \approx 1.19 \cdot 10^{-7}$ & $23$ & $8$ & $1$ & דיוק רגיל ($32$ ביט) \\
+$2^{-52} \approx 2.22 \cdot 10^{-16}$ & $52$ & $11$ & $1$ & דיוק כפול ($64$ ביט) \\
+\bottomrule
+\end{tabular}
+\caption{השוואת חלוקת הביטים ודיוק המכונה בין דיוק רגיל לדיוק כפול בייצוג נקודה צפה.}
+\label{tab:ieee_precision}
+\end{table}
+
+\subsection[הצטברות טעויות עיגול ושיטת הורנר]{הצטברות טעויות עיגול ושיטת הורנר\timestamp{00:13:35}}
+
+כל פעולה אריתמטית בסיסית בנקודה צפה (חיבור, חיסור, כפל או חילוק) מכניסה טעות עיגול יחסית מסדר $\sim \epsilon_m$. כאשר אלגוריתם מבצע $N$ פעולות עוקבות, אופן הצטברות השגיאה תלוי בקורלציה בין סימני השגיאות:
+\begin{itemize}
+  \item \textbf{הצטברות אקראית (המקרה האופייני):} אם אין מנגנון המעדיף סימן מסוים, השגיאות מצטברות כהילוך אקראי (\textenglish{random walk}) בסימנים $\pm\epsilon_m$, ולכן השגיאה הכוללת גדלה כמו
+  \begin{equation}
+  \label{eq:err_rw}
+  \Delta_{\mathrm{rand}} \sim \sqrt{N}\,\epsilon_m.
+  \end{equation}
+  \item \textbf{הצטברות שיטתית (המקרה הגרוע):} אם מבנה החישוב גורם לכך שכל הטעויות נוטות לאותו כיוון, הן מצטברות ישירות:
+  \begin{equation}
+  \label{eq:err_sys}
+  \Delta_{\mathrm{sys}} \sim N\,\epsilon_m.
+  \end{equation}
+\end{itemize}
+בניתוח שגיאות זהיר יש להביא בחשבון תמיד את האפשרות השיטתית $N\epsilon_m$, וכן לזכור שגם כאשר חישוב מסוים דורש מעבר לדיוק מרובע (\textenglish{quadruple precision}, $128$ ביט), מימוש כזה אינו טריוויאלי בחומרה סטנדרטית ומאט משמעותית את הריצה.
+
+מעבר למזעור הצטברות טעויות העיגול, הקטנת מספר הפעולות $N$ חיונית גם לזמן הריצה: גם שיפור בפקטור קבוע (שאינו משנה את סדר הסיבוכיות האסימפטוטי) — כגון צמצום בפקטור $2$ — שקול להבדל שבין ריצה בת ארבע שעות לריצה בת שעתיים. שיקול עלות זה גם מסביר מדוע אין חוזרים וממצעים חישובים ארוכים אלא כאשר אמינות קיצונית מחייבת זאת (כגון יתירות משולשת והצבעת רוב במחשבי לווייני \textenglish{GPS} להתמודדות עם היפוך ביטים הנגרם מקרינה קוסמית).
+
+דוגמה קלאסית לצמצום מספר הפעולות היא הערכת פולינום. במקום לחשב כל חזקה של $x$ בנפרד עבור פולינום ממעלה רביעית,
+\begin{equation}
+\label{eq:poly_naive}
+p(x) = a + bx + cx^2 + dx^3 + ex^4,
+\end{equation}
+אשר דורש $10$ כפלים ו-$4$ חיבורים (או $7$ כפלים אם שומרים את החזקות בהדרגה), מארגנים את הביטוי בקינון באמצעות \textbf{שיטת הורנר} (\textenglish{Horner's method}):
+\begin{equation}
+\label{eq:horner}
+p(x) = a + x\Bigl(b + x\bigl(c + x(d + ex)\bigr)\Bigr).
+\end{equation}
+בצורה זו נדרשים בדיוק $4$ כפלים ו-$4$ חיבורים (ובאופן כללי, עבור פולינום ממעלה $n$, בדיוק $n$ כפלים ו-$n$ חיבורים במקום $\frac{n(n+1)}{2}$ כפלים בחישוב נאיבי), כך שנחסך הן זמן חישוב והן מספר הזדמנויות להצטברות טעויות עיגול.
+
+\subsection{חיסור מספרים קרובים ופתרון יציב של משוואה ריבועית}
+
+אחת התופעות המסוכנות ביותר באריתמטיקת נקודה צפה היא \textbf{ביטול קטסטרופלי} (\textenglish{catastrophic cancellation}), המתרחש כאשר מחסרים שני מספרים קרובים מאוד זה לזה. הספרות המשמעותיות המובילות של שני המספרים זהות ומבטלות זו את זו, כך שבהפרש הקטן נותרות בעיקר ספרות העיגול הזניחות ממילא — והשגיאה היחסית בתוצאה מתפוצצת.
+
+דוגמה מובהקת היא פתרון המשוואה הריבועית
+\begin{equation}
+\label{eq:quad_eq}
+ax^2 + bx + c = 0.
+\end{equation}
+לשורשי המשוואה קיימות שתי נוסחאות שקולות אלגברית (המתקבלות זו מזו בהכפלת המונה והמכנה בצמוד):
+\begin{equation}
+\label{eq:quad_two_forms}
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\qquad \text{\hebmath{או}} \qquad
+x = \frac{2c}{-b \mp \sqrt{b^2 - 4ac}}.
+\end{equation}
+כאשר $|4ac| \ll b^2$ (כלומר $a$ או $c$ קטנים מאוד ביחס ל-$b$), מתקיים $\sqrt{b^2 - 4ac} \approx |b|$. לכן, באחד משני השורשים בנוסחה הסטנדרטית מחסרים שני מספרים כמעט שווים (כאשר $-b$ ו-$\pm\sqrt{b^2-4ac}$ מופיעים בסימנים מנוגדים). אם השורש האמיתי קרוב לאפס, השגיאה המוחלטת בהפרש היא מסדר $\pm \epsilon_m |b|$, והשגיאה היחסית בשורש הקטן עלולה להגיע לעשרות אחוזים ואף ל-$100\%$.
+
+כדי למנוע ביטול קטסטרופלי, מחשבים תמיד \textbf{רק} את הצירוף שבו $-b$ והשורש הם \textbf{בעלי אותו סימן}, ומסיקים את השורש השני מנוסחאות וייטה ($x_1 x_2 = c/a$):
+
+\begin{defbox}[breakable=false]{הנוסחה היציבה לפתרון משוואה ריבועית}
+עבור $ax^2 + bx + c = 0$ עם $b^2 - 4ac \ge 0$, מגדירים את משתנה העזר
+\begin{equation}
+\label{eq:quad_stable}
+q = -b - \mathrm{sgn}(b)\sqrt{b^2 - 4ac}, \qquad
+x_1 = \frac{q}{2a}, \qquad
+x_2 = \frac{2c}{q}.
+\end{equation}
+בבחירה זו שני המחוברים ב-$q$ הם תמיד שווי סימן, כך שאין חיסור של מספרים קרובים. בגבול $c \to 0$ מקבלים $q \to -2b$ ולכן $x_2 \to 0$ בדיוק מלא, ובגבול $a \to 0$ מתקבלים $x_1 \to \infty$ ו-$x_2 \to -c/b$ כהלכה.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{אימות אלגברי והדגמה נומרית לביטול קטסטרופלי}
+נבדוק ישירות שמשוואה~\eqref{eq:quad_stable} אכן מקיימת את נוסחאות וייטה. ראשית, המכפלה היא $x_1 x_2 = \frac{q}{2a}\cdot\frac{2c}{q} = \frac{c}{a}$. שנית, מאחר ש-$q = -\mathrm{sgn}(b)\bigl(|b| + \sqrt{b^2-4ac}\bigr)$, מתקיים
+\[
+q^2 + 4ac = \bigl(b^2 + 2|b|\sqrt{b^2-4ac} + b^2 - 4ac\bigr) + 4ac = 2|b|\bigl(|b| + \sqrt{b^2-4ac}\bigr) = -2b\,q,
+\]
+ולכן סכום השורשים הוא $x_1 + x_2 = \frac{q^2 + 4ac}{2aq} = -\frac{b}{a}$.
+
+להמחשת ההבדל הנומרי בדיוק כפול ($64$ ביט), ניקח $a = 1$, $b = 10^8$ ו-$c = 1$. השורש הקטן המדויק הוא $x_2 \approx -10^{-8}$. חישוב ישיר באמצעות $\frac{-b + \sqrt{b^2-4ac}}{2a}$ ב-\textenglish{float64} מניב $x_2^{\mathrm{naive}} \approx -7.45 \cdot 10^{-9}$ — שגיאה יחסית עצומה של $25.5\%$! לעומת זאת, הנוסחה היציבה $x_2 = \frac{2c}{q}$ מחזירה $-1.0000000000000000 \cdot 10^{-8}$ בדיוק מכונה מלא.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 2: TRUNCATION ERRORS AND NUMERICAL INSTABILITY
+% ==============================================================================
+\clearpage
+
+\section{טעויות קטימה ואי-יציבות נומרית}
+
+\subsection[טעויות קטימה מול טעויות עיגול]{טעויות קטימה מול טעויות עיגול\timestamp{00:22:45}}
+
+בניגוד לטעויות העיגול שמקורן בחומרת המחשב, \textbf{טעויות קטימה} (\textenglish{truncation errors}) נובעות מן הקירוב המתמטי שבאלגוריתם עצמו. גם אילו עבדנו במחשב היפותטי בעל $1024$ ביטים או דיוק אינסופי — שבו טעויות העיגול נעלמות לחלוטין — טעויות הקטימה היו נותרות בעינן.
+
+דוגמת היסוד היא גזירה נומרית של פונקציה $f(x)$. ההגדרה האנליטית של הנגזרת דורשת נטילת גבול $h \to 0$, שאין אפשרות לבצעו נומרית:
+\begin{equation}
+\label{eq:deriv_limit}
+\frac{df}{dx} = \lim_{h \to 0}\frac{f(x+h) - f(x)}{h} \;\approx\; \frac{f(x+h) - f(x)}{h}.
+\end{equation}
+בפועל בוחרים צעד סופי וקטן $h$ (כגון $0.1$, $0.01$ או $0.001$) ומסתפקים בהפרש הסופי. כדי להעריך את השגיאה הנובעת מבחירה זו, מפתחים את $f(x+h)$ בטור טיילור סביב $x$:
+\begin{equation}
+\label{eq:taylor_fwd_intro}
+f(x+h) = f(x) + h f'(x) + \frac{1}{2} h^2 f''(x) + \frac{1}{6} h^3 f'''(x) + \cdots.
+\end{equation}
+הקירוב $f'(x) \approx \frac{f(x+h)-f(x)}{h}$ שקול לשמירת שני האיברים הראשונים בלבד ולהזנחת כל האיברים החל מ-$\frac{1}{2}h^2 f''(x)$. העברת אגפים וחלוקה ב-$h$ מניבות
+\begin{equation}
+\label{eq:trunc_fwd_exact}
+f'(x) = \frac{f(x+h) - f(x)}{h} - \frac{1}{2} h f''(x) - \frac{1}{6} h^2 f'''(x) - \cdots.
+\end{equation}
+בהנחה שהנגזרת השנייה $f''(x)$ אינה מתבדרת ואינה מתאפסת בנקודה (כלומר $f''(x) = O(1)$), האיבר המוביל שהוזנח הוא $-\frac{1}{2}h f''(x)$ — טעות קטימה מסדר $O(h)$. שימו לב לחלוקה ב-$h$: אף שהאיבר הראשון שהושמט בפיתוח של $f(x+h)$ הוא מסדר $O(h^2)$, לאחר החלוקה ב-$h$ מתקבלת שגיאה ליניארית ב-$h$ עבור הנגזרת $f'(x)$. (במונחי שארית לגראנז', קיימת נקודה $\xi \in (x, x+h)$ שבה טעות הקטימה המדויקת היא $-\frac{1}{2} h f''(\xi)$.)
+
+הבדל מהותי בין שני סוגי הטעויות, המסוכם בטבלה~\ref{tab:roundoff_vs_trunc}, הוא מידת השליטה שלנו בהן: $\epsilon_m$ הוא נתון קבוע של הארכיטקטורה (תקן הייצוג), בעוד $h$ הוא פרמטר חופשי הנתון לבחירתנו.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{R{5.7cm} R{5.7cm} R{3.6cm}}
+\toprule
+\textbf{טעות קטימה (\textenglish{Truncation})} & \textbf{טעות עיגול (\textenglish{Roundoff})} & \textbf{מאפיין} \\
+\midrule
+האלגוריתם המתמטי (הזנחת איברים בטור או מעבר לגבול סופי) & מגבלת החומרה בייצוג מספרים במספר סופי של ביטים & מקור השגיאה \\
+גודל הצעד $h$ (פרמטר הניתן לבחירה חופשית) & דיוק המכונה $\epsilon_m$ (קבוע עבור דיוק נתון) & פרמטר אופייני \\
+לא משתנה כלל (מתקיימת גם בדיוק אינסופי) & קטנה משמעותית ($10^{-7} \to 2.2\cdot 10^{-16}$) & השפעת הגדלת מספר הביטים \\
+קטנה ככל ש-$h \to 0$ (כגון $O(h)$ או $O(h^2)$) & עלולה לגדול ככל ש-$h \to 0$ עקב חיסור מספרים קרובים & התנהגות בהקטנת $h$ \\
+\bottomrule
+\end{tabular}
+\caption{השוואה עקרונית בין טעויות עיגול לטעויות קטימה באנליזה נומרית.}
+\label{tab:roundoff_vs_trunc}
+\end{table}
+
+\subsection[אי-יציבות נומרית ודוגמת חזקות יחס הזהב]{אי-יציבות נומרית ודוגמת חזקות יחס הזהב\timestamp{00:29:50}}
+
+במרבית החישובים הפשוטים, טעויות העיגול וטעויות הקטימה פועלות בנפרד ואינן מעצימות זו את זו. אולם קיימת מחלקה קריטית של בעיות ואלגוריתמים הסובלים מ\textbf{אי-יציבות נומרית} (\textenglish{numerical instability}): על הנייר, באריתמטיקה מדויקת, האלגוריתם תקין לחלוטין; אך במחשב, כל טעות עיגול זעירה מסדר $\epsilon_m$ מוגברת מצעד לצעד (לעיתים בקצב אקספוננציאלי) עד שהתוצאה מאבדת כל קשר לפתרון האמיתי.
+
+כדי להדגים תופעה זו בצורה שקופה ומדויקת, נתבונן ביחס הזהב (\textenglish{golden mean}) בגרסתו הקטנה מ-$1$. יחס זה מופיע באופן טבעי כגבול היחס בין איברים סמוכים בסדרת פיבונאצ'י $a_n = a_{n-1} + a_{n-2}$ ($1, 1, 2, 3, 5, 8, \dots$ — למשל בספירת אבותיו של דבור זכר לאורך דורות, שבו לכל זכר אֵם אחת בלבד בעוד לכל נקבה שני הורים):
+\begin{equation}
+\label{eq:golden_def}
+\phi = \lim_{n \to \infty}\frac{a_{n-1}}{a_n} = \frac{\sqrt{5}-1}{2} \approx 0.618034 < 1.
+\end{equation}
+(למספר $\phi$ גם תכונה ידועה בתורת המספרים: הוא המספר האי-רציונלי שמתכנס הכי לאט בקירובי שברים משולבים.)
+
+נחשב את $\phi^2$ ישירות:
+\begin{equation}
+\label{eq:phi_sq}
+\phi^2 = \left(\frac{\sqrt{5}-1}{2}\right)^2 = \frac{5 - 2\sqrt{5} + 1}{4} = \frac{3 - \sqrt{5}}{2} = 1 - \frac{\sqrt{5}-1}{2} = 1 - \phi.
+\end{equation}
+מהזהות $\phi^2 = 1 - \phi = \phi^0 - \phi^1$ מתקבל, בהכפלה ב-$\phi^{n-2}$, יחס הרקורסיה המדויק לכל חזקה טבעית $n \ge 2$:
+\begin{equation}
+\label{eq:phi_recursion}
+\phi^n = \phi^{n-2} - \phi^{n-1}, \qquad \phi^0 = 1, \qquad \phi^1 = \frac{\sqrt{5}-1}{2}.
+\end{equation}
+לכאורה, משוואה~\eqref{eq:phi_recursion} מציעה דרך אלגנטית ומהירה לחשב חזקות גבוהות כגון $\phi^{100}$ באמצעות פעולות חיסור בלבד, ללא כפל כלל. בפועל, אם מריצים רקורסיה זו במחשב (אפילו בדיוק כפול של $64$ ביט), מתקבלת תוצאה שגויה לחלוטין: בעוד הערך האמיתי הוא $\phi^{100} \approx 1.26 \cdot 10^{-21}$, החישוב הרקורסיבי מניב $\phi^{100}_{\mathrm{rec}} \approx -1.92 \cdot 10^4$ — סטייה של כ-$25$ סדרי גודל ואף סימן שגוי!
+
+\subsection[ניתוח אי-היציבות באמצעות לכסון מטריצות]{ניתוח אי-היציבות באמצעות לכסון מטריצות\timestamp{00:42:15}}
+
+הסיבה לקריסת הרקורסיה טמונה בכך שהמשוואה הריבועית $x^2 + x - 1 = 0$ (שממנה נגזרה $\phi^2 = 1 - \phi$) היא משוואה ממעלה שנייה, ולכן יש ליחס הרקורסיה~\eqref{eq:phi_recursion} \textbf{פתרון נוסף}:
+\begin{equation}
+\label{eq:theta_def}
+\theta = -\frac{\sqrt{5}+1}{2} \approx -1.618034.
+\end{equation}
+גם $\theta$ מקיים $\theta^2 = 1 - \theta$ ולכן $\theta^n = \theta^{n-2} - \theta^{n-1}$. אך בעוד $|\phi| < 1$ דועך אקספוננציאלית לאפס, מתקיים $|\theta| > 1$, כך שחזקותיו $\theta^n$ גדלות אקספוננציאלית (תוך החלפת סימן בכל צעד).
+
+ננתח זאת באופן מדויק באמצעות ניסוח מטריציוני. נכתוב את צעד הרקורסיה~\eqref{eq:phi_recursion} כמכפלת מטריצת המעבר $M$:
+\begin{equation}
+\label{eq:matrix_step}
+\begin{pmatrix} \phi^n \\ \phi^{n-1} \end{pmatrix}
+= \underbrace{\begin{pmatrix} -1 & 1 \\ 1 & 0 \end{pmatrix}}_{M}
+\begin{pmatrix} \phi^{n-1} \\ \phi^{n-2} \end{pmatrix}.
+\end{equation}
+השורה הראשונה משחזרת את $\phi^n = -\phi^{n-1} + \phi^{n-2}$, והשורה השנייה היא הזהות $\phi^{n-1} = \phi^{n-1}$. הפעלה חוזרת של $M$ מהווקטור ההתחלתי $\binom{\phi}{1}$ נותנת עבור כל $n \ge 1$ (ובפרט עבור $n = 100$):
+\begin{equation}
+\label{eq:matrix_power}
+\begin{pmatrix} \phi^n \\ \phi^{n-1} \end{pmatrix}
+= M^{n-1} \begin{pmatrix} \phi \\ 1 \end{pmatrix},
+\qquad\text{\hebmath{ובפרט}}\qquad
+\begin{pmatrix} \phi^{100} \\ \phi^{99} \end{pmatrix}
+= \begin{pmatrix} -1 & 1 \\ 1 & 0 \end{pmatrix}^{99}
+\begin{pmatrix} \phi \\ 1 \end{pmatrix}.
+\end{equation}
+
+כדי לחשב את $M^{n-1}$ באנליזה מדויקת, נלכסן את המטריצה $M$. נרשום תחילה את הזהויות האלגבריות השימושיות בין השורשים $\phi$ ו-$\theta$:
+\begin{align}
+\label{eq:phi_theta_identities}
+\phi^2 &= \frac{3-\sqrt{5}}{2}, & \theta^2 &= \frac{3+\sqrt{5}}{2}, & \phi^2 - \theta^2 &= -\sqrt{5}, \nonumber\\
+\theta + \phi &= -1, & \phi - \theta &= \sqrt{5}, & \theta\phi &= -\frac{(\sqrt{5}+1)(\sqrt{5}-1)}{4} = -1.
+\end{align}
+נגדיר כעת את זוג המטריצות ההופכיות זו לזו:
+\begin{equation}
+\label{eq:AB_def}
+A = \begin{pmatrix} \theta & 1 \\ \phi & 1 \end{pmatrix}, \qquad
+B = \frac{1}{\sqrt{5}}\begin{pmatrix} -1 & 1 \\ \phi & -\theta \end{pmatrix}.
+\end{equation}
+בדיקה ישירה בעזרת הזהויות~\eqref{eq:phi_theta_identities} מאמתת ש-$AB = BA = \idop$, וכן שמטריצת המעבר מתלכסנת לצורה $M = B D A$ כאשר $D = \mathrm{diag}(\theta, \phi)$:
+\begin{align}
+\label{eq:BDA_check}
+B\begin{pmatrix} \theta & 0 \\ 0 & \phi \end{pmatrix}
+&= \frac{1}{\sqrt{5}}\begin{pmatrix} -\theta & \phi \\ \phi\theta & -\theta\phi \end{pmatrix}, \nonumber\\
+B\begin{pmatrix} \theta & 0 \\ 0 & \phi \end{pmatrix} A
+&= \frac{1}{\sqrt{5}}\begin{pmatrix} \phi^2 - \theta^2 & \phi - \theta \\ \phi\theta(\theta - \phi) & 0 \end{pmatrix}
+= \frac{1}{\sqrt{5}}\begin{pmatrix} -\sqrt{5} & \sqrt{5} \\ (-1)(-\sqrt{5}) & 0 \end{pmatrix}
+= \begin{pmatrix} -1 & 1 \\ 1 & 0 \end{pmatrix} = M.
+\end{align}
+מכיוון ש-$AB = \idop$, בהכפלת $M^{n-1} = (BDA)(BDA)\cdots(BDA)$ מצטמצמים כל זוגות ה-$AB$ הפנימיים, ונותר להעלות בחזקה את המטריצה האלכסונית בלבד:
+\begin{equation}
+\label{eq:Mn_diag}
+\begin{pmatrix} \phi^n \\ \phi^{n-1} \end{pmatrix}
+= B \begin{pmatrix} \theta^{n-1} & 0 \\ 0 & \phi^{n-1} \end{pmatrix} A \begin{pmatrix} \phi \\ 1 \end{pmatrix}.
+\end{equation}
+
+כעת נבחן את פעולת $A$ על הווקטור ההתחלתי המדויק $\binom{\phi}{1}$:
+\begin{equation}
+\label{eq:A_init}
+A\begin{pmatrix} \phi \\ 1 \end{pmatrix}
+= \begin{pmatrix} \theta\phi + 1 \\ \phi^2 + 1 \end{pmatrix}
+= \begin{pmatrix} 0 \\ \frac{5-\sqrt{5}}{2} \end{pmatrix}.
+\end{equation}
+באריתמטיקה מדויקת הרכיב העליון הוא \textbf{אפס זהותי} (שכן $\theta\phi + 1 = 0$), ולכן המצב העצמי המתבדר $\theta^{n-1}$ מוכפל באפס ואינו מופיע כלל בתוצאה המדויקת:
+\begin{equation}
+\label{eq:exact_result}
+\begin{pmatrix} \phi^n \\ \phi^{n-1} \end{pmatrix}
+= B\,\phi^{n-1}\begin{pmatrix} 0 \\ \frac{5-\sqrt{5}}{2} \end{pmatrix}.
+\end{equation}
+
+אולם במחשב, המספר האי-רציונלי $\phi$ מיוצג רק עד כדי שגיאת עיגול $\epsilon \sim \epsilon_m$. לפיכך הרכיב העליון של $A\binom{\phi_{\mathrm{fl}}}{1}$ איננו $0$ אלא גודל זעיר $\epsilon \neq 0$ (בדיוק כפול ערכו כ-$-1.21 \cdot 10^{-16}$). רכיב זעיר זה מוכפל במצב העצמי הלא יציב וגדל אקספוננציאלית:
+\begin{equation}
+\label{eq:instability_growth}
+\phi^n_{\mathrm{rec}} = \phi^n + c_0\,\theta^n, \qquad |c_0| \sim \epsilon_m, \qquad |\theta|^n \approx (1.618)^n.
+\end{equation}
+השגיאה משתלטת לחלוטין על הפתרון האמיתי ברגע ש-$|c_0||\theta|^n \sim \phi^n$, כלומר כאשר
+\begin{equation}
+\label{eq:crossover_n}
+\left|\frac{\theta}{\phi}\right|^n = \phi^{-2n} \sim \frac{1}{\epsilon_m}
+\quad\Longrightarrow\quad
+n_{\mathrm{crit}} \approx \frac{\ln(1/\epsilon_m)}{2\ln(1/\phi)} \approx \frac{36.0}{0.962} \approx 38\text{--}40.
+\end{equation}
+כפי שממחישה הסימולציה המדויקת בדיוק כפול באיור~\ref{fig:golden_instability}, החל מ-$n \approx 40$ הטעות האקספוננציאלית מוחקת לחלוטין את הפתרון הדועך $\phi^n$ וממריאה ל-$|\phi^{100}_{\mathrm{rec}}| \approx 1.9 \cdot 10^4$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_golden_instability.pdf}
+\end{english}
+\caption{השוואה בסקאלה חצי-לוגריתמית בין הערך המדויק $\phi^n$ (כחול) לבין החישוב הרקורסיבי $\phi^n_{\mathrm{rec}} = \phi^{n-2}_{\mathrm{rec}} - \phi^{n-1}_{\mathrm{rec}}$ בדיוק כפול (אדום). החל מ-$n \approx 40$ (קו אנכי אפור) משתלט המצב הטפילי המתבדר $\propto |\theta|^n \approx 1.618^n$ (קו כתום מקווקו), ועד $n = 100$ נוצר פער של כ-$25$ סדרי גודל.}
+\label{fig:golden_instability}
+\end{figure}
+
+\begin{aibox}[breakable=false]{מבט נוסף: מדוע הפעלת הרקורסיה לאחור יציבה?}
+הרקורסיה $\phi^n = \phi^{n-2} - \phi^{n-1}$ לא יציבה בכיוון $n$ עולה משום שהערך העצמי הדומיננטי של $M$ מקיים $|\theta| > 1 > \phi$. אם הופכים את כיוון הרקורסיה ל-$\phi^{n-2} = \phi^n + \phi^{n-1}$, מטריצת המעבר ההפוכה $M^{-1} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ היא בעלת ערכים עצמיים $\phi^{-1} \approx 1.618$ ו-$\theta^{-1} \approx -0.618$: כעת דווקא המצב המבוקש $\phi^n$ הוא המצב העצמי הדומיננטי בעוד המצב הטפילי $\theta^n$ דועך אקספוננציאלית! עיקרון זה (רקורסיה לאחור, \textenglish{backward recursion}) משמש כשיטת תקן בחישוב פונקציות בסל ופונקציות מיוחדות אחרות.
+\end{aibox}
+
+\begin{rulebox}[breakable=false]{אי-יציבות במשוואות דיפרנציאליות וכלל עבודה}
+תופעה זהה מתרחשת לעיתים קרובות בפתרון נומרי של משוואות דיפרנציאליות (כפי שיוצג בהמשך הקורס): בכל פעם שלמשוואה או לסכמת הדיסקרטיזציה קיים מצב מתבדר — כגון פתרון $\propto e^{+t}$ במשוואה $\frac{d^2x}{dt^2} = x$ כאשר מחפשים את הפתרון הדועך $e^{-t}$, או חציית סף אי-יציבות כמו $x < 0$ במשוואה הלא-ליניארית $\frac{dx}{dt} = -x^2$ — כל טעות עיגול זעירה מעוררת את המצב המתבדר וגורמת לפיצוץ הפתרון.
+
+\textbf{כלל אצבע:} תיקוני טלאי (\textenglish{ad-hoc}) בקוד, כגון קביעת ערך מלאכותי $10^{-10}$ כאשר משתנה יורד מתחת לאפס, \textbf{אינם פותרים} אי-יציבות נומרית אלא רק מסווים אותה זמנית. יש לזהות את מקור המצב המתבדר ולהחליף את האלגוריתם באלגוריתם יציב.
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 3: NUMERICAL DIFFERENTIATION AND OPTIMAL STEP SIZE
+% ==============================================================================
+\clearpage
+
+\section{גזירה נומרית וגודל הצעד האופטימלי}
+
+\subsection[הנגזרת החד-צדדית והמאזן בין קטימה לעיגול]{הנגזרת החד-צדדית והמאזן בין קטימה לעיגול\timestamp{00:57:05}}
+
+כאשר פונקציה $f(x)$ אינה נתונה בצורה אנליטית פשוטה (או מתקבלת כתוצאת חישוב נומרי), גזירתה במחשב נעשית על ידי דגימת ערכי הפונקציה בנקודות סמוכות ושימוש בקירוב ליניארי מקומי. הקירוב הפשוט ביותר הוא \textbf{הנגזרת החד-צדדית} (\textenglish{forward difference}),
+\begin{equation}
+\label{eq:fwd_diff}
+f'(x) \approx \frac{f(x+h) - f(x)}{h},
+\end{equation}
+המחשבת את שיפוע המיתר המחבר את $(x, f(x))$ ואת $(x+h, f(x+h))$, כמתואר באיור~\ref{fig:secant_tangent}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.15, >=Stealth, font=\small]
+  % Axes
+  \draw[->, slate, thick] (-0.3, 0) -- (6.3, 0) node[right, text=slate] {$x$};
+  \draw[->, slate, thick] (0, -0.3) -- (0, 3.6) node[above, text=slate] {$f(x)$};
+
+  % Smooth convex curve f(x) = 0.28 + 0.14*(x-0.6)^2 + 0.22*(x-0.6)
+  % Let's use clean quadratic: y = 0.4 + 0.11*x^2 + 0.08*x on [0.4, 5.6]
+  \draw[navy, very thick, domain=0.45:5.55, samples=80]
+    plot (\x, {0.35 + 0.09*(\x)^2 + 0.06*\x});
+
+  % Reference points: x-h = 1.4, x = 3.0, x+h = 4.6
+  % y(1.4) = 0.35 + 0.09*1.96 + 0.084 = 0.6104
+  % y(3.0) = 0.35 + 0.81 + 0.18 = 1.34
+  % y(4.6) = 0.35 + 0.09*21.16 + 0.276 = 2.5304
+  % Tangent slope at x=3: y'(3) = 0.18*3 + 0.06 = 0.60
+  % Tangent line: y = 1.34 + 0.60*(x - 3)
+  \draw[burgundy, thick, dashed, domain=1.1:5.15]
+    plot (\x, {1.34 + 0.60*(\x - 3.0)});
+
+  % Forward secant: through (3.0, 1.34) and (4.6, 2.5304), slope = 1.1904/1.6 = 0.744
+  \draw[ochre, thick, domain=2.55:5.15]
+    plot (\x, {1.34 + 0.744*(\x - 3.0)});
+
+  % Symmetric secant: through (1.4, 0.6104) and (4.6, 2.5304), slope = 1.92/3.2 = 0.60 (parallel to tangent for quadratic!)
+  \draw[navy, thick, dotted, domain=0.95:5.05]
+    plot (\x, {0.6104 + 0.60*(\x - 1.4)});
+
+  % Vertical dashed drops to x-axis
+  \draw[slate, dashed, thin] (1.4, 0) -- (1.4, 0.6104);
+  \draw[slate, dashed, thin] (3.0, 0) -- (3.0, 1.34);
+  \draw[slate, dashed, thin] (4.6, 0) -- (4.6, 2.5304);
+
+  % Tick labels
+  \node[below, text=slate] at (1.4, -0.05) {$x-h$};
+  \node[below, text=slate] at (3.0, -0.05) {$x$};
+  \node[below, text=slate] at (4.6, -0.05) {$x+h$};
+
+  % Points on curve
+  \fill[navy] (1.4, 0.6104) circle (2.2pt);
+  \fill[burgundy] (3.0, 1.34) circle (2.4pt);
+  \fill[ochre] (4.6, 2.5304) circle (2.2pt);
+
+  % Clean labels clear of lines
+  \node[lblbg=ochre, anchor=west] at (5.15, 2.95) {\texthebrew{מיתר חד־צדדי}};
+  \node[lblbg=burgundy, anchor=west] at (5.15, 2.15) {\texthebrew{משיק מדויק $f'(x)$}};
+  \node[lblbg=navy, anchor=east] at (2.75, 2.35) {\texthebrew{מיתר סימטרי (מקביל למשיק בפרבולה)}};
+  \draw[->, navy, thin] (2.45, 2.12) -- (2.95, 1.56);
+\end{tikzpicture}
+\end{english}
+\caption{השוואה גיאומטרית של קירובי הנגזרת: המשיק המדויק בנקודה $x$ (קו אדום מקווקו), המיתר החד-צדדי בין $x$ ל-$x+h$ (כתום), והמיתר הסימטרי בין $x-h$ ל-$x+h$ (קו כחול מנוקד), אשר עבור פונקציה ריבועית מקביל בדיוק למשיק.}
+\label{fig:secant_tangent}
+\end{figure}
+
+נבחן כדוגמת בוחן את גזירת $f(x) = \sin x$ בנקודה $x = 0.5$, שבה הערך האנליטי המדויק הוא
+\begin{equation}
+\label{eq:sin_exact}
+\left.\frac{d}{dx}\sin x\right|_{x=0.5} = \cos(0.5) \approx 0.8775825619.
+\end{equation}
+בחירה של צעד $h = 0.01$ בנגזרת החד-צדדית נותנת $\frac{\sin(0.51)-\sin(0.5)}{0.01} \approx 0.8751708279$ — שגיאה של כ-$2.4 \cdot 10^{-3}$, המתאימה בדיוק לטעות הקטימה $\frac{1}{2}h|f''(0.5)| = \frac{1}{2}(0.01)\sin(0.5) \approx 2.40 \cdot 10^{-3}$.
+
+לכאורה, מאחר ש-$h$ נתון לבחירתנו, אפשר היה להקטין אותו ללא גבול (למשל $h = 10^{-58}$) ולחסל כליל את טעות הקטימה. אולם כאן נכנס לתמונה המתח העמוק שבין טעות הקטימה לטעות העיגול:
+\begin{itemize}
+  \item \textbf{הערה טכנית על ייצוג $h$:} במעבר מ-$x$ ל-$x+h'$ עבור צעד רצוי $h'$ (כגון $0.01$), המספר $x+h'$ אינו בהכרח מיוצג במדויק בבינארי, כך שהמרווח האמיתי שנשמר במחשב שונה מ-$h'$ בכ-$\epsilon_m$. כדי למנוע שגיאת ייצוג נוספת ב-$h$ עצמו, מקובל להגדיר
+  \begin{equation}
+  \label{eq:exact_h_trick}
+  \mathrm{temp} = x + h', \qquad h = \mathrm{temp} - x,
+  \end{equation}
+  כך שהערך $h$ המשמש במכנה הוא בדיוק ההפרש המיוצג במחשב.
+  \item \textbf{התעצמות טעות העיגול ב-$h \to 0$:} בכל הערכה של הפונקציה בנקודה צפה מתקבלת שגיאה מוחלטת מסדר $\epsilon_m |f(x)|$. כאשר מחסרים שני מספרים קרובים $f(x+h)$ ו-$f(x)$, המונה האמיתי $f(x+h)-f(x) \approx h f'(x)$ שואף לאפס, בעוד אי-הוודאות במונה נותרת מסדר $\epsilon_m |f(x)|$. החלוקה ב-$h$ מגבירה את טעות העיגול ביחס הפוך ל-$h$:
+  \begin{equation}
+  \label{eq:roundoff_diff}
+  \Delta_{\mathrm{round}}\!\left[\frac{f(x+h)-f(x)}{h}\right] \approx \frac{\epsilon_m |f(x)|}{h}.
+  \end{equation}
+  בפרט, עבור $h$ קטן מדי ($h \lesssim \epsilon_m |x|$), הערכים $f(x+h)$ ו-$f(x)$ מתלכדים במחשב, המונה מתאפס לחלוטין, והשגיאה המוחלטת מתייצבת על $|f'(x)|$ ($100\%$ שגיאה יחסית).
+\end{itemize}
+
+חיבור שתי התרומות נותן את חסם השגיאה הכוללת בנגזרת החד-צדדית:
+\begin{equation}
+\label{eq:total_err_fwd}
+\Delta_{\mathrm{fwd}}(h) = \frac{1}{2} h |f''(x)| + \frac{\epsilon_m |f(x)|}{h}.
+\end{equation}
+לשגיאה זו קיים מינימום מובהק המתקבל מגזירה לפי $h$ והשוואה לאפס:
+\begin{equation}
+\label{eq:opt_fwd_deriv}
+\frac{d\Delta_{\mathrm{fwd}}}{dh} = \frac{1}{2}|f''(x)| - \frac{\epsilon_m |f(x)|}{h^2} = 0
+\quad\Longrightarrow\quad
+h_{\mathrm{opt}}^{\mathrm{fwd}} = \sqrt{\frac{2\epsilon_m |f(x)|}{|f''(x)|}}.
+\end{equation}
+הצבת $h_{\mathrm{opt}}^{\mathrm{fwd}}$ חזרה במשוואה~\eqref{eq:total_err_fwd} נותנת את השגיאה המינימלית הניתנת להשגה בשיטה זו:
+\begin{equation}
+\label{eq:min_err_fwd}
+\Delta_{\mathrm{fwd}}\!\left(h_{\mathrm{opt}}^{\mathrm{fwd}}\right) = \sqrt{2\epsilon_m |f(x)|\,|f''(x)|}.
+\end{equation}
+כאשר $f$ ו-$f''$ הם מסדר $O(1)$ (בדוגמת $f(x)=\sin x$ מתקיים $|f''(x)| = |f(x)| = \sin x$), מתקבל סקיילינג אוניברסלי:
+\begin{equation}
+\label{eq:scaling_fwd}
+h_{\mathrm{opt}}^{\mathrm{fwd}} \sim \sqrt{\epsilon_m}, \qquad \Delta_{\mathrm{fwd}}\!\left(h_{\mathrm{opt}}^{\mathrm{fwd}}\right) \sim \sqrt{\epsilon_m}.
+\end{equation}
+בדיוק כפול ($\epsilon_m \approx 2.22 \cdot 10^{-16}$), הצעד האופטימלי הוא $h_{\mathrm{opt}}^{\mathrm{fwd}} \approx 2.1 \cdot 10^{-8}$ והשגיאה המינימלית היא כ-$10^{-8}$ בלבד — כלומר מאבדים כמחצית ממספר הספרות המשמעותיות של המחשב!
+
+\subsection[הנגזרת הסימטרית ושיפור סדר הדיוק]{הנגזרת הסימטרית ושיפור סדר הדיוק\timestamp{01:12:25}}
+
+ניתן לשפר דרמטית את סדר הדיוק ללא מאמץ מיוחד על ידי מעבר ל\textbf{נגזרת הסימטרית} (\textenglish{symmetric difference}):
+\begin{equation}
+\label{eq:sym_diff}
+f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}.
+\end{equation}
+כדי לחשב את טעות הקטימה שלה, נפתח בטור טיילור את שני הערכים $f(x+h)$ ו-$f(x-h)$ סביב $x$:
+\begin{align}
+\label{eq:taylor_sym}
+f(x+h) &= f(x) + h f'(x) + \frac{1}{2} h^2 f''(x) + \frac{1}{6} h^3 f'''(x) + \frac{1}{24} h^4 f^{(4)}(x) + \cdots, \nonumber\\
+f(x-h) &= f(x) - h f'(x) + \frac{1}{2} h^2 f''(x) - \frac{1}{6} h^3 f'''(x) + \frac{1}{24} h^4 f^{(4)}(x) - \cdots.
+\end{align}
+בחיסור המשוואות מתבטלים \textbf{כל האיברים הזוגיים} ($f$, $f''$, $f^{(4)}$, \dots), שכן הם מופיעים באותו סימן, ונותרים האיברים האי-זוגיים בלבד:
+\begin{equation}
+\label{eq:sym_sub}
+f(x+h) - f(x-h) = 2h f'(x) + \frac{1}{3} h^3 f'''(x) + O(h^5).
+\end{equation}
+חלוקה ב-$2h$ מניבה את הביטוי המדויק של טעות הקטימה הסימטרית:
+\begin{equation}
+\label{eq:sym_trunc}
+\frac{f(x+h) - f(x-h)}{2h} = f'(x) + \frac{1}{6} h^2 f'''(x) + O(h^4).
+\end{equation}
+ביטול איבר ה-$h f''$ מעלה את סדר ההתכנסות מ-$O(h)$ ל-$O(h^2)$: הקטנת $h$ פי $2$ מקטינה את טעות הקטימה פי $4$, והקטנת $h$ פי $10$ מקטינה אותה פי $100$.
+
+בהתחשב בכך שטעות העיגול בהפרש המחולק ב-$2h$ נותרת מסדר $\frac{\epsilon_m |f(x)|}{h}$, השגיאה הכוללת בנגזרת הסימטרית היא
+\begin{equation}
+\label{eq:total_err_sym}
+\Delta_{\mathrm{sym}}(h) = \frac{1}{6} h^2 |f'''(x)| + \frac{\epsilon_m |f(x)|}{h}.
+\end{equation}
+גזירה לפי $h$ והשוואה לאפס מניבות את הצעד האופטימלי ואת השגיאה המינימלית:
+\begin{equation}
+\label{eq:opt_sym_deriv}
+\frac{d\Delta_{\mathrm{sym}}}{dh} = \frac{1}{3} h |f'''(x)| - \frac{\epsilon_m |f(x)|}{h^2} = 0
+\quad\Longrightarrow\quad
+h_{\mathrm{opt}}^{\mathrm{sym}} = \left(\frac{3\epsilon_m |f(x)|}{|f'''(x)|}\right)^{1/3},
+\end{equation}
+\begin{equation}
+\label{eq:min_err_sym}
+\Delta_{\mathrm{sym}}\!\left(h_{\mathrm{opt}}^{\mathrm{sym}}\right) = \frac{1}{2}\Bigl(3\epsilon_m^2\,|f(x)|^2\,|f'''(x)|\Bigr)^{1/3}.
+\end{equation}
+עבור גדלים מסדר $O(1)$ מתקבל הסקיילינג
+\begin{equation}
+\label{eq:scaling_sym}
+h_{\mathrm{opt}}^{\mathrm{sym}} \sim \epsilon_m^{1/3}, \qquad \Delta_{\mathrm{sym}}\!\left(h_{\mathrm{opt}}^{\mathrm{sym}}\right) \sim \epsilon_m^{2/3}.
+\end{equation}
+מאחר ש-$\epsilon_m \ll 1$, מתקיים $\epsilon_m^{2/3} \ll \epsilon_m^{1/2}$: למשל, עבור $\epsilon_m = 10^{-6}$ השורש הוא $10^{-3}$ בעוד $\epsilon_m^{2/3} = 10^{-4}$; ובדיוק כפול ($\epsilon_m \approx 2.22 \cdot 10^{-16}$) מתקבל $h_{\mathrm{opt}}^{\mathrm{sym}} \approx 7.1 \cdot 10^{-6}$ ושגיאה מינימלית מסדר $\sim 10^{-11}$ — שיפור של \textbf{שלושה סדרי גודל} בדיוק לעומת הנגזרת החד-צדדית (ואף עם צעד $h$ גדול יותר!). איור~\ref{fig:diff_error} מציג ניסוי נומרי ישיר ב-\textenglish{float64} עבור $f(x)=\sin x$ ב-$x=0.5$, המאמת את שני תחומי השיפועים ואת נקודות האופטימום.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_diff_error.pdf}
+\end{english}
+\caption{ניסוי נומרי בדיוק כפול ($64$ ביט) לשגיאת הגזירה $\Delta(h)$ של $f(x) = \sin x$ בנקודה $x = 0.5$ בסקאלה לוג-לוג. מימין למינימום שולטת טעות הקטימה — שיפוע $+1$ בנגזרת החד-צדדית (כחול) ושיפוע $+2$ בנגזרת הסימטרית (אדום); משמאל למינימום שולטת טעות העיגול (שיפוע $-1$). הנקודות הכתומות מסמנות את הצעדים האופטימליים $h_{\mathrm{opt}}^{\mathrm{fwd}} \approx 2 \cdot 10^{-8}$ ו-$h_{\mathrm{opt}}^{\mathrm{sym}} \approx 7 \cdot 10^{-6}$.}
+\label{fig:diff_error}
+\end{figure}
+
+\begin{rulebox}[breakable=false]{מתי משתמשים בנגזרת סימטרית ומתי בחד-צדדית?}
+\begin{itemize}
+  \item \textbf{ברירת המחדל — תמיד נגזרת סימטרית:} בכל מקרה שבו הערכת $f$ זולה יחסית, יש להשתמש בנגזרת הסימטרית~\eqref{eq:sym_diff}, המעניקה דיוק של $\epsilon_m^{2/3} \sim 10^{-11}$ במקום $\epsilon_m^{1/2} \sim 10^{-8}$.
+  \item \textbf{חריגים לנגזרת חד-צדדית:} משתמשים בנגזרת חד-צדדית רק כאשר הערכת $f$ יקרה מאוד חישובית וערך $f(x)$ כבר חושב ממילא (ואז הוספת נקודה אחת $f(x+h)$ חוסכת מחצית מעלות הגזירה לעומת שתי נקודות חדשות $f(x \pm h)$), או בקצה תחום ההגדרה שבו אחת הנקודות $x \pm h$ אינה מוגדרת.
+\end{itemize}
+\end{rulebox}
+
+\subsection{הרחבה לנגזרות חלקיות במספר ממדים}
+
+עקרון הביטול הסימטרי והמאזן בין טעות קטימה לטעות עיגול תקפים באופן ישיר גם לפונקציות של מספר משתנים ולנגזרות מסדרים גבוהים יותר. למשל, הנגזרת החלקית המעורבת מסדר שני $\frac{\partial^2 f}{\partial x\,\partial y}$ בנקודה $(x,y)$ מקורבת בסימטריה באמצעות ארבע פינות ריבוע סביב הנקודה:
+\begin{equation}
+\label{eq:mixed_partial}
+\frac{\partial^2 f}{\partial x\,\partial y} \approx
+\frac{f(x+h, y+h) - f(x+h, y-h) - f(x-h, y+h) + f(x-h, y-h)}{4h^2}.
+\end{equation}
+בפיתוח טיילור דו-ממדי סביב $(x,y)$, הסימטריה המלאה מבטלת את כל האיברים האי-זוגיים והנגזרות הטהורות, כך שטעות הקטימה המובילה היא מסדר $O(h^2)$ (יחסית ל-$\frac{\partial^4 f}{\partial x^3 \partial y} + \frac{\partial^4 f}{\partial x \partial y^3}$). מנגד, במונה מופיע צירוף ליניארי של ערכי פונקציה בעלי טעות עיגול $\sim \epsilon_m |f|$, והחלוקה ב-$4h^2$ מגבירה את טעות העיגול בקצב $\sim \frac{\epsilon_m |f|}{h^2}$.
+
+לפיכך, השגיאה הכוללת מתנהגת בקירוב כ-$\Delta(h) \sim \frac{\epsilon_m |f|}{h^2} + C h^2$. מזעור לפי $h$ ($-\frac{2\epsilon_m |f|}{h^3} + 2Ch = 0$) מניב
+\begin{equation}
+\label{eq:mixed_opt}
+h_{\mathrm{opt}} \sim \epsilon_m^{1/4}, \qquad \Delta(h_{\mathrm{opt}}) \sim \epsilon_m^{1/2}.
+\end{equation}
+באופן כללי, ככל שסדר הנגזרת עולה, המכנה $h^k$ מגביר בחוזקה רבה יותר את טעות העיגול, ולכן יש לבחור צעד אופטימלי גדול יותר ורמת הדיוק המרבית האפשרית פוחתת בהתאם. טבלה~\ref{tab:diff_methods} מסכמת את השיטות ואת סדרי הגודל המתקבלים בדיוק כפול.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{C{2.6cm} C{2.6cm} C{1.8cm} C{4.5cm} R{2.9cm}}
+\toprule
+\textbf{שגיאה מינימלית ($64$ ביט)} & \textbf{צעד אופטימלי $h_{\mathrm{opt}}$} & \textbf{טעות קטימה} & \textbf{נוסחת קירוב} & \textbf{סוג הנגזרת} \\
+\midrule
+$\sim \epsilon_m^{1/2} \approx 10^{-8}$ & $\sim \epsilon_m^{1/2} \approx 10^{-8}$ & $O(h)$ & $\dfrac{f(x+h)-f(x)}{h}$ & חד-צדדית ($f'$) \\[9pt]
+$\sim \epsilon_m^{2/3} \approx 10^{-11}$ & $\sim \epsilon_m^{1/3} \approx 10^{-5}$ & $O(h^2)$ & $\dfrac{f(x+h)-f(x-h)}{2h}$ & סימטרית ($f'$) \\[9pt]
+$\sim \epsilon_m^{1/2} \approx 10^{-8}$ & $\sim \epsilon_m^{1/4} \approx 10^{-4}$ & $O(h^2)$ & $\dfrac{f_{++} - f_{+-} - f_{-+} + f_{--}}{4h^2}$ & חלקית מעורבת ($\partial_{xy}^2 f$) \\
+\bottomrule
+\end{tabular}
+\caption{השוואת סדרי השגיאה והצעד האופטימלי בשיטות גזירה נומרית (בנוסחת הנגזרת המעורבת סומן בקיצור $f_{\pm\pm} = f(x \pm h, y \pm h)$).}
+\label{tab:diff_methods}
+\end{table}
+
+\end{document}

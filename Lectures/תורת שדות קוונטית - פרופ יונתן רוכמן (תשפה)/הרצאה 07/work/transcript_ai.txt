@@ -1,0 +1,634 @@
+[00:00:00]
+[Lecturer]: כן.
+[Student]: כאילו, זה לא כמו הרצאה נגיד.
+[Lecturer]: לא, לא, זה לא כמו הרצאה, זה פחות ריגורוזי. אבל זה טוב.
+[Student]: וואי, איפה אמיר?
+
+[00:00:36]
+[Lecturer]: Okay, so today, before we start linear response theory, I thought it could be valuable to show you another perspective on stuff we already did, from the viewpoint of the Hubbard-Stratonovich transformation. So last time we saw, for example, I made some connections—we saw that the self-energy, the imaginary part of the self-energy of fermions, went like... what was it? Probably something like $\tilde{\nu} \lambda$, I don't know, over $v_F^2$, $\omega^2 \operatorname{sign}(\omega)$ or something. And my claim was that this is actually a version of the argument of Landau for the stability of a Fermi surface, because a phonon—sorry, this is in the Yukawa model, this was for the Yukawa model—my argument was that this Yukawa boson, you can actually view it as an interaction, and if you have a finite mass, then this interaction is local.
+
+[00:02:15]
+[Lecturer]: Okay? Why is it local, for example? Because if I Fourier transform, you know, $1$ over something plus constant, like $q^2 + \text{const}$, I get an exponentially decaying function. Okay? So I want to strengthen this intuition, okay? And to do that, let's see this connection between an interacting theory of fermions and the Yukawa model. Okay, and this is done through what is known as this Hubbard-Stratonovich transformation, and in high energy they call this bosonization.
+
+[00:03:00]
+[Lecturer]: So in condensed matter we call something else bosonization, because in 1D there is a way to obtain the quasiparticles of an interacting 1D system given some constraints, of course, which is the Luttinger liquid. And that's what they call bosonization, but in high energy they call this bosonization. And the reason is, we'll see, because you start with a theory of fermions and you end up with a theory which is fully bosonic.
+
+[00:03:35]
+[Lecturer]: Okay, so let's start from some action of this form...
+
+[00:04:38]
+[Lecturer]: Okay? And specifically, we will focus on the Coulomb interaction. In 3D this is... Now, two comments. One comment is that I'm kind of going to omit the spin summation from now on, because it's going to be trivial. And what I'm going to tell you is generic, but I'm going to focus on the Coulomb interaction just because we can learn a few things along the way, depending on how we proceed. Yeah.
+
+[00:05:35]
+[Lecturer]: Okay. So we know that the partition function is just an integral over these fermionic fields $\psi$, $e^{-S[\bar{\psi}, \psi]}$. Okay? And to perform this bosonization procedure, we note that you can always multiply—you know, you can always multiply this by the number $1$ and you will get the same result. But let me write $1$ in a more complicated way: I can write $1$ as some Gaussian integral, where I absorb all the normalization factors of the Gaussian integral into the measure, and the exponent of $-\frac{e^2}{2 T L^3} \sum_q \frac{\phi_q^2}{V_q}$. Also here I'm a bit sloppy with the notation: this $q$ here is going to be a sum over both Matsubara frequencies and momentum, but this interaction here depends only on momentum. Okay? Good.
+
+[00:07:05]
+[Lecturer]: Now we can make a variable transformation. We can always transform the field $\phi$; I can transform $\phi$ such that it goes, say, $\phi_q \to \phi_q + i \frac{T}{e} \sum_k \bar{\psi}_{k+q} \psi_k$. Okay? And what we have here, this is basically just the number operator, okay? And I engineered this deliberately in a way—you'll see in a moment how it all works out nicely.
+
+[00:08:10]
+[Lecturer]: Okay, and what that means—that means that $1$—so you could call this field like $\tilde{\phi}$ or something, and now we're integrating over $\tilde{\phi}$, because this is a constant shift, it doesn't change anything in the integral, so I'll just leave it the way it is—so I have $\int D\phi \, \exp$ of... now I need to be efficient with space: $-\frac{e^2}{2 T L^3} \sum_q$, then I have something, $\frac{1}{V_q}$, something.
+
+[00:09:05]
+[Lecturer]: Okay, and this something is going to be $\phi_q + i \frac{T}{e} V_q \sum_k \bar{\psi}_{k+q} \psi_k$, and here I have $\phi_{-q} + i \frac{T}{e} V_{-q}$, but $V_q$ and $V_{-q}$ are the same, so it doesn't really matter in this case, $\sum_{k'} \bar{\psi}_{k'-q} \psi_{k'}$. And I'm using here $k'$ instead of $k$ because these can multiply each other, so it's a bit ambiguous to keep doing the same $k$.
+
+[00:10:15]
+[Lecturer]: Now why did I do this shift? Why did I do this thing? Because now notice that if I open up these brackets, then the last term, when this multiplies this, multiplies this, I'm going to get exactly $e$ to the minus this thing. Okay? So I get that this thing is an integral $D\phi$ exponent of $-\frac{e^2}{2 T L^3} \frac{\phi_q^2}{V_q}$, then I have this multiplies that, multiplies this, or the other way around...
+
+[00:11:02]
+[Student]: Why don't you integrate over $\psi$ in this integral?
+[Lecturer]: Why don't I integrate over $\psi$? Where? Here there is no integral over $\psi$. This is just $1$. The integral is over $\phi$. I can't integrate over—I just shifted. And why would I want to integrate over $\psi$? I'm trying to reach—at this point, as far as you're concerned, if you never saw this, then, you know, what I'm doing here is, you know, it's not clear what I'm doing. I'm still showing you something. So the only thing you really need to worry about is whether each line—you agree with each line. If you agree with it, then stay with me. Okay? You can ask questions in the end.
+
+[00:11:45]
+[Lecturer]: Now there is the intermediate—the... Never mind. The term where this multiplies that and this multiplies that, if you allow me to take $q \to -q$, and I can always do that—oh, sorry, here there's a sum, sum over $q$, $\phi_q^2 / V_q$—if you allow me to take $q \to -q$ and play with the $k$'s and all that, then they are the same, so that just cancels the $2$. And now notice that this $T$ falls with that $T$, the $2$ falls because we have two terms, and one of these $V$'s—so here you have $V^2$ over $V$, you get just—ah, sorry, this $1/V$ cancels with that $V$, and here we have $e^2$ and $e$, so overall we have $-\frac{ie}{L^3} \sum_{q, k} \bar{\psi}_{k+q} \psi_k \phi_{-q}$. Okay, I had to choose either the $\phi_q$ or $\phi_{-q}$, I chose $\phi_{-q}$.
+
+[00:13:05]
+[Lecturer]: And then the last term is just what we have there. The last term becomes minus—sorry, plus... plus? Yeah, plus. Minus here, but then because of the two $i$'s, it's also another minus, so we get plus. So $e, e$ cancels, blah, blah, blah, blah, blah, blah, blah, blah, blah, blah. So we have $\frac{T}{2 L^3} \sum_{k, k', q} \bar{\psi}_{k+q} \bar{\psi}_{k'-q} V_q \psi_{k'} \psi_k$, and as I promised, I omitted the spin indices.
+
+[00:14:05]
+[Lecturer]: So what this tells me—what did I learn from this? Well, I learned that exponent of $-\frac{T}{2 L^3} \sum_{k, k', q} \bar{\psi}_{k+q} \bar{\psi}_{k'-q} V_q \psi_{k'} \psi_k$, this whole thing is equal to the field integral $D\phi$ over the exponent of $-\frac{e^2}{2 T L^3} \sum_q \frac{\phi_q^2}{V_q} - \frac{ie}{L^3} \sum_{q, k} \bar{\psi}_{k+q} \psi_k \phi_{-q}$, which is what we wanted to obtain. Because this means that if I plug this expression into this exponent, then the $e$ to the minus this, okay, will just give me—I can substitute it with this field integral. Okay?
+
+[00:16:05]
+[Lecturer]: So what I get is a new action. So I'm going to have minus what I have here. Why? Because if I want to interpret this as an action, or this, then it should come with minus. Oh, yeah. Uh-huh. So if I plug it into an action, what I have is $\sum_k \bar{\psi}_k G_0^{-1} \psi_k$—maybe here we can write $k$, okay, $k$ and $q$ are like four-momenta—then the second term is $+\frac{e^2}{2 T L^3} \sum_q \frac{\phi_q^2}{V_q}$, and the last term is the coupling term: $-\frac{ie}{L^3} \sum_{k, q} \bar{\psi}_{k+q} \psi_k \phi_{-q}$.
+
+[00:17:20]
+[Lecturer]: Now this is, you know, to some extent the Yukawa theory, right? Here we have the fermions, free fermions, here we have free bosons—these bosons don't have any dynamics, they might be boring, but they are some boson field—and then we have the coupling.
+
+[00:17:45]
+[Lecturer]: Now I want you to notice a few things, a few comments that we need to make. So the first thing is that $V_q$ is the propagator of the auxiliary boson field $\phi$. So the idea is that we call this field an auxiliary field, okay, because I made it up, it didn't exist. But this whole Hubbard-Stratonovich thing kind of makes you feel that everything is made up, right? You don't know what's real anymore, because for all purposes that might be the field that describes everything, we'll see in a moment. But the point is that this $V_q$, as promised, is the propagator of $\phi$. This gives us the intuition that I was trying to give you here, that we can interpret this diagram as—you know, here we have basically like, we have a coupling, we have another coupling, this is like $ie$, $ie$, and then we have a propagator that connects them, $V_q$.
+
+[00:20:30]
+[Lecturer]: Okay, and we'll see how it works out in a moment, but that's the first comment I wanted to make.
+[Student]: The boson is squared, right? The boson is squared in that...
+[Lecturer]: Oh, yes, yes. Otherwise it would be a delta function. Right.
+
+[00:20:55]
+[Lecturer]: Okay. The second thing is, in this case, $V_q$ is independent of $\omega$, and therefore $\phi$ is a classical—let's say, okay—is naively classical. We'll see that it will develop dynamics; $\phi$ is naively classical, but it will develop dynamics due to its coupling to $\psi$, to the fermions.
+
+[00:22:00]
+[Lecturer]: Another important comment—and this is, I think, by far the deepest and most important comment—is: in this case, the coupling to the fermions comes with a factor of $i$. This factor originates in the fact that the original interaction—the interaction is repulsive.
+
+[00:23:10]
+[Lecturer]: Okay? So the point is, here we added this factor of $i$ because this interaction is a repulsive interaction. When we have a repulsive interaction, then $e^{-S}$ is $e$ to the, you know, something negative. Now you could ask, why did I do that? Like, why is that important? Because if I wouldn't put this $i$ here, then I wouldn't get this plus here, it would be minus, and then the interaction I would get is attractive. Okay? So, and what limits me to do this is this first term here. I want to complete—there is basically a completion to a square, it starts here. Now this I have to have it with a minus.
+
+[00:24:10]
+[Lecturer]: Why? Because otherwise this Gaussian integral is not converging. Okay? So that means that when I have a repulsive interaction, I have to couple with this $i$. Now, if you're a smart—smartypants, let's put it this way—you might say, wait a second, wait a second. But I can choose the coupling at will, like I can make the coupling complex. There's nothing bad about a complex coupling, that's fine. Actually, whether it's an $i$ or not an $i$ is not the issue. The deep issue is whether the action that we get, the action is complex or not.
+
+[00:25:00]
+[Lecturer]: Because you could think about—you could open this coupling actually into two couplings, like one where you couple $\phi_q$ to $\rho_{-q}$ and one where you couple $\phi_{-q}$ to $\rho_q$ like here. And you remember that $\rho_q^* = \rho_{-q}$ and $\phi_q^* = \phi_{-q}$. So when we write these kind of terms, this is like, you know, a field coupling to some complex conjugate and the other way around. So if you write everything together, the point is that here you will have the same $i$, same factor of $i$. It means that in this case the action is not something plus its complex conjugate, but something actually minus its complex conjugate. There is an imaginary part to it.
+
+[00:25:55]
+[Lecturer]: So we started from an integral over what naively is a real action, okay, because we're doing—we're either thinking about this field integral as a Euclidean—as a field integral in Euclidean time, or as a path integral way to compute a partition function. But following this Hubbard-Stratonovich transformation, we got an action that is complex. Okay? And that's not an accident. Well, okay, this has a very deep meaning, and I'll try to explain it.
+
+[00:26:45]
+[Lecturer]: So, I think to some extent, my feeling is that this is one of the most... Okay, let me put it this way. I don't know if this is a trick that the devil pulled or not, but living at this era, what we know now, this looks like a very devilish trick, and I'll try to explain to you why. The point is this: if your action is real—if you do this transformation and your action is real—then it means that this field integral, despite the fact that this is a quantum theory, we just bosonized it. Oh, actually I didn't bosonize it yet, I'll bosonize it in a moment. Sorry, sorry, sorry. What I wanted to say is that—where is our action? Over there, here. It's here, okay, this is the action. So in a moment I'm going to integrate out these fermions, and when I'll do that, I'll obtain an action that is only bosonic.
+
+[00:27:45]
+[Lecturer]: Okay, now fermions, if you want to simulate fermions, that's a headache because fermions are Grassmann variables, and they, you know, they have these weird commutation relations. But by going to bosons, we make our life easier, because it's just numbers that we know how to deal with. Now, if the action that we get after this procedure is real, then we can treat each factor like a probability, like a Boltzmann or a Gibbs ensemble weight. Okay? So then, it turns out that there are efficient methods, like Monte Carlo simulations, where you use the Metropolis algorithm, and you can actually simulate and obtain, at least for moderate-size systems, you can obtain pretty good results. So you can actually predict what is going to be the behavior of this system. Okay? You can at least on a classical computer. Okay?
+
+[Student]: Mhm.
+
+[00:28:45]
+[Lecturer]: But if the interaction is—so, okay, so what this tells us is that we have a good way of dealing with systems that have an attractive interaction. Okay? Now it somehow turns out that—well, I don't know if that's true or not, but the systems that we're really interested in are electronic systems, and electronic systems are repulsive. So somehow, I don't know how this happens or how it comes to be, but it turns out that exactly the kind of systems that we're interested in, we cannot simulate. And the reason is because, exactly because of this factor of $i$. So it's not a factor of $i$—I want you to think about it in terms of the fact that the action is complex.
+
+[00:29:45]
+[Lecturer]: So once you have repulsive interactions, you're forced to have a complex action, and that means that the field integral cannot be interpreted as some probability. Because it cannot be interpreted as a probability, we cannot use quantum Monte Carlo. By the way, if you want to understand this issue about Monte Carlo, the way you should really think about it is that once this action is complex, it means that this is like an oscillatory integral. And oscillatory integrals, they don't work well with random sampling. So maybe one needs to develop methods—you know, it's an open question, like how to deal with these problems, but maybe one approach would be to try and generalize, you know, methods for oscillatory regular integrals to functional integrals to try and solve this problem.
+
+[00:30:40]
+[Lecturer]: There might be other problems. Amir, for example, is actively pursuing—also Zvi was involved in this at some point, maybe he'll get back to it—in trying to perform integrals in the complex plane that can deal with this issue. So this is like a big open question. But I think it's a very deep issue, and this is known as the sign problem.
+
+[00:31:35]
+[Lecturer]: So the fact that for a repulsive interaction, the bosonic action that you get is complex, is known as the sign problem. Okay? And models that have the sign problem seem to be the most interesting ones. So all the quantum ground states, like, you know, spin liquids, topological order, all the juicy physics that's beyond statistical mechanics is in this sign problem. Because think about it for a moment: if you don't have a sign problem, then it's basically just like a stat mech problem, it's a classical problem.
+
+[00:32:25]
+[Lecturer]: And if you were in the colloquium by Avi Klein—talked about superconductivity, and he was talking about, you know, these quantum critical points, and trying to give something that's talking about semiclassical physics—probably went over your head to some extent, but this might be a connection or a way to understand it. What he's basically telling you is that for some reason, these quantum critical models seem to be classical in this sense, that they don't have this sign problem issue. Okay? They are like this semiclassical approximation—this semiclassical approach works.
+
+[00:33:15]
+[Lecturer]: Okay. So now the last step is to integrate out the fermions. Now we integrate out the fermions. Meaning that we identify that this action is quadratic in the fermions, okay, and therefore we can integrate them out. So we can rewrite this action as $-\frac{e^2}{2 L^3 T} \sum_q \frac{\phi_q^2}{V_q} + \sum_{k, p} \bar{\psi}_k G^{-1}(k, p) \psi_p$, where $G^{-1}(k, p) = G_0^{-1}(k) \delta_{k,p} - \frac{i e}{L^3} \phi_{k-p}$.
+
+[Student]: Should it be a plus $\frac{e^2}{2 L^3 T}$?
+
+[Lecturer]: First of all, yes. This?
+
+[Student]: Yes, yes.
+
+[Lecturer]: Yeah.
+
+[00:34:40]
+[Lecturer]: And this, I'm going to call this guy—tough marker, it's stubborn—this guy I'm going to call it $\hat{G}_0$, and this guy I'm going to call it $\hat{\phi}$. These are just matrices in $k$ and $p$ space, as you can see. This matrix is what we call a Toeplitz matrix. This matrix is a trivial Toeplitz matrix in the sense that it is diagonal. Okay, but a Toeplitz matrix means that the value of the element depends only on the distance from the diagonal. Okay, but these are just matrices, okay?
+
+[00:35:45]
+[Lecturer]: Now, what this means—we know how to solve such integrals. I claim that $Z$ is equal to an integral over $\phi$, right, times the determinant of this $G$, times $e$ to the minus—and here we can, let's denote it as $S_0(\phi)$, okay? Where $S_0(\phi)$, because I don't want to write it many, many times, is just this $\frac{e^2}{2 L^3 T} \sum_q \frac{\phi_q^2}{V_q}$. Okay?
+
+[00:36:35]
+[Lecturer]: Now this guy is equal to an integral $\int D\phi \, e^{-S_0 + \ln \det G}$—this $G$. Okay. How are we with time?
+
+[00:37:35]
+[Lecturer]: Okay. Now I want you to notice that $\det G$ is just a product over $\lambda$, let's call it $\lambda_j$, which are the eigenvalues of $G$. Okay? And therefore $\ln \det G$ is just the sum over $j$ of $\ln \lambda_j$. So this $\ln$ here is a $\ln$ of a number. Right? This is a logarithm, $\ln$ of a number.
+
+[00:38:45]
+[Lecturer]: But then you can rewrite it as an integral $\int D\phi \, e^{-S_0(\phi) + \operatorname{tr} \ln G}$. And then this guy here is now $\ln$ of a matrix, which is something different. It's a generalized logarithm—we're thinking about it as a series of, you know, products of matrices. Okay, so it's a different object.
+
+[00:39:30]
+[Lecturer]: And the reason it works, the reason it works is because, you know, this $\sum_j \ln \lambda_j$, okay, is basically equivalent to a trace, right, over a matrix. Okay? Imagine that we have a matrix with $\ln \lambda_1, \ln \lambda_2, \dots$, right? But because this is a trace, I can plug in—you know, I can put $U, U^\dagger$ here, where $U$ and $U^\dagger$ are the transformations that, you know, take these eigenvalues back to their original form $G$. And now, because, you know, for each power I can reinsert these, this thing just quite trivially—this becomes equal to $\operatorname{tr}(\ln G)$ of this $G$.
+
+[00:40:40]
+[Lecturer]: Okay, and that's the origin of this thing, where $\ln G$ is like a sum over, you know, $n = 1$ to $\infty$—what is it, $\frac{(-1)^n}{n} G^n$, something like that, right?
+
+[Student]: $\frac{(-1)^{n+1}}{n}$... [in Hebrew: זה מינוס 1 בחזקת $n+1$...]
+
+[Lecturer]: What?
+
+[Student]: [in Hebrew: זה מינוס 1 בחזקת $n+1$, לא חשוב.]
+
+[Lecturer]: Okay.
+
+[00:41:15]
+[Lecturer]: Okay, so that's how we interpret it, and then for each order you could imagine plugging in these $U$'s and doing that math. So we've arrived at our action. This is the Hubbard-Stratonovich action: $S_{\text{HS}}$, which is a function of $\phi$ only—$\phi$—is equal to $\frac{e^2}{2 L^3 T} \sum_q \frac{\phi_q^2}{V_q} - \operatorname{tr} \ln G^{-1}$.
+
+[00:42:05]
+[Lecturer]: Ah, this is to the minus one! Sorry. Sorry, this is to the minus one. Oh my god. This is to the minus one. This is to the minus one. Oh my god. Sorry. You get the message. Everywhere it's to the minus one. This is also to the minus one.
+
+[00:42:55]
+[Lecturer]: Okay, sorry for all the minus ones. It's, you know, we carry these minus ones because then later it becomes convenient. Here it looks messy. Okay. And then this is our Hubbard-Stratonovich action, and this guy—so this matrix here, $G$, depends on $\phi$ through this term, but this action depends only on $\phi$. And now we have a fully bosonic action. So everything I said before about, you know, the sign problem and stuff, will show up here, because if this coupling is complex, this action is going to be oscillatory, and if not, then not. Okay? That's one comment. What else did I want to say about this? Ah, another important comment which is made often is that this action is exact. We didn't neglect anything.
+
+[00:44:05]
+[Lecturer]: Okay? And that's what I was saying before about, you know, that this whole Hubbard-Stratonovich thing, it really—מערער [me'arer], how do you say מערער? Like, it really—it makes you think what is real and what is not. Because basically maybe fermions don't exist. See? Here, this action contains all the physics about fermions, right? Everything is there, we didn't neglect anything, but it's fully bosonic.
+
+[Student]: It's like this idea that all fermions are condensations of bosons?
+
+[Lecturer]: That's—so, yeah, so there is this philosophy... That's a different thing. So another thing which is also a beautiful concept is that one can—it's, I guess it's not surprising given this—but you can write a fully bosonic theory on the microscopic level, and at the low-energy effective theory have emergent fermions. And then there are—as you know, Xiao-Gang Wen, for example, has this concept that possibly all fermions in the Standard Model are actually emergent particles. But, you know, who knows? Yeah.
+
+[00:45:25]
+[Student]: I mean, I get the point that you can describe the system with an action that is fully bosonic without having the fermions, but isn't it like when you have a lattice of vibrational particles and you describe them as phonons, which are like these vibrating modes? So you still see the modes, but you don't see the particles, or...
+
+[Lecturer]: Let me reinterpret what you're saying. You're saying: imagine that I have a crystal where the ions themselves in the crystal are fermionic particles like lithium. Still, when I do the phononic expansion, I get a bosonic mode. That's what you're asking? Is that along that line?
+
+[Student]: Yes, just saying that—it's not that I don't have the fermions, it's just that...
+
+[00:46:15]
+[Lecturer]: But you see, that's a... You know, why are phonons bosons is a very deep question, but to some extent, it's a very clever expansion which circumvents a lot of complexities. But basically what happens is that when a lattice is fluctuating, ions never exchange their place. So any notion about their fermionic properties is unimportant. They're locally fluctuating in space. To that extent, they're kind of classical.
+
+[00:46:50]
+[Lecturer]: So if you take a gas of particles and you start enhancing the interaction between them, initially they fluctuate everywhere, they're like free waves and stuff. If you enhance their interaction more and more, there's a certain point where their wave function will spontaneously break symmetry and they will localize in space. And then they essentially become classical. And that's what happens to a crystal. One of the reasons that helps them do that is that they're so heavy. So electrons are light, and their quantum fluctuations are large, and that's why they stay quantum. Atoms, not.
+
+[00:47:30]
+[Lecturer]: Now another issue that's important to comment, which I think is very interesting, is that say you look at a model where you have electrons hopping on lattice sites with interaction. So sometimes we like to say that when they're free, there is no interaction, they're trivial. Okay? And then making the interaction large makes physics interesting. But actually it depends like how large, because if you make the interaction very large, then they again become classical and trivial, like if you take the interaction to infinity. So it's actually only the intermediate regime which is interesting, and phonons are kind of beyond that.
+
+[00:48:20]
+[Lecturer]: So the answer to your question—I'm kind of answering like an LLM now, making a large... then in the end I'm summarizing. So to summarize, the answer to your question is no, it's not the same. Phonons are a different story. Here, this is really exact. There is—we neglected nothing. It's correct in all regimes. So for example, if I were to, you know, melt your crystal and start allowing these, you know, ions to kind of switch places, then it would really matter if these are lithium atoms or rubidium atoms or whatever. Okay? That's important. But here it's not.
+
+[00:49:10]
+[Lecturer]: Okay? Here we took everything exactly into account. So now let's take... yeah?
+[Student]: I think you did neglect the spin, right?
+[Lecturer]: Okay, so... no, no, no, okay, okay.
+[Student]: It's not really neglecting...
+[Lecturer]: I didn't neglect anything. Okay. So you're asking a delicate question. You're saying—I think, okay, let me reinterpret your question. You're asking about the channel in which I chose to do the decomposition. I chose to do the decomposition in the density channel. You're asking where's the physics of the spin. Right?
+[Student]: Yes.
+
+[00:50:00]
+[Lecturer]: So I could, for example, instead of doing the decomposition into $\phi$, I could have done it in the exchange channel, where $\phi$ would be a vector, would be magnetization basically, and then maybe like spin physics would be important. Yeah, that's a very important question which I forgot, so thanks for asking that. We'll see in a moment—okay, maybe in the exercise which I'll write soon, I'll also let you exercise this idea, but the channel in which I choose to do the Hubbard-Stratonovich decomposition is really important for the kind of computation I want to make. Because this exercise, you know, it has some deep concepts in it. It can help me do Quantum Monte Carlo and stuff like that. Also for Quantum Monte Carlo, it's important how I do the decomposition actually. So, but as a concept, it might be a conceptual idea, but if I want it to help me do a calculation, it's important in which channel I choose to do the decomposition.
+
+[00:51:05]
+[Lecturer]: Because that will affect the saddle point. If I take a saddle point, I take a saddle point with respect to $\phi$. If I would do the decomposition with respect to the magnetic channel, the saddle point of that would look completely different from the saddle point with respect to $\phi$. So both of these—it doesn't matter how I decompose it, all the physics is in there, it's in this $\operatorname{tr}\ln$. Now if spin physics becomes important, it's just going to be very, very hard to see it from this. And you need to—what it will mean is that if I take a saddle point here, and then I start computing fluctuations around the saddle point, I'll find that the saddle point is very bad, and actually fluctuations around it are huge, and it goes to some, you know, it's controlled by paths that go crazy into the, you know, into the phase space and only God knows how to deal with that. That's, you know, if spin physics becomes important, because that can happen. If the interaction is strong enough, you could have a situation where the system wants to become a ferromagnet.
+
+[00:52:10]
+[Lecturer]: And then you could ask, where is—how do I see a ferromagnet in this thing? Basically, it's somewhere hiding in there, very difficult to see. And actually, that's one of the things that I'm—at some point I was trying to solve this with Amir. We weren't thinking about magnetism, we were thinking about superconductivity. So I'll give you in the exercise—I'll let you do the same exercise with an attractive interaction, and not decompose into density, but decompose into a superconducting channel. And then you very nicely see that the saddle point of the Hubbard-Stratonovich action is exactly the BCS self-consistent equation. It's a very nice exercise. But one of the things we were trying to solve is exactly what you were asking now, is: okay, let's say I'm stupid, let's say I have an attractive interaction and I decompose it in the density channel instead of the superconducting channel. How do I see that this has a superconducting instability? And I think we almost know how to do that, but we have a few technical problems. Maybe actually that's a project you can pick on! If you've already asked the question and you're still searching for a project, that could be a perfect thing for you. I can show you, I can show you the details.
+
+[00:53:20]
+[Lecturer]: Actually, I don't know how I didn't think about that before, but let's... So to proceed, okay, we need to do something, and that something is typically to assume that the saddle point is a good approximation, and that we can expand around the saddle point. And that's exactly what we were discussing before we went to the break, that in order for this approach to be useful to us, it has to be close to a saddle point. So we need to guess the decomposition correctly such that the saddle point is a good one.
+
+[00:54:00]
+[Lecturer]: Now let's see what this gives us in this case. So we're going to assume a saddle point, $\phi = \phi_{\text{SP}} = 0$, and expand around zero. Now I want to make a comment about this assumption, because we can just take straightforwardly—we can take the saddle point. We can write $\frac{\delta S}{\delta \phi_q}$, right? This just gives us $\frac{e^2}{2 L^3 T} \frac{\phi_{-q}}{V_q}$.
+
+[00:55:00]
+[Lecturer]: And then we need to take the derivative of this guy. So how do I take the derivative of this guy? So this is—sorry, minus trace of... so the derivative with respect to $\phi(q)$ means that we take first the derivative of this, so we have trace of $\mathcal{G}$, okay, times the internal derivative gives us—so minus minus gives us a plus. So maybe I'll write it like this. So I get $+\frac{e}{L^3}$ sum over—sorry, trace—and then I have this $\mathcal{G}$, but then I need something to fix this matrix to be $q$. So I need $\phi$ to be fixed to $q$, so I'm going to write here $\delta$, okay? And $\delta$ is exactly the one that fixes that $k - p$ is $q$.
+
+[00:56:00]
+[Lecturer]: So this thing is nothing but a sum over... $\frac{e^2}{2 L^3 T} \frac{\phi_{-q}}{V_q} + \frac{e}{L^3} \sum_k$ and then we have this $\mathcal{G}(k, k+q)$. Okay, because I want—you see this is like a matrix in $k$ and $p$ and I want the difference between them to be $q$, so that's exactly what I wrote here, okay?
+
+[00:56:45]
+[Lecturer]: Now this equation, I demand that it's equal to zero; this is the saddle point approximation. And what you're looking at here, if you remember that $V(q)$ is the Coulomb interaction, this is nothing but the self-consistent Poisson equation. But notice it's not the Poisson equation you're used to solving. Because the Poisson equation you're used to solving—this is indeed density, right? But this is not $\mathcal{G}_0$. This is not the density of, you know, just whatever free distribution I chose. It includes also this $\phi$. So it's a self-consistent equation. Okay? This is more sophisticated, because I'm assuming that the charges create a potential, and then the potential affects the charges, and then the charges again...
+[Student]: It's like the screening effect?
+
+[00:57:40]
+[Lecturer]: It has everything in it. This is, you know, this is exactly the saddle point of this thing. But I'm going to assume that, you know, the configuration I'm looking for is a configuration where when everything settles down—saddle point—zero potential, zero field. So you could think about it like there's a background of the ions that is exactly balanced with the electrons, blah, blah, blah. Okay? So that's just an explanation, and one of the reasons I dwelled on this point for a moment is because now you'll see how to interpret this trace, how to take derivatives and stuff like that.
+
+[00:58:10]
+[Lecturer]: So that's an important comment because you'll have that in the exercise. Now...
+
+[00:59:00]
+[Lecturer]: Trace... so now I want to expand around this saddle point. So to expand around the saddle point, I write formally: this thing is equal to $\operatorname{tr}\ln(\mathcal{G}_0^{-1} - \phi)$. Okay, I'm just plugging in that definition up there. And this thing is $\operatorname{tr}\ln(\mathcal{G}_0^{-1}) + \operatorname{tr}\ln(\mathbb{I} - \mathcal{G}_0 \phi)$. Okay? And now we can expand this second term. So this term, we can call it $S_0$ or something like that. This thing, if you think about it for a moment—well, let's call it $S_F$, okay, because we already have $S_0$ for...
+
+[01:00:00]
+[Student]: Do we still have $i$ there before the trace? $i \operatorname{tr}\ln$?
+[Lecturer]: $i$, $i$, yes, yes. Thanks. $i$. Of course. So if you think about this thing for a moment, this is exactly the free energy for the fermions. Okay? And way back when, when we learned how to perform this path integral, you know, when we did Matsubara sums and all that, that's how I can interpret this part. So this part is just the action of the fermions without the field. And this guy gives us all the corrections due to the interaction between them. So we can expand this; this thing becomes $S_F$ plus... then we have $\operatorname{tr}(\mathcal{G}_0 \phi) + \frac{1}{2} \operatorname{tr}(\mathcal{G}_0 \phi \mathcal{G}_0 \phi) + \dots$
+
+[01:01:00]
+[Lecturer]: And now I can compute each one of them. So let me—this guy is going to give you the energy of, you know, a constant density in the presence of a potential $\phi$. I'm going to skip that; it appears in my notes, it's kind of straightforward. Let's jump to this thing, okay? So I'm going to call this $S_2^{\text{HS}}$. It's the Hubbard-Stratonovich action expanded to second order in $\phi$.
+
+[01:02:00]
+[Lecturer]: Actually, not. No, no, no, I'm not going to denote it like that. I'm going to write $S_2[\text{HS}]$ is actually $\frac{e^2}{2 L^3 T} \sum_q \frac{|\phi_q|^2}{V_q} + \frac{1}{2} \operatorname{tr}(\mathcal{G}_0 \phi \mathcal{G}_0 \phi)$. Okay, that's what I wanted to write. So now let's compute this thing.
+
+[01:02:50]
+[Student]: Should it be a minus?
+[Lecturer]: Probably! Originally we have like minus $\operatorname{tr}\ln \mathcal{G}^{-1}$, so minus, minus, minus, minus, minus. Thanks. So $\frac{1}{2} \operatorname{tr}$...
+[Student]: אה, רגע, אולי... טוב, תראה, זה מינוס פעמיים, כן.
+[Lecturer]: Ah, the Taylor series... ah, so this should be with a minus, that's what you're saying.
+[Student]: Yes, and overall it's plus.
+[Lecturer]: Because this is a little bit smaller than one. Yes. Okay. Okay.
+
+[01:03:50]
+[Lecturer]: Then trace this guy, this guy... Okay, this guy has... okay, so now I'm plugging in the expression. So, see this $\phi$ has this factor, gives me $-\frac{e^2}{L^6}$, right? Then I have sum over—let me write here $k$ and $q$. So, okay, these are like matrices, okay. Let me just write it first. So if I just multiply these matrices, this is like, you know, $\mathcal{G}_{ij}$—ah, by the way, this is $\mathcal{G}_0$, $\mathcal{G}_0$, $\mathcal{G}_0$. Important, $\mathcal{G}_0$.
+
+[01:04:50]
+[Lecturer]: So this is like $\mathcal{G}_{0,ij} \phi_{jl} \mathcal{G}_{0,lk} \phi_{km}$, something like that. Okay? But this $m$ and this $i$ are the same because we're doing a trace, so I can just write here $i$. Now each one of these guys is a delta function. So here $l$ is equal to $k$, that's this delta function that you see... where is it? Here. This delta function. So here $l$... and $j$ is equal to $l$... no, $i$ is equal to $j$, $i$ is equal to $j$.
+
+[01:05:50]
+[Lecturer]: Okay? So if I take that into account, I can basically call this $i$, then this is $i$, then $l$ is equal to $k$, so this is just—let's call it $l$, and then $i$ is equal to... so $k$ is... so this becomes also $l$. Okay? So overall I have just two momenta, $i$ and $l$, and what you see here is that I have $\phi_{il}$ and $\phi_{li}$. Okay? So overall, what I'm going to have here, to make a long story short—and then I have $\mathcal{G}$ at $i$ and $\mathcal{G}$ at $l$.
+
+[01:06:50]
+[Lecturer]: Okay, so if I interpret $i - l$ as being $q$, okay, then that means that—and $i$ I will denote by $k$, then $l$ is $k + q$, right? Okay? So all this is to say that what I have here is $\mathcal{G}_0(k) \mathcal{G}_0(k+q) |\phi(q)|^2$. Okay? And now I can erase all this.
+
+[01:07:40]
+[Lecturer]: And then this thing is equal to $-\frac{e^2}{L^3} T$, right? $\Pi(q) |\phi(q)|^2$, and this $\Pi$ is exactly the $\Pi$ that we calculated last lecture, right?
+[Student]: Right.
+[Lecturer]: Do you remember him? Let's see if we can remember him by heart. $\Pi(q)$ is...
+
+[01:08:30]
+[Lecturer]: where is this minus... $\Pi(q)$ we said is the density of states, right? $1 - \frac{\omega}{v_F q} \ln\left(\omega - v_F q \dots\right)$ or maybe there's an $i$ here, right? And here we assume—this is assuming that $q$ is much, much smaller than $k_F$, right? Okay?
+
+[01:09:20]
+[Lecturer]: And then we have two limits: when $v_F q \gg \omega$, we have $N(0) - i \frac{\omega}{v_F q}$... ah, probably this comes without... I don't know, maybe you guys look—and this is this Landau damping thing. And when $v_F q \ll \omega$, this guy goes like... $v_F q^2 N(0)$... ah, sorry. Yeah, yeah, this goes like $N(0) \frac{q^2}{\omega^2}$. Okay?
+
+[01:10:25]
+[Lecturer]: So now we can summarize what we got for $S_2$. So we get that $S_2^{\text{HS}}$ is... Oh! Sorry about that. Once... once this happened to me in class and I made up a joke that every time I get into a hot spot and don't know the thing, then my ass starts playing classical music.
+
+[01:11:20]
+[Lecturer]: Okay, I thought it was so good I have to repeat it. So here you have $\frac{e^2}{2 L^3 T} \sum_q$ and then we have $\frac{1}{V_q}$ plus—probably plus, right? Plus because this comes with a minus... Where's the $\frac{1}{2}$ factor? Where's the $\frac{1}{2}$... Oh, this probably comes with a $\frac{1}{2}$, $\frac{1}{2}$. Okay, good. And then I have here $\Pi(q)$, okay? And then $|\phi(q)|^2$. Okay? So this is the second order.
+
+[01:12:20]
+[Lecturer]: Now when we look at this expression, we can see that the correlator of $\phi$, right? Naively, up to second order—you know, only up to second order—
+
+[01:12:30]
+[Lecturer]: The correlator in $\phi$ is $\frac{1}{1/V_q + \Pi(q)}$, which is like $\frac{V_q}{1 + V_q \Pi(q)}$. Right? And this is exactly, you know, if you remember that each bubble, each fermion loop gives us a minus sign, this is exactly, you know, this. Right? So this is nothing but the RPA interaction. So we can interpret, up to some factor here, okay, up to some factor which depends on your definitions and so on, the correlator of this field $\phi$ which couples to density—the conjugate that couples to fermion density, okay—gives you the RPA interaction.
+
+[01:13:15]
+[Lecturer]: So this is another point where we get a very deep insight into what RPA really means. Okay? Because what you understand is that you can interpret the correlator of the Hubbard-Stratonovich field as an effective interaction between the fermions, for example, or the Coulomb potential, if you like. But you also see that if you assume that it is Gaussian—basically what we're doing, it's like, you know, when you do phonons and you expand the local potential up to harmonic order and then everything is harmonic and nice and everything—so the same thing for the Coulomb field gives you RPA. So that's what RPA really amounts to. It's assuming that the fluctuations in $\phi$ are weak, okay, around the saddle-point solution. Okay? So if the fluctuations are weak, RPA can work.
+
+[01:14:05]
+[Lecturer]: So RPA is like a semiclassical approximation around the saddle point. Okay? And when does that work? Well, that works in the large-$N$ limit. So if I multiply the number of fermions by a factor $N$, that will somehow pop up into this Green's function, and then when you expand in higher orders of $\phi$, you'll find that these contributions are small. It happens when the coupling is weak. Okay, so let me write this exact...
+
+[01:14:40]
+[Student]: How is this equivalent to what we did in the homework? Because in question 3, we had to do this RPA where you have this—but there you did it perturbatively.
+
+[Lecturer]: Yes, exactly.
+
+[Student]: It's like...
+
+[Lecturer]: Yeah, yeah, this is—by the way, you have to understand here, there's something very deep here, because here we only expanded the $\operatorname{Tr}\log$ to second order. We didn't do a whole series. But this expansion to second order is equivalent to summing up perturbatively all diagrams—you know, summing up the entire geometric series.
+
+[Student]: Of simple diagrams?
+
+[Lecturer]: Of—yeah, simply connected, yeah.
+
+[Student]: Like you summed your geometric series of a very simple diagram?
+
+[Lecturer]: Yes, yes, yes.
+
+[Student]: You could have many other...
+
+[Lecturer]: Totally, totally. Totally, the simplest possible one, yes.
+
+[01:15:35]
+[Student]: But in the homework, we had something like we took the first order, and then we assumed that every other order would be just like a geometric series, and then we summed over and got the same result?
+
+[Lecturer]: Yes, you got the same result. You could get the exact same result you had in the homework. This is the charge channel. You could repeat the same thing by decomposing into spin, and you exactly get the same result.
+
+[Student]: Yeah, of course.
+
+[Lecturer]: So what you would find for the spin channel is that this would be minus. And that would tell you that an instability is lurking. Because you could actually make the mass disappear. And when the mass disappears, you could imagine that, you know, you have $\phi_q^2$, but then you also have a $\phi_q^4$—this is writing it in a very sloppy manner, because it's actually local in real space. So it's not $\phi_q^4$, it's $\phi^4$, never mind.
+
+[01:16:30]
+[Lecturer]: But then if whatever you have here vanishes, it's like transitioning from a potential that looks like this to a potential that looks like this. And then you have an instability. So that's your Stoner instability in the language of Hubbard-Stratonovich. And now because you asked, I'm going to add it to the exercise next year.
+
+[01:17:35]
+[Lecturer]: Okay? Another nice thing that you'll find is that when you do the Hubbard-Stratonovich in the language of magnetism, because in the exchange channel, like if you write $\mathbf{S}\cdot\mathbf{S}$ or $\mathbf{M}\cdot\mathbf{M}$, whatever you call your magnetization, the interaction is actually attractive. When the interaction is repulsive, the magnetization is attractive in the sense that it's ferromagnetic. Because ferromagnetic maximizes the exchange interaction. So then the Hubbard-Stratonovich is without an $i$. That's why you get here a minus instead of plus. Okay. Very, very deep, very deep. Okay.
+
+[01:18:20]
+[Lecturer]: But another point I wanted to make—I don't even remember what I wanted to write. Ah, I wanted to tell you when this works. So, one: large $N$. So we can multiply the number of fermions, and then you'll find that these diagrams, because there's an internal sum over $N$, are enhanced by a factor of $N$ compared to all other diagrams. Two: weak coupling, let's say, weak coupling.
+
+[01:19:00]
+[Lecturer]: So that's when $\frac{e^2}{4\pi\epsilon v_F} \ll 1$. This is, if you like, just the fine-structure constant. For a Fermi surface, they call it $r_s$, because $v_F$ is not, you know, just a constant speed. But it's basically just the fine-structure constant for the specific Fermi velocity. And then the last thing is Migdal.
+
+[01:19:45]
+[Lecturer]: So Migdal says that sometimes you'll find that the vertex correction is much, much smaller than the original vertex. That typically happens when the fermion is—when the boson is slow. Slow bosons, like phonons. So these are all reasons why the theory becomes semiclassical and sign problems disappear.
+
+[01:20:25]
+[Lecturer]: Now, the last thing I want to do is I want to talk about the plasma frequency, because specifically for the Coulomb interaction, if we're already here, let's talk about the resulting interaction for a moment. So I just want to point out that $\frac{V_q}{1 + \Pi(q) V(q)}$—if we remember that $V_q = \frac{4\pi e^2}{\epsilon q^2}$, and we remember that $4\pi e^2 N(0)$ is $q_{\text{TF}}^2$, okay?
+
+[01:21:25]
+[Lecturer]: Then what we get is that when $v_F q \gg \omega$—$q$ is much, much larger than $\omega$—then this thing becomes $\frac{4\pi e^2}{q^2 + q_{\text{TF}}^2}$. Okay, and this is the limit of Thomas-Fermi screening. If you Fourier transform this, you're going to get a Coulomb interaction, $1/r$, but with an envelope that decays exponentially, and the typical length scale is $1/q_{\text{TF}}$.
+
+[Student]: That is the Yukawa potential?
+
+[Lecturer]: It is equivalent to a Yukawa potential, yeah. Yeah. But this is static. Okay?
+
+[01:22:45]
+[Lecturer]: And the second limit is $v_F q \ll \omega$. In this case, we have $4\pi e^2$, and then we have—you know what, let's—then we have $q^2$, right? And then we have $+ 4\pi e^2 \times \text{density of states}$... Oh, sorry, this is with a $v_F$. I think this is $(v_F q)^2$. Ah, yes, yes, yes. Yes, it has to be from units, because you need energy over energy, density of states. So then you have energy, and then you have here $\frac{(v_F q)^2}{\omega^2}$. Actually, there's a $3$, if I remember correctly. Okay?
+
+[01:23:55]
+[Lecturer]: Now, what did we get here? This guy is—I can rewrite this interaction as $\frac{4\pi e^2}{q^2}$, and then I have $\frac{\omega^2}{\omega^2 + \omega_p^2}$, where $\omega_p^2$, for me, is $\frac{4\pi e^2 N(0) v_F^2}{3}$—oh, and here I'll write $\epsilon$ and $\epsilon$.
+
+[01:24:45]
+[Lecturer]: Now, I can rewrite this thing, right, as $1 - \frac{\omega_p^2}{\omega_p^2 + \omega^2}$. And another thing I want to comment is that if I analytically continue this to real frequency, then this becomes a minus. Okay? So this is...
+
+[01:25:15]
+[Lecturer]: Okay, ah... So wait a second. So if I take $\omega \to 0$, this becomes $0$, yes. Probably this is correct, unless I didn't miss anything. Though something is bothering me. So if $\omega$ is very, very large... Oh, yeah. Okay.
+
+[01:26:05]
+[Lecturer]: So what you're basically seeing from this is that this field $\phi$ has a pole, which is the plasma frequency, and in the static limit we get Thomas-Fermi screening. So I think this is one of the examples—and in the exercise, I'll try to give you another one—where you can see the power of quantum field theory in general. Because, you know, if I would want to derive all these results, you know, from like, say, I just taught you, I don't know, like the Schrödinger equation, I showed you how to write fermions in a—or I can do it, I don't have to—well, this is quantum, okay. Let's start from the fact that this is quantum because there's a density of states. So I need—I don't know, I taught you Sommerfeld theory for free fermions like I did in the—I'll actually teach you in condensed matter in a moment, I'll teach you plasma frequency.
+
+[01:27:40]
+[Lecturer]: But you know, if I want to do plasma, I need to come up with some—Thomas-Fermi is actually even more difficult. I need to do some like self-consistent calculation. They teach it sometimes when they teach you atomic, like the hydrogen solution, and they look at like heavy atoms, they start doing—you need to kind of self-consistently stick it in the Poisson equation and get all these things, and you know, like—and in field theory, it's just like all these results, they come out naturally. And we didn't do anything! All we really did was complete a square, you know, expand stuff. No physics! Like we don't know anything about the physics, no self-consistency, nothing. And all this beautiful physics, which is very hard to interpret—like you need to think about it.
+
+[01:28:25]
+[Lecturer]: You know, in all these stories about plasma, did you ever hear about this? You know, one way to think about the plasma frequency is to take like a material, and then imagine that the electron cloud is being displaced like this. And then you kind of develop negative charge here, $-\sigma$, and here you have $+\sigma$, and then it's like a capacitor, and it's oscillating, and you can get a frequency from that because there's a force that wants to restore the electrons, and then they oscillate like that, and that's like your plasma frequency.
+
+[01:29:00]
+[Lecturer]: So all this, you know, all this physics—where this guy, this guy is telling you that if there's an electron here, right, and it's surrounded by other electrons, then they kind of get repelled outwards, and then you get like effective positive charge surrounding it, and it's screened, and you know, all these beautiful pictures, and it's all encapsulated in this quantum field theory. We didn't need to do...
+
+[01:29:25]
+[Lecturer]: And I can even tell you that recently I had this annoying experience where some people—so I wrote a paper when I was in my postdoc about superconductivity from plasmons. So you can interpret these plasmons like phonons, basically, because they contribute some attractive—you can interpret this part like a repulsive part to the interaction, and then an attractive contribution from the plasmon. So I wrote a paper about that in some material where they see superconductivity at very low density. It's called $\mathrm{SrTiO}_3$. And this material, it's a superconductor despite the fact that you can dope it with like one particle per million atoms. So very, very low density.
+
+[01:30:20]
+[Lecturer]: And then what you have is like $\omega_D$ is $100\text{ meV}$, and $E_F$ is like $1\text{ meV}$. So $E_F$ is a hundred times smaller than the Fermi energy—sorry, $\omega_D$ is a hundred times larger than the Fermi energy, and then this Migdal thing is completely out of the question. All the standard theory for superconductivity breaks down, and then people try to explain.
+
+[01:30:45]
+[Lecturer]: Okay? So we used this plasmon frequency because it turns out that in this material the plasmon is very small. It's even smaller than the Fermi energy. So we were trying to make up some story; it didn't actually work that well. So our conclusion was kind of, we said it doesn't work that well. Now people are talking about some ferroelectric quantum critical point, and our postdoc Sudeep is writing papers on that, for example.
+
+[01:31:15]
+[Lecturer]: But then these annoying people from—I don't know, from the States—they wrote a paper claiming that if you have multiple polar phonons in a system, because this is a complicated crystal—so, by the way, when I say polar phonons, I mean optical phonons. Optical phonons are polar if the two atoms have different charges, and in ionic crystals that's the situation. And here you have—this is a complicated crystal, so you can have many different optical branches. They said if you have many optical branches, then you can have over-screening. Basically, you know, this optical phonon reacts and that one, and overall they over-react and they create an effective attraction between two electrons, because they over-screen it, they make a positive charge. So it looks to another electron like a positive charge. That's basically what they're saying.
+
+[01:32:30]
+[Lecturer]: And the point is that this mistake was already made before by the great Gor'kov. When I was writing this paper, we noticed that Gor'kov, he had a very, you know, nice argument and all, but when we stripped it down to the bone, we understood that in the core, that's actually what he's claiming: there's over-screening. Then we wrote, you know, to him that he's wrong, and we had this debate, and eventually he admitted it.
+
+[01:33:05]
+[Lecturer]: Okay? So then I write to these guys, I tell them, "Look, this is the mistake exactly Gor'kov did, same thing," and they were arguing with me like mad. And eventually I said, "Okay, I'll just show to you that you're wrong." And the way I did it—I'll give you, it's such a simple calculation that you guys can do it with what you know now. And it's amazing to see how you can get all sorts of very complicated relations, which if you open Ashcroft and Mermin, there's like 15 pages of like, you know, "Imagine a harmonic oscillator which is actually a charge on a spring, and now let's multiply them, and let's do this, and let's do that," and all this. And in quantum field theory, you just complete a square twice and boom, you get the result!
+
+[01:33:55]
+[Lecturer]: Really, it's that simple. So I'll let you see that, and this is just an example of the power.
+
+[Student]: Did they admit it?
+
+[Lecturer]: No, they never admitted. I wrote a comment—no, I can tell you that, so first of all, I am a very problematic scientist, because I argue with people a lot. So it happened to me many times. And I had this argument with Gor'kov, and then later we had an argument with some other guy from Germany, and he admitted it eventually, but they all come out, you know, they admit it, but then they also come out with a sting, like they say, "Yeah, but what you did is complete bullshit because of something," or whatever.
+
+[01:34:45]
+[Lecturer]: So they admitted their mistake, but these guys, no. They just—so the way it went is initially I told them I think—like I gave them general arguments why what they did is wrong. But they said, "No, but if what you're saying is correct, then all these fabulous and important theories are wrong." I said, "No, I'm not saying that, because, you know, I'm talking specifically about your theory. I don't, you know, I don't see why this and that paper are wrong also; only what you did is wrong." And then they didn't believe me, so eventually I said, "Okay, I'll write a note, I'll do the calculation," because I knew that it's just completing a square twice. So I said, "Okay, I'll take an afternoon, I can complete a square twice, instead of reading, I don't know, Oz's last note on thermal conductivity," which I read later.
+
+[01:35:35]
+[Lecturer]: So I completed the square twice and I sent them this thing. And then they said, "Now that we've seen your thing, we're—" okay, they said something like—basically what I did is I re-derived their result, but just I showed them exactly where I'm making the mistake, like I made the mistake deliberately and then I got their result. And I said, "Now let's not do the mistake," and I got a different result. So they said, "Now that we've seen this, we're even more certain, we're more confident." And I was like, I wrote to them, "I understand that you're confident, but I don't know why!" That—the fact that you're confident, I got that, but the question is where this confidence is coming from, I don't know. So I was very aggressive, which is probably the main problem, but they never admitted. So I wrote a comment, and I don't know what's going on with their paper. I didn't see it published.
+
+[01:36:25]
+[Student]: Does going back on your statement as a scientist really discredit you so much in the eyes of the community?
+
+[Lecturer]: What?
+
+[Student]: When you go back on a statement or a paper that you published, does it discredit you so badly that they refuse to...?
+
+[Lecturer]: Look, it depends, it depends. If you're like consistently making mistakes all the time—
+
+[01:36:40]
+[Lecturer]: Like, you know, if people know that reading your papers—your papers are often filled with mistakes or wrong statements, then... Okay, making mistakes in science is a big—it's a long discussion. First of all, there are different kinds of mistakes. There are mistakes that are interesting, and mistakes that are stupid. And then there's also how you react to mistakes. So everyone makes mistakes. If someone comes to you and tells you, "Look, this is a mistake because of that and that reason," people won't discredit you.
+
+[01:37:15]
+[Lecturer]: Now, if you make a lot of mistakes, like, you know, there are scientists—I won't say their names—which everyone knows that they make bold claims, you know, "Majorana this and spin liquids and I have emergent particles and they're doing this and doing that," and people already went through this process again and again and again checking and eventually found that they were too hasty on their statements and stuff. That can sometimes discredit them, but what I find—empirically what you find—is that these guys become very famous, they get invited to all the conferences, but just behind their backs everyone says, "Ah yeah, we know that that's..."
+
+[01:38:00]
+[Lecturer]: So that's one type. But if someone is just making stupid mistakes and being stubborn about them, that will discredit them. But every once in a while, everyone makes mistakes. And the most important thing is that mistakes are important, because we learn from mistakes. So you shouldn't be afraid of making a mistake. You know, if you think that something is right and you checked it in all possible ways, then yeah, go ahead, don't be afraid of making a mistake. No, it won't discredit you, especially if it's, you know, something that only happens once in a while and not constantly.
+
+[01:38:38]
+[Student]: Yeah, but returning to this...
+[Lecturer]: Yes.
+[Student]: So these equations are for the average of the field, like?
+[Lecturer]: For the average of the field? Yeah, yeah, this is within RPA. This is an RPA result.
+[Student]: What is the physical meaning of it? Because like auxiliary field—how did you connect it to the plasmons there?
+
+[01:39:08]
+[Lecturer]: So that's, okay. First of all, that's a connection that we're making. I'm showing you that this auxiliary field—this auxiliary field is not completely detached from any intuition or any reality. We saw that when we did the Hubbard-Stratonovich transformation, it coupled to density. Okay?
+[Student]: Yes.
+[Lecturer]: So I showed you that we can, you know, at the bare level, before we took into account the effect of the electrons, the correlator of $\phi$ gave us the bare interaction. So now I'm allowing myself to continue to interpret the correlator of $\phi$ as the interaction between electrons, but now I'm taking into account the self-consistency of the electrons.
+
+[01:39:55]
+[Lecturer]: Now, I agree with you that it's much, much less concrete than what we did when we did perturbation theory, because when we did perturbation theory, what we said is we said, "I want to compute a correlation function." This is something, you know, this is basically an amplitude for scattering or something. I'm just computing it, and you know, by hand I'm working the machinery and I'm getting, you know, like this or that result. But I'm showing you that, you know, this gives the same result. It gives the same result, and it tells you something that is quite generic: that this correlator is, at least, you know, to everything we understand, it gives you the RPA interaction self-consistently, and it's much easier to compute—well, it's not much easier, I don't know "much easier," but sometimes it is easier.
+
+[01:40:50]
+[Student]: And how did you connect it to the plasmons, like? What does this...
+[Lecturer]: How did I connect it to the plasmons?
+[Student]: Oh, like you wrote an expression with the plasmon frequency, what does it equal to?
+[Lecturer]: What do you mean by that?
+[Student]: This...
+[Lecturer]: This is the plasma frequency.
+[Student]: Okay, okay, but what's the expression there?
+[Lecturer]: Which expression?
+[Student]: Above the $q$... in the middle... no, left... yeah, yes.
+[Lecturer]: Ah, this is the—sorry, this is this.
+[Student]: It's the correlation?
+[Lecturer]: It's the limit where $v_F q$ is much smaller than $\omega$. This is the Coulomb interaction at the RPA level.
+
+[01:41:50]
+[Student]: Okay. And what does it represent physically, like what does this region represent physically, $v_F q$ smaller than frequency?
+[Lecturer]: It's the dynamical regime where... So this is exactly what I was drawing here. We're talking about very long wavelength, frequency. Okay? So this is the limit—the way you should think about it is the limit where $q$ is going to zero. So very, very long wavelength limit, and that's why I'm displacing the entire electronic cloud as one. That's like basically $q = 0$. And what you see is that even when $q$ is going to zero, we have a frequency. Okay? And the way we can understand this is this capacitor business, as I said.
+
+[01:42:50]
+[Lecturer]: The point is, the way you should think about it is that the $q$ here, $q$, is like $2\pi / L$, right? Because it's the entire system in a box. But now as I take $L$ to infinity, you see that this thing still has the same frequency which is independent of $L$ as I take it to infinity. So that tells me that the frequency remains finite even in the thermodynamic limit.
+[Student]: Interesting.
+[Lecturer]: Okay?
+[Student]: Okay.
+
+[01:43:20]
+[Lecturer]: Yeah. And if you want to think about it at finite $q$, you can imagine basically—these modes are—this is density modes, it's longitudinal modes. It's basically, imagine that you have many electrons, okay? And then you have regions where they're more dense, and regions where they're more dilute, and regions where they're more dense, and regions where they're more dilute. You see what I mean, okay? And then here in this region you'll have like plus, and here you have minus, minus. Okay, so it's like a wave. And then these waves are like capacitors, it's like capacitors, capacitors, and then they create this long-range—and this effect is unique to a long-range interaction. It's crucial that we have a long-range interaction.
+
+[01:44:15]
+[Lecturer]: And by the way, this thing, this whole story is actually, in a different way, related to the Anderson-Higgs mechanism. So, because you have to remember that $\phi$, the potential, is actually a static limit of a photon, right? A photon is a gauge field. It's basically related to a gauge field. A gauge field, you know, you have gauge invariance and so on, that makes sure that the—this is the Ward identity that makes sure that the photon remains massless. Right? But there is a mechanism in which the photon can develop a mass. So you know that the story is that, you know, we have a mass—the beginning of that is that the $Z$ and the $W$ develop a mass, which are gauge fields, the gauge bosons. And the way they develop a mass is because the Higgs boson condensed.
+
+[01:45:15]
+[Lecturer]: So in order to develop a mass, you need something to condense. What condensed here is charge. So the charge is related to the—it couples to the photon, which is its gauge boson, and it condensed, and that's why the photon developed a mass. And that's why this is shiny, because the photon can't come in. Okay, it's expelled, it has a finite mass.
+[Student]: Just like the Meissner effect.
+[Lecturer]: So here's the point. The point, and this is an important point, that here the boson—the charge condensed, but it's not coherent.
+
+[01:46:30]
+[Lecturer]: And because it's not coherent, some parts of the gauge field can leak in. And that's the magnetic field. So in order for it to also expel the magnetic field, it needs to become coherent, a real condensate. And to really condense, it has to become a superconductor. And only when it becomes a superconductor you get the full effect, which is what we call Meissner.
+
+[01:47:00]
+[Lecturer]: But actually, this is a very subtle issue, it's very delicate. The beginning of the effect is already present. Like the metal already does almost all the job, like almost, you know, nothing is coming in. No photon is coming in at any finite frequency. The only thing that can leak in is a static magnetic field. That's the only thing that's left to repel. And that's the effect of a very subtle situation where you have charges that basically represent the fact that electric charge is condensed, but it's not coherent. And in order for it to become coherent, because—by the way, the fermion itself can be viewed as a charged boson times, you know, a fermion, which is not charged. So that boson is basically condensed in the metallic state, and we can understand this via this method of fractionalization—maybe I'll give an exercise on that. But the point is that they're confined to each other. And in order to, you know, make it—in order for this boson to become coherent, you need to create these Cooper pairs, and these Cooper pairs condense, and only then you get the Meissner in full.
+
+[01:48:30]
+[Lecturer]: So that's another story about what happens when you have this kind of partial condensation. So yeah, so that's a different question. I never thought about this, but it could be that the Higgs is not really that coherent... I don't know how crucial—yeah, I don't know. Probably it is. Like according to standard theory, we live in a coherent condensate of the Higgs field, and that's what gives us mass.
+
+[01:49:05]
+[Lecturer]: Okay, so now what we want to do is we want to do linear response theory. So let's at least start linear response theory.
+
+[01:49:25]
+[Lecturer]: Linear response theory is going to connect very nicely to many things we did because, you know, we can use perturbation theory and field theory and path integrals to compute response functions. That's one thing that is going to connect for us very nicely, and also... well, I don't know what else. We'll see, I don't remember. Ah, ah, yes, I know! A very important issue. Because we know how to compute correlation functions in Matsubara space. So we get a lot of Matsubara correlators. But the question is how do we connect that to, you know, real space-time correlators that you would measure in the experiment? This we're going to get from linear response theory, okay? A very important intuition.
+
+[01:50:20]
+[Lecturer]: So we start from considering a Hamiltonian which is divided into some static term, okay? And what we will call an interaction—sorry, and what we call an interaction. It's not—it doesn't have to be really an interaction, okay? And this part $\hat{H}_0$ can be interacting, okay? But we call this interaction in the sense because it's the interaction with the field. So here there is some probe field, something we're shooting at the material, and this is time-independent.
+
+[01:51:00]
+[Student]: So you only need something that breaks time-reversal, or something that...
+[Lecturer]: Well, it's some time-dependent, yeah, time-dependent field. It's more than just breaking time-reversal. Okay? It's more, it's breaking time-translation. Because time-reversal alone you could have magnetism.
+
+[01:51:20]
+[Lecturer]: So if you like, you know, if you want to imagine, let's imagine that $\hat{H}_0$ is just, you know, some even a one-dimensional, you know, phonon like a harmonic quadratic phonon thing or whatever, like elastic medium, quantum elastic medium. And this $\hat{V}(t)$ is something...
+
+[01:51:55]
+[Lecturer]: So there is some field $f$, a driving force, and $\hat{\phi}$ couples to this $\hat{\phi}$.
+
+[01:52:20]
+[Lecturer]: Okay, you hear this. And then the general notion, as you know from classical mechanics, you know, in the course I teach for differential equations for example, you know that what you expect is that generally you can compute something like $\delta\phi(x, t)$, which is something like $\langle \psi(t) | \dots | \psi(t) \rangle$...
+
+[01:53:15]
+[Lecturer]: Let me write it like this. So I have here something like $\langle \hat{\phi}(x, t) \rangle - \langle \hat{\phi}(x, t) \rangle_0$. What is this zero? I just want to say that if this $\hat{\phi}$ has a finite expectation value under $\hat{H}_0$, then I'm subtracting it. Okay? But for the theory we wrote, this is zero, so you can just think about this $\delta\phi$ as the expectation value of $\hat{\phi}$.
+
+[01:53:50]
+[Lecturer]: The point is I want to write this thing as a response. I want to write it—so this is like a mixture between quantum: so this field is a quantum field, this is a quantum average; this is a classical, you know, this is like a number, expectation value. I want this expectation value of the field to be some response to the classical field. Notice that this is also a classical field. This is an operator, this is a field. Okay, maybe let's denote the operators with hats, so we remember what is an operator, okay?
+
+[01:54:35]
+[Lecturer]: And then we have something like $\int dx' \int_{-\infty}^{\infty} dt' \, \chi(t - t', x - x') f(x', t')$, assuming that there is translational symmetry both in $t$ and $x$, times this field $f(x', t')$. So this $\chi$ is what we call the linear response function, and this is our guy. This is what we're after. This is what we want to compute. And this is our goal, because if we know this, we know how the expectation value of the field responds to the field. Okay? At the linear level. Okay?
+
+[01:55:25]
+[Lecturer]: And there are many, many probes that measure such a thing, okay? Because if we're shooting light at the material, then this is a coupling between, say, you know, the gauge field $A$ and the current of the electrons, for example, okay?
+
+[01:56:00]
+[Lecturer]: And if we're driving a current, okay? Then this thing will be $E$, like an electric field or a voltage, and this will be again, like electronic current. What else, what else is there? So if you're shooting X-rays in the material, then X-rays couple to density. So this field will be, you know, your X-rays, and this will be the density.
+
+[01:56:38]
+[Student]: Also with magnetic field...
+
+[Lecturer]: Raman, yeah, magnetic field, yeah. Yeah, if you're applying a magnetic field which is time-dependent, then this would be magnetization in the sample, and this would be your magnetic field that you're applying. So it's a recurring thing, and people measure this $\chi$ in many different ways. And we want to know how to compute it theoretically, so we can make predictions for different phases of matter and so on. So this is the goal of this.
+
+[01:57:10]
+[Lecturer]: Okay. So now I want to remind you that there are basically two pictures—
+
+[Student]: Can I ask a question?
+
+[Lecturer]: Yes, yes.
+
+[Student]: Are we taking here thermal average, or not?
+
+[Lecturer]: So that I don't want to specify right now. So eventually, what in this course we'll learn how to do is to compute a quantum thermal average of the sort that we learned how to do, right? The whole point of this path integral is to compute a quantum thermal average. And now we're going to compute, like, imagine that I perturb the system, and then I measure its response to that perturbation within, you know, around or close to thermal equilibrium. Yes.
+
+[Student]: Okay. But that's really an equilibrium... you can't use partition function, but you're using them anyway?
+
+[Lecturer]: No, no, no, it's deeper than that. We'll see. It's not some hand-wavy excuse. It's going to be rigorous.
+
+[01:58:15]
+[Lecturer]: Okay? But what I wanted to remind you is that we have, you know, the Schrödinger picture, is to say that an average like this over an operator is basically $\langle\psi(t)|\hat{O}|\psi(t)\rangle$, right? And $|\psi(t)\rangle$ is basically $e^{-i\hat{H}t/\hbar}$—or you know what, let's take $\hbar = 1$ because I'm tired—$e^{-i\hat{H}t}|\psi(0)\rangle$, okay?
+
+[01:59:15]
+[Lecturer]: And then the Heisenberg picture is where $\hat{O}(t)$ is basically some $|\psi\rangle$ which is constant in time, but we're evolving $\hat{O}(t)$, and they're both equivalent, right? Where $\hat{O}(t)$, the evolving operator, is $e^{i\hat{H}t}\hat{O}(0)e^{-i\hat{H}t}$. And they're trivially the same thing.
+
+[01:59:55]
+[Lecturer]: But actually we're not going to want to use this or that, okay? We're going to use a third picture, which is known as the interaction [picture]. Did you ever encounter the interaction picture? No? Okay.
+
+[02:00:50]
+[Lecturer]: So in the interaction picture, we basically, it's kind of a hybrid between the two. So we're going to evolve both wave functions and operators.
+
+[Student]: Oh, okay, yeah.
+
+[Lecturer]: You know this.
+
+[Student]: Yeah, in time-dependent...
+
+[Lecturer]: Right? So we denote it like this: so $\hat{O}_I(t)$ is going to be $e^{-i\hat{H}_0 t}\hat{O}e^{i\hat{H}_0 t}$. So the operators evolve with the free part of the Hamiltonian, the part that is time-independent. And the wave functions are going to be compensated. It's going to be $e$ to the... maybe like this... probably like this... I think it's like this, and then this is going to be $e^{i\hat{H}t}e^{-i\hat{H}_0 t}$...
+
+[02:02:15]
+[Lecturer]: Okay. One moment. So here, first of all, this is kind of vague, because $\hat{H}$ depends on time. So you know that when $\hat{H}$ depends on time, there's a more generic evolution operator, which is actually a time-ordered integral, which we will develop in a moment. But you could imagine that that's what's written here. But I don't want to use $U$ because I'm going to use $U$ for something else, so you could imagine that this is like, you know, the evolution operator.
+
+[02:02:55]
+[Lecturer]: Now, the point is that this is trivially the same, right? Because you see that if I take an expectation value $\langle\psi_I(t)|\hat{O}_I(t)|\psi_I(t)\rangle$, I get the same expectation value.
+
+[Student]: Does it depend if $V$ commutes with the free part of the Hamiltonian or not? Because...
+
+[Lecturer]: No, it doesn't. It doesn't, because this cancels that, and then you get the original evolution.
+
+[Student]: But for Hausdorff-Baker, you need to watch the commutator, right?
+
+[Lecturer]: Which commutator?
+
+[Student]: Like, it's not...
+
+[Lecturer]: Okay, let's write it explicitly, and then you guys can complain. Okay?
+
+[02:03:35]
+[Lecturer]: So I write this explicitly. I write $\langle\psi_I(t)|\hat{O}_I(t)|\psi_I(t)\rangle$ is equal to $\langle\psi(0)|$, and then I have $e^{-i\hat{H}}$—the full one, and I do an integral blah blah blah blah blah—$e$ to the... Oh, sorry, this is with a plus, plus, $e^{-i\hat{H}_0 t}$, okay? That's evolving this thing. Then I have this guy, so I have $e^{i\hat{H}_0 t}\hat{O}(0)e^{-i\hat{H}_0 t}$. And then I have the other guy, I have $e^{i\hat{H}_0 t}e^{-i\hat{H}t}|\psi(0)\rangle$.
+
+[02:04:40]
+[Lecturer]: And all I'm claiming is that this is identity, and that this is identity. And I don't need Baker-Hausdorff, whatever, Shmeisdorf-Beisdorf, and I don't need anything to commute with anything, okay? This is just by definition.
+
+[Student]: Yes, okay. But you're claiming that we are evolving the wave function only with the interaction. This is...
+
+[Lecturer]: No, no, no, I didn't say that! I said we're evolving it with this.
+
+[Student]: Okay, okay.
+
+[Lecturer]: Okay? This is a very different picture. But it will be just the interaction! And you'll see that, and you'll be surprised by that. But for that you'll have to wait till next week.
+
+[02:05:30]
+[Lecturer]: Okay, so that's something to keep you... במתח.
+
+[02:05:50]
+[Lecturer]: Okay? And I'll try to write an exercise, but I don't have time. I'll try. So we'll try to have something like five exercises for this course. Hope that's enough.
+
+[02:06:09]
+[Student]: Regarding the test...
+
+[Lecturer]: The exam. Ah, yeah, I need to move it.
+
+[Student]: Yes.
+
+[Lecturer]: But I need to remember to send you an email. I'll try to do it right now when I go to the office, to send you guys an email.
+
+[Student]: What is the expected date?
+
+[Lecturer]: I don't know, what do you guys prefer? Maybe...
+
+[02:06:28]
+[Student]: בוא נחשוב, נראה לי לפני המבחן המקורי, כי פשוט... המבחן הוא במקור שבועיים אחרי סוף הסמסטר, אז יש כאילו שבועיים לכאורה די ריקים, לא?
+
+[Student]: הסמסטר נגמר בתחילת יולי, המבחן אמור להיות ב-15.
+
+[Lecturer]: לא, זה יהרוג אותי לצאת לזה... וואו, תן לי איפשהו באוגוסט משהו.
+
+[Student]: באוגוסט? באוגוסט זה כבר נכנס למועדי ב' פשוט, נראה לי. בגלל זה... אתה יכול לבדוק את זה רגע?
+
+[Student]: לא, אתה מעדיף שלפני תחילת החופש הגדול, לא?
+
+[Lecturer]: לא, הבעיה העיקרית זה שאני באמת במצב של... אני מכין את השיעורים הערב לפני וכזה, ואז אני ממש אסיים את הסמסטר עם הלשון בחוץ, ואז אני נוסע לאיזה כנס בוונציה. שבוע אחרי זה אני נותן הרצאה ב-IPS, וזה בדיוק הזה... אז מה שאתה אומר לי זה אתה רוצה להזיז לי את זה קודם... לתוך הכנס!
+
+[02:07:15]
+[Student]: כאילו המועד ב' של הקורס זה ב-17 באוגוסט.
+
+[Lecturer]: אז אולי נעשה את המבחן המקורי במועד ב', ואת המועד ב' לא נעשה כי כולם יקבלו 100. מה דעתכם?
+
+[Student]: מעולה, אין לי בעיה.
+
+[02:07:38]
+[Student]: מה השלב הבא של ה-interaction picture? אתם הופכים אותו לאיזשהו dressed picture ו...
+
+[Lecturer]: מה בזה?
+
+[Student]: ספציפית כאילו...
+
+[Lecturer]: כן, מה, נו?
+
+[Student]: כאילו, אם אתה שומר את ה-$U$, אני יודע למה ה-$U$ משמש, כאילו לפחות אצל עמנואל, זה הטרנספורמציה של הזמן, עושים טרנספורמציה כדי לעבור לאיזשהי dressed picture ואז טוב, אפשר לגלגל בזמן...
+
+[Lecturer]: אתה יכול לחשוב על זה בתמונה של dressed picture, אבל אם אתה חושב על ה-rotating phase approximation או משהו כזה, אנחנו לא... זה לא הכיוון.
+
+[Student]: זה לא הכיוון?
+
+[Lecturer]: לא. לא, זה הרבה יותר בסיסי, פונדמנטלי ואלגנטי מזה. זה... מה שאנחנו יכולים לעשות זה... אין פה שום approximations.
+
+[Student]: כן, זה מדויק, זה קורס מדויק...
+[02:08:51]

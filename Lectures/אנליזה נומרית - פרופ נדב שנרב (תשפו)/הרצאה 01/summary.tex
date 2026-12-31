@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{אנליזה נומרית לפיזיקאים}
+\newcommand{\lecturelabel}{הרצאה \textenglish{1}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=VwxKSeBW8ZQ}
+\newcommand{\pdftitletext}{אנליזה נומרית לפיזיקאים — הרצאה 1: מערכות של משוואות ליניאריות}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURE AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' נדב שנרב \textenglish{|} 26.10.2025]{מערכות של משוואות ליניאריות}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{הבעיה הליניארית בפיזיקה חישובית:} ניסוח מערכות פיזיקליות (רשתות נגדים לפי חוקי קירכהוף, דיסקרטיזציה של משוואת לפלס והילוכים אקראיים) כמשוואה מטריציונית $A\mathbf{x} = \mathbf{b}$ עם מטריצה ידועה $A \in \mathbb{R}^{N\times N}$ ווקטור ידוע $\mathbf{b} \in \mathbb{R}^N$.
+  \item \textbf{דירוג \textenglish{Gauss--Jordan} ואלימינציה גאוסית:} צמצום שיטתי באמצעות פעולות שורה אלמנטריות. שתי השיטות דורשות $O(N^3)$ פעולות, אך עצירה בצורה משולשית עליונה ופתרון בהצבה לאחור (\textenglish{backsubstitution}, בעלות $O(N^2)$) חוסכות מקדם ניכר ($\approx \frac{2}{3}N^3$ לעומת $\approx N^3$ פעולות).
+  \item \textbf{פירוק \textenglish{LU} ושימוש חוזר:} כתיבת $A = LU$ (משולשית תחתונה עם אחדות על האלכסון ומשולשית עליונה) מפצלת את הבעיה ל-$L\mathbf{y} = \mathbf{b}$ (הצבה קדימה) ול-$U\mathbf{x} = \mathbf{y}$ (הצבה לאחור). לאחר פירוק חד-פעמי ב-$O(N^3)$, כל וקטור $\mathbf{b}$ חדש נפתר ב-$O(N^2)$ — יתרון מכריע בהיפוך מטריצה ($AS = \idop$).
+  \item \textbf{מבנה דליל ומטריצות תלת-אלכסוניות:} בבעיית ההולך האקראי והכריש מתקבלת נוסחת נסיגה $\pi_n = \frac{2}{3}\pi_{n+1} + \frac{1}{3}\pi_{n-1}$ ($\pi_0=0,\; \pi_N=1$) המגדירה מטריצה תלת-אלכסונית. ניצול המבנה מצמצם הן את הזיכרון והן את זמן החישוב מ-$O(N^3)$ ל-$O(N)$.
+  \item \textbf{יציבות נומרית וסינגולריות:} מניעת חלוקה באפס או באיברים זעירים באמצעות \textenglish{Pivoting} (החלפת שורות); אפיון מטריצות סינגולריות דרך מרחב האפס והדרגה ($\dim(\ker S) + \operatorname{rank}(S) = N$), ההבדל בין $0$ לאינסוף פתרונות, אי-יציבות במטריצות מותנות-רע (\textenglish{ill-conditioned}) וזיהוי כיוונים בעייתיים בעזרת \textenglish{SVD}.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{ספר עזר מרכזי:} \textenglish{W. H. Press et al., \textit{Numerical Recipes}} — מדריך שיטות ומימוש לאלגוריתמים נומריים בפיזיקה חישובית.
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.8em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.6cm} R{4.2cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+מטריצת מקדמים ריבועית מסדר $N \times N$, וקטור נעלמים ווקטור אגף ימין בבעיה $A\mathbf{x}=\mathbf{b}$ & $A,\; \mathbf{x},\; \mathbf{b}$ \\
+מטריצת היחידה מסדר $N \times N$ & $\idop$ \\
+המטריצה ההופכית של $A$, המקיימת $AS = \idop$ & $S = A^{-1}$ \\
+גורמי פירוק \textenglish{LU}: מטריצה משולשית תחתונה (עם $L_{ii}=1$) ומשולשית עליונה & $L,\; U$ \\
+וקטור ביניים בפתרון מערכת באמצעות פירוק \textenglish{LU} ($L\mathbf{y}=\mathbf{b},\; U\mathbf{x}=\mathbf{y}$) & $\mathbf{y} \equiv U\mathbf{x}$ \\
+מתחי מקורות, התנגדויות וזרמי לולאה וענף ברשת הנגדים & $V_1, V_2;\; R_k;\; I_1, I_2, I_3$ \\
+הסתברות ההינצלות של הולך אקראי המתחיל בנקודה $n \in \{0,\dots,N\}$ & $\pi_n$ (או $\pi(n)$) \\
+הסתברויות קפיצה שמאלה (לכיוון הכריש) וימינה (לכיוון ההצלה) & $q,\; 1-q$ \\
+מטריצה סינגולרית (לא הפיכה) ומטריצה כמעט-סינגולרית (מותנית-רע) & $S,\; S_\varepsilon$ \\
+מרחב האפס (גרעין) והדרגה של מטריצה $S$, המקיימים $\dim(\ker S)+\operatorname{rank}(S)=N$ & $\ker S,\; \operatorname{rank}(S)$ \\
+מספר התניה של מטריצה הפיכה (יחס הערכים הסינגולריים הקיצוניים) & $\kappa(A) = \sigma_{\max}/\sigma_{\min}$ \\
+סדר גודל אסימפטוטי של מספר הפעולות האריתמטיות או נפח הזיכרון & $O(N^k)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: INTRODUCTION & THE LINEAR PROBLEM
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+\section{מבוא לאנליזה נומרית והבעיה הליניארית}
+
+\subsection[בעיות בלתי פתירות: תורת הפרעות ואנליזה נומרית]{בעיות בלתי פתירות בפיזיקה: תורת הפרעות מול אנליזה נומרית\timestamp{00:00:46}}
+
+רוב הבעיות הנלמדות בקורסי היסוד של תואר ראשון בפיזיקה חולקות תכונה מטעה אחת: הן \textbf{פתירות אנליטית} בצורה סגורה. אולם הבעיה הפיזיקלית הגנרית — משוואה דיפרנציאלית כללית, אינטגרל לא-אלמנטרי או מערכת מרובת דרגות חופש — אינה פתירה אנליטית; אף פונקציות מיוחדות כמו פונקציות בסל אינן אלא שמות שניתנו לפתרונות של משוואות דיפרנציאליות שאין להן ביטוי באמצעות פונקציות אלמנטריות.
+
+כאשר נתקלים בבעיה מתמטית שאינה פתירה בצורה סגורה, קיימות שתי גישות קנוניות מרכזיות בפיזיקה:
+\begin{enumerate}
+  \item \textbf{תורת הפרעות (\textenglish{Perturbation Theory}):} זיהוי פרמטר קטן בבעיה ופיתוח הפתרון בטור חזקות סביבו. שיטה זו אינה ייחודית למכניקה קוונטית אלא מהווה יסוד מרכזי בכל ענפי הפיזיקה, אך היא מוגבלת למקרים שבהם קיים פרמטר קטן ושהטור מספק קירוב מועיל בתחום הרצוי.
+  \item \textbf{אנליזה נומרית (\textenglish{Numerical Analysis}):} תרגום המשוואה הפיזיקלית לקירובים בדידים ואלגוריתמים חישוביים הנפתרים במחשב. מחירה של גישה זו הוא הצורך להציב ערכים מספריים קונקרטיים לפרמטרים (למשל, פתרון עבור $a=3$ ועבור $a=5$ בנפרד, ולא תלות סמלית כללית ב-$a$), אך יתרונה הוא היכולת לפתור כמעט כל מערכת ריאליסטית.
+\end{enumerate}
+
+שלושה עקרונות מנחים עומדים בלב העבודה הנומרית בפיזיקה:
+\begin{itemize}
+  \item \textbf{יעילות וסיבוכיות (\textenglish{Complexity}):} הגדלת הרזולוציה של סימולציה (למשל ממטריצה $10\times 10$ ל-$100\times 100$ ומשם ל-$1000\times 1000$) עלולה להגדיל את זמן הריצה בסדרי גודל רבים. הבנת חוק הסקיילינג של האלגוריתם מאפשרת להעריך מראש האם חישוב יסתיים בשנייה, בשעה או לא יסתיים בזמן סביר.
+  \item \textbf{דיוק ושגיאות עיגול (\textenglish{Round-off Errors}):} המחשב מייצג מספרים בדיוק סופי; כאשר מבוצעות מיליוני או מיליארדי פעולות אריתמטיות, שגיאות עיגול זעירות עלולות להצטבר ולהחריב את הפתרון.
+  \item \textbf{הבנת האלגוריתמים שמאחורי "הקופסה השחורה":} גם בשימוש בתוכנות חישוב סימבולי (כגון \textenglish{Mathematica} או \textenglish{Maple}), ספריות מדעיות או כלי קוד אוטומטיים, שליטה במרחב השיטות ובמגבלותיהן הכרחית כדי לבחור מתודה מתאימה, לזהות כשלים נומריים ולפרש תוצאות חריגות.
+\end{itemize}
+
+\subsection[ניסוח הבעיה הליניארית ודוגמת רשת הנגדים]{ניסוח הבעיה הליניארית ודוגמת רשת הנגדים\timestamp{00:19:01}}
+
+אחת הבעיות השכיחות ביותר בכל תחומי הפיזיקה — ממעגלים חשמליים, דרך פתרון משוואת לפלס ובעיות דיפוזיה ועד הילוכים אקראיים — היא \textbf{הבעיה הליניארית}:
+
+\begin{defbox}{הגדרת הבעיה הליניארית}
+בהינתן מטריצה ריבועית ידועה $A \in \mathbb{R}^{N \times N}$ ווקטור עמודה ידוע $\mathbf{b} \in \mathbb{R}^N$, יש למצוא את וקטור הנעלמים $\mathbf{x} \in \mathbb{R}^N$ המקיים:
+\begin{equation}\label{eq:linear_system}
+A\mathbf{x} = \mathbf{b}.
+\end{equation}
+\end{defbox}
+
+כדוגמה פיזיקלית אלמנטרית, נתבונן ברשת נגדים בעלת שתי לולאות ("חלונות"), הכוללת שני מקורות מתח $V_1, V_2$ וחמישה נגדים $R_1, R_2, R_4, R_5, R_6$, כמתואר באיור~\ref{fig:resistor_network}. נגדיר את הזרם בענף השמאלי כ-$I_1$, את הזרם בענף הימני כ-$I_2$, ואת הזרם בענף המרכזי (דרך $R_6$, כלפי מטה) כ-$I_3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  scale=1.08,
+  >=Stealth,
+  resistor/.style={decorate, decoration={zigzag, segment length=6pt, amplitude=3.2pt}},
+  wire/.style={line width=0.95pt, color=black},
+]
+  % Coordinates
+  \coordinate (BL) at (0,0);
+  \coordinate (TL) at (0,2.7);
+  \coordinate (BM) at (3.6,0);
+  \coordinate (TM) at (3.6,2.7);
+  \coordinate (BR) at (7.2,0);
+  \coordinate (TR) at (7.2,2.7);
+
+  % Left battery V1 (+ on top, drives clockwise I1)
+  \draw[wire] (BL) -- (0,1.18);
+  \draw[wire, line width=1.6pt] (-0.22,1.18) -- (0.22,1.18); % short thick (-)
+  \draw[wire, line width=1.0pt] (-0.42,1.52) -- (0.42,1.52); % long thin (+)
+  \draw[wire] (0,1.52) -- (TL);
+  \node[left=18pt, color=navy] at (0,1.35) {$V_1$};
+  \node[above left=1pt and 2pt, font=\scriptsize, color=slate] at (-0.22,1.54) {$+$};
+  \node[below left=1pt and 2pt, font=\scriptsize, color=slate] at (-0.12,1.16) {$-$};
+
+  % Right battery V2 (+ on bottom, drives clockwise I2 -> +V2 when traversing clockwise)
+  \draw[wire] (TR) -- (7.2,1.52);
+  \draw[wire, line width=1.6pt] (6.98,1.52) -- (7.42,1.52); % short thick (-) on top
+  \draw[wire, line width=1.0pt] (6.78,1.18) -- (7.62,1.18); % long thin (+) on bottom
+  \draw[wire] (7.2,1.18) -- (BR);
+  \node[right=18pt, color=navy] at (7.2,1.35) {$V_2$};
+  \node[below right=1pt and 2pt, font=\scriptsize, color=slate] at (7.42,1.16) {$+$};
+  \node[above right=1pt and 2pt, font=\scriptsize, color=slate] at (7.32,1.54) {$-$};
+
+  % Top-left resistor R1
+  \draw[wire] (TL) -- (1.1,2.7);
+  \draw[wire, resistor] (1.1,2.7) -- (2.3,2.7);
+  \draw[wire] (2.3,2.7) -- (TM);
+  \node[above=5pt] at (1.7,2.7) {$R_1$};
+  \draw[->, color=burgundy, line width=0.9pt] (2.55,2.7) -- (3.25,2.7) node[midway, above=2pt, font=\small] {$I_1$};
+
+  % Top-right resistor R2
+  \draw[wire] (TM) -- (4.7,2.7);
+  \draw[wire, resistor] (4.7,2.7) -- (5.9,2.7);
+  \draw[wire] (5.9,2.7) -- (TR);
+  \node[above=5pt] at (5.3,2.7) {$R_2$};
+  \draw[->, color=burgundy, line width=0.9pt] (6.15,2.7) -- (6.85,2.7) node[midway, above=2pt, font=\small] {$I_2$};
+
+  % Middle vertical resistor R6
+  \draw[wire] (TM) -- (3.6,1.95);
+  \draw[wire, resistor] (3.6,1.95) -- (3.6,0.75);
+  \draw[wire] (3.6,0.75) -- (BM);
+  \node[right=6pt] at (3.6,1.35) {$R_6$};
+  \draw[->, color=burgundy, line width=0.9pt] (3.6,2.55) -- (3.6,2.05) node[midway, right=2pt, font=\small] {$I_3$};
+
+  % Bottom-left resistor R5
+  \draw[wire] (BL) -- (1.1,0);
+  \draw[wire, resistor] (1.1,0) -- (2.3,0);
+  \draw[wire] (2.3,0) -- (BM);
+  \node[below=5pt] at (1.7,0) {$R_5$};
+
+  % Bottom-right resistor R4
+  \draw[wire] (BM) -- (4.7,0);
+  \draw[wire, resistor] (4.7,0) -- (5.9,0);
+  \draw[wire] (5.9,0) -- (BR);
+  \node[below=5pt] at (5.3,0) {$R_4$};
+
+  % Junction dots
+  \fill (TM) circle (2pt);
+  \fill (BM) circle (2pt);
+
+  % Clockwise loop arrows
+  \draw[->, color=ochre, line width=1.0pt] (1.35,1.55) arc[start angle=150, end angle=-150, radius=0.48];
+  \node[color=ochre, font=\small] at (1.78,1.32) {$I_1$};
+
+  \draw[->, color=ochre, line width=1.0pt] (5.05,1.55) arc[start angle=150, end angle=-150, radius=0.48];
+  \node[color=ochre, font=\small] at (5.48,1.32) {$I_2$};
+\end{tikzpicture}
+\end{english}
+\caption{רשת נגדים בעלת שתי לולאות ושני מקורות מתח ($V_1, V_2$). הזרמים בענפים מסומנים באדום ($I_1, I_2, I_3$) וכיווני ההקפה עם כיוון השעון בכל לולאה מסומנים בכתום. שימור הזרם בצומת העליון נותן $I_1 = I_2 + I_3$.}
+\label{fig:resistor_network}
+\end{figure}
+
+לפי חוק הצמתים של קירכהוף, שימור הזרם בצומת העליון קובע:
+\begin{equation}\label{eq:kcl}
+I_1 = I_2 + I_3 \quad \Longrightarrow \quad I_3 = I_1 - I_2.
+\end{equation}
+לפי חוק הלולאות של קירכהוף, סכום מפלי המתחים בכל לולאה סגורה מתאפס. במעבר עם כיוון השעון בלולאה השמאלית ובלולאה הימנית מתקבלות שתי משוואות:
+\begin{align}
+V_1 - I_1 R_1 - I_1 R_5 - I_3 R_6 &= 0, \label{eq:kvl1} \\
+V_2 - I_2 R_2 - I_2 R_4 + I_3 R_6 &= 0. \label{eq:kvl2}
+\end{align}
+בלולאה הימנית מופיע הסימן $+$ לפני $I_3 R_6$ משום שמסלול ההקפה חוצה את הענף המרכזי כלפי מעלה, בניגוד לכיוון שהוגדר עבור $I_3$. הצבת $I_3 = I_1 - I_2$ מתוך משוואה~\eqref{eq:kcl} והעברת אגפים נותנות את המערכת הליניארית בצורת מטריצה:
+\begin{equation}\label{eq:resistor_matrix}
+\underbrace{\begin{pmatrix}
+R_1 + R_5 + R_6 & -R_6 \\
+-R_6 & R_2 + R_4 + R_6
+\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix} I_1 \\ I_2 \end{pmatrix}}_{\mathbf{x}}
+=
+\underbrace{\begin{pmatrix} V_1 \\ V_2 \end{pmatrix}}_{\mathbf{b}}.
+\end{equation}
+
+את המערכת הדו-ממדית~\eqref{eq:resistor_matrix} קל לפתור ידנית באמצעות חילוץ והצבה. ואולם במעגל ריאליסטי המכיל $100$ חלונות מתקבלת מטריצה מסדר $100 \times 100$, ובמערכות פיזיקליות מורכבות ממד המטריצה מגיע לאלפים ולמיליונים. לשם כך נדרש אלגוריתם \textbf{מכני ושיטתי}, הפועל על פי רשימת הוראות אחידה שניתן לתכנת במחשב לכל ממד $N$.
+
+% ==============================================================================
+% CHAPTER 2: GAUSS-JORDAN, GAUSSIAN ELIMINATION & COMPLEXITY
+% ==============================================================================
+\clearpage
+\section{שיטת \textenglish{Gauss--Jordan}, אלימינציה גאוסית וסיבוכיות}
+
+\subsection[שיטת Gauss--Jordan ודוגמה מפורשת]{שיטת \textenglish{Gauss--Jordan} ודוגמה מפורשת\timestamp{00:25:30}}
+
+העיקרון הבסיסי של פתרון ישיר למערכת $A\mathbf{x}=\mathbf{b}$ נשען על שתי פעולות שורה אלמנטריות המשמרות את קבוצת הפתרונות:
+\begin{enumerate}
+  \item כפל (או חלוקה) של שורה שלמה ב-$A$ ובאיבר המתאים ב-$\mathbf{b}$ בקבוע שונה מאפס.
+  \item החלפת שורה בצירוף שלה עם כפולה קבועה של שורה אחרת (בו-זמנית ב-$A$ וב-$\mathbf{b}$, בלי לגעת בווקטור $\mathbf{x}$).
+\end{enumerate}
+
+בשיטת \textbf{\textenglish{Gauss--Jordan}}, המטרה היא להביא את המטריצה $A$ באמצעות פעולות שורה בלבד אל מטריצת היחידה $\idop$, כך שהמערכת תתנוון לצורה $\idop \mathbf{x} = \tilde{\mathbf{b}}$, ואז הפתרון נקרא ישירות מתוך $\mathbf{x} = \tilde{\mathbf{b}}$.
+
+כדי להמחיש את אופן העבודה המכני של המחשב (מבלי לחפש קיצורי דרך אד-הוקיים), נפתור את המערכת $2 \times 2$:
+\begin{equation}\label{eq:gj_2x2_init}
+\begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
+=
+\begin{pmatrix} 5 \\ 6 \end{pmatrix}.
+\end{equation}
+אין צורך לגרור את וקטור הנעלמים $\mathbf{x}$ בכל שלב; די לעקוב אחר המטריצה המורחבת $[A \mid \mathbf{b}]$:
+\begin{enumerate}
+  \item \textbf{נרמול שורה 1} (חלוקה ב-$a_{11} = 2$ כך שהאיבר השמאלי העליון יהיה $1$):
+  \[
+  \left(\begin{array}{cc|c}
+  1 & \tfrac{1}{2} & \tfrac{5}{2} \\
+  4 & 3 & 6
+  \end{array}\right).
+  \]
+  \item \textbf{איפוס העמודה הראשונה מתחת לאלכסון} (הפחתת $4$ פעמים שורה 1 משורה 2: $4-4=0$, $3 - 4\cdot\frac{1}{2}=1$, $6 - 4\cdot\frac{5}{2} = -4$):
+  \[
+  \left(\begin{array}{cc|c}
+  1 & \tfrac{1}{2} & \tfrac{5}{2} \\
+  0 & 1 & -4
+  \end{array}\right).
+  \]
+  \item \textbf{נרמול שורה 2} (כאן $a_{22}' = 1$ כבר מנורמל) \textbf{ואיפוס העמודה השנייה מעל האלכסון} (הפחתת $\frac{1}{2}$ משורה 2 מתוך שורה 1: $\frac{5}{2} - \frac{1}{2}(-4) = \frac{9}{2}$):
+  \[
+  \left(\begin{array}{cc|c}
+  1 & 0 & \tfrac{9}{2} \\
+  0 & 1 & -4
+  \end{array}\right)
+  \quad \Longrightarrow \quad
+  \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} \tfrac{9}{2} \\ -4 \end{pmatrix}.
+  \]
+\end{enumerate}
+
+\begin{defbox}{אלגוריתם \textenglish{Gauss--Jordan} הכללי למטריצה $N \times N$}
+עבור כל עמודה $k = 1, 2, \dots, N$ לפי הסדר:
+\begin{enumerate}
+  \item מחלקים את שורה $k$ באיבר האלכסון $a_{kk}$ (בהנחה ש-$a_{kk} \neq 0$) כדי לקבל $1$ באלכסון.
+  \item עבור כל שורה $i \neq k$ (הן מתחת לשורה $k$ והן מעליה), מפחיתים משורה $i$ את שורה $k$ כפול $a_{ik}$, כדי לאפס את כל שאר האיברים בעמודה $k$.
+\end{enumerate}
+בתום $N$ השלבים מתקבלת מטריצת היחידה $\idop$ באגף שמאל והפתרון $\mathbf{x}$ באגף ימין.
+\end{defbox}
+
+\subsection[ניתוח סיבוכיות וסקיילינג]{ניתוח סיבוכיות וסקיילינג ($O(N^3)$)\timestamp{00:32:50}}
+
+כדי להעריך את עלות הריצה של שיטת \textenglish{Gauss--Jordan} במערכת $N \times N$, נמנה את מספר הפעולות האריתמטיות הנדרשות עבור העמודה הראשונה בדוגמה $3 \times 3$ (ואחר כך באופן כללי עבור $N$):
+\begin{itemize}
+  \item נרמול השורה הראשונה ב-$a_{11}$ דורש $\sim N$ פעולות חלוקה (עבור $3\times 3$: $3$ איברים).
+  \item איפוס כל אחד מ-$N-1$ האיברים שמתחת ל-$a_{11}$ דורש כפל של השורה הראשונה וחיסור שלה — כלומר $\sim N$ פעולות לכל שורה, ובסך הכול $\sim N(N-1) \sim N^2$ פעולות לעמודה אחת (עבור $3\times 3$: $3 + 3 + 3 = 9$ פעולות).
+  \item מאחר שיש לחזור על התהליך עבור כל אחת מ-$N$ העמודות, סך מספר הפעולות גדל כמו:
+  \begin{equation}\label{eq:complexity_n3}
+  T_{\text{GJ}}(N) \sim N \cdot N^2 = O(N^3).
+  \end{equation}
+\end{itemize}
+
+להתנהגות הקובית $O(N^3)$ יש משמעות מעשית דרמטית: הגדלת ממד המטריצה פי $10$ מגדילה את זמן החישוב פי $10^3 = 1000$. אם פתרון מערכת $100 \times 100$ אורך שנייה אחת, פתרון מערכת $1000 \times 1000$ יארך כ-$1000$ שניות ($\approx 17$ דקות), ואילו מערכת צפופה של $10^6 \times 10^6$ תדרוש כ-$10^{12}$ שניות — זמן ארוך בעשרות אלפי שנים מכל מחקר אנושי.
+
+קיימים אלגוריתמים אסימפטוטיים מהירים יותר למטריצות כלליות (כדוגמת שיטת שטראסן והכללותיה, המורידות את המעריך לסביבות $O(N^{2.7})$--$O(N^{2.81})$ כפי שנדון ב-\textenglish{Numerical Recipes}), אך הם כבדים ומסובכים למימוש ולכן נדירים בשימוש יום-יומי. לעומת זאת, שני מנגנונים חשובים במיוחד בפרקטיקה:
+\begin{enumerate}
+  \item \textbf{הקטנת המקדם של $N^3$:} גם כאשר הסקיילינג נותר $O(N^3)$, חסכון של פקטור $1.5$--$2$ במספר הפעולות שווה זמן חישוב רב במערכות גדולות.
+  \item \textbf{ניצול מבנה מיוחד של המטריצה:} כאשר המטריצה אינה כללית אלא בעלת מבנה ידוע (כגון משולשית או תלת-אלכסונית), הסיבוכיות צונחת בחדות ל-$O(N^2)$ ואף ל-$O(N)$, כפי שמוצג באיור~\ref{fig:complexity_scaling}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_complexity_scaling.pdf}
+\end{english}
+\caption{סקיילינג מספר הפעולות האריתמטיות כפונקציה של ממד המטריצה $N$ (בסולם לוגריתמי כפול). שיטת \textenglish{Gauss--Jordan} (אדום) ואלימינציה גאוסית / פירוק \textenglish{LU} (כחול רציף) מתנהגות כ-$O(N^3)$ ונבדלות במקדם קבוע; הקו האפור המקווקו מדגים סדר גודל תת-קובי ($N^{2.7}$), הקו הכתום מציג הצבה במשולשית ($O(N^2)$) והקו הכחול המקווקו-נקודה מדגים פתרון למטריצה תלת-אלכסונית ($O(N)$).}
+\label{fig:complexity_scaling}
+\end{figure}
+
+\subsection[אלימינציה גאוסית, הצבה לאחור והצבה קדימה]{אלימינציה גאוסית, הצבה לאחור והצבה קדימה\timestamp{00:38:50}}
+
+ניתן לחסוך חלק ניכר מעבודת הדירוג של \textenglish{Gauss--Jordan} על ידי ויתור על איפוס האיברים שמעל האלכסון הראשי. במקום להגיע למטריצת היחידה $\idop$, עוצרים ברגע שהמטריצה נעשית \textbf{משולשית עליונה} (כל האיברים מתחת לאלכסון הם אפסים). תהליך זה נקרא \textbf{אלימינציה גאוסית (\textenglish{Gaussian Elimination})}.
+
+נדגים זאת על המערכת $3 \times 3$:
+\begin{equation}\label{eq:gauss_3x3}
+\begin{pmatrix}
+3 & 2 & 1 \\
+6 & 5 & 4 \\
+9 & 8 & 8
+\end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+=
+\begin{pmatrix} 10 \\ 11 \\ 12 \end{pmatrix}.
+\end{equation}
+(האיבר התחתון-ימני נבחר כ-$8$ ולא כ-$7$, שכן עם $7$ המטריצה הייתה סינגולרית.) נבצע אלימינציה כלפי מטה בלבד:
+\begin{enumerate}
+  \item נרמול שורה 1 (חלוקה ב-$3$):
+  \[
+  \left(\begin{array}{ccc|c}
+  1 & \tfrac{2}{3} & \tfrac{1}{3} & \tfrac{10}{3} \\
+  6 & 5 & 4 & 11 \\
+  9 & 8 & 8 & 12
+  \end{array}\right).
+  \]
+  \item איפוס מתחת ל-$a_{11}$: הפחתת $6$ פעמים שורה 1 משורה 2, והפחתת $9$ פעמים שורה 1 משורה 3:
+  \[
+  \left(\begin{array}{ccc|c}
+  1 & \tfrac{2}{3} & \tfrac{1}{3} & \tfrac{10}{3} \\
+  0 & 1 & 2 & -9 \\
+  0 & 2 & 5 & -18
+  \end{array}\right).
+  \]
+  \item איפוס מתחת ל-$a_{22}' = 1$: הפחתת $2$ פעמים שורה 2 משורה 3 ($5 - 2\cdot 2 = 1$, $-18 - 2(-9) = 0$):
+  \begin{equation}\label{eq:upper_tri_3x3}
+  \begin{pmatrix}
+  1 & \tfrac{2}{3} & \tfrac{1}{3} \\
+  0 & 1 & 2 \\
+  0 & 0 & 1
+  \end{pmatrix}
+  \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+  =
+  \begin{pmatrix} \tfrac{10}{3} \\ -9 \\ 0 \end{pmatrix}.
+  \end{equation}
+\end{enumerate}
+
+משהתקבלה מטריצה משולשית עליונה, מחלצים את הנעלמים \textbf{מלמטה למעלה} — נעלם יחיד בכל שורה — בתהליך הנקרא \textbf{הצבה לאחור} (\textenglish{Backsubstitution}):
+\begin{align}
+x_3 &= 0, \\
+x_2 + 2x_3 &= -9 \quad \Longrightarrow \quad x_2 = -9, \\
+x_1 + \tfrac{2}{3}(-9) + \tfrac{1}{3}(0) &= \tfrac{10}{3} \quad \Longrightarrow \quad x_1 = \tfrac{10}{3} + 6 = \tfrac{28}{3}.
+\end{align}
+בדיקה במשוואה הראשונה של~\eqref{eq:gauss_3x3}: $3 \cdot \frac{28}{3} + 2(-9) + 1(0) = 28 - 18 = 10$.
+
+באופן סימטרי לגמרי, אם המערכת נתונה מראש עם \textbf{מטריצה משולשית תחתונה}:
+\[
+\begin{pmatrix}
+a_{11} & 0 & 0 \\
+a_{21} & a_{22} & 0 \\
+a_{31} & a_{32} & a_{33}
+\end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+=
+\begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix},
+\]
+פותרים \textbf{מלמעלה למטה} ($x_1$, אחר כך $x_2$, וכן הלאה) — תהליך הנקרא \textbf{הצבה קדימה (\textenglish{Forward Substitution})}.
+
+\begin{aibox}{ספירה מדויקת של פעולות אריתמטיות: \textenglish{Gauss--Jordan}, אלימינציה גאוסית והצבה}
+במטריצה צפופה מסדר $N \times N$ (תוך ספירת פעולות נקודה צפה — כפל, חלוקה, חיבור וחיסור — בסדר מוביל ב-$N$):
+\begin{itemize}
+  \item \textbf{הצבה לאחור או קדימה:} בשורה $i$ (כאשר $i$ יורד מ-$N$ ל-$1$) מציבים את $N-i$ המשתנים שכבר נמצאו. סך זוגות הכפל-חיסור הוא $\sum_{i=1}^{N}(N-i) = \frac{N(N-1)}{2}$, ובצירוף $N$ חלוקות מתקבלות $\approx N^2$ פעולות אריתמטיות, כלומר סיבוכיות $O(N^2)$ (ולא $O(N^3)$). לכן, אם מטריצה נתונה מראש כמשולשית, לעולם אין מפעילים עליה דירוג $O(N^3)$.
+  \item \textbf{אלימינציה גאוסית (או פירוק \textenglish{LU}):} בשלב $k$ מאפסים $N-k$ שורות, שכל אחת מהן כוללת $N-k$ איברים פעילים. מספר זוגות הכפל-חיסור הוא $\sum_{k=1}^{N-1}(N-k)^2 \approx \frac{1}{3}N^3$, ולכן סך הפעולות האריתמטיות הוא $\approx \frac{2}{3}N^3$ (וההצבה לאחור מוסיפה רק $O(N^2)$ זניח).
+  \item \textbf{שיטת \textenglish{Gauss--Jordan}:} בכל שלב $k$ מעדכנים גם את $k-1$ השורות שמעל האלכסון (בכל אחת $\sim N-k$ איברים פעילים), מה שמגדיל את סך הפעולות ל-$\approx N^3$ — יקר בפקטור $1.5$ מאלימינציה גאוסית (ואף יקר יותר בעת פתרון עבור מספר אגפי ימין במקביל).
+\end{itemize}
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 3: LU DECOMPOSITION, MATRIX INVERSION & SPARSE MATRICES
+% ==============================================================================
+\clearpage
+\section{פירוק \textenglish{LU}, היפוך מטריצות ומטריצות דלילות}
+
+\subsection[פירוק LU וספירת דרגות חופש]{פירוק \textenglish{LU} וספירת דרגות חופש\timestamp{00:47:55}}
+
+הרעיון המרכזי שמאחורי רוב הפותרים הליניאריים הסטנדרטיים במחשב הוא לפרק את המטריצה $A$ למכפלה של שתי מטריצות משולשיות — משולשית תחתונה $L$ (\textenglish{Lower}) ומשולשית עליונה $U$ (\textenglish{Upper}):
+\begin{equation}\label{eq:lu_def}
+A = L U.
+\end{equation}
+
+לפני ביצוע הפירוק, יש לבדוק את מאזן הנעלמים והמשוואות. במטריצה ריבועית כללית $A \in \mathbb{R}^{N\times N}$ יש $N^2$ איברים, ולכן משוואת המטריצות $LU = A$ מספקת $N^2$ משוואות סקלריות. מאידך, בכל מטריצה משולשית ($L$ או $U$) יש $1 + 2 + \dots + N = \frac{N(N+1)}{2}$ איברים בלתי מתאפסים, כך שבשתיהן יחד יש:
+\[
+2 \cdot \frac{N(N+1)}{2} = N^2 + N
+\]
+נעלמים. הפער בין $N^2 + N$ נעלמים ל-$N^2$ משוואות מותיר בדיוק $N$ \textbf{דרגות חופש}. לכן מותר לקבוע מראש את ערכם של $N$ איברים — ובאופן סטנדרטי (מוסכמת דוליטל) קובעים שכל איברי האלכסון של $L$ שווים ל-$1$:
+\[
+L_{ii} = 1 \qquad (i = 1, \dots, N).
+\]
+
+נדגים את הפירוק על אותה מטריצה $3 \times 3$ ממשוואה~\eqref{eq:gauss_3x3}. נסמן את $9$ הנעלמים שנותרו באותיות יווניות:
+\begin{equation}\label{eq:lu_3x3_symbolic}
+\begin{pmatrix}
+3 & 2 & 1 \\
+6 & 5 & 4 \\
+9 & 8 & 8
+\end{pmatrix}
+=
+\underbrace{\begin{pmatrix}
+1 & 0 & 0 \\
+\alpha & 1 & 0 \\
+\beta & \gamma & 1
+\end{pmatrix}}_{L}
+\underbrace{\begin{pmatrix}
+\delta & \mu & \nu \\
+0 & \varepsilon & \rho \\
+0 & 0 & \sigma
+\end{pmatrix}}_{U}.
+\end{equation}
+כאשר כופלים שורה-שורה משמאל לימין, כל משוואה קובעת נעלם יחיד בצורה ישירה:
+\begin{itemize}
+  \item \textbf{שורה 1:} $1\cdot\delta = 3 \Rightarrow \delta = 3$; $\; 1\cdot\mu = 2 \Rightarrow \mu = 2$; $\; 1\cdot\nu = 1 \Rightarrow \nu = 1$.
+  \item \textbf{שורה 2:} $\alpha\delta = 3\alpha = 6 \Rightarrow \alpha = 2$; $\; \alpha\mu + \varepsilon = 4 + \varepsilon = 5 \Rightarrow \varepsilon = 1$; $\; \alpha\nu + \rho = 2 + \rho = 4 \Rightarrow \rho = 2$.
+  \item \textbf{שורה 3:} $\beta\delta = 3\beta = 9 \Rightarrow \beta = 3$; $\; \beta\mu + \gamma\varepsilon = 6 + \gamma = 8 \Rightarrow \gamma = 2$; $\; \beta\nu + \gamma\rho + \sigma = 3 + 4 + \sigma = 8 \Rightarrow \sigma = 1$.
+\end{itemize}
+מתקבל אפוא הפירוק המדויק:
+\begin{equation}\label{eq:lu_3x3_result}
+\begin{pmatrix}
+3 & 2 & 1 \\
+6 & 5 & 4 \\
+9 & 8 & 8
+\end{pmatrix}
+=
+\underbrace{\begin{pmatrix}
+1 & 0 & 0 \\
+2 & 1 & 0 \\
+3 & 2 & 1
+\end{pmatrix}}_{L}
+\underbrace{\begin{pmatrix}
+3 & 2 & 1 \\
+0 & 1 & 2 \\
+0 & 0 & 1
+\end{pmatrix}}_{U}.
+\end{equation}
+אמנם מספר הפעולות הכללי בפירוק \textenglish{LU} עדיין הולך כמו $O(N^3)$, אך כל צעד בודד הוא משוואה אלמנטרית בנעלם אחד — מבנה אידיאלי למימוש מהיר ויעיל במחשב.
+
+\subsection[פתרון בשני שלבים, ריבוי אגפי ימין והיפוך מטריצה]{פתרון בשני שלבים, ריבוי אגפי ימין והיפוך מטריצה\timestamp{00:55:45}}
+
+מרגע שנמצא הפירוק $A = LU$, מציבים אותו ב-$A\mathbf{x} = \mathbf{b}$ ומקבצים סוגריים:
+\[
+L(U\mathbf{x}) = \mathbf{b}.
+\]
+הגדרת וקטור הביניים $\mathbf{y} \equiv U\mathbf{x}$ מפצלת את הבעיה לשתי מערכות משולשיות עוקבות:
+
+\begin{defbox}{פתרון $A\mathbf{x} = \mathbf{b}$ באמצעות פירוק \textenglish{LU}}
+\begin{enumerate}
+  \item \textbf{הצבה קדימה ($O(N^2)$):} פותרים את המערכת המשולשית התחתונה $L\mathbf{y} = \mathbf{b}$ עבור $\mathbf{y}$.
+  \item \textbf{הצבה לאחור ($O(N^2)$):} פותרים את המערכת המשולשית העליונה $U\mathbf{x} = \mathbf{y}$ עבור $\mathbf{x}$.
+\end{enumerate}
+\end{defbox}
+
+בדוגמה~\eqref{eq:lu_3x3_result} עם $\mathbf{b} = (10, 11, 12)^T$:
+\begin{enumerate}
+  \item \textbf{פתרון $L\mathbf{y} = \mathbf{b}$ בהצבה קדימה:}
+  \[
+  \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 3 & 2 & 1 \end{pmatrix}
+  \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}
+  =
+  \begin{pmatrix} 10 \\ 11 \\ 12 \end{pmatrix}
+  \quad \Longrightarrow \quad
+  \begin{cases}
+  y_1 = 10, \\
+  20 + y_2 = 11 \Rightarrow y_2 = -9, \\
+  30 - 18 + y_3 = 12 \Rightarrow y_3 = 0.
+  \end{cases}
+  \]
+  \item \textbf{פתרון $U\mathbf{x} = \mathbf{y}$ בהצבה לאחור:}
+  \[
+  \begin{pmatrix} 3 & 2 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}
+  \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
+  =
+  \begin{pmatrix} 10 \\ -9 \\ 0 \end{pmatrix}
+  \quad \Longrightarrow \quad
+  \begin{cases}
+  x_3 = 0, \\
+  x_2 + 2(0) = -9 \Rightarrow x_2 = -9, \\
+  3x_1 + 2(-9) + 0 = 10 \Rightarrow x_1 = \tfrac{28}{3}.
+  \end{cases}
+  \]
+\end{enumerate}
+מתקבל כמובן אותו פתרון בדיוק כמו באלימינציה הגאוסית הישירה.
+
+לפירוק \textenglish{LU} שני יתרונות מרכזיים על פני \textenglish{Gauss--Jordan}:
+\begin{enumerate}
+  \item \textbf{מקדם קטן יותר של $N^3$:} עלות הפירוק היא $\approx \frac{2}{3}N^3$ פעולות במקום $\approx N^3$.
+  \item \textbf{פתרון מרובה עבור אותה מטריצה $A$:} כאשר נדרש לפתור שורה של בעיות ליניאריות עם אותה מטריצה ואגפי ימין שונים ($A\mathbf{x}=\mathbf{b},\; A\mathbf{y}=\mathbf{c},\; A\mathbf{z}=\mathbf{q},\dots$), מבצעים את פירוק ה-\textenglish{LU} ($O(N^3)$) \textbf{פעם אחת בלבד}, ולאחר מכן כל אגף ימין חדש נפתר בשתי הצבות בלבד בעלות $O(N^2)$ — אפילו אם וקטורי האגף הימין אינם ידועים מראש בזמן הפירוק.
+\end{enumerate}
+
+היישום הבולט ביותר של תכונה זו הוא \textbf{חישוב המטריצה ההופכית} $S = A^{-1}$, המקיימת $AS = \idop$. במטריצה $3 \times 3$:
+\begin{equation}\label{eq:matrix_inv}
+A
+\begin{pmatrix}
+S_{11} & S_{12} & S_{13} \\
+S_{21} & S_{22} & S_{23} \\
+S_{31} & S_{32} & S_{33}
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{pmatrix}.
+\end{equation}
+כל עמודה $j$ של $S$ היא פתרון של מערכת ליניארית נפרדת $LU\,\mathbf{s}^{(j)} = \mathbf{e}^{(j)}$ מול וקטור הבסיס הסטנדרטי ה-$j$. עבור מטריצה $N \times N$, הפירוק עולה $O(N^3)$ פעם אחת, ולאחריו $N$ זוגות של הצבות בעלות $N \cdot O(N^2) = O(N^3)$, כך שסך העלות הכוללת להיפוך נותר $O(N^3)$ ביעילות מרבית.
+
+\begin{aibox}{שיפור איטרטיבי של הפתרון (\textenglish{Iterative Improvement})}
+שימוש חוזר נוסף וחשוב בפירוק \textenglish{LU} קיים הוא תיקון שגיאות עיגול שהצטברו במהלך החישוב. נניח שביקשנו לפתור $A\mathbf{x} = \mathbf{b}$, אך בגלל דיוק סופי קיבלנו פתרון מקורב $\tilde{\mathbf{x}} = \mathbf{x} + \delta\mathbf{x}$ המקיים $A\tilde{\mathbf{x}} = \mathbf{c}$ (כאשר $\mathbf{c}$ קרוב ל-$\mathbf{b}$ וניתן לחשבו ישירות מתוך $\tilde{\mathbf{x}}$). מחיסור שתי המשוואות נובעת מערכת ליניארית עבור השגיאה $\delta\mathbf{x}$:
+\[
+A(\mathbf{x} + \delta\mathbf{x}) - A\mathbf{x} = \mathbf{c} - \mathbf{b}
+\quad \Longrightarrow \quad
+A\,\delta\mathbf{x} = \mathbf{c} - \mathbf{b}.
+\]
+מאחר שהפירוק $A = LU$ כבר מצוי בידינו, פותרים מערכת זו עבור $\delta\mathbf{x}$ בשתי הצבות בלבד בעלות $O(N^2)$ (ללא תשלום נוסף של $O(N^3)$), ומעדכנים $\mathbf{x} \leftarrow \tilde{\mathbf{x}} - \delta\mathbf{x}$. (בפועל מחשבים את השארית $\mathbf{c}-\mathbf{b}$ בדיוק כפול כדי להרוויח ספרות דיוק משמעותיות.)
+\end{aibox}
+
+\subsection[הולך אקראי, בעיית הכריש ומטריצות תלת-אלכסוניות]{הולך אקראי, בעיית הכריש ומטריצות תלת-אלכסוניות\timestamp{01:05:15}}
+
+נתבונן בדוגמה פיזיקלית-סטטיסטית הממחישה כיצד בעיות בטבע מולידות מטריצות בעלות מבנה דליל מיוחד: \textbf{הולך אקראי (\textenglish{Random Walker}) ובעיית הכריש}. ההולך נע על שריג חד-ממדי בדיד של נקודות $\{0, 1, 2, \dots, N\}$ (איור~\ref{fig:shark_walk}):
+\begin{itemize}
+  \item בנקודה $n = 0$ ממתין כריש (שפה בולעת: אם ההולך מגיע ל-$0$ הוא נטרף).
+  \item בנקודה $n = N$ נמצאת נקודת הצלה (שפה בולעת: אם ההולך מגיע ל-$N$ הוא ניצל והתהליך מסתיים).
+  \item בכל צעד ההולך אינו רשאי להישאר במקומו: הוא קופץ צעד אחד שמאלה (לכיוון הכריש) בהסתברות $q$, או צעד אחד ימינה (הרחק מהכריש) בהסתברות $1-q$. לצורך הדוגמה נבחר $q = \frac{1}{3}$ ו-$1-q = \frac{2}{3}$ (כמו בהטלת קובייה: ב-$1,2$ שמאלה וב-$3,4,5,6$ ימינה).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Lattice line
+  \draw[line width=1.1pt, color=slate] (0,0) -- (8.8,0);
+  \draw[line width=1.1pt, color=slate, dashed] (8.8,0) -- (10.1,0);
+  \draw[line width=1.1pt, color=slate] (10.1,0) -- (11.2,0);
+
+  % Ticks and labels
+  \foreach \x/\lbl in {0/$0$, 1.4/$1$, 2.8/$2$, 4.2/$3$, 5.6/$n-1$, 7.0/$n$, 8.4/$n+1$, 11.2/$N$} {
+    \fill[navy] (\x,0) circle (2.3pt);
+    \node[below=5pt, font=\small] at (\x,0) {\lbl};
+  }
+
+  % Shark (Pac-Man style absorbing boundary facing right toward site 0)
+  \draw[fill=burgundy!18, draw=burgundy, line width=1.0pt]
+    (-0.55,0) -- ++(32:0.46)
+    arc[start angle=32, end angle=328, radius=0.46] -- cycle;
+  \fill[burgundy] (-0.52,0.22) circle (1.6pt);
+  \node[above=18pt, color=burgundy, font=\small\bfseries] at (-0.50,0.12) {\texthebrew{כריש} ($\pi_0=0$)};
+
+  % Safety platform at N
+  \draw[line width=2.2pt, color=navy] (10.85,0.12) -- (11.55,0.12);
+  \node[above=8pt, color=navy, font=\small\bfseries] at (11.2,0.12) {\texthebrew{הצלה} ($\pi_N=1$)};
+
+  % Walker stick figure at n
+  \draw[line width=1.0pt, color=ochre] (7.0,0.68) circle (0.12);
+  \draw[line width=1.0pt, color=ochre] (7.0,0.56) -- (7.0,0.26);
+  \draw[line width=1.0pt, color=ochre] (6.84,0.44) -- (7.16,0.44);
+  \draw[line width=1.0pt, color=ochre] (7.0,0.26) -- (6.88,0.08);
+  \draw[line width=1.0pt, color=ochre] (7.0,0.26) -- (7.12,0.08);
+
+  % Jump arrows from n
+  \draw[->, color=burgundy, line width=1.0pt] (6.88,0.78) to[bend right=35] node[above=2pt, font=\small] {$q = \tfrac{1}{3}$} (5.68,0.18);
+  \draw[->, color=navy, line width=1.0pt] (7.12,0.78) to[bend left=35] node[above=2pt, font=\small] {$1-q = \tfrac{2}{3}$} (8.32,0.18);
+\end{tikzpicture}
+\end{english}
+\caption{הילוך אקראי חד-ממדי על השריג $\{0,1,\dots,N\}$ עם שפה בולעת ב-$0$ (כריש, $\pi_0=0$) ושפת הצלה ב-$N$ ($\pi_N=1$). מכל אתר פנימי $n$ ההולך קופץ שמאלה בהסתברות $q=\frac{1}{3}$ (אדום) וימינה בהסתברות $1-q=\frac{2}{3}$ (כחול).}
+\label{fig:shark_walk}
+\end{figure}
+
+נגדיר את $\pi_n$ (או $\pi(n)$) כהסתברות שההולך יינצל (יגיע ל-$N$ לפני שיגיע ל-$0$) בהינתן שהוא מתחיל בנקודה $n$. תנאי השפה הם מיידיים:
+\begin{equation}\label{eq:shark_bc}
+\pi_0 = 0, \qquad \pi_N = 1.
+\end{equation}
+עבור כל נקודה פנימית $1 \le n \le N-1$, לאחר צעד אחד ההולך עובר ל-$n+1$ בהסתברות $\frac{2}{3}$ או ל-$n-1$ בהסתברות $\frac{1}{3}$. מנוסחת ההסתברות השלמה מתקבלת משוואת ההפרשים:
+\begin{equation}\label{eq:shark_rec}
+\pi_n = \tfrac{2}{3}\pi_{n+1} + \tfrac{1}{3}\pi_{n-1}
+\quad \Longleftrightarrow \quad
+-\tfrac{1}{3}\pi_{n-1} + \pi_n - \tfrac{2}{3}\pi_{n+1} = 0.
+\end{equation}
+בקצוות התחום מציבים את תנאי השפה~\eqref{eq:shark_bc}:
+\begin{align}
+n = 1: &\quad \pi_1 - \tfrac{2}{3}\pi_2 = \tfrac{1}{3}\pi_0 = 0, \\
+n = 2: &\quad -\tfrac{1}{3}\pi_1 + \pi_2 - \tfrac{2}{3}\pi_3 = 0, \\
+n = N-1: &\quad -\tfrac{1}{3}\pi_{N-2} + \pi_{N-1} = \tfrac{2}{3}\pi_N = \tfrac{2}{3}.
+\end{align}
+
+אוסף $N-1$ המשוואות עבור הווקטור $\boldsymbol{\pi} = (\pi_1, \pi_2, \dots, \pi_{N-1})^T$ מקבל אפוא את הצורה הליניארית $A\boldsymbol{\pi} = \mathbf{b}$ עם \textbf{מטריצה תלת-אלכסונית (\textenglish{Tridiagonal Matrix})}:
+\begin{equation}\label{eq:shark_tridiag}
+\begin{pmatrix}
+1 & -\tfrac{2}{3} & 0 & \cdots & 0 \\
+-\tfrac{1}{3} & 1 & -\tfrac{2}{3} & \ddots & \vdots \\
+0 & -\tfrac{1}{3} & 1 & \ddots & 0 \\
+\vdots & \ddots & \ddots & \ddots & -\tfrac{2}{3} \\
+0 & \cdots & 0 & -\tfrac{1}{3} & 1
+\end{pmatrix}
+\begin{pmatrix}
+\pi_1 \\ \pi_2 \\ \vdots \\ \pi_{N-2} \\ \pi_{N-1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\ 0 \\ \vdots \\ 0 \\ \tfrac{2}{3}
+\end{pmatrix}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.78\textwidth]{figures/fig_random_walk_survival.pdf}
+\end{english}
+\caption{הסתברות ההצלה $\pi_n$ כפונקציה של מיקום ההתחלה $n$ עבור $N=20$, המתקבלת מפתרון המערכת התלת-אלכסונית~\eqref{eq:shark_tridiag}. עבור הטיה הרחק מהכריש ($q=1/3$, כחול) סיכוי ההצלה עולה אקספוננציאלית ומתקרב ל-$1$ כבר במרחק אתרים בודדים מהכריש ($\pi_n = [1-(1/2)^n]/[1-(1/2)^N]$); בהילוך מאוזן ($q=1/2$, אפור מקווקו) התלות ליניארית ($\pi_n = n/N$); ובהטיה לכיוון הכריש ($q=2/3$, אדום) סיכוי ההצלה דועך אקספוננציאלית.}
+\label{fig:random_walk_survival}
+\end{figure}
+
+איור~\ref{fig:random_walk_survival} מציג את הפתרון המדויק של~\eqref{eq:shark_tridiag} עבור $N=20$ בהשוואה להילוך מאוזן ולהטיה הפוכה. מעניין לציין את תוצאתו הקלאסית של \textbf{פוליה (\textenglish{P\'olya})} בגבול הקו החצי-אינסופי ($N \to \infty$, ללא נקודת הצלה) עבור הילוך אקראי מאוזן ($q = \frac{1}{2}$): הכריש טורף את ההולך \textbf{בהסתברות $1$}, אולם \textbf{תוחלת זמן ההמתנה עד לבליעה היא אינסופית}.
+
+\begin{aibox}[breakable=false]{מטריצות סרט (תלת-אלכסוניות): ירידה מ-$O(N^3)$ ל-$O(N)$ בזמן ובזיכרון}
+כאשר מטריצה $A$ היא תלת-אלכסונית (כמו במערכת~\eqref{eq:shark_tridiag}), היא מכילה רק $3N-2$ איברים שונים מאפס מתוך $N^2$. אסור לשמור מטריצה כזו במחשב כמערך $N \times N$ מלא (עבור $N=10^6$ מדובר בטרה-בייטים של אפסים); שומרים רק את שלושת האלכסונים ($3N$ מספרים, זיכרון $O(N)$).
+
+יתרה מזו, בפירוק $A = LU$ של מטריצה תלת-אלכסונית (ללא \textenglish{pivoting}), כל האיברים מחוץ לסרט מתאפסים אוטומטית: $L$ היא \textbf{דו-אלכסונית תחתונה} (אחדות על האלכסון ותת-אלכסון יחיד $l_i$) ו-$U$ היא \textbf{דו-אלכסונית עליונה} (אלכסון ראשי $u_i$ ועל-אלכסון מקורי $c_i$):
+\[
+u_1 = d_1, \qquad
+l_i = \frac{a_i}{u_{i-1}}, \qquad
+u_i = d_i - l_i c_{i-1} \qquad (i = 2, \dots, N),
+\]
+כאשר $a_i, d_i, c_i$ הם בהתאמה תת-האלכסון, האלכסון הראשי ועל-האלכסון של $A$. הן הפירוק והן שתי ההצבות (אלגוריתם תומאס) דורשים כ-$8N$ פעולות בלבד — סיבוכיות $O(N)$ במקום $O(N^3)$. כך ניתן לפתור מערכת תלת-אלכסונית בגודל $N = 10^6$ בחלקיק שנייה.
+\end{aibox}
+
+טבלה~\ref{tab:methods_summary} מסכמת ומשווה בין שיטות הפתרון הישירות שנדונו והשפעת מבנה המטריצה על הסיבוכיות והזיכרון.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{השוואת סיבוכיות זמן וזיכרון עבור שיטות פתרון ישירות של $A\mathbf{x}=\mathbf{b}$ (מטריצה $N \times N$).}
+\label{tab:methods_summary}
+\begin{tabular}{R{6.1cm} C{2.3cm} C{3.1cm} R{3.9cm}}
+\toprule
+\textbf{שימוש עיקרי ויתרונות} & \textbf{זיכרון} & \textbf{סיבוכיות זמן} & \textbf{שיטה / מבנה} \\
+\midrule
+פתרון בסיסי להדגמה; יקר במקדם של $N^3$ & $O(N^2)$ & $O(N^3)\; (\approx N^3)$ & \textenglish{Gauss--Jordan} \\
+חסכוני בפקטור $1.5$ לפתרון יחיד & $O(N^2)$ & $O(N^3)\; (\approx \tfrac{2}{3}N^3)$ & אלימינציה גאוסית + הצבה לאחור \\
+פירוק חד-פעמי; אידיאלי לריבוי אגפי ימין ולהיפוך $AS=\idop$ & $O(N^2)$ & $O(N^3)$ לפירוק,\newline $O(N^2)$ לכל $\mathbf{b}$ & פירוק \textenglish{LU} \\
+מערכת הנתונה מראש כמשולשית עליונה או תחתונה & $O(N^2)$ & $O(N^2)\; (\approx N^2)$ & הצבה לאחור / קדימה \\
+מערכות דלילות (הילוך אקראי, הפרשים סופיים ב-$1\mathrm{D}$) & $O(N)$ & $O(N)\; (\approx 8N)$ & \textenglish{LU} תלת-אלכסוני (מטריצת סרט) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 4: NUMERICAL STABILITY, PIVOTING & SINGULAR MATRICES
+% ==============================================================================
+\clearpage
+\section{יציבות נומרית, \textenglish{Pivoting} ומטריצות סינגולריות}
+
+\subsection[כשל טכני של חלוקה באפס ושיטת Pivoting]{כשל טכני של חלוקה באפס ושיטת \textenglish{Pivoting}\timestamp{01:16:20}}
+
+כל שלב בדירוג \textenglish{Gauss--Jordan}, באלימינציה הגאוסית ובפירוק \textenglish{LU} כולל חלוקה באיבר האלכסון $a_{kk}$ (הנקרא \textbf{איבר הציר}, \textenglish{pivot}). נקודה זו מהווה מוקד לכשל טכני חמור בשני מצבים:
+\begin{enumerate}
+  \item \textbf{חלוקה באפס מדויק:} אם $a_{kk} = 0$, האלגוריתם קורס מיידית — אף אם המטריצה הפיכה לגמרי, כגון $A = \bigl(\begin{smallmatrix}0 & 1 \\ 1 & 0\end{smallmatrix}\bigr)$.
+  \item \textbf{חלוקה במספר זעיר:} בחישוב נומרי כמעט לעולם אין מתקבל אפס מדויק, אלא מספר זעיר כגון $10^{-20}$. חלוקה ב-$10^{-20}$ כופלת את שאר איברי השורה ב-$10^{20}$, גורמת להתפוצצות מספרית ומגבירה באופן הרסני שגיאות עיגול.
+\end{enumerate}
+
+הפתרון לכשל הטכני הזה פשוט: מותר \textbf{להחליף בין שורות} של $A$ בתנאי שמחליפים בהתאמה את האיברים המתאימים בווקטור $\mathbf{b}$ — שכן החלפת סדר המשוואות אינה משנה את המערכת כלל.
+
+\begin{defbox}{בחירת ציר חלקית ומלאה (\textenglish{Partial \& Full Pivoting})}
+\begin{itemize}
+  \item \textbf{\textenglish{Partial Pivoting} (החלפת שורות):} לפני החלוקה בשלב $k$, סורקים את העמודה ה-$k$ מהשורה ה-$k$ ומטה, מאתרים את השורה $p \in \{k,\dots,N\}$ שבה $|a_{pk}|$ הוא הגדול ביותר, ומחליפים בין שורה $k$ לשורה $p$ (ב-$A$ וב-$\mathbf{b}$). פעולה זו מבוצעת אוטומטית בכל פותר ליניארי סטנדרטי (ומייצרת פירוק $PA = LU$ עם מטריצת תמורה $P$).
+  \item \textbf{\textenglish{Full Pivoting} (החלפת שורות ועמודות):} מחפשים את האיבר הגדול ביותר בכל תת-המטריצה הנותרת ומחליפים גם עמודות — פעולה המחייבת לעקוב גם אחר שינוי סדר הנעלמים בווקטור $\mathbf{x}$. ברוב הבעיות \textenglish{Partial Pivoting} מספיק לחלוטין.
+\end{itemize}
+\end{defbox}
+
+\subsection[מטריצות סינגולריות: מרחב האפס, דרגה ופתירות]{מטריצות סינגולריות: מרחב האפס, דרגה ופתירות\timestamp{01:18:35}}
+
+בניגוד ל-$a_{kk}=0$ שהיא תקלה טכנית הניתנת לתיקון בהחלפת שורות, קיימת תקלה מהותית ששום תמרון אלגוריתמי אינו יכול לעקוף: \textbf{מטריצה סינגולרית} (לא הפיכה), כלומר מטריצה שניתן להביא באמצעות פעולות שורה לצורה הכוללת שורת אפסים.
+
+האפיון הגאומטרי של מטריצה סינגולרית $S \in \mathbb{R}^{N\times N}$ מבהיר מיד את מקור הבעיה: בעוד שמטריצה הפיכה ממפה כל וקטור שונה מאפס לווקטור שונה מאפס, למטריצה סינגולרית קיים לפחות וקטור אחד $\mathbf{v} \neq \mathbf{0}$ (וקטור עצמי עם ערך עצמי $0$) הנשלח לאפס:
+\begin{equation}\label{eq:null_vec}
+S\mathbf{v} = \mathbf{0}, \qquad \mathbf{v} \neq \mathbf{0}.
+\end{equation}
+אוסף כל הווקטורים הנשלחים לאפס נקרא \textbf{מרחב האפס (\textenglish{Null Space})} ומסומן $\ker S$. המטריצה "מועכת" את מרחב האפס לנקודת האפס, ולכן אינה פורסת את כל המרחב $\mathbb{R}^N$. ממד התמונה של $S$ נקרא \textbf{הדרגה (\textenglish{Rank})} של המטריצה, ומתקיים תמיד משפט הדרגה והגרעין:
+
+\begin{defbox}{משפט הדרגה והגרעין (\textenglish{Rank--Nullity Theorem})}
+עבור כל מטריצה ריבועית $S \in \mathbb{R}^{N \times N}$:
+\begin{equation}\label{eq:rank_nullity}
+\dim(\ker S) + \operatorname{rank}(S) = N.
+\end{equation}
+מטריצה $S$ היא לא-סינגולרית (הפיכה) אם ורק אם $\dim(\ker S) = 0$ ו-$\operatorname{rank}(S) = N$.
+\end{defbox}
+
+נדגים זאת על מטריצה סינגולרית $S \in \mathbb{R}^{3\times 3}$ המוגדרת על פי פעולתה על וקטורי הבסיס הסטנדרטיים:
+\begin{equation}\label{eq:singular_example}
+S\begin{pmatrix}0\\0\\1\end{pmatrix} = \begin{pmatrix}0\\0\\0\end{pmatrix}, \qquad
+S\begin{pmatrix}1\\0\\0\end{pmatrix} = \begin{pmatrix}0\\0\\1\end{pmatrix}, \qquad
+S\begin{pmatrix}0\\1\\0\end{pmatrix} = \begin{pmatrix}1\\0\\0\end{pmatrix},
+\qquad \text{כלומר} \quad
+S = \begin{pmatrix}0 & 1 & 0 \\ 0 & 0 & 0 \\ 1 & 0 & 0\end{pmatrix}.
+\end{equation}
+כאשר מפעילים את $S$ על וקטור כללי $(a, b, c)^T \in \mathbb{R}^3$, מתקבל:
+\[
+S\begin{pmatrix}a\\b\\c\end{pmatrix} = \begin{pmatrix}b\\0\\a\end{pmatrix}.
+\]
+מכאן נובעות שתי התכונות המומחשות באיור~\ref{fig:singular_map}:
+\begin{itemize}
+  \item \textbf{מרחב האפס:} כל ציר $z$, כלומר $\ker S = \operatorname{span}\{\hat{z}\}$, ולכן $\dim(\ker S) = 1$.
+  \item \textbf{התמונה והדרגה:} תמונת $S$ היא המישור $xz$ בלבד (לא ניתן לייצר ממנה שום רכיב בכיוון $\hat{y}$), ולכן $\operatorname{rank}(S) = 2$, ואכן $1 + 2 = 3 = N$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.02, >=Stealth]
+  % Left box: Domain R^3
+  \draw[rounded corners=3pt, draw=slate!70, fill=navybg!45, line width=0.7pt] (-2.35,-1.35) rectangle (2.55,2.55);
+  \node[above, font=\small\bfseries, color=navy] at (0.10,2.55) {\texthebrew{מרחב המקור } $\mathbb{R}^3$};
+
+  % Shaded xy plane in domain
+  \fill[navy!12] (0,0) -- (1.75,0) -- (0.95,-0.8) -- (-0.8,-0.8) -- cycle;
+
+  % Axes in domain
+  \draw[->, line width=0.9pt, color=black] (0,0) -- (2.15,0) node[right, font=\small] {$y$};
+  \draw[->, line width=0.9pt, color=black] (0,0) -- (-1.15,-1.05) node[below left, font=\small] {$x$};
+  % Highlighted z-axis = null space
+  \draw[->, line width=1.9pt, color=burgundy] (0,0) -- (0,2.15) node[above, font=\small] {$z$};
+  \node[align=center, color=burgundy, font=\scriptsize\bfseries] at (-1.32,1.52) {\texthebrew{מרחב האפס}\\$\ker S$\;\texthebrew{(ממד $1$)}};
+  \draw[shortarrow, color=burgundy] (-0.52,1.45) -- (-0.07,1.32);
+
+  % Mapping arrow S
+  \draw[->, line width=1.3pt, color=navy] (2.85,0.75) to[bend left=18] node[above=3pt, font=\normalsize\bfseries] {$S$} (4.55,0.75);
+
+  % Right box: Codomain R^3 with image xz-plane
+  \draw[rounded corners=3pt, draw=slate!70, fill=ochrebg!45, line width=0.7pt] (4.8,-1.35) rectangle (9.5,2.55);
+  \node[above, font=\small\bfseries, color=navy] at (7.15,2.55) {\texthebrew{מרחב התמונה } ($\operatorname{rank}=2$)};
+
+  % Shaded xz plane (image)
+  \fill[navy!20, draw=navy, line width=0.6pt]
+    (6.7,0) -- (6.7,1.95) -- (5.65,1.0) -- (5.65,-0.95) -- cycle;
+
+  % Axes in codomain
+  \draw[->, line width=0.9pt, color=navy] (6.7,0) -- (6.7,2.2) node[above, font=\small] {$z$};
+  \draw[->, line width=0.9pt, color=navy] (6.7,0) -- (5.55,-1.05) node[below left, font=\small] {$x$};
+  % Unreachable y-axis
+  \draw[->, line width=1.1pt, color=burgundy, dashed] (6.7,0) -- (8.85,0) node[right, font=\small] {$y$};
+
+  \node[lblbg=navy, font=\footnotesize\bfseries] at (6.05,0.72) {\texthebrew{מישור } $xz$};
+  \node[align=center, color=burgundy, font=\footnotesize] at (8.18,-0.62) {\texthebrew{כיוון בלתי מושג}\\($b_2 = 0$)};
+  \draw[shortarrow, color=burgundy] (8.18,-0.25) -- (8.18,-0.04);
+\end{tikzpicture}
+\end{english}
+\caption{פעולת המטריצה הסינגולרית $S$ ממשוואה~\eqref{eq:singular_example}: במרחב המקור (שמאל) ציר $z$ כולו (אדום עבה) מהווה את מרחב האפס ונמעך לראשית; במרחב התמונה (ימין) כל התוצאות מוכלות במישור $xz$ (כחול, דרגה $2$) ואי-אפשר להגיע לרכיב לא-אפסי בכיוון $y$ (אדום מקווקו).}
+\label{fig:singular_map}
+\end{figure}
+
+עתה נבחן מה קורה בניסיון לפתור את המערכת $S\mathbf{x} = \mathbf{b} = (b_1, b_2, b_3)^T$. קיימות בדיוק שתי אפשרויות קיצוניות, ללא פתרון יחיד:
+\begin{equation}\label{eq:singular_dichotomy}
+S\mathbf{x} = \begin{pmatrix}b_1\\b_2\\b_3\end{pmatrix}
+\quad \Longrightarrow \quad
+\begin{cases}
+\hebmath{אין פתרון כלל} & (b_2 \neq 0), \\
+\mathbf{x} = (b_3,\, b_1,\, c)^T,\;\; c \in \mathbb{R}\;\; \hebmath{(אינסוף פתרונות)} & (b_2 = 0).
+\end{cases}
+\end{equation}
+במקרה השני ($b_2 = 0$), לכל פתרון פרטי ניתן להוסיף כל וקטור $c\hat{z} \in \ker S$ והמשוואה נותרת תקפה. מבחינה פיזיקלית, הופעת מטריצה סינגולרית היא נורת אזהרה מהותית: אי-אפשר לפתור אותה בתעלול נומרי — יש לחזור אל המודל הפיזיקלי ולברר מדוע חסר תנאי שפה, קיימת סימטריה עודפת (כגון קביעת פוטנציאל עד כדי קבוע), או שניסוח הבעיה מכיל סתירה.
+
+\subsection[מטריצות מותנות-רע (ill-conditioned) ופירוק SVD]{מטריצות מותנות-רע (\textenglish{ill-conditioned}) ופירוק \textenglish{SVD}\timestamp{01:26:50}}
+
+בחישוב נומרי בנקודה צפה, מטריצה כמעט לעולם אינה יוצאת סינגולרית \textbf{בדיוק} בגלל שגיאות עיגול ודיוק סופי. במקום זאת מתקבלת \textbf{מטריצה מותנית-רע (\textenglish{ill-conditioned})} — מטריצה "חולה" שהיא כמעט סינגולרית.
+
+למשל, אם במקום $S\hat{z} = \mathbf{0}$ בדוגמה~\eqref{eq:singular_example} מופיע איבר זעיר מסדר $10^{-32}$ בכיוון החסר, בעוד שאר איברי המטריצה הם מסדר $1$:
+\begin{equation}\label{eq:ill_cond}
+S_\varepsilon = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 10^{-32} \\ 1 & 0 & 0 \end{pmatrix},
+\qquad
+S_\varepsilon \begin{pmatrix}0\\0\\1\end{pmatrix} = \begin{pmatrix}0\\10^{-32}\\0\end{pmatrix}.
+\end{equation}
+באופן פורמלי $S_\varepsilon$ הפיכה, ולמערכת $S_\varepsilon\mathbf{x} = \mathbf{b}$ קיים פתרון יחיד לכל $\mathbf{b}$. ואולם כדי לקבל אפילו רכיב זעיר $b_2$ בכיוון הבעייתי (או שגיאת עיגול זעירה ברכיב זה), נדרש מקדם ענק $x_3 = 10^{32} b_2$. במערכת כללית שבה כיוון הכמעט-אפס אינו מיושר עם צירי הקואורדינטות, מספרים אדירים אלה מתערבבים עם שאר הרכיבים, משבשים את הפתרון כולו ויוצרים \textbf{אי-יציבות נומרית} חמורה — המתבטאת בפלט של מספרים ענקיים וחסרי משמעות פיזיקלית. (יצוין כי הכפלת \textit{כל} איברי המטריצה ב-$10^{-32}$ אינה יוצרת בעיה; הסכנה נובעת מן \textbf{הפער} בסדרי הגודל בין כיוון אחד לבין שאר הכיוונים.)
+
+במטריצה $3 \times 3$ קל לזהות את הכיוון הבעייתי בהסתכלות ישירה. ואולם במטריצה בגודל $100 \times 100$ המפיקה פלט משתולל, דרוש כלי אלגוריתמי לזיהוי הכיוונים הסינגולריים או הכמעט-סינגולריים. כלי זה הוא \textbf{פירוק לערכים סינגולריים (\textenglish{SVD — Singular Value Decomposition})}.
+
+\begin{aibox}{אבחון מותנות-רע באמצעות \textenglish{SVD} ומספר ההתניה}
+פירוק \textenglish{SVD} כותב כל מטריצה $A \in \mathbb{R}^{N\times N}$ בצורה:
+\[
+A = U_{\mathrm{svd}}\,\Sigma\,V_{\mathrm{svd}}^T,
+\]
+כאשר $U_{\mathrm{svd}}, V_{\mathrm{svd}}$ הן מטריצות אורתוגונליות ו-$\Sigma = \operatorname{diag}(\sigma_1, \sigma_2, \dots, \sigma_N)$ מכילה את \textbf{הערכים הסינגולריים} האי-שליליים $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_N \ge 0$.
+\begin{itemize}
+  \item עמודות $V_{\mathrm{svd}}$ המתאימות לערכים $\sigma_k = 0$ (או $\sigma_k \ll \sigma_1$) הן בדיוק וקטורי הבסיס של מרחב האפס (או הכיוונים הכמעט-סינגולריים).
+  \item \textbf{מספר ההתניה (\textenglish{Condition Number})} מוגדר כיחס $\kappa(A) = \sigma_{\max} / \sigma_{\min}$. עבור $S_\varepsilon$ ממשוואה~\eqref{eq:ill_cond} מתקבל $\kappa(S_\varepsilon) = 1 / 10^{-32} = 10^{32}$. כלל אצבע נומרי: אם $\kappa(A) \sim 10^k$, מאבדים כ-$k$ ספרות דיוק משמעותיות בפתרון; כאשר $\kappa(A)$ מתקרב להופכי של דיוק המכונה ($\sim 10^{16}$ בדיוק כפול), הפתרון מאבד כל אמינות.
+\end{itemize}
+\end{aibox}
+
+\begin{rulebox}{כלל אצבע מעשי באבחון בעיות במערכות ליניאריות}
+\begin{enumerate}
+  \item תמיד הפעילו פותר הכולל \textenglish{Partial Pivoting} (כגון פירוק $PA = LU$); עבור מטריצות דלילות או תלת-אלכסוניות השתמשו באלגוריתמים ייעודיים ב-$O(N)$ ואל תשמרו מערך $N\times N$ מלא.
+  \item כאשר הפתרון מניב מספרים ענקיים או רגישות קיצונית לשינויים זעירים בנתונים, חשדו במטריצה \textenglish{ill-conditioned} והפעילו \textenglish{SVD} כדי לאתר את הערכים הסינגולריים הקטנים ואת הכיוון הפיזיקלי הבעייתי.
+  \item אם קיים ערך סינגולרי אפסי או כמעט-אפסי, אין לנסות "לאלץ" פתרון נומרי — יש לבדוק את תנאי השפה, הדרגות החופש והמשמעות הפיזיקלית של המודל.
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

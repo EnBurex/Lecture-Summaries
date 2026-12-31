@@ -1,0 +1,782 @@
+[00:00:00]
+[Lecturer]: Okay. זה מקליט?
+
+[00:00:25]
+[Lecturer]: So let's start by reminding us what we did last time. Last time we were talking about BCS theory. BCS theory deals with the Hamiltonian.
+
+[00:01:07]
+[Lecturer]: This is the Hamiltonian we start from. There are some interacting fermions and of course everything is limited to the close vicinity of the Fermi surface. We then used mean field.
+
+[00:01:30]
+[Lecturer]: We obtained the mean-field Hamiltonian $E_k \alpha_k^\dagger \alpha_k + \beta_k^\dagger \beta_k$, these are the Bogoliubov excitations, plus $E_{\text{GS}}$. And we saw that $E_k$ is equal to the square root of $(v_F (k - k_F))^2 + \Delta^2$.
+
+[00:02:10]
+[Lecturer]: We saw that this $\Delta$ self-consistently is $2\omega_D e^{-1/\lambda}$, where $\lambda$ is $N(0) V$, and $N(0)$ is $k_F^2 / (2\pi^2 v_F)$ in three dimensions.
+
+[00:02:45]
+[Lecturer]: We also saw that $T_c$ is equal to $2\omega_D \frac{e^\gamma}{\pi} e^{-1/\lambda}$, which is just $\frac{e^\gamma}{\pi} \Delta$.
+
+[00:03:20]
+[Lecturer]: We saw that $(E_{\text{GS}} - E_{\text{normal}}) / L^3$, which is the energy density of the condensate, is equal to—so it's negative, of course, otherwise the superconductor wouldn't form—$-N(0) \Delta^2 / 2$. Yeah.
+
+[00:03:52]
+[Lecturer]: And then we started looking into the specific heat. I was about to compute the specific heat, but then I suddenly remembered that I didn't compute the density of states. So let me compute the density of states. This is kind of a very simple task. All we really need to do, $\nu(\epsilon)$ is just the sum over $k$ states—sorry, $\frac{1}{L^3} \sum_k \delta(\epsilon - E_k)$. This is really all we need to compute. This will give us the density of states.
+
+[00:04:44]
+[Lecturer]: So we write this as an integral, we get $\frac{1}{(2\pi)^3}$ times $4\pi$ $k_F^2$, the integral $dk$ of... Ah, sorry, no, no, let's not write it like this. Let's write the integral $dk \, k^2$ of $\delta$ of $k - \dots$ Wait, how do I want to do this? Hold on. Let's go away from my notes, because then it's going to become a mess.
+
+[00:05:59]
+[Lecturer]: Okay, let's...
+
+[00:06:18]
+[Lecturer]: Ah, I see. I see. Okay, so let me write this as $\sqrt{(v_F (k - k_F))^2 + \Delta^2}$. Now, let me define this guy as some $x$, okay?
+
+[00:06:48]
+[Lecturer]: So then we have an integral of $\frac{1}{(2\pi)^3}$. When we make the—so, and let's do the integral around $k_F$. So the Jacobian will give us $k_F^2$. Then from the transformation, this factor of $v_F$ will give us $1/v_F$. Let's also do the integral over the solid angle over the entire sphere because everything is spherically symmetric and we get $4\pi$. Okay?
+
+[00:07:35]
+[Lecturer]: And now we're ready, we have an integral—ah, we have a factor of 2. So it's basically from $-\omega_D$ to $\omega_D$ $dx \, \delta(\epsilon - \sqrt{x^2 + \Delta^2})$. Okay?
+
+[00:08:09]
+[Lecturer]: Now, this guy altogether is just the density of states. That's what we get, the density of states without the superconducting state. Yeah. Okay. So we get $N(0)$—ah, now let's take the integral just from $0$ to $\omega_D$, so we get a factor of 2.
+
+[00:08:51]
+[Lecturer]: And now let's change this to be a delta function over $x$, so this just becomes $\delta(x - \sqrt{\epsilon^2 - \Delta^2})$. But because this is a delta function of a function, then we have this factor of $x / \sqrt{x^2 + \Delta^2}$. Okay? And this whole thing is $dx$.
+
+[00:09:23]
+[Lecturer]: Now we just substitute this in here. And first of all, you can see that if $\epsilon$ is—you can even see it here—if $\epsilon$ is greater than $\Delta$, then there is no $x$ that will satisfy this delta function, so it's automatically zero. So this immediately tells us that—
+
+[00:09:58]
+[Lecturer]: Sorry, the other way around: if $\epsilon$ is smaller. If $\epsilon$ is smaller than $\Delta$, there is no $x$ that will make you satisfy this equation, and therefore we are going to have a $\theta$ function. Okay? Everything for $\epsilon$ smaller than $\Delta$ is zero. So therefore we don't need to worry about this here that can be complex, or imaginary. So then we just substitute and we get $2 N(0) \frac{\epsilon}{\sqrt{\epsilon^2 - \Delta^2}} \theta(\epsilon - \Delta)$. Okay?
+
+[00:11:06]
+[Lecturer]: So what you can see here is a divergence. So it looks like this. Say this is, I don't know, $k_x$ or something, okay? One of the $k$'s, it doesn't even matter, because the whole thing is spherically symmetric. And then here we have—ah, not $k$, sorry, this is $\epsilon$. What am I talking about? This is $\epsilon$. Here we have $\Delta$, here we have $-\Delta$. Okay? And then everything here is basically zero, and then it jumps like this. Okay? And we can also compute this—I'm not going to do it now—and here we have a square root divergence.
+
+[00:11:58]
+[Lecturer]: Okay? And just—ah, and this is—and if we divide this by the normal state density of states, then see this is 1. So basically it saturates to 1.
+
+[00:12:24]
+[Lecturer]: Now, what is this divergence? This divergence comes from the fact that this dispersion that you see here, it has a minimum on a sphere, not at a point. Okay? So typically, if you take a parabolic dispersion and you look at the density of states close to the bottom of the dispersion, okay, then we can look at one dimension, two dimension, three dimension. What you'll find is that in one dimension it diverges like a square root like here. Okay? In 2D it's constant, and in 3D it actually goes to zero like $\sqrt{\epsilon}$.
+
+[00:13:09]
+[Lecturer]: And the reason is because density of states basically is telling us how many states are in a window as we take the window to zero. Now, if we look at the bottom of a dispersion, then you see—so for example, let's take a dispersion in one dimension, right? If I space—actually, this is not okay what I did. Let's try and take constant distance between these points, and you know, plot a dispersion like this. Then you see this point will land here, this point will land here, this point will land here, right? This point will land here, and that's it. So if I take a small window, you see you have more states here than as you go up because it's curving upwards. That's basically the origin of this thing. Okay? That's why it diverges like a square root at the bottom of the band.
+
+[00:14:20]
+[Lecturer]: Now, if you have multiple dimensions, you have to remember that it is true that near the bottom the states are denser, but as you go upper, then the radius of this dispersion is also growing, so you have more states. So in 2D, for example, it's exactly enough to just compensate between the two. In 3D, it's already growing faster than how much the states are becoming more dilute.
+
+[00:14:57]
+[Lecturer]: Now what is happening here? Here we're in three dimensions and still it diverges like a square root. But the reason is because, you see, once the minimum is on a sphere, it essentially goes back to a one-dimensional problem. Right? Because you can just imagine—or if you like, the dimensionality issue, the fact that as you increase the location of the energy window, the radius of this sphere that you're taking is growing—here it won't work around the minimum because the whole minimum is already on a sphere. So basically, in that small window around $\Delta$, you already have this increase in density. So basically the minimum is not a point, but a sphere.
+
+[00:16:00]
+[Lecturer]: This is useful knowledge because it happens many times. For example, I'll just give you a few useful examples. If you have a van Hove singularity in the dispersion, which means that's when the dispersion has one curvature along one direction but the opposite curvature on the other. In two dimensions that leads to a logarithmic divergence. There are certain models known as the Rashba, like spin-orbit coupled models, near the bottom of semiconductors that lead in two dimensions to a minimum of the dispersion on a circle, which again leads to a square root divergence.
+
+[00:16:53]
+[Lecturer]: And these divergences can be important for all sorts of things. For example, if there's a square root divergence, it typically means that the states down there are extremely susceptible. So every small perturbation can cause a modification. In the case of Bogoliubov excitations, it turns out that it's very hard to make Bogoliubov excitations interact with each other. They're kind of very weakly interacting. But if they were to be interacting, and you would somehow excite them—which is also a question, like how do you excite them to be a degenerate gas? Because typically the way we excite Bogoliubov excitations is thermally. We add temperature and then they're like bubbling, but you see then the temperature is much larger than their Fermi energy, so they're like a classical gas.
+
+[00:17:41]
+[Lecturer]: So there are all sorts of questions, but these can be important. Second thing is that this density of states can be measured. So I should mention that it never looks ideal, like it never really diverges, right? What really happens is, first of all, temperature smears it. So we can do the same computation at a finite temperature—I'm not going to do it now—and then what you get is something like, you kind of fill in the states, and these things are called coherence peaks. Coherence peaks. Okay?
+
+[00:18:20]
+[Lecturer]: But there are other things that can also smear the coherence peaks. For example, disorder. You have disorder—I won't have time this year to teach it, but there is Abrikosov–Gor'kov theory—if you put pair-breaking disorder, then you would smear the peaks as well. You can have variations in $T_c$ in the sample, that will also cause a smearing of this at finite temperature. So there are all sorts of things that can smear these coherence peaks.
+
+[00:18:56]
+[Student]: Also you can get with impurities?
+
+[00:18:59]
+[Lecturer]: Yeah, that's what I was saying, disorder. Impurities is disorder. Okay?
+
+[00:19:05]
+[Lecturer]: So this is the density of states. Now let me remind you what we were talking about when we stopped last time: it was specific heat.
+
+[00:19:20]
+[Lecturer]: So one of the most striking observations of superconductivity—beyond the absence of resistivity, or the drop of resistivity to zero, all this effect of levitation, vortices, Meissner effect, all this stuff—then another phenomenon, you can just measure thermodynamic quantities like the specific heat and it has a very distinctive feature. So let's talk about that feature.
+
+[00:19:50]
+[Lecturer]: So $C_v$, which is the specific heat at constant volume, is given by $T \frac{dS}{dT}$, which is equal to $-T \frac{d^2 F}{dT^2}$. Where $F$ I wrote last time, $F$ is the free energy of a free Fermi gas—in units of $k_B$, so $k_B = 1$—is $\ln(1 - n_F(E_k))$—sorry, $(1 - n_F(E_k)) \ln(1 - n_F(E_k)) + n_F(E_k) \ln(n_F(E_k))$. Okay?
+
+[00:21:15]
+[Lecturer]: And then we saw that $S$ is then given by $2 \sum_k \frac{\mathrm{sech}^2(E_k / 2T)}{4T^2} \left( E_k^2 - \frac{T}{2} \frac{d}{dT}(\Delta^2) \right)$.
+
+[00:21:47]
+[Lecturer]: Now, another thing I didn't plot last time is that one can also solve the self-consistency equation for $\Delta$ at any temperature. So last time we solved it, this is at zero temperature, and then $T_c$ was obtained by solving it at $T_c$, where it's zero. But you can solve $\Delta(T)$ as a function of $T$, where this is $\Delta(0)$ and this is $T_c$, and it basically looks something like this. Okay?
+
+[00:22:25]
+[Lecturer]: And what you can see is that at small temperatures it's almost a constant. Okay? And why is that important? It means that if we look at $T \ll T_c$, then this term is basically zero. So we can then define $\epsilon$ as equal to $E_k$, okay, and make a change of variables.
+
+[00:23:02]
+[Lecturer]: And then one gets that $C_v$ is equal to $2$ times the integral from $\Delta$ to $\sqrt{\omega_D^2 + \Delta^2}$—so we're cutting off the integral at $\omega_D^2 + \Delta^2$—$\frac{\mathrm{sech}^2(\epsilon / 2T)}{4T^2} \epsilon^2$, and then because we made the transition from integral over $k$ to integral over $E_k$, we can just use the density of states we already have, which is this density of states, and that's why we start at $\Delta$ in the integral. Okay?
+
+[00:23:58]
+[Lecturer]: And this thing gives us $\Delta^3 \frac{N(0)}{2T^2} \sqrt{\frac{\pi T}{2\Delta}}$—
+
+[00:24:10]
+[Lecturer]: $\sqrt{\frac{\pi T}{2\Delta}} e^{-\Delta/T}$. So what this tells us, it tells us that the specific heat at very small temperature decays exponentially with $\Delta/T$. Okay, so that's the first result.
+
+Now what we can do is go to $T$ of the order of $T_c$, okay? And then we start with $T > T_c$, okay? If $T > T_c$, it means that $\Delta(T)$ is basically zero, right, because we're above the superconducting order.
+
+[00:25:10]
+[Lecturer]: And then—and let's call this $C_v^+$. So $C_v^+$ means slightly above $T_c$. And if we look at this expression here, then basically all the $E_k$ are just $\epsilon$, this we can again neglect because $\Delta$ is zero and so is—so its derivatives. So then one gets $T_c$ because we're very close to $T_c$, $N(0)$, the integral from $2 \times 0$ to $\omega_D / T_c$, $x^2$—here $x$ is the same $x$ as before, $x$ is, sorry, is $E_k / (2T)$. Okay?
+
+[00:26:10]
+[Lecturer]: Sorry, no, it's $E_k / T_c$. This is what we're going to take, okay? And the—and this $E_k$ goes up to $\omega_D$, this is our cutoff. $\operatorname{sech}^2(x/2)$. Okay, so this is just this, this is this. Where do we get—so we have, let me see. So we have a $T^2$ here, but this $T^2$ with this $T^2$ together gives this $x^2$. And then we have a $dx$, but to give $dx$ units of energy we have this $T_c$.
+
+[00:27:10]
+[Lecturer]: Okay, and the density of states takes us from an integral over energy to an integral over $k$, which is what we started with. Okay? So if there are any questions, stop me. But this is what we need to compute.
+
+And then we can use the fact that we can take this to infinity, because $\omega_D \gg T_c$, or at least when $\omega_D \gg T_c$, and at the weak-coupling limit anyway we take this. And then we take advantage of the fact that the integral from $0$ to $\infty$, $\frac{x^2}{4} \operatorname{sech}^2(x/2) \, dx$ is equal to $\pi/6$—$\pi/6$.
+
+[00:28:10]
+[Lecturer]: Okay, so then this thing becomes $T_c$, density of states—wait, wait, wait, wait, sorry. This is $\pi^2/6$, $\pi^2/3$. Okay? So $N(0) \frac{\pi^2}{3}$ is what we call $\gamma$. It's not the $\gamma$ we had in the last class which was Euler's constant. This is called the Sommerfeld coefficient. Okay?
+
+So this is something known from Fermi liquid theory. If you have free fermions, or if you have a Fermi liquid, because it has a Fermi surface, it has a constant density of states. The constant density of states leads to a specific heat which is linear in $T$. Okay?
+
+[00:29:25]
+[Lecturer]: So basically the change in entropy with temperature is linear in temperature, and this coefficient is known as $\gamma$. This is a very distinctive feature of fermions. So just as a side comment, people measure specific heat of all sorts of materials, and it's always—so for a metal it's trivially linear, it's very easy to measure. Well, in general measuring specific heat is not that easy, but you know, given that you can, today there are built, you know, factory-built devices that do this: inject some sort of heat abruptly and then measure how it's dissipated, and from that they kind of know the specific heat.
+
+[00:30:25]
+[Lecturer]: But people measure a linear specific heat many times in all sorts of materials where it's not expected, so insulating materials in particular. And that's always very interesting because then people speculate. But I should point out that the only thing you really need to get a linear-in-$T$ specific heat is that the density of states is constant at low energy. Okay? The Fermi sea gives you that because even when you freeze it—okay, it's not like a boson system where you just lose all the bosons or something, if you have a gap or something like that. And I'll talk about bosons in a second. But because you have a Fermi sea, then the density of states is constant.
+
+[00:31:20]
+[Lecturer]: Now if you take bosons, for example, like phonons, phonons contribute $T^3$. So that's also a way in which people distinguish between the specific heat coming from the fermions and coming from the phonons in a crystal.
+
+Okay, so that's $C_v^+$, but now let's compute $C_v^-$. Okay? So $C_v^-$, you can notice the only difference really is this factor. So this guy, because we're very close to $T_c$ and $\Delta$ can be neglected—$\Delta$ is tiny, tiny, tiny—then this whole integral will give the same thing. So it's just going to give $C_v^+$ minus this term.
+
+[00:32:20]
+[Lecturer]: So we're going to have density of states, $2$, the integral from $0$ to $\omega_D$, $d\epsilon \, \operatorname{sech}^2\left(\frac{\epsilon}{2T_c}\right)$ divided by $8 T_c$, $\frac{d}{dT}(\Delta^2)$. Now this thing—later today I will show you that this guy is equal to $-\frac{8\pi^2}{7\zeta(3)} T_c$. Okay? We'll see that. And this integral turns out to give—I'll tell you in a moment, hold on.
+
+[00:33:20]
+[Lecturer]: $4\pi$... Just let me get this straight for a second.
+
+[00:33:50]
+[Lecturer]: Ah, yes, yes. Mhm, mhm. Okay. Yes. Okay, so what this tells us is that $C_v^+ - C_v^-$ is equal to $4\pi^2$ divided by—no, wait, wait a second. Ah, $8$ goes with that, so it's probably $2$. $2\pi$... where is the extra factor?
+
+[00:34:45]
+[Lecturer]: Ah, maybe this integral gives $2$. Probably this integral gives $2$. Don't—you know, we can fix that later. $\zeta(3) N(0) T_c$, okay? But now we can use the—look, this factor is—so I can multiply and divide by $\gamma$. Okay, so I can put here $\gamma$ and $\gamma$, but here I can put the $\gamma$ to be, you know, $N(0) \pi^2$ and I have a $3$ here. So this then cancels with this, this cancels with that, and we have $12$—$12$ times $T_c$, sorry, $\frac{12}{7\zeta(3)}$ times $\gamma T_c$. Okay?
+
+[00:35:50]
+[Lecturer]: So it basically tells us that there is a jump in the specific heat if you're slightly above $T_c$ or slightly—oh, sorry, this is the other way around: this is minus and this is plus. Because the minus is of course bigger, because this derivative is negative. This derivative, by the way, is, you know, it's related to how—so remember that I drew before $\Delta(T)$ as a function of $T$, where here it was $T_c$. So if we plot this squared, you'll find that it comes out linearly. Okay? So it starts as a square root, $\Delta$, so the square goes linearly. And this slope here is exactly $-\frac{8\pi^2}{7\zeta(3)} T_c$, and believe it or not, we're going to compute that in a second.
+
+[00:36:50]
+[Lecturer]: Okay? So this is the slope. So, yeah, so what does this tell us? It tells us that if you look at the specific heat slightly below $T_c$ and slightly above $T_c$, there's going to be a jump.
+
+[Student]: It's a first-order phase transition?
+
+[Lecturer]: No, it's not a first-order phase transition, because you have to be careful. In fact, the superconducting phase transition is much more complicated. We can't classify it in the same way we classify—so let's start from the superfluid transition. So if you have a superfluid and it would be neutral, then it's a second-order phase transition. Right? That's standard.
+
+[00:37:50]
+[Lecturer]: Now let's charge the superfluid, because this is what we have: we have a superfluid which is charged. Okay? Then if you charge the superfluid, you're going to get a topological phase transition. So there is no order parameter. Now what happens to the specific heat? If I would just look at a charged—like I'm not used to thinking about this, but probably... I am guessing you would have no distinctive feature in the specific heat. Okay, you can also ask what happens when you look at the superfluid, the neutral superfluid at the transition, what happens to the specific heat. This is known as the lambda point because the specific heat looks kind of like a $\lambda$.
+
+[00:38:50]
+[Lecturer]: So I know that there's a cusp. Maybe we should have calculated it. But now what you have is on top of this topological phase transition—and what do I mean when I say topological phase transition? What I mean is that the transition is between two states with the same symmetry. Remember that when we're talking about a superfluid, the order parameter was associated with number conservation, or phase. The order parameter was the phase. Okay, so we broke—we had a $U(1)$ symmetry, which is global gauge invariance, and we chose a specific phase. But here, because we have local gauge invariance, then, you know, the phase above and below $T_c$, it's the same, there is no distinction. So in that sense it's a topological phase transition. You cannot distinguish the superconducting state from the normal state based on an order parameter.
+
+[00:39:50]
+[Lecturer]: Okay? It's some other classification, some higher classification, and this goes into the field of topological phase transitions. And specifically in this system, the situation is even more complicated because this bosonic liquid is actually coming from a liquid of pairs of fermions. And they're the ones that are contributing this jump in the specific heat. So I would not classify this as a first-order phase transition.
+
+[Student]: Right.
+
+[Lecturer]: Okay? Yeah, and to be honest, when we say first-order phase transition, we mean that the—now finally I need to correct you because what you said is actually wrong. Why is it wrong? Because the relevant thermodynamic potential in a first-order transition has a cusp. That means that its first derivative will have a jump.
+
+[Student]: Right.
+
+[Lecturer]: Okay? So that would be like a jump in the entropy, or a jump in the volume, something like that. That's liquid–gas transition, what happens? There's a jump in the volume, right?
+
+[Student]: Right.
+
+[00:41:00]
+[Lecturer]: Here, this is a jump in the specific heat, so that's similar to a second-order phase transition. Right? Because what's a second-order phase transition? It means that the derivatives—the second derivative of the associated thermodynamic potential has a jump. But still, I wouldn't call it a second-order phase transition because it's more delicate than that.
+
+But let me summarize the result here. So what we find—and this is also a very famous result, which is—
+
+[Student]: So just... the deep reason is that we don't have actually, like in superfluid, here we don't have spontaneous symmetry breaking, we have the Anderson mechanism, and that's the reason why it's not actually a phase transition?
+
+[00:42:05]
+[Lecturer]: It is a phase transition. It is a phase transition.
+
+[Student]: But not easy to...
+
+[Lecturer]: But it's not described by a Ginzburg–Landau theory. It's more delicate.
+
+Okay, so now if we plot $C_v / (\gamma T)$ versus $T$, and here we have $T_c$, here we have basically $1$, okay? So above $T_c$ we expect it to be more or less constant, and then here we have a jump. The size of the jump is exactly this $\frac{12}{7\zeta(3)}$, which comes out to be $1.43$ something. Okay, so this jump is actually larger than this. It's a big jump.
+
+[00:43:15]
+[Lecturer]: And then it goes down, and here we saw that it goes like $e^{-\Delta/T}$ [Lecturer says "$e^{-T/\Delta}$"], which is what is written over there. Okay, so this is the result.
+
+So we basically have at least collected two very, very sharp testable predictions of BCS theory. The first one is that $T_c / \Delta$ is equal to $e^\gamma / \pi$, and the second one is that $\Delta C_v$, the jump in the specific heat, is $\frac{12}{7\zeta(3)}$. Which is quite amazing if you think about it. This is like, for anybody writing a theory, this is the kind of thing that you want to produce. This is like, you know, you can just go to an experiment and measure. This is like a very, very sharp prediction.
+
+[00:44:30]
+[Lecturer]: Okay? And the amazing thing is that for metals, almost all of them agree with this. So when people say that, you know, BCS theory works, this is what they're talking about. These guys started from a very simple model, very simple assumptions, and go all the way to these expressions, and then you go to experiment and it works. Okay? It works perfect. And I don't know of many examples in theoretical physics where people got to this level of prediction.
+
+Okay, but what's interesting—and that's the reason I have a job—is that there are families of superconductors that completely violate this. Okay, which are not BCS; their starting point is not valid to use BCS, and there are many other examples why BCS doesn't work, but for example, one of the things is that these kind of expressions don't hold.
+
+[00:45:40]
+[Lecturer]: Okay, so with this I'm done with BCS theory, and I move to the next part, which is the last part that I'll teach you—unfortunately, this is what I will manage this year. And that's—so we saw two, I like to call it like two pillars, two like עמודי תווך, that the theory of superconductivity is standing on. And now the question is how to connect them. Okay? Because the Ginzburg–Landau theory was completely phenomenological, we just wrote parameters, okay? BCS theory is extremely microscopic, like, you know, there you just—well, it's, you know, it's microscopic, also there you could say that, you know, the strength of the interaction is something that we don't know exactly.
+
+[00:46:40]
+[Lecturer]: But at least, you know, given some specific density of states, Fermi velocity, etc., and some specific interaction, what would be the Ginzburg–Landau theory that results from this theory? And this is what we're going to answer today. And we're also going—from this we're going to get this relation along the way.
+
+Okay, so we're going to use something known as the Hubbard–Stratonovich transformation, which we—did we already do the Hubbard–Stratonovich transformation? I don't remember. Okay. Do you want to take a break now? Maybe now is a good time for a break. So we can come back at four and five minutes. Is that good?
+
+[Student]: Great.
+
+[00:47:50]
+[Student]: This has to be a very easy result to get in field theory, right?
+
+[Lecturer]: What?
+
+[Student]: That the $C_v$ below $T_c$—
+
+[Lecturer]: Yes.
+
+[Student]: It seems like a field integral, right?
+
+[Lecturer]: Field integral? How do you see that it's a—
+
+[Student]: Like, I don't know, the structure of the negative exponent over $\Delta$ and the square root of—
+
+[Lecturer]: No, it's just a generic situation that, you know, you're thermally...
+
+[00:48:20]
+[Lecturer]: ...just a generic situation that, you know, you're thermally—like all the entropy you get comes from excitations.
+[Student]: Right.
+[Lecturer]: And because in this case you have a sharp gap, okay, then the only way you can excite is thermally. But if $\Delta$ is much smaller than—sorry, if $T$ is much smaller than $\Delta$, then you're living on the exponential tail.
+[Student]: Okay.
+[Lecturer]: Right. And that's the origin of this $e^{-\Delta/T}$. It doesn't have anything to do with—um, the things are of course related, because—
+[Student]: Sure.
+
+[00:49:09]
+[Lecturer]: You could ask, okay, where does the Boltzmann factor come from? You know, Boltzmann when he derived statistical mechanics, he guessed that, you know, the probability of some state should go like this.
+[Student]: Right.
+[Lecturer]: But given that this is correct, the field integral comes from that, because how do you write the field integral? You write $e^{-H/T}$ and take a trace over it. So that's where it comes from. So they just both come from the same origin.
+[Student]: Yeah, sure. Yeah, it has to be. It's constructed in that way.
+[Lecturer]: Right.
+[Student]: Thank you.
+
+[00:49:56]
+[No speech — break]
+
+[00:53:10]
+[No speech]
+
+[00:58:00]
+[No speech — break continues]
+
+[01:00:31]
+[Lecturer]: היי.
+[Student]: היי. איתן?
+[Lecturer]: אהה.
+[Student]: נמרוד.
+[Lecturer]: נמרוד.
+[Student]: אתה דיברת איתי על לעשות פרויקט?
+[Lecturer]: מחקר? כן.
+[Student]: מחקר. ואני... אני כבר בסמסטר הזה אני איבדתי את זה לגמרי.
+[Lecturer]: כאילו לא נפגשנו מאז? מה...
+[Student]: שלחתי לך מייל אבל לא ענית.
+[Lecturer]: אוקיי. אה. ומה שלחת במייל?
+[Student]: רציתי לקבוע פגישה לגבי במחקר, כאילו אם נכנסתי לנושא קראתי קצת בספר...
+[Lecturer]: אנחנו דיברנו על בעיה?
+[Student]: כן. על ההתנגדות של שינוי בפאזה של סופרפלואידיות, של המקור שזה...
+[Lecturer]: stiffness.
+[Student]: כן.
+[Lecturer]: לחשב את ה-stiffness של... הבנתי.
+
+[01:01:23]
+[Lecturer]: אממ, אוקיי. בסדר. אז... מה צריך לעשות? אז תראה, האמת, אולי הדרך הכי טובה—אני יכול לשלוח לך כמה מאמרים שעשו את זה לאחרונה. היי, שלום. שעשו את זה לאחרונה.
+
+[01:01:50]
+[Lecturer]: האמת שאם נספיק היום אולי אני אחשב את ה-stiffness, אבל לא נראה לי שאני אספיק. אבל יש כמה מאמרים שעשו את זה לאחרונה, מאוד מתלהבים מזה כי יש איזשהו סיפור ש... אני אסביר. הצליחו—
+
+[01:02:15]
+[Lecturer]: אז יש חומר כזה שנקרא גרפן. שמעתם עליו?
+[Student]: כן.
+[Lecturer]: אז גרפן הוא כביכול... זה שני פסים שנוגעים אחד בשני בגלל סימטריה בנקודה—שתי נקודות בעצם, שזה נקרא Dirac points. ואז זה חומר שמאוד מאוד אוהבים אותו. קודם כל הוא מאוד מאוד נקי, אפשר לבנות ממנו devices, והחלקיקים בו הם חלקיקים כאילו מתנהגים כמו חלקיקים יחסותיים, בלי מסה. אז נורא נורא אוהבים את זה. עושים עם זה כל מיני משחקים.
+
+[01:02:55]
+[Lecturer]: אחד הדברים שאף פעם לא הצליחו לעשות זה לגרום לזה להיות מוליך על. כלומר גילו את זה ב-2004. זה גם סיפור מעניין כי חשבו הרבה שנים שלא יכול להיות, כי יש מה שנקרא Mermin–Wagner theorem. Mermin–Wagner theorem מראה שהפלקטואציות של spontaneous symmetry breaking מתבדרות בדו-ממד, ולכן כביכול אין סדר בדו-ממד. ואז קבעו שלא יכול להיות גביש דו-ממדי. אבל אז הם פשוט הראו שיש גביש דו-ממדי. זהו. אז הם הראו את זה ב-2004. אחר כך ב-2010 הם קיבלו פרס נובל על הגילוי הזה.
+
+[01:03:36]
+[Student]: על זה שהוא בכלל גביש או מה הכוונה?
+[Lecturer]: לא, הם מדדו, הם מדדו שם תכונות אלקטרוניות והתכונות האלקטרוניות הוכיחו שזה גביש דו-ממדי.
+[Student]: והקיום של הגביש הזה...
+[Lecturer]: קודם כל, הם גילו איך לעשות את זה. זה סיפור מאוד מצחיק. הם לוקחים גרפיט, שזה כמו מה שיש בעיפרון, ועושים את הסלוטייפ הזה. שמעתם את השטות הזאת? באמת, לוקחים סלוטייפ—
+[Student]: אתה אומר על magic angle?
+[Lecturer]: כן, אני תכף אדבר על זה. לוקחים סלוטייפ ואז לאט לאט מתקלפות חתיכות, כי החומר הזה הוא בעצם גבישים דו-ממדיים שנדבקים אחד לשני בכוחות ואן דר ואלס. כן, תדמיינו שנכון אתם מרטיבים קיר ואז אתם מדביקים ספוג או משהו נדבק?
+[Student]: כן.
+[Lecturer]: כן? אז פה תדמיינו שיש לכם נייר שהוא כל כך דק שהוא שכבה חד-אטומית. אוקיי? או שכבה חד-אטומית. שני דברים כאלה נדבקים אחד לשני בצורה שכאילו אי אפשר להפריד. זה לא זה, זה לא שאתה תופס את זה וזה... הם גילו איך להפריד את זה, זה בעצם מה שהם גילו. אז רק על הגילוי הזה והזה שהם הוכיחו שזה באמת גביש דו-ממדי, הם קיבלו פרס נובל.
+
+[01:04:55]
+[Lecturer]: אז כל הזמן יש—כל הזמן החומר הזה לא מפסיק להפתיע. כל פעם אתה אומר טוב, זה מת, אין יותר עוד מה לעשות פה. אז אחד הדברים שבאמת אף פעם לא היו זה מוליכות על, אף פעם לא הופיע. ומצד שני היו אנשים שחשבו שאפשר כאילו לקחת שתי שכבות כאלה ולסובב אותן אחת ביחס לשנייה.
+[Student]: ואז יהיה moiré...
+[Lecturer]: ואז אפשר לקבל, מה?
+[Student]: ואז יהיה moiré pattern.
+[Lecturer]: ואז יהיה moiré pattern. ו-moiré pattern זה כמו מין superlattice, זה lattice על lattice. ואז כשהם עושים זווית מאוד מאוד קטנה, אז ה-period של ה-lattice הזה הוא מאוד מאוד ארוך.
+
+[01:05:35]
+[Lecturer]: ומי שבאמת חשב על הדבר הזה ראשון, דרך אגב, ישראלי שעשה את זה בפוסט שהוא היה באוסטין, קוראים לו רפי ביסטריצר. הוא עכשיו עובד ב-Applied Materials. הוא לא קיבל משרה בארץ. פספוסה. זה היה אחד מהעבודות שהוא עשה בפוסט, ובעצם גם פה דרך אגב החליטו שהוא לא מספיק אסרטיבי, אנא עארף, לא יודע מה. ואז ב-2018 כשהייתי ב-MIT, הם הצליחו ליישם את הדבר הזה והם גילו שזה בעצם הופך להיות מוליך על ועוד עושה המון דברים מעניינים אחרים.
+
+[01:06:16]
+[Lecturer]: והרעיון הוא—הסיבה שזה עובד זה בגלל שהפסים מתקפלים כשזה מאוד מאוד דק, שזה נקודת קסם כזאתי שבה ה-interlayer hopping באנרגיה בדיוק מתאים ל... כאילו יש... אפשר לדמיין שיש שני Dirac points כאלה שההבדל ביניהם קשור לזווית סיבוב, והגובה פה באנרגיה הוא משהו כמו $2 v_F$ כפול ה-$\Delta k$ הזה, זה $\Delta k$. ומצד שני יש את ה-interlayer hopping שהולך כאילו בעצם לגרום ל-avoided crossings. פה ופה הולך לדחוף את זה, בעצם להפוך את זה למשהו כזה, כאילו פה יש עוד איזשהו פס ופה זה כאילו $2t$.
+
+[01:07:08]
+[Lecturer]: אז כשה-$2t$ הזה בערך מסדר גודל של הדבר הזה, אז מקבלים פס שהוא מאוד מאוד שטוח. פס שהוא מאוד מאוד שטוח זה בדיוק כמו ה-density of states שדיברתי עליו קודם. יש המון המון density of states, עכשיו כל דבר יכול לקרות. אז גילו שם מוליכות על, ואחד מהדברים שהם באמת דיברו עליו זה—לא נחשב היום את ה-stiffness, אבל אנחנו כבר ראינו בתחילת הקורס שה-stiffness הוא בעצם ה-superfluid density, כאילו כמה חלקיקים נמצאים ב-condensate לחלק ל-$2m$. אז המסה בעצם היא בעצם קובעת את ה-stiffness. כשהמסה היא ענקית ה-stiffness הוא קטן. כשהמסה היא קטנה אז ה-stiffness הוא גדול.
+
+[01:07:54]
+[Student]: אבל לא אמרת שזה מתנהג כמו חלקיק יחסותי חסר מסה?
+[Lecturer]: נכון, אבל זה בדיוק העניין, שאחרי שאתה עושה את זה ככה... קודם כל כשאני אומר $2m$, אני מתכוון מין מסה אפקטיבית. לא משנה, אבל פה בסוף אתה מקבל איזשהו פס שהוא נראה ככה, ואתה יכול לחשוב על מסה נגיד מפה, מהגבול העליון, אתה לא חייב ביחס לנקודות האלה שזה באמת נשאר דיראק. אפשר להגדיר את זה. אבל הרעיון הוא שמסה מאוד—פס שטוח אומר מסה מאוד גדולה. מסה מאוד גדולה אומר stiffness מאוד קטן. אז על פניו ה-stiffness בחומרים האלה אמור להיות מאוד מאוד קטן, ואז לא ברור איך הם נהיים מוליכי על, כי אם ה-stiffness שלהם מאוד מאוד קטן הם מאוד שבריריים.
+
+[01:08:40]
+[Lecturer]: גם בקורס הזה הסברתי שאפשר לחשוב על ה-stiffness כמו shear modulus של גביש שמזיזים אותו ככה, כן? אז אם ה-stiffness הוא מאוד קטן זה כמו גביש שכאילו שאני מפעיל עליו מעט מאוד כוח והוא זז המון, הוא נשבר בקלות. גם זרם קטן הורס אותו. פחות או יותר זה הסיפור.
+
+[01:09:05]
+[Lecturer]: אז בחומרים האלה נורא—הם גילו שיש עוד תרומה ל-stiffness שמגיעה מה-internal structure של ה-bands, שזה מעבר ל...
+[Student]: הטופולוגיה שלהם כאילו?
+[Lecturer]: משהו כזה, כן. ואפשר לחשוב על זה שהווקטור, הווקטור של המצבים ב-$k$-space הוא כמו מרחב וקטורי אחד, וה-Brillouin zone הוא כמו טורוס, אז זה כמו העתקה של איזשהו וקטור מהטורוס—כאילו זה העתקה מהטורוס למרחב הווקטורי של הזה, ואז יכולים להיות לזה... עכשיו במקרה הזה אין לזה קלסיפיקציה טופולוגית, הקלסיפיקציה הטופולוגית היא טריוויאלית, אבל יש לזה משהו שנקרא fragile topology. זה סיפור שלם בפני עצמו, זה סיפור מאוד מסובך. אבל כן, זה לא בדיוק הטופולוגיה אלא העובדה שיש שם הרבה היברידיזציה בין האורביטלים השונים שהיא בעצם גורמת לדבר הזה. אז אני אשלח לך את המאמרים האלה וזה יהיה starting point טוב בשביל ה...
+
+[01:10:19]
+[Student]: ממה זה עובר פאזה למוליך על?
+[Lecturer]: מה זה מה?
+[Student]: מה המעבר פאזה של הגרפיט, גרפן? הוא semiconductor לפני שהוא הופך למוליך על?
+[Lecturer]: לא, לא, לא, לא. קודם כל הוא מה שנקרא semimetal. זה העולם שלנו קסום. כי semiconductor זה בעצם מתכוונים ל-insulator. semimetal, שזה נשמע כמעט אותו דבר כמו semiconductor, נכון? כי conductor זה metal, מה ההבדל? זה משהו אחר לגמרי. שזה סיטואציה שבה בעצם יש crossing בין הפסים. כשיש crossing בין הפסים זה בעצם אומר שלא משנה איפה ה-Fermi energy נמצא, הוא חייב לחתוך gapless states. זה מה שקורה בגרפן, הוא כאילו תמיד מוליך. אם אתה ב-charge neutrality אז יש לך מתכת מיוחדת, זה נקרא Dirac metal. זה לא Fermi liquid רגיל. פה זה הרבה יותר מורכב, אבל בגדול זה סוג של משהו מתכתי, אבל האינטראקציות מאוד מאוד חזקות בו, אז אפשר להגיד שזה strongly correlated metal.
+
+[01:11:29]
+[Lecturer]: אז בואו נתחיל... אה רגע, מה אני רוצה להגיד? אה, Hubbard–Stratonovich transformation. So in every field they have a different name for this, which is kind of funny, because it's a very fancy name for completing the square.
+
+[01:12:12]
+[Lecturer]: The idea is, imagine that we start with an interaction, our BCS interaction. So before I wrote the Hamiltonian, but we already saw in this course how to pass Hamiltonians into actions in a field theory on which we perform some field integral. So let's assume that we did that, and now I'm...
+
+[01:12:30]
+[Lecturer]: ...into actions in a field theory on which we perform some field integral. So let's assume that we did that, and now I'm writing the interaction part. So the interaction part is local in space and time. So it's something like this:
+$$S_{\mathrm{int}} = -V \int_0^\beta d\tau \int d^d x \, c^\dagger_\uparrow c^\dagger_\downarrow c_\downarrow c_\uparrow.$$
+Okay? $V$ is the strength of the interaction. Now notice that this comes from—so, you know, $Z$ is equal to some field integral over $c^\dagger$ and $c$:
+$$Z = \int \mathcal{D}[c^\dagger, c] \, e^{-S_0[c^\dagger, c] - S_{\mathrm{int}}[c^\dagger, c]}.$$
+
+[01:13:30]
+[Lecturer]: And this thing, this guy here, is exactly $e^{-S_{\mathrm{int}}}$. This is just what I wrote. So without the piece of the integral, so this goes inside. That's it. Okay?
+Now what I want you to notice is that because of this minus sign, if it's positive here, that implies an attractive interaction. Okay? And this is crucial, because we need the interaction to be attractive to perform this transformation.
+
+[01:14:25]
+[Lecturer]: Now the Hubbard–Stratonovich transformation is going to take us from an action which is quartic in the fermions to an action that is quadratic in fermions. But the price we're going to pay is that we're going to add another boson field which these fermions are going to interact with.
+
+[01:14:55]
+[Student]: This is similar to how we start working with a tight-binding lattice?
+
+[Lecturer]: No. Why, how is it related to the tight-binding lattice?
+
+[Student]: With this interaction we start...
+
+[Lecturer]: Ah, I see. So you're saying when we do tight binding—you're thinking about it like this: when you do tight binding, then you see that on each site you diagonalize the local Hamiltonian into orbitals, and then the hopping between sites is taken as a perturbation of the interaction. Right?
+
+[Student]: Yes.
+
+[Lecturer]: That's what you mean. No, no, no. What we're doing right now, unlike that, is exact. We're not going to throw away anything.
+
+[Student]: So no mean field?
+
+[Lecturer]: No approximations. Okay?
+
+[01:15:45]
+[Student]: That's the thing that you can do through like the direct channel, Cooper channel—this is the same?
+
+[Lecturer]: So when we do the Hubbard–Stratonovich transformation, we need to choose—that's kind of the point. The point is that we need to choose how—we call it how to decouple the interaction. Okay? So again, what we're going to do is I'm going to write this exponent as an integral over a bosonic field. Okay? What do I gain from this? The action is going to become quadratic in terms of the fermions. What is the price I pay is that I need to add another bosonic field which the fermions interact with.
+
+[01:16:30]
+[Lecturer]: And you can think about this, if you like, as—you know, it's the same thing like in QED. Right? If you have fermions that are interacting with Coulomb interaction, we know that you can write a version of it, which is what we believe is the right way to write the action, where the fermions are actually—you know, the action is quadratic, but there is an interaction with the gauge field. And we know that a quadratic action of fermions plus a coupling to a boson is no longer a non-interacting model, because of that.
+
+[01:17:15]
+[Lecturer]: Okay, so that's kind of the philosophy. But as you'll see in a moment, we need to choose how to do this, and I'll talk about this in a moment. But so what we can write is that this thing is equal to:
+$$\frac{1}{Z_\Delta} \int \mathcal{D}[\bar{\Delta}, \Delta] \, \exp\!\left( -\int_0^\beta d\tau \int d^d x \left[ -\frac{|\Delta|^2}{V} + \Delta c^\dagger_\uparrow c^\dagger_\downarrow + \bar{\Delta} c_\downarrow c_\uparrow \right] \right).$$
+Okay? Now why is this true? Because you could imagine that I can rewrite this guy—everything in here—I can rewrite as:
+$$-(\bar{\Delta} - V c^\dagger_\uparrow c^\dagger_\downarrow) V^{-1} (\Delta - V c_\downarrow c_\uparrow) + V c^\dagger_\uparrow c^\dagger_\downarrow c_\downarrow c_\uparrow.$$
+Right? So this is what I meant by completing a square.
+
+[01:19:15]
+[Lecturer]: So now we have a new action. So our new action—ah, and now the point is that this thing, you can imagine just performing the integral. Now, because as far as this field $\Delta$ is concerned, this is a change by some constant—who cares? We can absorb it. It's just basically a Gaussian integral into the definition of $\Delta$. And this Gaussian integral will give you $Z_\Delta$.
+
+[01:20:00]
+[Student]: So here you just introduce a resolution of the identity, right?
+
+[Lecturer]: Well, it's not—I wouldn't call it resolution of the identity, because the resolution of the identity is the idea of an overcomplete basis, okay, where we want to introduce some notion of the identity matrix, but in terms of some overcomplete basis. This is something else. It's just the identity. It's just one, okay?
+
+[Student]: Okay. Right, right.
+
+[Lecturer]: You don't need to give it fancy names. So then what we get is we get a new action, which is the integral from $0$ to $\beta$ $d\tau$—ah, and let me also write something here, that this $S_0[c^\dagger, c]$:
+$$S_0[c^\dagger, c] = \int_0^\beta d\tau \int d^d x \sum_\sigma c^\dagger_\sigma \left( -\partial_\tau - e i \phi + \frac{(-i\nabla - e\mathbf{A})^2}{2m} - \mu \right) c_\sigma.$$
+
+[01:21:55]
+[Student]: Summing over $\sigma$?
+
+[Lecturer]: Yeah, yeah, there's a sum over $\sigma$. So this thing is what we call $G_{\mathrm{el}}^{-1}$.
+
+[01:22:20]
+[Lecturer]: So now—
+where this fancy $\Psi$ is written in the particle-hole basis. It is known as Nambu space. Okay?
+
+[01:24:05]
+[Student]: It's a spinor?
+
+[Lecturer]: It's what?
+
+[Student]: Spinor.
+
+[Lecturer]: It's a spinor. It's a spinor. But to be honest, we could have written also this in terms of spinor. Here we have no spin-orbit coupling or anything interesting, so it would just be diagonal, but yeah.
+But the nice thing is that as long as we're looking only at—oh, okay. So before you were asking about the decoupling channel. Here we chose the decoupling channel. See this $\Delta$—oh, by the way, this is $\bar{\Delta}$. This $\Delta$ here couples to a pair operator, or pair field. This pair field is a singlet pair field. Okay? It means that we're assuming that they pair in an $s$-wave state, which is singlet.
+
+[01:25:00]
+[Lecturer]: And we took it in the superconducting or BCS channel. We don't have to do it that way. We can do it in different ways. For example, you could do a magnetic decoupling. You could assume that you have some field $\mathbf{M}$, magnetization, which couples to, you know, something like—you could do a decoupling like this. Okay, you could do a decoupling like that. You could do a decoupling into the density channel. You can do whatever you want. And it's all accurate. We didn't do anything inaccurate. Okay? We didn't throw anything away. So remember that for later—we'll discuss exactly what does it mean to choose a specific channel in a second. I'll describe this in a second.
+
+[01:25:45]
+[Student]: Jonathan, what makes it specifically the singlet and not the part of the triplet that is also up-down, down-up?
+
+[Lecturer]: Because you can always write:
+$$c_\downarrow c_\uparrow = \frac{1}{2}(c_\downarrow c_\uparrow - c_\uparrow c_\downarrow) + \dots$$
+And the other one is the plus part, okay? So the point is that only when you're talking about singlet you can compactify this so nicely. If you go into the triplet basis, you'll always have to write it in some sort of matrix form. Moreover, this spinor that you see over here, you cannot write it when you deal with triplets. With triplets, you have to write the $4 \times 4$ space.
+
+[01:26:40]
+[Lecturer]: And then there is another interesting question, which is the fact that there is some redundancy. Right? Because here—okay, let me explain what I mean by that. So this $\mathcal{G}_0^{-1}$, okay, it's going to be—right, we're going to have $\partial_\tau$—minus $\partial_\tau$ minus $(-i\nabla - e\mathbf{A})^2/(2m) - \mu$. Here we're going to have $-\partial_\tau$ minus $(-i\nabla + e\mathbf{A})^2/(2m)$—okay, let me see in a second.
+
+[01:28:10]
+[Lecturer]: Okay, so what you see here is that basically this part is the inverse Green's function of the electrons with spin up. This part is the inverse Green's function of actually the holes with spin down. Because of this structure that you see. If you would want to write it in terms of triplet, you would need to include everything, and you would need to have, you know, this spinor would look like this:
+$$(c_\uparrow, c^\dagger_\uparrow, c_\downarrow, c^\dagger_\downarrow)^T.$$
+Something like this. You would need all of them.
+
+[01:29:00]
+[Student]: Like Dirac matrices?
+
+[Lecturer]: It's, you know, it's a $4 \times 4$, but of course it can be related to Dirac matrices. But the important thing is that we would need to include both. So you'd have twice this and twice that, once inverted each time, and this would be a $2 \times 2$ matrix representing exactly the singlet and triplet parts. Okay?
+Now, then you would have some sort of redundancy, because you would actually count twice. You'd do this once, and then the other one once. And one can still solve the field integral in this case. The issue is that then the determinant—you know, you'll see in a moment that there's going to be a determinant—it turns out that then the determinant needs to be replaced by a Pfaffian. Okay, which is something like the square root of the determinant, which is an interesting fact. And I might give you an exercise on that.
+
+[01:30:10]
+[Lecturer]: Actually, I need to give you another exercise. No one handed in an exercise. I guess I don't really know what I'm going to do with this course anyway, but that's fine.
+Okay, so now the point is that we have this action, and what we can do is we can just Fourier—sorry, not Fourier. One thing is that, okay, we could Fourier transform this. This is another issue, which is sometimes much more convenient. So you could imagine that instead of thinking about this $\Psi^\dagger$ and $\Psi$ in real space, we can also write this in terms of $k$ and $\omega$, and then we have $-i\omega + \dots$
+
+[01:31:40]
+[Lecturer]: So if there are no magnetic or electric fields, then it's useful to do this Fourier transform, and then everything becomes much simpler. This is actually all we're going to use today.
+
+[01:33:15]
+[Lecturer]: So this is a matrix between—this would be like $k$ and this would be like $k'$, and then this is a matrix of $k$ and $k'$, and we sum over—
+
+[Student]: That's after Fourier transformation?
+
+[Lecturer]: Yes. So that's just a comment. But the point is that if you look at this action, it's quadratic in these fermions. So that means that we can integrate them out. We can just perform the field integral over these guys, and I remind you—
+
+[Student]: What happened to the magnetic potential?
+
+[Lecturer]: Ah. Okay, so then we get that:
+$$Z = \int \mathcal{D}[\bar{\Delta}, \Delta] \, \det(-\mathcal{G}^{-1}) \, \exp\!\left( -\int d\tau \int d^d x \, \frac{|\Delta|^2}{V} \right).$$
+Right? Because it's just the determinant of the matrix. This matrix, by the way, is diagonal in—no, actually it's not diagonal in anything. I shouldn't say it's diagonal. It's diagonal in all sorts of stuff, but I don't want to get into the details. This is a matrix in $k$ and $k'$, and by the way, when I say $k$ and $k'$, these are four-vectors. So like $k = (i\omega_n, \mathbf{k})$, something like that. Because you see it's a matrix in all this space. And this $q$ here is the same thing: $q = (i\Omega_m, \mathbf{q})$, something like that.
+
+[01:35:05]
+[Lecturer]: So the point is that you have to remember that this field $\Delta$ is a fluctuating field which we are integrating over. This is not an order parameter. It's not some constant or anything like that. Okay? So that's another issue. Now we have this thing, and you see that this $\mathcal{G}^{-1}$ depends on these $\Delta$'s, so they appear, and then we have $e^{-\int d\tau \int d^d x \, |\Delta|^2/V}$.
+
+[01:35:50]
+[Lecturer]: Okay, now—okay, I have to move. How much time do I have left? Like—
+
+[Student]: 50 minutes.
+
+[Lecturer]: 50? 50 we can probably manage.
+Now, this we can bring up to the exponent with a $\ln$. And we use the fact that:
+$$\ln \det(M) = \mathrm{Tr} \ln(M).$$
+Okay? Now, this should be read in this way: the determinant of a matrix is a number. This is the $\ln$ of that number. Here, this is a different story.
+
+[01:36:40]
+[Lecturer]: ...in this way. The determinant of a matrix is a number. This is the $\ln$ of that number. Here this is a different story. This is the $\ln$ of a matrix. What is the $\ln$ of a matrix?
+
+[01:36:53]
+[Student]: Also diagonalization...
+
+[01:36:58]
+[Lecturer]: Yeah, you can imagine writing this, so you can write $\ln$ of a matrix as $\ln$ of $1$—or something like, you know, identity plus $A$ minus the identity matrix: $\ln(\mathbb{I} + A - \mathbb{I})$. And then you can expand this as a power series of
+$$\sum_{n=1}^{\infty} \frac{(A - \mathbb{I})^n}{n} (-1)^n$$
+or something like that, right?
+
+[01:37:46]
+[Student]: $(A - 1)^n$ and $(-1)^{n+1}$.
+
+[01:37:52]
+[Lecturer]: $(-1)^{n+1}$. Never mind, same thing. Okay, so you can make an expansion like this, and then imagine that you take this matrix and you take a trace of it. This is what this means. And this is the equality. Okay?
+
+[01:38:15]
+[Lecturer]: So what that means is that we can write this $Z$ as the integral:
+$$Z = \int \mathcal{D}\bar{\Delta}\mathcal{D}\Delta \, e^{-\int_0^\beta d\tau \, d^d x \, \frac{|\Delta|^2}{V} + \mathrm{Tr}\ln G^{-1}}$$
+if we're writing it like this, plus $\mathrm{Tr}\ln$ of this $G^{-1}$. Okay? And this $\mathrm{Tr}\ln$ is the guy that we're going to live with.
+
+[01:38:59]
+[Lecturer]: So the point is that now what we're actually going to do is we're going to say—the philosophy is going to be the following. So, okay, let me write it. What this implies is that we arrived at an action of $\bar{\Delta}$ and $\Delta$, which is equal to an integral over $\tau$ and $x$ of $\frac{|\Delta|^2}{V}$, minus $\mathrm{Tr}\ln G^{-1}$:
+$$S[\bar{\Delta}, \Delta] = \int d\tau \, d^d x \, \frac{|\Delta|^2}{V} - \mathrm{Tr}\ln G^{-1}$$
+where how we take this trace is something we'll have to learn in a moment how to do it exactly, but you understand that this $G$ is basically a huge matrix. It's a matrix in the space of this particle-hole space, but also a matrix in terms of the $k$ and $k'$, which we define in this manner. Okay?
+
+[01:39:59]
+[Student]: So why is it better?
+
+[01:40:04]
+[Lecturer]: Wait a second. Wait a second. I don't want to talk about why it's better; I first want to describe what we want to do. So the point is that I want to remind you that we had an action, okay? We had in Ginzburg–Landau theory, we had something like:
+$$S = \int d\tau \, d^d x \left[ c \, \bar{\Delta} \partial_\tau \Delta + \frac{1}{2\eta} |\nabla \Delta|^2 + r |\Delta|^2 + \frac{u}{2} |\Delta|^4 \right]$$
+something like $c$, $\bar{\Delta}$, $d\tau$, plus $\frac{1}{2\eta}$, you know...
+
+[01:41:16]
+[Lecturer]: Right, and I'm writing this in terms of $\Delta$ deliberately and not $\psi$ like we had when we wrote the Ginzburg–Landau theory, on purpose, because I want to remind you that the Ginzburg–Landau field was something like a density, okay, was like the superfluid order parameter; it had units of density.
+
+[01:41:39]
+[Lecturer]: Here we have $\Delta$, which in the theory has units of energy. You see it appears in the Green's function, inverse Green's function, so they're not exactly the same thing, and one of the things that Gor'kov did was map between the two, and we will do that later, so I wrote it like this. But you identify—oh, shit. Okay. Too late.
+
+[01:42:05]
+[Lecturer]: But you identify the general structure. Right? This is like a Ginzburg–Landau theory like we had, and basically what we want to derive is: what is $c$? What is $\frac{1}{2\eta}$? What is $r$? What is $\frac{u}{2}$? How do we compute these? And you see that here we have a mapping for them. For example, we already see that this $\frac{1}{V}$ goes into $r$, right? Because it's a coefficient of $|\Delta|^2$. But all the other terms will come from this $\mathrm{Tr}\ln$.
+
+[01:42:38]
+[Lecturer]: So what we're going to do is we're going to expand this $\mathrm{Tr}\ln$ in small $\Delta$, and that's how we're going to derive these parameters, and with that we're going to end the course.
+
+[01:42:48]
+[Lecturer]: Now, to your question, why is this better? Because it's all a question of a saddle point. Okay? Because if I take the saddle point—you'll see that if I take the saddle point of this guy, I will get the gap equation. So it shows me that a saddle point is BCS theory, is the BCS gap equation. And then I say, okay, let's assume in the spirit of mean-field theory, I assume that, you know, I have an order, and the fluctuations around this order are weak or small. Then it's the appropriate saddle point. Okay?
+
+[01:43:28]
+[Lecturer]: Up to now, when I wrote this $\mathrm{Tr}\ln$, because this is a $\log$ of a matrix and this matrix is a whole mess, actually it's a super complicated theory and it contains all the information about the fermions somewhere hidden in this complicated, you know, mess. But the beauty of it is that it has the right saddle point. And that's the expertise you need when doing Hubbard–Stratonovich: you need to choose the right decoupling. Okay?
+
+[01:44:07]
+[Lecturer]: And that's actually one of the things that in my research I'm investigating—like Amir Dalal, my PhD student, one of the things that we were debating a lot was playing around with, you know, what happens when you make a mistake? What happens when you choose the wrong decoupling? How do you see, you know, say instead of making a decoupling into the superconducting channel, I would do it in the density channel? How would I, you know, sum up all the fluctuations of the density channel in order to get the superconducting instability? And that's like, if you like, that's an open question. We don't know exactly how to do it, but I have some ideas.
+
+[01:44:52]
+[Student]: Does the decoupling channel have a physical interpretation?
+
+[01:44:57]
+[Lecturer]: Well, you see it does, because when you take a saddle point of $\Delta$, $\Delta$ then becomes the order parameter at the saddle point. So if you look at $\Delta$, this $\Delta(q)$ at $\Delta = 0$ at the saddle point, the saddle point equation is the equation for the order parameter. And you see also—I just erased it—but this $\Delta$ appears like a field for the fermions, like a pairing field. But it's indeed true that one needs to be careful not to associate it with the mean-field order parameter exactly, because it's not the same thing; actually it's a conjugate. But nonetheless, it's just a mathematical trick. Right? We can do it, so we do it. And it's useful for us in a way that I'll show you in a moment. Okay, so now...
+
+[01:46:02]
+[Student]: Is the action a Lagrangian action or a Hamiltonian action? The action in field theory?
+
+[01:46:10]
+[Lecturer]: What is a Hamiltonian action?
+
+[01:46:13]
+[Student]: Sometimes in the books they use a Hamiltonian action, sometimes they use a Lagrangian action. I didn't fully understand the difference.
+
+[01:46:21]
+[Student]: Maybe $p$ and $q$, or $q$ and $\dot{q}$?
+
+[01:46:25]
+[Student]: Yeah, something like that.
+
+[01:46:27]
+[Lecturer]: So here you can see that in terms of that, this is obviously a $q$ and $\dot{q}$ version, because—okay, we will see in a moment, but we have like $\Delta$ and the time derivative of $\Delta$ here. This is like $\Delta, \dot{\Delta}$. Okay, but...
+
+[01:47:01]
+[Lecturer]: So to derive the Ginzburg–Landau theory, I'm going to write this $\mathrm{Tr}\ln G^{-1}$. Ah, so let me first write that
+$$G^{-1} = G_0^{-1} + \hat{\Delta}$$
+where $G_0^{-1}$ is, it's like this:
+$$G_0^{-1} = \begin{pmatrix} G_e^{-1} & 0 \\ 0 & G_h^{-1} \end{pmatrix}$$
+and this $\hat{\Delta}$ is equal to
+$$\hat{\Delta} = \begin{pmatrix} 0 & \Delta \\ \bar{\Delta} & 0 \end{pmatrix}$$
+This of course comes with a $\delta_{k,k'}$, $\delta_{k,k'}$, and this comes with a $\delta_{k, k'+q}$, $\delta_{k, k'-q}$. Okay? And this is $q$... ah sorry, this is not with a hat, this is fine. Okay?
+
+[01:48:30]
+[Lecturer]: So now I can rewrite this as $\mathrm{Tr}\ln(G_0^{-1} + \Delta)$, which I can then write as:
+$$\mathrm{Tr}\ln\left[ G_0^{-1}(\mathbb{I} + G_0 \Delta) \right]$$
+which I can then write as—this is a trace—then write as:
+$$\mathrm{Tr}\ln G_0^{-1} + \mathrm{Tr}\ln(\mathbb{I} + G_0 \Delta)$$
+
+[01:49:24]
+[Lecturer]: This part we can just call it $S_0$. This is the action of the fermions in the absence of the superconducting field. Or in fact, it's the non-interacting action. Non-interacting action.
+
+[01:49:51]
+[Student]: So it's like a fermion gas?
+
+[01:49:53]
+[Lecturer]: Yeah, it's uninteresting as far as we're concerned. The second term gives us... this guy gives us...
+
+[01:50:26]
+[Lecturer]: Yeah, by the way, I didn't show it because I don't have time, but you can trust me—and also look in Altland and Simons—it's kind of trivial that if you take the derivative
+$$\frac{\delta S}{\delta \bar{\Delta}} = 0$$
+and here you take $q = 0$, so you look for the saddle point at $q = 0$ (which fixes $q = 0$), this will give you the gap equation that we had before.
+
+[01:51:03]
+[Lecturer]: You also need to do a Matsubara sum, because when we did the gap equation, we did it from BCS theory; it was in the Hamiltonian formalism. There was no Matsubara sum. But here you need to do the Matsubara sum. After you do the Matsubara sum, you'll get exactly the gap equation that we had in BCS theory.
+
+[01:51:28]
+[Lecturer]: So this thing gives us:
+$$-\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} \mathrm{Tr}\left[ (G_0 \Delta)^n \right]$$
+So that's the same thing we had over there. Right? We have, okay, maybe we can just write: we have $\frac{(-1)^{n+1}}{n} \mathrm{Tr}\left[ (G_0 \Delta)^n \right]$.
+
+[01:52:28]
+[Lecturer]: Okay, and now the idea is going to be to look at powers. I'll explain to you in a moment how to take this trace, but now we want to look at powers. Because, for example, the second power is going to give us exactly, you know, the quadratic terms: this, this, and this. Okay? Specifically for this we also have this guy. The quartic term, the $n = 4$ term, is going to give us this. Okay? And by the way, one can find—also I'm not going to show because I don't have any time—that the odd powers of $n$ vanish, which is very good, because we need a gauge-invariant theory. It wouldn't be gauge-invariant if the odd terms would be finite, okay? So that's also something important.
+
+[01:53:29]
+[Lecturer]: So let's talk about how to do this trace. [claps board] Yip, yip, yip, yip. Let's see. Okay.
+
+[01:54:02]
+[Lecturer]: So for example, $\frac{1}{2} \mathrm{Tr}(G_0 \Delta G_0 \Delta)$. Okay, you can think about these matrices as matrices in $k$ and $k'$ space. And you already saw that this $\Delta$ takes you from $k$ to $k + q$. Okay? And you know that this $G_0$ guy is diagonal in $k$ space, right? Because this is $\delta_{k,k'}$, $\delta_{k,k'}$. So basically, you know, you're going to have like $G$ at some $k$, and this is going to give us a jump in $q$, and then this is going to be at $k + q$, and then back again.
+
+[01:54:51]
+[Lecturer]: Now, because this is a trace, this is off-diagonal, right? Then it's going to connect between $G_e$ and $G_h$. So basically what we get from this expression is just:
+$$\frac{T}{L^3} \sum_{k} G_e(k) G_h(k + q) |\Delta(q)|^2$$
+—which I also don't have too much time to explain—$G_e(k) G_h(k+q)$, okay, times $|\Delta(q)|^2$.
+
+[01:55:29]
+[Lecturer]: And then this $\Delta(q)$, you can think about it as the Fourier transform of $\Delta(x)$. So, for example, if you expand this to second order in $q$, then it will give you the second derivative. If you expand it in first order in $i\omega$, it will give you the first derivative in time, and so on.
+
+[01:56:00]
+[Lecturer]: So for example, $S_2$ is equal to a sum over $q$:
+$$\frac{1}{V} + \frac{T}{L^3} \sum_k G_e(k) G_h(k+q) |\Delta(q)|^2.$$
+Similarly, we can look at $\frac{1}{4} \operatorname{Tr}(G_0 \Delta G_0 \Delta G_0 \Delta G_0 \Delta)$, and this guy gives, in the same way, $\frac{T}{2 L^3}$...
+
+[01:57:00]
+[Lecturer]: So the point is, because of the way we connect them one to the other—ah, by the way, it might be helpful to have a diagrammatic, to connect this kind of trace to a diagram. It's helpful. So you can imagine that this connects basically to some field $q$, which is the incoming, which would be like $\Delta$, and then there is some outgoing field, which is $\bar{\Delta}$. So this is like $\Delta$, this is like $\bar{\Delta}(q)$. And then we have basically, you know, maybe this is $k$, and this is—sorry, this is like $k+q$, and this is $k$. So this would be like the holes and this would be the particles. But we will see in a moment...
+
+[01:58:00]
+[Lecturer]: Oh, maybe we should do it the other way around, hold on. Sorry, this would be the electrons. Let's do it the other way around. Let's do it like this. No, I can't do it like that. So okay, so sorry, so this needs to be $\bar{\Delta}$, and then it's fine. So this is $k$, $k+q$. Okay? So what we're going...
+
+[01:58:38]
+[Student]: So these are the terms of the Dyson series?
+[Lecturer]: What?
+[Student]: These are the terms of the Dyson series?
+[Lecturer]: No, I don't know if I would call it a Dyson series. It's just—I'm connecting this trace to a diagram. Okay? So these two $\Delta$'s here are basically, you see, this is like one field and this is the other field. Okay? And then we have one arm which is $k$, and then the other arm coming back which is $k+q$. But we will see that the holes that are $k+q$, we can actually invert them and think about them as $-k-q$ of the electrons.
+
+[01:59:25]
+[Lecturer]: Now this guy here, you can think about it—this guy here, you can actually think about it like this. So you can think about it like $q_1, q_2, q_3$, and then $-q_1 - q_2 - q_3$ for conservation of momentum. And then each one of these guys—so let's say this is incoming, this is outgoing, this is outgoing, and this is incoming, just as an example, okay? Then we already saw that if it's incoming you have outgoing electrons like this, and incoming holes like this. Then this guy, you know, already needs to have—if it has outgoing holes, because it's outgoing like this guy—so it has outgoing holes, so it needs to have incoming fermions. And then this guy is exactly the opposite, it's going to be like that. So it's something like this, and then the momenta we can just define it. It's going to be something like, you know, let's call this $k$, then this is going to be $k+q_1$, this is going to be $k$—sorry, this is $k - q_1$...
+
+[02:01:00]
+[Lecturer]: This is going to be $k + q_1$—sorry, $-q_1 + q_2$. And then we have $k + q_1$—sorry, $-q_1 + q_2 - q_3$.
+
+[02:01:40]
+[Lecturer]: Ah, sorry, and this I need to indeed flip the sign because $q_2$ was incoming. Let me see. So, sorry, did I do this properly? So outgoing I have $q_1$ and $q_3$, incoming I have $q_2$, and now I need to inject something that will cancel. So it should have $q_1, q_3$, but $-q_2$. So it's actually exactly—so it's this. Never mind, it's all balanced.
+
+[02:02:25]
+[Lecturer]: So why does it help to do these diagrams? Because now you can balance everything, and you can just write this thing as a sum over some $k$, and then we're going to have $G_e(k)$, $G_h(k - q_1)$, $G_e(k - q_1 + q_2)$, and then $G_h(k - q_1 + q_2 - q_3)$. And this whole thing is then multiplied by $\bar{\Delta}(q_1) \bar{\Delta}(q_3) \Delta(q_2) \Delta(q_1 - q_2 + q_3)$. And then it's balanced, this term.
+
+[02:03:20]
+[Lecturer]: And this is a term, for example, that will appear in our Ginzburg–Landau theory, and so on and so forth, and we can expand. Now let's compute, for example, $r$. Let's see, let's compute $r(T)$ in this thing. Now I need to push ahead a little bit. How much time do I have left?
+[Student]: 20 minutes.
+[Lecturer]: How many?
+[Student]: 20.
+[Lecturer]: 20 minutes.
+[Student]: 23 minutes.
+[Lecturer]: 23 minutes. So let's compute these terms.
+
+[02:04:05]
+[Lecturer]: So for example, $r(T)$—$r$, sorry, not $r(T)$—$r$ in our Ginzburg–Landau expansion is $\frac{1}{V}$ plus the $q=0$ of this guy. So it's $q=0$, so it's plus $\frac{T}{L^3} \sum_k G_e(k) G_h(k)$. Okay? Now that comes out to be equal to
+$$\frac{1}{V} + T \frac{k_F^2}{2\pi^2} \sum_{\omega_n} \int_{-k_D}^{k_D} \frac{dk}{-i\omega + v_F k} \cdots$$
+That's our cutoff. Okay, so all our integrals are cut off because this is BCS theory basically. $\frac{1}{-i\omega + v_F k}$—this is $G_e$.
+
+[02:05:10]
+[Lecturer]: But the holes, remember that the holes are moving the other way around. Okay? The reason is because we permuted the particle and hole, but the $\omega$ did not. The $\omega$ does not change sign because we also did integration by parts if you like, or another way of thinking about it is that this $k$, this was like some $\varepsilon(k)$, we also discussed it last time. So we get
+$$\frac{1}{-i\omega - v_F k}.$$
+Okay? So this would be $G_h$.
+
+[02:06:00]
+[Lecturer]: Now this thing together, we can rewrite it—wait a second, ah, this is plus here. This whole thing we can write as
+$$\frac{1}{V} - N(0) \int_0^{\omega_D} d\varepsilon \, \frac{\tanh(\varepsilon / 2T)}{\varepsilon},$$
+which is $N(0) (T/T_c - 1)$. In a moment I shall explain all this.
+
+[02:06:40]
+[Lecturer]: So how do I—how did I arrive at this result? The first thing is I want to argue that $T \sum_\omega \frac{1}{\omega^2 + x^2}$—or let me write it like it's written here, it's $\frac{1}{(-i\omega + x)(-i\omega - x)}$—this thing is equal to
+$$-\frac{T}{2x} \sum_\omega \left( \frac{1}{-i\omega + x} - \frac{1}{-i\omega - x} \right).$$
+Okay? So when I bring them together, the $i\omega$'s cancel and these ones add up.
+
+[02:07:50]
+[Lecturer]: And then when I do the Matsubara sum, this will give me $n_{\mathrm{FD}}(x)$ and this will give me $n_{\mathrm{FD}}(-x)$. And this just—if you calculate this, you'll find that this gives $-\frac{\tanh(x/2T)}{x}$. Which is what we have written here. Good. Now that's one thing.
+
+[02:08:40]
+[Lecturer]: Now the other issue is, how did we arrive at this crazy result? So here we use the fact that this thing in the end gives us something like $\log$, right? Of... yeah. Oh okay, okay, maybe, yeah. Another way of thinking about this is that if we take $T$ to be equal to $T_c$, you see that this whole thing is exactly the equation for $T_c$. Right? Because if I divide—like imagine that I take this out, this is equal to
+$$N(0) \left( \frac{1}{\lambda} - \int_0^{\omega_D} d\varepsilon \, \frac{\tanh(\varepsilon / 2T)}{\varepsilon} \right).$$
+
+[02:09:50]
+[Lecturer]: Okay? So this guy is—when $T = T_c$, this thing is exactly zero. That's how we calculated $T_c$: we equated this to zero. So you can imagine that you expand this around $T_c$. So you can write this $T$ here as $T_c + \delta T$, which is $T - T_c$. Okay? And if you do that—and you have to trust me—then you get just one. You basically just get one. So it's trivial, and it comes out to be $1 \cdot (T/T_c - 1)$.
+
+[02:10:50]
+[Student]: So this is only up to first order?
+[Lecturer]: Sorry, $T/T_c - 1$. Yes, this is in first order in $\delta T$. First order in $\delta T$. Okay? So basically we obtained the first term in our Ginzburg–Landau theory. We obtained $r$.
+
+[02:11:15]
+[Lecturer]: Now let's move to the next guy, which is the quartic term, $u$. Okay? Now the point with $u$, okay, is that here you can see we have here—this is not $u$. This depends on all these momenta. But if you remember, we had in our Ginzburg–Landau theory, we had this [writes quartic term]. Okay? So basically what we're going to do is we're going to neglect all the dependence on $q$. It's similar to this: you see, for $r$, we neglected the dependence on $q$; here we're going to do the same thing.
+
+[02:12:00]
+[Lecturer]: And then if I just take all of these electron-hole-electron-hole appropriately, you won't be surprised to discover that what I get is $\frac{T_c}{L^3}$—now I'm taking everything at $T_c$, because you see this guy vanishes at $T_c$, which is exactly what we need, right? We need the mass term to change sign at $T_c$. So this guy is doing something special at $T_c$: it's going to zero, which exactly marks the situation where we go from this kind of potential to this kind of potential, right? This is $r > 0$, this is $r < 0$. Okay? And that's happening at $T_c$.
+
+[02:12:45]
+[Lecturer]: This guy, we don't anticipate it to change sign, so we can just take it right at $T_c$. It's not doing anything special there. And then we have $G_e(k)^2 G_h(k)^2$. And this then becomes:
+$$T_c N(0) v_F \sum_\omega \int_{-k_D}^{k_D} \frac{dk}{(\omega^2 + v_F^2 k^2)^2}.$$
+By the way, notice that this $k$ in $v_F k$ is not the $k$ we had before; it's $k$ relative to the Fermi surface. Just to point out, so I made it shorter.
+
+[02:13:30]
+[Lecturer]: Now this integral is something we can perform, okay, over $k$, okay? And then what we get is a sum over—so we're going to get:
+$$\frac{\pi}{2} T_c N(0) \frac{1}{(2\pi T_c)^3} \sum_{\omega_n} \frac{1}{|n + 1/2|^3}.$$
+Okay? Now here what I used is the fact that $\omega_n$, the Matsubara frequencies, are $2\pi T (n + 1/2)$ [says $\pi T (n + 1/2)$]. Okay? So after you do this integral here, you're going to get something that goes like $|\omega|^3$, absolute value of $\omega$ cubed—this is this guy. And then I took out all the factors.
+
+[02:14:40]
+[Lecturer]: Now this thing turns out to be—and this is easy to show—this is $14 \zeta(3)$. Do you believe me?
+[Student]: Of course.
+[Lecturer]: But it's very easy to show it. Actually this is kind of funny. Not that it's related in any way, but it's kind of—the way you show it is, okay, it's kind of nice to show it because...
+[Student]: Is it with the polylogarithm?
+[Lecturer]: No, no, no, it's much easier than that. It's kind of straightforward. $\sum_n \frac{1}{|n + 1/2|^3}$—this guy is equal to...
+
+[02:15:20]
+[Lecturer]: ...much easier than that. It's kind of straightforward. $\frac{1}{(n + 1/2)^3}$, this guy is equal to a sum over $n = 0$ all the way up to infinity of $8 \frac{1}{(2n+1)^3}$. So I just pulled out the $1/2$, so I get this $8$ here. And if you write this explicitly, you'll find that this is like $8 \left(1 + \frac{1}{3^3} + \frac{1}{5^3} + \dots\right)$, okay?
+
+[02:16:15]
+[Lecturer]: Which is exactly equal to $8 \left(1 + \frac{1}{2^3} + \frac{1}{3^3} + \frac{1}{4^3} + \frac{1}{5^3} + \dots\right) - 8 \left(\frac{1}{2^3} + \frac{1}{4^3} + \frac{1}{6^3} + \dots\right)$, okay? Now this guy in here is just $\zeta(3)$ by definition, okay? And this guy—this guy if I take the $8$ out, then you just get $\zeta(3)$. So altogether this guy gives $7\zeta(3)$. Oh, sorry, then this is $7$... I guess.
+
+[02:17:20]
+[Lecturer]: Ah, no, no, no, sorry, this is $14\zeta(3)$, I'll tell you why: because you have to remember that this sum, it's a Matsubara sum, it goes from $-\infty$ to $+\infty$. So it gives you twice. So if you ask yourself where that $\zeta(3)$ came from in all these expressions before—and remember, I want you to remember something when we do this: people measure, and I'll show you later, when we end, I'll show you a plot of an experiment where they see this jump in the specific heat with the $\zeta(3)$, okay?
+
+[02:18:00]
+[Lecturer]: So this guy gives us... how much time do we have left?
+[Student]: 8 minutes.
+[Lecturer]: 8 minutes. Ooh, this is going to be stressful. So then this $u$—then this $u$ comes out to be:
+$$u = \frac{7 N(0) \zeta(3)}{8 \pi^2 T_c^2}.$$
+Okay? So what does this tell me? Then I can already do the specific heat.
+
+[02:18:45]
+[Lecturer]: And this year probably I'll have to give up on the... okay, we'll try to do also the coherence length. We'll do that in a second. But the point is that now, you know, if I think about a free energy where I have $r |\Delta|^2 + \frac{u}{2} |\Delta|^4$, then I have that the average $\Delta$, the mean-field value of $\Delta$, right, is going to be the square root of $-r/u$. Okay, or $|\Delta|^2$ without the square root.
+
+[02:19:30]
+[Lecturer]: And this is exactly the $\Delta$ that we used in the previous lecture to take the derivative with temperature, right? But $-r/u$, you see it's basically density of states $\left(\frac{T}{T_c} - 1\right)$ divided by that:
+$$\frac{7 N(0) \zeta(3)}{8 \pi^2 T_c^2}.$$
+So this and this cancel, and we get overall—we get, sorry, minus. What?
+[Student]: You said... I wanted to say about the minus.
+
+[02:20:20]
+[Lecturer]: $\frac{8\pi^2}{7\zeta(3)} T_c (T_c - T)$ [board written as $-\frac{8\pi^2 T_c (T - T_c)}{7\zeta(3)}$]. And if you look backwards, I claimed that this is $-\frac{d\Delta^2}{dT}$ at $T_c$ was this part: $\frac{8\pi^2 T_c}{7\zeta(3)}$. So you can look it up. So that gives us the specific heat jump; this closes.
+
+[02:21:00]
+[Lecturer]: Now the last thing I want to do is I want to do the $\frac{1}{2\eta}$. So we had, in addition to that, we had $\frac{1}{2\eta}$—this thing—and this thing comes from the expansion of this term to second order in $q$. So we want to do $\frac{d^2}{dq^2}$ of $\frac{T}{L^3} \sum_k G_e(k) G_{\text{hole}}(k+q)$ at $q=0$ is going to give us the second derivative, okay? If we do a Fourier transform back, it's going to be a $q^2$ term. And we need a $1/2$ here because it's a second-order expansion.
+
+[02:22:00]
+[Lecturer]: And this gives us:
+$$\frac{N(0) v_F^2}{3} T \sum_{\omega_n} \int_{-\omega_D}^{\omega_D} d\varepsilon \, \frac{1}{-i\omega_n + \varepsilon} \cdot \frac{1}{(-i\omega_n - \varepsilon)^3}.$$
+This guy doesn't depend on $q$, so nothing is going to happen to it. This guy we take two derivatives, so we're going to get basically the same story as here, because we're going to get three factors of $G_{\text{hole}}$. So we're going to get $\frac{1}{(-i\omega_n - \varepsilon)^3}$. And this $1/3$ comes from these derivatives.
+
+[02:23:10]
+[Lecturer]: Which gives us $\frac{\pi N(0) v_F^2}{12} \cdot \frac{1}{8 \pi^3 T^2} \sum_n \frac{1}{(n + 1/2)^3}$. This guy is again $14\zeta(3)$ divided by $7$ [i.e., $14\zeta(3)$], and therefore we get that:
+$$\frac{1}{2\eta} = \frac{7 \zeta(3) v_F^2 N(0)}{48 \pi^2 T_c^2}.$$
+
+[02:24:05]
+[Lecturer]: And then we can also estimate $\xi$. So that's the superfluid—sorry, not the superfluid, the coherence length. So $\xi^2 = \frac{1}{2\eta r}$ by definition, that's how we defined it. It's basically the ratio between this term and that term. This gives us—if you remember it comes from the solution of the... oh sorry, this is how we define it. So this comes out to be:
+$$\frac{7 \zeta(3) v_F^2}{48 \pi^2 T_c^2} \cdot \frac{1}{N(0)(1 - T/T_c)}$$
+
+[02:25:15]
+[Lecturer]: Ah, sorry, we need a minus sign here. $\frac{7 \zeta(3) v_F^2}{48 \pi^2} \frac{1}{T_c (T_c - T)}$, which comes out to be $\frac{v_F^2}{6 \Delta^2}$. So this gives you an expression for what is the prediction of BCS theory for the coherence length close to $T_c$, okay? And you see that it gives—indeed this has units of $1/\text{length}^2$ [Wait: $v_F^2/\Delta^2$ has units of $\text{length}^2$], because this is energy and this is velocity.
+
+[02:26:05]
+[Lecturer]: And maybe the last thing I'll say before I'll end is that we can also use—we can also write something like $\frac{1}{2\eta}$—we want this to be equal to $\frac{1}{2m} |\nabla \psi|^2$, okay? So we can use this, where $\psi$ now has units of... so this is mass, this is just mass, this has units of density, and this has units of energy.
+
+[02:27:00]
+[Lecturer]: So we can basically convert this thing and come to the conclusion that the ratio of $\bar{\psi}/\Delta$ squared should be like $2m/\eta$, which comes out to be $\frac{7\zeta(3)}{8\pi^2}$, and here we have $n$—like the superconducting... sorry, $\rho_0$, let's call it $\rho_0$ over $T_c$—ah, sorry, no, no, no, this is the electronic density $n$ over $T_c$. This guy is just $N(0) \mu$ or something like that. We can—I can explain it, but basically it's straightforward.
+
+[02:27:55]
+[Lecturer]: But the reason I'm writing it like this is because this is how it appears in Gor'kov, *Sov. Phys. JETP* 36, 1918 (1959), equation 15. This paper—basically in this paper he derives all of these relations, but this is maybe one of the most important ones, which is the relation between the gap $\Delta$ that we write in BCS theory and the field $\psi$ that appears in the Ginzburg–Landau theory, okay? Where this $m$ is like, you know, the mass of two electrons or something like that. So this gives you kind of a connection between the two.
+
+[02:29:00]
+[Lecturer]: And here I think it's a good time to stop. So what I'm going to do is I'm going to give you two more exercises as one big exercise lump, and if you hand in all exercises then you will get credit for the course. Okay? Sure. For whoever is looking for credit. Okay, that's it.
+
+[02:29:40]
+[Student]: יש לי שאלה...
+[Lecturer]: כן.
+[Student]: שלא הסתדר לי משהו בהרצאות, איך לחשב משהו...
+[Lecturer]: כן.
+
+[02:30:05]
+[Student]: אז נגיד יש לנו את השאלה הזאת של האינטראקציה, אז יש לנו את האקשן. פיתחתי קצת והגעתי ל-$Z$... ואז ניסיתי לקחת את $\ln$...
+[Lecturer]: כן.
+[Student]: הגעתי לדבר לא יפה, לא הגעתי למה שאתה הגעת, בגלל שה-$\beta$ נמצא שם בפנים. אז באינטגרציה שמה זה של $\log(1/\beta)$ בלה בלה בלה, ואז אני לא מצליח להגיע לביטוי כמו מה שאתה הגעת אליו בהרצאה שלך.
+
+[02:30:45]
+[Lecturer]: לא, ה-$\beta$ הזה אמור להישאר פה לפי מה שאני זוכר. הבעיה שלך זה פקטורים של $\beta$?
+[Student]: כן.
+[Lecturer]: טוב, אני לא... עכשיו הילדים שלי מחכים בבית, אני לא חושב שאני אצליח...

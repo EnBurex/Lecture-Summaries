@@ -1,0 +1,1187 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{אנליזה נומרית לפיזיקאים}
+\newcommand{\lecturelabel}{הרצאות \textenglish{7--9}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=PHr0xdZYYno}
+\newcommand{\pdftitletext}{אנליזה נומרית לפיזיקאים — הרצאות 7–9: משוואות דיפרנציאליות רגילות (IVP ו-BVP), יציבות, קשיחות, ורלה, ירי ורלקסציה}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlseven}{https://www.youtube.com/watch?v=PHr0xdZYYno}
+\newcommand{\urleight}{https://www.youtube.com/watch?v=fNvROK5ltfc}
+\newcommand{\urlnine}{https://www.youtube.com/watch?v=1_dVDtGCkt4}
+\newcommand{\tsseven}[1]{\timestampfor{\urlseven}{L7}{#1}}
+\newcommand{\tseight}[1]{\timestampfor{\urleight}{L8}{#1}}
+\newcommand{\tsnine}[1]{\timestampfor{\urlnine}{L9}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' נדב שנרב \textenglish{|} 7.12.2025, 14.12.2025, 28.12.2025]{משוואות דיפרנציאליות רגילות: בעיות תנאי התחלה (\textenglish{IVP}) ובעיות תנאי שפה (\textenglish{BVP})}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{רדוקציה למערכת מסדר ראשון, אוילר ורונגה–קוטה (\textenglish{RK2}, \textenglish{RK4}, \textenglish{RK45}):} כל \textenglish{ODE} מסדר $m$ בבעיית \textenglish{IVP} מומרת למערכת $\vec{\dot{y}}=\vec{f}(\vec{y},t)$ בהינתן $\vec{y}(0)$. שיטת אוילר המפורשת $y(t+h)=y(t)+h f(y,t)$ נושאת שגיאה גלובלית $O(h)$, שיטת \textenglish{RK2} משפרת ל-$O(h^2)$, והשיטה הסטנדרטית \textenglish{RK4} משיגה $O(h^4)$ בארבע הערכות לצעד. צעד זמן מסתגל (\textenglish{Fehlberg RK45}, כגון \textenglish{ode45}) משווה שתי הערכות ומעדכן את הצעד לפי \mbox{$h_0 = h_1(\Delta_0/\Delta_1)^{0.2}$}.
+  \item \textbf{אי-יציבות, קשיחות (\textenglish{Stiffness}) ושיטות אימפליסיטיות:} עבור $\dot{y}=-cy$, אוילר מפורש הופך סימן ב-$ch>1$ ומתבדר ב-$ch>2$; אוילר אימפליסיטי $y(t+h)=\frac{y(t)}{1+ch}$ יציב ללא תנאי. במערכות רב-סקאלות ($\lambda_1=-100,\;\lambda_2=-0.1$) פותרים מפורשים משותקים, וליניאריזציה סביב $t$ נותנת את הכלל המטריציאלי \mbox{$\vec{x}(t+h)=\vec{x}(t)+h(I-hJ)^{-1}\vec{F}(\vec{x}(t))$} (כגון \textenglish{ode23s} ו-\textenglish{ode15s}).
+  \item \textbf{מערכות סימפלקטיות ושיטת ורלה (\textenglish{Verlet}):} באוסצילטור $\ddot{x}=-x$, שימור מסלול סגור ללא סחיפת אנרגיה מחייב $|\lambda_1|=|\lambda_2|=1$ למטריצת העדכון. גרסאות \textenglish{Störmer--Verlet} ו-\textenglish{Leapfrog} מקיימות $\mathrm{Tr}=2-h^2$ ו-$\mathrm{Det}=1$, ולכן $|\lambda|=1$ במדויק לכל $h<2$ — תנאי חיוני לסימולציות ארוכות-טווח במכניקה שמימית.
+  \item \textbf{בעיות תנאי שפה (\textenglish{BVP}) ושיטת הירי (\textenglish{Shooting}):} כאשר תנאי הבעיה מפוצלים בין קצוות התחום (למשל $y''=\frac{3}{2}y^2$ עם $y(0)=4,\; y(1)=1$), השיפוע ההתחלתי $S_0=y'(0)$ אינו ידוע. שיטת הירי מנחשת את $S_0$, מאנטגרלת כ-\textenglish{IVP} וממירה את ה-\textenglish{BVP} לחיפוש שורש של פונקציית הסטייה $F(S_0)=y(1;S_0)-1=0$ (בתיחום בממד אחד, או בניוטון–רפסון רב-ממדי $J\,\Delta\vec{S}=-\vec{F}$ למערכות מצומדות); בעיות קשות מאנטגרלות משני הקצוות אל נקודת מפגש פנימית.
+  \item \textbf{שיטת הרלקסציה (\textenglish{Relaxation}) ומבנה היעקוביאן הדליל:} חלוקת התחום $[0,1]$ ל-$N$ מקטעים במרווח $h=1/N$ וכפיית תנאי השפה מראש מניבות מערכת של $2N$ משוואות הפרשים ממורכזות ב-$2N$ נעלמים, הנפתרת באמצעות ניוטון–רפסון $J\,\Delta\vec{V}=-\vec{F}$ בדיוק מסדר $O(h^2)$. בזכות הצימוד המקומי בין שכנים, היעקוביאן דליל מאוד ובסידור משולב מקבל מבנה פסי/בלוק-אלכסוני המאפשר פתרון יעיל ב-$O(N)$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת סימונים וקישורים:} בפרקי \textenglish{IVP} (פרקים~1--5) משמש $t$ כמשתנה הבלתי-תלוי עם נגזרות נקודה ($\dot{x}\equiv \mathrm{d}x/\mathrm{d}t$), ובפרקי \textenglish{BVP} (פרקים~6--7) משמש $x$ כמשתנה המרחב עם נגזרות תג ($y'\equiv \mathrm{d}y/\mathrm{d}x,\; S\equiv y'$), כאשר $h$ מסמן בכל הפרקים את גודל הצעד או מרווח הסריג. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהקלטת הרצאה~7 (\textenglish{L7}), הרצאה~8 (\textenglish{L8}) או הרצאה~9 (\textenglish{L9}).
+}
+
+% ==============================================================================
+% PAGE 2–3: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{3pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\clearpage
+\thispagestyle{plain}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{R{11.7cm} R{4.1cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+משתנה הזמן (ב-\textenglish{IVP}) או משתנה המרחב (ב-\textenglish{BVP}) וגודל הצעד / מרווח הסריג & $t,\; x,\; h$ \\
+פונקציית הנעלם הסקלרית (או וקטור מצב במערכת מצומדת) ותנאי ההתחלה & $y(t),\; \vec{x}(t),\; y_0$ \\
+נגזרות זמן ראשונה ושנייה ($\mathrm{d}y/\mathrm{d}t$, $\mathrm{d}^2 y/\mathrm{d}t^2$) ומהירות $v\equiv \dot{x}$ & $\dot{y},\; \ddot{y},\; v$ \\
+אגף ימין של משוואת ה-\textenglish{ODE} מסדר ראשון ($\dot{y}=f(y,t)$, או $\dot{x}_1=f,\;\dot{x}_2=g$) & $f(y,t),\; g(x_1,x_2)$ \\
+מקדמי ביניים (שיפועים כפול $h$) בשיטות \textenglish{Runge--Kutta} (\textenglish{RK2}, \textenglish{RK4}, \textenglish{RK45}) & $k_1, k_2, k_3, k_4,\; k_6$ \\
+אומדן השגיאה המקומית בצעד ויעד הסבילות הרצוי בצעד זמן מסתגל & $\Delta_1,\; \Delta_0$ \\
+קבוע קצב הדעיכה במודלים $\dot{y}=-cy$, $\dot{y}=-cy^2$, $\dot{y}=-cy^3$ & $c$ \\
+מטריצת המקדמים במערכת ליניארית $\vec{\dot{x}}=C\vec{x}$, ומטריצת הלכסון ($S^{-1}CS=\Lambda$) & $C,\; c_{ij},\; S$ \\
+ערכים עצמיים של מטריצת המערכת $C$ (בפרק~4) או של מטריצת העדכון $M$ (בפרק~5) & $\lambda_1,\; \lambda_2$ \\
+מטריצת המעבר האימפליסיטית $B = I - hC$, יעקוביאן $J$, ומטריצת העדכון $A = I - hJ$ & $B,\; J,\; A$ \\
+עקבה ודטרמיננטה של מטריצת עדכון $2\times 2$ ($\lambda^2 - \mathrm{Tr}\,\lambda + \mathrm{Det}=0$) & $\mathrm{Tr},\; \mathrm{Det}$ \\
+פונקציית הנעלם ונגזרתה הראשונה בבעיית שפה ($S(x)\equiv y'(x)$), וניחוש השיפוע ההתחלתי & $y(x),\; S(x),\; S_0$ \\
+פונקציית הסטייה בשפה הימנית בשיטת הירי ($F(S_0)=y(1;S_0)-y_{\mathrm{target}}$) והכללתה הווקטורית & $F(S_0),\; \vec{F}(\vec{S}_0)$ \\
+נקודות הסריג בשיטת הרלקסציה ($x_n = nh,\; n=0,\dots,N$) וערכי הנעלמים הדיסקרטיים & $x_n,\; y_n,\; S_n,\; N$ \\
+וקטור השאריות של משוואות ההפרשים בשיטת הרלקסציה ווקטור התיקון בניוטון–רפסון & $F_1,\dots,F_{2N},\; \Delta\vec{V}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: IVP FORMULATION & EXPLICIT EULER
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{ניסוח בעיית תנאי ההתחלה (\textenglish{IVP}) ושיטת אוילר}
+
+פתרון נומרי של משוואות דיפרנציאליות רגילות (\textenglish{Ordinary Differential Equations, ODEs}) מהווה את עיקר העבודה החישובית בפיזיקה — החל ממכניקה קלאסית ואסטרופיזיקה ועד קינטיקה כימית, ביולוגיה מתמטית ודינמיקה לא-ליניארית. בתחום המשוואות הדיפרנציאליות הרגילות נהוג להבחין בין שתי מחלקות עיקריות בעלות אלגוריתמים שונים מהותית: \textbf{בעיות תנאי התחלה} (\textenglish{Initial Value Problems, IVP}), שבהן מצב המערכת נתון כולו ברגע ההתחלה $t=0$ והמטרה היא להתקדם קדימה בזמן, ו\textbf{בעיות תנאי שפה} (\textenglish{Boundary Value Problems, BVP}), שבהן התנאים מפוצלים בין קצוות שונים של התחום. פרקים~1--5 עוסקים בפתרון שיטתי של בעיות \textenglish{IVP}, ואילו פרקים~6--7 מוקדשים לפתרון בעיות \textenglish{BVP}.
+
+\subsection[דוגמאות פיזיקליות ורדוקציה למערכת מסדר ראשון]{דוגמאות פיזיקליות ורדוקציה למערכת מסדר ראשון\tsseven{00:00:00}}
+
+מערכות פיזיקליות קלאסיות רבות מנוסחות ישירות כמשוואות דיפרנציאליות רגילות בזמן:
+\begin{itemize}
+  \item \textbf{אוסצילטור הרמוני פשוט:} מסה $m$ המחוברת לקפיץ בעל קבוע $k$ מקיימת $m\ddot{x}=-kx$, או לאחר חלוקה ב-$m$ והגדרת $\omega_0^2 \equiv k/m$:
+  \begin{equation}
+  \label{eq:sho_base}
+  \ddot{x} + \omega_0^2 x = 0.
+  \end{equation}
+  \item \textbf{אוסצילטור הרמוני מאולץ:} תחת כוח מחזורי חיצוני $F_0\cos(\omega t)$ מתקבלת המשוואה
+  \begin{equation}
+  \label{eq:sho_driven}
+  \ddot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\omega t),
+  \end{equation}
+  המפגינה תופעת תהודה (\textenglish{resonance}) כאשר תדירות האילוץ $\omega$ מתקרבת לתדירות העצמית $\omega_0$.
+  \item \textbf{אוסצילטור מרוסן (\textenglish{damped}):} בתווך צמיג (במהירויות נמוכות, שבהן כוח הגרר פרופורציוני למהירות ולא חיכוך מגע יבש $\mu N$) מתווסף איבר ריסון $\gamma\dot{x}$:
+  \begin{equation}
+  \label{eq:sho_damped}
+  \ddot{x} + \gamma\dot{x} + \omega_0^2 x = 0.
+  \end{equation}
+  עבור כדור ברדיוס $r$ ומסה $m$ הנע באיטיות בנוזל בעל צמיגות $\eta$, מקדם הריסון נתון על ידי \textbf{חוק סטוקס}: $\gamma = 6\pi\eta r / m$.
+  \item \textbf{תנועה מרוסנת-יתר (\textenglish{overdamped}):} כאשר הצמיגות גבוהה מאוד (כגון תנועה בתוך דבש), האינרציה זניחה יחסית לחיכוך והגוף מגיע מיד למהירות טרמינלית הפרופורציונית לכוח ולא לתאוצה. השמטת איבר התאוצה (לאחר נרמול קבוע הזמן) מניבה משוואה מסדר ראשון בעלת דעיכה אקספוננציאלית:
+  \begin{equation}
+  \label{eq:overdamped}
+  \dot{x} + \omega_0^2 x = 0.
+  \end{equation}
+  \item \textbf{אוסצילטור לא-ליניארי מאולץ ומרוסן:} במערכות ממשיות מופיעים לרוב גם איברים לא-ליניאריים (כגון כוח מחזיר מעוקב או אוסצילטור דאפינג), למשל
+  \begin{equation}
+  \label{eq:nonlinear_osc}
+  \ddot{x} + \gamma\dot{x} + \omega_0^2 x^3 = F(t),
+  \end{equation}
+  שלהם אין בדרך כלל פתרון אנליטי סגור ולכן חיוני פתרון נומרי.
+\end{itemize}
+
+לכאורה נדרשים אלגוריתמים נפרדים למשוואות מסדר ראשון, שני או גבוה יותר. אולם מבחינה מתמטית ונומרית \textbf{מספיק לפתח שיטות לפתרון משוואות מסדר ראשון בלבד}: כל משוואה מסדר $m$ שקולה באופן מדויק למערכת של $m$ משוואות מצומדות מסדר ראשון באמצעות הגדרת הנגזרות כמשתני עזר חדשים. לדוגמה, הגדרת $y \equiv \dot{x}$ ממירה את האוסצילטור ההרמוני~\eqref{eq:sho_base} למערכת
+\begin{equation}
+\label{eq:sho_first_order}
+\dot{x} = y, \qquad \dot{y} = -\omega_0^2 x, \qquad \text{בהינתן } x(0),\; y(0),
+\end{equation}
+ובאופן דומה ממירה את המשוואה הלא-ליניארית~\eqref{eq:nonlinear_osc} למערכת המצומדת $\dot{x} = y$, $\dot{y} = -\gamma y - \omega_0^2 x^3 + F(t)$ עם אותם תנאי התחלה $x(0)$ ו-$y(0)=\dot{x}(0)$.
+
+\begin{defbox}[breakable=false]{הגדרה כללית של בעיית תנאי התחלה (\textenglish{IVP})}
+בעיית תנאי התחלה כללית למערכת של $m$ משוואות דיפרנציאליות רגילות מסדר ראשון מוגדרת על ידי מערכת המשוואות המצומדות
+\begin{equation}
+\label{eq:ivp_system}
+\dot{y}_i = f_i(y_1, y_2, \dots, y_m, t), \qquad i = 1, \dots, m,
+\end{equation}
+יחד עם וקטור תנאי ההתחלה $y_1(0), y_2(0), \dots, y_m(0)$. במקרה הסקלרי ($m=1$), שאליו נתייחס תחילה לצורך פיתוח האלגוריתמים, הבעיה היא מציאת הפונקציה $y(t)$ המקיימת
+\begin{equation}
+\label{eq:ivp_scalar}
+\dot{y} = f(y, t), \qquad y(t=0) = y_0.
+\end{equation}
+\end{defbox}
+
+הרעיון המנחה בפתרון \textenglish{IVP} הוא צעידה בזמן: בהינתן המצב $y(t)$ ברגע $t$, קובעים צעד זמן קטן $h \equiv \Delta t$, מעריכים את הערך החדש $y(t+h)$, ולאחר מכן חוזרים על אותו כלל עדכון ל-$t+2h, t+3h, \dots$ עד למועד הסיום המבוקש.
+
+\subsection[שיטת אוילר המפורשת ודוגמה נומרית]{שיטת אוילר המפורשת ודוגמה נומרית\tsseven{00:09:50}}
+
+בהגדרה האנליטית, הנגזרת היא גבול מנת ההפרשים:
+\begin{equation}
+\label{eq:deriv_def}
+\dot{y}(t) = \lim_{\Delta t \to 0}\frac{y(t+\Delta t) - y(t)}{\Delta t} = f(y, t).
+\end{equation}
+במעבר לחישוב נומרי מוותרים על הגבול ומחליפים את הנגזרת בהפרש סופי קדמי בצעד קבוע $h$ קטן:
+\begin{equation}
+\label{eq:euler_diff}
+\dot{y}(t) \approx \frac{y(t+h) - y(t)}{h} = f(y, t).
+\end{equation}
+בידוד $y(t+h)$ מניב את \textbf{שיטת אוילר המפורשת} (\textenglish{Explicit Euler integration}), שהיא השיטה היסודית ביותר לפתרון \textenglish{ODE} ונמצאת בשימוש רחב גם בסימולציות יומיומיות:
+
+\begin{defbox}[breakable=false]{כלל העדכון של שיטת אוילר המפורשת}
+בהינתן $\dot{y} = f(y,t)$ וצעד זמן קבוע $h$, המצב בצעד הבא מחושב באמצעות השיפוע בתחילת המקטע:
+\begin{equation}
+\label{eq:euler_update}
+y(t+h) = y(t) + h\, f\bigl(y(t),\, t\bigr).
+\end{equation}
+מבחינה גאומטרית, בכל נקודה $(t, y(t))$ מתקדמים לאורך המשיק המקומי בעל השיפוע $f(y(t),t)$ למרחק אופקי $h$, ומעדכנים את השיפוע מחדש בנקודה המתקבלת.
+\end{defbox}
+
+כדי להדגים את התהליך ולבחון את דיוקו, נתבונן במשוואה הלא-ליניארית האוטונומית
+\begin{equation}
+\label{eq:cubic_ode}
+\dot{y} = -y^3, \qquad y(0) = 1,
+\end{equation}
+אשר לה פתרון אנליטי מדויק $y_{\mathrm{exact}}(t) = (1 + 2t)^{-1/2}$ (המתקבל בהפרדת משתנים: $\int y^{-3}\mathrm{d}y = -\int \mathrm{d}t \implies -\frac{1}{2}y^{-2} = -t - \frac{1}{2}$). נבחר צעד זמן $h = 0.1$ ונבצע שני צעדי אוילר:
+\begin{align}
+y(0.1) &= y(0) + h\bigl(-y(0)^3\bigr) = 1 - 0.1 \cdot 1^3 = 0.9, \label{eq:euler_ex1} \\
+y(0.2) &= y(0.1) + h\bigl(-y(0.1)^3\bigr) = 0.9 - 0.1 \cdot (0.9)^3 = 0.9 - 0.0729 = 0.8271. \label{eq:euler_ex2}
+\end{align}
+לשם השוואה, ערכי הפתרון המדויק הם $y_{\mathrm{exact}}(0.1) = 1/\sqrt{1.2} \approx 0.9129$ ו-$y_{\mathrm{exact}}(0.2) = 1/\sqrt{1.4} \approx 0.8452$. כבר לאחר שני צעדים בלבד מצטברת שגיאה של $0.0129$ ב-$t=0.1$ ושל $0.0181$ ב-$t=0.2$ (כ-$2.1\%$), משום ששיטת אוילר משתמשת בשיפוע החד של תחילת המקטע לאורך כל הצעד, בעוד השיפוע האמיתי $-y^3$ מתמתן במהירות ככל ש-$y$ קטן (איור~\ref{fig:euler_rk_decay}, סעיף~\textenglish{(a)}).
+
+\subsection[ניתוח שגיאה מפיתוח טיילור ומגבלות הקטנת הצעד]{ניתוח שגיאה מפיתוח טיילור ומגבלות הקטנת הצעד\tsseven{00:18:28}}
+
+כדי לכמת את סדר הגודל של השגיאה בשיטת אוילר, נפתח את הפתרון האמיתי בטור טיילור סביב הזמן $t$:
+\begin{equation}
+\label{eq:taylor_y}
+y(t+h) = y(t) + h\dot{y}(t) + \frac{h^2}{2}\ddot{y}(t) + \frac{h^3}{6}\dddot{y}(t) + \cdots.
+\end{equation}
+השוואה לכלל אוילר~\eqref{eq:euler_update} מראה כי בצעד בודד מוזנח איבר מוביל מסדר $\frac{1}{2}\ddot{y}h^2 = O(h^2)$. באופן שקול, בידוד $\dot{y}$ מתוך~\eqref{eq:taylor_y} נותן את קירוב הנגזרת
+\begin{equation}
+\label{eq:euler_deriv_err}
+\dot{y}(t) = \frac{y(t+h) - y(t)}{h} - \frac{h}{2}\ddot{y}(t) - \frac{h^2}{6}\dddot{y}(t) - \cdots.
+\end{equation}
+מכיוון שהאינטגרציה עד זמן סופי $T$ דורשת $N = T/h$ צעדים, השגיאות המקומיות (המגיעות מ-$O(h^2)$ בכל צעד) מצטברות על פני $O(1/h)$ צעדים ומניבות \textbf{שגיאה גלובלית (מצטברת) מסדר $O(h)$}:
+\begin{equation}
+\label{eq:euler_global_err}
+\varepsilon_{\mathrm{local}} = O(h^2) \quad\Longrightarrow\quad \varepsilon_{\mathrm{global}}(T) \sim N \cdot O(h^2) = \frac{T}{h}\cdot O(h^2) = O(h).
+\end{equation}
+משמעות התלות הליניארית ב-$h$ היא כי \textbf{הכפלת הדיוק פי $2$ דורשת הקטנת $h$ פי $2$, כלומר הכפלת מספר הצעדים פי $2$}. הקטנה קיצונית של $h$ נתקלת בשני חסמים קשים:
+\begin{enumerate}
+  \item \textbf{מאמץ חישובי עצום:} במערכות מרובות משוואות ולאורך זמני סימולציה ארוכים, צעד זעיר (כגון $h=10^{-9}$) מחייב מיליארדי איטרציות לכל יחידת זמן.
+  \item \textbf{שגיאות עיגול (\textenglish{round-off errors}):} כפי שנלמד בגזירה נומרית, כאשר $h$ קטן מדי, הצטברות שגיאות הדיוק הסופי של המכונה בהוספת תיקונים זעירים $h f(y,t)$ ל-$y(t)$ גדלה ומתחילה להרוס את הפתרון.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_euler_rk_decay.pdf}
+\end{english}
+\caption{השוואת דיוק והתכנסות בין אוילר ושיטות \textenglish{Runge--Kutta}. \textenglish{(a)} פתרון $\dot{y}=-y^3$ עם $y(0)=1$ וצעד $h=0.25$: עקומת אוילר המפורש (אדום מקווקו) נופלת מתחת לפתרון המדויק (כחול) משום שהשיפוע השלילי ההתחלתי חד מדי, בעוד \textenglish{RK2} בנקודת האמצע (כתום) עוקבת מקרוב אחר הפתרון. \textenglish{(b)} השגיאה המצטברת בזמן $t=1$ עבור $\dot{y}=-y$ בסקאלה לוגריתמית כפונקציה של $h$: השיפועים הם $1$ (אוילר, אדום), $2$ (\textenglish{RK2}, כתום) ו-$4$ (\textenglish{RK4}, כחול).}
+\label{fig:euler_rk_decay}
+\end{figure}
+
+מגבלות אלה מובילות לצורך בשיטות מסדר גבוה יותר, המבטלות איברים נוספים בטור טיילור~\eqref{eq:taylor_y} ומאפשרות להשיג דיוק גבוה בהרבה גם עבור צעדי זמן גדולים יחסית.
+
+% ==============================================================================
+% CHAPTER 2: RUNGE-KUTTA & ADAPTIVE STEP SIZE
+% ==============================================================================
+\clearpage
+\section{שיטות רונגה–קוטה (\textenglish{Runge--Kutta}) וצעד זמן מסתגל}
+
+כדי לשפר את הדיוק מעבר ל-$O(h)$ מבלי לגזור אנליטית את $f(y,t)$ ומבלי להקטין את $h$ עד אין קץ, פיתחו רונגה וקוטה משפחה של שיטות רב-שלביות (\textenglish{multi-stage}) המעריכות את $f$ בנקודות ביניים בתוך מקטע הצעד $[t, t+h]$ כך שצירוף ליניארי שלהן משחזר את איברי טור טיילור מסדרים גבוהים. בשילוב מנגנון אוטומטי להתאמת גודל הצעד (\textenglish{adaptive step size}), מתקבל האלגוריתם הסטנדרטי לפתרון מערכות \textenglish{ODE} לא-קשיחות.
+
+\subsection[רונגה–קוטה מסדר שני (נקודת האמצע) והוכחת ביטול השגיאה]{רונגה–קוטה מסדר שני (נקודת האמצע) והוכחת ביטול השגיאה\tsseven{00:22:55}}
+
+במקום לקדם את המערכת ישירות בעזרת השיפוע שבתחילת הצעד ($k_1 = h f(y,t)$, שהוא צעד אוילר), \textbf{שיטת רונגה–קוטה מסדר שני} (\textenglish{RK2}, שיטת נקודת האמצע) משתמשת בצעד אוילר חצי-דרך כדי להעריך את השיפוע באמצע המקטע, ומבצעת את הצעד המלא בעזרת אותו שיפוע אמצעי:
+
+\begin{defbox}[breakable=false]{מרשם רונגה–קוטה מסדר שני (\textenglish{RK2} — נקודת האמצע)}
+בכל צעד מ-$t$ אל $t+h$ מחשבים שני גדלי ביניים ומעדכנים את $y$:
+\begin{equation}
+\label{eq:rk2_midpoint}
+k_1 = h\, f(y, t), \qquad k_2 = h\, f\!\left(y + \frac{k_1}{2},\; t + \frac{h}{2}\right), \qquad y(t+h) = y(t) + k_2.
+\end{equation}
+השגיאה המקומית לצעד היא $O(h^3)$, והשגיאה הגלובלית המצטברת יורדת ל-$O(h^2)$.
+\end{defbox}
+
+\paragraph{הוכחה באמצעות פיתוח טיילור וכלל השרשרת.} כדי לראות מדוע המרשם~\eqref{eq:rk2_midpoint} מבטל את איבר השגיאה המוביל של אוילר, נחשב תחילה את הנגזרת השנייה $\ddot{y}$ מתוך המשוואה $\dot{y} = f(y(t), t)$ באמצעות כלל השרשרת לפונקציה של שני משתנים:
+\begin{equation}
+\label{eq:yddot_chain}
+\ddot{y} = \frac{\mathrm{d}}{\mathrm{d}t}f(y,t) = \frac{\partial f}{\partial t} + \frac{\partial f}{\partial y}\frac{\mathrm{d}y}{\mathrm{d}t} = \frac{\partial f}{\partial t} + f\frac{\partial f}{\partial y}.
+\end{equation}
+כעת נציב $k_1 = h f(y,t)$ בביטוי של \textenglish{RK2} ונפתח את $f\bigl(y + \frac{h}{2}f,\; t + \frac{h}{2}\bigr)$ בטור טיילור דו-משתני סביב $(y,t)$ בפרמטר הקטן $h$:
+\begin{align}
+y(t+h) &= y(t) + h\, f\!\left(y + \frac{h}{2}f,\; t + \frac{h}{2}\right) \nonumber \\
+&= y(t) + h\left[f(y,t) + \frac{h}{2}f\frac{\partial f}{\partial y} + \frac{h}{2}\frac{\partial f}{\partial t} + O(h^2)\right] \nonumber \\
+&= y(t) + h\dot{y} + \underbrace{\frac{h^2}{2}\!\left(f\frac{\partial f}{\partial y} + \frac{\partial f}{\partial t}\right)}_{\frac{h^2}{2}\ddot{y}} + O(h^3). \label{eq:rk2_proof}
+\end{align}
+התוצאה~\eqref{eq:rk2_proof} זהה בדיוק לטור טיילור האמיתי~\eqref{eq:taylor_y} עד וכולל סדר $h^2$. האיבר הראשון שאינו מתבטל הוא מסדר $O(h^3)$ בכל צעד, ולכן על פני $N = T/h$ צעדים השגיאה המצטברת היא $O(h^2)$. מבחינה חישובית, כדי לשפר את הדיוק פי $100$ די להקטין את $h$ פי $10$ (בעלות של שתי הערכות $f$ לצעד, כלומר פי $20$ עבודה), לעומת הקטנת $h$ פי $100$ באוילר.
+
+\begin{aibox}[breakable=false]{משפחת שיטות \textenglish{RK2} הכללית}
+שיטת נקודת האמצע אינה השיטה היחידה מסדר שני. עבור סכמה דו-שלבית כללית
+\[
+y(t+h) = y(t) + a k_1 + b k_2, \qquad k_1 = h f(y,t), \qquad k_2 = h f(y + \alpha k_1,\; t + \beta h),
+\]
+פיתוח טיילור לסדר $h^2$ מניב $y(t+h) = y(t) + (a+b)hf + h^2\bigl(b\alpha f f_y + b\beta f_t\bigr) + O(h^3)$. השוואה לטור טיילור~\eqref{eq:taylor_y} מציבה שלוש משוואות בארבעה פרמטרים:
+\[
+a + b = 1, \qquad b\alpha = \frac{1}{2}, \qquad b\beta = \frac{1}{2}.
+\]
+לפיכך קיימת משפחה חד-פרמטרית של שיטות \textenglish{RK2}: הבחירה $a=0,\; b=1,\; \alpha=\beta=\frac{1}{2}$ נותנת את \textbf{שיטת נקודת האמצע}~\eqref{eq:rk2_midpoint}, ואילו $a=b=\frac{1}{2},\; \alpha=\beta=1$ נותנת את \textbf{שיטת הוין} (\textenglish{Heun}, כלל הטרפז המפורש).
+\end{aibox}
+
+\paragraph{יישום מספרי לדוגמת $\dot{y}=-y^3$.} נפעיל את \textenglish{RK2} על הבעיה~\eqref{eq:cubic_ode} ($y(0)=1$, $h=0.1$). מכיוון ש-$f(y)=-y^3$ אינה תלויה מפורשות ב-$t$, שני הצעדים הראשונים הם:
+\begin{itemize}
+  \item \textbf{צעד ראשון, מ-$t=0$ אל $t=0.1$:} $k_1 = -0.1 \cdot 1^3 = -0.1$, ולכן נקודת האמצע היא $y + \frac{k_1}{2} = 0.95$. מכאן $k_2 = -0.1 \cdot (0.95)^3 \approx -0.08574$, ומתקבל $y(0.1) = 1 + k_2 \approx 0.91426$.
+  \item \textbf{צעד שני, מ-$t=0.1$ אל $t=0.2$:} $k_1 = -0.1 \cdot (0.91426)^3 \approx -0.07642$, נקודת האמצע $0.91426 - 0.03821 = 0.87605$, $k_2 = -0.1 \cdot (0.87605)^3 \approx -0.06723$, ומתקבל $y(0.2) \approx 0.84703$.
+\end{itemize}
+טבלה~\ref{tab:euler_rk2_cubic} משווה את הערכים המתקבלים: השגיאה ירדה מכ-$0.013\text{--}0.018$ באוילר לכ-$0.0014\text{--}0.0019$ ב-\textenglish{RK2} — שיפור של פי עשרה בקירוב, בהתאמה מלאה ליחס הצפוי מ-$h=0.1$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{C{3.2cm} C{3.2cm} C{3.2cm} R{3.4cm}}
+\toprule
+\textbf{שגיאה ב-$t=0.2$} & \textbf{$y(0.2)$} & \textbf{$y(0.1)$} & \textbf{שיטה} \\
+\midrule
+$0.0181$ & $0.8271$ & $0.9000$ & אוילר מפורש \\
+$0.0019$ & $0.8470$ & $0.9143$ & \textenglish{RK2} (נקודת אמצע) \\
+$5.4\times 10^{-8}$ & $0.8452$ & $0.9129$ & \textenglish{RK4} (מסדר רביעי) \\
+\midrule
+$0$ & $0.8452$ & $0.9129$ & מדויק: $(1+2t)^{-1/2}$ \\
+\bottomrule
+\end{tabular}
+\caption{השוואת הפתרון הנומרי של $\dot{y}=-y^3$ ($y(0)=1$, $h=0.1$) מול הפתרון המדויק. השגיאה ב-\textenglish{RK2} קטנה בערך פי $10$ מאוילר, וב-\textenglish{RK4} קטנה בחמישה סדרי גודל נוספים.}
+\label{tab:euler_rk2_cubic}
+\end{table}
+
+\subsection[שיטת רונגה–קוטה מסדר רביעי (\textenglish{RK4})]{שיטת רונגה–קוטה מסדר רביעי (\textenglish{RK4})\tsseven{00:38:42}}
+
+באופן טבעי ניתן להמשיך את עקרון ביטול איברי טיילור לסדרים גבוהים יותר. הסכמה הנפוצה והסטנדרטית ביותר לפתרון מערכות \textenglish{ODE} מצומדות היא \textbf{רונגה–קוטה מסדר רביעי} (\textenglish{RK4}), המשקללת ארבע הערכות שיפוע בתוך כל צעד:
+
+\begin{defbox}[breakable=false]{שיטת רונגה–קוטה הקלאסית מסדר רביעי (\textenglish{RK4})}
+בכל צעד מ-$t$ אל $t+h$ מחשבים ברצף ארבעה מקדמים:
+\begin{align}
+k_1 &= h\, f(y,\; t), \nonumber \\
+k_2 &= h\, f\!\left(y + \frac{k_1}{2},\; t + \frac{h}{2}\right), \nonumber \\
+k_3 &= h\, f\!\left(y + \frac{k_2}{2},\; t + \frac{h}{2}\right), \nonumber \\
+k_4 &= h\, f(y + k_3,\; t + h), \label{eq:rk4_ks}
+\end{align}
+ומעדכנים באמצעות הממוצע המשוקלל (במשקלים $1/6,\; 1/3,\; 1/3,\; 1/6$):
+\begin{equation}
+\label{eq:rk4_update}
+y(t+h) = y(t) + \frac{k_1}{6} + \frac{k_2}{3} + \frac{k_3}{3} + \frac{k_4}{6} + O(h^5).
+\end{equation}
+\end{defbox}
+
+בשיטת \textenglish{RK4} השגיאה המקומית לצעד היא $O(h^5)$ והשגיאה הגלובלית המצטברת היא $O(h^4)$ (ראו שיפוע $4$ באיור~\ref{fig:euler_rk_decay}, סעיף~\textenglish{(b)}). עבור $h=0.1$, סדר גודל של $h^5 = 10^{-5}$ מושג במחיר של ארבע הערכות $f$ בלבד לצעד — רווח עצום המאפשר להריץ סימולציות עם צעדים גדולים יחסית ובמהירות גבוהה.
+
+עולה השאלה המתבקשת: מדוע לא לבנות שיטת \textenglish{Runge--Kutta} מסדר $50$ ולהוריד את השגיאה ל-$O(h^{50})$? אין אמנם איסור מתמטי על כך, אך מסתבר שמעבר לסדר רביעי מספר הערכות הפונקציה הנדרש גדל מהר יותר מסדר הדיוק, ושיטות מסדרים גבוהים מאוד נוטות לרגישות ולאי-יציבויות נומריות בבעיות מעשיות. הניסיון המצטבר בהידרודינמיקה ובפיזיקה חישובית מלמד שסדר רביעי–חמישי הוא נקודת האופטימום המעשית לרוב המכריע של הבעיות הלא-קשיחות (טבלה~\ref{tab:rk_orders}).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{C{2.8cm} C{2.8cm} C{2.8cm} C{2.6cm} R{3.2cm}}
+\toprule
+\textbf{שיפור בהקטנת $h$ פי $10$} & \textbf{שגיאה גלובלית} & \textbf{שגיאה מקומית} & \textbf{הערכות $f$ לצעד} & \textbf{שיטה} \\
+\midrule
+$\times 10$ & $O(h)$ & $O(h^2)$ & $1$ & אוילר מפורש \\
+$\times 10^2$ & $O(h^2)$ & $O(h^3)$ & $2$ & \textenglish{RK2} (נקודת אמצע) \\
+$\times 10^4$ & $O(h^4)$ & $O(h^5)$ & $4$ & \textenglish{RK4} (קלאסי) \\
+\bottomrule
+\end{tabular}
+\caption{השוואת סדרי השגיאה והעלות החישובית בין אוילר, \textenglish{RK2} ו-\textenglish{RK4}.}
+\label{tab:rk_orders}
+\end{table}
+
+\subsection[צעד זמן מסתגל (\textenglish{Adaptive Step Size}) ושיטת פלברג (\textenglish{RK45})]{צעד זמן מסתגל (\textenglish{Adaptive Step Size}) ושיטת פלברג (\textenglish{RK45})\tsseven{00:45:07}}
+
+בפתרונות פיזיקליים רבים התנהגות $y(t)$ אינה אחידה בזמן: באזור מסוים הפונקציה כמעט קבועה או משתנה באיטיות, ואילו באזור אחר היא משתנה בחדות או מתנודדת במהירות. שימוש בצעד $h$ קבוע וזעיר לאורך כל הסימולציה מבזבז את רוב זמן החישוב באזורים השקטים, ואילו צעד גדול מדי מפספס את הפרטים באזורים הפראיים. הפתרון הוא \textbf{צעד זמן מסתגל} (\textenglish{adaptive step size}): הגדלה אוטומטית של $h$ באזורים חלקים והקטנתו באזורים חדים (איור~\ref{fig:adaptive_step}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_adaptive_step.pdf}
+\end{english}
+\caption{הדגמת צעד זמן מסתגל באלגוריתם \textenglish{RK45} על פתרון רב-סקאלות. \textenglish{(a)} נקודות הדגימה שנבחרו אוטומטית (עיגולים אדומים) צפופות סביב השיא החד (אזור מוצלל בכתום) ודלילות באזורים השקטים. \textenglish{(b)} גודל הצעד $h(t)$ מתכווץ אוטומטית ביותר מסדר גודל בזמן המעבר בשיא וגדל מחדש מיד לאחריו.}
+\label{fig:adaptive_step}
+\end{figure}
+
+\paragraph{אומדן השגיאה בשיטת הכפלת הצעד (\textenglish{Step Doubling}).} הדרך המושגית הפשוטה ביותר להעריך את השגיאה המקומית בצעד \textenglish{RK4} בגודל $h_1$ היא לחשב את $y(t+h_1)$ בשתי דרכים במקביל:
+\begin{itemize}
+  \item \textbf{נתיב \textenglish{A} (צעד יחיד $h_1$):} תוצאה $y_A = y(t+h_1)$, בעלת שגיאה מקומית $\gamma h_1^5$.
+  \item \textbf{נתיב \textenglish{B} (שני חצאי צעדים $h_1/2$):} תוצאה $y_B = y\!\left(t + \frac{h_1}{2} + \frac{h_1}{2}\right)$, בעלת שגיאה כוללת $2\gamma(h_1/2)^5 = \frac{1}{16}\gamma h_1^5$.
+\end{itemize}
+מכיוון שהשגיאה ב-$y_A$ גדולה פי $16$ מזו שב-$y_B$, ניתן להתייחס ל-$y_B$ כמדויקת בקירוב ולהעריך את השגיאה של צעד $h_1$ על ידי ההפרש
+\begin{equation}
+\label{eq:step_doubling_delta}
+\Delta_1 \equiv \left|y(t+h_1) - y\!\left(t+\frac{h_1}{2}+\frac{h_1}{2}\right)\right| \approx \gamma h_1^5.
+\end{equation}
+נקבע מראש יעד סבילות רצוי $\Delta_0$ (למשל $\Delta_0 = 10^{-6}$), אשר עבור צעד היעד $h_0$ מקיים $\Delta_0 = \gamma h_0^5$. חלוקת שתי המשוואות מבטלת את הקבוע הלא-ידוע $\gamma$ ומניבה את כלל שינוי הצעד:
+
+\begin{defbox}[breakable=false]{כלל עדכון הצעד המסתגל ב-\textenglish{RK4}}
+בהינתן צעד נוכחי $h_1$, שגיאה מדודה $\Delta_1$ ויעד דיוק $\Delta_0$, גודל הצעד המתוקן הוא
+\begin{equation}
+\label{eq:adaptive_h_update}
+h_0 = h_1 \left(\frac{\Delta_0}{\Delta_1}\right)^{1/5} = h_1 \left(\frac{\Delta_0}{\Delta_1}\right)^{0.2}.
+\end{equation}
+\begin{itemize}
+  \item אם $\Delta_1 > \Delta_0$: \textbf{דוחים} את הצעד ומחשבים אותו מחדש עם $h_0 < h_1$.
+  \item אם $\Delta_1 \leq \Delta_0$: \textbf{מקבלים} את הצעד, ומנסים בצעד הבא את הצעד המוגדל $h_0 \geq h_1$.
+\end{itemize}
+\end{defbox}
+
+העובדה שהאלגוריתם לא רק מקטין את $h$ בעת הצורך אלא גם \textbf{מגדיל} אותו בהתמדה בכל פעם ש-$\Delta_1 < \Delta_0$ היא סוד היעילות שלו: באזורים שקטים $h$ גדל בהדרגה מ-$10^{-4}$ ל-$10^{-3}$, ל-$10^{-2}$ וכן הלאה, והחיסכון במספר הצעדים עולה בהרבה על עלות בדיקת השגיאה.
+
+\begin{aibox}[breakable=false, top=4pt, bottom=4pt]{בחירת יעד הסבילות $\Delta_0$ ודיוק ליחידת זמן}
+בדיקת ההפרש המדויק בין $y_A$ ל-$y_B$ נותנת $|y_A - y_B| = (1 - 2^{-4})|\gamma|h_1^5 = \frac{15}{16}|\gamma|h_1^5$, כך שהיחס $\Delta_0/\Delta_1$ במשוואה~\eqref{eq:adaptive_h_update} בלתי תלוי בפקטור $15/16$. בבחירת $\Delta_0$ מעשית, שגיאה יחסית פשוטה $\Delta_0 = \epsilon |y|$ עלולה להיתקע כאשר הפתרון חוצה את $y=0$; לכן מקובל להגדיר סבילות משוקללת כגון $\Delta_0 \sim \epsilon |y_{\max}|$ (או שילוב של \textenglish{rtol} ו-\textenglish{atol}) ולכפול בפקטור ביטחון קטן מ-$1$ (כגון $0.9$) כדי להקטין צעדים נדחים. בנוסף, אם דורשים שגיאה מבוקרת \textbf{ליחידת זמן} ($\Delta_0 = \epsilon h_0 y \propto h_0$) במקום שגיאה קבועה לצעד, ההשוואה $\gamma h_0^5 = \epsilon h_0 y$ מול $\Delta_1 = \gamma h_1^5$ מניבה חזקה $1/4$ במקום $1/5$: $h_0 = h_1 (\Delta_0/\Delta_1)^{1/4}$.
+\end{aibox}
+
+\paragraph{זוגות משובצים ושיטת פלברג (\textenglish{Fehlberg RK45}).} הכפלת צעדים דורשת חישוב נפרד של $y_A$ ושל $y_B$ ($11\text{--}12$ הערכות $f$ לצעד). פלברג גילה שניתן לחשב שישה מקדמי ביניים משותפים $k_1, \dots, k_6$ ולהפיק מהם בו-זמנית שני צירופים ליניאריים שונים:
+\begin{equation}
+\label{eq:fehlberg_pair}
+y^{(5)} = y + \sum_{j=1}^{6}\alpha_j k_j \;\; \bigl(\hebmath{שגיאה מקומית}\; O(h^6)\bigr), \qquad
+y^{(4)} = y + \sum_{j=1}^{6}\alpha_j^* k_j \;\; \bigl(\hebmath{שגיאה מקומית}\; O(h^5)\bigr).
+\end{equation}
+כך מתקבלות מאותן שש הערכות של $f$ שיטה מסדר חמישי ושיטה מסדר רביעי, והפרשן $\Delta_1 = |y^{(5)} - y^{(4)}| \sim O(h^5)$ משמש ישירות לעדכון גודל הצעד לפי~\eqref{eq:adaptive_h_update}. מכאן השם \textbf{\textenglish{RK45}} ("ארבע–חמש", ולא "ארבעים וחמש"), המהווה את הבסיס לפותרים הסטנדרטיים בחבילות החישוביות כגון \textenglish{ode45} ב-\textenglish{MATLAB} (המשתמש בזוג \textenglish{Dormand--Prince} הדומה) ו-\textenglish{solve\_ivp(..., method='RK45')} ב-\textenglish{Python/SciPy}.
+
+% ==============================================================================
+% CHAPTER 3: NUMERICAL STABILITY & SCALAR IMPLICIT EULER
+% ==============================================================================
+\clearpage
+\section{יציבות נומרית ושיטות אימפליסיטיות למשוואה יחידה}
+
+כאשר בעיית \textenglish{IVP} היא "ידידותית", שיטת \textenglish{RK45} עם צעד זמן מסתגל רצה במהירות ובדיוק רב. אולם בבעיות פיזיקליות רבות מתרחשת תופעה שונה מהותית משגיאת קטיעה רגילה: הפתרון הנומרי מקבל ערכים שליליים במקום שגודל חיובי מובטח פיזיקלית, מתחיל להתנודד בפראות או בורח ל-$\pm\infty$. תופעה זו אינה סתם אי-דיוק מסדר $O(h)$ אלא \textbf{אי-יציבות נומרית} (\textenglish{numerical instability}) הנובעת מעצם הדיסקרטיזציה של הזמן בצעד סופי $h$.
+
+\subsection[אי-יציבות נומרית בדוגמה ליניארית ולא-ליניארית]{אי-יציבות נומרית בדוגמה ליניארית ולא-ליניארית\tsseven{01:00:18}}
+
+נתבונן תחילה במשוואת הדעיכה הליניארית הפשוטה ביותר (עם $c > 0$):
+\begin{equation}
+\label{eq:linear_decay}
+\dot{y} = -cy, \qquad y(0) = 1,
+\end{equation}
+שפתרונה המדויק $y(t) = e^{-ct}$ דועך מונוטונית לאפס ונותר חיובי תמיד. יישום של אוילר מפורש נותן את כלל העדכון
+\begin{equation}
+\label{eq:euler_exp_linear}
+y(t+h) = y(t) - c h\, y(t) = y(t)(1 - ch) \quad\Longrightarrow\quad y(nh) = (1 - ch)^n.
+\end{equation}
+מביטוי זה מתגלים שני ספי כשל חדים:
+\begin{itemize}
+  \item \textbf{היפוך סימן לא-פיזיקלי ($ch > 1$):} הגורם $(1-ch)$ נעשה שלילי, והפתרון מזגזג בין חיובי לשלילי בכל צעד — התנהגות שאין לה שום קשר למשוואה המקורית.
+  \item \textbf{התבדרות אקספוננציאלית ($ch > 2$):} מתקיים $|1-ch| > 1$, ולכן משרעת התנודות גדלה אקספוננציאלית ל-$\pm\infty$ אף שהפתרון האמיתי כבר קרוב לאפס.
+\end{itemize}
+לפיכך שיטת אוילר המפורשת אוסרת להגדיל את $h$ מעבר לסקאלה $1/c$ (ולכל היותר $2/c$ ליציבות חסומה), גם זמן רב לאחר ש-$y(t)$ כבר דעך כמעט לאפס.
+
+הבעיה חריפה עוד יותר במשוואה לא-ליניארית כגון
+\begin{equation}
+\label{eq:quad_decay}
+\dot{y} = -c y^2, \qquad y(0) = 1,
+\end{equation}
+שפתרונה האנליטי $y(t) = (1+ct)^{-1}$ חיובי ודועך אלגברית לאפס. באוילר מפורש מתקבל
+\begin{equation}
+\label{eq:quad_exp_euler}
+y(t+h) = y(t) - h c\, y^2(t) = y(t)\bigl(1 - h c\, y(t)\bigr).
+\end{equation}
+אם בצעד כלשהו נבחר $h$ גדול מדי כך ש-$h c\, y(t) > 1$, הפתרון חוצה את האפס ומקבל ערך שלילי $y < 0$. ברגע ש-$y$ שלילי, המשוואה $\dot{y} = -c y^2$ עדיין שלילית לחלוטין (בניגוד למקרה הליניארי שבו $-cy$ הופך חיובי ומחזיר לאפס), ולכן $y$ ממשיך לרדת מהר יותר ויותר ו\textbf{מתבדר ל-$-\infty$ בזמן סופי}! צעד סופי אחד גדול מדי מעביר את המערכת לאזור שגוי לחלוטין במרחב המצבים.
+
+\subsection[אוילר אימפליסיטי למשוואה ליניארית יחידה]{אוילר אימפליסיטי למשוואה ליניארית יחידה\tsseven{01:05:30}}
+
+מקור הבעיה טמון בבחירה שרירותית שעשינו בהגדרת אוילר: באנלוגיה לאינטגרציה נומרית של שטח מתחת לעקומה, ניתן לקרב את השטח בכל מקטע $[t, t+h]$ על ידי מלבן שגובהו נלקח בקצה השמאלי ($t$), בקצה הימני ($t+h$) או באמצע ($t+h/2$). בגבול $h\to 0$ כל הבחירות מתלכדות, אך לכל $h$ סופי קיים ביניהן הבדל מכריע. בדומה לכך, עבור $\dot{y} = f(y)$, במקום להעריך את השיפוע בתחילת הצעד (שיטה \textbf{מפורשת}, \textenglish{explicit}), ניתן להעריך אותו ב\textbf{סוף הצעד} (שיטה \textbf{סמויה / אימפליסיטית}, \textenglish{implicit}):
+\begin{align}
+y(t+h) &= y(t) + h f\bigl(y(t)\bigr) && \bigl(\hebmath{אוילר מפורש}\bigr), \nonumber \\
+y(t+h) &= y(t) + h f\bigl(y(t+h)\bigr) && \bigl(\hebmath{אוילר אימפליסיטי}\bigr). \label{eq:exp_vs_imp_general}
+\end{align}
+
+לכאורה ניסוח זה פרדוקסלי: כיצד ניתן להשתמש ב-$y(t+h)$ כדי לחשב את $y(t+h)$ עצמו? התשובה היא שמשוואת העדכון הופכת למשוואה אלגברית עבור הנעלם $y(t+h)$. במקרה הליניארי $\dot{y}=-cy$, ההצבה נותנת
+\begin{equation}
+\label{eq:imp_linear_step}
+y(t+h) = y(t) - c h\, y(t+h) \quad\Longrightarrow\quad y(t+h)(1 + ch) = y(t),
+\end{equation}
+ומכאן בידוד מיידי מניב את כלל העדכון של \textbf{אוילר אימפליסיטי}:
+
+\begin{defbox}[breakable=false]{אוילר אימפליסיטי למשוואה הליניארית $\dot{y}=-cy$}
+\begin{equation}
+\label{eq:imp_linear_final}
+y(t+h) = \frac{y(t)}{1 + ch} \qquad\Longrightarrow\qquad y(nh) = (1 + ch)^{-n}.
+\end{equation}
+לכלל זה שלוש תכונות יסודיות (לכל $c>0$ ו-$y(0)>0$):
+\begin{enumerate}
+  \item \textbf{יציבות בלתי מותנית ושימור סימן:} $y(t+h) > 0$ וקטן מונוטונית לכל $h > 0$, ללא היפוך סימן וללא התבדרות לעולם.
+  \item \textbf{גבול אסימפטוטי נכון ($h\to\infty$):} כאשר $h\to\infty$ מתקבל $y(t+h)\to 0$, בדיוק כמתחייב מדעיכה אקספוננציאלית באינסוף זמן.
+  \item \textbf{עקביות בגבול הרצף ($h\to 0$):} עבור $ch \ll 1$, פיתוח טיילור נותן $\frac{1}{1+ch} = 1 - ch + O((ch)^2)$, כך שהשיטה האימפליסיטית מתאחדת עם השיטה המפורשת כמתחייב.
+\end{enumerate}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_explicit_vs_implicit.pdf}
+\end{english}
+\caption{השוואה בין אוילר מפורש לאוילר אימפליסיטי עבור $\dot{y}=-cy$ ($y(0)=1$) בשלושה גדלי צעד $hc = 0.5, 1.5, 2.5$ מול הפתרון המדויק $e^{-ct}$ (אפור מקווקו). \textenglish{(a)} באוילר מפורש: $hc=0.5$ (כחול) דועך כראוי, $hc=1.5$ (כתום) מחליף סימן בכל צעד, ו-$hc=2.5$ (אדום) מתבדר בפראות. \textenglish{(b)} באוילר אימפליסיטי: כל שלושת גדלי הצעד נותרים חיוביים ודועכים באופן חלק אל האפס.}
+\label{fig:explicit_vs_implicit}
+\end{figure}
+
+איור~\ref{fig:explicit_vs_implicit} ממחיש באופן חזותי את ההבדל הדרמטי בין שתי השיטות עבור $hc \in \{0.5, 1.5, 2.5\}$. בניגוד לגישת הכוח הגס (\textenglish{brute force}) של הקטנת $h$ ל-$10^{-6}$ או $10^{-8}$ במחיר זמן ריצה אדיר, השיטה האימפליסיטית מסירה לחלוטין את מחסום היציבות.
+
+\subsection[אוילר אימפליסיטי למשוואה לא-ליניארית יחידה (ליניאריזציה)]{אוילר אימפליסיטי למשוואה לא-ליניארית יחידה (ליניאריזציה)\tsseven{01:13:23}}
+
+כאשר המשוואה לא-ליניארית, כגון $\dot{y}=-cy^2$ או $\dot{y}=-cy^3$, ניסוח אוילר האימפליסיטי יוצר משוואה אלגברית לא-ליניארית עבור $y(t+h)$ שאינה ניתנת לבידוד בהעברת אגף פשוטה. כדי להתגבר על כך מבלי לפתור משוואות פולינומיות מסובכות (או ריבוי שורשים), משתמשים ב\textbf{טריק ליניאריזציה בשלושה שלבים}:
+\begin{enumerate}
+  \item מסמנים $y(t+h) = y(t) + \epsilon$ ומניחים כי ההפרש $\epsilon$ קטן.
+  \item מפתחים את הביטוי הלא-ליניארי ב-$f(y(t+h))$ עד \textbf{סדר ראשון ב-$\epsilon$} בלבד (מזניחים $O(\epsilon^2)$).
+  \item מציבים חזרה $\epsilon = y(t+h) - y(t)$ ומקבלים משוואה \textbf{ליניארית} ב-$y(t+h)$ שניתן לבודדה תמיד.
+\end{enumerate}
+
+\paragraph{מקרה א' — המשוואה הריבועית $\dot{y} = -cy^2$.} המשוואה האימפליסיטית היא $y(t+h) = y(t) - h c\, y^2(t+h)$. נציב $y(t+h) = y(t) + \epsilon$ ונפתח לסדר ראשון ב-$\epsilon$:
+\begin{equation}
+\label{eq:quad_lin}
+y^2(t+h) = \bigl(y(t) + \epsilon\bigr)^2 = y^2(t) + 2y(t)\epsilon + \epsilon^2 \approx y^2(t) + 2y(t)\bigl(y(t+h) - y(t)\bigr) = 2y(t)y(t+h) - y^2(t).
+\end{equation}
+הצבת~\eqref{eq:quad_lin} במשוואה האימפליסיטית נותנת
+\begin{equation}
+\label{eq:quad_imp_step}
+y(t+h) = y(t) - hc\bigl[2y(t)y(t+h) - y^2(t)\bigr] \;\Longrightarrow\; y(t+h)\bigl(1 + 2hc\,y(t)\bigr) = y(t)\bigl(1 + hc\,y(t)\bigr),
+\end{equation}
+ולכן כלל העדכון האימפליסיטי המלונאר הוא
+\begin{equation}
+\label{eq:quad_imp_final}
+y(t+h) = y(t)\,\frac{1 + hc\,y(t)}{1 + 2hc\,y(t)}.
+\end{equation}
+נבדוק את תכונות~\eqref{eq:quad_imp_final}: לכל $y(t) > 0$ וכל $h > 0$, הן המונה והן המכנה חיוביים לחלוטין ולכן הפתרון \textbf{לעולם אינו חוצה את האפס} ואינו מתבדר ל-$-\infty$. בגבול $h\to 0$, פיתוח המכנה נותן $(1+hcy)(1-2hcy) = 1 - hcy + O(h^2)$, המתאחד עם אוילר המפורש~\eqref{eq:quad_exp_euler}. בנוסף, הליניאריזציה סביב $\epsilon \approx 0$ בוחרת אוטומטית את הענף הפיזיקלי הרציף ופוסלת את השורש השני של המשוואה הריבועית המקורית (הקופץ לערכים רחוקים מאוד מ-$y(t)$).
+
+\paragraph{מקרה ב' — המשוואה המעוקבת $\dot{y} = -cy^3$.} באותה שיטה בדיוק, עבור $y(t+h) = y(t) - ch\, y^3(t+h)$ מפתחים $(y(t)+\epsilon)^3 \approx y^3(t) + 3y^2(t)\epsilon$ ומחזירים $\epsilon = y(t+h)-y(t)$:
+\begin{align}
+y(t+h) &= y(t) - ch\Bigl[y^3(t) + 3y^2(t)\bigl(y(t+h) - y(t)\bigr)\Bigr] \nonumber \\
+&= y(t) - 3ch\,y^2(t)\,y(t+h) + 2ch\,y^3(t), \label{eq:cubic_imp_step}
+\end{align}
+והעברת אגף מבודדת את הצעד הבא בצורה סגורה:
+\begin{equation}
+\label{eq:cubic_imp_final}
+\bigl(1 + 3ch\,y^2(t)\bigr)\,y(t+h) = y(t)\bigl(1 + 2ch\,y^2(t)\bigr) \quad\Longrightarrow\quad y(t+h) = y(t)\,\frac{1 + 2ch\,y^2(t)}{1 + 3ch\,y^2(t)}.
+\end{equation}
+גם כאן, בגבול $h\to 0$ מתקבל $(1+2chy^2)(1-3chy^2) \approx 1 - chy^2$, המשחזר בדיוק את אוילר המפורש $y(t+h) = y(t) - ch y^3(t)$, ושימור הסימן מובטח לכל $h > 0$.
+
+\begin{rulebox}[breakable=false]{המחיר של שיטות אימפליסיטיות: יציבות מול דיוק ומהירות}
+אם השיטה האימפליסיטית יציבה תמיד, מדוע לא להשתמש בה לכל בעיה? משום שיציבות באה על חשבון \textbf{דיוק} ו\textbf{עלות חישובית}: שיטה אימפליסיטית נדרשת לרוב לליניאריזציה או להיפוך מטריצות בכל צעד, ועבור אותו מאמץ חישובי משיגה לרוב סדר דיוק נמוך יותר מאשר \textenglish{RK45} מפורש. לכן הכלל המעשי הוא: \textbf{כשאין בעיית יציבות או קשיחות — עדיפה שיטה מפורשת; כשמופיעה קשיחות — עוברים לשיטה אימפליסיטית}.
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 4: COUPLED & STIFF SYSTEMS
+% ==============================================================================
+\clearpage
+\section{מערכות מצומדות ובעיות קשיחות (\textenglish{Stiff Systems})}
+
+לאחר פתרון משוואה סקלרית יחידה (ליניארית ולא-ליניארית), נותר להרחיב את הניתוח למערכות של משוואות דיפרנציאליות מצומדות. דווקא במערכות מצומדות מתגלה במלוא חריפותו המנגנון הפיזיקלי-נומרי של \textbf{בעיות קשיחות} (\textenglish{stiff equations}), שבו שילוב של שתי סקאלות זמן שונות מכשיל שיטות מפורשות עם צעד זמן מסתגל ומחייב מעבר לשיטות מטריציאליות אימפליסיטיות.
+
+\subsection[מערכת משוואות ליניארית מצומדת, לכסון ומהות הקשיחות]{מערכת משוואות ליניארית מצומדת, לכסון ומהות הקשיחות\tseight{00:17:30}}
+
+נתבונן במערכת מצומדת ליניארית של שני משתנים:
+\begin{equation}
+\label{eq:coupled_lin_ode}
+\dot{x}_1 = c_{11} x_1 + c_{12} x_2, \qquad \dot{x}_2 = c_{21} x_1 + c_{22} x_2,
+\end{equation}
+או בכתיב מטריציאלי $\vec{\dot{x}} = C\vec{x}$. החלפת הנגזרות בהפרשים סופיים קדמיים $(x_i(t+h)-x_i(t))/h$ מניבה את אוילר המפורש בצורה מטריציאלית:
+\begin{equation}
+\label{eq:coupled_lin_exp}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t+h} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t} + h \begin{pmatrix} c_{11} & c_{12} \\ c_{21} & c_{22} \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t}.
+\end{equation}
+
+כדי לברר מתי המערכת~\eqref{eq:coupled_lin_exp} הופכת לבלתי יציבה, נעבור לבסיס המלוכסן של המטריצה $C$: נמצא מטריצה הפיכה $S$ כך ש-
+\begin{equation}
+\label{eq:diag_C}
+S^{-1}\begin{pmatrix} c_{11} & c_{12} \\ c_{21} & c_{22} \end{pmatrix} S = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}.
+\end{equation}
+נכפול את~\eqref{eq:coupled_lin_exp} משמאל ב-$S^{-1}$, נכניס $S S^{-1} = I$ בין $C$ לבין וקטור המצב, ונגדיר את קואורדינטות המודים העצמיים $\binom{z_1}{z_2} \equiv S^{-1}\binom{x_1}{x_2}$. המשוואות נפרדות לחלוטין:
+\begin{equation}
+\label{eq:decoupled_z}
+\begin{pmatrix} z_1 \\ z_2 \end{pmatrix}_{t+h} = \begin{pmatrix} z_1 \\ z_2 \end{pmatrix}_{t} + h \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}\begin{pmatrix} z_1 \\ z_2 \end{pmatrix}_{t} \quad\Longrightarrow\quad z_i(t+h) = z_i(t)\bigl(1 + \lambda_i h\bigr).
+\end{equation}
+כל מוד עצמי $z_i$ מקיים בדיוק את משוואת הסקלר~\eqref{eq:euler_exp_linear} עם $c = -\lambda_i$. לפיכך, במערכת בעלת $m$ משתנים מצומדים בעלי ערכים עצמיים ממשיים שליליים, אוילר מפורש הופך סימן ברגע ש-$\lambda_i h < -1$ ומתבדר ברגע ש-$\lambda_i h < -2$: \textbf{הערך העצמי השלילי ביותר} ($\max_i |\lambda_i|$) הוא שקובע את התקרה העליונה של $h$ עבור המערכת כולה!
+
+\begin{defbox}[breakable=false]{מהות הקשיחות (\textenglish{Stiffness}) ומחסום הצעד המסתגל}
+מערכת נקראת \textbf{קשיחה (\textenglish{stiff})} כאשר פועלות בה במקביל שתי סקאלות זמן (או יותר) מרוחקות מאוד — למשל מוד מהיר בעל $\lambda_1 = -100$ ומוד איטי בעל $\lambda_2 = -0.1$.
+\begin{itemize}
+  \item לאחר זמן קצר מאוד ($t \sim 1/|\lambda_1| = 0.01$), המוד המהיר דועך כמעט לחלוטין והפתרון מתפתח באיטיות על פלטו הנשלט על ידי $\lambda_2$.
+  \item אלגוריתם צעד מסתגל מפורש מנסה להגדיל מאוד את $h$ כדי לחסוך חישוב לאורך הפלטו האיטי, אך בכל פעם ש-$h$ חוצה את סף היציבות של המוד המהיר ($h \sim 1/|\lambda_1| = 0.01$ עד $2/|\lambda_1| = 0.02$), המוד המהיר מתפוצץ, השגיאה קופצת והאלגוריתם נאלץ לכווץ את $h$ בחזרה. כך המערכת נכנסת לסחרור של הגדלה ודחיית צעדים ונעשית איטית להחריד (דוגמה קלאסית לכך היא משוואת הבעירה של גפרור).
+\end{itemize}
+\end{defbox}
+
+במערכות גדולות (למשל $100\times 100$) או לא-ליניאריות אין טעם ללכסן אנליטית ולפתור כל מוד בנפרד; הפתרון הנכון הוא לעבור ל\textbf{אוילר אימפליסיטי מטריציאלי}, שבו הווקטור באגף ימין מוערך בזמן $t+h$:
+\begin{equation}
+\label{eq:coupled_lin_imp_start}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t+h} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t} + h \begin{pmatrix} c_{11} & c_{12} \\ c_{21} & c_{22} \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t+h}.
+\end{equation}
+העברת האיבר עם $t+h$ לאגף שמאל וכינוס מקדמים נותנים את המשוואה הליניארית
+\begin{equation}
+\label{eq:coupled_lin_imp_B}
+\underbrace{\begin{pmatrix} 1 - h c_{11} & -h c_{12} \\ -h c_{21} & 1 - h c_{22} \end{pmatrix}}_{B \,=\, I - hC} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t+h} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t} \quad\Longrightarrow\quad \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t+h} = B^{-1} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t}.
+\end{equation}
+המחיר של שיטה זו הוא הצורך ב\textbf{היפוך מטריצה} (או פתרון מערכת ליניארית $B\vec{x}_{t+h}=\vec{x}_t$). כאשר המקדמים $c_{ij}$ ו-$h$ קבועים בזמן, די להפוך את $B$ פעם אחת בתחילת ההרצה וכל צעד הוא כפל מטריצה בווקטור בלבד; אם המקדמים תלויים בזמן (או כש-$h$ משתנה), יש להפוך את המטריצה מחדש בכל צעד. איור~\ref{fig:stiff_system} מדגים כיצד כלל העדכון $B^{-1}$ נותר יציב לחלוטין במערכת $\lambda_1=-100,\;\lambda_2=-0.1$ גם בצעד $h=0.075$ הגדול כמעט פי ארבעה מגבול ההתבדרות של אוילר המפורש.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.83\textwidth]{figures/fig_stiff_system.pdf}
+\end{english}
+\caption{התמודדות עם מערכת קשיחה ($\lambda_1=-100,\;\lambda_2=-0.1$). \textenglish{(a)} הפתרון המדויק (אפור מקווקו) צונח תוך $t\sim 0.01$ לפלטו איטי; אוילר מפורש עם $h=0.022$ ($|\lambda_1|h = 2.2 > 2$, אדום) מתפוצץ מיד, בעוד אוילר אימפליסיטי~\eqref{eq:coupled_lin_imp_B} עם צעד גדול בהרבה $h=0.075$ (כחול) עוקב ביציבות מלאה אחר הפלטו. \textenglish{(b)} מקדם ההגברה $|g(\lambda h)|$ לערכים עצמיים שליליים: המפורש (אדום) הופך סימן ב-$|\lambda|h=1$ ומתבדר ב-$|\lambda|h>2$, ואילו האימפליסיטי (כחול) מקיים $|g|<1$ לכל $h>0$.}
+\label{fig:stiff_system}
+\end{figure}
+
+\subsection[מערכת לא-ליניארית מצומדת ומטריצת היעקוביאן]{מערכת לא-ליניארית מצומדת ומטריצת היעקוביאן\tseight{00:32:10}}
+
+המקרה הכללי ביותר — המכיל בתוכו כמקרים פרטיים את כל המקרים הקודמים — הוא מערכת לא-ליניארית מצומדת (נרשום אותה בגרסה אוטונומית של שני משתנים; ההכללה ל-$m$ משתנים ולתלות מפורשת ב-$t$ מיידית):
+\begin{equation}
+\label{eq:coupled_nonlin_ode}
+\dot{x}_1 = f(x_1, x_2), \qquad \dot{x}_2 = g(x_1, x_2).
+\end{equation}
+אוילר אימפליסיטי דורש להעריך את $f$ ואת $g$ בערכים הבלתי ידועים שבסוף הצעד:
+\begin{equation}
+\label{eq:coupled_nonlin_imp}
+x_1(t+h) = x_1(t) + h\, f\bigl(x_1(t+h),\, x_2(t+h)\bigr), \qquad x_2(t+h) = x_2(t) + h\, g\bigl(x_1(t+h),\, x_2(t+h)\bigr).
+\end{equation}
+
+כדי ללינאר את אגף ימין עבור $h$ קטן, נתבונן תחילה בפונקציה של משתנה יחיד $f(x_1(t+h))$ ונפתח אותה לסדר ראשון סביב $h=0$:
+\begin{equation}
+\label{eq:chain_lin_1d}
+f\bigl(x_1(t+h)\bigr) \approx f\bigl(x_1(t)\bigr) + h\left.\frac{\partial f}{\partial x_1}\right|_t \frac{\mathrm{d}x_1}{\mathrm{d}t}.
+\end{equation}
+קירוב הנגזרת $\frac{\mathrm{d}x_1}{\mathrm{d}t} \approx \frac{x_1(t+h)-x_1(t)}{h}$ מבטל את $h$ ומניב את הקירוב הליניארי
+\begin{equation}
+\label{eq:lin_1d_clean}
+f\bigl(x_1(t+h)\bigr) \approx f\bigl(x_1(t)\bigr) + \left.\frac{\partial f}{\partial x_1}\right|_t \bigl(x_1(t+h) - x_1(t)\bigr).
+\end{equation}
+מכיוון ש-$f$ ו-$g$ תלויות בשני המשתנים $(x_1, x_2)$, הפיתוח הדו-משתני של~\eqref{eq:coupled_nonlin_imp} הוא
+\begin{align}
+x_1(t+h) &= x_1(t) + h\left[f + \frac{\partial f}{\partial x_1}\bigl(x_1(t+h)-x_1(t)\bigr) + \frac{\partial f}{\partial x_2}\bigl(x_2(t+h)-x_2(t)\bigr)\right], \label{eq:nonlin_exp1} \\
+x_2(t+h) &= x_2(t) + h\left[g + \frac{\partial g}{\partial x_1}\bigl(x_1(t+h)-x_1(t)\bigr) + \frac{\partial g}{\partial x_2}\bigl(x_2(t+h)-x_2(t)\bigr)\right], \label{eq:nonlin_exp2}
+\end{align}
+כאשר $f, g$ וכל הנגזרות החלקיות מחושבות בנקודה הידועה $(x_1(t), x_2(t))$. העברת כל האיברים התלויים ב-$x_1(t+h)$ ו-$x_2(t+h)$ לאגף שמאל וכינוס כל האיברים התלויים ב-$x_1(t)$ ו-$x_2(t)$ באגף ימין מגלים מבנה סימטרי מרהיב — \textbf{אותה מטריצה $A$ מופיעה בשני האגפים}:
+\begin{equation}
+\label{eq:nonlin_matrix_A}
+\underbrace{\begin{pmatrix} 1 - h\dfrac{\partial f}{\partial x_1} & -h\dfrac{\partial f}{\partial x_2} \\[8pt] -h\dfrac{\partial g}{\partial x_1} & 1 - h\dfrac{\partial g}{\partial x_2} \end{pmatrix}}_{A \;=\; I - hJ}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t+h}
+=
+\underbrace{\begin{pmatrix} 1 - h\dfrac{\partial f}{\partial x_1} & -h\dfrac{\partial f}{\partial x_2} \\[8pt] -h\dfrac{\partial g}{\partial x_1} & 1 - h\dfrac{\partial g}{\partial x_2} \end{pmatrix}}_{A}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t}
++ h \begin{pmatrix} f \\ g \end{pmatrix}_{t}.
+\end{equation}
+כפל משמאל בהופכית $A^{-1}$ מבטל את $A$ מול $\binom{x_1}{x_2}_t$ (כי $A^{-1}A = I$) ונותן את כלל העדכון הסופי:
+
+\begin{defbox}[breakable=false, top=3pt, bottom=3pt]{כלל העדכון האימפליסיטי למערכת לא-ליניארית מצומדת}
+עבור מערכת כללית $\vec{\dot{x}} = \vec{F}(\vec{x})$ בעלת מטריצת יעקוביאן $J_{ij} = \partial F_i/\partial x_j$, מגדירים $A \equiv I - hJ(\vec{x}_t)$ ומעדכנים:
+\begin{equation}
+\label{eq:general_rosenbrock_euler}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t+h} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}_{t} + h\, A^{-1} \begin{pmatrix} f \\ g \end{pmatrix}_{t}
+\qquad \Longleftrightarrow \qquad
+\vec{x}_{t+h} = \vec{x}_t + h\bigl(I - hJ(\vec{x}_t)\bigr)^{-1}\vec{F}(\vec{x}_t).
+\end{equation}
+ההרחבה למערכת של $m$ משוואות (כגון $20\times 20$) זהה לחלוטין: $A$ היא מטריצה $m\times m$ שיש לחשב ולהפוך בכל צעד זמן.
+\end{defbox}
+
+\begin{aibox}[breakable=false, top=2pt, bottom=2pt]{איחוד ארבעת המקרים כמקרים פרטיים של הנוסחה הכללית}
+ניתן לוודא כי~\eqref{eq:general_rosenbrock_euler} משחזרת מיד את כל שלושת המקרים הקודמים:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{סקלרי ליניארי, $f=-cy$:} $J=-c \implies A = 1+ch$, ולכן $y_{t+h} = y_t - \frac{chy_t}{1+ch} = \frac{y_t}{1+ch}$.
+  \item \textbf{סקלרי לא-ליניארי, $f=-cy^3$:} $J=-3cy^2 \implies A = 1+3chy^2$, ולכן $y_{t+h} = y_t\,\frac{1+2chy_t^2}{1+3chy_t^2}$ (ובדומה~\eqref{eq:quad_imp_final} עבור $f=-cy^2$).
+  \item \textbf{מערכת ליניארית, $\vec{F}=C\vec{x}$:} $J=C \implies A = I-hC = B$, ולכן $\vec{x}_{t+h} = (I + hB^{-1}C)\vec{x}_t = B^{-1}\vec{x}_t$.
+\end{itemize}
+\end{aibox}
+
+\vspace{-0.5em}
+\subsection[פתרון מעשי של בעיות קשיחות בחבילות תוכנה]{פתרון מעשי של בעיות קשיחות בחבילות תוכנה\tseight{00:44:40}}
+
+בעבודה החישובית השוטפת משתמשים בפותרים מובנים המשלבים שיטות אימפליסיטיות עם \textenglish{Runge--Kutta} וצעד מסתגל. התבדרות או תקיעה של \textenglish{ode45} היא סימן מובהק לקשיחות ומצדיקה מעבר לפותרים ייעודיים:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item \textbf{\textenglish{ode23s}} (ב-\textenglish{MATLAB}; האות \textenglish{s} מציינת \textenglish{stiff}): פותר אימפליסיטי מסדר $2\text{--}3$ היעיל והיציב במיוחד בבעיות קשיחות.
+  \item \textbf{\textenglish{ode15s}}: פותר אימפליסיטי רב-צעדי המשנה אוטומטית את סדר הדיוק בין $1$ ל-$5$ לפי מבנה הבעיה.
+  \item \textbf{מקבילות ב-\textenglish{Python/SciPy}:} \textenglish{solve\_ivp} מציעה את השיטות \textenglish{BDF} (המקבילה ל-\textenglish{ode15s}) ו-\textenglish{Radau}.
+\end{itemize}
+טבלה~\ref{tab:four_implicit} מסכמת את ארבעת מקרי האוילר האימפליסיטי מפרקים~3–4.
+
+\begin{table}[htb!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{R{4.6cm} C{5.8cm} R{4.6cm}}
+\toprule
+\textbf{עלות חישובית לצעד} & \textbf{כלל עדכון אימפליסיטי} & \textbf{סוג המערכת} \\
+\midrule
+חילוק סקלרי אחד & $y_{t+h} = y_t/(1+ch)$ & משוואה ליניארית יחידה ($\dot{y}=-cy$) \\
+ליניאריזציה וחילוק סקלרי & $y_{t+h} = y_t\,\frac{1+(n-1)chy_t^{n-1}}{1+nchy_t^{n-1}}$ & משוואה לא-ליניארית יחידה ($\dot{y}=-cy^n$) \\
+היפוך $B=I-hC$ (פעם אחת אם $C$ קבועה) & $\vec{x}_{t+h} = (I-hC)^{-1}\vec{x}_t$ & מערכת ליניארית מצומדת ($\vec{\dot{x}}=C\vec{x}$) \\
+חישוב יעקוביאן $J$ והיפוך $A=I-hJ$ בכל צעד & $\vec{x}_{t+h} = \vec{x}_t + h(I-hJ)^{-1}\vec{F}(\vec{x}_t)$ & מערכת לא-ליניארית מצומדת ($\vec{\dot{x}}=\vec{F}(\vec{x})$) \\
+\bottomrule
+\end{tabular}
+\caption{סיכום ארבעת מקרי האוילר האימפליסיטי מן הפשוט אל הכללי ביותר.}
+\label{tab:four_implicit}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 5: ENERGY-CONSERVING SYSTEMS & VERLET
+% ==============================================================================
+\clearpage
+\section{מערכות שומרות אנרגיה (סימפלקטיות) ושיטת ורלה (\textenglish{Verlet})}
+
+קיימת מחלקה מרכזית נוספת בפיזיקה שלגביה גם פותרי \textenglish{RK45} וגם הפותרים הקשיחים (\textenglish{ode23s}, \textenglish{ode15s}) נכשלים בטווח הזמן הארוך: \textbf{מערכות משמרות (המילטוניות / סימפלקטיות)} בעלות מסלולים מחזוריים ושמירת אנרגיה — כגון האוסצילטור ההרמוני, תנועה פלנטרית בכבידה ובעיית שלושת הגופים. בפרק זה ננתח את שורש הכשל באמצעות ערכים עצמיים של מטריצת העדכון, ונציג את \textbf{שיטת ורלה} (\textenglish{Verlet}) הפותרת אותו בצורה מדויקת.
+
+\subsection[כשל שיטות סטנדרטיות באוסצילטור ההרמוני וקריטריון הערכים העצמיים]{כשל שיטות סטנדרטיות באוסצילטור ההרמוני וקריטריון הערכים העצמיים\tseight{00:48:20}}
+
+נתבונן באוסצילטור ההרמוני החופשי ביחידות חסרות ממדים ($\omega_0 = 1$):
+\begin{equation}
+\label{eq:sho_unit}
+\ddot{x} = -x, \qquad x(0) = 1,\;\; \dot{x}(0) = 0 \qquad\Longleftrightarrow\qquad \dot{x} = v, \quad \dot{v} = -x.
+\end{equation}
+מבחינה פיזיקלית, האנרגיה $E = \frac{1}{2}(x^2 + v^2) = \frac{1}{2}$ נשמרת, ולכן המסלול האמיתי במישור הפאזה $(x,v)$ הוא \textbf{מעגל מושלם} ברדיוס $1$. אולם אם פותרים את~\eqref{eq:sho_unit} בשיטת אוילר המפורשת,
+\begin{equation}
+\label{eq:sho_euler_eqs}
+x_{t+h} = x_t + h v_t, \qquad v_{t+h} = v_t - h x_t,
+\end{equation}
+המסלול הנומרי אינו נסגר למעגל אלא \textbf{משתבלל החוצה} (\textenglish{spiral out}) ובורח לאינסוף (איור~\ref{fig:phase_space_verlet}, סעיף~\textenglish{(a)}). תופעה מקבילה מתרחשת בכל תנועה מחזורית משמרת (כגון מסלול הירח סביב כדור הארץ או כדור הארץ סביב השמש תחת כבידת ניוטון הטהורה): כל הפרה שיטתית של שימור האנרגיה גורמת לכוכב הלכת להשתבלל החוצה או פנימה.
+
+\paragraph{ניתוח מטריציאלי ומקור הצרה.} נכתוב את כלל העדכון~\eqref{eq:sho_euler_eqs} בצורת כפל במטריצה $M_{\mathrm{Euler}}$:
+\begin{equation}
+\label{eq:sho_euler_mat}
+\begin{pmatrix} x_{t+h} \\ v_{t+h} \end{pmatrix} = \begin{pmatrix} 1 & h \\ -h & 1 \end{pmatrix}\begin{pmatrix} x_t \\ v_t \end{pmatrix}.
+\end{equation}
+כדי להגיע לזמן $t + Nh$ (למשל $N = 10^5$ צעדים של $h = 10^{-5}$ עבור שנייה אחת), יש להפעיל את המטריצה $M$ בחזקת $N$. באמצעות לכסון $S^{-1} M S = \mathrm{diag}(\lambda_1, \lambda_2)$, כלומר $M = S\,\mathrm{diag}(\lambda_1, \lambda_2)\,S^{-1}$, מקבלים לאחר $N$ צעדים:
+\begin{equation}
+\label{eq:matrix_power_N}
+\begin{pmatrix} x_{t+Nh} \\ v_{t+Nh} \end{pmatrix} = M^N \begin{pmatrix} x_t \\ v_t \end{pmatrix} = S \begin{pmatrix} \lambda_1^N & 0 \\ 0 & \lambda_2^N \end{pmatrix} S^{-1} \begin{pmatrix} x_t \\ v_t \end{pmatrix}.
+\end{equation}
+מהמשוואה~\eqref{eq:matrix_power_N} נובע תנאי הכרחי חד-משמעי לכך שהמסלול לא יברח לאינסוף ($|\lambda| > 1$) ולא יתכווץ לאפס ($|\lambda| < 1$): הערכים העצמיים (היכולים להיות מרוכבים) חייבים לשבת בדיוק על מעגל היחידה:
+\begin{equation}
+\label{eq:unit_circle_cond}
+|\lambda_1| = |\lambda_2| = 1.
+\end{equation}
+
+למטריצה כללית $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ המשוואה האופיינית היא $(\lambda - a)(\lambda - d) - bc = 0$, כלומר
+\begin{equation}
+\label{eq:char_tr_det}
+\lambda^2 - (a+d)\lambda + (ad - bc) = 0 \qquad\Longleftrightarrow\qquad \lambda^2 - \mathrm{Tr}\,\lambda + \mathrm{Det} = 0.
+\end{equation}
+עבור מטריצת אוילר~\eqref{eq:sho_euler_mat} מתקיים $\mathrm{Tr} = 2$ ו-$\mathrm{Det} = 1 + h^2$, כך שמשוואתה האופיינית $\lambda^2 - 2\lambda + (1+h^2) = 0$ מניבה
+\begin{equation}
+\label{eq:euler_eigs}
+\lambda_{1,2} = 1 \pm \frac{1}{2}\sqrt{4 - 4(1+h^2)} = 1 \pm i h \quad\Longrightarrow\quad |\lambda_{1,2}| = \sqrt{1 + h^2} > 1.
+\end{equation}
+\textbf{לכל צעד $h > 0$ קטן ככל שיהיה}, $|\lambda| > 1$ באופן מובנה, ולכן האנרגיה גדלה אקספוננציאלית בכל צעד לפי $E_{n} = (1+h^2)^n E_0 \approx e^{h t} E_0$.
+
+ומה לגבי שיטות לא-סימפלקטיות אחרות? באוילר אימפליסיטי מטריצת העדכון היא $M_{\mathrm{Euler}}^{-1}$, ולכן $|\lambda| = (1+h^2)^{-1/2} < 1$ — הפתרון \textbf{משתבלל פנימה} ודועך מלאכותית אל הראשית (איור~\ref{fig:phase_space_verlet}). בדומה לכך, גם בשיטות \textenglish{Runge--Kutta} קלאסיות (\textenglish{RK4}, \textenglish{ode45}) או פותרים קשיחים (\textenglish{ode23s}, \textenglish{ode15s}) הערך המוחלט של מקדם ההגברה שונה במעט מ-$1$ (למשל ב-\textenglish{RK4} מתקיים $|\lambda| = \sqrt{1 - h^6/72 + h^8/576} < 1$ ל-$h$ קטן), ולכן לאורך אלפי מחזורים מצטברת תמיד \textbf{סחיפה חילונית (\textenglish{secular drift}) של האנרגיה}. כדי למנוע זאת נדרשת שיטה ייעודית המבטיחה $|\lambda|=1$ במדויק.
+
+\subsection[שיטת ורלה — שתי הווריאציות (\textenglish{St\"ormer--Verlet} ושיטת \textenglish{Leapfrog})]{שיטת ורלה — שתי הווריאציות (\textenglish{St\"ormer--Verlet} ושיטת \textenglish{Leapfrog})\tseight{01:07:50}}
+
+שיטת ורלה (\textenglish{Verlet}) מוצגת בשתי וריאציות שקולות המבטיחות שימור מבני של המסלול המחזורי:
+
+\paragraph{וריאציה \textenglish{I} — \textenglish{Störmer--Verlet} (דיסקרטיזציה ישירה מסדר שני).} מוותרים על הפירוק לשתי משוואות מסדר ראשון ומקרבים ישירות את הנגזרת השנייה $\ddot{x}$ באמצעות הפרש מרכזי סימטרי:
+\begin{equation}
+\label{eq:stormer_verlet_diff}
+\frac{x_{t+h} - 2x_t + x_{t-h}}{h^2} = -x_t \quad\Longrightarrow\quad x_{t+h} = (2 - h^2)x_t - x_{t-h}.
+\end{equation}
+באמצעות שורת הזהות הטריוויאלית $x_t = x_t$ ניתן לכתוב את כלל העדכון~\eqref{eq:stormer_verlet_diff} בצורה מטריציאלית $2\times 2$:
+\begin{equation}
+\label{eq:verlet1_mat}
+\begin{pmatrix} x_{t+h} \\ x_t \end{pmatrix} = \begin{pmatrix} 2 - h^2 & -1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} x_t \\ x_{t-h} \end{pmatrix}.
+\end{equation}
+
+\paragraph{וריאציה \textenglish{II} — \textenglish{Leapfrog} (מהירויות בחצאי צעדים).} באוילר מפורש קידמנו את $x$ בעזרת המהירות שבתחילת הצעד ($v_t$), ובאימפליסיטי בעזרת המהירות שבסופו ($v_{t+h}$). בגרסת \textenglish{Leapfrog} ("קפיצת צפרדע") מציבים את המיקומים $x$ בזמנים השלמים ($t, t+h, t+2h, \dots$) ואת המהירויות $v$ ב\textbf{נקודות האמצע} ($t-\frac{h}{2}, t+\frac{h}{2}, t+\frac{3h}{2}, \dots$), כך שכל משתנה מתקדם באמצעות הנגזרת שלו באמצע המקטע (איור~\ref{fig:leapfrog_grid}):
+\begin{equation}
+\label{eq:leapfrog_eqs}
+x_{t+h} = x_t + h\, v_{t+h/2}, \qquad v_{t+h/2} = v_{t-h/2} - h\, x_t.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Time axis
+  \draw[->, thick, slate] (-0.5, 0) -- (10.3, 0) node[right, black] {$t$};
+
+  % Integer nodes (x)
+  \foreach \pos/\lbl in {0.8/$t$, 4.8/$t+h$, 8.8/$t+2h$} {
+    \fill[navy] (\pos, 0) circle (2.8pt);
+    \node[above=4pt, navy] at (\pos, 0) {$x$};
+    \node[below=5pt, black, font=\small] at (\pos, 0) {\lbl};
+  }
+
+  % Half-integer nodes (v)
+  \foreach \pos/\lbl in {2.8/$t+\tfrac{h}{2}$, 6.8/$t+\tfrac{3h}{2}$} {
+    \fill[burgundy] (\pos-0.08, -0.08) rectangle (\pos+0.08, 0.08);
+    \node[above=4pt, burgundy] at (\pos, 0) {$v$};
+    \node[below=5pt, burgundy, font=\small] at (\pos, 0) {\lbl};
+  }
+
+  % Leapfrog arches
+  \draw[->, thick, navy, bend left=34] (0.95, 0.45) to node[above=2pt, font=\small, navy] {\texthebrew{המיקום מתקדם עם המהירות באמצע}} (4.65, 0.45);
+  \draw[->, thick, burgundy, bend right=34] (2.95, -0.68) to node[below=2pt, font=\small, burgundy] {\texthebrew{המהירות מתקדמת עם התאוצה באמצע}} (6.65, -0.68);
+\end{tikzpicture}
+\end{english}
+\caption{מבנה הסריג המדורג בשיטת \textenglish{Leapfrog}: המיקומים $x$ מחושבים בזמנים השלמים (עיגולים כחולים) והמהירויות $v$ בחצאי הזמנים (ריבועים אדומים), כך שכל עדכון משתמש בשיפוע של נקודת האמצע.}
+\label{fig:leapfrog_grid}
+\end{figure}
+
+כדי לנסח את~\eqref{eq:leapfrog_eqs} כמטריצת עדכון ישירה מהווקטור $\binom{x_t}{v_{t-h/2}}$ אל $\binom{x_{t+h}}{v_{t+h/2}}$, מעבירים את האיבר $h v_{t+h/2}$ לאגף שמאל וכותבים בצורה מטריציאלית:
+\begin{equation}
+\label{eq:leapfrog_premat}
+\begin{pmatrix} 1 & -h \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x_{t+h} \\ v_{t+h/2} \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ -h & 1 \end{pmatrix}\begin{pmatrix} x_t \\ v_{t-h/2} \end{pmatrix}.
+\end{equation}
+מאחר שההופכית היא $\begin{pmatrix} 1 & -h \\ 0 & 1 \end{pmatrix}^{-1} = \begin{pmatrix} 1 & h \\ 0 & 1 \end{pmatrix}$ (קל לבדוק שמכפלתן היא מטריצת היחידה), כפל משמאל בהופכית נותן את מטריצת העדכון של \textenglish{Leapfrog}:
+\begin{equation}
+\label{eq:verlet2_mat}
+\begin{pmatrix} x_{t+h} \\ v_{t+h/2} \end{pmatrix}
+= \begin{pmatrix} 1 & h \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -h & 1 \end{pmatrix}\begin{pmatrix} x_t \\ v_{t-h/2} \end{pmatrix}
+= \begin{pmatrix} 1 - h^2 & h \\ -h & 1 \end{pmatrix}\begin{pmatrix} x_t \\ v_{t-h/2} \end{pmatrix}.
+\end{equation}
+
+\subsection[הוכחת שימור הגודל, מערכות פלנטריות וכאוס]{הוכחת שימור הגודל $|\lambda|=1$, מערכות פלנטריות וכאוס\tseight{01:16:30}}
+
+השוואת שתי מטריצות העדכון של שיטת ורלה — משוואה~\eqref{eq:verlet1_mat} ומשוואה~\eqref{eq:verlet2_mat} — מגלה עובדה אלגברית בולטת: לשתיהן בדיוק אותה עקבה ואותה דטרמיננטה!
+\begin{equation}
+\label{eq:verlet_tr_det}
+\mathrm{Tr}(M_1) = \mathrm{Tr}(M_2) = 2 - h^2, \qquad \mathrm{Det}(M_1) = \mathrm{Det}(M_2) = 1.
+\end{equation}
+מכיוון שהמשוואה האופיינית~\eqref{eq:char_tr_det} תלויה אך ורק ב-$\mathrm{Tr}$ וב-$\mathrm{Det}$, שתי הווריאציות חולקות את אותם ערכים עצמיים בדיוק:
+
+\begin{defbox}[breakable=false]{הוכחת שימור הערך המוחלט $|\lambda|=1$ בשיטת ורלה}
+המשוואה האופיינית של שתי גרסאות ורלה היא
+\begin{equation}
+\label{eq:verlet_char}
+\lambda^2 - (2 - h^2)\lambda + 1 = 0,
+\end{equation}
+ושורשיה (עבור $h < 2$, שבהם הדיסקרימיננטה שלילית) הם צמד מרוכב צמוד:
+\begin{equation}
+\label{eq:verlet_eigs}
+\lambda_{1,2} = 1 - \frac{h^2}{2} \pm \frac{1}{2}\sqrt{(2-h^2)^2 - 4} = 1 - \frac{h^2}{2} \pm i\sqrt{h^2 - \frac{h^4}{4}}.
+\end{equation}
+חישוב ריבוע הערך המוחלט מניב ביטול אלגברי מדויק של כל חזקות $h$:
+\begin{equation}
+\label{eq:verlet_mod_one}
+|\lambda_{1,2}|^2 = \left(1 - \frac{h^2}{2}\right)^2 + \left(h^2 - \frac{h^4}{4}\right) = 1 - h^2 + \frac{h^4}{4} + h^2 - \frac{h^4}{4} = 1 \quad\Longrightarrow\quad |\lambda_{1,2}| = 1.
+\end{equation}
+\end{defbox}
+
+בזכות~\eqref{eq:verlet_mod_one}, שיטת ורלה שומרת על יציבות ניטרלית מדויקת: המסלול במישור הפאזה נשאר סגור וחסום לנצח, והאנרגיה $E(t)$ אינה סוחפת החוצה או פנימה אלא מתנודדת קלות סביב ערכה המדויק בשגיאה חסומה מסדר $O(h^2)$, כפי שמודגם באיור~\ref{fig:phase_space_verlet}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_phase_space_verlet.pdf}
+\end{english}
+\caption{אינטגרציה של האוסצילטור ההרמוני $\ddot{x}=-x$ ($x(0)=1$, $v(0)=0$) בצעד $h=0.1$. \textenglish{(a)} מרחב הפאזה $(x,v)$ לאורך $3$ מחזורים: אוילר מפורש (אדום) משתבלל החוצה, אוילר אימפליסיטי (כתום) משתבלל פנימה, ואילו שיטת ורלה (כחול) נצמדת למעגל המדויק (אפור מקווקו). \textenglish{(b)} האנרגיה היחסית $E(t)/E(0)$ לאורך $5$ מחזורים בסקאלה חצי-לוגריתמית: גדילה אקספוננציאלית באוילר מפורש, דעיכה אקספוננציאלית באימפליסיטי, ושמירה יציבה ללא סחיפה בשיטת ורלה.}
+\label{fig:phase_space_verlet}
+\end{figure}
+
+\begin{aibox}[breakable=false]{סף היציבות $h < 2$ ומשמעות הסימפלקטיות ($\mathrm{Det}=1$)}
+השורש ב-\eqref{eq:verlet_eigs} מדומה רק כאשר $h^2 - h^4/4 > 0$, כלומר \mbox{$h < 2$} (במונחים פיזיקליים $\omega_0 h < 2$). עבור $h > 2$ הדיסקרימיננטה חיובית ושני הערכים העצמיים הופכים ממשיים והופכיים ($\lambda_1\lambda_2 = \mathrm{Det} = 1$) כך ש-$|\lambda_1| > 1$, והשיטה מתבדרת. מבחינה גאומטרית, התנאי $\mathrm{Det}(M) = 1$ מבטיח כי העתקת הצעד משמרת שטח במרחב הפאזה — הגרסה הבדידה של \textbf{משפט ליוביל} במכניקה המילטונית — וזו המשמעות הפיזית של \textbf{אינטגרטור סימפלקטי} (\textenglish{symplectic integrator}).
+\end{aibox}
+
+\clearpage
+\paragraph{יישומים פיזיקליים: פיינמן, גילוי נפטון ויציבות מערכת השמש.} החשיבות המעשית של שיטת ורלה ניכרת בכל בעיה מכנית ארוכת-טווח:
+\begin{itemize}
+  \item \textbf{הרצאות פיינמן בפיזיקה (כרך \textenglish{I}, פרק $9$):} בהדגמת פתרון נומרי ידני של חוקי ניוטון לאוסצילטור ההרמוני ולתנועה פלנטרית, פיינמן מציג "משיקולי סימטריה" את השימוש במהירויות בחצאי זמנים — כלומר בדיוק את שיטת \textenglish{Leapfrog}~\eqref{eq:leapfrog_eqs} — המונעת את קריסת המסלול בלי להידרש לניתוח ערכים עצמיים.
+  \item \textbf{מכניקה שמימית וכאוס:} בחישובים אסטרונומיים קצרי-טווח יחסית (כגון חיזוי מיקום כוכב הלכת נפטון על ידי לה-ורייה ואדמס מתוך הסטיות במסלול אורנוס, או בדיקת הסטיות במסלול כוכב חמה שהוסברו לבסוף על ידי היחסות הכללית), חלק קטן ממחזור אינו מצריך תמיד אינטגרטור סימפלקטי. לעומת זאת, ב\textbf{בעיית שלושת הגופים} (שאינה פתירה אנליטית) ובחקר \textbf{היציבות ארוכת-הטווח של מערכת השמש} למיליארד השנים הבאות — מערכת כאוטית הרגישה עד כדי עשרות סנטימטרים לתנאי ההתחלה, ולכן נבחנת באנסמבלים של סימולציות רבות — שיטת ורלה (והכללותיה הסימפלקטיות) הכרחית לחלוטין; כל פותר לא-סימפלקטי היה גורם לסחיפה מלאכותית של כוכבי הלכת הרבה לפני סיום הסימולציה.
+\end{itemize}
+
+טבלה~\ref{tab:master_ode_summary} מרכזת את כל שיטות האינטגרציה שנלמדו בפרקים אלה לצורך בחירה מושכלת של הפותר המתאים לכל בעיה פיזיקלית.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{R{4.0cm} C{2.3cm} C{2.4cm} C{2.1cm} R{3.9cm}}
+\toprule
+\textbf{שימוש מומלץ} & \textbf{שימור אנרגיה} & \textbf{יציבות בקשיחות} & \textbf{סדר גלובלי} & \textbf{שיטה / פותר} \\
+\midrule
+הבנה מושגית, קירוב מהיר וגס & לא (גדילה) & מוגבלת ($ch<2$) & $O(h)$ & אוילר מפורש \\
+שיפור בסיסי מעל אוילר & לא & מוגבלת & $O(h^2)$ & \textenglish{RK2} (נקודת אמצע) \\
+ברירת המחדל לבעיות לא-קשיחות & לא (סחיפה איטית) & מוגבלת & $O(h^4)$ & \textenglish{RK4 / RK45 (ode45)} \\
+בעיות קשיחות ורב-סקאלות & לא (דעיכה) & בלתי מותנית & $O(h)$ עד $O(h^5)$ & אימפליסיטי\newline(\textenglish{ode23s, ode15s}) \\
+אוסצילטורים, מסלולים ובעיית $N$ גופים & \textbf{כן} ($|\lambda|=1$) & מוגבלת ($\omega_0 h < 2$) & $O(h^2)$ & ורלה\newline\textenglish{St\"ormer--Verlet / Leapfrog} \\
+\bottomrule
+\end{tabular}
+\caption{טבלת סיכום והשוואה של משפחות הפותרים הנומריים לבעיות תנאי התחלה (\textenglish{IVP}).}
+\label{tab:master_ode_summary}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 6: BOUNDARY VALUE PROBLEMS & THE SHOOTING METHOD
+% ==============================================================================
+\clearpage
+
+\section{בעיות תנאי שפה (\textenglish{BVP}) ושיטת הירי (\textenglish{Shooting})}
+
+בניגוד לבעיות תנאי ההתחלה שנדונו בפרקים~1--5 — שבהן כל המידע הדרוש ליציאה לדרך (מיקום ונגזרותיו) נתון בנקודה אחת — בפיזיקה ובמתמטיקה שימושית נפוצות מאוד \textbf{בעיות תנאי שפה} (\textenglish{Boundary Value Problems, BVP}), כגון מציאת מצבי שיווי משקל, משוואת פואסון, או בעיות ערכים עצמיים. בבעיות אלו הנתונים מפוצלים בין שתי נקודות קצה שונות של התחום (למשל $x=0$ ו-$x=1$), ולכן אי-אפשר להתחיל צעידה נומרית ישירה מקצה אחד לקצה השני. פרק זה מציג את האופי המתמטי הייחודי של בעיות שפה ואת השיטה הראשונה לפתרונן — \textbf{שיטת הירי} (\textenglish{Shooting method}).
+
+\subsection[ניסוח בעיית תנאי השפה והקושי באינטגרציה ישירה]{ניסוח בעיית תנאי השפה והקושי באינטגרציה ישירה\tsnine{00:00:00}}
+
+כבעיית בוחן קלאסית לא-ליניארית המדגימה את כל המנגנונים המרכזיים של פתרון \textenglish{BVP}, נבחן את המשוואה הדיפרנציאלית מסדר שני
+\begin{equation}
+\label{eq:bvp_benchmark}
+y''(x) = \frac{3}{2}y^2(x), \qquad y(0) = 4, \qquad y(1) = 1,
+\end{equation}
+שבה המטרה היא למצוא נומרית את הפונקציה $y(x)$ בכל נקודה בקטע $x \in [0,1]$.
+
+בדומה לפרק~1, הצעד הראשון הוא המרת המשוואה מסדר שני למערכת של שתי משוואות מצומדות מסדר ראשון באמצעות הגדרת משתנה הנגזרת $S(x) \equiv y'(x)$:
+\begin{equation}
+\label{eq:bvp_first_order}
+y' = S, \qquad S' = \frac{3}{2}y^2, \qquad y(0) = 4, \qquad y(1) = 1.
+\end{equation}
+אילו היה נתון הערך ההתחלתי של הנגזרת $S(0)$, ניתן היה להפעיל מיד כל פותר \textenglish{IVP} מהפרקים הקודמים. לדוגמה, בצעד ראשון של אוילר מפורש במרווח $h$:
+\begin{equation}
+\label{eq:bvp_euler_blocked}
+\frac{y(x+h)-y(x)}{h} = S(x), \qquad \frac{S(x+h)-S(x)}{h} = \frac{3}{2}y^2(x),
+\end{equation}
+שהצבתו ב-$x=0$ נותנת
+\begin{equation}
+\label{eq:bvp_first_step}
+y(h) = 4 + h\,S(0), \qquad S(h) = S(0) + \frac{3h}{2}\cdot 4^2 = S(0) + 24h.
+\end{equation}
+המכשול המהותי ב-\eqref{eq:bvp_first_step} ברור: \textbf{הגודל $S(0)$ אינו נתון}, ובמקומו נתונה דרישה בקצה הרחוק, $y(1)=1$. יתר על כן, בניגוד למשפט הקיום והיחידות המקומי של בעיות \textenglish{IVP} סדירות, בעיות \textenglish{BVP} (ובפרט בעיות לא-ליניאריות כגון~\eqref{eq:bvp_benchmark}) עשויות להכיל \textbf{ריבוי פתרונות} שונים המקיימים את אותם תנאי שפה, או לחלופין להיעדר פתרון כלל אם תנאי השפה אינם מתיישבים עם המשוואה (במקרה של אי-קיום, כל שיטה נומרית תתבדר או תיכשל בהתכנסות). להשארת $S(0)$ כפרמטר אלגברי לאורך כל צעדי האינטגרציה אין מעשיות נומרית משום שהביטוי הפולינומי מתנפח במהירות.
+
+\subsection[שיטת הירי בממד אחד: רדוקציה לחיפוש שורש]{שיטת הירי בממד אחד: רדוקציה לחיפוש שורש\tsnine{00:06:23}}
+
+הרעיון העומד בבסיס \textbf{שיטת הירי} דומה לטיווח מרגמה אל מטרה: מנחשים ערך ניסיוני $S_0$ לשיפוע ההתחלתי $S(0)$, פותרים את מערכת~\eqref{eq:bvp_first_order} כבעיית \textenglish{IVP} רגילה מ-$x=0$ עד $x=1$ (באמצעות \textenglish{RK4}, \textenglish{ode45} או כל פותר מתאים אחר), ובודקים באיזה גובה פגע המסלול בקו $x=1$. עבור הבעיה~\eqref{eq:bvp_benchmark}, ניחוש $S_0=-7$ עובר \emph{מעל} המטרה ($y(1)\approx 3.64 > 1$), ואילו $S_0=-9$ עובר \emph{מתחת} למטרה ($y(1)\approx -0.96 < 1$), מה שמעיד על קיום פתרון ביניהם.
+
+כדי להפוך ניסוי וטעייה אינטואיטיבי לאלגוריתם שיטתי, מגדירים את \textbf{פונקציית הסטייה בשפה} ומבצעים רדוקציה מלאה של בעיית השפה לבעיית חיפוש שורש:
+
+\begin{defbox}[breakable=false]{רדוקציית בעיית שפה לבעיית חיפוש שורש בשיטת הירי}
+עבור בעיית השפה~\eqref{eq:bvp_first_order}, נגדיר את פונקציית הסטייה (\textenglish{shooting discrepancy}) כתלות בניחוש השיפוע ההתחלתי $S_0 \equiv S(0)$:
+\begin{equation}
+\label{eq:shooting_discrepancy_1d}
+F(S_0) \equiv y\bigl(x=1 \;\big|\; y(0)=4,\; S(0)=S_0\bigr) - 1.
+\end{equation}
+מציאת פתרון לבעיית השפה שקולה למציאת שורש של המשוואה הסקלרית
+\begin{equation}
+\label{eq:shooting_root_1d}
+F(S_0) = 0.
+\end{equation}
+לפונקציה $F(S_0)$ אין לרוב ביטוי אנליטי סגור: כל הערכה בודדת של $F(S_0)$ מחייבת הרצה מלאה של פותר \textenglish{IVP} (כגון \textenglish{RK4}) על פני הקטע $[0,1]$.
+\end{defbox}
+
+בממד אחד (פרמטר חסר יחיד $S_0$), ניתן לפתור את~\eqref{eq:shooting_root_1d} בכל אלגוריתם סטנדרטי לחיפוש שורשים:
+\begin{itemize}
+  \item \textbf{שיטת התיחום / חצייה (\textenglish{Bracketing / Bisection}):} לאחר שזוהו שני ניחושים בעלי סימן הפוך של $F(S_0)$ (למשל $F(-7)\approx +2.64 > 0$ ו-$F(-9)\approx -1.96 < 0$), חוצים את הקטע שוב ושוב עד להגעה לסבילות המבוקשת. השיטה יציבה ובטוחה בתנאי שהפונקציה רציפה בתחום התיחום.
+  \item \textbf{שיטת ניוטון–רפסון (או המיתר):} מתכנסת מהר בהרבה סביב השורש, ומחייבת הערכה נומרית של הנגזרת $\mathrm{d}F/\mathrm{d}S_0$.
+\end{itemize}
+
+הדוגמה~\eqref{eq:bvp_benchmark} ממחישה היטב גם את תופעת \textbf{ריבוי הפתרונות}: כפי שמוצג באיור~\ref{fig:bvp_shooting}, למשוואה שני שורשים שונים לחלוטין של $F(S_0)=0$ — האחד ב-$S_0 = -8$ (פתרון מונוטוני חיובי) והשני ב-$S_0 \approx -35.86$ (מסלול הצולל לערכים שליליים עמוקים עד $y_{\min}\approx -10.69$ סביב $x\approx 0.54$ ועולה חזרה כדי לפגוע ב-$(1,1)$). איור~\ref{fig:bvp_shooting} (סעיף~\textenglish{(a)}) מראה את מסלולי הירי המדויקים במישור $(x,y)$, ואיור~\ref{fig:bvp_shooting} (סעיף~\textenglish{(b)}) מציג את פונקציית הסטייה $F(S_0)$ ואת שני שורשיה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_bvp_shooting.pdf}
+\end{english}
+\caption{פתרון בעיית השפה הלא-ליניארית $y''=\frac{3}{2}y^2$ עם $y(0)=4,\; y(1)=1$ בשיטת הירי. \textenglish{(a)} מסלולי האינטגרציה $y(x)$ עבור ניחושי ירי שונים: $S_0=-7$ (אדום מקווקו-מנוקד, עובר מעל המטרה), $S_0=-9$ (כתום מנוקד, עובר מתחת), הפתרון הראשון $S_0=-8$ (כחול רציף) והפתרון השני $S_0\approx -35.86$ (אפור מקווקו). \textenglish{(b)} פונקציית הסטייה $F(S_0)=y(1;S_0)-1$: שני השורשים ב-$S_0=-8$ וב-$S_0\approx -35.86$ (עיגולים אדומים) ואזור תיחום (כתום בהיר) סביב השורש הראשון.}
+\label{fig:bvp_shooting}
+\end{figure}
+
+\begin{aibox}[breakable=false]{אימות הפתרון האנליטי המדויק ומקור שני הענפים}
+עבור הענף הראשון של~\eqref{eq:bvp_benchmark} קיים פתרון אנליטי סגור ופשוט:
+\[
+y(x) = \frac{4}{(1+x)^2}.
+\]
+בדיקה ישירה מאשרת את תנאי השפה $y(0)=4$ ו-$y(1)=4/2^2=1$, את השיפוע ההתחלתי המדויק $y'(x)=-8/(1+x)^3 \implies S_0 = y'(0) = -8$, ואת קיום המשוואה הדיפרנציאלית $y''(x)=24/(1+x)^4 = \frac{3}{2}\bigl(4/(1+x)^2\bigr)^2 = \frac{3}{2}y^2(x)$. קיומו של הענף השני ($S_0\approx -35.8585$) נובע מכך ש-$y''=\frac{3}{2}y^2 \ge 0$ בכל מקום (העקומה תמיד קמורה כלפי מעלה): אם "יורים" כלפי מטה בחוזקה מספקת, $y(x)$ חוצה את האפס לערכים שליליים גדולים שבהם $y^2$ גדול מאוד, והקמירות החזקה מקפיצה את המסלול חזרה מעלה בדיוק אל הנקודה $(1,1)$.
+\end{aibox}
+
+\subsection[שיטת הירי במערכות מצומדות (ניוטון--רפסון רב-ממדי)]{שיטת הירי במערכות מצומדות (ניוטון--רפסון רב-ממדי)\tsnine{00:13:09}}
+
+כאשר בעיית השפה כוללת יותר מפרמטר התחלתי חסר אחד, שיטת התיחום החד-ממדית אינה ישימה עוד, ונדרש חיפוש שורש רב-ממדי באמצעות \textbf{שיטת ניוטון–רפסון המטריציאלית}. נדגים זאת על מערכת מצומדת של שתי משוואות מסדר שני:
+\begin{equation}
+\label{eq:bvp_2d_system}
+y_1'' = f(y_1, y_2, y_1', y_2'), \qquad y_2'' = g(y_1, y_2, y_1', y_2'),
+\end{equation}
+עם ארבעה תנאי שפה נתונים: $y_1(0),\; y_2(0)$ בקצה השמאלי ו-$y_1(1),\; y_2(1)$ בקצה הימני. הגדרת $S_1\equiv y_1'$ ו-$S_2\equiv y_2'$ ממירה את~\eqref{eq:bvp_2d_system} למערכת בת ארבע משוואות מסדר ראשון:
+\begin{equation}
+\label{eq:bvp_2d_first_order}
+y_1' = S_1, \qquad y_2' = S_2, \qquad S_1' = f(y_1, y_2, S_1, S_2), \qquad S_2' = g(y_1, y_2, S_1, S_2),
+\end{equation}
+שבה שני הפרמטרים החסרים ב-$x=0$ הם $S_1(0)$ ו-$S_2(0)$. בהתאם לכך מגדירים שתי פונקציות סטייה ב-$x=1$ שיש לאפס \emph{בו-זמנית}:
+\begin{equation}
+\label{eq:shooting_discrepancy_2d}
+\begin{aligned}
+F_1\bigl(S_1(0), S_2(0)\bigr) &= y_1\bigl(1 \;\big|\; S_1(0), S_2(0)\bigr) - y_1(1) = 0, \\
+F_2\bigl(S_1(0), S_2(0)\bigr) &= y_2\bigl(1 \;\big|\; S_1(0), S_2(0)\bigr) - y_2(1) = 0.
+\end{aligned}
+\end{equation}
+
+מכיוון ש-$F_1, F_2$ נתונות רק דרך אינטגרציה נומרית, ארבע הנגזרות החלקיות של מטריצת היעקוביאן מחושבות \textbf{נומרית} באמצעות הפרעה קטנה $\delta S_{j0}$ בכל אחד מרכיבי הניחוש הנוכחי $(S_{10}, S_{20})$ והרצה חוזרת של פותר ה-\textenglish{IVP}:
+\begin{equation}
+\label{eq:shooting_num_jac}
+\frac{\partial F_i}{\partial S_{10}} \approx \frac{F_i(S_{10}+\delta S_{10}, S_{20}) - F_i(S_{10}, S_{20})}{\delta S_{10}}, \qquad
+\frac{\partial F_i}{\partial S_{20}} \approx \frac{F_i(S_{10}, S_{20}+\delta S_{20}) - F_i(S_{10}, S_{20})}{\delta S_{20}},
+\end{equation}
+עבור $i=1,2$ (כלומר הרצה בסיסית אחת ועוד הרצה לכל משתנה — סך הכול $3$ הרצות לאיטרציה בשני ממדים, ובאופן כללי $d+1$ הרצות עבור $d$ פרמטרים חסרים).
+
+פיתוח טיילור לסדר ראשון סביב הניחוש הנוכחי $(S_1, S_2)$ נותן
+\begin{equation}
+\label{eq:shooting_nr_taylor}
+F_i(S_1 + \Delta S_1, S_2 + \Delta S_2) \approx F_i(S_1, S_2) + \Delta S_1 \frac{\partial F_i}{\partial S_1} + \Delta S_2 \frac{\partial F_i}{\partial S_2}, \qquad i=1,2.
+\end{equation}
+הדרישה כי הקירוב הליניארי יתאפס מגדירה את צעד העדכון של ניוטון–רפסון:
+
+\begin{defbox}[breakable=false]{צעד ניוטון–רפסון רב-ממדי בשיטת הירי}
+וקטור התיקון $(\Delta S_1, \Delta S_2)^T$ לניחוש הנוכחי נקבע על ידי פתרון המערכת הליניארית
+\begin{equation}
+\label{eq:shooting_nr_matrix}
+\begin{pmatrix}
+\dfrac{\partial F_1}{\partial S_1} & \dfrac{\partial F_1}{\partial S_2} \\[8pt]
+\dfrac{\partial F_2}{\partial S_1} & \dfrac{\partial F_2}{\partial S_2}
+\end{pmatrix}
+\begin{pmatrix} \Delta S_1 \\ \Delta S_2 \end{pmatrix}
+= -\begin{pmatrix} F_1(S_1, S_2) \\ F_2(S_1, S_2) \end{pmatrix},
+\end{equation}
+ולאחר מכן מעדכנים $(S_1, S_2) \leftarrow (S_1+\Delta S_1,\; S_2+\Delta S_2)$ וחוזרים על התהליך (חישוב מחדש של $\vec{F}$ ושל היעקוביאן) עד להתכנסות. ההכללה למספר שרירותי $d$ של תנאי שפה חסרים זהה לחלוטין: $J\,\Delta\vec{S} = -\vec{F}(\vec{S})$.
+\end{defbox}
+
+תכונה חשובה של~\eqref{eq:shooting_nr_matrix} היא שב\textbf{בעיות שפה ליניאריות} (שבהן המשוואה הדיפרנציאלית ליניארית ב-$y_i$ ובנגזרותיהן — מקרה נפוץ מאוד בפיזיקה), פונקציות הסטייה $F_i(\vec{S}_0)$ ליניאריות (אפיניות) במדויק בפרמטרי ההתחלה. לכן פיתוח הסדר הראשון~\eqref{eq:shooting_nr_taylor} מדויק, ו\textbf{צעד אחד בלבד של ניוטון–רפסון מביא ישירות אל הפתרון הנכון} (עד כדי שגיאות הגזירה והאינטגרציה הנומריות).
+
+\subsection[ירי לנקודת מפגש פנימית ושיקולי עלות חישובית]{ירי לנקודת מפגש פנימית ושיקולי עלות חישובית\tsnine{00:21:20}}
+
+לעיתים אי-אפשר להשלים אינטגרציה ישירה מקצה $x=0$ ועד הקצה $x=1$ — למשל בשל נקודה סינגולרית באחד הקצוות או גידול אקספוננציאלי חריף ההופך את המסלול ללא-יציב לאורך כל התחום. במקרים אלו בוחרים נקודת מפגש פנימית $x_m \in (0,1)$ ומאנטגרלים \textbf{משני הקצוות במקביל}: קדימה מ-$x=0$ עם הנתון $y(0)$ וניחוש $S(0)$, ואחורה מ-$x=1$ עם הנתון $y(1)$ וניחוש $S(1)$, כמתואר באיור~\ref{fig:shooting_fitting_point}. כדי ששני הענפים יתלכדו לפתרון חלק יחיד, דורשים התאמה של \emph{גם} הערך וגם הנגזרת בנקודת המפגש:
+\begin{equation}
+\label{eq:fitting_point_match}
+F_1\bigl(S(0), S(1)\bigr) = y_L(x_m) - y_R(x_m) = 0, \qquad F_2\bigl(S(0), S(1)\bigr) = S_L(x_m) - S_R(x_m) = 0,
+\end{equation}
+שנפתרת שוב באמצעות ניוטון–רפסון הדו-ממדי~\eqref{eq:shooting_nr_matrix}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=1.02]
+  % Axes
+  \draw[->, slate, thick] (-0.3, 0) -- (7.6, 0) node[right, black] {$x$};
+  \draw[->, slate, thick] (0, -0.3) -- (0, 3.6) node[above, black] {$y$};
+
+  % Vertical dashed line at x_m and x=1
+  \draw[dashed, slate, thin] (3.6, 0) -- (3.6, 3.3);
+  \draw[dotted, slate, thin] (6.8, 0) -- (6.8, 1.3);
+  \node[below left, font=\small] at (-0.04, -0.04) {$0$};
+  \node[below, font=\small, ochre] at (3.6, -0.05) {$x_m$};
+  \node[below, font=\small] at (6.8, -0.05) {$1$};
+
+  % Left trajectory (forward shooting from x=0)
+  \draw[navy, very thick] (0, 3.0) .. controls (1.2, 2.3) and (2.4, 2.05) .. (3.6, 2.0);
+  \draw[->, navy, thick, shortarrow] (1.6, 2.25) -- (2.15, 2.13);
+  \fill[navy] (0, 3.0) circle (2.8pt);
+  \node[right=4pt, font=\footnotesize, navy, align=left] at (0.05, 3.08) {$y(0)=4,\; S(0)$};
+  \fill[navy] (3.6, 2.0) circle (2.5pt);
+  \node[above left, font=\footnotesize, navy] at (3.55, 2.05) {$y_L(x_m)$};
+
+  % Right trajectory (backward shooting from x=1)
+  \draw[burgundy, very thick] (6.8, 1.1) .. controls (5.6, 1.15) and (4.5, 1.25) .. (3.6, 1.45);
+  \draw[->, burgundy, thick, shortarrow] (5.3, 1.18) -- (4.75, 1.25);
+  \fill[burgundy] (6.8, 1.1) circle (2.8pt);
+  \node[above, font=\footnotesize, burgundy] at (6.5, 1.32) {$y(1)=1,\; S(1)$};
+  \fill[burgundy] (3.6, 1.45) circle (2.5pt);
+  \node[below left, font=\footnotesize, burgundy] at (3.55, 1.42) {$y_R(x_m)$};
+
+  % Mismatch bracket at x_m
+  \draw[<->, ochre, thick, shortarrow] (3.6, 1.52) -- (3.6, 1.93);
+  \node[right=4pt, font=\footnotesize, ochre, lblbg=ochre, align=center] at (3.72, 2.75) {\texthebrew{תנאי התאמה בנקודת המפגש}\\ $y_L = y_R,\; S_L = S_R$};
+  \draw[->, ochre, thin, shortarrow] (4.3, 2.35) -- (3.72, 1.78);
+\end{tikzpicture}
+\end{english}
+\caption{ירי לנקודת מפגש פנימית (\textenglish{shooting to a fitting point}): אינטגרציה קדימה מ-$x=0$ (כחול) ואינטגרציה אחורה מ-$x=1$ (אדום) עד לנקודה $x_m$. בנקודת המפגש מאפסים בו-זמנית את אי-ההתאמה הן בערך $y$ והן בשיפוע $S=y'$.}
+\label{fig:shooting_fitting_point}
+\end{figure}
+
+מבחינת עלות חישובית, עבור מערכות \textenglish{ODE} קטנות עד בינוניות, הרצה חוזרת של פותר \textenglish{IVP} בתוך לולאת ניוטון–רפסון אורכת במחשבים מודרניים שברירי שנייה. מנגד, בבעיות פיזיקליות עתירות משתנים או רגישות במיוחד (בדומה לסימולציות בטיחות של ליבות כורים גרעיניים, הדורשות מיליארדי מסלולי נייטרונים כדי לכמת במדויק את קירבת מקדם ההכפלה $k$ לסף הקריטיות $k=1$), העלות החישובית הופכת לשיקול מרכזי המצדיק לעיתים מעבר לאלגוריתמים גלובליים יעילים יותר.
+
+% ==============================================================================
+% CHAPTER 7: THE RELAXATION METHOD & SPARSE JACOBIAN STRUCTURE
+% ==============================================================================
+\clearpage
+
+\section{שיטת הרלקסציה (\textenglish{Relaxation}) ומבנה היעקוביאן הדליל}
+
+גישה חלופית ועקרונית לפתרון בעיות תנאי שפה היא \textbf{שיטת הרלקסציה} (\textenglish{Relaxation method}), המוכרת גם כשיטת ההפרשים הסופיים ל-\textenglish{BVP}. במקום לצעוד מקצה אחד אל הקצה האחר ולקוות לפגיעה במטרה, שיטת הרלקסציה \textbf{כופה מראש את שני תנאי השפה יחד}, פורשת סריג נקודות על פני כל התחום, ומתאימה ("מרפה") את כל ערכי הפונקציה והנגזרת בו-זמנית עד שמשוואות ההפרשים מתקיימות בכל תתי-המקטעים.
+
+\subsection[דיסקרטיזציה ממורכזת על סריג וספירת נעלמים]{דיסקרטיזציה ממורכזת על סריג וספירת נעלמים\tsnine{00:30:50}}
+
+נחזור אל בעיית הבוחן~\eqref{eq:bvp_first_order}: $y'=S$, $S'=\frac{3}{2}y^2$ בקטע $[0,1]$ עם $y(0)=4$ ו-$y(1)=1$. מחלקים את התחום $[0,1]$ ל-$N$ תתי-קטעים שווים באורך $h = 1/N$, עם $N+1$ נקודות סריג $x_n = nh$ ($n = 0, 1, \dots, N$). חשוב להקפיד על ההבחנה בין \emph{הקואורדינטה} $x_n$ לבין \emph{אינדקס הנקודה} $n$: לדוגמה, בחלוקה הפדגוגית הפשוטה ביותר ל-$N=2$ מקטעים ($h=\frac{1}{2}$), הנקודות הן $x_0=0,\; x_1=\frac{1}{2},\; x_2=1$, ותנאי השפה הידועים הם $y_0=4$ ו-$y_2=1$ (ולא $y_1$!), כפי שממחיש איור~\ref{fig:relaxation_grid}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=1.08]
+  % Main grid line
+  \draw[thick, black] (0, 0) -- (8, 0);
+
+  % Nodes
+  \fill[navy] (0, 0) circle (3.2pt);
+  \fill[burgundy] (4, 0) circle (3.2pt);
+  \fill[navy] (8, 0) circle (3.2pt);
+
+  % Coordinate labels above
+  \node[left=10pt, font=\small\bfseries, slate] at (0, 0.55) {$x$:};
+  \node[above=8pt, font=\small] at (0, 0.1) {$0$};
+  \node[above=8pt, font=\small] at (4, 0.1) {$\tfrac{1}{2}$};
+  \node[above=8pt, font=\small] at (8, 0.1) {$1$};
+
+  % Index labels below
+  \node[left=10pt, font=\small\bfseries, slate] at (0, -0.55) {\texthebrew{אינדקס $n$:}};
+  \node[below=8pt, font=\small] at (0, -0.1) {$0$};
+  \node[below=8pt, font=\small] at (4, -0.1) {$1$};
+  \node[below=8pt, font=\small] at (8, -0.1) {$2$};
+
+  % Step width h = 1/2 bracket
+  \draw[<->, slate, thin, shortarrow] (0.15, 1.15) -- (3.85, 1.15) node[midway, above=2pt, font=\footnotesize, slate] {$h = \tfrac{1}{2}$};
+  \draw[<->, slate, thin, shortarrow] (4.15, 1.15) -- (7.85, 1.15) node[midway, above=2pt, font=\footnotesize, slate] {$h = \tfrac{1}{2}$};
+
+  % Known vs unknown callouts
+  \node[below=24pt, font=\footnotesize, align=center, navy] at (0, -0.25) {\texthebrew{ידוע: $y_0=4$}\\\texthebrew{נעלם: $S_0$}};
+  \node[below=24pt, font=\footnotesize, align=center, burgundy] at (4, -0.25) {\texthebrew{נעלמים:}\\$y_1,\; S_1$};
+  \node[below=24pt, font=\footnotesize, align=center, navy] at (8, -0.25) {\texthebrew{ידוע: $y_2=1$}\\\texthebrew{נעלם: $S_2$}};
+\end{tikzpicture}
+\end{english}
+\caption{חלוקת הקטע $[0,1]$ ל-$N=2$ תתי-מקטעים במרווח $h=\frac{1}{2}$ (אינדקסים $n=0,1,2$). ערכי הקצה $y_0=4$ ו-$y_2=1$ ידועים ונכפים מראש, ואילו ארבעת הערכים $y_1, S_0, S_1, S_2$ מהווים את הנעלמים של מערכת הרלקסציה.}
+\label{fig:relaxation_grid}
+\end{figure}
+
+בכל תת-מקטע $[x_n, x_{n+1}]$ מחליפים את הנגזרות בהפרש סופי ואת אגף ימין ב\textbf{ממוצע סימטרי (בלתי מוטה)} של קצות המקטע (שיטת נקודת האמצע / תיבת קלר), כדי לשמור על סימטריה בין קצה שמאל לקצה ימין ולקבל דיוק מסדר $O(h^2)$. עבור המשוואה הראשונה $y'=S$ מקבלים בשני המקטעים ($N=2$):
+\begin{equation}
+\label{eq:relax_y_eqs}
+\frac{y_1 - y_0}{h} = \frac{S_0 + S_1}{2}, \qquad \frac{y_2 - y_1}{h} = \frac{S_1 + S_2}{2},
+\end{equation}
+ועבור המשוואה השנייה $S'=\frac{3}{2}y^2$ מציבים את ממוצע $y$ בריבוע (כלומר $\bigl(\frac{y_n+y_{n+1}}{2}\bigr)^2$):
+\begin{equation}
+\label{eq:relax_s_eqs}
+\frac{S_1 - S_0}{h} = \frac{3}{2}\left(\frac{y_1 + y_0}{2}\right)^2, \qquad \frac{S_2 - S_1}{h} = \frac{3}{2}\left(\frac{y_2 + y_1}{2}\right)^2.
+\end{equation}
+
+כעת נבדוק את מאזן המשוואות מול הנעלמים. בחלוקה ל-$N=2$ מקטעים התקבלו $4$ משוואות אלגבריות (\eqref{eq:relax_y_eqs}--\eqref{eq:relax_s_eqs}), ומאחר ש-$y_0$ ו-$y_2$ נתונים, מספר הנעלמים הוא בדיוק $4$: $y_1, S_0, S_1, S_2$. מאזן זה נשמר לכל מספר מקטעים $N$:
+
+\begin{rulebox}[breakable=false]{מאזן משוואות ונעלמים בשיטת הרלקסציה}
+בחלוקת הקטע $[0,1]$ ל-$N$ תתי-מקטעים ($N+1$ נקודות סריג) עבור מערכת בת שתי משוואות מסדר ראשון עם שני תנאי שפה ($y_0$ ו-$y_N$ ידועים):
+\begin{itemize}
+  \item \textbf{מספר המשוואות:} $2$ משוואות הפרשים לכל תת-מקטע $\Longrightarrow$ סך הכול $\mathbf{2N}$ משוואות.
+  \item \textbf{מספר הנעלמים:} $(N-1)$ ערכי $y_n$ פנימיים ועוד $(N+1)$ ערכי נגזרת $S_n$ $\Longrightarrow$ סך הכול $\mathbf{2N}$ נעלמים.
+\end{itemize}
+לדוגמה: עבור $N=2$ מתקבלות $4$ משוואות, עבור $N=3$ מתקבלות $6$, עבור $N=4$ מתקבלות $8$, ועבור רשת צפופה עם $h=0.01$ ($N=100$) מתקבלת מערכת סגורה של $\mathbf{200}$ משוואות ב-$\mathbf{200}$ נעלמים.
+\end{rulebox}
+
+\subsection[ניסוח מערכת ניוטון--רפסון והיעקוביאן המפורש]{ניסוח מערכת ניוטון--רפסון והיעקוביאן המפורש\tsnine{00:40:20}}
+
+כמו בשיטת הירי, גם שיטת הרלקסציה ממפה את בעיית השפה ל\textbf{חיפוש שורש משותף} של מערכת משוואות אלגבריות — אלא שכאן המערכת היא מפורשת ובעלת ממד גדול ($2N$). אם ה-\textenglish{ODE} ליניארית, משוואות ההפרשים מהוות מערכת אלגברית ליניארית הנפתרת ישירות בפעם אחת; בבעיה הלא-ליניארית~\eqref{eq:bvp_benchmark} פותרים אותן באמצעות \textbf{ניוטון–רפסון רב-ממדי}.
+
+כפל משוואות~\eqref{eq:relax_y_eqs}--\eqref{eq:relax_s_eqs} ב-$h$ והעברת כל האיברים לאגף שמאל מגדירים את ארבע פונקציות השארית $F_1, F_2, F_3, F_4$ שעליהן להתאפס בו-זמנית (משמאל הצורה הכללית, ומימין ההצבה המספרית עבור $h=\frac{1}{2}$, $y_0=4$ ו-$y_2=1$):
+\begin{equation}
+\label{eq:relax_residuals}
+\begin{aligned}
+F_1 &= y_1 - y_0 - \frac{h}{2}S_0 - \frac{h}{2}S_1
+     &&= y_1 - 4 - \frac{1}{4}S_0 - \frac{1}{4}S_1 = 0, \\
+F_2 &= y_2 - y_1 - \frac{h}{2}S_1 - \frac{h}{2}S_2
+     &&= 1 - y_1 - \frac{1}{4}S_1 - \frac{1}{4}S_2 = 0, \\
+F_3 &= S_1 - S_0 - \frac{3h}{8}(y_1 + y_0)^2
+     &&= S_1 - S_0 - \frac{3}{16}(y_1 + 4)^2 = 0, \\
+F_4 &= S_2 - S_1 - \frac{3h}{8}(y_2 + y_1)^2
+     &&= S_2 - S_1 - \frac{3}{16}(1 + y_1)^2 = 0.
+\end{aligned}
+\end{equation}
+יתרון משמעותי על פני שיטת הירי הוא שכל הפונקציות ב-\eqref{eq:relax_residuals} נתונות בביטוי אלגברי סגור, ולכן \textbf{מטריצת היעקוביאן מחושבת אנליטית במדויק} (ללא צורך בגזירה נומרית או באינטגרציות חוזרות). גזירה חלקית של $F_1,\dots,F_4$ לפי וקטור הנעלמים $\vec{V} = (y_1, S_0, S_1, S_2)^T$ מניבה את מערכת העדכון המפורשת:
+
+\begin{defbox}[breakable=false]{מערכת ניוטון–רפסון של שיטת הרלקסציה (עבור $N=2$)}
+מתחילים מניחוש ראשוני עבור וקטור הנעלמים $(y_1, S_0, S_1, S_2)$, מחשבים את השאריות $F_1,\dots,F_4$ לפי~\eqref{eq:relax_residuals}, ופותרים בכל איטרציה את המערכת הליניארית $J\,\Delta\vec{V} = -\vec{F}$:
+\begin{equation}
+\label{eq:relax_nr_4x4}
+\begin{pmatrix}
+1 & -\dfrac{h}{2} & -\dfrac{h}{2} & 0 \\[8pt]
+-1 & 0 & -\dfrac{h}{2} & -\dfrac{h}{2} \\[8pt]
+-\dfrac{3h}{4}(y_1 + y_0) & -1 & 1 & 0 \\[8pt]
+-\dfrac{3h}{4}(y_2 + y_1) & 0 & -1 & 1
+\end{pmatrix}
+\begin{pmatrix} \Delta y_1 \\ \Delta S_0 \\ \Delta S_1 \\ \Delta S_2 \end{pmatrix}
+=
+-\begin{pmatrix} F_1 \\ F_2 \\ F_3 \\ F_4 \end{pmatrix}_{\!y_1, S_0, S_1, S_2},
+\end{equation}
+(שבה עבור $h=\frac{1}{2},\; y_0=4,\; y_2=1$ מתקבלים $-\frac{h}{2}=-\frac{1}{4}$, $-\frac{3h}{4}(y_1+y_0)=-\frac{3}{8}(y_1+4)$, ו-$-\frac{3h}{4}(y_2+y_1)=-\frac{3}{8}(1+y_1)$). לאחר מציאת וקטור התיקון, מעדכנים:
+\begin{equation}
+\label{eq:relax_update_vars}
+y_1 \leftarrow y_1 + \Delta y_1, \qquad
+S_0 \leftarrow S_0 + \Delta S_0, \qquad
+S_1 \leftarrow S_1 + \Delta S_1, \qquad
+S_2 \leftarrow S_2 + \Delta S_2,
+\end{equation}
+וחוזרים על האיטרציה עד ש-$|\vec{F}|$ ו-$|\Delta\vec{V}|$ קטנים מהסבילות הנדרשת.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{בדיקה נומרית של התכנסות שיטת הרלקסציה ($N=2$ עד $N=100$)}
+הפעלת אלגוריתם ניוטון–רפסון~\eqref{eq:relax_nr_4x4} על הדוגמה $N=2$ ($h=\frac{1}{2}$) החל מפרופיל ליניארי פשוט (\mbox{$y_1=2.5$}, \mbox{$S_n=-3$}) מתכנסת בתוך $4$ איטרציות בלבד (לדיוק $10^{-13}$) לערכים
+\[
+y_1 \approx 1.6047, \qquad S_0 \approx -7.7355, \qquad S_1 \approx -1.8455, \qquad S_2 \approx -0.5734.
+\]
+כצפוי מרשת גסה של שני מקטעים בלבד, השגיאה בנקודת האמצע יחסית לפתרון המדויק $y(\tfrac{1}{2}) = 4/(1.5)^2 \approx 1.7778$ היא $0.173$. ואולם עם עידון הרשת, בזכות הדיסקרטיזציה הממורכזת, השגיאה המרבית צונחת בדיוק ריבועי $O(h^2)$: עבור $N=4$ השגיאה היא $0.0444$, עבור $N=16$ היא $2.62\times 10^{-3}$, ועבור $N=100$ ($h=0.01$) היא מגיעה ל-$6.70\times 10^{-5}$ ($S_0\approx -7.9999$) — עדיין ב-$4$ איטרציות ניוטון–רפסון בלבד. בבחירת ניחוש התחלתי הצולל לערכים שליליים, הרלקסציה ב-$N=100$ מתכנסת (ב-$6$ איטרציות) גם אל הענף השני ($S_0\approx -35.87$).
+\end{aibox}
+
+\subsection[דלילות היעקוביאן, רדוקציה מסדר גבוה ובחירת שיטה]{דלילות היעקוביאן, רדוקציה מסדר גבוה ובחירת שיטה\tsnine{00:53:24}}
+
+כדי להשיג דיוק גבוה נדרש $h$ קטן — למשל $N=100$ או $N=1000$, שבהם מטריצת היעקוביאן היא בגודל $200\times 200$ או $2000\times 2000$. לכאורה, פתרון מערכת ליניארית כללית בגודל $M\times M$ דורש $O(M^3)$ פעולות והופך לכבד מאוד כאשר $M$ גדל. אולם כאן נחשף המבנה המיוחד של שיטת הרלקסציה:
+
+\begin{itemize}
+  \item \textbf{דלילות קיצונית (\textenglish{Sparsity}):} כל משוואת הפרשים במקטע $[x_n, x_{n+1}]$ מערבת \emph{אך ורק את הנקודות השכנות} $n$ ו-$n+1$. לכן בכל שורה מתוך $2N$ עמודות יש לכל היותר \textbf{ארבעה איברים שונים מאפס} ($-1, +1, -\frac{h}{2}, -\frac{h}{2}$ במשוואות $y'$, ו-$-\frac{3h}{4}(y_n+y_{n+1})$ פעמיים ו-$-1, +1$ במשוואות $S'$; ובשני מקטעי הקצה אף שלושה בלבד משום ש-$y_0, y_N$ ידועים), וכל שאר האיברים הם אפסים.
+  \item \textbf{מבנה פסי / בלוק-אלכסוני (\textenglish{Block-Banded / Block-Diagonal Structure}):} אם מסדרים את המשתנים ואת המשוואות בסדר משולב לפי מיקום לאורך הסריג — כלומר $(S_0, y_1, S_1, y_2, S_2, \dots, S_N)$ וזוגות המשוואות $(F_{y,n}, F_{S,n})$ לכל מקטע $n$ — כל האיברים הלא-אפסיים מתרכזים ברצועה צרה של בלוקים חופפים לאורך האלכסון הראשי, כפי שממחיש איור~\ref{fig:bvp_relaxation} (סעיף~\textenglish{(a)}). אלגוריתמי אלימינציה ייעודיים למטריצות פסיות/בלוק-אלכסוניות (הכללה של אלגוריתם תומאס למטריצות תלת-אלכסוניות) פותרים את $J\,\Delta\vec{V}=-\vec{F}$ בסיבוכיות ליניארית $O(N)$ במקום $O(N^3)$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_bvp_relaxation.pdf}
+\end{english}
+\caption{תכונות המבנה וההתכנסות של שיטת הרלקסציה. \textenglish{(a)} תבנית האיברים השונים מאפס במטריצת היעקוביאן (גודל $16\times 16$ עבור $N=8$) בסידור המשולב $(S_0, y_1, S_1, \dots, S_8)$: משוואות $y'$ (כחול) ומשוואות $S'$ (אדום) יוצרות מבנה בלוק-אלכסוני צר בעוד שאר המטריצה אפסית לחלוטין. \textenglish{(b)} השגיאה המרבית $\max_n |y_n - y_{\mathrm{exact}}(x_n)|$ כפונקציה של מרווח הסריג $h=1/N$ בסקאלה לוגריתמית (כחול) בהשוואה לשיפוע ייחוס $O(h^2)$ (אדום מקווקו).}
+\label{fig:bvp_relaxation}
+\end{figure}
+
+\paragraph{הכלל האוניברסלי של רדוקציה לסדר ראשון.} גם עבור משוואות דיפרנציאליות מסדר שלישי או גבוה יותר — למשל $y''' = -y^3$ — אין מנסים להציב ישירות קירובי הפרשים לנגזרות גבוהות (או אינטרפולציה באמצעות מטריצת ונדרמונדה, הידועה בחוסר יציבות נומרית חמור). במקום זאת, הכלל הגורף באנליזה נומרית של \textenglish{ODE} (למעט היוצא מן הכלל הסימפלקטי של ורלה בפרק~5) הוא להמיר תחילה כל משוואה מסדר $m$ למערכת של $m$ משוואות מסדר ראשון (כגון $y'=S,\; S'=Q,\; Q'=-y^3$). מהלך זה אינו משנה את האלגוריתם כלל, אלא רק מגדיל את ממד המערכת הדלילה (מ-$2N$ ל-$mN$).
+
+\paragraph{בחירה בין שיטת הירי לשיטת הרלקסציה.} שתי השיטות ממפות את בעיית השפה לחיפוש שורש, אך נבדלות מהותית באופן שבו הן מנצלות את מבנה הבעיה, כפי שמסכמת טבלה~\ref{tab:bvp_comparison}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{R{5.1cm} R{5.1cm} R{3.6cm}}
+\toprule
+\textbf{שיטת הרלקסציה (\textenglish{Relaxation})} & \textbf{שיטת הירי (\textenglish{Shooting})} & \textbf{קריטריון} \\
+\midrule
+כפיית שני תנאי השפה מראש ופתרון סימולטני על כל הסריג & ניחוש תנאי התחלה חסרים ואינטגרציית \textenglish{IVP} מקצה לקצה & \textbf{עקרון פעולה} \\
+$2N$ נעלמים (ממד גדול, אך יעקוביאן אנליטי ודליל מאוד) & קטן ($1$ או $d$ פרמטרים חסרים);\newline יעקוביאן נומרי & \textbf{ממד חיפוש השורש} \\
+פותר מטריצה פסית/בלוק-אלכסונית ב-$O(N)$ לאיטרציה & הרצות חוזרות של \textenglish{RK4/ode45}\newline ($d+1$ הרצות לאיטרציה) & \textbf{עלות עיקרית} \\
+יציבה מאוד גם בבעיות בעלות צמיחה אקספוננציאלית או שכבות שפה & רגישה להתבדרות באינטגרציה (לעיתים מחייבת ירי לנקודת מפגש) & \textbf{יציבות ורגישות} \\
+דורשת ניחוש של פרופיל ראשוני מלא על כל הסריג & דורשת ניחוש של מספרים בודדים בלבד (קלה מאוד למימוש) & \textbf{פשטות וניחוש התחלתי} \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין שתי השיטות המרכזיות לפתרון בעיות תנאי שפה (\textenglish{BVP}) במשוואות דיפרנציאליות רגילות.}
+\label{tab:bvp_comparison}
+\end{table}
+
+\begin{rulebox}[breakable=false]{כלל האצבע המעשי לבחירת שיטת \textenglish{BVP} (\textenglish{Numerical Recipes})}
+כלל העבודה המקובל לפתרון בעיות תנאי שפה מנוסח באמרה הידועה: \textbf{"\textenglish{First shoot, then relax}" (קודם יורים, אחר כך נרגעים)}. מומלץ לנסות תחילה את שיטת הירי בזכות פשטות המימוש והשימוש הישיר בפותרי \textenglish{IVP} מוכנים (כגון \textenglish{ode45}); אם האינטגרציה מתבדרת, מפגינה רגישות קיצונית לניחוש ההתחלתי, או שמדובר בבעיה מורכבת שבה יש לכפות את תנאי השפה בו-זמנית — עוברים לשיטת הרלקסציה (הממומשת גם בפותר המובנה \textenglish{bvp4c} ובמקביליו).
+\end{rulebox}
+
+\end{document}

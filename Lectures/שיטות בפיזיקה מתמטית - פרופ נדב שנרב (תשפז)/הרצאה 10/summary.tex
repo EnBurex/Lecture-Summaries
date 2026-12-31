@@ -1,0 +1,649 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{שיטות בפיזיקה מתמטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{10}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=aIlQuD1TrNY}
+\newcommand{\pdftitletext}{שיטות בפיזיקה מתמטית — הרצאה 10: קירוב WKB למשוואת שרדינגר, נקודות מפנה וקוונטיזציית בוהר–זומרפלד}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' נדב שנרב \quad$\cdot$\quad אוניברסיטת בר-אילן \quad$\cdot$\quad \textenglish{23.12.2026}]{קירוב \textenglish{WKB} למשוואת שרדינגר, נקודות מפנה וקוונטיזציית בוהר--זומרפלד}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{מיפוי משוואת שרדינגר לצורת \textenglish{WKB}:} משוואת שרדינגר הבלתי תלויה בזמן $-\frac{\hbar^2}{2m} y'' + V(x)y = Ey$ נכתבת בצורה $\epsilon^2 y'' = Q(x)y$ עם $\epsilon^2 = \frac{\hbar^2}{2m}$ ו-$Q(x) = V(x) - E = -\frac{p(x)^2}{2m}$. בסדר האופטיקה הפיזיקלית ($S_0, S_1$), הפתרון האסימפטוטי הוא $y(x) \sim Q^{-1/4}\!\left[A e^{\frac{1}{\epsilon}\int^x \sqrt{Q}\,dt} + B e^{-\frac{1}{\epsilon}\int^x \sqrt{Q}\,dt}\right]$.
+  \item \textbf{בור פוטנציאל אינסופי באנרגיות גבוהות:} כאשר $E > \max_{[0,L]} V(x)$ אין נקודות מפנה ($Q < 0$ בכל הקטע), הפתרון מתנודד ותנאי השפה $y(0) = y(L) = 0$ מניבים את תנאי הקוונטיזציה $\int_0^L \sqrt{E_n - V(t)}\,dt = \epsilon n \pi$ ($n = 1, 2, 3, \dots$). לבור מרובע ($V = 0$) מתקבל הספקטרום המדויק $E_n = \frac{\hbar^2 \pi^2 n^2}{2mL^2}$.
+  \item \textbf{קריסה בנקודת מפנה וקירוב איירי המקומי:} בנקודה שבה $V(x_0) = E$ ($Q(x_0) = 0$, התאפסות האנרגיה הקינטית והיפוך המהירות הקלאסית), הגורם $Q^{-1/4}$ מתבדר וקירוב \textenglish{WKB} קורס. בקרבת נקודת מפנה לינארית $Q(x) \approx ax$ ($a > 0$), שינוי המשתנים $\tilde{x} = a^{1/3}\epsilon^{-2/3} x$ הופך את המשוואה למשוואת איירי $y''(\tilde{x}) = \tilde{x} y(\tilde{x})$, שפתרונה הכללי הוא $C_1 \mathrm{Ai}(\tilde{x}) + C_2 \mathrm{Bi}(\tilde{x})$.
+  \item \textbf{התאמה אסימפטוטית ונוסחת הקישור:} התאמת הפתרון הדועך מימין ($x > 0$) אל $\mathrm{Ai}(\tilde{x})$ בתחום החפיפה $\epsilon^{2/3} \ll x \ll 1$ מאפסת את $\mathrm{Bi}$ ($C_2 = 0$) וקובעת $C_1 = 2\sqrt{\pi}(\epsilon a)^{-1/6} B$. התאמה משמאל ($\epsilon^{2/3} \ll -x \ll 1$) מבטלת את כל הגורמים התלויים ב-$\epsilon$ וב-$a$ ומניבה את נוסחת הקישור האוניברסלית: אמפליטודה $D = 2B$ והזזת פאזה $\phi = \frac{\pi}{4}$.
+  \item \textbf{קוונטיזציית בוהר--זומרפלד וספקטרום בורות פוטנציאל:} התאמת הפתרון האוסצילטורי משתי נקודות המפנה $b < a$ של בור פוטנציאל כללי מניבה את תנאי הקוונטיזציה $\frac{1}{\epsilon}\int_b^a \sqrt{E_n - V(t)}\,dt = \left(n + \frac{1}{2}\right)\pi$ ($n = 0, 1, 2, \dots$), עם יחס סימטריה $\tilde{B} = (-1)^n B$. התנאי משחזר במדויק את ספקטרום האוסילטור ההרמוני $E_n = \left(n + \frac{1}{2}\right)\epsilon$ (ל-$V = \frac{x^2}{4}$), חוזה $E_n \propto \left[\epsilon\left(n + \frac{1}{2}\right)\right]^{4/3}$ לפוטנציאל הרביעי $V = \frac{x^4}{4}$, ומתכנס לגידול הריבועי $E_n \propto n^2$ בגבול הבור האינסופי.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.6cm} R{4.2cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+פונקציית הגל (פתרון משוואת שרדינגר החד-ממדית; מקביל ל-$\psi(x)$) & $y(x)$ \\
+פרמטר הפרעה קטן; במשוואת שרדינגר $\epsilon^2 = \frac{\hbar^2}{2m}$ & $\epsilon$ \\
+פונקציית הפוטנציאל, האנרגיה הכוללת ופונקציית המקדם $Q(x) = V(x) - E$ & $V(x),\; E,\; Q(x)$ \\
+מסת החלקיק, מהירות קלאסית ותנע קלאסי מקומי $\sqrt{2m(E - V(x))}$ & $m,\; v(x),\; p(x)$ \\
+איברי פיתוח \textenglish{WKB} במעריך: $y \sim \exp\!\left(\frac{1}{\epsilon} S_0 + S_1 + \epsilon S_2 + \cdots\right)$ & $S_0(x),\; S_1(x),\; S_2(x)$ \\
+רוחב בור הפוטנציאל האינסופי (תנאי שפה $y(0) = y(L) = 0$) & $L$ \\
+שיפוע לינארי של $Q(x) \approx ax$ בקרבת נקודת מפנה בראשית ($a > 0$) & $a$ \\
+נקודות מפנה קלאסיות בבור כללי ($b < a$), שבהן $Q(b) = Q(a) = 0$ & $b,\; a$ \\
+קואורדינטה מתוחה באזור הפנימי סביב נקודת מפנה, עם $\gamma = a^{1/3}\epsilon^{-2/3}$ & $\tilde{x} = \gamma x$ \\
+פונקציות איירי מהסוג הראשון והשני --- שני הפתרונות הבלתי תלויים של $y''(\tilde{x}) = \tilde{x} y$ & $\mathrm{Ai}(\tilde{x}),\; \mathrm{Bi}(\tilde{x})$ \\
+קבועי האינטגרציה בתחום האסור מימין ($A=0$ מ-$y(\infty)=0$) ובתחום האסור משמאל & $A,\; B,\; \tilde{B}$ \\
+מקדמי הפתרון הפנימי (איירי); תנאי ההתאמה הימני מאפס את $C_2$ & $C_1,\; C_2$ \\
+אמפליטודה ופאזה של פתרון \textenglish{WKB} האוסצילטורי בתחום המותר קלאסית & $C,\; D,\; \phi$ \\
+מספרים קוונטיים של רמות האנרגיה (לפי הקשר: $n' \ge 1$ או $n \ge 0$) & $n,\; n'$ \\
+קבוע פלאנק ($h = 2\pi\hbar$) וקבוע פלאנק המצומצם ($\hbar$) & $h,\; \hbar$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: WKB for the Schrödinger Equation and Infinite Potential Wells
+% ==============================================================================
+\section{קירוב \textenglish{WKB} למשוואת שרדינגר ובור פוטנציאל אינסופי}
+
+\subsection[תזכורת: קירוב WKB באופטיקה פיזיקלית]{תזכורת: קירוב \textenglish{WKB} באופטיקה פיזיקלית\timestamp{00:00:00}}
+
+נקודת המוצא לדיון היא משוואת דיפרנציאל רגילה לינארית הומוגנית מסדר שני שבה הפרמטר הקטן $\epsilon \ll 1$ כופל את הנגזרת הגבוהה ביותר:
+\begin{equation}
+  \epsilon^2 y''(x) = Q(x)\, y(x),
+  \label{eq:wkb_canonical}
+\end{equation}
+בצירוף תנאי שפה מתאימים על $y(x)$. כפי שפותח בדיון הקודם על שיטת \textenglish{WKB}, מציעים אנסאץ אקספוננציאלי בצורת טור אסימפטוטי בחזקות של $\epsilon$:
+\begin{equation}
+  y(x) \sim \exp\!\left(\frac{1}{\epsilon} S_0(x) + S_1(x) + \epsilon S_2(x) + \cdots\right), \qquad \epsilon \to 0.
+  \label{eq:wkb_ansatz}
+\end{equation}
+כאשר $\epsilon \to 0$, האיברים $\epsilon S_2(x)$ והסדרים הגבוהים יותר זניחים במעריך --- ולכן נשמר קשר האסימפטוטיות גם לאחר הפעלת האקספוננט --- בתנאי שהפונקציות $S_2(x), S_3(x), \dots$ אינן מתבדרות בתחום הדיון (למשל אינן גדלות כמו $\ln x$ כאשר $x \to \infty$ או מתבדרות בנקודה פנימית).
+
+תחת הנחת תקפות זו, קירוב \textbf{האופטיקה הפיזיקלית} (השומר את $S_0$ ואת $S_1$) מניב שני פתרונות אסימפטוטיים בלתי תלויים לינארית, שצירופם הלינארי הוא
+\begin{equation}
+  y(x) \sim \frac{A}{Q(x)^{1/4}} \exp\!\left(\frac{1}{\epsilon}\int^x \sqrt{Q(t)}\,dt\right)
+  + \frac{B}{Q(x)^{1/4}} \exp\!\left(-\frac{1}{\epsilon}\int^x \sqrt{Q(t)}\,dt\right),
+  \label{eq:wkb_general}
+\end{equation}
+כאשר הקבועים $A$ ו-$B$ נקבעים מתנאי השפה של הבעיה. הגבול התחתון של האינטגרל הוא שרירותי, שכן שינויו שקול לכפל בקבוע שניתן לספוג בתוך $A$ ו-$B$.
+
+\begin{aibox}[breakable=false]{תזכורת אלגברית: גזירת $S_0$, $S_1$ ותנאי התקפות של \textenglish{WKB}}
+גזירת האנסאץ~\eqref{eq:wkb_ansatz} פעמיים והצבה במשוואה~\eqref{eq:wkb_canonical} מניבות
+\[
+  \epsilon^2\!\left(\frac{1}{\epsilon} S_0'' + S_1'' + \cdots\right) + \epsilon^2\!\left(\frac{1}{\epsilon} S_0' + S_1' + \cdots\right)^2 = Q(x).
+\]
+השוואת מקדמי החזקות של $\epsilon$ מספקת:
+\begin{itemize}
+  \item \textbf{סדר $\mathcal{O}(1)$ (משוואת האייקונל):} $(S_0')^2 = Q(x) \implies S_0(x) = \pm \int^x \sqrt{Q(t)}\,dt$.
+  \item \textbf{סדר $\mathcal{O}(\epsilon)$ (משוואת ההסעה):} $2 S_0' S_1' + S_0'' = 0 \implies S_1' = -\frac{S_0''}{2 S_0'} = -\frac{Q'}{4Q} \implies S_1(x) = -\frac{1}{4}\ln Q(x) + \mathrm{const}$.
+\end{itemize}
+תנאי העקביות העצמית להזנחת האיבר הבא הוא $|\epsilon S_2(x)| \ll 1$, והתנאי המקומי הדרוש הוא $|\epsilon S_0''| \ll (S_0')^2$, כלומר $\epsilon |Q'(x)| \ll |Q(x)|^{3/2}$. תנאי זה מופר מיד כאשר $Q(x) \to 0$.
+\end{aibox}
+
+\subsection[ניסוח משוואת שרדינגר והגבול הסמי-קלאסי]{ניסוח משוואת שרדינגר והגבול הסמי-קלאסי\timestamp{00:03:08}}
+
+משוואת שרדינגר החד-ממדית הבלתי תלויה בזמן עבור פונקציית גל $y(x)$ (המסומנת כך במקום $\psi(x)$ לשמירת אחידות הסימון עם משוואה~\eqref{eq:wkb_canonical}) היא
+\begin{equation}
+  -\frac{\hbar^2}{2m}\frac{d^2 y}{dx^2} + V(x)\, y(x) = E\, y(x),
+  \label{eq:schrodinger}
+\end{equation}
+עם תנאי שפה המוכתבים מהפיזיקה של המערכת (התאפסות על קירות קשיחים או דעיכה ב-$\pm\infty$). בהעברת אגפים וכפל ב-$-1$ מתקבלת המשוואה
+\begin{equation}
+  \frac{\hbar^2}{2m} y''(x) = \bigl(V(x) - E\bigr)\, y(x),
+  \label{eq:schrodinger_wkb}
+\end{equation}
+הזהה בדיוק לצורה הקנונית~\eqref{eq:wkb_canonical} תחת הזיהויים
+\begin{equation}
+  \epsilon^2 = \frac{\hbar^2}{2m}, \qquad Q(x) = V(x) - E.
+  \label{eq:eps_Q_def}
+\end{equation}
+
+לפונקציה $Q(x)$ משמעות מכנית ישירה. מאחר ש-$E$ היא האנרגיה הכוללת ו-$V(x)$ היא האנרגיה הפוטנציאלית, ההפרש $-Q(x) = E - V(x)$ הוא האנרגיה הקינטית הקלאסית של החלקיק בנקודה $x$. מכאן נובעים המהירות הקלאסית המקומית והתנע הקלאסי המקומי:
+\begin{equation}
+  \frac{1}{2} m v(x)^2 = E - V(x) \implies v(x) = \sqrt{\frac{2}{m}\bigl(E - V(x)\bigr)}, \qquad p(x) = m v(x) = \sqrt{2m\bigl(E - V(x)\bigr)}.
+  \label{eq:classical_p}
+\end{equation}
+לפיכך, בתחום שבו $E > V(x)$ (התחום המותר קלאסית) מתקיים $\frac{1}{\epsilon}\sqrt{-Q(x)} = \frac{p(x)}{\hbar} = k(x)$, שהוא מספר הגל המקומי של דה-ברויי.
+
+מתי אכן מוצדק להתייחס ל-$\epsilon$ כפרמטר קטן? מאחר שלגודל $\epsilon^2 = \frac{\hbar^2}{2m}$ יש ממדים של $\mathrm{J\cdot m^2}$, ההשוואה הפיזיקלית הנכונה היא בין סקאלת האנרגיה הקינטית הקוונטית האופיינית $\frac{\hbar^2}{2mL^2}$ (עבור סקאלת אורך אופיינית $L$ שבה הפוטנציאל משתנה) לבין סקאלת האנרגיות $E$ או $V$. עבור אלקטרון ($m_e \approx 9.11 \times 10^{-31}\,\mathrm{kg}$, $\hbar \approx 1.055 \times 10^{-34}\,\mathrm{J\cdot s}$) מתקבל $\frac{\hbar^2}{2m_e} \approx 6.10 \times 10^{-39}\,\mathrm{J\cdot m^2}$: בסקאלות מאקרוסקופיות ($L \sim 1\,\mathrm{m}$) מדובר באנרגיה של כ-$3.8 \times 10^{-20}\,\mathrm{eV}$ --- קטנה בסדרי גודל רבים מאנרגיה אופיינית של $1\,\mathrm{eV}$ ($\approx 1.6 \times 10^{-19}\,\mathrm{J}$) --- ובסקאלת ננומטר ($L \sim 1\,\mathrm{nm}$) מדובר בכ-$0.038\,\mathrm{eV}$, בעוד שבסקאלה אטומית ($L \sim 1\,\mathring{\mathrm{A}}$) האנרגיה האופיינית מגיעה לכ-$3.81\,\mathrm{eV}$. במילים אחרות, הפרמטר חסר הממדים השולט בדיוק הקירוב הוא
+\[
+  \frac{\epsilon}{L\sqrt{E}} = \frac{\hbar}{L\sqrt{2mE}} = \frac{\lambda_{\mathrm{dB}}}{2\pi L} \ll 1,
+\]
+ולכן קירוב \textenglish{WKB} נעשה מדויק יותר ויותר הן בגבול הסמי-קלאסי ($\hbar \to 0$ או $m$ גדול) והן עבור \textbf{אנרגיות גבוהות} ($E \gg V$, שבהן אורך הגל המקומי קצר בהרבה מסקאלת ההשתנות של הפוטנציאל).
+
+\subsection[בור אינסופי עם פוטנציאל כללי באנרגיות גבוהות]{בור אינסופי עם פוטנציאל כללי באנרגיות גבוהות\timestamp{00:08:05}}
+
+כיישום ראשון נבחן חלקיק הכלוא בבור פוטנציאל אינסופי בקטע $[0, L]$, אך במקום רצפה שטוחה נרשה פוטנציאל שרירותי וחסום $V(x)$ בתוך הבור:
+\begin{equation}
+  V_{\mathrm{well}}(x) =
+  \begin{cases}
+    \infty, & x < 0, \\
+    V(x),   & 0 \le x \le L, \\
+    \infty, & x > L,
+  \end{cases}
+  \qquad\hebmath{עם תנאי השפה}\qquad y(0) = y(L) = 0.
+  \label{eq:inf_well_pot}
+\end{equation}
+נניח כי אנו מחפשים רמות אנרגיה גבוהות המקיימות $E > \max_{x \in [0,L]} V(x)$. במקרה זה, בכל הקטע $[0, L]$ מתקיים $Q(x) = V(x) - E < 0$, ולכן $\sqrt{Q(x)} = i\sqrt{E - V(x)}$. בהצבה בנוסחת \textenglish{WKB} הכללית~\eqref{eq:wkb_general}, את גורם הפאזה הקבוע הנובע מהשורש הרביעי $Q(x)^{1/4} = (-1)^{1/4}(E - V(x))^{1/4} = e^{i\pi/4}(E - V(x))^{1/4}$ ניתן לספוג ללא הגבלת כלליות בקבועים $A$ ו-$B$, אולם במעריך חובה לשמור את היחידה המדומה $i$:
+\begin{equation}
+  y(x) \sim \frac{A}{\bigl(E - V(x)\bigr)^{1/4}} e^{\frac{i}{\epsilon}\int^x \sqrt{E - V(t)}\,dt}
+  + \frac{B}{\bigl(E - V(x)\bigr)^{1/4}} e^{-\frac{i}{\epsilon}\int^x \sqrt{E - V(t)}\,dt}.
+  \label{eq:wkb_osc_exp}
+\end{equation}
+צירוף של שני אקספוננטים מרוכבים צמודים שקול לפונקציה טריגונומטרית אחת בעלת אמפליטודה $C$ ופאזה $\phi$, כך שניתן לכתוב את הפתרון בצורה ממשית ונוחה (תוך בחירת גבול אינטגרציה תחתון $x = 0$):
+\begin{equation}
+  y(x) \sim \frac{C}{\bigl(E - V(x)\bigr)^{1/4}} \sin\!\left(\frac{1}{\epsilon}\int_0^x \sqrt{E - V(t)}\,dt + \phi\right).
+  \label{eq:wkb_osc_sin}
+\end{equation}
+
+אכיפת תנאי השפה פשוטה כעת:
+\begin{enumerate}
+  \item \textbf{תנאי השפה ב-$x = 0$:} בהצבת $x = 0$ האינטגרל מתאפס, ולכן $y(0) = \frac{C}{(E - V(0))^{1/4}} \sin\phi = 0$ גורר $\phi = 0$ (עד כדי כפולה של $\pi$ הנספגת בסימן של $C$).
+  \item \textbf{תנאי השפה ב-$x = L$:} דורשים
+  \[
+    y(L) \sim \frac{C}{\bigl(E - V(L)\bigr)^{1/4}} \sin\!\left(\frac{1}{\epsilon}\int_0^L \sqrt{E - V(t)}\,dt\right) = 0.
+  \]
+  מאחר ש-$E - V(t) > 0$ בכל הקטע $[0, L]$, האינטגרל חיובי ממש ואינו יכול להתאפס. לפיכך, התאפסות הסינוס מתקבלת רק כאשר ארגומנטו הוא כפולה שלמה חיובית של $\pi$.
+\end{enumerate}
+
+\begin{defbox}[breakable=false]{תנאי קוונטיזציית \textenglish{WKB} לבור פוטנציאל אינסופי (ללא נקודות מפנה)}
+עבור חלקיק בבור אינסופי בקטע $[0, L]$ עם פוטנציאל פנימי $V(x)$ ואנרגיות המקיימות $E_n > \max_{[0,L]} V(x)$, האנרגיות העצמיות נקבעות בקירוב \textenglish{WKB} מתוך התנאי
+\begin{equation}
+  \int_0^L \sqrt{E_n - V(t)}\,dt = \epsilon\, n \pi, \qquad n = 1, 2, 3, \dots
+  \label{eq:well_quant}
+\end{equation}
+\end{defbox}
+
+\textbf{מקרה פרטי --- הבור המרובע האינסופי ($V(x) \equiv 0$):} עבור פוטנציאל מתאפס בתוך הבור, האינטגרל בתנאי~\eqref{eq:well_quant} מיידי:
+\begin{equation}
+  \int_0^L \sqrt{E_n}\,dt = \sqrt{E_n}\,L = \epsilon n \pi \implies
+  E_n = \frac{\epsilon^2 n^2 \pi^2}{L^2} = \frac{\hbar^2 \pi^2 n^2}{2m L^2}, \qquad n = 1, 2, 3, \dots
+  \label{eq:square_well_exact}
+\end{equation}
+באופן מפתיע, קירוב \textenglish{WKB} משחזר כאן את הספקטרום \emph{המדויק} לכל $n \ge 1$ (מאחר ש-$Q(x) = -E$ קבוע, כל נגזרותיו מתאפסות ולכן $S_2 = S_3 = \cdots \equiv 0$). אולם עבור פוטנציאל לא-קבוע, כגון $V(x) = V_0 \sin(\pi x/L)$ בקטע $[0, L]$, תנאי~\eqref{eq:well_quant} אינו מדויק אלא אסימפטוטי: כפי שממחיש איור~\ref{fig:well_regimes}, דיוקו משתפר במהירות ככל שהאנרגיה (והמספר הקוונטי $n$) עולה, שכן הגדלת $E$ שקולה להקטנת הפרמטר האפקטיבי $\epsilon$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_well_regimes.pdf}
+\end{english}
+\caption{בור פוטנציאל אינסופי עם פוטנציאל פנימי $V(x) = V_0 \sin(\pi x/L)$: \textenglish{(a)} הבחנה בין אנרגיה גבוהה $E > V_0$ (קו מקווקו כתום, ללא נקודות מפנה) לבין אנרגיה נמוכה יותר $E < V_0$ (קו אדום) החוצה את הפוטנציאל בשתי נקודות מפנה $x_1, x_2$ שביניהן אזור אסור קלאסית (מוצלל באדום); \textenglish{(b)} השגיאה היחסית של קירוב \textenglish{WKB} מול ערכים עצמיים ספקטרליים מדויקים עבור $\epsilon = 0.25$ ו-$V_0 = L = 1$ ($E_1 \approx 1.46 > V_0$), היורדת מ-$11.7\%$ ב-$n=1$ ל-$0.0012\%$ ב-$n=12$ בקצב אסימפטוטי $\propto n^{-4}$.}
+\label{fig:well_regimes}
+\end{figure}
+
+% ==============================================================================
+% Chapter 2: The Turning Point Problem and Local Airy Approximation
+% ==============================================================================
+\clearpage
+\section{בעיית נקודות המפנה והקירוב המקומי באמצעות משוואת איירי}
+
+\subsection[קריסת קירוב WKB והמשמעות הפיזיקלית של נקודות מפנה]{קריסת קירוב \textenglish{WKB} והמשמעות הפיזיקלית של נקודות מפנה\timestamp{00:21:33}}
+
+במרבית הבעיות הפיזיקליות, ההנחה כי $E$ גדולה מ-$V(x)$ לכל אורך התחום (או קטנה ממנו בכל התחום) אינה מתקיימת. גם בבור אינסופי עם פוטנציאל פנימי $V(x) = V_0\sin(\pi x/L)$ (איור~\ref{fig:well_regimes}, סעיף \textenglish{(a)}), עבור אנרגיות המקיימות $E < V_0$ קיימות נקודות שבהן $V(x) = E$, כלומר $Q(x) = 0$. בכל נקודה שבה $Q(x_0) = 0$, המכנה $Q(x)^{1/4}$ בפתרון \textenglish{WKB}~\eqref{eq:wkb_general} מתאפס והקירוב מתבדר.
+
+מבחינה פיזיקלית, נקודה שבה $V(x_0) = E$ היא נקודה שבה האנרגיה הקינטית מתאפסת ($v(x_0) = 0$). בתנועה קלאסית חד-ממדית --- כגון עצם הנזרק כלפי מעלה ומגיע לשיא גובהו, או מסה על קפיץ המגיעה לקצות תנודתה --- בנקודה זו החלקיק עוצר לרגע והופך את כיוון מהירותו. מסיבה זו נקראת נקודה המקיימת $Q(x_0) = 0$ \textbf{נקודת מפנה קלאסית} (\textenglish{turning point}).
+
+הבעיה המתמטית המתעוררת בנקודת מפנה מקבילה מבחינה מבנית לתופעה דומה בתורת שכבות הגבול, שבה איפוס המקדם $a(x)$ בתוך תחום הדיון שובר את הקירוב החיצוני ודורש בניית פתרון פנימי והתאמה אסימפטוטית (\textenglish{matched asymptotic expansions}). חשיבותה של בעיית נקודות המפנה במכניקה קוונטית היא יסודית: כל מסלול קלאסי סגור וכל מצב קשור בפוטנציאל חלק (כגון האוסילטור ההרמוני $Q(x) = \frac{x^2}{4} - E$ עם תנאי השפה $y(\pm\infty) = 0$) כולל לפחות שתי נקודות מפנה, שבהן $V(x)$ חוצה את האנרגיה $E$ ומפריד בין תחום מותר קלאסית ($Q < 0$) לבין תחומים אסורים קלאסית ($Q > 0$).
+
+\subsection[חלוקת המרחב לשלושה תחומים סביב נקודת מפנה יחידה]{חלוקת המרחב לשלושה תחומים סביב נקודת מפנה יחידה\timestamp{00:28:15}}
+
+כדי לפצח את מעבר פונקציית הגל על פני נקודת מפנה, מפרידים תחילה את הבעיה ומטפלים ב\textbf{נקודת מפנה יחידה}, אותה נמקם ללא הגבלת כלליות בראשית $x = 0$. נניח כי הפונקציה $Q(x) = V(x) - E$ חוצה את האפס משמאל לימין בעלייה:
+\[
+  Q(x) < 0 \quad (x < 0,\; \hebmath{תחום מותר קלאסית}), \qquad
+  Q(0) = 0, \qquad
+  Q(x) > 0 \quad (x > 0,\; \hebmath{תחום אסור קלאסית}),
+\]
+ונכפה את תנאי השפה הפיזיקלי $y(x) \to 0$ כאשר $x \to +\infty$. המטרה היא להשתמש בתנאי השפה ב-$+\infty$ כדי לקבוע את הפתרון האוסצילטורי בצד השמאלי $x < 0$ ("חציית נקודת המפנה"). לשם כך מחלקים את ציר $x$ לשלושה תחומים החופפים בזוגות, כמתואר באיור~\ref{fig:turning_point_regions}:
+
+\begin{enumerate}
+  \item \textbf{התחום החיצוני הימני ($x > 0$, רחוק מ-$0$):} כאן $Q(x) > 0$ וניתן להשתמש ישירות בפתרון \textenglish{WKB} האקספוננציאלי~\eqref{eq:wkb_general} עם גבול תחתון $0$ (הבחירה בגבול $0$ אינה יוצרת סינגולריות באינטגרל עצמו, ואם משנים אותו לכל נקודה קבועה אחרת הדבר רק כופל את $A$ ו-$B$ בקבוע):
+  \[
+    y_{\mathrm{R}}(x) \sim \frac{A}{Q(x)^{1/4}} \exp\!\left(\frac{1}{\epsilon}\int_0^x \sqrt{Q(t)}\,dt\right)
+    + \frac{B}{Q(x)^{1/4}} \exp\!\left(-\frac{1}{\epsilon}\int_0^x \sqrt{Q(t)}\,dt\right).
+  \]
+  מאחר ש-$Q(x) > 0$, האינטגרל $\int_0^x \sqrt{Q(t)}\,dt \to +\infty$ כאשר $x \to +\infty$, ולכן האיבר הראשון מתבדר אקספוננציאלית. תנאי השפה $y(\infty) = 0$ מחייב אפוא $A = 0$, ונותר פתרון ימני התלוי בקבוע יחיד $B$:
+  \begin{equation}
+    y_{\mathrm{R}}(x) \sim \frac{B}{Q(x)^{1/4}} \exp\!\left(-\frac{1}{\epsilon}\int_0^x \sqrt{Q(t)}\,dt\right), \qquad x > 0.
+    \label{eq:wkb_right}
+  \end{equation}
+
+  \item \textbf{התחום הפנימי ($|x| \ll 1$, סביב נקודת המפנה $x = 0$):} בתחום זה $Q(x)$ קרובה לאפס וקירוב \textenglish{WKB} נכשל. במקום \textenglish{WKB}, מפתחים את $Q(x)$ בטור טיילור סביב הראשית:
+  \begin{equation}
+    Q(x) = a x + b x^2 + c x^3 + \cdots, \qquad a = Q'(0) > 0.
+    \label{eq:Q_taylor}
+  \end{equation}
+  במקרה הגנרי שבו הנגזרת הראשונה אינה מתאפסת ($a \neq 0$, נקודת מפנה פשוטה או לינארית), ניתן לשמור עבור $|x| \ll 1$ את האיבר המוביל בלבד, $Q(x) \approx ax$, ולקבל משוואה דיפרנציאלית מקומית פתירה במדויק (ללא קירוב \textenglish{WKB}):
+  \begin{equation}
+    \epsilon^2 y''(x) = a x\, y(x).
+    \label{eq:local_linear_ode}
+  \end{equation}
+
+  \item \textbf{התחום החיצוני השמאלי ($x < 0$, רחוק מ-$0$):} כאן $Q(x) < 0$ ורחוק מאפס, ולכן קירוב \textenglish{WKB} תקף שוב ומניב פתרון אוסצילטורי בעל אמפליטודה $D$ ופאזה $\phi$. כדי שהאינטגרל יתבצע בכיוון החיובי (מאחר ש-$x < 0$) וכדי שכל השורשים יהיו ממשיים וחיוביים, כותבים אותו מ-$x$ עד $0$ על $-Q(t) > 0$:
+  \begin{equation}
+    y_{\mathrm{L}}(x) \sim \frac{D}{\bigl(-Q(x)\bigr)^{1/4}} \sin\!\left(\frac{1}{\epsilon}\int_x^0 \sqrt{-Q(t)}\,dt + \phi\right), \qquad x < 0.
+    \label{eq:wkb_left}
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Shaded overlap regions
+  \fill[ochre!18] (-2.35,-0.55) rectangle (-1.15,1.45);
+  \fill[ochre!18] (1.15,-0.55) rectangle (2.35,1.45);
+  % Inner Airy box around x=0
+  \fill[navy!8] (-1.15,-0.55) rectangle (1.15,1.45);
+
+  % Axes
+  \draw[-{Stealth[length=5pt]}, slate, thick] (-5.1,0) -- (5.1,0) node[right, text=black] {$x$};
+  \draw[-{Stealth[length=5pt]}, slate, thick] (0,-1.45) -- (0,2.38) node[above, text=black] {$Q(x)=V(x)-E$};
+
+  % Q(x) curve crossing 0 with positive slope (gentle slope, clean clearance)
+  \draw[navy, very thick, smooth] plot[domain=-4.15:4.25, samples=80] (\x, {0.34*\x + 0.018*(\x)^2 - 0.0025*(\x)^3});
+  % Linear tangent near origin
+  \draw[navy!55, dashed, thick] (-2.0,-0.68) -- (2.0,0.68);
+  \fill[burgundy] (0,0) circle (2.4pt);
+
+  % Left WKB region (placed cleanly in open upper-left whitespace)
+  \draw[{Stealth[length=4.5pt]}-, navy, thick] (-4.85,0.42) -- (-2.45,0.42);
+  \node[above, text=navy, font=\footnotesize, align=center] at (-3.72,0.48) {\texthebrew{תחום שמאלי ($x < 0$)}\\\texthebrew{\textenglish{WKB} אוסצילטורי ($D,\phi$)}};
+
+  % Right WKB region (placed cleanly in open lower-right whitespace)
+  \draw[-{Stealth[length=4.5pt]}, burgundy, thick] (2.45,-0.45) -- (4.85,-0.45);
+  \node[below, text=burgundy, font=\footnotesize, align=center] at (3.72,-0.50) {\texthebrew{תחום ימני ($x > 0$)}\\\texthebrew{\textenglish{WKB} דועך ($B$, $A=0$)}};
+
+  % Overlap zone arrows and well-separated top labels
+  \draw[{Stealth[length=4.2pt]}-{Stealth[length=4.2pt]}, ochre!90!black, thick] (-2.35,-0.32) -- (-1.15,-0.32);
+  \draw[{Stealth[length=4.2pt]}-{Stealth[length=4.2pt]}, ochre!90!black, thick] (1.15,-0.32) -- (2.35,-0.32);
+  \node[above, text=ochre!90!black, font=\footnotesize, align=center] at (-1.85,1.48) {\texthebrew{חפיפה שמאלית}\\\texthebrew{$\epsilon^{2/3}\ll -x \ll 1$}};
+  \node[above, text=ochre!90!black, font=\footnotesize, align=center] at (1.85,1.48) {\texthebrew{חפיפה ימנית}\\\texthebrew{$\epsilon^{2/3}\ll x \ll 1$}};
+
+  % Inner region label
+  \draw[navy, thick] (-2.35,0.16) -- (-2.35,-0.16);
+  \draw[navy, thick] (2.35,0.16) -- (2.35,-0.16);
+  \node[lblbg=navy, font=\footnotesize, align=center] at (0,0.92) {\texthebrew{אזור איירי}\\\texthebrew{$Q(x)\approx ax$}};
+  \node[lblbg=navy, font=\footnotesize] at (3.9,1.72) {$Q(x)$};
+\end{tikzpicture}
+\end{english}
+\caption{חלוקת המרחב לשלושה תחומים סביב נקודת מפנה לינארית ב-$x = 0$: התחום הימני האסור קלאסית ($Q > 0$, פתרון \textenglish{WKB} דועך באדום), התחום הפנימי סביב נקודת המפנה ($Q \approx ax$, משוואת איירי בכחול), והתחום השמאלי המותר קלאסית ($Q < 0$, \textenglish{WKB} אוסצילטורי). הפסים הכתומים מציינים את שני אזורי החפיפה שבהם $|x| \ll 1$ ו-$|\tilde{x}| \gg 1$ בו-זמנית.}
+\label{fig:turning_point_regions}
+\end{figure}
+
+\subsection[שינוי המשתנים למשוואת איירי והפתרון הפנימי]{שינוי המשתנים למשוואת איירי והפתרון הפנימי\timestamp{00:35:00}}
+
+כדי לפתור את המשוואה המקומית~\eqref{eq:local_linear_ode}, מבצעים מתיחת קואורדינטה לינארית $\tilde{x} = \gamma x$ עם פרמטר חיובי $\gamma$ שייבחר להעלמת כל המקדמים. לפי כלל השרשרת, $\frac{d}{dx} = \gamma \frac{d}{d\tilde{x}}$ ו-$\frac{d^2}{dx^2} = \gamma^2 \frac{d^2}{d\tilde{x}^2}$, ולכן הצבה במשוואה~\eqref{eq:local_linear_ode} מניבה
+\begin{equation}
+  \epsilon^2 \gamma^2 \frac{d^2 y}{d\tilde{x}^2} = a \frac{\tilde{x}}{\gamma}\, y
+  \iff \frac{\epsilon^2 \gamma^3}{a} \frac{d^2 y}{d\tilde{x}^2} = \tilde{x}\, y.
+  \label{eq:airy_scaling_step}
+\end{equation}
+דרישת השוויון $\frac{\epsilon^2 \gamma^3}{a} = 1$ קובעת באופן יחיד את גורם המתיחה $\gamma$:
+\begin{equation}
+  \gamma = \frac{a^{1/3}}{\epsilon^{2/3}}, \qquad \tilde{x} = \frac{a^{1/3}}{\epsilon^{2/3}}\, x,
+  \label{eq:gamma_xtilde}
+\end{equation}
+ומצמצמת את המשוואה הפנימית אל \textbf{משוואת איירי הקנונית}:
+\begin{equation}
+  \frac{d^2 y}{d\tilde{x}^2} = \tilde{x}\, y(\tilde{x}).
+  \label{eq:airy_eq}
+\end{equation}
+הפתרון הכללי בתחום הפנימי הוא אפוא צירוף לינארי של שתי פונקציות איירי:
+\begin{equation}
+  y_{\mathrm{in}}(\tilde{x}) = C_1\,\mathrm{Ai}(\tilde{x}) + C_2\,\mathrm{Bi}(\tilde{x}), \qquad \tilde{x} = \frac{a^{1/3}}{\epsilon^{2/3}}\, x.
+  \label{eq:airy_general}
+\end{equation}
+
+\begin{aibox}[breakable=false]{מדוע קיים תחום חפיפה בין \textenglish{WKB} לבין פתרון איירי?}
+הקירוב הלינארי $Q(x) \approx ax$ (המזניח את $b x^2$) תקף כל עוד $|x| \ll a/|b| \sim \mathcal{O}(1)$. מנגד, קירוב \textenglish{WKB} תקף כאשר מתקיים התנאי המקומי $\epsilon |Q'(x)| \ll |Q(x)|^{3/2}$; בהצבת $Q(x) \approx ax$ מתקבל
+\[
+  \epsilon a \ll (a|x|)^{3/2} \iff |x| \gg \frac{\epsilon^{2/3}}{a^{1/3}} = \gamma^{-1} \iff |\tilde{x}| \gg 1.
+\]
+בגבול $\epsilon \to 0$, קנה המידה של אזור נקודת המפנה $\epsilon^{2/3} a^{-1/3}$ שואף לאפס, ולכן נפתח תחום חפיפה רחב משני צדי הראשית:
+\[
+  \epsilon^{2/3} a^{-1/3} \ll |x| \ll 1 \qquad \Longleftrightarrow \qquad |\tilde{x}| \to \infty \;\;\hebmath{ובו-זמנית}\;\; |x| \to 0.
+\]
+אין אפוא שום סתירה בין $|x| \ll 1$ לבין $|\tilde{x}| \to \infty$: זהו בדיוק המנגנון המאפשר לקשר את הקבועים $B \to (C_1, C_2) \to (D, \phi)$.
+\end{aibox}
+
+% ==============================================================================
+% Chapter 3: Asymptotic Matching Across a Turning Point & Connection Formula
+% ==============================================================================
+\clearpage
+\section{התאמה אסימפטוטית משני עברי נקודת המפנה ונוסחת הקישור}
+
+\subsection[התאמה באזור החפיפה הימני (התחום האסור קלאסית)]{התאמה באזור החפיפה הימני (התחום האסור קלאסית)\timestamp{00:45:00}}
+
+המשימה כעת היא להעביר את המידע מהקבוע היחיד $B$ שבתחום הימני אל $(C_1, C_2)$ בתחום הפנימי, ומהם אל $(D, \phi)$ בתחום השמאלי. נתחיל בתחום החפיפה הימני, שבו $x > 0$ ומקיים בו-זמנית $x \ll 1$ ו-$\tilde{x} = a^{1/3}\epsilon^{-2/3} x \gg 1$.
+
+\textbf{שלב א': גבול $x \ll 1$ של הפתרון החיצוני הימני.} מאחר ש-$0 < t \le x \ll 1$, ניתן להחליף את $Q(t)$ בקירובו הלינארי $at$ הן במכנה והן בתוך האינטגרל שבמשוואה~\eqref{eq:wkb_right}:
+\begin{equation}
+  \int_0^x \sqrt{Q(t)}\,dt \approx \sqrt{a} \int_0^x t^{1/2}\,dt = \frac{2}{3}\sqrt{a}\, x^{3/2}.
+  \label{eq:right_int_smallx}
+\end{equation}
+מכאן שהפתרון הימני באזור החפיפה מתנהג כ:
+\begin{equation}
+  y_{\mathrm{R}}(x) \sim \frac{B}{a^{1/4} x^{1/4}} \exp\!\left(-\frac{2\sqrt{a}}{3\epsilon}\, x^{3/2}\right), \qquad \epsilon^{2/3} \ll x \ll 1.
+  \label{eq:yR_overlap}
+\end{equation}
+
+\textbf{שלב ב': גבול $\tilde{x} \to +\infty$ של הפתרון הפנימי (איירי).} ידוע כי עבור $\tilde{x} \to +\infty$, הפונקציה $\mathrm{Bi}(\tilde{x}) \sim \frac{1}{\sqrt{\pi}} \tilde{x}^{-1/4} e^{+\frac{2}{3}\tilde{x}^{3/2}}$ מתבדרת אקספוננציאלית, ואילו הפתרון החיצוני~\eqref{eq:yR_overlap} מכיל אך ורק איבר דועך. לפיכך, התאמה אסימפטוטית מחייבת
+\begin{equation}
+  C_2 = 0.
+  \label{eq:C2_zero}
+\end{equation}
+עבור הפונקציה $\mathrm{Ai}(\tilde{x})$, האסימפטוטיקה הסטנדרטית כאשר $\tilde{x} \to +\infty$ היא
+\begin{equation}
+  \mathrm{Ai}(\tilde{x}) \sim \frac{1}{2\sqrt{\pi}}\, \tilde{x}^{-1/4} \exp\!\left(-\frac{2}{3}\tilde{x}^{3/2}\right), \qquad \tilde{x} \to +\infty.
+  \label{eq:Ai_pos_asymp}
+\end{equation}
+כעת מתרגמים את $\tilde{x} = \frac{a^{1/3}}{\epsilon^{2/3}} x$ חזרה למשתנה המקורי $x$:
+\[
+  \tilde{x}^{-1/4} = \left(\frac{a^{1/3} x}{\epsilon^{2/3}}\right)^{-1/4} = \frac{\epsilon^{1/6}}{a^{1/12} x^{1/4}}, \qquad
+  \frac{2}{3}\tilde{x}^{3/2} = \frac{2}{3}\left(\frac{a^{1/3} x}{\epsilon^{2/3}}\right)^{3/2} = \frac{2\sqrt{a}}{3\epsilon}\, x^{3/2}.
+\]
+הצבה במשוואה~\eqref{eq:Ai_pos_asymp} נותנת את התנהגות הפתרון הפנימי בתחום החפיפה הימני:
+\begin{equation}
+  y_{\mathrm{in}}(x) = C_1\,\mathrm{Ai}(\tilde{x}) \sim \frac{C_1\, \epsilon^{1/6}}{2\sqrt{\pi}\, a^{1/12} x^{1/4}} \exp\!\left(-\frac{2\sqrt{a}}{3\epsilon}\, x^{3/2}\right).
+  \label{eq:yin_right_overlap}
+\end{equation}
+
+הן התלות הפונקציונלית $x^{-1/4}$ במכנה והן המעריך האקספוננציאלי $-\frac{2\sqrt{a}}{3\epsilon} x^{3/2}$ בביטויים~\eqref{eq:yR_overlap} ו-\eqref{eq:yin_right_overlap} זהים לחלוטין --- בדיקת עקביות קריטית המאשרת שההתאמה האסימפטוטית מתבצעת כשורה. השוואת המקדמים הקבועים נותנת:
+\begin{equation}
+  \frac{C_1\,\epsilon^{1/6}}{2\sqrt{\pi}\, a^{1/12}} = \frac{B}{a^{1/4}}
+  \implies C_1 = 2\sqrt{\pi}\,\epsilon^{-1/6} a^{\frac{1}{12} - \frac{1}{4}}\, B = 2\sqrt{\pi}\,(\epsilon a)^{-1/6}\, B.
+  \label{eq:C1_from_B}
+\end{equation}
+
+\subsection[התאמה באזור החפיפה השמאלי (התחום המותר קלאסית)]{התאמה באזור החפיפה השמאלי (התחום המותר קלאסית)\timestamp{00:54:49}}
+
+לאחר ש-$C_2 = 0$ ו-$C_1$ נקבעו, עוברים אל אזור החפיפה השמאלי, שבו $x < 0$ ומקיים בו-זמנית $|x| \ll 1$ ו-$-\tilde{x} = a^{1/3}\epsilon^{-2/3}(-x) \to +\infty$.
+
+\textbf{שלב א': גבול $-\tilde{x} \to +\infty$ של הפתרון הפנימי.} בצד השלילי של הציר, פונקציית איירי עוברת מדעיכה אקספוננציאלית לתנודות דועכות אלגברית בעלות האסימפטוטיקה הידועה:
+\begin{equation}
+  \mathrm{Ai}(\tilde{x}) \sim \frac{1}{\sqrt{\pi}}\,(-\tilde{x})^{-1/4} \sin\!\left(\frac{2}{3}(-\tilde{x})^{3/2} + \frac{\pi}{4}\right), \qquad \tilde{x} \to -\infty.
+  \label{eq:Ai_neg_asymp}
+\end{equation}
+במעבר חזרה למשתנה $-x > 0$ מתקבלים בדיוק אותם מקדמי מתיחה:
+\[
+  (-\tilde{x})^{-1/4} = \frac{\epsilon^{1/6}}{a^{1/12}(-x)^{1/4}}, \qquad
+  \frac{2}{3}(-\tilde{x})^{3/2} = \frac{2\sqrt{a}}{3\epsilon}(-x)^{3/2},
+\]
+ולכן הפתרון הפנימי בתחום החפיפה השמאלי הוא
+\begin{equation}
+  y_{\mathrm{in}}(x) = C_1\,\mathrm{Ai}(\tilde{x}) \sim \frac{C_1\,\epsilon^{1/6}}{\sqrt{\pi}\, a^{1/12}(-x)^{1/4}} \sin\!\left(\frac{2\sqrt{a}}{3\epsilon}(-x)^{3/2} + \frac{\pi}{4}\right).
+  \label{eq:yin_left_overlap}
+\end{equation}
+
+\textbf{שלב ב': גבול $|x| \ll 1$ של הפתרון החיצוני השמאלי.} עבור $x < 0$ קרוב לאפס, $-Q(t) \approx -at = a(-t) > 0$ לכל $t \in [x, 0]$. בהצבת $u = -t$ מתקבל
+\[
+  \int_x^0 \sqrt{-Q(t)}\,dt \approx \sqrt{a} \int_x^0 (-t)^{1/2}\,dt = \sqrt{a}\int_0^{-x} u^{1/2}\,du = \frac{2\sqrt{a}}{3}(-x)^{3/2}.
+\]
+הצבה במשוואה~\eqref{eq:wkb_left} מניבה את הצורה האסימפטוטית של הפתרון השמאלי באזור החפיפה:
+\begin{equation}
+  y_{\mathrm{L}}(x) \sim \frac{D}{a^{1/4}(-x)^{1/4}} \sin\!\left(\frac{2\sqrt{a}}{3\epsilon}(-x)^{3/2} + \phi\right), \qquad \epsilon^{2/3} \ll -x \ll 1.
+  \label{eq:yL_overlap}
+\end{equation}
+
+\subsection[נוסחת הקישור ומבט מאוחד על התנהגות פונקציית איירי]{נוסחת הקישור ומבט מאוחד על התנהגות פונקציית איירי\timestamp{01:00:15}}
+
+השוואת שני הביטויים~\eqref{eq:yin_left_overlap} ו-\eqref{eq:yL_overlap} בתחום החפיפה השמאלי קובעת מיד הן את הפאזה $\phi$ והן את האמפליטודה $D$:
+\begin{equation}
+  \phi = \frac{\pi}{4}, \qquad
+  \frac{D}{a^{1/4}} = \frac{C_1\,\epsilon^{1/6}}{\sqrt{\pi}\, a^{1/12}} \implies D = \frac{(\epsilon a)^{1/6}}{\sqrt{\pi}}\, C_1.
+  \label{eq:phi_D_from_C1}
+\end{equation}
+כעת מציבים את הביטוי~\eqref{eq:C1_from_B} עבור $C_1$ בתוך הביטוי ל-$D$:
+\begin{equation}
+  D = \frac{(\epsilon a)^{1/6}}{\sqrt{\pi}} \cdot 2\sqrt{\pi}\,(\epsilon a)^{-1/6}\, B = 2B.
+  \label{eq:D_equals_2B}
+\end{equation}
+באופן מרשים, כל הגורמים התלויים בשיפוע המקומי $a$ של הפוטנציאל, בפרמטר הקטן $\epsilon$ ובקבוע $\sqrt{\pi}$ מצטמצמים לחלוטין! הקשר בין הפתרון הדועך מצד אחד של נקודת המפנה לבין הפתרון האוסצילטורי מהצד השני הוא אוניברסלי לגמרי.
+
+\begin{defbox}[breakable=false]{נוסחת הקישור של \textenglish{WKB} במעבר דרך נקודת מפנה פשוטה}
+עבור משוואה מהצורה $\epsilon^2 y'' = Q(x)y$ עם נקודת מפנה לינארית ב-$x_0$ ($Q(x_0) = 0$, $Q'(x_0) > 0$), פתרון \textenglish{WKB} הדועך בתחום האסור מימין ($x > x_0$) מתחבר באופן יחיד לפתרון \textenglish{WKB} האוסצילטורי בתחום המותר משמאל ($x < x_0$):
+\begin{equation}
+  \frac{2B}{\bigl(-Q(x)\bigr)^{1/4}} \sin\!\left(\frac{1}{\epsilon}\int_x^{x_0} \sqrt{-Q(t)}\,dt + \frac{\pi}{4}\right)
+  \;\xleftarrow[\;\hebmath{מפנה}\; x_0\;]{}\;
+  \frac{B}{Q(x)^{1/4}} e^{-\frac{1}{\epsilon}\int_{x_0}^x \sqrt{Q(t)}\,dt}.
+  \label{eq:connection_formula}
+\end{equation}
+בסימטריית שיקוף ($Q'(x_0) < 0$, תחום אסור משמאל ל-$x_0$ ותחום מותר מימין ל-$x_0$), האינטגרל האוסצילטורי רץ מ-$x_0$ אל $x$ והאינטגרל הדועך מ-$x$ אל $x_0$, תוך שמירה מדויקת על פקטור $2$ ועל הזזת הפאזה $+\frac{\pi}{4}$.
+\end{defbox}
+
+איור~\ref{fig:airy_matching} ממחיש באופן כמותי את מהות ההתאמה: פונקציית איירי המדויקה $\mathrm{Ai}(\tilde{x})$ משמשת "גשר חלק" המחבר בין שתי עקומות האסימפטוטיקה של \textenglish{WKB}, המתבדרות כ-$|\tilde{x}|^{-1/4}$ בנקודת המפנה $\tilde{x} = 0$ אך נצמדות בדיוק גבוה מאוד אל $\mathrm{Ai}(\tilde{x})$ כבר עבור $|\tilde{x}| \gtrsim 1.5$.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.95\textwidth]{figures/fig_airy_matching.pdf}
+\end{english}
+\caption{פונקציית איירי המדויקה $\mathrm{Ai}(\tilde{x})$ (עקומה רציפה כחולה) לצד שתי האסימפטוטיקות של \textenglish{WKB}: האסימפטוטיקה הדועכת בתחום האסור $\tilde{x} > 0$ (קו מקווקו אדום, מקדם $\frac{1}{2\sqrt{\pi}}$) והאסימפטוטיקה האוסצילטורית בתחום המותר $\tilde{x} < 0$ (קו מקווקו כתום, מקדם $\frac{1}{\sqrt{\pi}}$ ופאזה $\frac{\pi}{4}$). האזור האפור סביב $\tilde{x} = 0$ מציין את תחום קריסת \textenglish{WKB} שבו האסימפטוטיקות מתבדרות כ-$|\tilde{x}|^{-1/4}$.}
+\label{fig:airy_matching}
+\end{figure}
+
+\begin{rulebox}[breakable=false]{כלל אצבע למעבר על פני נקודת מפנה}
+\begin{itemize}
+  \item המעבר מהזנב הדועך אקספוננציאלית אל האזור המותר קלאסית מכפיל תמיד את האמפליטודה בפקטור $2$ ($D = 2B$) ומוסיף לפאזת הסינוס (כשהאינטגרל נמדד מנקודת המפנה פנימה לתחום המותר) הזזת פאזה קבועה של $+\frac{\pi}{4}$.
+  \item כיוון החץ בנוסחת הקישור~\eqref{eq:connection_formula} מהותי (תופעת סטוקס): החיבור מהזנב הדועך אל האזור האוסצילטורי יציב וחד-משמעי, ואילו בכיוון ההפוך שגיאה זעירה בפאזה עלולה להחדיר איבר $\mathrm{Bi}$ גדל אקספוננציאלית.
+\end{itemize}
+\end{rulebox}
+
+% ==============================================================================
+% Chapter 4: Two Turning Points & Bohr-Sommerfeld Quantization
+% ==============================================================================
+\clearpage
+\section{בור פוטנציאל עם שתי נקודות מפנה וקוונטיזציית בוהר--זומרפלד}
+
+\subsection[התאמה דו-צדדית וגזירת תנאי הקוונטיזציה של בוהר–זומרפלד]{התאמה דו-צדדית וגזירת תנאי הקוונטיזציה של בוהר--זומרפלד\timestamp{01:03:20}}
+
+נוסחת הקישור~\eqref{eq:connection_formula} מאפשרת למצוא את ספקטרום האנרגיות העצמיות של כל בור פוטנציאל חלק (ואינו חייב להיות סימטרי) בעל שתי נקודות מפנה $b < a$ ותנאי שפה $y(\pm\infty) = 0$, כמתואר באיור~\ref{fig:two_turning_points}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.02, every node/.style={font=\small}]
+  % Shaded turning-point Airy zones
+  \fill[ochre!18] (-2.45,-0.25) rectangle (-1.75,2.35);
+  \fill[ochre!18] (2.15,-0.25) rectangle (2.85,2.35);
+
+  % Axes
+  \draw[-{Stealth[length=5pt]}, slate, thick] (-4.9,0) -- (5.0,0) node[right, text=black] {$x$};
+  \draw[-{Stealth[length=5pt]}, slate, thick] (-0.3,-0.45) -- (-0.3,2.85) node[above, text=black] {$V(x)$};
+
+  % Asymmetric smooth potential well V(x)
+  \draw[navy, very thick, smooth] plot coordinates {
+    (-3.7,2.65) (-3.0,2.05) (-2.1,1.35) (-1.1,0.52) (0.1,0.22) (1.3,0.48) (2.5,1.35) (3.3,2.15) (3.85,2.72)
+  };
+
+  % Energy line E
+  \draw[burgundy, thick] (-4.6,1.35) -- (4.7,1.35) node[right, text=burgundy] {$E$};
+
+  % Turning points b and a
+  \fill[burgundy] (-2.1,1.35) circle (2.4pt);
+  \fill[burgundy] (2.5,1.35) circle (2.4pt);
+  \draw[burgundy, dashed] (-2.1,1.35) -- (-2.1,0) node[below, text=burgundy] {$b$};
+  \draw[burgundy, dashed] (2.5,1.35) -- (2.5,0) node[below, text=burgundy] {$a$};
+
+  % Tail labels B and B_tilde
+  \node[above, text=burgundy, font=\footnotesize] at (-3.8,1.42) {\texthebrew{זנב דועך ($\tilde{B}$)}};
+  \node[above, text=burgundy, font=\footnotesize] at (3.9,1.42) {\texthebrew{זנב דועך ($B$)}};
+
+  % Opposing propagation arrows inside (b, a) (labels shifted clear of vertical axis)
+  \draw[-{Stealth[length=4.8pt]}, navy, thick] (-1.65,1.88) -- (1.85,1.88);
+  \node[lblbg=navy, above, font=\footnotesize] at (0.78,1.92) {$2\tilde{B},\;\int_b^x$};
+  \draw[-{Stealth[length=4.8pt]}, black, thick] (2.05,0.92) -- (-1.45,0.92);
+  \node[lblbg=black, below, font=\footnotesize] at (0.78,0.88) {$2B,\;\int_x^a$};
+\end{tikzpicture}
+\end{english}
+\caption{בור פוטנציאל כללי (לאו דווקא סימטרי) עם שתי נקודות מפנה $b < a$ שבהן $V(b) = V(a) = E$. הפתרונות הדועכים בתחומים האסורים ($x < b$ עם קבוע $\tilde{B}$, ו-$x > a$ עם קבוע $B$) עוברים דרך שני אזורי איירי (כתום) ומתחברים לשתי הצגות אוסצילטוריות בתחום המותר $(b, a)$ (חצים מנוגדים) החייבות להתלכד באופן זהותי לכל $x \in (b, a)$.}
+\label{fig:two_turning_points}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{התאמה מנקודת המפנה הימנית $a$:} בהזזה פשוטה של נקודת המפנה מ-$0$ אל $a$, הפתרון הדועך ב-$x > a$ (בעל מקדם $B$) מתחבר דרך נוסחת הקישור~\eqref{eq:connection_formula} אל הפתרון האוסצילטורי התקף לכל $x \in (b, a)$ (רחוק מ-$a$ ומ-$b$):
+  \begin{equation}
+    y_{\mathrm{I}}(x) \sim \frac{2B}{\bigl(-Q(x)\bigr)^{1/4}} \sin\!\left(\frac{1}{\epsilon}\int_x^a \sqrt{-Q(t)}\,dt + \frac{\pi}{4}\right).
+    \label{eq:well_from_right}
+  \end{equation}
+
+  \item \textbf{התאמה מנקודת המפנה השמאלית $b$:} באופן זהה לחלוטין (בשיקוף סביב $b$), הפתרון הדועך ב-$x < b$ (שנקרא לקבוע שלו $\tilde{B}$) מתחבר אל פתרון אוסצילטורי באותו תחום פנימי $(b, a)$, כאשר האינטגרל החיובי נמדד כעת מ-$b$ אל $x$:
+  \begin{equation}
+    y_{\mathrm{II}}(x) \sim \frac{2\tilde{B}}{\bigl(-Q(x)\bigr)^{1/4}} \sin\!\left(\frac{1}{\epsilon}\int_b^x \sqrt{-Q(t)}\,dt + \frac{\pi}{4}\right).
+    \label{eq:well_from_left}
+  \end{equation}
+\end{enumerate}
+
+מאחר ש-$y_{\mathrm{I}}(x)$ ו-$y_{\mathrm{II}}(x)$ מייצגים את \emph{אותה} פונקציית גל בכל התחום $(b, a)$, עליהם להיות שווים באופן זהותי לכל $x \in (b, a)$. כדי להשוות את שני הסינוסים, מפרקים את האינטגרל ב-\eqref{eq:well_from_left} באמצעות הזהות $\int_b^x = \int_b^a - \int_x^a$ וכותבים $+\frac{\pi}{4} = -\frac{\pi}{4} + \frac{\pi}{2}$:
+\begin{equation}
+  y_{\mathrm{II}}(x) \sim \frac{2\tilde{B}}{\bigl(-Q(x)\bigr)^{1/4}}
+  \sin\!\left[\left(\frac{1}{\epsilon}\int_b^a \sqrt{-Q(t)}\,dt + \frac{\pi}{2}\right)
+  - \left(\frac{1}{\epsilon}\int_x^a \sqrt{-Q(t)}\,dt + \frac{\pi}{4}\right)\right].
+  \label{eq:well_trig_rewrite}
+\end{equation}
+נסמן $\theta(x) \equiv \frac{1}{\epsilon}\int_x^a \sqrt{-Q(t)}\,dt + \frac{\pi}{4}$ ו-$\Phi \equiv \frac{1}{\epsilon}\int_b^a \sqrt{-Q(t)}\,dt + \frac{\pi}{2}$. אזי תנאי ההתלכדות לכל $x \in (b, a)$ הוא
+\[
+  \tilde{B} \sin\!\bigl(\Phi - \theta(x)\bigr) \equiv B \sin\theta(x).
+\]
+מאחר ש-$\theta(x)$ משתנה באופן רציף עם $x$, זהות זו מתקיימת אם ורק אם $\Phi = n'\pi$ עבור שלם $n'$, שכן אז $\sin(n'\pi - \theta) = -(-1)^{n'}\sin\theta = (-1)^{n'-1}\sin\theta$. מכיוון ש-$-Q(t) = E - V(t) > 0$ בכל הקטע $(b, a)$, האינטגרל חיובי ממש ולכן $\Phi > \frac{\pi}{2}$, מה ששולל את $n' \le 0$ ומגביל את $n'$ לערכים $n' = 1, 2, 3, \dots$. העברת $\frac{\pi}{2}$ אגף והגדרה מחדש של האינדקס $n = n' - 1 \in \{0, 1, 2, \dots\}$ נותנות את הנוסחה הקנונית.
+
+\begin{defbox}[breakable=false]{תנאי הקוונטיזציה של בוהר--זומרפלד (\textenglish{Bohr--Sommerfeld Quantization})}
+בבור פוטנציאל חד-ממדי בעל שתי נקודות מפנה פשוטות $b < a$ (שבהן $V(b) = V(a) = E_n$) ותנאי שפה $y(\pm\infty) = 0$, האנרגיות העצמיות הבדידות נקבעות בקירוב \textenglish{WKB} מתוך התנאי
+\begin{equation}
+  \frac{1}{\epsilon}\int_b^a \sqrt{E_n - V(t)}\,dt = n'\pi - \frac{\pi}{2} = \left(n + \frac{1}{2}\right)\pi, \qquad n = 0, 1, 2, \dots \; (n' = n + 1),
+  \label{eq:bohr_sommerfeld}
+\end{equation}
+ויחס האמפליטודות בין שני הזנבות הדועכים מקיים
+\begin{equation}
+  \tilde{B} = (-1)^{n'-1} B = (-1)^n B =
+  \begin{cases}
+    +B, & n'\;\hebmath{אי-זוגי}\;\; (n = 0, 2, 4, \dots), \\
+    -B, & n'\;\hebmath{זוגי}\;\; (n = 1, 3, 5, \dots).
+  \end{cases}
+  \label{eq:parity_relation}
+\end{equation}
+\end{defbox}
+
+עבור פוטנציאל סימטרי ($V(-x) = V(x)$), יחס האמפליטודות~\eqref{eq:parity_relation} משחזר את חילופי הזוגיות המוכרים של המצבים העצמיים: מצב היסוד ($n = 0$) זוגי ($\tilde{B} = +B$), המצב המעורר הראשון ($n = 1$) אי-זוגי ($\tilde{B} = -B$), וכן הלאה. שימו לב להבדל היסודי לעומת הבור האינסופי~\eqref{eq:well_quant}: כל קיר קשיח תורם הזזת פאזה $0$ (התאפסות מדויקת), ואילו כל נקודת מפנה "רכה" תורמת $\frac{\pi}{4}$, כך ששתי נקודות מפנה יוצרות יחד את ההזזה המפורסמת של $\frac{1}{2}$ במספר הקוונטי.
+
+\subsection[יישום לאוסילטור ההרמוני, לפוטנציאל רביעי ולגבול הבור האינסופי]{יישום לאוסילטור ההרמוני, לפוטנציאל רביעי ולגבול הבור האינסופי\timestamp{01:15:40}}
+
+נבחן את תנאי הקוונטיזציה~\eqref{eq:bohr_sommerfeld} על משפחת פוטנציאלים בעלי חשיבות מרכזית בפיזיקה:
+
+\textbf{1. האוסילטור ההרמוני $V(x) = \frac{x^2}{4}$:} נקודות המפנה מתקבלות מהמשוואה $\frac{x^2}{4} = E$, כלומר $b = -2\sqrt{E}$ ו-$a = +2\sqrt{E}$. הצבה בתנאי~\eqref{eq:bohr_sommerfeld} מניבה
+\begin{equation}
+  \frac{1}{\epsilon}\int_{-2\sqrt{E}}^{2\sqrt{E}} \sqrt{E - \frac{t^2}{4}}\,dt = \left(n + \frac{1}{2}\right)\pi, \qquad n = 0, 1, 2, \dots
+  \label{eq:ho_wkb_int}
+\end{equation}
+מאחר שערך האינטגרל הוא $\pi E$ (ראו חישוב מפורט להלן), מקבלים
+\begin{equation}
+  \frac{\pi E_n}{\epsilon} = \left(n + \frac{1}{2}\right)\pi \implies E_n = \left(n + \frac{1}{2}\right)\epsilon, \qquad n = 0, 1, 2, \dots
+  \label{eq:ho_spectrum}
+\end{equation}
+בפרט, עבור $\epsilon = 1$ מתקבל $E_n = n + \frac{1}{2}$ (ואם מחזירים את יחידות שרדינגר $\epsilon^2 = \frac{\hbar^2}{2m}$ ו-$\frac{1}{2}m\omega^2 = \frac{1}{4}$, מקבלים $\hbar\omega = \epsilon$ ו-$E_n = (n + \frac{1}{2})\hbar\omega$). בדומה לבור המרובע האינסופי, זהו מקרה יוצא דופן שבו קירוב \textenglish{WKB} נותן את \textbf{האנרגיות העצמיות המדויקות} לכל $n \ge 0$ (כאשר המרווח בין רמות סמוכות קבוע ושווה ל-$\epsilon$), אם כי פונקציות הגל של \textenglish{WKB} עצמן הן עדיין קירוב בלבד.
+
+\textbf{2. האוסילטור האנהרמוני הרביעי $V(x) = \frac{x^4}{4}$:} פוטנציאל זה שטוח יותר סביב הראשית ותלול יותר במרחקים גדולים לעומת הפרבולה (איור~\ref{fig:power_law_spectra}, סעיף \textenglish{(a)}). נקודות המפנה הן $x = \pm (4E)^{1/4}$, ותנאי בוהר--זומרפלד הוא
+\begin{equation}
+  \frac{1}{\epsilon}\int_{-(4E)^{1/4}}^{(4E)^{1/4}} \sqrt{E - \frac{t^4}{4}}\,dt = \left(n + \frac{1}{2}\right)\pi.
+  \label{eq:quartic_wkb_int}
+\end{equation}
+באמצעות הצבה חסרת ממדים $t = (4E)^{1/4} u$ מתגלה מיד הסקיילינג של האינטגרל: $\sqrt{E}\, (4E)^{1/4} = \sqrt{2}\, E^{3/4}$, כך שהאינטגרל פרופורציוני ל-$E^{3/4}$ כפול קבוע מספרי המתבטא בפונקציות גמא. בידוד $E_n$ נותן
+\begin{equation}
+  E_n \propto \left[\epsilon\left(n + \frac{1}{2}\right)\right]^{4/3}, \qquad n = 0, 1, 2, \dots
+  \label{eq:quartic_scaling}
+\end{equation}
+בניגוד לאוסילטור ההרמוני שבו המרווחים בין הרמות קבועים ($\Delta E_n = \mathrm{const}$), בפוטנציאל הרביעי המרווחים הולכים וגדלים עם $n$ ($\Delta E_n \propto n^{1/3}$).
+
+\begin{aibox}[breakable=false]{חישוב מלא של אינטגרלי הפעולה ובדיקה נומרית לפוטנציאל הרביעי}
+\textbf{אוסילטור הרמוני ($V = t^2/4$):} בהצבה $t = 2\sqrt{E}\sin\theta$ ($dt = 2\sqrt{E}\cos\theta\,d\theta$, $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$):
+\[
+  I_2(E) = \int_{-\pi/2}^{\pi/2} \sqrt{E}\cos\theta \cdot 2\sqrt{E}\cos\theta\,d\theta
+  = 2E \int_{-\pi/2}^{\pi/2} \cos^2\theta\,d\theta = 2E \cdot \frac{\pi}{2} = \pi E.
+\]
+\textbf{אוסילטור רביעי ($V = t^4/4$):} בהצבה $t = (4E)^{1/4} u$ ובשימוש בפונקציית בטא ($s = u^4$):
+\[
+  I_4(E) = 2(4E)^{1/4}\sqrt{E}\int_0^1 \sqrt{1 - u^4}\,du
+  = 2\sqrt{2}\,E^{3/4} \cdot \frac{1}{4}\frac{\Gamma(\frac{1}{4})\Gamma(\frac{3}{2})}{\Gamma(\frac{7}{4})}
+  = \frac{\Gamma(\frac{1}{4})^2}{3\sqrt{\pi}}\, E^{3/4} \approx 2.4721\, E^{3/4},
+\]
+שבו השתמשנו ב-$\Gamma(\frac{3}{2}) = \frac{\sqrt{\pi}}{2}$ ובזהות השיקוף $\Gamma(\frac{1}{4})\Gamma(\frac{3}{4}) = \pi\sqrt{2}$. מכאן מתקבלת נוסחת \textenglish{WKB} המפורשת:
+\[
+  E_n^{\mathrm{WKB}} = \left(\frac{3\pi^{3/2}}{\Gamma(\frac{1}{4})^2}\right)^{4/3} \left[\epsilon\left(n + \frac{1}{2}\right)\right]^{4/3} \approx 1.3765\,\left[\epsilon\left(n + \frac{1}{2}\right)\right]^{4/3}.
+\]
+השוואה נומרית לערכים העצמיים המדויקים של $-\psi'' + \frac{x^4}{4}\psi = E\psi$ ($\epsilon = 1$) מראה דיוק מרשים אף עבור $\epsilon = 1$: כבר במצב המעורר הראשון $n = 1$ מתקבל $E_1^{\mathrm{WKB}} = 2.364$ מול $E_1^{\mathrm{exact}} = 2.394$ (שגיאה של $-1.26\%$ בלבד), ב-$n = 2$ השגיאה יורדת ל-$-0.56\%$, וב-$n = 10$ היא קטנה מ-$0.025\%$ ($31.649$ מול $31.656$).
+\end{aibox}
+
+\textbf{3. איחוד באמצעות פוטנציאל חזקה $V(x) = \frac{|x|^\nu}{4}$ וגבול הבור האינסופי:} ניתן לראות בבור המרובע האינסופי בקטע $[-1, 1]$ את הגבול $\nu \to \infty$ של הפוטנציאל $V_\nu(x) = \frac{|x|^\nu}{4}$, שכן עבור $|x| < 1$ מתקיים $|x|^\nu \to 0$ ואילו עבור $|x| > 1$ מתקיים $|x|^\nu \to \infty$. מנקודות המפנה $x = \pm (4E)^{1/\nu}$ נובע שסקיילינג אינטגרל הפעולה הוא $I_\nu(E) \propto E^{\frac{1}{2} + \frac{1}{\nu}}$, ולכן
+\begin{equation}
+  E_n \propto \left[\epsilon\left(n + \frac{1}{2}\right)\right]^{\frac{2\nu}{\nu + 2}}.
+  \label{eq:power_law_scaling}
+\end{equation}
+נוסחה מאחדת זו מקשרת באופן רציף את כל המקרים שנידונו: עבור $\nu = 2$ המעריך הוא $1$ ($E_n \propto n$); עבור $\nu = 4$ המעריך הוא $\frac{4}{3}$ ($E_n \propto n^{4/3}$); ובגבול $\nu \to \infty$ המעריך שואף ל-$2$ ($E_n \propto n^2$), כצפוי מבור אינסופי (כאשר בגבול זה נקודות המפנה הרכות הופכות לקירות קשיחים, ולכן ההזזה $n + \frac{1}{2}$ מתחלפת במספר השלם $n = 1, 2, 3, \dots$). טבלה~\ref{tab:potentials_summary} ואיור~\ref{fig:power_law_spectra} מסכמים השוואה זו.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואת תוצאות קירוב \textenglish{WKB} עבור פוטנציאלים חד-ממדיים שונים.}
+\label{tab:potentials_summary}
+\begin{tabular}{R{3.8cm} R{3.4cm} R{4.1cm} R{3.5cm}}
+\toprule
+\textbf{סטטוס הדיוק של \textenglish{WKB}} & \textbf{תלות האנרגיה ב-$n$} & \textbf{נקודות מפנה / תנאי שפה} & \textbf{פוטנציאל $V(x)$} \\
+\midrule
+מדויק לכל $n \ge 1$ ($S_2 \equiv 0$) & $E_n = \frac{\epsilon^2 \pi^2 n^2}{L^2}$\newline ($n \ge 1$) & קירות קשיחים ב-$0, L$ (אין נקודות מפנה) & בור אינסופי שטוח\newline $V = 0$ בקטע $[0, L]$ \\
+\addlinespace[4pt]
+מדויק לאנרגיות, מקורב לפונקציות גל & $E_n = \left(n + \frac{1}{2}\right)\epsilon$\newline ($n \ge 0$) & שתי נקודות מפנה רכות\newline $x = \pm 2\sqrt{E}$ & אוסילטור הרמוני\newline $V(x) = \frac{x^2}{4}$ \\
+\addlinespace[4pt]
+אסימפטוטי; שגיאה $< 1.3\%$ כבר מ-$n = 1$ & $E_n \propto \left[\epsilon\left(n + \frac{1}{2}\right)\right]^{4/3}$ & שתי נקודות מפנה רכות\newline $x = \pm (4E)^{1/4}$ & פוטנציאל רביעי\newline $V(x) = \frac{x^4}{4}$ \\
+\addlinespace[4pt]
+אסימפטוטי באנרגיות גבוהות; בגבול $\nu \to \infty$ מתקבל בור אינסופי בקטע $[-1,1]$ & $E_n \propto \left[\epsilon\left(n + \frac{1}{2}\right)\right]^{\frac{2\nu}{\nu+2}}$ & שתי נקודות מפנה\newline $x = \pm (4E)^{1/\nu}$ & פוטנציאל חזקה\newline $V(x) = \frac{|x|^\nu}{4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_power_law_spectra.pdf}
+\end{english}
+\caption{המעבר מפוטנציאל הרמוני לפוטנציאל רביעי ולבור אינסופי: \textenglish{(a)} צורת הפוטנציאלים $V_\nu(x) = x^\nu/4$ עבור $\nu = 2, 4, 20$ והגבול $\nu \to \infty$ (בור אינסופי בקטע $[-1, 1]$); \textenglish{(b)} ספקטרום האנרגיות העצמיות $E_n$ עבור $\epsilon = 1$, המדגים את קצב הגידול השונה ($n$, $(n+\frac{1}{2})^{4/3}$ ו-$(n+1)^2$) ואת ההתלכדות המהירה בין עקומת \textenglish{WKB} (קו רציף אדום) לבין הערכים העצמיים הנומריים המדויקים (עיגולים אדומים) בפוטנציאל הרביעי.}
+\label{fig:power_law_spectra}
+\end{figure}
+
+\subsection[הקשר ההיסטורי: מתורת הקוונטים הישנה לגבול הסמי-קלאסי]{הקשר ההיסטורי: מתורת הקוונטים הישנה לגבול הסמי-קלאסי\timestamp{01:22:55}}
+
+אם מציבים בחזרה את הזיהויים הפיזיקליים $\epsilon = \frac{\hbar}{\sqrt{2m}}$ ו-$\sqrt{E - V(x)} = \frac{p(x)}{\sqrt{2m}}$ בתוך תנאי~\eqref{eq:bohr_sommerfeld}, ומבטאים את האינטגרל הכפול (הלוך ושוב בין $b$ ל-$a$) כאינטגרל מסלולי סגור במרחב הפאזה לאורך מחזור קלאסי אחד, מקבלים את הצורה הקלאסית-היסטורית של \textbf{תנאי הקוונטיזציה של בוהר--זומרפלד}:
+\begin{equation}
+  \oint p(x)\,dx = 2 \int_b^a \sqrt{2m\bigl(E_n - V(x)\bigr)}\,dx = \left(n + \frac{1}{2}\right) h, \qquad n = 0, 1, 2, \dots
+  \label{eq:bohr_sommerfeld_phase_space}
+\end{equation}
+כאשר $h = 2\pi\hbar$ הוא קבוע פלאנק.
+
+מבחינה היסטורית, הדרך שבה הגיעה הפיזיקה לנוסחה~\eqref{eq:bohr_sommerfeld_phase_space} הייתה הפוכה מזו שננקטה כאן. בין השנים \textenglish{1913} ו-\textenglish{1926} ("תורת הקוונטים הישנה"), לאחר שפלאנק הראה כי קרינת גוף שחור דורשת קוונטיזציה של אנרגיית אוסילטורים ולפני ניסוחן של משוואת שרדינגר ומכניקת המטריצות של הייזנברג, ניסו בוהר וזומרפלד לתקן את המכניקה הניוטונית באמצעות כלל ברירה על המסלולים הקלאסיים: מתוך הרצף האינסופי של אמפליטודות תנודה המותרות קלאסית (למשל בתנועת נדנדה), רק המסלולים ששטחם במרחב הפאזה מקיים את~\eqref{eq:bohr_sommerfeld_phase_space} מותרים בטבע.
+
+הגזירה דרך קירוב \textenglish{WKB} מתוך משוואת שרדינגר שופכת אור מלא הן על הצלחותיה והן על גבולותיה של תורת הקוונטים הישנה:
+\begin{itemize}
+  \item התנאי הוא קוונטי במהותו (נשלט על ידי $\epsilon \propto \hbar$ ואינו מתקיים במערכת קלאסית גרידא), ונובע מתנאי ההתאבכות ההרסנית והבונה של גלי החומר בין שתי נקודות המפנה.
+  \item תנאי בוהר--זומרפלד הוא למעשה \textbf{הסדר המוביל (אופטיקה פיזיקלית) של קירוב \textenglish{WKB}}: משום כך הוא מצליח במדויק במערכות מיוחדות (כגון האוסילטור ההרמוני) ובאנרגיות גבוהות, אך נכשל במערכות מורכבות יותר או באנרגיות נמוכות שבהן תיקוני \textenglish{WKB} מסדר גבוה ומושגים קוונטיים מלאים הופכים חיוניים --- כישלון שדחף את שרדינגר והייזנברג לפיתוח המכניקה הקוונטית המלאה בשנת \textenglish{1926}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,322 @@
+[00:00:00]
+[Lecturer]: It contains a phase transition for the first time, and it contains some beautiful physics related to quantum statistics. So I would highly advise you to read about the Bose-Einstein condensation either in McQuarrie or in Reif or in one of the AIs, and be prepared for tomorrow. Tomorrow will be very—there'll be some math, it will be maybe not so trivial for some of you.
+
+[00:00:30]
+[Lecturer]: And today we are preparing for that, and we are preparing by building the so-called grand canonical ensemble that will give us the idea. So first of all, what is condensation? If I have a window, let's say, and then some air comes on it and then you see a spot of water on the air—that's called a condensation, condensation of water. What is Bose-Einstein condensation? It is a quantum phenomenon where a macroscopical number of particles goes to the ground state
+
+[00:01:02]
+[Lecturer]: at some critical temperature. So there is some critical temperature below which there is one type of physics and above which there is a totally different type of physics. And this is the condensation: all the particles come together to the ground state, and this creates a phase transition. To understand this tomorrow, you will need to understand a little bit what is a chemical potential. So now I'm going to discuss not only about the grand canonical potential, but also what is a chemical potential.
+
+[00:01:35]
+[Lecturer]: You should have some intuition to what it is in order to help you with the mathematics that will be presented tomorrow, because the physics gives you the direction in which you evolve the mathematics. If you don't understand what is a chemical potential, you'll be in some problem. So please read about it. So what is the grand canonical ensemble? Grand canonical ensemble.
+
+[00:02:07]
+[Lecturer]: So first of all, we see the word canonical, and that is very useful because we know something about the canonical ensemble, and in some sense they are not so different, but physically of course there is a big difference, but the mathematics is a little bit similar. The idea is for the grand is the following: that we have three variables as usual. So this is the grand, where our three variables are going to be the temperature, which is going to be fixed, the chemical potential that is going to be fixed,
+
+[00:02:40]
+[Lecturer]: and the volume that is going to be fixed. Unlike the canonical, which you are used to, in which the temperature, the volume, and $N$ is fixed—the number of particles. So we are replacing $N$ by the chemical potential. We have other—microcanonical ensemble. So here we have $E$ is constant, $V$, and $N$. And actually there are—maybe I should mention this—there are other ensembles.
+
+[00:03:13]
+[Lecturer]: For example, you can think about the isobaric ensemble, where the pressure is going to be the variable of interest. So these are the variables that enter—so this is called the isobaric ensemble, that we do not discuss. Now, when do we use—let's focus.
+
+[00:03:41]
+[Lecturer]: So these two guys you know. This guy, if you want to read about it, you are welcome. It's important—you can think when is it important—but it's not so popular for some reasons. This grand canonical is very important, especially for quantum gas. So we need to know these three of them; you cannot avoid it. Some of it was already discussed, I think, by the teaching assistant, so it's not totally new. So let us focus on the grand canonical ensemble and what do we have in mind in thermodynamics.
+
+[00:04:15]
+[Lecturer]: So I will remind you a little bit of thermodynamics today, unlike what I did in most of the class where I just talked about statistical physics. But always, all along this class, actually we had some thermodynamics in mind, even though it was hidden. The reason why I could hide it, of course, is because Bina taught you everything, so there's no need for me to teach you this again. But let us remind a bit what we are talking about. So all these ensembles are related to some boundary conditions, to some constraints that you have on all kinds of physical systems.
+
+[00:04:50]
+[Lecturer]: So what I can do is I can build a system which has a volume $V$. You can think about it
+
+[00:05:00]
+[Lecturer]: —a very thin membrane, for example, and some particles can go from one side of the membrane to the other side. This is a very common situation. For example, in all your cells in all your bodies, there are some small channels, ion channels, and you have some chemicals on one side, they can go inside your cell. This is how you live: you exchange particles.
+
+[00:05:25]
+[Lecturer]: We will be physicists, we will exchange the same type particles. So we will assume atoms here and atoms here which are the same species. Otherwise you have multiple chemical potential; it's much more complicated. Chemists are very involved in this type of thing, it's very deep in fact. So we allow particles to go here between, and we also allow energy—so there is energy can go from here to here.
+
+[00:05:50]
+[Lecturer]: So for example in the microcanonical, the way we always plot things is we have a system that I usually write it with double walls, which means you cannot exchange energy, you cannot exchange particles, and the volume is fixed, right? This is the meaning of these double walls. Now we have a system—in the canonical, you cannot exchange particles, so $N$ was fixed.
+
+[00:06:15]
+[Lecturer]: Here you can change particles between the two systems and they can talk to each other. What does it mean in practice? Let's say you start here with a gas, you have many particles, let's say you have zero particles here. What will happen? It will change in time and some of them will enter. Actually for an ideal gas, classical ideal gas, you even can guess what will happen: the density here will be the same as the density there.
+
+[00:06:42]
+[Lecturer]: But we physicists want to go beyond the ideal gas, so what do we say, what will happen? So we know from thermodynamics that the temperature of this—let's call it bath. This is not Barkai, this is bath, and this is $T_{\text{system}}$. So the temperature of the bath will be the same as the temperature of the system, and that is simply thermal equilibrium. You bring two bodies—what is the body? One body is the bath,
+
+[00:07:09]
+[Lecturer]: the other body is the system—you bring them together and they exchange energy so the temperature is the same. But in addition to that, their chemical potential will also be the same in equilibrium. So this is what we say equilibrates: is the temperature and the chemical potential of this side and that side. In thermodynamics, maybe we don't know what is the chemical potential.
+
+[00:07:38]
+[Lecturer]: In statistical physics we want to calculate it. We want to calculate it from first principles, and we know how to calculate it. For example, in the canonical ensemble for electrons we already calculated it, if you remember, for free electron gas. Now, in addition we have many situations where we have another constraint. For example, if we have some barrier that can move, then the pressure on the left and on the right is the same. That is mechanical equilibrium, where the pressures on the two sides
+
+[00:08:06]
+[Lecturer]: are the same. So this is the standard game where we can use this. Now, how do we think about temperature of a system? It equilibrates with the temperature of the bath, and then if we can determine the temperature of the bath we can determine the temperature of the system. And similarly for chemical potential in some sense: if we have a method to calculate the chemical potential of the big
+
+[00:08:32]
+[Lecturer]: environment, whatever it is, and it comes to chemical equilibrium with the smallest system, then we can say: I measure the chemical potential of the big system and that is the same as the chemical potential inside. Like temperature is equal temperature, chemical potential is equal chemical potential. So you want to know all kinds of things on chemical potentials. So soon we'll go into this and think about it, not go too much into the details.
+
+[00:09:02]
+[Lecturer]: But before doing that, in thermodynamics, what we have is the famous $dE = T dS - P dV$—that's the basic equation—$+ \mu dN$. This is essentially energy conservation: the energy of the system, this is the heat, this is the mechanical work, and this is the chemical potential. So the chemical potential, this $\mu$ that also enters here, is essentially, if you want, if $V$ and $S$ are constant, this is the derivative of the energy with respect to $N$ when these two guys are constant.
+
+[00:09:38]
+[Lecturer]: But we will more consider this first of all with free energy, and then with grand potential—some other type of potentials that we are going to
+
+[00:09:50]
+[Lecturer]: introduce. But this is, okay, this is really the basic that you all know, I think, from thermodynamics. It's just—what is this? This is simply conservation of energy where we identify a form of energy that we call heat. Then we already know that we have $F = U - TS$. Again, both in thermodynamics and also actually in the canonical ensemble. So $F$ is the Helmholtz free energy.
+
+[00:10:20]
+[Lecturer]: Then we can change the derivatives. We can write this as $dF$—okay, the trick is to say $dU - T dS - S dT$, but we know what is $dU$, we can plug it in here. So we will get here $-P dV$. The $T dS$ will cancel here, this one and this one. And then I'll have—this one I took care of—and then I have $- S dT + \mu dN$. So this is $dF$.
+
+[00:10:55]
+[Lecturer]: And you see from here that $F$ is a function of $T$, $V$, and $N$. So this is the canonical ensemble; this is the Helmholtz free energy that is related to this free energy. And we know how to calculate it, right? What is this in the canonical ensemble? This is just the log of the partition function, so we know everything about this and we are very, very happy. In particular, for example, $\left(\frac{\partial F}{\partial N}\right)_{T,V}$
+
+[00:11:30]
+[Lecturer]: when $T$ and $V$ are fixed, is $\mu$. So this is our definition, if you want, of this chemical potential that eventually will lead you to the constant chemical equilibrium. Now we can start just thinking a little bit about many different systems, including quantum ones. So first of all, let's think about boxes. And first of all, let us think about photons that are very special.
+
+[00:12:05]
+[Lecturer]: Again, I want to emphasize that the chemical potential exists in all these ensembles—especially both in the canonical and in the grand canonical, but here it is a parameter and here it is derived from the free energy like this. So let us look at photons, let us look at electrons, let us look at classical particles—classical gas, I mean. And then tomorrow we want to look at bosons.
+
+[00:12:38]
+[Lecturer]: So immediately you say, wait, photons are bosons. That's right, but photons are very special bosons. Photons are bosons that can be born and die all the time, which is one of the most wonderful things, beyond the fact that they are massless and all these stuff. So when I mean bosons or Bose-Einstein condensation, I don't mean photons; I mean bosons which are particles like atoms, like helium or something like that, with a mass, etc. This is what I mean by—
+
+[00:13:08]
+[Lecturer]: Ah, my wife. הלו. בסדר, אני בשיעור. ביי, ביי. סליחה, רק מהיום בבוקר.
+
+[00:13:30]
+[Lecturer]: Okay, אז okay, so here we have all kinds of systems and they behave very differently. This is quantum, this is quantum, this is mostly quantum, but of course you can go to high temperatures also here and here, and these two systems will behave like the classical system. So what is the—first of all, what is the chemical potential of photons? Anyone knows?
+[Student]: Zero.
+[Lecturer]: Good. So here the chemical potential is zero.
+
+[00:14:02]
+[Lecturer]: You can prove it based—we already dealt with the photon gas, and we can prove it from our formalism—but what is the idea? Why is it zero?
+[Student]: Because it doesn't cost you to add or reduce any number of particles.
+[Lecturer]: Right. I don't like the word "cost," but it's a good word, but the way I formulate it, it's the same as what you say. Let us say we have these photons, and then let's say—so I have here some temperature, etc., some blackbody box, right? Then let's say I throw inside two billion photons, or I take out two billion photons, I destroy some. What will happen?
+
+[00:14:40]
+[Lecturer]: you come and you wait a bit, maybe long time, maybe short time, and then nothing will happen. Because the photons will be recreated—you remember what was my picture: you have here all kinds of dipoles on the walls, and they will recreate photons because they can be reborn or destroyed. Some of them are destroyed, some of them are born, and then when you add something, nothing happens eventually.
+
+[00:15:10]
+[Lecturer]: What I mean nothing happens: something happens at the beginning, but eventually you reach equilibrium and then you are not changing any thermodynamic quantity, and that's why your chemical potential is zero. And we will also see it in the formalism that we will do. So this is not related to relativity. This is related to their ability to be generated by dipoles on the walls that are creating these by electromagnetism, some photons.
+
+[00:15:40]
+[Lecturer]: So this is a very special system. What happens for electrons? What about the potential? So we know, we know this answer, so we have here a chemical potential which is $\mu_0$—that is the Fermi energy. That's the Fermi energy. I want to emphasize, we said already, it's a very big energy, it's like maybe 80,000 Kelvin in normal metals.
+
+[00:16:12]
+[Lecturer]: So this is the Fermi energy. But to be more specific, this is the chemical potential at zero temperature. But we also calculated corrections, right? And the corrections were small, they were linear in $T$. So in normal situations where the temperature is not very high—if it will be very high, you'll go into classical—your chemical potential is positive, always positive,
+
+[00:16:40]
+[Lecturer]: and always in typical situations very, very big. Then we have these classical particles, which are some gas of atoms which are classical, so we know everything about this system. Then one can calculate—how do you calculate it? You just calculate the canonical partition function, you get $F$, log of $Z$, then you take the derivatives, you get your $\mu$.
+
+[00:17:10]
+[Lecturer]: It was I think in one of the—maybe not in the class, maybe in homework—and if not, you should really know this. And there are several ways to write it. So the chemical potential of a classical gas is $k_B T$—which is a good thing because chemical potential has units of energy, because $U$ has units of energy and $N$ has no units—multiplied by the log, the natural log,
+
+[00:17:40]
+[Lecturer]: and here I'll introduce, maybe you saw this, maybe not, $n \lambda_T^3$. So this is one way to write it. And what is $n$? Small $n$ is simply the density. And what is $\lambda(T)$? I think you saw it, maybe. Did you see $\lambda$? You know what's $\lambda(T)$?
+[Student]: Wavelength.
+[Lecturer]: It's the wavelength, but it's called the thermal de Broglie wavelength, even though de Broglie did not consider thermal systems.
+
+[00:18:10]
+[Lecturer]: And it is given by this object. This is given by—there are $2\pi$s that I never remember—$h / \sqrt{2\pi m k_B T}$. So this will be the mass of the atom, like the helium, not the mass of the photon which is zero. This is the classical, from point of view of relativity, gas. But it is also a classical gas from the point of view of statistics, so there's no Fermi-Dirac here so far. $k_B T$, of course.
+
+[00:18:45]
+[Lecturer]: Now, what do we have here? We have here energy multiplied by mass. What is that? From point of view of units, that's momentum squared. So what do we have here? We have momentum squared here; this is units of momentum squared. So what is this? This is $h$ over momentum. $h$—oscillator, I can talk a lot, I can talk about anything a lot—but this is $h/p$ from point of view of units, and you know that usually you see it maybe $p = h/\lambda$, which is a wavelength. So this is called the thermal wavelength.
+
+[00:19:30]
+[Lecturer]: we introduced this $h$, if you remember, to count boxes in Hilbert space. This was through the Gibbs paradox and all this stuff. So this was introduced as some size of a phase space; they used to call it $\Delta x \Delta p$, where they wanted to count boxes. But we know—this is already physical intuition—that this $h$ has to be $h$ of the quantum mechanics, right? So now this is a very weird equation I wrote here. You can say, "What are you bullshitting me?
+
+[00:20:00]
+[Lecturer]: So is this a classical equation or is this a quantum equation?" So this is slightly complicated, because this $h$ came from a classical description, but it is also correct that this is the $\hbar$, the famous $h$, from quantum mechanics. So there are a few things to say. First of all, a classical gas is found—so first of all, you see, why is it to the power 3? Because $n$ has units of $1/\text{volume}$, this has units of $\text{meter}^3$. This has no units.
+
+[00:20:35]
+[Lecturer]: And you always in the log, you always have no units, like in an exponential, exponential of something in physics, the something has to be without units. So to hold, this has to be smaller than 1. So this means that this gas has to be—so this equation is correct only under this condition. Now, what is this condition telling you? This is something already physics.
+
+[00:21:05]
+[Lecturer]: So we have here the box, and we have $n$, the density. So we have a distance between the particles. Now, this distance between the particles is determined by the density. Give me the density, I can calculate this distance, right? You know how many particles you have, you know this distance is essentially given by $n^{-1/3}$, the inverse of it. In addition to that, we have this wavelength of each particle.
+
+[00:21:35]
+[Lecturer]: This is kind of intuitively, right? This $\lambda$, which depends on how fast it's going in a semiclassical description. So this is $\lambda$. This is $\lambda(T)$, the de Broglie wavelength. Now the claim is—and we're not proving this, this will come tomorrow—that what you see from a physical point of view is that there are two length scales: one is determined by the density, and one is determined by the wavelength, right?
+
+[00:22:08]
+[Lecturer]: And the question then—when you have two length scales, this is something that even physicists can handle, it's only two and not many. So we can ask the question: what will happen when the gas is in this situation? Which is—what is this situation? The density is low. This is a low-density gas in this sense that this number is small. When is it found? When the temperature is high, if I want to fix things. So if the temperature is high, this becomes small.
+
+[00:22:42]
+[Lecturer]: So it's found either the density itself is very low in some sense, or the temperature is very high. Temperature very high, that's classical. That's what we know. So in this case, we have this classical gas. Then if I go to bosons, this equation will not hold anymore; you'll have corrections. You'll have some corrections. But what is the implication of this $\mu$?
+
+[00:23:12]
+[Lecturer]: This $\mu$ is always less than zero for the classical gas, if this satisfies the condition of not a dense gas. When the gas becomes dense, something will happen. Okay? So notice that here for electrons $\mu_0$ was very big, here for classical gas it was negative, here it was zero, and tomorrow we want to know what will happen with the bosons.
+
+[00:23:45]
+[Lecturer]: So what will happen with the bosons? There are two limits where we can start thinking at least about the chemical potential even without understanding it too deeply. So what are the two limits? One limit will be the temperature equals zero, and the other one will be temperature equals infinity. So what is the chemical potential in your mind when the temperature is very big?
+
+[00:24:10]
+[Lecturer]: What is the chemical potential from the point of view only of the sign, I mean, or what is it? You can even say what it is. If the temperature is very big, what do you expect? So, okay, big question mark, but you kind of intuitively at least, what will be the chemical potential if the temperature is big? It's very easy, in fact. You want your coffee? So, I mean, if the temperature is very high, then you expect the classical limit to emerge, just because again, then this $\lambda$ goes to zero, then this condition holds.
+
+[00:24:50]
+[Lecturer]: Then at high temperature, so what we expect, $T \to \infty$, you expect $\mu$ to be negative at least, or more correctly go to minus infinity, because then when this goes to zero, this goes to $\log$ of zero, that's minus infinity. Negative and large. What I mean, absolute value is large. So it will be very, very low, the opposite of the electron gas, right?
+
+[00:25:20]
+[Lecturer]: What do we expect to happen at zero temperature? Well, maybe I know too much. So what will happen at zero temperature? So at zero temperature, what will happen to bosons? We have these energy levels like here, and the bosons can occupy—I won't, I stupidly put spins—but what is the ground state of the macroscopical bosons in this system? All of them have to go to the ground state energy, right?
+
+[00:25:55]
+[Lecturer]: Now, we will also define this ground state energy as the $E_0$, zero energy. This is a small shift if the box is big; we just call it like this. And then we can ask what is the chemical potential? What will happen when we add one particle here? Well, nothing. The energy is zero, so we expect that—and we will get, or maybe you want to think about it—that at $T = 0$, $\mu$ is going to go to zero somehow.
+
+[00:26:35]
+[Lecturer]: Because again, these are for two reasons. First of all, what is the entropy in this—first of all, okay, before that. Why is $\mu$ here less than zero? What is the idea? So the free energy is given by this: $U - TS$. So the minus comes here. For the classical gas, the energy—remember what is the energy? The energy for classical gas is always positive. So how do you get this negative? It's actually because of the $S$, $-TS$.
+
+[00:27:10]
+[Lecturer]: So when you add one particle to a classical gas, there are so many different states, so let's say in the microcanonical philosophy, you increase one and then you have many more states. So you're increasing $S$ and this is negative and then when you add a particle you're increasing and then total decrease. So this $\mu$ comes actually from an entropy effect; the sign is not totally trivial.
+
+[00:27:40]
+[Lecturer]: So, but when you are in a macroscopic condensation—this is called condensation—all the particles are in the ground state, then there is only one state, one microstate, because all of them are in that state. There's no choices here. That's why the entropy is low, and also the energy is low because by definition this is low, and then when you add one more particle you don't change anything.
+
+[00:28:10]
+[Lecturer]: Now, I said this is a condensation, but this is a trivial condensation. What is a real condensation? What do we mean by trivial condensation? I said all the particles are in the ground state, that's condensation. That is true, but that is also trivial. What is a true, by definition, condensation that we're going to talk about tomorrow, is the following: that even at some low temperature, but finite temperature, there is a macroscopic amount of particles in the ground state. That's far less trivial.
+
+[00:28:40]
+[Lecturer]: So there will be some critical temperature below which maybe not all the particles, but a large number of particles are only in the ground state. So you can think about Avogadro number of particles in the ground state, and maybe also the excited states, all of them will have some populations, but the macroscopic—that is what we call condensation.
+
+[00:29:05]
+[Lecturer]: And what we are going to show in addition that $\mu = 0$—I said it's for temperature zero—for temperature less than some critical temperature. And then after this critical temperature, you will go to a different chemical potential, which you know what it is. Is it going to be negative or positive?
+[Student]: Above it?
+[Lecturer]: Above. When the temperature is higher, it has to be negative.
+[Student]: Yes.
+[Lecturer]: Because you have to go back to the classical picture at minus infinity. So the chemical potential looks something like this: $\mu$ as a function of temperature, all the rest is fixed. This is zero and then you go down somehow.
+
+[00:29:47]
+[Lecturer]: And this is called a phase transition, and it's the first phase transition you see now. This non-analytical behavior, that is the crown, the jewel of the crown of statistical mechanics in the last 40 or 50 years. People got Nobel Prizes on these type of questions. Not on the Bose—okay, also on the Bose-Einstein. I mean Bose-Einstein condensation, people got the Nobel—they should have got a Nobel Prize on helium; they discovered it in the 70s, the experimentalists.
+
+[00:30:19]
+[Lecturer]: But then they found it again with atoms, with laser cooling. This was a big thing. So after people could cool down, they could find many Bose-Einstein condensations. It was very fashionable maybe 15 or 20 years ago. Of course superconductivity is related to this, many, many different physics is related to these things. Again, superfluidity was found in the 70s.
+
+[00:30:49]
+[Lecturer]: So yes, there are many aspects of the Bose-Einstein condensation, and this is a kind of phase transition where here I wanted to discuss the chemical potential, but other objects are non-analytical functions. For example, specific heat, all the thermodynamic quantities are not smooth functions. And this non-smoothness is very interesting; it's a signature of phase transition, so we can say here there is a condensation and up here there's no condensation. So something dramatic is changing, not, you know, some small epsilon to the system; it's not a perturbation theory, it's a qualitative change in the system for many thermodynamic observables.
+
+[00:31:38]
+[Lecturer]: Okay, so now let us go forward and let us... yeah. Okay, so try to think about these things because I think it will help you a bit tomorrow. Or just think about it because you like physics. Or don't think about it at all, it's also okay.
+
+[00:32:09]
+[Lecturer]: Now let us go on with some reminders of thermodynamics. So one of them is the so-called beautiful Euler theorem. So Mr. Euler says the following. It's related to extensivity, so we can take $F$ at temperature, $\lambda V$, $\lambda N$. So the idea is that $V$ and $N$ are extensive quantities while temperature is not extensive, intensive.
+
+[00:32:41]
+[Lecturer]: So if I multiplied $\lambda$ by $V$ and $\lambda$ by $N$, means that the system size has become bigger and also the number of particles in the same amount, $\lambda$. Think about $\lambda$ as let's say $2$. So what will this mean? Because of extensivity, this means that this is $\lambda F(T, V, N)$. So I can relate systems which are $\lambda$ times bigger to the original system with $V$ and $N$.
+
+[00:33:13]
+[Lecturer]: And with this I can take derivatives with respect to $\lambda$ on both sides. So on the right side it will be trivial: when I take the derivative with respect to $\lambda$, this will give me just $F$. On the other hand, I can take the derivative here with respect to $\lambda$, then I need to take the derivative of this object and also of this object. I can change variables from derivative with respect to $\lambda$ then to derivative with respect to $\lambda V$ or $\lambda N$ and take the internal derivative.
+
+[00:33:50]
+[Lecturer]: And from this, I think you know—or you should know, or if you don't know then ask ChatGPT—that $F$ is equal to $V \frac{\partial F}{\partial V}\big|_{T,N} + N \frac{\partial F}{\partial N}\big|_{T,V}$. So this comes from the derivative of $\lambda$, but then you replace this variable at $T$ and $N$, plus $N \frac{\partial F}{\partial N}$ at $T$ and $V$. And this object we know what it is: this is $\mu$. And this object we know what it is: is $-P$.
+
+[00:34:28]
+[Lecturer]: So $F$ is equal—this is $-P$—$\mu N - PV$. Sorry, $F$. So we have here a nice thing because we have a definition $U - TS$; this $U$ is the average energy of the system. And this is related, by Euler, due to extensivity only, to $\mu N - PV$.
+
+[00:34:59]
+[Lecturer]: So now we do something called, in mathematics, the Legendre transform, if you want to read about it, or maybe you heard about it, I don't know. You heard about this?
+[Student]: Mhm.
+[Lecturer]: Yeah, so—
+[Student]: In analytical mechanics.
+[Lecturer]: What?
+[Student]: In analytical mechanics.
+[Lecturer]: Okay, but in thermodynamics, I mean, all these transitions. So again, this is the Helmholtz free energy, and then we use a transformation to something new.
+
+[00:35:28]
+[Lecturer]: And this quantity says let us look at something which I call—this is going to be a thermodynamic potential, so this is why I wrote $U_{\text{therm}}$—and let us define it as $F - \mu N$. So if you want, this is a definition, like this is a definition. This is going to be related—this thermodynamic potential is going to be related to the grand canonical partition function. So this is actually the central part from the thermodynamic point of view of our system.
+
+[00:36:07]
+[Lecturer]: And then it's very easy because I can write $d\mu$, I can write $dF$, I can write all these things. I'm not going to do this because I'm a bit late as usual. I can show that thermodynamically this is equal to $-P dV - S dT$. I leave you as for homework to do this. Ah, you complain about too much homework, but this is easy homework.
+
+[00:36:39]
+[Lecturer]: So this is a definition and you see here, for example, the derivative of this thermodynamic—let's assume we can calculate it somehow, soon you'll see how. If I can calculate it, then I calculate with it $P$, $S$, and $N$. Now $N$ is a bit strange for you; what does it mean $N$ here actually? It's the average $N$ in a system. So we had here a system, you see inside we had $N$, but it's actually fluctuating.
+
+[00:37:12]
+[Lecturer]: Some particles are coming in, some particles are coming out; when you look at it, it can fluctuate. So this average $N$, this is actually the average $N$ in statistical physics. Exactly like this $U$, which is the energy, which is actually the average $U$. Because the energy can fluctuate in the canonical ensemble, so these are the averages; this is what it means in statistical mechanics. So we have this object over here.
+
+[00:37:37]
+[Lecturer]: So I can also use the Euler—this is the Euler—I can also use the Euler because this Euler will give you the following, you see from here: if I just plug in $F = \mu N - PV$, so what is this thing? This thing is $-PV$. If I can calculate it, this will be nice. Why do we like $PV$? What does $PV$ remind you of? The beginning of this left-hand side $PV$, on the other hand side what?
+[Student]: $nk_B T$.
+[Lecturer]: So yeah, so correct. The ideal gas is $PV = N k_B T$, right? So you want $PV$ equal something, and that will give you some relation between things. And this already says that it's a good thing to calculate this, even though it can be in principle very difficult. So this is going to be called equation $\text{Bet}$. I don't know what is $\text{Aleph}$, so it doesn't matter so much.
+
+[00:38:43]
+[Lecturer]: So now let us go to statistical physics and relate between the thermodynamics and statistical physics. So what do we do in statistical physics? I'm not deriving here, I'm just kind of telling you that $P_{i,N}$—so what is $P_{i,N}$? So this is the probability to be in a quantum state $i$, which can be a set of quantum numbers, with $N$ particles.
+
+[00:39:15]
+[Lecturer]: So remember that $N$ can fluctuate; I just said it a minute ago. So $N$ can be zero, it can be one, it can be two, it can be an Avogadro number because the particles are here moving around. So this is the probability of these two things.
+[Student]: $N$ particles in the system or in the quantum state?
+[Lecturer]: In the system. Now I'm not discussing states, because this system can be also interacting in principle, where you cannot identify states. Later when we are going to states, we will do that, for example for particle in the box, but here I'm talking even more generally, just very generally.
+
+[00:39:58]
+[Lecturer]: So we have here—this is equal, I just introduce it—$e^{-\beta (E_{i,N} - \mu N)}$ divided by this beautiful Greek letter $\Xi$. This is going to be essentially the grand canonical potential. What is this however? This is simply the normalization; it's the sum of all these guys.
+
+[00:40:29]
+[Lecturer]: Now what is written here? This is $E$—this is some microstate, this is what $i$ means, some quantum numbers, can be very [many]—with $N$ particles inside. And this can be a many-body energy, so you have all the interactions of all the, let's say, spins or whatever you want. Then they are characterized by a set of quantum numbers; it's much more difficult for a given $N$.
+
+[00:40:56]
+[Lecturer]: And then you have this $-\mu N$, and then $N$ is a random variable but $\mu$ is fixed. How is it fixed? You attach it to a chemical potential bath, and this chemical potential bath gives you this $\mu$ in thermodynamics. Or we can calculate this $\mu$ by consistency; we will show you later.
+
+[00:41:19]
+[Lecturer]: So the big player of the game, it's like the normalizing partition function in the canonical ensemble, is simply given by this object that, if you think about, is given by $\sum_N e^{\beta \mu N} Z_N$. What is $Z_N$? $Z_N$ is the partition function of what? Of the canonical ensemble. So I sum here—
+[Student]: Don't you supposed to sum over $i$?
+[Lecturer]: It's inside the $Z$.
+[Student]: Ah, okay.
+[Lecturer]: It's inside the $Z$. So $Z(N)$ is the sum of $e^{-\beta E_{i,N}}$, sum over the $i$'s.
+
+[00:42:11]
+[Lecturer]: So all I'm saying here, so what do we do? We have the usual partition function $Z_N$ of the canonical ensemble, but then you need to give it a weight which is given by this number. And then you need to consider systems with size $0, 1, 2, 3$, etc., all the possibilities, because again $N$ is fluctuating.
+
+[00:42:32]
+[Lecturer]: So doing so, let us see how this works and what is the connection between this and this. That is the question. So let us see what it means. To see what it means, let us look for example at the entropy. So what is entropy? Entropy is $P \log P$, right? You remember this equation, I hope.
+
+[00:43:00]
+[Lecturer]: Again we discussed this. Also here we can say, okay, we have a principle—that was already in the microcanonical ensemble if you remember, then it was in the canonical ensemble. Now I'm going to assume it's also true for the grand canonical ensemble, but you can derive it from the requirement that in the absence of constraint you go to the maximum probability to be in all the states in the system. But now what are all the states? It's not only energy states, it's also the number of particle states, all the variations that you want.
+
+[00:43:34]
+[Lecturer]: So what is $S$? Let us look at $S$. $S$ is $-k_B$—this is just for units, the usual Boltzmann factor—you need to sum over the quantum numbers and $N$: $P_{i,N} \log P_{i,N}$.
+
+[00:44:00]
+[Lecturer]: Now I can insert inside our equation for $P_{i,N}$. Again, this is the probability to be in some macroscopic quantum state $i$ with $N$ particles. And again, I sum both over the quantum numbers and $N$. So this is equal $-k_B \sum_{i,N} e^{-\beta(E_{i,N} - \mu N)}$ times this object $\log \frac{e^{-\beta(E_{i,N} - \mu N)}}{\Xi}$, the partition function. Again, this is the grand canonical partition function. This is the partition function canonical; this is the grand canonical partition function. It's not auto-theft grand number seven, it's grand canonical partition function.
+
+[00:45:04]
+[Lecturer]: So we look at this object and what do we have here? So let us look first: you have $\log$, you see this $\log$ is something divided by something, right? Let us look: $\log$ of this can be divided by $\log$ of what's on top minus $\log$ of what is on bottom, correct?
+[Student]: Mhm.
+[Lecturer]: So if I take $\log$ of what is on the bottom, then I sum here. What is this object? This is a constant, and when I sum this, what will I get? I just get $1$, because this is the normalization. So with the minus sign I get here a term $k_B \log \Xi$ of the grand canonical partition function.
+
+[00:45:54]
+[Lecturer]: Now I'm sorry that I'm doing it a bit fast, but you should do it by yourself. I take a $\log$ of what is upstairs. What do I get outside? I get here two terms, but I get $-\beta$ times the energy. Then I take the energy and I multiply by this thing and then I do this sum. What will happen when I take the energy, multiply by this sum, and sum? What is it?
+[Student]: The average energy.
+[Lecturer]: It's the average energy. And what will happen when I take $-(-\mu N)$ and then it's $\log$ of exponential, then the $N$ will go downstairs, what will I get?
+[Student]: The average $N$.
+
+[00:46:34]
+[Lecturer]: So then I look at this and then I get: this is $U$—again, $U$ is the average energy, the thermodynamic energy eventually—and then this is $-\mu$, and I'll specify it $\langle N \rangle$, you see $\mu$ comes with $N$. But this is divided by temperature. Why temperature? Because of $\beta$. This is $1/(k_B T)$ and the $k_B$ will cancel and you'll get this. So this is what you get from this formalism.
+
+[00:47:06]
+[Lecturer]: So what do you get? So, okay, now I claim the following. So I claim that this, we will define statistical, is equal to $-k_B T \log \Xi$. I'm not proving this; this is a statement. What is the statement? The statement is: you want to calculate things, right? You want to calculate for example derivative with respect to $V$ to get $P$, derivative with respect to $T$ to get $S$, and derivative with respect to $\mu$ to get $N$.
+
+[00:47:48]
+[Lecturer]: You need, based on this equation, I claim you need to calculate this thing. This is your tool. It's similar to what you had with the canonical ensemble: $\log Z$ gives you good things, and now it's $\log$ of the grand canonical partition function.
+
+[00:48:08]
+[Lecturer]: But why is this the case? Let us just arrange this, you see, so we multiply by $T$, and then this is going to be $U_{\text{stat}}$—again, this will be this term when I'll take it to the other side, right? I multiply by $T$, this gives you this. This is what I call $U_{\text{stat}}$. This is equal—here I'll get, because I multiply by $T$—is equal $U - TS$—this is from this one, other side—$-\mu \langle N \rangle$.
+
+[00:48:43]
+[Lecturer]: But what do we know from thermodynamics? This $U$ thermodynamics, this is $F - \mu \langle N \rangle$, which we should say call it average $N$. And this is equal—we had it here—what is this? This is $U - TS - \mu N$. Aha, they are the same! So they are the same, so this is equal this. You see?
+
+[00:49:16]
+[Lecturer]: So this is what permits us, or this is the usual statistical mechanics game: this permits us to identify this object with this chemical potential. It matches, and also by definitions all the derivatives will have to give you $P$, $S$, and $N$, etc., etc.
+
+[00:49:44]
+[Lecturer]: So let us just mention two results that I'm going to use tomorrow. So we know what is—yeah, here I have it—this $-PV$. So I can write the main equations, or two of the main—there are many equations, as usual. So I know that this guy is now $-PV$, right? So and here I had a minus already. So now I know that $PV$ is equal $k_B T$—this reminds you also of the gas—$\log$ of the grand canonical partition function $\Xi$.
+
+[00:50:28]
+[Lecturer]: And we also know that the average $N$—this is the same, the usual trick when I take the derivative with respect to $\mu$—is $k_B T \frac{\partial}{\partial \mu} \log \Xi$.
+
+[00:50:49]
+[Lecturer]: So what we need to do, or we will do tomorrow, for example if I want to find the equation of state, how does the Bose-Einstein gas [behave], I need to calculate $\log$ of this object. But then this object, remember, you can say, ah, it's a bit of a problem because this object depends on $\mu$. And then you can say, wait, I have a gas, what is $\mu$? What do I do?
+
+[00:51:16]
+[Lecturer]: I calculate also this equation. This also will depend on $\mu$ and this will depend on $N$, and $N$ is the number of particles you have. Then you'll have a relation between $\mu$ and average $N$ that you can insert back in here, and eventually you'll have $PV$ as a function of $k_B$ and a function which is a function of temperature, but not of $\mu$, of $N$.
+
+[00:51:41]
+[Lecturer]: Actually we did that already for the electrons in the Fermi gas. The same thing: you need two equations if you want to express $PV$ as a function of $N$. Because eventually what we have, we have the Bose-Einstein gas and we have let's say $N$ particles. So what I'm doing here, I'm using the grand canonical partition function, but eventually I'm going to fix $N$, calculate the chemical potential, do it in reverse.
+
+[00:52:11]
+[Lecturer]: So you have a lot to think about. I'm sorry that I'm a bit late. Come back tomorrow with a lot of energy and some good mood to learn very beautiful physics. So see you guys tomorrow.

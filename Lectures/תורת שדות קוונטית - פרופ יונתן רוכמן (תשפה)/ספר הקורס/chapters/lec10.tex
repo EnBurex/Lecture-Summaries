@@ -1,0 +1,941 @@
+% ==================== LECTURE 10 ====================
+\renewcommand{\lectureurl}{https://www.youtube.com/watch?v=HK_mR93pJng}
+\graphicspath{{../הרצאה 10/}}
+\renewcommand{\fslash}[1]{\slashed{#1}}
+\lecturechapter{חבורת הרנורמליזציה (\textenglish{RG}), גישת וילסון במרחב התנע וניתוח לולאה אחת של תורת $\phi^4$}{חבורת הרנורמליזציה (\textenglish{RG}), גישת וילסון במרחב התנע\\[0.14em] וניתוח לולאה אחת של תורת $\phi^4$}
+
+\begin{glancebox}
+  {\setlength{\abovedisplayskip}{3.5pt}\setlength{\belowdisplayskip}{3.5pt}
+  \begin{itemize}\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}
+    \item \textbf{עקרון חבורת הרנורמליזציה (\textenglish{RG}), פונקציית הביתא ואוניברסליות:} גיסוי (\textenglish{coarse graining}) איטרטיבי המגדיל את סקאלת האורך $\Delta x \to \Delta x' = b\,\Delta x$ (עם $b = e^{dl} > 1$) ממפה פעולה $S[J]$ לפעולה אפקטיבית בעלת מבנה זהה $S'[J']$. משוואת הזרימה הדיפרנציאלית
+    \[
+      \frac{dJ}{dl} = \beta(J)
+    \]
+    מגדירה נקודות שבת ($\beta(J_*)=0$) וספרטריקסים, ומבססת את עקרון ה\textbf{אוניברסליות}: מערכות מיקרוסקופיות שונות זורמות בסקאלות אורך גדולות לאותה נקודת שבת.
+    \item \textbf{\textenglish{RG} במרחב הממשי למודל איזינג בשדה רוחבי (\textenglish{TFIM}):} חלוקת השרשרת $H=-\sum_j J\sigma_j^z\sigma_{j+1}^z - h\sum_j\sigma_j^x$ לבלוקים של שני ספינים ואלימינציית המצבים המעוררים ($J\gg h$) מניבות $J'=J$ ו-$h'=h^2/J$:
+    \[
+      \frac{dh}{dl} = \left(\frac{h}{J} - 1\right)h = \beta_h(h)\,, \qquad \frac{dJ}{dl} = 0\,,
+    \]
+    הממחישות סיווג הפרעות ל\textbf{בלתי-רלוונטיות} ($\beta<0$), \textbf{שוליות} ($\beta=0$) ו\textbf{רלוונטיות} ($\beta>0$), ואת דעיכת התנודות הקוונטיות בפאזה המסודרת.
+    \item \textbf{\textenglish{RG} וילסוני במרחב התנע והתורה הגאוסית:} פיצול השדה בעל קטיעה $\Lambda \sim 1/a$ לאופנים איטיים ($|\vec{k}|<\Lambda/b$) ומהירים ($\Lambda/b<|\vec{k}|<\Lambda$), אינטגרציה על $\phi^f$, מתיחה $\vec{k}'=b\vec{k}$, וסקאלינג $\phi'_{\vec{k}'}=b^{-(d+2)/2}\phi_{\vec{k}}$ (במרחב הממשי $\phi(\vec{x})=b^{-(d-2)/2}\phi'(\vec{x}')$) מניבים
+    \[
+      r' = b^2 r \;\Longrightarrow\; \frac{dr}{dl} = 2r\,, \qquad G(\vec{x}) = b^{-\Delta}G'(\vec{x}')\,, \qquad \Delta = d - 2 + \eta
+    \]
+    (כאשר בנקודת השבת הגאוסית $\eta = 0$).
+    \item \textbf{תורת $\phi^4$ ברמת עץ והממד הקריטי העליון:} עבור $S_4 = \frac{u}{4}\int d^d x\,\phi^4(\vec{x})$ מתקבל ברמת עץ $u'=b^{4-d}u$, כלומר $\frac{du}{dl}=(4-d)u + O(u^2)$, הקובע \textbf{ממד קריטי עליון} $d_{\mathrm{uc}}=4$ (ובהכללה $d_{\mathrm{uc}}=\frac{2m}{m-2}$ עבור $\phi^m$). עבור $d>4$ האינטראקציה בלתי-רלוונטית ב-\textenglish{IR} ומעריכי השדה הממוצע ($\beta=1/2$, $\nu=1/2$) מדויקים.
+    \item \textbf{תיקוני לולאה אחת בהרחבת קומולנטים וזרימה סביב הנקודה הגאוסית:} פיתוח $S'_s = S_0^s + S_4^{ss} - \ln\langle e^{-S_4^{sf}}\rangle_{0,f}$ מניב את דיאגרמת הראשן ($\delta r$) ודיאגרמת הבועה המחוברת ($\delta u$) על קליפת תנע דקה:
+    \[
+      \frac{dr}{dl} = 2r + \frac{3u S_{d-1}}{(2\pi)^d}\frac{\Lambda^d}{\Lambda^2+r}\,,
+      \qquad
+      \frac{du}{dl} = (4-d)u - \frac{9u^2 S_{d-1}}{(2\pi)^d}\frac{\Lambda^d}{(\Lambda^2+r)^2}\,.
+    \]
+    עבור $d>4$ נקודת השבת הגאוסית $(0,0)$ היא אוכף יציב לאורך ספרטריקס קריטי, ואילו עבור $d<4$ היא אי-יציבה בכל כיוון --- מצב המוביל לרעיון ההמשכה $d=4-\varepsilon$ ולהופעת נקודת השבת של וילסון--פישר.
+  \end{itemize}}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה פותח את פרק חבורת הרנורמליזציה בקורס, ומגשר בין תורת השדות הדיאגרמטית שנבנתה בהרצאות הקודמות לבין הניתוח הבלתי-הפרעתי של תופעות קריטיות, נקודות שבת ואוניברסליות.}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+\section{יסודות חבורת הרנורמליזציה, זרימת צימודים ואוניברסליות}
+\label{sec:rg_foundations}
+
+\subsection[רעיון הגיסוי ופונקציית הביתא]{רעיון הגיסוי (\textenglish{Coarse Graining}) ופונקציית הביתא\timestamp{00:00:00}{0}}
+
+חבורת הרנורמליזציה\index{IDX0177} (\textenglish{Renormalization Group, RG}) היא מסגרת מושגית וחישובית מרכזית לניתוח תורות שדה לא-גאוסיות ומערכות רב-חלקיקיות בעלות אינטראקציות חזקות. שורשיה של השיטה הופיעו כבר בראשית האלקטרודינמיקה הקוונטית (\textenglish{QED}), בניסיון לטפל בתיקונים מתבדרים (כגון אנרגיה עצמית ותיקוני צומת) בתורת ההפרעות, אך ההבנה הפיזיקלית המודרנית והשיטתית שלה פותחה בשנות ה-70 על ידי קדנוף, מיגדל, וילסון ופישר, ויושמה לראשונה בהצלחה מלאה לפתרון בעיית קונדו (\textenglish{Kondo problem}).
+
+נקודת המוצא היא תורה המתוארת על ידי פעולה $S[J]$ התלויה בקבועי צימוד $J$ ומוגדרת על מערכת בעלת סקאלת קטיעה קצרת-טווח מיקרוסקופית $\Delta x$ --- למשל קבוע סריג, מרחק בין-יוני ממוצע, או סקאלת אנרגיה/תנע גבוהה. קבועי הצימוד $J$ מתארים הן אינטראקציות מקומיות בתוך כל תא מיקרוסקופי והן צימודים בין תאים שכנים.
+
+הרעיון היסודי של \textenglish{RG} הוא \textbf{גיסוי\index{IDX0178}} (\textenglish{coarse graining}): מקבצים יחד מספר דרגות חופש שכנות ל"בלוק" אחד, מאלכסנים או מבצעים אינטגרציה על דרגות החופש המהירות/קצרות-הטווח בתוך הבלוק, ובונים תורה אפקטיבית חדשה $S'[J']$ המתארת את ספקטרום האנרגיות הנמוכות ואורכי הגל הארוכים של הבלוקים. התהליך מגדיל את סקאלת האורך היסודית בפקטור $b > 1$:
+\begin{equation}
+  \frac{\Delta x'}{\Delta x} = b > 1\,.
+  \label{eq:scale_factor}
+\end{equation}
+כאשר התורה האפקטיבית $S'[J']$ משמרת את אותו המבנה הפונקציונלי כמו $S[J]$ --- ורק קבועי הצימוד עוברים רנורמליזציה $J \mapsto J'$ --- ניתן להפעיל את הטרנספורמציה באופן איטרטיבי שוב ושוב עד שמגיעים מהסקאלה המיקרוסקופית אל הסקאלה המאקרוסקופית.
+
+\begin{defbox}{הגדרת טרנספורמציית \textenglish{RG} ופונקציית הביתא}
+  כאשר מבצעים גיסוי אינפיניטסימלי עם פקטור סקאלה $b = e^{dl}$ (כאשר $dl \ll 1$ הוא פרמטר סקאלה לוגריתמי, כך ש-$b = e^{l}$ לאחר צעדים מצטברים), התפתחות קבוע הצימוד $J(l)$ עם הסקאלה נשלטת על ידי \textbf{משוואת הזרימה של חבורת הרנורמליזציה}:
+  \begin{equation}
+    \frac{dJ}{dl} = \beta(J)\,.
+    \label{eq:beta_function_def}
+  \end{equation}
+  הפונקציה $\beta(J)$ נקראת \textbf{פונקציית הביתא\index{IDX0179}} (\textenglish{beta function}) של התורה. (אין מדובר בפונקציית הביתא המיוחדת ממתמטיקה; לכל מודל קיימת פונקציית $\beta$ משלו, שלרוב מחושבת כפיתוח טור חזקות סביב נקודת שבת.)
+\end{defbox}
+
+במובן הפיזיקלי, אינטגרציה על אורכי הגל הקצרים "מלבישה" (\textenglish{dresses}) את אמפליטודות הפיזור והצימודים בתיקוני אנרגיה גבוהה. התורה האפקטיבית $S'[J']$ היא תורה \textbf{קטומה} (\textenglish{truncated}): היא אינה מתארת עירורים בסקאלות קצרות מ-$\Delta x'$, אך היא מתארת במדויק את מצב היסוד, את פרמטר הסדר ואת התנודות הקולקטיביות באורכי גל ארוכים. עצם העובדה שהטרנספורמציה היא אינפיניטסימלית מאפשרת במקרים רבים להפוך את החישוב לשיטתי ואף לבלתי-הפרעתי (\textenglish{non-perturbative}).
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  % --- Left: Fine lattice S[J] ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries\normalsize, navy] at (1.55, 3.35) {$S[J]$};
+    \begin{scope}
+      \clip plot[smooth cycle, tension=0.75] coordinates {(0.35,0.6) (1.4,0.25) (2.65,0.7) (2.9,1.85) (2.25,2.75) (1.0,2.85) (0.2,1.95)};
+      \fill[ochre!20] (0.90,0.90) rectangle (1.80,1.80);
+      \draw[slate!45, step=0.45cm, thin] (0,0) grid (3.15,3.15);
+    \end{scope}
+    \draw[navy, thick] plot[smooth cycle, tension=0.75] coordinates {(0.35,0.6) (1.4,0.25) (2.65,0.7) (2.9,1.85) (2.25,2.75) (1.0,2.85) (0.2,1.95)};
+    \draw[ochre, very thick] (0.90,0.90) rectangle (1.80,1.80);
+    \draw[burgundy, {Stealth[length=3.2pt,width=2.4pt]}-{Stealth[length=3.2pt,width=2.4pt]}, line width=0.8pt] (1.125,2.025) to[bend left=42] (1.575,2.025);
+    \node[burgundy, font=\footnotesize, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] at (1.35,2.42) {$J$};
+    \draw[slate, {Stealth[length=3.0pt,width=2.2pt]}-{Stealth[length=3.0pt,width=2.2pt]}, line width=0.75pt] (1.80,0.05) -- (2.25,0.05);
+    \node[slate, font=\footnotesize] at (2.025,-0.25) {$\Delta x$};
+  \end{scope}
+
+  % --- Middle arrow ---
+  \draw[navy, ->, very thick] (3.35,1.65) -- (5.15,1.65);
+  \node[navy, font=\footnotesize\bfseries, align=center] at (4.25,2.10) {Coarse\\graining};
+  \node[slate, font=\footnotesize] at (4.25,1.15) {$\Delta x' = b\,\Delta x$};
+  \node[slate, font=\footnotesize] at (4.25,0.72) {$b = e^{dl} > 1$};
+
+  % --- Right: Coarse lattice S'[J'] ---
+  \begin{scope}[shift={(5.45,0)}]
+    \node[font=\bfseries\normalsize, navy] at (1.55, 3.35) {$S'[J']$};
+    \begin{scope}
+      \clip plot[smooth cycle, tension=0.75] coordinates {(0.35,0.6) (1.4,0.25) (2.65,0.7) (2.9,1.85) (2.25,2.75) (1.0,2.85) (0.2,1.95)};
+      \fill[ochre!20] (0.90,0.90) rectangle (1.80,1.80);
+      \draw[slate!55, step=0.90cm, thin] (0,0) grid (3.15,3.15);
+    \end{scope}
+    \draw[navy, thick] plot[smooth cycle, tension=0.75] coordinates {(0.35,0.6) (1.4,0.25) (2.65,0.7) (2.9,1.85) (2.25,2.75) (1.0,2.85) (0.2,1.95)};
+    \draw[ochre, very thick] (0.90,0.90) rectangle (1.80,1.80);
+    \draw[burgundy, {Stealth[length=3.8pt,width=2.8pt]}-{Stealth[length=3.8pt,width=2.8pt]}, line width=0.85pt] (1.35,1.35) to[bend left=38] (2.25,1.35);
+    \node[burgundy, font=\footnotesize, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] at (1.80,1.82) {$J'$};
+    \draw[slate, {Stealth[length=3.6pt,width=2.6pt]}-{Stealth[length=3.6pt,width=2.6pt]}, line width=0.8pt] (1.80,0.05) -- (2.70,0.05);
+    \node[slate, font=\footnotesize] at (2.25,-0.25) {$\Delta x'$};
+  \end{scope}
+
+  % --- Far Right: Flow to universal fixed point ---
+  \begin{scope}[shift={(9.25,0.1)}]
+    \draw[->, thick, slate] (0,0) -- (3.45,0) node[right, font=\small, black] {$J$};
+    \draw[->, thick, slate] (0,0) -- (0,3.1) node[above, font=\small, black] {$l$};
+    \draw[dashed, slate] (1.75,0) -- (1.75,2.75);
+    % Converging trajectories to fixed point
+    \foreach \xstart in {0.35, 0.85, 1.35, 2.15, 2.65, 3.15} {
+      \draw[navy, thick, postaction={decorate},
+            decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4.5pt]}}}]
+            (\xstart, 0) .. controls ({0.65*\xstart + 0.35*1.75}, 1.0) and ({0.15*\xstart + 0.85*1.75}, 2.0) .. (1.75, 2.72);
+      \fill[ochre] (\xstart, 0) circle (1.8pt);
+    }
+    \fill[burgundy] (1.75, 2.75) circle (3.2pt);
+    \fill[navy] (1.75, 0) circle (2.2pt);
+    \node[navy, font=\footnotesize, below] at (1.75,-0.08) {$J_*$ (Fixed point)};
+    \node[burgundy, font=\footnotesize, align=center] at (1.95,3.15) {Universal IR limit};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{עקרון הגיסוי במרחב הממשי ובמרחב הצימודים. משמאל למרכז: איחוד בלוק מיקרוסקופי (מסגרת כתומה) בעל סקאלה $\Delta x$ וצימוד $J$ לתא אפקטיבי מוגדל $\Delta x' = b\,\Delta x$ עם צימוד מורנרמל $J'$. מימין: זרימת תורות מיקרוסקופיות שונות ($l=0$, נקודות כתומות) לעבר אותה נקודת שבת אוניברסלית $J_*$ בגבול המאקרוסקופי ($l\to\infty$).}
+\label{fig:coarse_graining}
+\end{figure}
+
+\subsection[משטרי זרימה, נקודות שבת ואוניברסליות]{משטרי זרימה, נקודות שבת, ספרטריקס ואוניברסליות\timestamp{00:09:40}{580}}
+
+מעקב אחר הזרימה של $J(l)$ כפונקציה של $l$ חושף שלושה סוגים טיפוסיים של התנהגות אסימפטוטית:
+\begin{enumerate}
+  \item \textbf{זרימה לצימוד חלש ($J(l) \to 0$):} ההפרעה נחלשת עם הגדלת הסקאלה. במצב זה ניתן להמשיך את זרימת ה-\textenglish{RG} עד שסקאלה פיזיקלית חיצונית עוצרת אותה --- למשל גודל המערכת הסופי $L$, הטמפרטורה $T$, או קיומה של מסה $r \neq 0$ (הקובעת אורך קורלציה סופי $\xi$).
+  \item \textbf{זרימת בריחה (\textenglish{runaway flow}) לצימוד חזק:} כאשר $J(l)$ הולך וגדל מעבר לתחום ההפרעתי ($J \sim O(1)$ ביחידות חסרות-ממד), הפיתוח ההפרעתי של $\beta(J)$ קורס ויש לעצור את הזרימה. זרימה כזו מעידה לרוב על אי-יציבות לפאזה חדשה בעלת שבירת סימטריה או פער אנרגיה.
+  \item \textbf{נקודות שבת (\textenglish{fixed points}) וספרטריקס\index{IDX0182} (\textenglish{separatrix}):} נקודת שבת\index{IDX0180} $J_*$ מקיימת $\beta(J_*)=0$, ולכן התורה אינווריאנטית תחת שינוי סקאלה בנקודה זו. משטח מפריד (\textenglish{separatrix}) חוצץ במרחב הצימודים בין אגני משיכה של פאזות שונות (למשל בין צימוד חלש לצימוד חזק), ועליו עשויה לשבת נקודת שבת קריטית (ראו איור~\ref{fig:coarse_graining}).
+\end{enumerate}
+
+תרומתה העמוקה ביותר של ה-\textenglish{RG} לפיזיקה התיאורטית היא ההסבר הקפדני ל\textbf{אוניברסליות\index{IDX0181}} (\textenglish{universality}). מודלים מיקרוסקופיים פשוטים --- כגון התורה הגאוסית או תורת $\phi^4$ --- נראים לכאורה פשטניים ביחס לאינסוף איברי אינטראקציה אפשריים ($\phi^6$, $\phi^8$, אינטראקציות תלת-גופיות וכו'). ה-\textenglish{RG} מראה כי מערכות מיקרוסקופיות שונות בתכלית --- כגון ספינים עם צימוד ספין-מסילה, מעבר פאזה נמטי השובר סימטריה בדידה, או מלכודת יונים היוצרת סדר מדורג --- זורמות כולן באנרגיות נמוכות ואורכי גל ארוכים אל \textbf{אותה נקודת שבת אוניברסלית}. כתוצאה מכך, במקום לפתור כל מודל מיקרוסקופי בנפרד, די לאפיין את נקודות השבת ואת המעריכים הקריטיים הנשלטים על ידן.
+
+\begin{rulebox}{מתי עוצרים את זרימת ה-\textenglish{RG} ומה קובעת נקודת השבת?}
+  \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textbf{עצירת הזרימה בצימוד חלש:} כאשר הצימוד זורם לאפס או מתייצב, הזרימה נעצרת בסקאלת האורך הפיזיקלית האופיינית הראשונה שנפגשת --- גודל המערכת $L$, הטמפרטורה $T$, או אורך הקורלציה $\xi$ הנשלט על ידי איבר המסה.
+    \item \textbf{עצירת הזרימה בצימוד חזק:} בזרימת בריחה (\textenglish{runaway flow}), יש לעצור את ה-\textenglish{RG} ברגע שהצימוד חסר-הממד מגיע לסדר $O(1)$ והקירוב ההפרעתי מפסיק להיות תקף.
+    \item \textbf{אוניברסליות:} נקודות שבת מצמצמות מרחב אינסופי של מודלים מיקרוסקופיים למספר מצומצם של מחלקות אוניברסליות, שכל אחת מהן מאופיינת במעריכים קריטיים זהים.
+  \end{itemize}
+\end{rulebox}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+
+\section{רנורמליזציה במרחב הממשי: מודל איזינג בשדה רוחבי (\textenglish{TFIM})}
+
+\subsection[מודל איזינג בשדה רוחבי והנקודה הקריטית הקוונטית]{מודל איזינג בשדה רוחבי (\textenglish{TFIM}) והנקודה הקריטית הקוונטית\timestamp{00:19:05}{1145}}
+
+כדוגמה מוחשית וראשונית ליישום שיטת הגיסוי במרחב הממשי, נתבונן במודל הפשוט ביותר המציג \textbf{מעבר פאזה קוונטי\index{IDX0184}} (באפס טמפרטורה): מודל איזינג\index{IDX0183} החד-ממדי בשדה מגנטי רוחבי (\textenglish{1D Transverse-Field Ising Model, TFIM}):
+\begin{equation}
+  H = -\sum_j J\,\sigma_j^z \sigma_{j+1}^z - h \sum_j \sigma_j^x\,,
+  \label{eq:tfim_ham}
+\end{equation}
+כאשר $J > 0$ הוא צימוד פרומגנטי בין ספינים שכנים, $h > 0$ הוא שדה רוחבי לאורך ציר $x$, ו-$\sigma_j^z, \sigma_j^x$ הן מטריצות פאולי באתר $j$. מאחר ששני האיברים בהמילטוניאן אינם מתחלפים ($[\sigma_j^z \sigma_{j+1}^z, \sigma_j^x] \neq 0$), המודל הוא קוונטי במהותו ומציג תנודות קוונטיות כבר במצב היסוד:
+\begin{itemize}
+  \item בגבול $h/J \ll 1$: איבר האינטראקציה שולט, ומצב היסוד מנוון דו-ערכית עם סדר פרומגנטי מלא, $|\uparrow\uparrow\uparrow\cdots\rangle$ או $|\downarrow\downarrow\downarrow\cdots\rangle$ (שבירת סימטריית $\mathbb{Z}_2$).
+  \item בגבול $h/J \gg 1$: השדה הרוחבי שולט, ומצב היסוד הוא פאראמגנט קוונטי יחיד שבו כל הספינים מיושרים לאורך ציר $x$, $|\rightarrow\rightarrow\rightarrow\cdots\rangle$.
+\end{itemize}
+באמצעות \textbf{טרנספורמציית יורדן--ויגנר\index{IDX0186}} (\textenglish{Jordan--Wigner transformation}, או דואליות קרמרס--וואנייה) ניתן להראות ששני האיברים בהמילטוניאן~\eqref{eq:tfim_ham} ממופים זה לזה תחת החלפה $J \leftrightarrow h$. מדואליות עצמית זו נובע שאם קיים מעבר פאזה קוונטי יחיד במודל, \textbf{הנקודה הקריטית הקוונטית\index{IDX0185}} (\textenglish{Quantum Critical Point, QCP}) חייבת להימצא בדיוק בנקודה $h/J = 1$.
+
+\subsection[בניית בלוקים ואלימינציית המצבים המעוררים]{שיטת הבלוקים ואלימינציית המצבים המעוררים ($J \gg h$)\timestamp{00:22:05}{1325}}
+
+נבצע כעת \textenglish{RG} במרחב הממשי בגבול הפרומגנטי $J \gg h$. מחלקים את השרשרת לבלוקים (צמדים) של שני ספינים שכנים (ראו איור~\ref{fig:tfim_blocks}, סעיף~\textenglish{(a)}). לכל בלוק $I$, הכולל זוג ספינים $(1,2)$ עם ההמילטוניאן הפנימי
+\begin{equation}
+  H_{\mathrm{block}} = -J\,\sigma_1^z \sigma_2^z - h\bigl(\sigma_1^x + \sigma_2^x\bigr)\,,
+  \label{eq:tfim_block_ham}
+\end{equation}
+מגדירים בסיס מופרד לשני מצבי אנרגיה נמוכה (מקבילים) ושני מצבים מעוררים (אנטי-מקבילים):
+\begin{align}
+  |\tilde{\uparrow}\rangle &= |\uparrow\uparrow\rangle\,, & |\tilde{\downarrow}\rangle &= |\downarrow\downarrow\rangle & &\text{\beginR (אנרגיה לא-מופרעת $-J$)\endR}\,, \nonumber\\
+  |e_1\rangle &= |\uparrow\downarrow\rangle\,, & |e_2\rangle &= |\downarrow\uparrow\rangle & &\text{\beginR (אנרגיה לא-מופרעת $+J$)\endR}\,.
+  \label{eq:tfim_block_basis}
+\end{align}
+מאחר ש-$\sigma_1^x + \sigma_2^x$ הופך בדיוק ספין אחד בכל פעולה, מתקיים $(\sigma_1^x+\sigma_2^x)|\tilde{\uparrow}\rangle = |e_1\rangle + |e_2\rangle$ ובאופן זהה עבור $|\tilde{\downarrow}\rangle$. לפיכך, עבור מצב עצמי כללי של הבלוק $|\psi\rangle = c_{\tilde{\uparrow}}|\tilde{\uparrow}\rangle + c_{\tilde{\downarrow}}|\tilde{\downarrow}\rangle + c_{e_1}|e_1\rangle + c_{e_2}|e_2\rangle$, משוואת שרדינגר המטריצית ($4\times 4$) של הבלוק היא:
+\begin{equation}
+  \begin{pmatrix}
+    -J & 0 & -h & -h \\
+    0 & -J & -h & -h \\
+    -h & -h & J & 0 \\
+    -h & -h & 0 & J
+  \end{pmatrix}
+  \begin{pmatrix}
+    c_{\tilde{\uparrow}} \\ c_{\tilde{\downarrow}} \\ c_{e_1} \\ c_{e_2}
+  \end{pmatrix}
+  = E
+  \begin{pmatrix}
+    c_{\tilde{\uparrow}} \\ c_{\tilde{\downarrow}} \\ c_{e_1} \\ c_{e_2}
+  \end{pmatrix}\,.
+  \label{eq:tfim_4x4}
+\end{equation}
+
+בגבול $J \gg h$, פער האנרגיה בין שני המצבים הנמוכים ($-J$) לבין שני המצבים המעוררים ($+J$) הוא $2J \gg h$ (ראו איור~\ref{fig:tfim_blocks}, סעיף~\textenglish{(b)}). כדי לקבל תורה אפקטיבית המוגדרת על מרחב הילברט זהה בגודלו (ספין אפקטיבי דו-מצבי בכל בלוק), מבצעים אלימינציה אלגברית מדויקת של האמפליטודות המעוררות $c_{e_1}, c_{e_2}$ מתוך השורה השלישית והרביעית של~\eqref{eq:tfim_4x4}:
+\begin{equation}
+  c_{e_1} = c_{e_2} = -\frac{h}{E - J}\bigl(c_{\tilde{\uparrow}} + c_{\tilde{\downarrow}}\bigr)\,.
+  \label{eq:tfim_elim}
+\end{equation}
+השוויון $c_{e_1} = c_{e_2}$ משקף את הסימטריה המלאה בין שני המצבים המעוררים של הבלוק, שלשניהם אכלוס וירטואלי ופאזה זהים. בהצבת~\eqref{eq:tfim_elim} לשתי השורות הראשונות של~\eqref{eq:tfim_4x4}, תרומת שני המצבים המעוררים מצטרפת יחד ($-h(c_{e_1}+c_{e_2}) = \frac{2h^2}{E-J}(c_{\tilde{\uparrow}}+c_{\tilde{\downarrow}})$) ומתקבלת מערכת משוואות מצומצמת במרחב הנמוך:
+\begin{align}
+  \left(-J + \frac{2h^2}{E - J}\right) c_{\tilde{\uparrow}} + \frac{2h^2}{E - J}\, c_{\tilde{\downarrow}} &= E\, c_{\tilde{\uparrow}}\,, \nonumber\\
+  \frac{2h^2}{E - J}\, c_{\tilde{\uparrow}} + \left(-J + \frac{2h^2}{E - J}\right) c_{\tilde{\downarrow}} &= E\, c_{\tilde{\downarrow}}\,.
+  \label{eq:tfim_eff_exact}
+\end{align}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  % --- Panel (a): Spin chain blocking ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries, navy] at (3.7, 2.75) {(a) Real-space blocking of spin pairs};
+    % Top row: original spins in blocks
+    \foreach \bx/\xone/\xtwo/\sone/\stwo/\bsym in {
+      0.0/0.45/1.25/up/up/up,
+      2.1/2.55/3.35/down/down/down,
+      4.2/4.65/5.45/up/up/up,
+      6.3/6.75/7.55/down/down/down
+    } {
+      \draw[navy!80, thick, fill=navybg, rounded corners=2pt] (\bx, 0.7) rectangle (\bx+1.7, 1.85);
+      \ifnum\pdfstrcmp{\sone}{up}=0
+        \draw[->, very thick, navy] (\xone, 0.92) -- (\xone, 1.62);
+      \else
+        \draw[->, very thick, navy] (\xone, 1.62) -- (\xone, 0.92);
+      \fi
+      \ifnum\pdfstrcmp{\stwo}{up}=0
+        \draw[->, very thick, navy] (\xtwo, 0.92) -- (\xtwo, 1.62);
+      \else
+        \draw[->, very thick, navy] (\xtwo, 1.62) -- (\xtwo, 0.92);
+      \fi
+      \node[ochre, font=\scriptsize] at (\xone, 0.45) {$h$};
+      \node[ochre, font=\scriptsize] at (\xtwo, 0.45) {$h$};
+    }
+    % Intra-block J and inter-block J
+    \draw[burgundy, <->, thick] (0.52, 1.28) -- (1.18, 1.28) node[midway, above, font=\scriptsize, fill=navybg, inner sep=0.8pt] {$J$};
+    \draw[burgundy, <->, thick] (1.35, 1.28) -- (2.45, 1.28) node[midway, above, font=\scriptsize, fill=white, inner sep=1pt] {$J$};
+
+    % Arrow down to coarse-grained block spins
+    \draw[->, thick, slate] (3.95, 0.25) -- (3.95, -0.35) node[midway, right, font=\scriptsize, slate] {Block elimination};
+
+    % Bottom row: effective block spins
+    \foreach \cx/\dir/\lbl in {0.85/up/1, 2.95/down/2, 5.05/up/3, 7.15/down/4} {
+      \ifnum\pdfstrcmp{\dir}{up}=0
+        \draw[->, line width=1.6pt, burgundy] (\cx, -1.25) -- (\cx, -0.52);
+      \else
+        \draw[->, line width=1.6pt, burgundy] (\cx, -0.52) -- (\cx, -1.25);
+      \fi
+      \node[navy, font=\scriptsize] at (\cx, -1.52) {$\tilde{\sigma}_{\lbl}$};
+    }
+    \draw[navy, <->, thick] (1.05, -0.88) -- (2.75, -0.88) node[midway, above, font=\scriptsize, fill=white, inner sep=1pt] {$J' = J$};
+    \node[ochre, font=\scriptsize] at (5.05, -1.85) {$h' = h^2/J$};
+  \end{scope}
+
+  % --- Panel (b): 4-level virtual transition diagram ---
+  \begin{scope}[shift={(9.6, -0.25)}]
+    \node[font=\small\bfseries, navy] at (1.85, 3.0) {(b) Virtual transitions ($J \gg h$)};
+    % Lower levels
+    \draw[navy, very thick] (0.2, 0.0) -- (1.2, 0.0);
+    \draw[navy, very thick] (2.4, 0.0) -- (3.4, 0.0);
+    \node[navy, font=\footnotesize, below] at (0.7, -0.08) {$|\tilde{\uparrow}\rangle$};
+    \node[navy, font=\footnotesize, below] at (2.9, -0.08) {$|\tilde{\downarrow}\rangle$};
+    \node[slate, font=\scriptsize, left] at (0.12, 0.0) {$-J$};
+
+    % Upper levels
+    \draw[burgundy, very thick] (0.2, 2.2) -- (1.2, 2.2);
+    \draw[burgundy, very thick] (2.4, 2.2) -- (3.4, 2.2);
+    \node[burgundy, font=\footnotesize, above] at (0.7, 2.28) {$|e_1\rangle$};
+    \node[burgundy, font=\footnotesize, above] at (2.9, 2.28) {$|e_2\rangle$};
+    \node[slate, font=\scriptsize, left] at (0.12, 2.2) {$+J$};
+
+    % Gap indicator
+    \draw[slate, <->, thick] (3.65, 0.0) -- (3.65, 2.2) node[midway, right, font=\scriptsize, slate] {$2J$};
+
+    % Virtual hop arrows
+    \draw[ochre, ->, thick, bend left=22] (0.65, 0.12) to node[midway, left, font=\scriptsize, fill=white, inner sep=1pt] {$-h$} (0.65, 2.08);
+    \draw[ochre, ->, thick, bend left=14] (0.95, 2.08) to node[pos=0.28, above right, font=\scriptsize, fill=white, inner sep=1pt] {$-h$} (2.62, 0.12);
+    \draw[navy!70, ->, thick, dashed, bend right=16] (0.95, 0.12) to (2.68, 2.08);
+    \draw[navy!70, ->, thick, dashed, bend right=22] (2.95, 2.08) to (2.95, 0.12);
+    \node[slate, font=\scriptsize, align=center] at (1.85, -1.05) {2 paths $\implies h' = 2\cdot\frac{h^2}{2J} = \frac{h^2}{J}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{רנורמליזציה במרחב הממשי של מודל איזינג בשדה רוחבי (\textenglish{TFIM}) בגבול $J \gg h$. (סעיף \textenglish{(a)}) איחוד זוגות ספינים שכנים לבלוקים וייצור ספינים אפקטיביים $\tilde{\sigma}_I$ בעלי צימוד בין-בלוקי $J'=J$ ושדה רוחבי מוחלש $h'=h^2/J$. (סעיף \textenglish{(b)}) דיאגרמת הרמות של הבלוק: שני מסלולי דילוג וירטואליים דרך $|e_1\rangle$ ו-$|e_2\rangle$ מעל פער האנרגיה $2J$ יוצרים צימוד היפוך ספין מסדר שני.}
+\label{fig:tfim_blocks}
+\end{figure}
+
+מאחר שמצבי האנרגיה הנמוכה של הבלוק שוכנים בסביבת $E = -J + O(h^2/J)$, הפרש האנרגיה במכנה של~\eqref{eq:tfim_eff_exact} הוא $E - J = -2J + O(h^2/J)$. בהחלפת המכנה ב-$-2J$ (הנכונה עד סדר שני ב-$h/J$), גורמי ה-2 מצטמצמים בדיוק:
+\begin{equation}
+  \frac{2h^2}{E - J} \approx \frac{2h^2}{-2J} = -\frac{h^2}{J}\,.
+  \label{eq:tfim_denom}
+\end{equation}
+לאחר ספיגת הסטת האנרגיה הקבועה $\tilde{E} \equiv E + J + \frac{h^2}{J}$ אל תוך ערך האנרגיה, משוואת שרדינגר האפקטיבית של הבלוק מקבלת את הצורה המטריצית הפשוטה
+\begin{equation}
+  \begin{pmatrix}
+    0 & -h' \\
+    -h' & 0
+  \end{pmatrix}
+  \begin{pmatrix}
+    c_{\tilde{\uparrow}} \\ c_{\tilde{\downarrow}}
+  \end{pmatrix}
+  = \tilde{E}
+  \begin{pmatrix}
+    c_{\tilde{\uparrow}} \\ c_{\tilde{\downarrow}}
+  \end{pmatrix}\,,
+  \qquad
+  h' = \frac{h^2}{J}\,.
+  \label{eq:tfim_eff_2x2}
+\end{equation}
+
+לגבי האינטראקציה בין שני בלוקים שכנים $I$ ו-$I+1$, הקשר היחיד המחבר ביניהם הוא $-J\,\sigma_{2I}^z \sigma_{2I+1}^z$. במרחב הנמוך $\{|\tilde{\uparrow}\rangle, |\tilde{\downarrow}\rangle\}$ שני הספינים בכל בלוק מקבילים, ולכן $\sigma_{2I}^z = \tilde{\sigma}_I^z$ ו-$\sigma_{2I+1}^z = \tilde{\sigma}_{I+1}^z$: שני בלוקים מקבילים מרוויחים אנרגיה $-J$ ושני בלוקים אנטי-מקבילים משלמים $+J$. לפיכך, עד סדר מוביל ב-$h/J$, ההמילטוניאן המורנרמל משמר בדיוק את צורת ה-\textenglish{TFIM}:
+\begin{equation}
+  H' = -\sum_I J'\,\tilde{\sigma}_I^z \tilde{\sigma}_{I+1}^z - h' \sum_I \tilde{\sigma}_I^x\,,
+  \qquad
+  J' = J\,,
+  \qquad
+  h' = \frac{h^2}{J}\,.
+  \label{eq:tfim_rg_step}
+\end{equation}
+
+\begin{aibox}{קשר לתורת הפרעות מנוונת מסדר שני (שריפר--וולף) ואימות מול לכסון מדויק}
+  אלימינציית המצבים המעוררים~\eqref{eq:tfim_elim}--\eqref{eq:tfim_eff_2x2} שקולה במדויק לתורת הפרעות מנוונת מסדר שני (\textenglish{Schrieffer--Wolff}) במרכיב $V = -h(\sigma_1^x+\sigma_2^x)$ סביב $H_0 = -J\sigma_1^z\sigma_2^z$:
+  \[
+    \bigl(H_{\mathrm{eff}}^{(2)}\bigr)_{\alpha\beta}
+    = \sum_{m \in \{e_1,e_2\}} \frac{\langle\alpha|V|m\rangle\langle m|V|\beta\rangle}{E_0 - E_m}
+    = \frac{(-h)^2 + (-h)^2}{(-J) - (+J)} = -\frac{h^2}{J}\,,
+    \qquad \alpha,\beta \in \{\tilde{\uparrow},\tilde{\downarrow}\}\,.
+  \]
+  האיבר האלכסוני מתאר קפיצה וירטואלית מעלה אל $|e_1\rangle$ או $|e_2\rangle$ וחזרה לאותו מצב, והאיבר הלא-אלכסוני מתאר מנהור דו-שלבי בין $|\tilde{\uparrow}\rangle$ ל-$|\tilde{\downarrow}\rangle$ דרך שני המצבים המעוררים. לכסון מדויק של מטריצת $4\times 4$ במשוואה~\eqref{eq:tfim_4x4} מניב ערכים עצמיים נמוכים $E_- = -\sqrt{J^2+4h^2} \approx -J - \frac{2h^2}{J}$ ו-$E_+ = -J$, שפיצולם $\Delta E = E_+ - E_- = 2h' = \frac{2h^2}{J} + O(h^4/J^3)$ מאשר במדויק כי $h' = h^2/J$.
+\end{aibox}
+
+\subsection[משוואות הזרימה, סיווג הפרעות והפרשנות הפיזיקלית]{משוואות הזרימה, סיווג הפרעות והפרשנות הפיזיקלית\timestamp{00:39:45}{2385}}
+
+נסמן ב-$\ell = 0,1,2,\dots$ את מספר צעדי ה-\textenglish{RG} הבדידים. ממשוואה~\eqref{eq:tfim_rg_step} מתקבלת נוסחת הנסיגה $h_{\ell+1} = h_\ell^2 / J$, שפתרונה המדויק הוא דעיכה סופר-אקספוננציאלית $h_\ell / J = (h_0/J)^{2^\ell}$ עבור $h_0 < J$. נרשום את ההפרש בין שני צעדים עוקבים:
+\begin{equation}
+  h_{\ell+1} - h_\ell = \frac{h_\ell^2}{J} - h_\ell = \left(\frac{h_\ell}{J} - 1\right) h_\ell\,.
+  \label{eq:tfim_diff}
+\end{equation}
+בהגדרת צעד אינפיניטסימלי אפקטיבי $d\ell = 1$ (שיפוע עקומת הזרימה בין סקאלות עוקבות), מתקבלות משוואות הזרימה הרציפות ופונקציית הביתא של השדה הרוחבי:
+\begin{equation}
+  \frac{dh}{d\ell} = \beta_h(h) = \left(\frac{h}{J} - 1\right) h\,,
+  \qquad
+  \frac{dJ}{d\ell} = 0\,.
+  \label{eq:tfim_beta}
+\end{equation}
+
+משוואה~\eqref{eq:tfim_beta} מדגימה את שלושת סוגי ההפרעות סביב נקודת שבת --- \textbf{בלתי-רלוונטית\index{IDX0187}} ($\beta_h<0$ עבור $h/J<1$), \textbf{שולית} ($\beta_h=0$ בנקודת השבת הקריטית $h/J=1$), ו\textbf{רלוונטית} ($\beta_h>0$ עבור $h/J>1$) --- כפי שמומחשות באיור~\ref{fig:tfim_rg_flow} ומסוכמות בטבלה~\ref{tab:perturbation_classes}.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.80\textwidth]{figures/fig_tfim_rg_flow.pdf}
+\end{english}
+\caption{זרימת ה-\textenglish{RG} של מודל איזינג בשדה רוחבי (\textenglish{TFIM}). (סעיף \textenglish{(a)}) השוואה בין האיטרציה הבדידה המדויקת $h_\ell/J = (h_0/J)^{2^\ell}$ (קו רציף עם נקודות) לבין פתרון המשוואה הרציפה~\eqref{eq:tfim_beta} (קו מקווקו) עבור $h_0/J = 0.5$ ו-$0.8$, הממחישה דעיכה מהירה מהסקאלה המיקרוסקופית אל הגבול הקלאסי המאקרוסקופי ($h\to 0$). (סעיף \textenglish{(b)}) פונקציית הביתא $\beta_h(h)/J$ וחיצי הזרימה לאורך $h/J$: התחום ההפרעתי $h/J \ll 1$ מוצלל בכתום, והנקודה הקריטית הקוונטית הבלתי-יציבה יושבת ב-$h/J=1$.}
+\label{fig:tfim_rg_flow}
+\end{figure}
+
+יש לשים לב לנקודה מתודולוגית חשובה: הגזירה של~\eqref{eq:tfim_beta} תקפה באופן קפדני רק בתחום ההפרעתי $h/J \ll 1$ (האזור המוצלל באיור~\ref{fig:tfim_rg_flow}, סעיף~\textenglish{(b)}). העובדה שהנקודה הקריטית ה"נאיבית" של המשוואה מתקבלת בדיוק ב-$h/J = 1$ (המיקום המדויק מהדואליות של יורדן--ויגנר) היא תוצאה נאה של צורת המודל החד-ממדי, אך מחוץ לתחום $h \ll J$ אין להסיק ממנה כמויות כמותיות מדויקות ללא תיקונים מסדר גבוה יותר.
+
+\textbf{המשמעות הפיזיקלית:} ברמה המיקרוסקופית, ספין יחיד מבצע מנהור קוונטי בקלות בין $|\uparrow\rangle$ ל-$|\downarrow\rangle$ באמפליטודה $h$. אולם ככל שמאחדים יותר ספינים לבלוק מאקרוסקופי גדול יותר, היפוך הבלוק כולו דורש מעבר וירטואלי רב-שלבי דרך מצבים מעוררים בעלי אנרגיה גבוהה. הבלוקים הופכים ל"אובייקטים קלאסיים כבדים יותר", קצב המנהור הקוונטי שלהם דועך לאפס, ובאורכי גל ארוכים המערכת הופכת אפקטיבית ל\textbf{מודל איזינג קלאסי} ($h \to 0$).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{5.1cm} >{\centering\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+\textbf{דוגמה בהרצאה} & \textbf{התנהגות ב-\textenglish{IR} ($l\to\infty$)} & \textbf{סימן $\beta(g)$} & \textbf{סוג ההפרעה} \\
+\midrule
+המסה $r$ בגאוסי; $u$ ב-$d<4$; $h$ ב-\textenglish{TFIM} ($h>J$) & הצימוד גדל ומתרחק מנקודת השבת; שולט במאקרוסקופי & $\beta(g) > 0$\newline($\lambda > 0$) & \textbf{רלוונטית}\newline(\textenglish{Relevant}) \\
+$u$ ב-$d=4$ ברמת עץ; $h=J$ ב-\textenglish{TFIM} & אינה משתנה בסדר הלינארי; נקבעת מסדרים גבוהים & $\beta(g) = 0$\newline($\lambda = 0$) & \textbf{שולית}\newline(\textenglish{Marginal}) \\
+$u$ ב-$d>4$; $h$ ב-\textenglish{TFIM} ($h<J$); $\phi^6$ ב-$d=4$ & הצימוד דועך לאפס ונעלם בסקאלות אורך גדולות & $\beta(g) < 0$\newline($\lambda < 0$) & \textbf{בלתי-רלוונטית}\newline(\textenglish{Irrelevant}) \\
+\bottomrule
+\end{tabular}
+\caption{סיווג הפרעות וצימודים סביב נקודת שבת לפי סימן פונקציית הביתא $\beta(g) = dg/dl$ (או הערך העצמי $\lambda$ של משוואות הזרימה המלונארות) בזרימת \textenglish{IR} ($l$ גדל).}
+\label{tab:perturbation_classes}
+\end{table}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+
+\section{רנורמליזציה וילסונית במרחב התנע והתורה הגאוסית}
+
+\subsection[גיסוי במרחב התנע: קטיעה ואופנים איטיים מול מהירים]{עקרון הגיסוי במרחב התנע: קטיעה אולטרה-סגולה ואופנים איטיים לעומת מהירים\timestamp{00:54:30}{3270}}
+
+בעוד ש-\textenglish{RG} במרחב הממשי יעיל במיוחד עבור מערכות לא-מסודרות (\textenglish{disordered spin chains}, זכוכיות ספין וכדומה), עבור מערכות בעלות אינווריאנטיות (מלאה או מקורבת) להזזה --- כגון \textenglish{QED}, נוזלי פרמי ותורות שדה רציפות --- השיטה החזקה והטבעית ביותר היא \textbf{רנורמליזציה וילסונית במרחב התנע\index{IDX0188}} (\textenglish{Wilsonian RG}).
+
+בדומה לקבוע הסריג $a$ במרחב הממשי, מגדירים במרחב התנע ב-$d$ ממדים \textbf{קטיעה אולטרה-סגולה\index{IDX0189}} (\textenglish{UV cutoff}) כדורית ברדיוס $\Lambda \sim 1/a$, כך שכל האופנים הפיזיקליים של השדה מוגבלים לתחום $|\vec{k}| < \Lambda$. מאחר שסקאלות אורך ותנע הן צמודות פורייה, הגדלת סקאלת האורך $\Delta x \to b\,\Delta x$ שקולה לכיווץ סקאלת התנע $\Delta k \to \Delta k / b$ (עם $b > 1$). בהתאם לכך מפצלים את תחום התנעים לשני סקטורים (ראו איור~\ref{fig:momentum_shell}, סעיף~\textenglish{(a)}):
+\begin{equation}
+  \phi_{\vec{k}} =
+  \begin{cases}
+    \phi_{\vec{k}}^s & \text{\beginR (אופנים איטיים, \textenglish{slow}):\endR}\quad |\vec{k}| < \Lambda/b\,, \\[4pt]
+    \phi_{\vec{k}}^f & \text{\beginR (אופנים מהירים, \textenglish{fast}):\endR}\quad \Lambda/b < |\vec{k}| < \Lambda\,.
+  \end{cases}
+  \label{eq:slow_fast_split}
+\end{equation}
+האופנים המהירים\index{IDX0190} בקליפה החיצונית מתארים תנודות מהירות וקצרות-טווח; אינטגרציה עליהם מקבילה במדויק לאלימינציית המצבים המעוררים בתוך הבלוק במרחב הממשי, ומותירה תורה אפקטיבית המתארת את הדינמיקה הקולקטיבית של האופנים האיטיים בלבד.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % --- Panel (a): Momentum shell ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries, navy] at (0, 2.75) {(a) Momentum-space shell};
+    % Shaded fast shell
+    \fill[burgundy!18] (0,0) circle (1.75cm);
+    \fill[navybg] (0,0) circle (1.34cm);
+    % Axes
+    \draw[->, slate, thin] (-2.15,0) -- (2.25,0) node[right, font=\footnotesize, black] {$k_1$};
+    \draw[->, slate, thin] (0,-2.05) -- (0,2.25) node[left, font=\footnotesize, black] {$k_2$};
+    % Circles
+    \draw[navy, thick] (0,0) circle (1.75cm);
+    \draw[burgundy, very thick] (0,0) circle (1.34cm);
+    % Radii
+    \draw[navy, ->, thick] (0,0) -- (42:1.75cm);
+    \node[navy, font=\footnotesize, fill=white, inner sep=1.2pt] at (42:2.22cm) {$\Lambda \sim 1/a$};
+    \draw[burgundy, ->, thick] (0,0) -- (-55:1.34cm);
+    \node[burgundy, font=\footnotesize, fill=navybg, inner sep=1pt] at (-55:0.80cm) {$\Lambda/b$};
+    % Labels
+    \node[navy, font=\footnotesize\bfseries] at (-0.60, 0.52) {Slow};
+    \node[navy, font=\footnotesize] at (-0.60, 0.20) {$\phi_{\vec{k}}^s$};
+    \draw[burgundy, ->, thick] (-1.92, -1.42) -- (-1.22, -0.94);
+    \node[burgundy, font=\footnotesize\bfseries, align=center] at (-2.25, -1.78) {Fast shell\\$\phi_{\vec{k}}^f$};
+  \end{scope}
+
+  % --- Middle arrow: Stretch ---
+  \draw[navy, ->, very thick] (2.75, 0.2) -- (4.65, 0.2);
+  \node[navy, font=\footnotesize\bfseries, align=center] at (3.70, 0.88) {1. Integrate $\phi^f$\\2. Stretch $\vec{k}'=b\vec{k}$};
+  \node[ochre, font=\footnotesize, align=center] at (3.70, -0.45) {3. Rescale\\$\phi'_{\vec{k}'}=b^{-\frac{d+2}{2}}\phi_{\vec{k}}$};
+
+  % --- Panel (b): Rescaled sphere ---
+  \begin{scope}[shift={(7.0, 0)}]
+    \node[font=\small\bfseries, navy] at (0, 2.75) {(b) Restored cutoff $|\vec{k}'|<\Lambda$};
+    \fill[navybg] (0,0) circle (1.75cm);
+    \draw[->, slate, thin] (-2.1,0) -- (2.15,0) node[right, font=\footnotesize, black] {$k'_1$};
+    \draw[->, slate, thin] (0,-2.05) -- (0,2.25) node[left, font=\footnotesize, black] {$k'_2$};
+    \draw[navy, very thick] (0,0) circle (1.75cm);
+    \draw[navy, ->, thick] (0,0) -- (38:1.75cm);
+    \node[navy, font=\footnotesize, fill=white, inner sep=1.2pt] at (38:2.10cm) {$\Lambda$};
+    \node[navy, font=\footnotesize] at (-0.72, 0.45) {$\phi'_{\vec{k}'}$};
+  \end{scope}
+
+  % --- Panel (c): 1D flow of r ---
+  \begin{scope}[shift={(10.7, 0)}]
+    \node[font=\small\bfseries, navy] at (0.35, 2.75) {(c) Flow of $r$};
+    \draw[->, thick, slate] (0.35, -1.90) -- (0.35, 2.20) node[left, font=\footnotesize, black] {$r$};
+    \fill[burgundy] (0.35, 0) circle (3.2pt);
+    \node[burgundy, font=\footnotesize, left] at (0.18, 0) {$r=0$};
+    \foreach \y in {0.35, 0.85, 1.35} {
+      \draw[navy, ->, very thick] (0.35, \y) -- (0.35, \y+0.38);
+    }
+    \foreach \y in {-0.35, -0.85, -1.35} {
+      \draw[burgundy, ->, very thick] (0.35, \y) -- (0.35, \y-0.38);
+    }
+    \node[slate, font=\scriptsize, right, align=left] at (0.55, 1.15) {$\frac{dr}{dl}=2r$\\(relevant)};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{טרנספורמציית ה-\textenglish{RG} הווילסונית במרחב התנע. (סעיף \textenglish{(a)}) פיצול כדור הקטיעה $|\vec{k}|<\Lambda$ לאופנים איטיים ($|\vec{k}|<\Lambda/b$) וקליפת אופנים מהירים ($\Lambda/b < |\vec{k}| < \Lambda$). (סעיף \textenglish{(b)}) לאחר אינטגרציה על $\phi^f$, מתיחת התנע $\vec{k}'=b\vec{k}$ משחזרת את רדיוס הקטיעה המקורי $\Lambda$. (סעיף \textenglish{(c)}) זרימת פרמטר המסה $r(l)=e^{2l}r(0)$ מתרחקת מנקודת השבת הגאוסית $r=0$ בשני הכיוונים.}
+\label{fig:momentum_shell}
+\end{figure}
+
+\subsection[שלושת צעדי ה-RG לתורה הגאוסית וזרימת המסה]{שלושת צעדי ה-\textenglish{RG} לתורה הגאוסית ומשוואת הזרימה של איבר המסה $r$\timestamp{01:01:40}{3700}}
+
+כדי להדגים את אלגוריתם שלושת הצעדים של וילסון, נתבונן תחילה ב\textbf{תורה הגאוסית\index{IDX0191}} (חופשית) ב-$d$ ממדים:
+\begin{equation}
+  S_0[\phi] = \int_{|\vec{k}|<\Lambda} \frac{d^d k}{(2\pi)^d}\,\frac{1}{2}\,\phi_{\vec{k}}\bigl(k^2 + r\bigr)\phi_{-\vec{k}}\,.
+  \label{eq:gaussian_action}
+\end{equation}
+(לשם פשטות כתיבה במעברי סקאלינג, ניתן לבלוע את הפקטור $(2\pi)^{-d}$ בתוך סימון האינטגרל $\int d^d k$, אך נחזיר אותו במפורש בכל אינטגרל לולאה כמותי.) מאחר ש-$S_0$ ריבועית בשדה ומצמדת רק $\vec{k}$ ל-$-\vec{k}$, היא מתפרקת באופן טבעי לשני סקטורים בלתי-מצומדים לחלוטין:
+\begin{equation}
+  S_0 = S_0^s + S_0^f = \int_{|\vec{k}|<\Lambda/b} \frac{d^d k}{(2\pi)^d}\,\frac{1}{2}\,\phi_{\vec{k}}^s\bigl(k^2+r\bigr)\phi_{-\vec{k}}^s + \int_{\Lambda/b<|\vec{k}|<\Lambda} \frac{d^d k}{(2\pi)^d}\,\frac{1}{2}\,\phi_{\vec{k}}^f\bigl(k^2+r\bigr)\phi_{-\vec{k}}^f\,.
+  \label{eq:gaussian_split}
+\end{equation}
+
+נבצע כעת את שלושת צעדי ה-\textenglish{RG} הווילסוני:
+\begin{enumerate}
+  \item \textbf{צעד 1 --- אינטגרציה על האופנים המהירים (\textenglish{Integrate out fast modes}):} בפונקציית החלוקה
+  \begin{equation}
+    Z = \int \mathcal{D}[\phi^s,\phi^f]\,e^{-S_0^s - S_0^f} = Z_f \int \mathcal{D}[\phi^s]\,e^{-S_0^s}\,,
+    \label{eq:gaussian_step1}
+  \end{equation}
+  האינטגרל על $\phi^f$ הוא אינטגרל גאוסי טריוויאלי הנותן קבוע כפלי $Z_f$ שאינו תלוי ב-$\phi^s$, ולכן אינו משנה את הפעולה האיטית $S_0^s$.
+  \item \textbf{צעד 2 --- מתיחת התנע (\textenglish{Stretch}):} כדי להחזיר את תחום האינטגרציה אל אותה קטיעה $\Lambda$ (איור~\ref{fig:momentum_shell}, סעיף~\textenglish{(b)}), מגדירים משתנה תנע מתוח $\vec{k}' = b\vec{k}$, כך ש-$d^d k = b^{-d}\,d^d k'$ ו-$k^2 = b^{-2}k'^2$:
+  \begin{equation}
+    S_0^s = \int_{|\vec{k}'|<\Lambda} \frac{d^d k'}{(2\pi)^d}\,\frac{1}{2}\,\phi_{\vec{k}'/b}^s\left(\frac{k'^2}{b^{d+2}} + \frac{r}{b^d}\right)\phi_{-\vec{k}'/b}^s\,.
+    \label{eq:gaussian_step2}
+  \end{equation}
+  \item \textbf{צעד 3 --- הגדרה מחדש של השדה (\textenglish{Field rescaling}) וספיגה בצימודים:} כדי שהחלק הקינטי $\frac{1}{2}k^2|\phi_{\vec{k}}|^2$ (נקודת השבת הגאוסית חסרת-המסה) יישמר \textbf{אינווריאנטי}, מגדירים את השדה המורנרמל
+  \begin{equation}
+    \phi'_{\vec{k}'} = b^{-\frac{d+2}{2}}\,\phi_{\vec{k}}^s\,,
+    \qquad (\vec{k} = \vec{k}'/b)\,.
+    \label{eq:field_rescale_k}
+  \end{equation}
+  בהצבת~\eqref{eq:field_rescale_k} במשוואה~\eqref{eq:gaussian_step2}, הגורם $b^{-(d+2)}$ לפני $k'^2$ מצטמצם במדויק, ואילו לפני $r$ נותר פקטור $b^2$ (מתוך $b^{d+2}/b^d$):
+  \begin{equation}
+    S'_0[\phi'] = \int_{|\vec{k}'|<\Lambda} \frac{d^d k'}{(2\pi)^d}\,\frac{1}{2}\,\phi'_{\vec{k}'}\bigl(k'^2 + b^2 r\bigr)\phi'_{-\vec{k}'}\,.
+    \label{eq:gaussian_step3}
+  \end{equation}
+\end{enumerate}
+
+בכך הושלמה הטרנספורמציה: הפעולה החדשה זהה במבנה למקורית, עם פרמטר מסה מורנרמל
+\begin{equation}
+  r' = b^2 r\,.
+  \label{eq:r_rescale}
+\end{equation}
+עבור גיסוי אינפיניטסימלי $b = e^{dl} \approx 1 + dl$, מתקיים $b^2 \approx 1 + 2\,dl$, כלומר $r(l+dl) = (1+2\,dl)r(l)$, ומכאן נובעת משוואת ה-\textenglish{RG} של פרמטר המסה ופתרונה האנליטי:
+\begin{equation}
+  \frac{dr}{dl} = 2r \quad\Longrightarrow\quad r(l) = e^{2l}\,r(0)\,.
+  \label{eq:r_rg_gaussian}
+\end{equation}
+איבר המסה $r$ הוא אפוא \textbf{תמיד רלוונטי} (בעל ערך עצמי $\lambda_r = 2 > 0$): כל סטייה קטנה מ-$r=0$ צומחת אקספוננציאלית לשני הכיוונים (איור~\ref{fig:momentum_shell}, סעיף~\textenglish{(c)}).
+
+\subsection[סקאלינג במרחב הממשי, פונקציית הקורלציה והמימד האנומלי]{סקאלינג במרחב הממשי, פונקציית הקורלציה והמימד האנומלי $\eta$\timestamp{01:14:15}{4455}}
+
+מכלל הסקאלינג\index{IDX0192} של השדה במרחב התנע~\eqref{eq:field_rescale_k} ניתן לגזור מיידית את חוק הסקאלינג שלו במרחב הממשי באמצעות התמרת פורייה. נסמן את קואורדינטת המקום ב-$\vec{x}$ (כדי להבדילה במפורש מפרמטר המסה $r$), עם קואורדינטה מכווצת $\vec{x}' = \vec{x}/b$ כך שהפאזה אינווריאנטית ($\vec{k}\cdot\vec{x} = \vec{k}'\cdot\vec{x}'$):
+\begin{equation}
+  \phi(\vec{x})
+  = \int \frac{d^d k}{(2\pi)^d}\,e^{i\vec{k}\cdot\vec{x}}\,\phi_{\vec{k}}
+  = \int \frac{d^d k'}{(2\pi)^d\, b^d}\,e^{i\vec{k}'\cdot\vec{x}'}\,b^{\frac{d+2}{2}}\,\phi'_{\vec{k}'}
+  = b^{-\frac{d-2}{2}}\,\phi'(\vec{x}')\,.
+  \label{eq:field_rescale_x}
+\end{equation}
+מכאן נובע ישירות חוק הסקאלינג של פונקציית הקורלציה הדו-נקודתית (פונקציית גרין) במרחב הממשי, $G(\vec{x}) \equiv \langle \phi(\vec{x})\phi(0)\rangle$:
+\begin{equation}
+  G(\vec{x}) = b^{-(d-2)}\,G'(\vec{x}')\,.
+  \label{eq:corr_scaling_gaussian}
+\end{equation}
+
+\begin{defbox}{מימד הסקאלינג והמימד האנומלי $\eta$}
+  בנקודת שבת כללית (שאינה בהכרח גאוסית), פונקציית הקורלציה הדו-נקודתית בנקודה הקריטית מקיימת יחס סקאלינג מהצורה
+  \begin{equation}
+    G(\vec{x}) = b^{-\Delta}\,G'(\vec{x}')\,,
+    \qquad
+    \Delta = d - 2 + \eta\,,
+    \label{eq:anomalous_dim_def}
+  \end{equation}
+  כך ש-$G(\vec{x}) \sim |\vec{x}|^{-(d-2+\eta)}$. הסטייה $\eta = \Delta - (d-2)$ מהתוצאה הגאוסית נקראת \textbf{המימד האנומלי\index{IDX0193}} (\textenglish{anomalous dimension}). בנקודת השבת הגאוסית אין תיקוני אנרגיה עצמית התלויים ב-$k^2$, ולכן $\eta = 0$.
+\end{defbox}
+
+\subsection[בחירת נקודת השבת, לינאריזציה ויציבות]{בחירת נקודת השבת, לינאריזציה ויציבות\timestamp{01:18:35}{4715}}
+
+עקרון מפתח להבנת ה-\textenglish{RG} הוא הקשר שבין סקאלינג השדה לבין הגדרת נקודת השבת. הפעולה מחולקת ל\textbf{חלק נקודת השבת} (המוגדר להישאר אינווריאנטי תחת הטרנספורמציה) ול\textbf{הפרעות} (צימודים הזורמים תחת ה-\textenglish{RG}):
+\begin{itemize}
+  \item \textbf{בחירת נקודת השבת הגאוסית חסרת-המסה:} סקאלינג השדה~\eqref{eq:field_rescale_k} נבחר במכוון כדי לשמר את האיבר הקינטי $\frac{1}{2}k^2|\phi_{\vec{k}}|^2$ אינווריאנטי. לכן, אם מתחילים מ-$r=0$ נשארים ב-$r=0$ --- ומכאן השם "נקודת שבת".
+  \item \textbf{חלופה --- נקודת שבת מאסיבית:} אילו בחרנו להשאיר את איבר המסה $\frac{1}{2}r|\phi_{\vec{k}}|^2$ אינווריאנטי (באמצעות $\phi'_{\vec{k}'}=b^{-d/2}\phi_{\vec{k}}$), היה מתברר כי מקדם האיבר הקינטי $c^2 k^2$ זורם לפי $\frac{dc^2}{dl} = -2c^2$ --- כלומר הגרדיאנטים בלתי-רלוונטיים בסביבת נקודת השבת המאסיבית (כל האתרים מתנתקים זה מזה במרחקים הגדולים מאורך הקורלציה).
+\end{itemize}
+
+כדי לקבוע את יציבותה של נקודת שבת כללית $\vec{g}_*$ במרחב צימודים רב-ממדי, מבצעים \textbf{לינאריזציה} של משוואות ה-\textenglish{RG} סביב $\vec{g}_*$:
+\begin{equation}
+  \frac{d(\delta\vec{g})}{dl} = M\,\delta\vec{g}\,,
+\end{equation}
+ובודקים את הערכים העצמיים $\lambda_i$ של המטריצה $M$: כיוון עצמי עם $\lambda_i > 0$ הוא \textbf{רלוונטי} (הזרימה בורחת מהנקודה), וכיוון עם $\lambda_i < 0$ הוא \textbf{בלתי-רלוונטי} (הזרימה מתכנסת לנקודה). נקודת שבת היא יציבה אם כל כיווניה בלתי-רלוונטיים, ואי-יציבה אם כולם רלוונטיים. בתיאור מעברי פאזה מסדר שני (כמו תורת גינזבורג--לנדאו), פרמטר המסה $r$ משמש \textbf{פרמטר כוונון} (\textenglish{tuning parameter}) בין הפאזה המסודרת ($r<0$) לבלתי-מסודרת ($r>0$), ולכן הוא גנרית כיוון רלוונטי יחיד היוצא מתוך \textbf{היריעה הקריטית\index{IDX0194}} ($r_{\mathrm{eff}} = 0$). יציבותה של נקודת שבת קריטית נבחנת לפיכך בתוך היריעה הקריטית עצמה.
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+
+\section{תורת השדה $\phi^4$ ברמת עץ והממד הקריטי העליון}
+
+\subsection[סקאלינג רמת העץ של איבר $\phi^4$ והממד הקריטי העליון]{סקאלינג רמת העץ של איבר האינטראקציה $\phi^4$ והממד הקריטי העליון $d_{\mathrm{uc}} = 4$\timestamp{01:27:10}{5230}}
+
+נוסיף כעת לפעולה הגאוסית~\eqref{eq:gaussian_action} את איבר האינטראקציה הלא-גאוסי הרביעי (כאן במוסכמת המקדם $1/4$ במקום $1/4!$, כלומר $u = \lambda/6$ ביחס למוסכמת $\frac{\lambda}{4!}\phi^4$):
+\begin{equation}
+  S_4[\phi] = \frac{u}{4}\int d^d x\,\phi^4(\vec{x})
+  = \frac{u}{4}\int \left(\prod_{j=1}^{4} \frac{d^d k_j}{(2\pi)^d}\right) (2\pi)^d\delta^{(d)}\!\left(\sum_{j=1}^{4}\vec{k}_j\right) \phi_{\vec{k}_1}\phi_{\vec{k}_2}\phi_{\vec{k}_3}\phi_{\vec{k}_4}\,.
+  \label{eq:s4_def}
+\end{equation}
+פונקציית הדלתא $\delta^{(d)}\bigl(\sum_j \vec{k}_j\bigr)$ מבטאת את שימור התנע הנובע מכך שהאינטראקציה מקומית במרחב הממשי.
+
+לפני חישוב תיקוני הלולאה הנובעים מצימוד אופנים מהירים לאיטיים, נבחן את השפעת צעדי המתיחה והסקאלינג בלבד --- שלב הנקרא \textbf{רנורמליזציה ברמת עץ\index{IDX0195}} (\textenglish{tree-level RG}, כיוון שמבחינה דיאגרמטית הוא אינו כולל לולאות). תחת $\vec{k}'_j = b\vec{k}_j$ וסקאלינג השדה הגאוסי $\phi_{\vec{k}_j} = b^{\frac{d+2}{2}}\phi'_{\vec{k}'_j}$ (משוואה~\eqref{eq:field_rescale_k}), יש לזכור כי גם לפונקציית הדלתא יש ממדי תנע הפוכים:
+\begin{equation}
+  \delta^{(d)}\!\left(\sum_{j=1}^{4}\vec{k}_j\right)
+  = \delta^{(d)}\!\left(\frac{1}{b}\sum_{j=1}^{4}\vec{k}'_j\right)
+  = b^d\,\delta^{(d)}\!\left(\sum_{j=1}^{4}\vec{k}'_j\right)\,.
+  \label{eq:delta_scaling}
+\end{equation}
+הצבת כל גורמי ה-$b$ במשוואה~\eqref{eq:s4_def} נותנת:
+\begin{align}
+  S'_4[\phi']
+  &= \frac{u}{4}\int \left(\prod_{j=1}^{4} \frac{d^d k'_j}{(2\pi)^d}\right) b^{-4d}\cdot (2\pi)^d b^d\,\delta^{(d)}\!\left(\sum_{j=1}^{4}\vec{k}'_j\right)\cdot b^{4\cdot\frac{d+2}{2}}\,\phi'_{\vec{k}'_1}\phi'_{\vec{k}'_2}\phi'_{\vec{k}'_3}\phi'_{\vec{k}'_4} \nonumber\\
+  &= \frac{u'}{4}\int \left(\prod_{j=1}^{4} \frac{d^d k'_j}{(2\pi)^d}\right) (2\pi)^d\delta^{(d)}\!\left(\sum_{j=1}^{4}\vec{k}'_j\right)\phi'_{\vec{k}'_1}\phi'_{\vec{k}'_2}\phi'_{\vec{k}'_3}\phi'_{\vec{k}'_4}\,.
+  \label{eq:s4_tree_rescaling}
+\end{align}
+סכימת מעריכי $b$ נותנת $-4d + d + 2(d+2) = 4 - d$, ולכן ברמת עץ:
+\begin{equation}
+  u' = b^{4-d}\,u\,.
+  \label{eq:u_tree_discrete}
+\end{equation}
+עבור גיסוי אינפיניטסימלי $b = e^{dl} \approx 1 + dl$, משוואות הזרימה ברמת עץ הן:
+\begin{equation}
+  \frac{du}{dl} = (4 - d)\,u + O(u^2)\,,
+  \qquad
+  \frac{dr}{dl} = 2r + O(u)\,.
+  \label{eq:tree_level_rg}
+\end{equation}
+
+ממשוואה~\eqref{eq:tree_level_rg} מתגלה תופעה יסודית: הרלוונטיות של האינטראקציה תלויה ישירות בממד המרחב $d$, וקיים \textbf{ממד קריטי עליון\index{IDX0196}} (\textenglish{upper critical dimension}):
+\begin{equation}
+  d_{\mathrm{uc}} = 4\,.
+  \label{eq:d_uc_4}
+\end{equation}
+\begin{itemize}
+  \item עבור $d > 4$: $4-d < 0$, ולכן הצימוד $u$ \textbf{בלתי-רלוונטי} ברמת עץ וזורם לאפס בסקאלות גדולות.
+  \item עבור $d = 4$: $4-d = 0$, והצימוד $u$ \textbf{שולי} ברמת עץ (גורלו נקבע על ידי תיקוני לולאה מסדר $O(u^2)$).
+  \item עבור $d < 4$ (כולל $d=1,2,3$ הפיזיקליים): $4-d > 0$, והצימוד $u$ \textbf{רלוונטי} וצומח תחת \textenglish{RG}.
+\end{itemize}
+
+\subsection[הכללה לאופרטורים כלליים ותקפות תורת השדה הממוצע]{הכללה לאופרטורים כלליים $\phi^m$ ותקפות תורת השדה הממוצע\timestamp{01:35:05}{5705}}
+
+באופן אלגנטי ומהיר במרחב הממשי, ניתן להכליל את סקאלינג רמת העץ לאיבר אינטראקציה כללי מסדר $m$ (עם $m \ge 2$):
+\begin{equation}
+  S_m = \int d^d x\,\omega_m\,\phi^m(\vec{x})\,.
+  \label{eq:sm_def}
+\end{equation}
+באמצעות $d^d x = b^d\,d^d x'$ וסקאלינג השדה במרחב הממשי $\phi(\vec{x}) = b^{-(d-2)/2}\phi'(\vec{x}')$ ממשוואה~\eqref{eq:field_rescale_x}, מתקבל מיידית:
+\begin{equation}
+  S'_m = \int d^d x'\,\omega_m\,b^d\,b^{-m\frac{d-2}{2}}\bigl[\phi'(\vec{x}')\bigr]^m
+  \quad\Longrightarrow\quad
+  \omega'_m = b^{y_m}\,\omega_m\,,
+  \qquad
+  y_m \equiv d - \frac{m(d-2)}{2}\,.
+  \label{eq:omega_m_scaling}
+\end{equation}
+הממד הקריטי העליון של האיבר $\phi^m$ מתקבל מהתנאי $y_m = 0$:
+\begin{equation}
+  d_{\mathrm{uc}}(m) = \frac{2m}{m - 2} \qquad (m > 2)\,.
+  \label{eq:d_uc_general}
+\end{equation}
+טבלה~\ref{tab:phi_m_scaling} מסכמת את תכונות הסקאלינג של אופרטורים פולינומיים שונים, ומספקת תשובה ישירה לשאלה שהוצגה בפרק~\ref{sec:rg_foundations}: מדוע די בדרך כלל באיבר $\phi^4$ בלבד. בסביבת $d = 4$, כל האופרטורים מסדר גבוה יותר ($\phi^6, \phi^8,\dots$) הם בעלי $y_m < 0$ ולכן בלתי-רלוונטיים חזק ודועכים מהר לאפס ב-\textenglish{IR}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.3cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.8cm}}
+\toprule
+\textbf{סטטוס ב-$d=4$ וב-$d=3$} & \textbf{$d_{\mathrm{uc}}(m)$} & \textbf{$y_m$ ב-$d=4$} & \textbf{מעריך הסקאלינג $y_m$} & \textbf{אופרטור $\phi^m$} \\
+\midrule
+רלוונטי בכל $d$ & --- & $+2$ & $2$ & $\phi^2$ ($m=2$) \\
+רלוונטי ב-$d=3,4$ & $6$ & $+1$ & $3 - \frac{d}{2}$ & $\phi^3$ ($m=3$) \\
+שולי ב-$d=4$; רלוונטי ב-$d=3$ & $4$ & $0$ & $4 - d$ & $\phi^4$ ($m=4$) \\
+בלתי-רלוונטי ב-$d=4$; שולי ב-$d=3$ & $3$ & $-2$ & $6 - 2d$ & $\phi^6$ ($m=6$) \\
+בלתי-רלוונטי ב-$d=3,4$ & $\frac{8}{3}$ & $-4$ & $8 - 3d$ & $\phi^8$ ($m=8$) \\
+\bottomrule
+\end{tabular}
+\caption{מעריכי הסקאלינג ברמת עץ $y_m = d - \frac{m(d-2)}{2}$ והממד הקריטי העליון $d_{\mathrm{uc}}(m)=\frac{2m}{m-2}$ עבור איברי אינטראקציה פולינומיים $\omega_m\phi^m$ סביב נקודת השבת הגאוסית.}
+\label{tab:phi_m_scaling}
+\end{table}
+
+עבור $d > d_{\mathrm{uc}} = 4$, מכיוון שהאינטראקציה $u$ בלתי-רלוונטית ונעלמת באורכי גל ארוכים, התנהגות המערכת בסביבת המעבר הקריטי נשלטת על ידי נקודת השבת הגאוסית ופרמטר המסה $r$ בלבד. לפיכך, מעל הממד הקריטי העליון, \textbf{תורת השדה הממוצע\index{IDX0197}} (תורת גינזבורג--לנדאו) מספקת את המעריכים הקריטיים המדויקים:
+\begin{align}
+  \text{\beginR פרמטר הסדר ($r<0$):\endR} &\qquad \langle\phi\rangle = \sqrt{-\frac{r}{u}} \propto (-r)^{1/2} \;\Longrightarrow\; \beta = \frac{1}{2}\,, \label{eq:mft_beta}\\
+  \text{\beginR אורך הקורלציה ($r>0$):\endR} &\qquad G(\vec{k}) = \frac{1}{k^2 + r} \;\Longrightarrow\; \xi \sim \frac{1}{\sqrt{r}} \;\Longrightarrow\; \nu = \frac{1}{2}\,. \label{eq:mft_nu}
+\end{align}
+(יש לסייג כי ב-$d > 4$ הצימוד $u$ הוא למעשה \textbf{משתנה בלתי-רלוונטי מסוכן\index{IDX0198}} --- \textenglish{dangerously irrelevant variable} --- שכן לא ניתן להציב $u=0$ נאיבית בביטוי $\langle\phi\rangle = \sqrt{-r/u}$ מבלי להתבדר; אולם טיפול מדויק בסקאלינג משמר את מסקנת תקפותם של מעריכי השדה הממוצע.)
+
+\subsection[כיוון הזרימה: חומר מעובה לעומת אנרגיות גבוהות]{כיוון הזרימה בין פיזיקת חומר מעובה לפיזיקת אנרגיות גבוהות\timestamp{01:37:55}{5875}}
+
+מתוצאת סקאלינג רמת העץ~\eqref{eq:tree_level_rg} מתבהר הבדל מושגי מפורסם בטרמינולוגיה בין פיזיקת חומר מעובה לבין פיזיקת חלקיקים ואנרגיות גבוהות:
+\begin{rulebox}{זרימת \textenglish{IR} (חומר מעובה) לעומת זרימת \textenglish{UV} (אנרגיות גבוהות)}
+  \begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{פיזיקת חומר מעובה (זרימה לאנרגיות נמוכות, $l$ גדל):} המטרה היא לגזור תופעות קולקטיביות מתהוות (\textenglish{emergent phenomena}) בסקאלות מאקרוסקופיות מתוך תורה מיקרוסקופית ידועה. מגדילים את $l$ (גיסוי), ולכן עבור $d > 4$ מתקבל $\frac{du}{dl} = (4-d)u < 0$: האינטראקציה \textbf{בלתי-רלוונטית} ב-\textenglish{IR} והתורה חופשית אסימפטוטית במרחקים גדולים.
+    \item \textbf{פיזיקת אנרגיות גבוהות (זרימה לאנרגיות גבוהות, $l$ קטן):} המטרה הפוכה --- מתוך מדידות באנרגיות נמוכות (במעבדה) מנסים להסיק את חוקי הטבע בסקאלות מיקרוסקופיות גבוהות (למשל סקאלת פלאנק). לכן מזרימים בכיוון ההפוך (במקום גיסוי, "ביתור" לסקאלות קטנות יותר, $dl \to -dl$). בכיוון זה הסימן מתהפך: עבור $d > 4$ הצימוד $u$ \textbf{גדל ומתבדר ב-\textenglish{UV}} (צימוד חזק באנרגיות גבוהות), ולכן תורת $\phi^4$ ב-$d>4$ נקראת שם \textbf{לא-רנורמליזבילית} (\textenglish{non-renormalizable}).
+  \end{itemize}
+\end{rulebox}
+
+% ==================== CHAPTER 5 ====================
+\clearpage
+
+\section{רנורמליזציה הפרעתית עד לולאה אחת וזרימה סביב נקודת השבת הגאוסית}
+
+\subsection[צימוד בין אופנים איטיים למהירים והרחבת הקומולנטים]{צימוד בין אופנים איטיים למהירים והרחבת הקומולנטים\timestamp{01:43:35}{6215}}
+
+כדי לחשב את תיקוני הלולאה המסדר הבא ($O(u)$ ל-$r$ ו-$O(u^2)$ ל-$u$) החסרים במשוואות רמת העץ~\eqref{eq:tree_level_rg}, יש לבצע במלואו את צעד~1 של ה-\textenglish{RG} הווילסוני בנוכחות האינטראקציה $S_4$. כעת, פיצול השדה $\phi = \phi^s + \phi^f$ מפרק את הפעולה הכוללת $S = S_0 + S_4$ לחמישה חלקים:
+\begin{equation}
+  S_0 = S_0^s + S_0^f\,,
+  \qquad
+  S_4 = S_4^{ss} + S_4^{sf} + S_4^{ff}\,,
+  \label{eq:action_5_parts}
+\end{equation}
+כאשר $S_4^{ss}$ כולל ארבעה שדות איטיים, $S_4^{ff}$ כולל ארבעה שדות מהירים, ואילו $S_4^{sf}$ כולל את כל האיברים המעורבים המצמדים בין הסקטור האיטי לסקטור המהיר.
+
+בפונקציית החלוקה המלאה, אינטגרציה על האופנים המהירים בלבד מניבה:
+\begin{equation}
+  Z = \int \mathcal{D}[\phi^s]\,e^{-S_0^s - S_4^{ss}} \int \mathcal{D}[\phi^f]\,e^{-S_0^f - S_4^{sf} - S_4^{ff}}\,.
+  \label{eq:Z_full_split}
+\end{equation}
+מאחר שאנו מבצעים פיתוח הפרעתי סביב \textbf{נקודת השבת הגאוסית} --- כלומר מניחים כי בקליפת התנעים הגבוהים ($|\vec{k}| \sim \Lambda$) האיבר הקינטי $k^2$ שולט והצימודים $r, u$ קטנים (ביחידות חסרות-ממד ביחס ל-$\Lambda$) --- ניתן להזניח בסדר המוביל את האינטראקציה העצמית $S_4^{ff}$ של האופנים המהירים (אשר תתרום רק מסדרי לולאות גבוהים יותר או כקבוע חסר-תלות ב-$\phi^s$). נגדיר את הממוצע הגאוסי על האופנים המהירים בלבד:
+\begin{equation}
+  \langle \mathcal{O} \rangle_{0,f} \equiv \frac{1}{Z_0^f}\int \mathcal{D}[\phi^f]\,e^{-S_0^f}\,\mathcal{O}\,,
+  \qquad
+  Z_0^f = \int \mathcal{D}[\phi^f]\,e^{-S_0^f}\,.
+  \label{eq:fast_avg_def}
+\end{equation}
+בהעלאת התוצאה חזרה אל המעריך (עד כדי הקבוע $Z_0^f$ שאינו תלוי ב-$\phi^s$), הפעולה האפקטיבית של האופנים האיטיים לאחר צעד~1 היא:
+\begin{equation}
+  S'_s[\phi^s] = S_0^s[\phi^s] + S_4^{ss}[\phi^s] - \ln\bigl\langle e^{-S_4^{sf}} \bigr\rangle_{0,f}\,.
+  \label{eq:eff_action_log}
+\end{equation}
+
+כדי להעריך את הלוגריתם באופן שיטתי, משתמשים ב\textbf{הרחבת הקומולנטים\index{IDX0199}} (\textenglish{cumulant expansion}) של ממוצע אקספוננט מעל התפלגות גאוסית:
+\begin{defbox}{הרחבת הקומולנטים של הפעולה האפקטיבית}
+  נגדיר $\bigl\langle e^{-S_4^{sf}}\bigr\rangle_{0,f} = \exp(C)$, כך ש-$S'_s = S_0^s + S_4^{ss} - C$. הפונקציונל $C$ מתפתח לטור קומולנטים:
+  \begin{align}
+    C &= -\bigl\langle S_4^{sf} \bigr\rangle_{0,f}
+       + \frac{1}{2}\Bigl(\bigl\langle (S_4^{sf})^2 \bigr\rangle_{0,f} - \bigl\langle S_4^{sf} \bigr\rangle_{0,f}^2\Bigr) \nonumber\\
+      &\quad - \frac{1}{3!}\Bigl(\bigl\langle (S_4^{sf})^3 \bigr\rangle_{0,f} - 3\bigl\langle (S_4^{sf})^2 \bigr\rangle_{0,f}\bigl\langle S_4^{sf} \bigr\rangle_{0,f} + 2\bigl\langle S_4^{sf} \bigr\rangle_{0,f}^3\Bigr) + \cdots\,.
+    \label{eq:cumulant_expansion}
+  \end{align}
+  לפיכך, לפעולה האפקטיבית $S'_s = S_0^s + S_4^{ss} - C$ מתווספים האיברים
+  \begin{equation}
+    \delta S_s = -C = +\bigl\langle S_4^{sf} \bigr\rangle_{0,f} - \frac{1}{2}\Bigl(\bigl\langle (S_4^{sf})^2 \bigr\rangle_{0,f} - \bigl\langle S_4^{sf} \bigr\rangle_{0,f}^2\Bigr) + \cdots\,.
+    \label{eq:delta_S_cumulant}
+  \end{equation}
+  יתרונה המכריע של הרחבת הקומולנטים (בדומה למשפט הלולאות המחוברות בדיאגרמות פיינמן) הוא שאיברי החיסור בכל סדר מקזזים במדויק את כל \textbf{הדיאגרמות הלא-מחוברות} (\textenglish{disconnected diagrams}).
+\end{defbox}
+
+\subsection[תיקון הלולאה האחת למסה ואינטגרל הקליפה הדקה]{תיקון הלולאה האחת למסה (דיאגרמת הראשן) ואינטגרל הקליפה הדקה\timestamp{01:55:35}{6935}}
+
+נפתח את $(\phi^s + \phi^f)^4$ באיבר האינטראקציה~\eqref{eq:s4_def}:
+\begin{equation}
+  \frac{u}{4}\bigl(\phi^s + \phi^f\bigr)^4
+  = \frac{u}{4}(\phi^s)^4 + u(\phi^s)^3\phi^f + \frac{6u}{4}(\phi^s)^2(\phi^f)^2 + u\phi^s(\phi^f)^3 + \frac{u}{4}(\phi^f)^4\,.
+  \label{eq:phi4_binomial}
+\end{equation}
+מכיוון שהממוצע $\langle\cdots\rangle_{0,f}$ הוא גאוסי וזוגי ב-$\phi^f$, כל ממוצע של חזקה אי-זוגית של $\phi^f$ מתאפס ($\langle\phi^f\rangle_{0,f} = 0$ ו-$\langle(\phi^f)^3\rangle_{0,f} = 0$). לפיכך, האיבר היחיד ב-$S_4^{sf}$ התורם לקומולנט הראשון $\langle S_4^{sf}\rangle_{0,f}$ הוא האיבר בעל שני שדות איטיים ושני שדות מהירים, בעל הפקטור הבינומי $\binom{4}{2} = 6$:
+\begin{equation}
+  S_4^{(2s,2f)} = \frac{u}{4}\binom{4}{2}\int d^d x\,\bigl[\phi^s(\vec{x})\bigr]^2\bigl[\phi^f(\vec{x})\bigr]^2
+  = \frac{3u}{2}\int d^d x\,\bigl[\phi^s(\vec{x})\bigr]^2\bigl[\phi^f(\vec{x})\bigr]^2\,.
+  \label{eq:s4_2s2f}
+\end{equation}
+בביצוע הממוצע הגאוסי על האופנים המהירים בלבד (האופנים האיטיים $\phi^s$ קבועים ואינם עוברים אינטגרציה!), מתקבלת \textbf{דיאגרמת הראשן\index{IDX0201}\index{IDX0200}} (\textenglish{tadpole diagram}, ראו איור~\ref{fig:feynman_rg}, סעיף~\textenglish{(a)}):
+\begin{equation}
+  \bigl\langle S_4^{sf} \bigr\rangle_{0,f}
+  = \frac{3u}{2}\int d^d x\,\bigl[\phi^s(\vec{x})\bigr]^2\,\bigl\langle[\phi^f(\vec{x})]^2\bigr\rangle_{0,f}
+  = \frac{1}{2}\underbrace{\left(3u \int_{\Lambda/b<|\vec{q}|<\Lambda} \frac{d^d q}{(2\pi)^d}\,\frac{1}{q^2 + r}\right)}_{\delta r}\int d^d x\,\bigl[\phi^s(\vec{x})\bigr]^2\,.
+  \label{eq:tadpole_calc}
+\end{equation}
+כיוון ש-$\delta S_s$ במשוואה~\eqref{eq:delta_S_cumulant} מוסיף $+\langle S_4^{sf}\rangle_{0,f}$ אל הפעולה האיטית $S_0^s = \frac{1}{2}\int d^d x\,[(\nabla\phi^s)^2 + r(\phi^s)^2]$, תיקון הלולאה האחת מרנרמל את פרמטר המסה $r \to r + \delta r$ בסימן \textbf{חיובי} (פקטור הסימטריה האמפוטטי של הצומת הדו-רגלי הוא $\frac{u}{4}\cdot 4 \cdot 3 = 3u$).
+
+בזכות האינווריאנטיות הסיבובית של האינטגרנד, עוברים לקואורדינטות כדוריות ב-$d$ ממדים:
+\begin{equation}
+  \int_{\Lambda/b<|\vec{q}|<\Lambda} \frac{d^d q}{(2\pi)^d}\,\frac{1}{q^2 + r}
+  = \frac{S_{d-1}}{(2\pi)^d}\int_{\Lambda/b}^{\Lambda} dq\,\frac{q^{d-1}}{q^2 + r}\,,
+  \qquad
+  S_{d-1} \equiv \frac{2\pi^{d/2}}{\Gamma(d/2)}\,,
+  \label{eq:spherical_shell}
+\end{equation}
+כאשר $S_{d-1}$ הוא שטח הפנים של ספירת היחידה ב-$d$ ממדים (למשל $S_1 = 2\pi$, $S_2 = 4\pi$, $S_3 = 2\pi^2$). עבור קליפת תנע אינפיניטסימלית $b = e^{dl} \approx 1 + dl$, הגבול התחתון הוא $\Lambda/b \approx \Lambda(1-dl)$, ואינטגרל הקליפה הדקה של כל פונקציה חלקה $f(q)$ (בעלת קדומה $F(q)$) מצטמצם פשוט להצבה על שפת הקטיעה:
+\begin{equation}
+  \int_{\Lambda(1-dl)}^{\Lambda} dq\,f(q) = F(\Lambda) - F\bigl(\Lambda(1-dl)\bigr) \approx f(\Lambda)\,\Lambda\,dl\,.
+  \label{eq:thin_shell}
+\end{equation}
+לכן תיקון המסה מהקליפה המהירה הוא:
+\begin{equation}
+  \delta r = \frac{3u S_{d-1}}{(2\pi)^d}\,\frac{\Lambda^d}{\Lambda^2 + r}\,dl\,.
+  \label{eq:delta_r_shell}
+\end{equation}
+כעת משלימים את צעדים~2 ו-3 (מתיחה וסקאלינג השדה),
+\begin{equation}
+  r(l+dl) = b^2(r + \delta r) = (1+2\,dl)(r + \delta r) = r + \left(2r + \frac{\delta r}{dl}\right)dl + O(dl^2)\,,
+  \nonumber
+\end{equation}
+ומכאן מתקבלת משוואת ה-\textenglish{RG} המלאה עד לולאה אחת עבור פרמטר המסה $r$:
+\begin{equation}
+  \frac{dr}{dl} = 2r + \frac{3u S_{d-1}}{(2\pi)^d}\,\frac{\Lambda^d}{\Lambda^2 + r}\,.
+  \label{eq:rg_dr}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % --- Panel (a): Tadpole diagram ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries, navy] at (0, 2.52) {(a) Tadpole diagram ($\delta r$)};
+    \draw[navy, line width=1.6pt] (-2.0, 0.25) -- (2.0, 0.25);
+    \draw[burgundy, line width=1.6pt] (0, 1.00) circle (0.75);
+    \fill[black] (0, 0.25) circle (3pt);
+    \node[navy, font=\footnotesize] at (-1.55, -0.08) {$\phi^s_{\vec{k}}$};
+    \node[navy, font=\footnotesize] at (1.55, -0.08) {$\phi^s_{-\vec{k}}$};
+    \node[burgundy, font=\footnotesize, anchor=south] at (0, 1.70) {Fast $\phi^f_{\vec{q}}$};
+    \node[slate, font=\footnotesize] at (0, -0.15) {$u/4$};
+    \node[black, font=\footnotesize, align=center] at (0, -1.12) {$\,\delta r = \dfrac{3u S_{d-1}}{(2\pi)^d}\dfrac{\Lambda^d}{\Lambda^2+r}\,dl$};
+  \end{scope}
+
+  % --- Panel (b): Bubble diagram ---
+  \begin{scope}[shift={(7.6,0)}]
+    \node[font=\small\bfseries, navy] at (0, 2.52) {(b) Connected 1-loop bubble ($\delta u$)};
+    % External slow legs
+    \draw[navy, line width=1.6pt] (-2.1, 1.65) -- (-0.9, 0.80);
+    \draw[navy, line width=1.6pt] (-2.1, -0.05) -- (-0.9, 0.80);
+    \draw[navy, line width=1.6pt] (2.1, 1.65) -- (0.9, 0.80);
+    \draw[navy, line width=1.6pt] (2.1, -0.05) -- (0.9, 0.80);
+    % Internal fast loop
+    \draw[burgundy, line width=1.6pt] (0, 0.80) circle (0.90);
+    \fill[black] (-0.9, 0.80) circle (3pt);
+    \fill[black] (0.9, 0.80) circle (3pt);
+    % Labels cleanly outside loop
+    \node[navy, font=\footnotesize] at (-2.25, 1.65) {$\vec{k}_1$};
+    \node[navy, font=\footnotesize] at (-2.25, -0.05) {$\vec{k}_2$};
+    \node[navy, font=\footnotesize] at (2.25, 1.65) {$\vec{k}_3$};
+    \node[navy, font=\footnotesize] at (2.25, -0.05) {$\vec{k}_4$};
+    \node[burgundy, font=\footnotesize, anchor=south] at (0, 1.73) {$\vec{q}$ (fast)};
+    \node[burgundy, font=\footnotesize, anchor=north] at (0, -0.05) {$-\vec{q}-\vec{k}_1-\vec{k}_2$};
+    \node[black, font=\footnotesize, align=center] at (0, -1.12) {$\delta u = -\dfrac{9u^2 S_{d-1}}{(2\pi)^d}\dfrac{\Lambda^d}{(\Lambda^2+r)^2}\,dl$};
+  \end{scope}
+
+  % Legend bar at bottom (wide clean separation)
+  \draw[navy, line width=1.6pt] (-2.1, -1.92) -- (-1.3, -1.92);
+  \node[navy, font=\footnotesize, right] at (-1.22, -1.92) {Slow external modes ($|\vec{k}|<\Lambda/b$)};
+  \draw[burgundy, line width=1.6pt] (4.3, -1.92) -- (5.1, -1.92);
+  \node[burgundy, font=\footnotesize, right] at (5.18, -1.92) {Fast internal shell ($\Lambda/b<|\vec{q}|<\Lambda$)};
+\end{tikzpicture}
+\end{english}
+\caption{דיאגרמות פיינמן של חבורת הרנורמליזציה עד לולאה אחת בתורת $\phi^4$. (סעיף \textenglish{(a)}) דיאגרמת הראשן מהקומולנט הראשון $\langle S_4^{sf}\rangle_{0,f}$, המייצרת תיקון מסה חיובי $\delta r \propto +3u$. (סעיף \textenglish{(b)}) דיאגרמת הבועה המחוברת מהקומולנט השני $-\frac{1}{2}\langle(S_4^{sf})^2\rangle_{0,f,\mathrm{conn}}$, המייצרת תיקון שלילי לצימוד הרביעי $\delta u \propto -9u^2$ (לאחר קיזוז שני הראשנים הלא-מחוברים על ידי האיבר $-\langle S_4^{sf}\rangle_{0,f}^2$).}
+\label{fig:feynman_rg}
+\end{figure}
+
+\subsection[תיקון הלולאה האחת לצימוד $u$ ודיון בקירוב הלוקאלי]{תיקון הלולאה האחת לצימוד $u$ (דיאגרמת הבועה) ודיון בקירוב הלוקאלי\timestamp{02:07:35}{7655}}
+
+נעבור כעת לקומולנט השני במשוואה~\eqref{eq:delta_S_cumulant}, המופיע בפעולה האפקטיבית בסימן \textbf{שלילי}:
+\begin{equation}
+  \delta S_s^{(2)} = -\frac{1}{2}\Bigl(\bigl\langle (S_4^{sf})^2 \bigr\rangle_{0,f} - \bigl\langle S_4^{sf} \bigr\rangle_{0,f}^2\Bigr)\,.
+  \label{eq:second_cumulant_def}
+\end{equation}
+חיסור האיבר $\langle S_4^{sf}\rangle_{0,f}^2$ מקזז במדויק את הדיאגרמות הלא-מחוברות (זוג דיאגרמות ראשן נפרדות), ומותיר רק את הציוותים המחוברים בין שני הצמתים. התרומה המובילה בעלת ארבע רגליים איטיות חיצוניות (המרנרמלת את הצימוד הרביעי $u$) מגיעה משילוב שני עותקים של $S_4^{(2s,2f)}$ ממשוואה~\eqref{eq:s4_2s2f}:
+\begin{equation}
+  \delta S_s^{(2,\mathrm{bubble})}
+  = -\frac{1}{2}\left(\frac{3u}{2}\right)^2 \int d^d x \int d^d y\,
+    \bigl[\phi^s(\vec{x})\bigr]^2 \bigl[\phi^s(\vec{y})\bigr]^2\,
+    \Bigl\langle \bigl[\phi^f(\vec{x})\bigr]^2 \bigl[\phi^f(\vec{y})\bigr]^2 \Bigr\rangle_{0,f,\mathrm{conn}}\,.
+  \label{eq:bubble_realspace}
+\end{equation}
+לפי משפט ויק (\textenglish{Wick's theorem}), קיימים בדיוק $2$ ציוותים מחוברים בין זוג השדות המהירים ב-$\vec{x}$ לבין זוג השדות המהירים ב-$\vec{y}$, ולכן
+\begin{equation}
+  \Bigl\langle \bigl[\phi^f(\vec{x})\bigr]^2 \bigl[\phi^f(\vec{y})\bigr]^2 \Bigr\rangle_{0,f,\mathrm{conn}}
+  = 2\,\bigl[G_0^f(\vec{x}-\vec{y})\bigr]^2\,.
+  \label{eq:wick_2}
+\end{equation}
+(בשפת פקטורי הסימטריה של דיאגרמות פיינמן עבור צומת ארבע-רגלי אמפוטטי: $\frac{2\cdot 4\cdot 3 \cdot 4\cdot 3}{2 \cdot 4^2} = 9$, כאשר ה-$2$ במכנה בא מהרחבת הקומולנטים ו-$4^2=16$ מריבוע מקדם הצומת $u/4$.)
+
+במרחב התנע, כאשר ארבעת התנעים החיצוניים האיטיים הם $\vec{k}_1,\vec{k}_2,\vec{k}_3,\vec{k}_4$ (איור~\ref{fig:feynman_rg}, סעיף~\textenglish{(b)}), אינטגרל הלולאה המדויק תלוי בתנע המועבר $\vec{P} = \vec{k}_1 + \vec{k}_2$:
+\begin{equation}
+  I_2(\vec{P}) = \int_{\Lambda/b<|\vec{q}|<\Lambda} \frac{d^d q}{(2\pi)^d}\,\frac{1}{q^2 + r}\,\frac{1}{(\vec{q}+\vec{P})^2 + r}\,.
+  \label{eq:bubble_exact_P}
+\end{equation}
+\textbf{מדוע מותר להציב $\vec{P} = 0$ (הקירוב הלוקאלי)?} לכאורה, אופנים איטיים סמוך ל-$\Lambda/b$ אינם קטנים בהרבה מתנע הקליפה $\Lambda$. הנימוק המדויק והעמוק יותר נשען על \textbf{ניתוח רלוונטיות}: פיתוח $I_2(\vec{P})$ לטור טיילור בחזקות של $P^2$ מייצר בפעולה האפקטיבית איברי נגזרות גבוהים מהצורה $(\nabla\phi)^2\phi^2$. כל גורם נוסף של $k^2$ (שתי נגזרות) מקטין את מעריך הסקאלינג ב-$-2$, ולכן כל האיברים התלויים בתנע החיצוני הם \textbf{בלתי-רלוונטיים חזק} תחת ה-\textenglish{RG} (לעומת איבר ה-$\phi^4$ המקומי), וניתן להזניחם בסדר המוביל.
+
+בהצבת $\vec{P}=0$ (כלומר $\phi^s(\vec{y}) \approx \phi^s(\vec{x})$ במרחב הממשי), הצבת~\eqref{eq:wick_2} במשוואה~\eqref{eq:bubble_realspace} נותנת:
+\begin{equation}
+  \delta S_s^{(2,\mathrm{bubble})}
+  = -\frac{1}{2}\cdot\frac{9u^2}{4}\cdot 2\,I_2(0)\int d^d x\,\bigl[\phi^s(\vec{x})\bigr]^4
+  = \frac{1}{4}\Bigl(-9u^2 I_2(0)\Bigr)\int d^d x\,\bigl[\phi^s(\vec{x})\bigr]^4\,.
+  \label{eq:bubble_eff_action}
+\end{equation}
+בהשוואה ישירה לאיבר האינטראקציה המקורי $S_4^{ss} = \frac{u}{4}\int d^d x\,[\phi^s(\vec{x})]^4$, מתקבל תיקון הלולאה האחת לצימוד $u$, שמוערך על הקליפה הדקה באמצעות~\eqref{eq:thin_shell}:
+\begin{equation}
+  \delta u = -9u^2 \int_{\Lambda/b<|\vec{q}|<\Lambda} \frac{d^d q}{(2\pi)^d}\,\frac{1}{(q^2+r)^2}
+  = -\frac{9u^2 S_{d-1}}{(2\pi)^d}\,\frac{\Lambda^d}{(\Lambda^2+r)^2}\,dl\,.
+  \label{eq:delta_u_shell}
+\end{equation}
+בשילוב עם סקאלינג רמת העץ $u(l+dl) = b^{4-d}(u + \delta u) = \bigl(1+(4-d)dl\bigr)(u + \delta u)$ מתקבלת מערכת משוואות ה-\textenglish{RG} המצומדות עד לולאה אחת:
+
+\begin{defbox}{משוואות הזרימה של חבורת הרנורמליזציה לתורת $\phi^4$ עד לולאה אחת}
+  \begin{align}
+    \frac{dr}{dl} &= 2r + \frac{3u S_{d-1}}{(2\pi)^d}\,\frac{\Lambda^d}{\Lambda^2 + r}\,, \label{eq:rg_phi4_r} \\
+    \frac{du}{dl} &= (4 - d)\,u - \frac{9u^2 S_{d-1}}{(2\pi)^d}\,\frac{\Lambda^d}{(\Lambda^2 + r)^2}\,. \label{eq:rg_phi4_u}
+  \end{align}
+\end{defbox}
+
+\begin{aibox}{התבדרות לוגריתמית ב-$d=4$: מדוע \textenglish{RG} היא שיטה בלתי-הפרעתית?}
+  בממד הקריטי העליון $d=4$, האינטגרל המלא של דיאגרמת הבועה~\eqref{eq:bubble_exact_P} בנקודה הקריטית ($r\to 0$) מתנהג כאינטגרל לוגריתמי:
+  \[
+    \int \frac{d^4 q}{(2\pi)^4}\,\frac{1}{(q^2+r)^2}
+    \sim \int \frac{dq\,q^3}{(q^2+r)^2}
+    \sim \int \frac{dq}{q}\,,
+  \]
+  המתבדר \textbf{הן בגבול האולטרה-סגול} ($q\to\infty$) \textbf{והן בגבול האינפרא-אדום} ($q\to 0$ כאשר $r\to 0$). משמעות הדבר היא שתורת ההפרעות הרגילה נכשלת הן בפיזיקת אנרגיות גבוהות (\textenglish{QED}) והן בפיזיקת חומר מעובה סמוך לנקודה קריטית. חבורת הרנורמליזציה פותרת כשל זה על ידי אינטגרציה של קליפות אינפיניטסימליות שכל אחת מהן סופית לחלוטין ($\propto dl$), וסיכומן מחדש באמצעות משוואה דיפרנציאלית --- ובכך מספקת כלי \textbf{בלתי-הפרעתי} להשתלטות על ההתבדרויות.
+\end{aibox}
+
+\subsection[יציבות נקודת השבת הגאוסית ומבוא להרחבת \textenglish{$4-\varepsilon$}]{ניתוח יציבות סביב נקודת השבת הגאוסית ומבוא איכותי להרחבת \textenglish{$4-\varepsilon$}\timestamp{02:16:15}{8175}}
+
+כדי לנתח את מבנה הזרימה סביב \textbf{נקודת השבת הגאוסית} $(r_*, u_*) = (0, 0)$, נכתוב את משוואות~\eqref{eq:rg_phi4_r}--\eqref{eq:rg_phi4_u} בסביבת הראשית ($|r|\ll\Lambda^2$, $u$ קטן) בצורה המרוכזת
+\begin{equation}
+  \frac{dr}{dl} \approx 2r + \alpha u\,,
+  \qquad
+  \frac{du}{dl} \approx (4 - d)u - \beta u^2\,,
+  \label{eq:rg_compact}
+\end{equation}
+כאשר הקבועים החיוביים הם $\alpha \equiv \frac{3 S_{d-1}}{(2\pi)^d}\Lambda^{d-2} > 0$ ו-$\beta \equiv \frac{9 S_{d-1}}{(2\pi)^d}\Lambda^{d-4} > 0$. לינאריזציה של~\eqref{eq:rg_compact} סביב $(0,0)$ מניבה מערכת משולשית עליונה:
+\begin{equation}
+  \frac{d}{dl}\begin{pmatrix} r \\ u \end{pmatrix}
+  = \begin{pmatrix} 2 & \alpha \\ 0 & 4 - d \end{pmatrix}
+    \begin{pmatrix} r \\ u \end{pmatrix}\,.
+  \label{eq:gaussian_jacobian}
+\end{equation}
+הערכים העצמיים והווקטורים העצמיים של מטריצת היעקוביאן הם:
+\begin{align}
+  \lambda_1 &= 2\,, & \vec{e}_1 &= \begin{pmatrix} 1 \\ 0 \end{pmatrix}\,, \nonumber\\
+  \lambda_2 &= 4 - d\,, & \vec{e}_2 &= \begin{pmatrix} -\alpha \\ d - 2 \end{pmatrix}\,.
+  \label{eq:gaussian_eigs}
+\end{align}
+הפתרון הכללי הלינארי סביב הראשית הוא $\vec{z}(l) \equiv \binom{r(l)}{u(l)} = c_1 e^{\lambda_1 l}\vec{e}_1 + c_2 e^{\lambda_2 l}\vec{e}_2$. מאחר ש-$\alpha > 0$, עבור כל $d > 2$ הווקטור העצמי $\vec{e}_2$ מצביע לרביע הרביעי ($u > 0$, $r < 0$), כלומר קו המעבר הקריטי מוסט כלפי מטה ($r_c < 0$) עקב תיקון הראשן החיובי למסה.
+
+מהשוואת סימני $\lambda_1$ ו-$\lambda_2$ מתקבלות שתי תמונות פאזה שונות בתכלית מעל ומתחת לממד הקריטי העליון (ראו איור~\ref{fig:rg_phase_portraits}):
+\begin{enumerate}
+  \item \textbf{עבור $d > d_{\mathrm{uc}} = 4$ (איור~\ref{fig:rg_phase_portraits}, סעיף~\textenglish{(a)}):} מתקיים $\lambda_1 = 2 > 0$ ו-$\lambda_2 = 4 - d < 0$. נקודת השבת הגאוסית היא \textbf{נקודת אוכף}: היא יציבה (מושכת) לאורך הספרטריקס הקריטי $\vec{e}_2$ ואי-יציבה לאורך כיוון הכוונון $\vec{e}_1$ (המסה $r$). כל מערכת שמכוונת בדיוק על הספרטריקס זורמת לנקודת השבת הגאוסית, ולכן מעריכי השדה הממוצע מתקבלים במדויק.
+  \item \textbf{עבור $d < d_{\mathrm{uc}} = 4$ (כגון $d=1,2,3$):} שני הערכים העצמיים חיוביים ($\lambda_1 = 2 > 0$ ו-$\lambda_2 = 4 - d > 0$). נקודת השבת הגאוסית הופכת ל\textbf{אי-יציבה בכל כיוון}: כל סטייה זעירה מהראשית גורמת הן ל-$r$ והן ל-$u$ לצמוח, ומכאן שנקודת השבת הגאוסית אינה יכולה לתאר את ההתנהגות הקריטית של תורת $\phi^4$ בממדים פיזיקליים $d < 4$.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_rg_phase_portraits.pdf}
+\end{english}
+\caption{דיוקנאות פאזה של משוואות הזרימה עד לולאה אחת~\eqref{eq:rg_phi4_r}--\eqref{eq:rg_phi4_u} במשתנים חסרי-ממד $\tilde{r} = r/\Lambda^2$ ו-$\tilde{u} = \frac{3S_{d-1}}{(2\pi)^d}\Lambda^{d-4}u$. (סעיף \textenglish{(a)}) עבור $d = 5 > d_{\mathrm{uc}}$: נקודת השבת הגאוסית $(0,0)$ היא אוכף שאליו זורם הספרטריקס הקריטי (כתום), וסטייה ממנו מפרידה בין הפאזה הבלתי-מסודרת ($\tilde{r}\to +\infty$) למסודרת ($\tilde{r}\to -\infty$). (סעיף \textenglish{(b)}) עבור $d = 4 - \varepsilon$ ($\varepsilon = 0.6$): נקודת השבת הגאוסית אי-יציבה בכל כיוון, והספרטריקס זורם החוצה ממנה אל עבר נקודת שבת אינטראקטיבית חדשה (וילסון--פישר) ברביע הרביעי ($\tilde{u}_*>0$, $\tilde{r}_*<0$).}
+\label{fig:rg_phase_portraits}
+\end{figure}
+
+\begin{rulebox}{מבט להמשך: רעיון הרחבת \textenglish{$4-\varepsilon$} של וילסון ופישר}
+   המעבר הישיר מ-$d=4$ ל-$d=3$ הוא קפיצה בדידה וגדולה, שבה הזרימה מנקודת השבת הגאוסית הופכת בבת אחת לאי-יציבה לכל כיוון. ההברקה של קנת וילסון ומייקל פישר הייתה להתייחס לממד $d$ כפרמטר \textbf{רציף} ולבצע צעד קטן מתחת לממד הקריטי העליון:
+  \begin{equation}
+    d = 4 - \varepsilon\,, \qquad 0 < \varepsilon \ll 1\,.
+    \label{eq:eps_idea}
+  \end{equation}
+  במצב זה, האיבר החיובי $(4-d)u = \varepsilon u$ במשוואה~\eqref{eq:rg_compact} מתאזן מול תיקון הלולאה השלילי $-\beta u^2$ כבר בצימוד קטן $u_* \sim O(\varepsilon) > 0$ (כך שההנחה ההפרעתית נותרת מבוקרת!). כתוצאה מכך נולדת ברביע הרביעי ($u_* > 0$, $r_* < 0$) \textbf{נקודת שבת לא-גאוסית חדשה} --- \textbf{נקודת השבת של וילסון--פישר} (איור~\ref{fig:rg_phase_portraits}, סעיף~\textenglish{(b)}) --- המשחזרת נקודת אוכף קריטית יציבה לאורך הספרטריקס ומאפשרת לחשב שיטתית מעריכים קריטיים מעבר לתורת השדה הממוצע. הניתוח הכמותי המלא של נקודת שבת זו ושל המעריכים הקריטיים בהרחבת $\varepsilon$ יפותח בהרצאה הבאה.
+\end{rulebox}
+
+
+\clearpage

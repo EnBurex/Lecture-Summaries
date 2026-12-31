@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת הקוונטים \textenglish{2}}
+\newcommand{\lecturelabel}{הרצאה \textenglish{9}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=PV76DCsrsnk}
+\newcommand{\pdftitletext}{תורת הקוונטים 2 — הרצאה 9: הפרעות מנוונות באטום המימן ומבוא להפרעות תלויות בזמן}
+\newcommand{\pdfauthortext}{פרופ' אבי פאר}
+\input{lecture_preamble.tex}
+\usepackage{cancel}
+
+\begin{document}
+
+% ==============================================================================
+% Page 1: Cover + At a Glance
+% ==============================================================================
+\makelectureheader[פרופ' אבי פאר \quad$\cdot$\quad \textenglish{14.12.2026}]{הפרעות מנוונות באטום המימן ומבוא להפרעות תלויות בזמן}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{תורת הפרעות מנוונת (בלתי תלויה בזמן):} בהינתן תת-מרחב מנוון של $H_0$, יש ללכסן את מטריצת ההפרעה $V$ בתוך תת-המרחב; הערכים העצמיים של $V$ הם התיקונים מסדר ראשון $E^{(1)}$, והווקטורים העצמיים מגדירים את בסיס הסדר האפס הנכון. במקום לכסון אלגברי ישיר של מטריצות גדולות, מנצלים סימטריות ובחירת בסיס טבעי שבו $V$ אלכסוני מראש.
+  \item \textbf{אפקט זימן באטום המימן (בסיס לא מצומד):} עבור שדה מגנטי אחיד $\vec{B} = B\hat{z}$ והפרעה $V_Z = \frac{e}{2m_e}(L_z + 2S_z)B$, הבסיס $|n,l,m,m_s\rangle$ מלכסן את $V_Z$ מיד ומתקבלת הסטת אנרגיה $\Delta E_Z = \mu_B B(m + 2m_s)$ עם $\mu_B = \frac{e\hbar}{2m_e}$. הניוון ב-$(m,m_s)$ מוסר חלקית בלבד (למשל ב-$l=1$ נותר ניוון כפול ב-$\Delta E_Z = 0$), והניוון ב-$l$ אינו מוסר כלל.
+  \item \textbf{צימוד ספין-מסלול ($V_{\mathrm{SO}}$):} ההפרעה $V_{\mathrm{SO}} = \frac{e^2}{8\pi\varepsilon_0 m_e^2 c^2}\frac{1}{r^3}\vec{L}\cdot\vec{S}$ מלוכסנת טבעית בבסיס המצומד $|n,l,j,m_j\rangle$ של $\vec{J} = \vec{L} + \vec{S}$ באמצעות $\vec{L}\cdot\vec{S} = \frac{1}{2}(J^2 - L^2 - S^2)$. לכל $l \ge 1$ מתקבל פיצול המבנה הדק $\Delta E_{\mathrm{SO}} = \frac{\alpha^4 m_e c^2}{4n^3}\frac{j(j+1)-l(l+1)-\frac{3}{4}}{l(l+\frac{1}{2})(l+1)}$ (ועבור $l=0$ מתקבל $\Delta E_{\mathrm{SO}} = 0$), המשאיר ניוון של $2j+1$ ב-$m_j$.
+  \item \textbf{מעבר לבעיות תלויות בזמן:} עבור $H(t) = H_0 + V(t)$ אין עוד משמעות למצבים עצמיים סטציונריים; המטרה היא לחשב את התפתחות המצב $|\psi(t)\rangle$ מתוך $|\psi(0)\rangle$ ואת הסתברויות המעבר $P_n(t) = |\langle n|\psi(t)\rangle|^2$ תחת הדלקה פתאומית, פולס סופי או הפרעה מחזורית (כגון שדה אור $-\vec{d}\cdot\vec{E}_0\cos(\omega t)$).
+  \item \textbf{תמונת האינטראקציה וטור דייסון:} מאחר ש-$[H_0, V(t)] \neq 0$ ו-$[H(t'), H(t'')] \neq 0$, פירוק אקספוננטי נאיבי נכשל. הגדרת $|\psi(t)\rangle = e^{-\frac{i}{\hbar}H_0 t}|\psi_I(t)\rangle$ מסלקת את $H_0$ ממשוואת התנועה ומניבה את המשוואה המדויקת $i\hbar\frac{\partial}{\partial t}|\psi_I(t)\rangle = V_I(t)|\psi_I(t)\rangle$ עם $V_I(t) = e^{\frac{i}{\hbar}H_0 t}V(t)e^{-\frac{i}{\hbar}H_0 t}$, המהווה בסיס לפיתוח אופרטור הקידום $U_I(t,t_0)$ בטור הפרעות (טור דייסון).
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+
+% ==============================================================================
+% Page 2: Table of Contents + Notation Table
+% ==============================================================================
+\thispagestyle{plain}
+\tableofcontents
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\begin{tabular}{R{11.5cm} R{4.2cm}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרה} & \textbf{סימון} \\
+\midrule
+המילטוניאן בלתי מופרע (פתור) והפרעה (סטטית או תלויה בזמן) & $H_0,\; V,\; V(t)$ \\
+מצבים עצמיים של אטום המימן בבסיס הלא-מצומד (עם אנרגיות $E_n$) & $|n, l, m, m_s\rangle$ \\
+מצבים עצמיים בבסיס התנע הזוויתי הכולל $\vec{J} = \vec{L} + \vec{S}$ & $|n, l, j, m_j\rangle$ \\
+מגנטון בוהר ופקטור $g$ של ספין האלקטרון ($g_s \approx 2$) & $\mu_B = \frac{e\hbar}{2m_e},\; g_s$ \\
+קבוע המבנה הדק (חסר ממדים) & $\alpha = \frac{e^2}{4\pi\varepsilon_0\hbar c} \approx \frac{1}{137}$ \\
+סימון ספקטרוסקופי לרמת אטום המימן ($s,p,d$ עבור $l=0,1,2$) & $n\ell_j$ (למשל $2p_{3/2}$) \\
+מסת האלקטרון, מטענו היסודי ($q=-e$) ורדיוס בוהר & $m_e,\; e,\; a_0 = \frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}$ \\
+הסתברות מעבר למצוא את המערכת במצב העצמי $|n\rangle$ של $H_0$ בזמן $t$ & $P_n(t) = |\langle n|\psi(t)\rangle|^2$ \\
+מצב הקוונטי וההפרעה בתמונת האינטראקציה & $|\psi_I(t)\rangle,\; V_I(t)$ \\
+אופרטור הקידום בזמן בתמונת האינטראקציה ואופרטור היחידה & $U_I(t, t_0),\; \idop$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+% ==============================================================================
+% Chapter 1: Zeeman Effect in Hydrogen via Degenerate Perturbation Theory
+% ==============================================================================
+\section{אפקט זימן באטום המימן במסגרת הפרעות מנוונות}
+
+בהמשך לפיתוח הפורמליזם של תורת ההפרעות הבלתי תלויות בזמן במקרה המנוון, נבחן כעת שני יישומים פיזיקליים מרכזיים באטום המימן: אפקט זימן בשדה מגנטי אחיד וצימוד ספין-מסלול. בשני המקרים תת-המרחבים המנוונים גדולי ממד, ועיקר הכוח של הניתוח טמון בזיהוי בסיס פיזיקלי טבעי שבו ההפרעה מתלכסנת מעצמה ללא לכסון אלגברי ישיר.
+
+\subsection[שיטת הפתרון להפרעות מנוונות]{שיטת הפתרון להפרעות בלתי תלויות בזמן עם ניוון\timestamp{00:24:40}}
+
+המונח השגור "תורת הפרעות בלתי תלויה בזמן" (או "תלויה בזמן") מתייחס לתכונת \emph{ההפרעה} $V$ ולא לתורה עצמה: כאשר $H = H_0 + V$ אינו תלוי בזמן, המטרה היא לקרב את הערכים העצמיים והמצבים העצמיים הסטציונריים של $H$ מתוך הפתרון המדויק של $H_0$. ברוב המערכות הפיזיקליות הריאליות רמות האנרגיה של $H_0$ מנוונות, ולכן הנוסחאות הלא-מנוונות מתבדרות בשל מכנים מתאפסים $E_n^{(0)} - E_m^{(0)} = 0$.
+
+האלגוריתם לפתרון בעיית הפרעות מנוונת מסדר ראשון מרוכז במסגרת הבאה.
+
+\begin{defbox}[breakable=false]{אלגוריתם תורת ההפרעות המנוונת (סדר ראשון)}
+עבור המילטוניאן $H = H_0 + V$ ורמת אנרגיה מנוונת $E_n^{(0)}$ של $H_0$:
+\begin{enumerate}
+  \item \textbf{איתור תת-המרחב המנוון:} מזהים את כלל המצבים העצמיים של $H_0$ החולקים את אותה אנרגיה $E_n^{(0)}$.
+  \item \textbf{לכסון ההפרעה בתוך תת-המרחב:} בונים את מטריצת ההפרעה $V_{ab} = \langle a | V | b \rangle$ בבסיס של תת-המרחב המנוון ומלכסנים אותה. הווקטורים העצמיים המתקבלים מגדירים בסיס אורתונורמלי חדש ("הבסיס הטוב") בתוך תת-המרחב.
+  \item \textbf{קריאת התיקונים לאנרגיה:} הערכים העצמיים של מטריצת ההפרעה המצומצמת הם התיקונים מסדר ראשון לאנרגיה, $E^{(1)}$, ומהבסיס החדש ניתן להמשיך לתיקונים מסדרים גבוהים יותר.
+\end{enumerate}
+\end{defbox}
+
+נקודה עקרונית בהליך זה היא ששינוי הבסיס בשלב~\textenglish{2} אינו משנה כלל את המבנה האלכסוני של ההמילטוניאן המקורי $H_0$: כל צירוף ליניארי של מצבים מתוך אותו תת-מרחב מנוון נותר מצב עצמי של $H_0$ עם אותה אנרגיה $E_n^{(0)}$ בדיוק. מכאן שהחופש בבחירת הבסיס בתוך תת-המרחב המנוון מאפשר לבחור בסיס המותאם לסימטריית ההפרעה $V$ מבלי לפגוע באלכסוניות של $H_0$.
+
+\subsection[המילטוניאן זימן ותת-המרחב המנוון]{המילטוניאן אפקט זימן ותת-המרחב המנוון של המימן\timestamp{00:31:00}}
+
+כאשר מציבים אטום מימן בשדה מגנטי חיצוני אחיד $\vec{B}$, המומנט המגנטי של האלקטרון $\vec{\mu}$ מקיים אינטראקציה עם השדה המגנטי (אפקט זימן). המומנט המגנטי הכולל מורכב מתרומת התנע הזוויתי המסלולי $\vec{L}$ ומתרומת הספין $\vec{S}$, כאשר בשל מטענו השלילי של האלקטרון ($q = -e < 0$) כיוון $\vec{\mu}$ הפוך לכיוון התנע הזוויתי:
+\begin{equation}
+\vec{\mu} = -\frac{e}{2m_e}\left(\vec{L} + g_s \vec{S}\right).
+\label{eq:mag_moment}
+\end{equation}
+אנרגיית האינטראקציה של דיפול מגנטי בשדה חיצוני היא $V_Z = -\vec{\mu}\cdot\vec{B}$, ולכן שני סימני המינוס מתקזזים ומתקבלת הפרעת זימן:
+\begin{equation}
+V_Z = -\vec{\mu}\cdot\vec{B} = \frac{e}{2m_e}\left(\vec{L} + g_s \vec{S}\right)\cdot\vec{B} \approx \frac{e}{2m_e}\left(\vec{L} + 2\vec{S}\right)\cdot\vec{B}.
+\label{eq:zeeman_pert}
+\end{equation}
+הפקטור הגירומגנטי של ספין האלקטרון הוא $g_s \approx 2$ (ערכו המדויק מעט גדול מ-$2$ בשל תיקוני אלקטרודינמיקה קוונטית, $g_s \approx 2.002319$, אך לצורך הניתוח כאן מקרבים $g_s = 2$). ניתן להסתכל על הצירוף $\vec{J}' = \vec{L} + g_s\vec{S}$ כמעין "תנע זוויתי מוכלל", שבו הספין מקבל משקל כפול ממשקלו בתנע הזוויתי הכולל $\vec{J} = \vec{L} + \vec{S}$.
+
+ההמילטוניאן הבלתי מופרע $H_0$ הוא המילטוניאן אטום המימן הקולומבי (ללא תיקוני מבנה דק), הכולל כעת את דרגת החופש של הספין. מאחר ש-$H_0$ אינו תלוי בספין, כל מצב עצמי מאופיין בארבעה מספרים קוונטיים $|n, l, m, m_s\rangle$, כאשר:
+\begin{equation}
+n \in \{1, 2, 3, \dots\}, \qquad l \in \{0, 1, \dots, n-1\}, \qquad m \in \{-l, \dots, +l\}, \qquad m_s \in \left\{-\tfrac{1}{2}, +\tfrac{1}{2}\right\}.
+\label{eq:h_quantum_nums}
+\end{equation}
+האנרגיה הבלתי מופרעת $E_n = -\frac{13.6\,\mathrm{eV}}{n^2}$ תלויה אך ורק במספר הקוונטי הראשי $n$, ואינה תלויה ב-$l$, ב-$m$ או ב-$m_s$. לפיכך, לכל $n$ קיים תת-מרחב מנוון בעל ממד:
+\begin{equation}
+g_n = 2\sum_{l=0}^{n-1}(2l+1) = 2n^2.
+\label{eq:h_degeneracy}
+\end{equation}
+בפרט, עבור $n=1$ ($l=0$) יש $2$ מצבים מנוונים; עבור $n=2$ ($l=0, 1$) יש $2 + 6 = 8$ מצבים מנוונים; ועבור $n=3$ ($l=0, 1, 2$) יש $2 + 6 + 10 = 18$ מצבים מנוונים (שני מצבים ב-$l=0$, שישה ב-$l=1$, ועשרה ב-$l=2$).
+
+\subsection[לכסון באמצעות בחירת ציר והסרת ניוון חלקית]{לכסון באמצעות בחירת ציר ופיצול הרמות\timestamp{00:41:25}}
+
+כדי להפעיל תורת הפרעות מנוונת ברמה $n$, יש לרשום את איברי המטריצה של $V_Z$ בתוך תת-המרחב המנוון (מטריצה $8\times 8$ עבור $n=2$, או $18\times 18$ עבור $n=3$):
+\begin{equation}
+V_{l,m,m_s;\, l',m',m_s'} = \langle n, l, m, m_s | V_Z | n, l', m', m_s' \rangle.
+\label{eq:zeeman_mat_def}
+\end{equation}
+לכסון ישיר של מטריצה $18\times 18$ עבור כיוון כללי של $\vec{B}$ היה מסורבל ביותר, משום שאופרטורי $L_x, L_y, S_x, S_y$ אינם אלכסוניים בבסיס הסטנדרטי. אולם מאחר ש-$H_0$ סימטרי לסיבובים, ניתן לבחור את ציר הכימות $\hat{z}$ \textbf{בכיוון השדה המגנטי} ($\vec{B} = B\hat{z}$). בבחירה זו ההפרעה מקבלת את הצורה:
+\begin{equation}
+V_Z = \frac{e}{2m_e}\left(L_z + 2S_z\right)B.
+\label{eq:zeeman_z}
+\end{equation}
+מאחר שהבסיס $|n, l, m, m_s\rangle$ הוא בסיס עצמי משותף של $L_z$ (עם ערך עצמי $\hbar m$) ושל $S_z$ (עם ערך עצמי $\hbar m_s$), ואינו משנה את $l$, הפעלת $V_Z$ על הקט מימין מוציאה החוצה גורם סקלרי ואורתוגונליות מצבי הבסיס מניבה מיד מטריצה אלכסונית:
+\begin{equation}
+\langle n, l, m, m_s | V_Z | n, l', m', m_s' \rangle = \underbrace{\frac{e\hbar}{2m_e} B (m + 2m_s)}_{\Delta E_Z^{(1)}} \, \delta_{l,l'}\,\delta_{m,m'}\,\delta_{m_s,m_s'}.
+\label{eq:zeeman_diag}
+\end{equation}
+כך מושג הלכסון באופן מיידי ללא כל חישוב דטרמיננטה: בחירת ציר $\hat{z} \parallel \vec{B}$ מבטיחה ש-$V_Z$ כבר אלכסוני בבסיס $|n, l, m, m_s\rangle$, והאיברים האלכסוניים הם התיקונים מסדר ראשון לאנרגיה:
+\begin{equation}
+\Delta E_Z(m, m_s) = \mu_B B\,(m + 2m_s), \qquad \mu_B \equiv \frac{e\hbar}{2m_e}.
+\label{eq:zeeman_shift}
+\end{equation}
+
+נבחן את תבנית הפיצול של הרמות לפי משוואה~\eqref{eq:zeeman_shift} עבור תת-קליפות $l$ שונות (איור~\ref{fig:zeeman_splitting}):
+\begin{itemize}
+  \item \textbf{עבור $l = 0$ ($2$ מצבים):} כאן $m = 0$ בהכרח, ושני מצבי הספין $m_s = \pm\frac{1}{2}$ נותנים $m + 2m_s = \pm 1$. הרמה מתפצלת לשתי רמות סימטריות ב-$\Delta E_Z = \pm \mu_B B$, כמתואר באיור~\ref{fig:zeeman_splitting} (סעיף \textenglish{(a)}).
+  \item \textbf{עבור $l = 1$ ($6$ מצבים):} ששת המצבים $(m, m_s)$ מתפצלים לחמש רמות אנרגיה נבדלות בלבד, כמתואר באיור~\ref{fig:zeeman_splitting} (סעיף \textenglish{(b)}):
+  \begin{align}
+  m + 2m_s &= +2: && \bigl(m=+1,\, m_s=+\tfrac{1}{2}\bigr), \nonumber\\
+  m + 2m_s &= +1: && \bigl(m=0,\, m_s=+\tfrac{1}{2}\bigr), \nonumber\\
+  m + 2m_s &= \phantom{+}0: && \bigl(m=+1,\, m_s=-\tfrac{1}{2}\bigr) \;\;\hebmath{וכן}\;\; \bigl(m=-1,\, m_s=+\tfrac{1}{2}\bigr) \quad \hebmath{(ניוון כפול)}, \label{eq:zeeman_l1_levels}\\
+  m + 2m_s &= -1: && \bigl(m=0,\, m_s=-\tfrac{1}{2}\bigr), \nonumber\\
+  m + 2m_s &= -2: && \bigl(m=-1,\, m_s=-\tfrac{1}{2}\bigr). \nonumber
+  \end{align}
+  \item \textbf{עבור $l = 2$ ($10$ מצבים):} ערכי $m + 2m_s$ נעים מ-$-3$ עד $+3$ ומניבים $7$ רמות נבדלות (כאשר הרמות $-1, 0, +1$ מנוונות פעמיים כל אחת).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_zeeman_splitting.pdf}
+\end{english}
+\caption{פיצול רמות האנרגיה של אטום המימן באפקט זימן בבסיס הלא-מצומד $|n,l,m,m_s\rangle$ לפי $\Delta E_Z = \mu_B B(m + 2m_s)$, כפונקציה של השדה המגנטי המנורמל $B/B_0$: (סעיף \textenglish{(a)}) תת-קליפה $l=0$, שבה $2$ מצבים מתפצלים ל-$2$ רמות ב-$\pm\mu_B B$; (סעיף \textenglish{(b)}) תת-קליפה $l=1$, שבה $6$ מצבים מתפצלים ל-$5$ רמות, כאשר הרמה הבלתי מוסטת $\Delta E_Z = 0$ (קו אדום עבה) נותרת בעלת ניוון כפול.}
+\label{fig:zeeman_splitting}
+\end{figure}
+
+מדוגמה זו עולות שתי תובנות מבניות חשובות על הסרת ניוון: ראשית, הפרעה אינה חייבת להסיר את הניוון במלואו — ב-$l=1$ נותר ניוון כפול ב-$\Delta E_Z = 0$ בשל הפקטור $g_s = 2$ המייצר חפיפה בין $(+1,-\frac{1}{2})$ ל-$(-1,+\frac{1}{2})$. שנית, מכיוון ש-$\Delta E_Z$ אינו תלוי ב-$l$, אפקט זימן לבדו אינו מסיר את הניוון בין ערכי $l$ שונים (למשל, מצבים ב-$l=0$ וב-$l=1$ בעלי אותו ערך $m+2m_s = \pm 1$ נותרים מנוונים).
+
+\begin{aibox}[breakable=false]{הבהרה פיזיקלית: תחום פשן-בק (שדה חזק) לעומת זימן חלש}
+הניתוח שהוצג לעיל מתייחס להפרעת זימן $V_Z$ לבדה על גבי ההמילטוניאן הקולומבי $H_0$, תוך הזנחת צימוד הספין-מסלול $V_{\mathrm{SO}}$. בפועל, באטום המימן פועלים \emph{שני} האיברים יחדיו, ולכן קיימים שני תחומי קצה בהתאם ליחס בין $\mu_B B$ לפיצול הספין-מסלול $\Delta E_{\mathrm{SO}}$:
+\begin{itemize}
+  \item \textbf{שדה חזק (\textenglish{Paschen-Back}, $\mu_B B \gg \Delta E_{\mathrm{SO}}$):} השדה החיצוני מנתק את הצימוד בין $\vec{L}$ ל-$\vec{S}$, ולכן $V_Z$ מטופל ראשון בבסיס הלא-מצומד $|n,l,m,m_s\rangle$ — זהו בדיוק החישוב במשוואה~\eqref{eq:zeeman_shift}. עבור $n=2$ במימן, פיצול הספין-מסלול הוא $\Delta E(2p_{3/2} - 2p_{1/2}) \approx 45.3\,\mu\mathrm{eV}$, בעוד $\mu_B \approx 57.9\,\mu\mathrm{eV/T}$; לפיכך תחום זה דורש שדות חזקים $B \gg 1\,\mathrm{T}$.
+  \item \textbf{שדה חלש (אפקט זימן האנומלי, $\mu_B B \ll \Delta E_{\mathrm{SO}}$):} בשדות מעבדה אופייניים כגון $B = 100\,\mathrm{G} = 0.01\,\mathrm{T}$ מתקבל $\mu_B B \approx 0.58\,\mu\mathrm{eV} \ll 45.3\,\mu\mathrm{eV}$. במצב זה יש לטפל תחילה ב-$V_{\mathrm{SO}}$ (שמסיר את הניוון בין $j$-ים שונים), ולאחר מכן להפעיל את $V_Z$ כהפרעה משנית בתוך תת-מרחב של $(n,l,j)$ קבוע (תוצאה המערבת את פקטור לנדה $g_J$).
+\end{itemize}
+\end{aibox}
+
+\begin{rulebox}[breakable=false]{כלל אצבע ללכסון בתורת הפרעות מנוונת}
+לפני כתיבה ולכסון אלגברי ישיר של מטריצת הפרעה בתת-מרחב מנוון, יש לחפש אופרטורים המתחלפים הן עם $H_0$ והן עם $V$ (או סיבוב צירים מתאים). אם קיימת מערכת שלמה של אופרטורים מתחלפים משותפת ל-$H_0$ ול-$V$, בסיסה העצמי מלכסן את $V$ מראש וחוסך לחלוטין את הצורך בלכסון מטריצות גדולות.
+\end{rulebox}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 2: Spin-Orbit Coupling and Fine Structure of Hydrogen
+% ==============================================================================
+\section{צימוד ספין-מסלול והמבנה הדק של אטום המימן}
+
+הדוגמה השנייה לתורת הפרעות מנוונת באטום המימן היא צימוד ספין-מסלול ($V_{\mathrm{SO}}$), המסביר את פיצול המבנה הדק של קווי הספקטרום האטומיים ומדגים כיצד החלפת בסיס אל התנע הזוויתי הכולל $\vec{J} = \vec{L} + \vec{S}$ פותרת בעיית לכסון גדולה בצעד אלגברי אחד.
+
+\subsection[הפרעת ספין-מסלול ומעבר לבסיס המצומד]{הפרעת ספין-מסלול ולכסון דרך הבסיס המצומד\timestamp{01:03:00}}
+
+מבחינה פיזיקלית, התנועה המסלולית של האלקטרון בעל תנע זוויתי $\vec{L}$ שקולה לטבעת זרם המייצרת שדה מגנטי פנימי (או, במערכת המנוחה של האלקטרון, תנועת הגרעין סביבו יוצרת שדה מגנטי הפרופורציוני ל-$\vec{L}$). המומנט המגנטי הנובע מספין האלקטרון $\vec{S}$ מגיב לשדה פנימי זה כבמעין "אפקט זימן פנימי", ולכן אנרגיית הצימוד פרופורציונית למכפלה הסקלרית $\vec{L}\cdot\vec{S}$. בצירוף פקטור פרצסיית תומאס ($\frac{1}{2}$), הפרעת ספין-מסלול באטום המימן נתונה על ידי:
+\begin{equation}
+V_{\mathrm{SO}} = \frac{e^2}{8\pi\varepsilon_0 m_e^2 c^2}\,\frac{1}{r^3}\,\vec{L}\cdot\vec{S}.
+\label{eq:v_so}
+\end{equation}
+
+בבסיס הלא-מצומד $|n, l, m, m_s\rangle$, האופרטור $\vec{L}\cdot\vec{S} = L_x S_x + L_y S_y + L_z S_z$ אינו אלכסוני, משום ש-$L_x S_x + L_y S_y = \frac{1}{2}(L_+ S_- + L_- S_+)$ מצמד בין מצבים שבהם $m$ ו-$m_s$ משתנים בכיוונים מנוגדים. במקום לכתוב וללכסן ישירות מטריצה גדולה (כגון $6\times 6$ עבור $l=1$ או $10\times 10$ עבור $l=2$), מגדירים את התנע הזוויתי הכולל $\vec{J} = \vec{L} + \vec{S}$. העלאת $\vec{J}$ בריבוע (כאשר $[\vec{L}, \vec{S}] = 0$) מניבה מיד:
+\begin{equation}
+J^2 = (\vec{L} + \vec{S})^2 = L^2 + S^2 + 2\vec{L}\cdot\vec{S} \quad \Longrightarrow \quad \vec{L}\cdot\vec{S} = \frac{1}{2}\left(J^2 - L^2 - S^2\right).
+\label{eq:ls_identity}
+\end{equation}
+בהצגה זו, האופרטור $\vec{L}\cdot\vec{S}$ בנוי מאופרטורים שכולם אלכסוניים בבסיס המצומד $|n, l, j, m_j\rangle$ (המצבים העצמיים המשותפים של $H_0, L^2, S^2, J^2, J_z$). מאחר שכל מצב $|n, l, j, m_j\rangle$ הוא צירוף ליניארי (סופרפוזיציה עם מקדמי קלפש-גורדן) של מצבים $|n, l, m, m_s\rangle$ בעלי אותו $n$ ואותו $l$, המעבר לבסיס המצומד הוא בדיוק שינוי הבסיס המלכסן את $V_{\mathrm{SO}}$ בתוך תת-המרחב המנוון של $H_0$. לדוגמה, עבור $l=1$ ו-$s=\frac{1}{2}$, המצב $|j=\frac{3}{2}, m_j=\frac{1}{2}\rangle$ נבנה כסופרפוזיציה של שני המצבים המקיימים $m + m_s = \frac{1}{2}$:
+\begin{equation}
+\bigl|l=1, j=\tfrac{3}{2}, m_j=\tfrac{1}{2}\bigr\rangle = \alpha\,\bigl|l=1, m=1, m_s=-\tfrac{1}{2}\bigr\rangle + \beta\,\bigl|l=1, m=0, m_s=+\tfrac{1}{2}\bigr\rangle,
+\label{eq:cg_example}
+\end{equation}
+כאשר ממקדמי קלפש-גורדן ידוע ש-$\alpha = \sqrt{\frac{1}{3}}$ ו-$\beta = \sqrt{\frac{2}{3}}$.
+
+בהפעלת זהות~\eqref{eq:ls_identity} על כל מצב בבסיס המצומד $|n, l, j, m_j\rangle$ (ועם $s = \frac{1}{2} \Rightarrow s(s+1) = \frac{3}{4}$), מתקבל הערך העצמי:
+\begin{equation}
+\vec{L}\cdot\vec{S}\,|n, l, j, m_j\rangle = \frac{\hbar^2}{2}\left[j(j+1) - l(l+1) - \frac{3}{4}\right] |n, l, j, m_j\rangle.
+\label{eq:ls_eigenvalue}
+\end{equation}
+יחסי החילופין מאשרים אילו מספרים קוונטיים נותרים "טובים" בנוכחות צימוד ספין-מסלול: מתקיים
+\begin{equation}
+[L^2, \vec{L}\cdot\vec{S}] = [S^2, \vec{L}\cdot\vec{S}] = [J^2, \vec{L}\cdot\vec{S}] = [J_z, \vec{L}\cdot\vec{S}] = 0,
+\label{eq:so_good_qnums}
+\end{equation}
+ואילו $[L_z, \vec{L}\cdot\vec{S}] \neq 0$ ו-$[S_z, \vec{L}\cdot\vec{S}] \neq 0$. מכאן שהמספרים הקוונטיים הטובים של המערכת הם $(n, l, j, m_j)$ — כלומר גם $l$ \textbf{נותר מספר קוונטי טוב} — בעוד ההיטלים הנפרדים $m$ ו-$m_s$ אינם נשמרים עוד ומוחלפים ב-$j$ וב-$m_j$.
+
+\subsection[האינטגרל הרדיאלי ונוסחת פיצול האנרגיה]{חישוב האינטגרל הרדיאלי ונוסחת פיצול ספין-מסלול\timestamp{01:15:30}}
+
+כדי להשלים את חישוב התיקון מסדר ראשון לאנרגיה $\Delta E_{\mathrm{SO}} = \langle n, l, j, m_j | V_{\mathrm{SO}} | n, l, j, m_j \rangle$, נותר לטפל בגורם המרחבי $\frac{1}{r^3}$ במשוואה~\eqref{eq:v_so}. פונקציות הגל המרחביות של אטום המימן מתפרקות למכפלה של חלק רדיאלי וחלק זוויתי:
+\begin{equation}
+\psi_{n,l,m}(r, \theta, \varphi) = R_{n,l}(r)\,Y_{l,m}(\theta, \varphi).
+\label{eq:h_wavefunc}
+\end{equation}
+מאחר שהאופרטור $\frac{1}{r^3}$ פועל אך ורק על הקואורדינטה הרדיאלית $r$ (ואילו $\vec{L}\cdot\vec{S}$ פועל רק על החלק הזוויתי והספיני ואינו משנה את $n$ או את $l$), הערך הצפוי מתפרק למכפלת ערך צפוי רדיאלי וערך עצמי זוויתי-ספיני:
+\begin{equation}
+\Delta E_{\mathrm{SO}} = \frac{e^2}{8\pi\varepsilon_0 m_e^2 c^2}\left\langle \frac{1}{r^3} \right\rangle_{n,l} \frac{\hbar^2}{2}\left[j(j+1) - l(l+1) - \frac{3}{4}\right],
+\label{eq:so_intermediate}
+\end{equation}
+כאשר הערך הצפוי הרדיאלי מוגדר על ידי האינטגרל (עם היעקוביאן הכדורי $r^2 dr$):
+\begin{equation}
+\left\langle \frac{1}{r^3} \right\rangle_{n,l} = \int_0^\infty r^2\,dr\,\bigl|R_{n,l}(r)\bigr|^2\,\frac{1}{r^3} = \frac{1}{a_0^3\,n^3\,l\bigl(l+\frac{1}{2}\bigr)(l+1)} \qquad (l \ge 1),
+\label{eq:r3_expectation}
+\end{equation}
+ו-$a_0 = \frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}$ הוא רדיוס בוהר.
+
+בפיזיקה אטומית נוח להציג את התוצאה במונחי \textbf{קבוע המבנה הדק} חסר הממדים:
+\begin{equation}
+\alpha \equiv \frac{e^2}{4\pi\varepsilon_0\hbar c} \approx \frac{1}{137.036} \approx \frac{1}{137}.
+\label{eq:fine_structure_const}
+\end{equation}
+באמצעות הצבת~\eqref{eq:r3_expectation} ו-\eqref{eq:fine_structure_const} בתוך~\eqref{eq:so_intermediate}, מתקבלת נוסחת פיצול ספין-מסלול באטום המימן.
+
+\begin{defbox}[breakable=false]{נוסחת תיקון האנרגיה של צימוד ספין-מסלול באטום המימן}
+עבור מצב עצמי $|n, l, j, m_j\rangle$ באטום המימן ($s = \frac{1}{2}$), התיקון מסדר ראשון לאנרגיה מצימוד ספין-מסלול הוא:
+\begin{equation}
+\Delta E_{\mathrm{SO}}(n, l, j) =
+\begin{cases}
+0, & l = 0 \; \bigl(j = \tfrac{1}{2}\bigr), \\[8pt]
+\dfrac{\alpha^4 m_e c^2}{4 n^3}\,\dfrac{j(j+1) - l(l+1) - \frac{3}{4}}{l\bigl(l+\frac{1}{2}\bigr)(l+1)}, & l \ge 1 \; \bigl(j = l \pm \tfrac{1}{2}\bigr).
+\end{cases}
+\label{eq:de_so_final}
+\end{equation}
+\end{defbox}
+
+מאחר שאנרגיית הרמה הבלתי מופרעת של המימן היא $E_n = -\frac{\alpha^2 m_e c^2}{2n^2}$, יחס הגודל האופייני בין תיקון ספין-מסלול לאנרגיה הבלתי מופרעת הוא מסדר $\alpha^2 \sim (1/137)^2 \sim 5\times 10^{-5}$. גודל זעיר זה מצדיק בדיעבד את השימוש בתורת ההפרעות, ובמקביל מסביר מדוע ההשפעה מכונה \emph{המבנה הדק} של הספקטרום.
+
+\begin{aibox}[breakable=false]{השלמה אלגברית: גזירת המקדם $\alpha^4 m_e c^2 / (4n^3)$, הטיפול ב-$l=0$ והמבנה הדק המלא}
+\textbf{א. גזירת המקדם:} מהגדרת $\alpha = \frac{e^2}{4\pi\varepsilon_0\hbar c}$ ורדיוס בוהר $a_0 = \frac{4\pi\varepsilon_0\hbar^2}{m_e e^2} = \frac{\hbar}{\alpha m_e c}$, נציב $\frac{e^2}{4\pi\varepsilon_0} = \alpha\hbar c$ ו-$\frac{1}{a_0^3} = \frac{\alpha^3 m_e^3 c^3}{\hbar^3}$ במשוואה~\eqref{eq:so_intermediate}:
+\[
+\frac{e^2}{8\pi\varepsilon_0 m_e^2 c^2}\cdot\frac{\hbar^2}{2}\cdot\frac{1}{a_0^3 n^3} = \frac{\alpha\hbar c}{2 m_e^2 c^2}\cdot\frac{\hbar^2}{2}\cdot\frac{\alpha^3 m_e^3 c^3}{\hbar^3 n^3} = \frac{\alpha^4 m_e c^2}{4 n^3}.
+\]
+\textbf{ב. המקרה $l=0$:} הצבה פורמלית של $l=0$ ו-$j=\frac{1}{2}$ בשבר שבמשוואה~\eqref{eq:de_so_final} מניבה ביטוי לא מוגדר $0/0$ (גם המונה וגם המכנה מתאפסים). פיזיקלית, עבור מצבי $s$ מתקיים $\vec{L}|n,0,0\rangle = 0$ ולכן $V_{\mathrm{SO}}|n,0,\frac{1}{2},m_j\rangle = 0$, כך שמתקבל $\Delta E_{\mathrm{SO}}(n,0,\frac{1}{2}) = 0$ באופן מדויק.
+\par\smallskip
+\textbf{ג. שני הענפים עבור $l \ge 1$:} הצבת $j = l + \frac{1}{2}$ נותנת מונה $+l$, ואילו $j = l - \frac{1}{2}$ נותנת מונה $-(l+1)$, ולכן:
+\[
+\Delta E_{\mathrm{SO}}\bigl(n, l, l+\tfrac{1}{2}\bigr) = +\frac{\alpha^4 m_e c^2}{4n^3}\,\frac{1}{\bigl(l+\frac{1}{2}\bigr)(l+1)} > 0, \qquad
+\Delta E_{\mathrm{SO}}\bigl(n, l, l-\tfrac{1}{2}\bigr) = -\frac{\alpha^4 m_e c^2}{4n^3}\,\frac{1}{l\bigl(l+\frac{1}{2}\bigr)} < 0.
+\]
+מרכז הכובד המשוקלל של כל תת-קליפה מתאפס: $(2l+2)\Delta E_{\mathrm{SO}}(l+\tfrac{1}{2}) + 2l\,\Delta E_{\mathrm{SO}}(l-\tfrac{1}{2}) = 0$.
+\par\smallskip
+\textbf{ד. הערה על המבנה הדק המלא:} באטום המימן הממשי קיימים שני תיקונים יחסותיים נוספים מאותו סדר גודל $\alpha^4 m_e c^2$: התיקון היחסותי לאנרגיה הקינטית ($-\frac{p^4}{8m_e^3 c^2}$) ואיבר דרווין (הפועל רק על $l=0$). חיבור שלושת האיברים מביא לכך שאנרגיית המבנה הדק הכוללת תלויה ב-$n$ וב-$j$ בלבד (ולכן $2s_{1/2}$ ו-$2p_{1/2}$ מתלכדות באנרגיה, עד להסטת לם מ-\textenglish{QED}).
+\end{aibox}
+
+\subsection[מבנה הרמות הספקטרוסקופי והשוואה לאטומים אלקליים]{מבנה הרמות הספקטרוסקופי ($n=1,2,3$) והרחבה לאטומים דמויי-מימן\timestamp{01:26:50}}
+
+באמצעות נוסחה~\eqref{eq:de_so_final} ניתן לתאר את התפצלות שלוש רמות האנרגיה הנמוכות של אטום המימן תחת צימוד ספין-מסלול בסימון הספקטרוסקופי המקובל $n\ell_j$ (כאשר האותיות $s, p, d$ מציינות $l = 0, 1, 2$ בהתאמה, והאינדקס התחתי מציין את התנע הזוויתי הכולל $j$). מאחר שמעבר לבסיס המצומד הוא ארגון מחדש בלבד של אותו תת-מרחב, \textbf{סך כל המצבים המנוונים בכל רמה $n$ נשמר תמיד} ושווה ל-$2n^2$:
+
+\begin{itemize}
+  \item \textbf{רמה $n=1$ ($2$ מצבים):} קיימת רק תת-קליפה $l=0$ עם $j=\frac{1}{2}$, כלומר הרמה $1s_{1/2}$ ($\Delta E_{\mathrm{SO}} = 0$), ונותרים $2j+1 = 2$ מצבי $m_j = \pm\frac{1}{2}$ מנוונים בהיעדר שדה מגנטי.
+  \item \textbf{רמה $n=2$ ($8$ מצבים):} תת-קליפה $2s$ ($l=0$) נותרת בלתי מוסטת כ-$2s_{1/2}$ ($2$ מצבים), ואילו $2p$ ($l=1$) מתפצלת כמתואר באיור~\ref{fig:spin_orbit_levels} (סעיף \textenglish{(a)}): הרמה $2p_{3/2}$ ($4$ מצבים) עולה ב-$+15.09\,\mu\mathrm{eV}$, והרמה $2p_{1/2}$ ($2$ מצבים) יורדת ב-$-30.19\,\mu\mathrm{eV}$, בהפרש כולל $\Delta E(2p_{3/2} - 2p_{1/2}) = \frac{\alpha^4 m_e c^2}{32} \approx 45.28\,\mu\mathrm{eV}$ ($10.95\,\mathrm{GHz}$); סך המצבים $2 + 2 + 4 = 8$.
+  \item \textbf{רמה $n=3$ ($18$ מצבים):} $3s_{1/2}$ ($2$ מצבים, $\Delta E_{\mathrm{SO}} = 0$); $3p$ מתפצלת ל-$3p_{3/2}$ ($4$ מצבים, $+4.47\,\mu\mathrm{eV}$) ול-$3p_{1/2}$ ($2$ מצבים, $-8.94\,\mu\mathrm{eV}$); ו-$3d$ ($l=2$) מתפצלת ל-$3d_{5/2}$ ($6$ מצבים, $+1.79\,\mu\mathrm{eV}$) ול-$3d_{3/2}$ ($4$ מצבים, $-2.68\,\mu\mathrm{eV}$), כבאיור~\ref{fig:spin_orbit_levels} (סעיף \textenglish{(b)}). סך המצבים: $2 + 2 + 4 + 4 + 6 = 18$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.80\textwidth]{figures/fig_spin_orbit_levels.pdf}
+\end{english}
+\caption{פיצול ספין-מסלול כמותי של רמות אטום המימן ביחידות $\mu\mathrm{eV}$ לפי משוואה~\eqref{eq:de_so_final}: (סעיף \textenglish{(a)}) רמה $n=2$ ($8$ מצבים), שבה $2p_{3/2}$ (כחול) עולה ו-$2p_{1/2}$ (אדום) יורדת ביחס ל-$2s_{1/2}$ (כתום), עם הפרש כולל $\alpha^4 m_e c^2/32 \approx 45.3\,\mu\mathrm{eV}$; (סעיף \textenglish{(b)}) רמה $n=3$ ($18$ מצבים), המתפצלת לחמש תת-רמות נבדלות תוך שמירה על סך הניוון ($2+2+4+4+6=18$).}
+\label{fig:spin_orbit_levels}
+\end{figure}
+
+הפיצולים הללו ניתנים למדידה ספקטרוסקופית מדויקת, אם כי באטום המימן הם זעירים ונעשים צפופים יותר ככל ש-$n$ גדל (עקב הגורם $1/n^3$). לעומת זאת, באטומים אלקליים "דמויי-מימן" (\textenglish{hydrogen-like}, בעלי אלקטרון ערכיות בודד מחוץ לקליפות סגורות) כגון נתרן, רובידיום וצזיום, פיצולי הספין-מסלול גדולים בהרבה בשל מטען הגרעין הגבוה $Z$: אלקטרון הערכיות חודר לאזור הקליפות הפנימיות וחש שדה חשמלי גרעיני עז המגדיל דרמטית את $\langle 1/r^3\rangle$ (הפיצול גדל בחזקה גבוהה של $Z_{\mathrm{eff}}$). כך, למשל, בצזיום ($Z=55$) הפיצול בין רמות המעבר הראשי (קווי $D_1$ ו-$D_2$) מתבטא בהבדל אורך גל בולט במיוחד — בין כ-$852\,\mathrm{nm}$ ל-$894\,\mathrm{nm}$.
+
+טבלה~\ref{tab:zeeman_vs_so} מסכמת את ההשוואה המבנית בין שתי הדוגמאות של תורת ההפרעות המנוונת באטום המימן.
+
+\begin{table}[htb!]
+\centering
+\small
+\caption{השוואה בין אפקט זימן (תחום שדה חזק) לצימוד ספין-מסלול במסגרת תורת ההפרעות המנוונת באטום המימן.}
+\label{tab:zeeman_vs_so}
+\begin{tabular}{R{6.1cm} R{5.6cm} R{3.5cm}}
+\toprule
+\textbf{צימוד ספין-מסלול ($V_{\mathrm{SO}}$)} & \textbf{אפקט זימן ($V_Z$, שדה חזק)} & \textbf{מאפיין} \\
+\midrule
+$\frac{e^2}{8\pi\varepsilon_0 m_e^2 c^2}\frac{1}{r^3}\vec{L}\cdot\vec{S}$ & $\frac{e}{2m_e}(L_z + 2S_z)B$ (עבור $\vec{B}\parallel\hat{z}$) & אופרטור ההפרעה \\
+\addlinespace[1.5pt]
+בסיס מצומד $|n, l, j, m_j\rangle$ (קלפש-גורדן) & בסיס לא-מצומד $|n, l, m, m_s\rangle$ & בסיס מלכסן טבעי \\
+\addlinespace[1.5pt]
+$n,\; l,\; j,\; m_j$ ($m, m_s$ אינם טובים) & $n,\; l,\; m,\; m_s$ ($j$ אינו טוב) & מספרים קוונטיים טובים \\
+\addlinespace[1.5pt]
+$\frac{\alpha^4 m_e c^2}{4n^3}\frac{j(j+1)-l(l+1)-\frac{3}{4}}{l(l+\frac{1}{2})(l+1)}$ ($l\ge 1$) & $\mu_B B (m + 2m_s)$ & תיקון אנרגיה $\Delta E^{(1)}$ \\
+\addlinespace[1.5pt]
+ניוון של $2j+1$ ב-$m_j$ לכל $(n,l,j)$ & ניוון ב-$l$ וחפיפות של $m+2m_s$ & ניוון שיורי \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+% ==============================================================================
+% Chapter 3: Time-Dependent Perturbation Theory & The Interaction Picture
+% ==============================================================================
+\section{מבוא לתורת ההפרעות התלויות בזמן ותמונת האינטראקציה}
+
+עד כה עסקנו בהמילטוניאנים בלתי תלויים בזמן, שבהם השאלה הפיזיקלית היא מציאת מצבים ואנרגיות עצמיים. כעת נעבור למערכות שבהן ההפרעה תלויה במפורש בזמן, המצריכות תיאור דינמי של מעברים קוונטיים בין מצבים.
+
+\subsection[בעיית ההתפתחות הדינמית וסוגי הפרעות]{מעבר מבעיה סטציונרית לדינמית וסוגי הפרעות תלויות בזמן\timestamp{01:56:30}}
+
+נתבונן בהמילטוניאן המתפרק לחלק בלתי תלוי בזמן ופתור $H_0$ ולהפרעה קטנה התלויה במפורש בזמן $V(t)$:
+\begin{equation}
+H(t) = H_0 + V(t).
+\label{eq:td_hamiltonian}
+\end{equation}
+דוגמאות פיזיקליות מרכזיות הן אטום הנחשף לשדה מגנטי המשתנה בזמן (בגודלו או בכיוונו),
+\begin{equation}
+V(t) = -\vec{\mu}\cdot\vec{B}(t),
+\label{eq:td_mag_example}
+\end{equation}
+או אטום המואר בשדה אלקטרומגנטי (אור מונוכרומטי) בתדר זוויתי $\omega$, המצומד למומנט הדיפול החשמלי האטומי $\vec{d}$:
+\begin{equation}
+V(t) = -\vec{d}\cdot\vec{E}(t), \qquad \vec{E}(t) = \vec{E}_0 \cos(\omega t).
+\label{eq:td_elec_example}
+\end{equation}
+
+מאחר ש-$H(t)$ תלוי בזמן, למושגים של "מצבים עצמיים" ו"אנרגיות עצמיות" של ההמילטוניאן הכולל אין עוד משמעות סטציונרית. במקום זאת, הבעיה הופכת \textbf{לבעיה דינמית}: בהינתן המצב ההתחלתי של המערכת בזמן $t=0$, $|\psi(0)\rangle = |\psi_0\rangle$ (למשל אטום השרוי במצב היסוד של $H_0$ לפני הפעלת השדה), המטרה היא לפתור את משוואת שרדינגר התלויה בזמן,
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle = \bigl(H_0 + V(t)\bigr)|\psi(t)\rangle,
+\label{eq:td_schrodinger}
+\end{equation}
+ולחשב מתוך $|\psi(t)\rangle$ גדלים מדידים כגון \textbf{הסתברות המעבר} למצוא את המערכת במצב העצמי $|n\rangle$ של $H_0$ לאחר משך זמן $t$:
+\begin{equation}
+P_n(t) = \bigl|\langle n | \psi(t) \rangle\bigr|^2.
+\label{eq:trans_prob}
+\end{equation}
+
+פרופילי הזמן האופייניים של ההפרעה $V(t)$ בבעיות פיזיקליות (כמו אטום המואר בפולס לייזר בן $10\,\mathrm{ns}$) מתחלקים לשלושה טיפוסים יסודיים ושילוביהם (איור~\ref{fig:td_profiles}):
+\begin{enumerate}
+  \item \textbf{הדלקה (מדרגה):} עד $t=0$ אין הפרעה, וב-$t=0$ ההפרעה נדלקת ונשארת קבועה.
+  \item \textbf{פולס סופי:} ההפרעה נדלקת ב-$t=0$, פועלת במשך זמן $\tau$, וכבית ב-$t=\tau$.
+  \item \textbf{הפרעה מחזורית (והפרעה מחזורית קצובה בזמן):} תנודה הרמונית $\cos(\omega t)$ הפועלת מ-$t=0$ (ולרוב מסתיימת לאחר פרק זמן סופי), המעוררת מעברים תהודתיים כאשר $\hbar\omega$ מתאים להפרש האנרגיות בין רמות $H_0$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\small}]
+  % 1. Step switch-on
+  \begin{scope}[yshift=4.0cm]
+    \draw[->, slate, line width=0.7pt] (-1.2,0) -- (3.6,0) node[right, slate] {$t$};
+    \draw[->, slate, line width=0.7pt] (0,-0.22) -- (0,1.05);
+    \draw[navy, line width=1.4pt] (-1.0,0) -- (0,0) -- (0,0.82) -- (3.3,0.82);
+    \node[below, slate, font=\footnotesize] at (0,-0.22) {$t=0$};
+    \node[anchor=west, text=navy] at (4.1,0.42) {\texthebrew{1. הדלקה פתאומית (פונקציית מדרגה)}};
+  \end{scope}
+
+  % 2. Finite pulse
+  \begin{scope}[yshift=2.0cm]
+    \draw[->, slate, line width=0.7pt] (-1.2,0) -- (3.6,0) node[right, slate] {$t$};
+    \draw[->, slate, line width=0.7pt] (0,-0.22) -- (0,1.05);
+    \draw[burgundy, line width=1.4pt] (-1.0,0) -- (0,0) -- (0,0.82) -- (1.8,0.82) -- (1.8,0) -- (3.3,0);
+    \node[below, slate, font=\footnotesize] at (0,-0.22) {$t=0$};
+    \node[below, slate, font=\footnotesize] at (1.8,-0.08) {$t=\tau$};
+    \node[anchor=west, text=burgundy] at (4.1,0.42) {\texthebrew{2. פולס בעל משך סופי $\tau$}};
+  \end{scope}
+
+  % 3. Gated periodic perturbation
+  \begin{scope}[yshift=0cm]
+    \draw[->, slate, line width=0.7pt] (-1.2,0) -- (3.6,0) node[right, slate] {$t$};
+    \draw[->, slate, line width=0.7pt] (0,-0.62) -- (0,0.82);
+    \draw[slate, dashed, line width=0.5pt] (2.4,-0.58) -- (2.4,0.0);
+    \draw[ochre, line width=1.4pt] (-1.0,0) -- (0,0);
+    \draw[ochre, line width=1.4pt, domain=0:2.4, samples=120] plot (\x, {0.52*sin(deg(5*pi*(\x)/1.2))});
+    \draw[ochre, line width=1.4pt] (2.4,0) -- (3.3,0);
+    \node[below, slate, font=\footnotesize] at (0,-0.62) {$t=0$};
+    \node[below, slate, font=\footnotesize] at (2.4,-0.62) {$t=\tau$};
+    \node[anchor=west, text=ochre] at (4.1,0.12) {\texthebrew{3. הפרעה מחזורית, כגון $\cos(\omega t)$}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{שלושת טיפוסי הפרופילים הזמניים המרכזיים להפרעה תלויה בזמן $V(t)$: (כחול) הדלקה פתאומית ב-$t=0$; (אדום) פולס סופי בקטע $[0,\tau]$; (כתום) הפרעה מחזורית קצובה בזמן.}
+\label{fig:td_profiles}
+\end{figure}
+
+\subsection[הפתרון הפורמלי והכשל של פירוק האקספוננט]{הפתרון הפורמלי ומכשול אי-החילופיות\timestamp{02:04:30}}
+
+כמו בתורת ההפרעות הבלתי תלויות בזמן, גם כאן השאיפה היא לבטא את $|\psi(t)\rangle$ כטור הפרעות בסדרים עולים של $V(t)$ (סדר אפס, סדר ראשון, סדר שני וכן הלאה). כדי להבין מדוע נדרש כלי מתמטי מיוחד לכך, נבחן תחילה אנלוגיה למשוואה דיפרנציאלית רגילה (\textenglish{ODE}) סקלרית:
+\begin{equation}
+\frac{df}{dt} = \alpha(t)\,f(t) \quad \Longrightarrow \quad f(t) = \exp\left(\int_0^t dt'\,\alpha(t')\right) f(0).
+\label{eq:scalar_ode}
+\end{equation}
+כאשר $\alpha$ קבוע מתקבל $f(t) = e^{\alpha t}f(0)$, וכאשר $\alpha(t)$ היא פונקציה סקלרית של הזמן גזירה ישירה מאמתת כי~\eqref{eq:scalar_ode} היא הפתרון המדויק.
+
+הכללה נאיבית של~\eqref{eq:scalar_ode} למשוואת שרדינגר~\eqref{eq:td_schrodinger} הייתה מציעה לכתוב פתרון פורמלי מהצורה:
+\begin{equation}
+|\psi(t)\rangle \stackrel{?}{=} \exp\left(-\frac{i}{\hbar}\int_0^t dt'\,\bigl(H_0 + V(t')\bigr)\right)|\psi(0)\rangle = \exp\left(-\frac{i}{\hbar}H_0 t - \frac{i}{\hbar}\int_0^t dt'\,V(t')\right)|\psi(0)\rangle.
+\label{eq:naive_exp}
+\end{equation}
+אולם עבור אופרטורים (מטריצות) ביטוי זה נתקל בשני מכשולים יסודיים ההופכים אותו ללא-ישים ואף לא-מדויק:
+\begin{enumerate}
+  \item \textbf{קושי חישובי ואי-חילופיות בזמנים שונים:} הפעלת אקספוננט של אופרטור $A$ דורשת לכסון שלו (אם $A$ אלכסונית עם ערכים עצמיים $\lambda_k$, אז $e^A$ אלכסונית עם ערכים $e^{\lambda_k}$). כאשר $H(t')$ משתנה בזמן, האופרטור ברגעים שונים אינו אותו אופרטור וכלל אינו מתחלף עם עצמו, $[H(t'), H(t'')] \neq 0$, כך שלכסון ברגע אחד אינו מלכסן אותו ברגע אחר — ובפועל משוואה~\eqref{eq:naive_exp} אף אינה מקיימת את משוואת שרדינגר ללא אופרטור סידור-זמן $\mathcal{T}$.
+  \item \textbf{כשל פירוק האקספוננט של $H_0 + V(t)$:} אף שאנו יודעים לטפל ב-$e^{-\frac{i}{\hbar}H_0 t}$ באופן מדויק, \textbf{אסור} לפרק את האקספוננט במשוואה~\eqref{eq:naive_exp} למכפלה
+  \begin{equation}
+  \exp\left(-\frac{i}{\hbar}H_0 t - \frac{i}{\hbar}\int_0^t dt'\,V(t')\right) \neq e^{-\frac{i}{\hbar}H_0 t}\,\exp\left(-\frac{i}{\hbar}\int_0^t dt'\,V(t')\right),
+  \label{eq:bch_fail}
+  \end{equation}
+  משום שהזהות $e^{A+B} = e^A e^B$ תקפה \textbf{אך ורק כאשר $[A, B] = 0$}. בבעיות הפרעה מעניינות $[H_0, V(t)] \neq 0$ (אילו היו מתחלפים, היו בעלי בסיס עצמי משותף ולא היו נוצרים מעברים בין מצבי $H_0$).
+\end{enumerate}
+
+\subsection[תמונת האינטראקציה ומשוואת התנועה]{המעבר לתמונת האינטראקציה והשוואת תמונות במכניקת הקוונטים\timestamp{02:20:40}}
+
+אף שאי-אפשר לפרק את האקספוננט כבמשוואה~\eqref{eq:bch_fail}, ניתן לבודד במדויק את הדינמיקה הידועה של $H_0$ באמצעות טרנספורמציה אוניטרית תלויה בזמן של וקטור המצב, המכונה \textbf{תמונת האינטראקציה} (תמונת דיראק). נגדיר את מצב המערכת בתמונת האינטראקציה $|\psi_I(t)\rangle$ באמצעות הקשר:
+\begin{equation}
+|\psi(t)\rangle = e^{-\frac{i}{\hbar}H_0 t}\,|\psi_I(t)\rangle \quad \Longleftrightarrow \quad |\psi_I(t)\rangle = e^{+\frac{i}{\hbar}H_0 t}\,|\psi(t)\rangle.
+\label{eq:interaction_state_def}
+\end{equation}
+
+כדי להבין את המשמעות הפיזיקלית של הגדרה~\eqref{eq:interaction_state_def}, נפרש את המצב $|\psi(t)\rangle$ בבסיס המצבים העצמיים $|n\rangle$ של $H_0$ (שלהם אנרגיות $\varepsilon_n$):
+\begin{equation}
+|\psi(t)\rangle = \sum_n \alpha_n(t)\,|n\rangle \quad \Longrightarrow \quad |\psi_I(t)\rangle = e^{+\frac{i}{\hbar}H_0 t}\sum_n \alpha_n(t)\,|n\rangle = \sum_n \underbrace{\alpha_n(t)\,e^{+\frac{i}{\hbar}\varepsilon_n t}}_{c_n(t)}\,|n\rangle.
+\label{eq:interaction_expansion}
+\end{equation}
+בהיעדר הפרעה ($V = 0$), כל מקדם מתפתח כ-$\alpha_n(t) = c_n(0)e^{-\frac{i}{\hbar}\varepsilon_n t}$, כך שהכפלה ב-$e^{+\frac{i}{\hbar}\varepsilon_n t}$ מבטלת לחלוטין את התנודה המהירה של הפאזה החופשית והמקדמים $c_n(t) = \alpha_n(t)e^{\frac{i}{\hbar}\varepsilon_n t}$ נותרים \textbf{קבועים בזמן}. כאשר מופעלת הפרעה קטנה $V(t)$, המקדמים $c_n(t)$ — המרכיבים את $|\psi_I(t)\rangle$ — משתנים \emph{לאט} בזמן ורק כתוצאה מההפרעה, בעוד התלות המפורשת והמהירה $e^{-\frac{i}{\hbar}\varepsilon_n t}$ בודדה מראש. יתר על כן, מאחר ש-$|e^{\frac{i}{\hbar}\varepsilon_n t}| = 1$, הסתברות המעבר אינה מושפעת מן המעבר לתמונת האינטראקציה:
+\begin{equation}
+P_n(t) = \bigl|\alpha_n(t)\bigr|^2 = \bigl|c_n(t)\bigr|^2 = \bigl|\langle n | \psi_I(t)\rangle\bigr|^2.
+\label{eq:prob_invariant}
+\end{equation}
+
+כעת נגזור את משוואת התנועה עבור $|\psi_I(t)\rangle$ על ידי הצבת~\eqref{eq:interaction_state_def} במשוואת שרדינגר~\eqref{eq:td_schrodinger}:
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}\Bigl(e^{-\frac{i}{\hbar}H_0 t}|\psi_I(t)\rangle\Bigr) = \bigl(H_0 + V(t)\bigr)\,e^{-\frac{i}{\hbar}H_0 t}|\psi_I(t)\rangle.
+\label{eq:int_sub1}
+\end{equation}
+גזירת המכפלה באגף שמאל נותנת שני איברים (כאשר $i\hbar\cdot\bigl(-\frac{i}{\hbar}H_0\bigr) = +H_0$):
+\begin{equation}
+\cancel{H_0\,e^{-\frac{i}{\hbar}H_0 t}|\psi_I(t)\rangle} + i\hbar\,e^{-\frac{i}{\hbar}H_0 t}\frac{\partial}{\partial t}|\psi_I(t)\rangle = \cancel{H_0\,e^{-\frac{i}{\hbar}H_0 t}|\psi_I(t)\rangle} + V(t)\,e^{-\frac{i}{\hbar}H_0 t}|\psi_I(t)\rangle.
+\label{eq:int_sub2}
+\end{equation}
+האיברים המכילים את $H_0$ מתקזזים במדויק משני האגפים, ונותר:
+\begin{equation}
+e^{-\frac{i}{\hbar}H_0 t}\,i\hbar\frac{\partial}{\partial t}|\psi_I(t)\rangle = V(t)\,e^{-\frac{i}{\hbar}H_0 t}|\psi_I(t)\rangle.
+\label{eq:int_sub3}
+\end{equation}
+יש להיזהר שלא לצמצם את $e^{-\frac{i}{\hbar}H_0 t}$ משום שהוא אינו מתחלף עם $V(t)$; במקום זאת, מכפילים את שני האגפים \textbf{משמאל} באופרטור ההופכי $e^{+\frac{i}{\hbar}H_0 t}$ ומקבלים את המשוואה המרכזית של תמונת האינטראקציה.
+
+\begin{defbox}[breakable=false]{משוואת התנועה והפרעת האינטראקציה בתמונת האינטראקציה}
+משוואת שרדינגר עבור המצב $|\psi_I(t)\rangle = e^{+\frac{i}{\hbar}H_0 t}|\psi(t)\rangle$ היא \textbf{מדויקת לחלוטין} (ללא שום קירוב) ומערבת את ההפרעה בלבד:
+\begin{equation}
+i\hbar\frac{\partial}{\partial t}|\psi_I(t)\rangle = V_I(t)\,|\psi_I(t)\rangle,
+\label{eq:int_schrodinger}
+\end{equation}
+כאשר ההפרעה בתמונת האינטראקציה מוגדרת כ:
+\begin{equation}
+V_I(t) \equiv e^{+\frac{i}{\hbar}H_0 t}\,V(t)\,e^{-\frac{i}{\hbar}H_0 t}.
+\label{eq:v_interaction}
+\end{equation}
+(בחישובים שוטפים נהוג לעיתים לבלוע את $\hbar$ בהגדרת $H_0$ ו-$V$, כלומר לעבוד ביחידות $\hbar = 1$, ואז נרשם $i\frac{\partial}{\partial t}|\psi_I\rangle = V_I(t)|\psi_I\rangle$ עם $V_I(t) = e^{i H_0 t}V(t)e^{-i H_0 t}$.)
+\end{defbox}
+
+בכך "נעלם" ההמילטוניאן הבלתי מופרע $H_0$ מתפקידו כמחולל ההתפתחות של וקטור המצב, והועבר אל התפתחות האופרטורים. הדבר מציב את תמונת האינטראקציה כדרגת ביניים טבעית בין \textbf{תמונת שרדינגר} (שבה המצבים מתפתחים לפי $H$ המלא והאופרטורים קבועים, אלא אם קיימת תלות מפורשת בזמן) לבין \textbf{תמונת הייזנברג} (שבה המצבים קבועים והאופרטורים מתפתחים לפי $H$ המלא, כגון $A_H(t) = e^{\frac{i}{\hbar}H t} A e^{-\frac{i}{\hbar}H t}$ עבור $H$ בלתי תלוי בזמן). טבלה~\ref{tab:pictures} ואיור~\ref{fig:three_pictures} מסכמים את שלוש התמונות.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין שלוש התמונות במכניקת הקוונטים עבור $H(t) = H_0 + V(t)$ (במצב הייזנברג נרשמה הנוסחה למקרה שבו $H$ בלתי תלוי בזמן).}
+\label{tab:pictures}
+\begin{tabular}{R{5.1cm} R{4.4cm} R{3.2cm} R{2.7cm}}
+\toprule
+\textbf{התפתחות אופרטור $A$} & \textbf{התפתחות מצב $|\psi\rangle$} & \textbf{חלוקת הדינמיקה} & \textbf{תמונה} \\
+\midrule
+קבוע (למעט תלות מפורשת בזמן) & $i\hbar\partial_t|\psi_S\rangle = (H_0+V)|\psi_S\rangle$ & הכול על המצבים & \textbf{שרדינגר ($S$)} \\
+\addlinespace[4pt]
+$A_H(t) = e^{\frac{i}{\hbar}H t}A e^{-\frac{i}{\hbar}H t}$ & קבוע בזמן: $|\psi_H\rangle = |\psi(0)\rangle$ & הכול על האופרטורים & \textbf{הייזנברג ($H$)} \\
+\addlinespace[4pt]
+$A_I(t) = e^{\frac{i}{\hbar}H_0 t}A e^{-\frac{i}{\hbar}H_0 t}$ & $i\hbar\partial_t|\psi_I\rangle = V_I(t)|\psi_I\rangle$ & $H_0$ באופרטורים, $V_I$ במצב & \textbf{אינטראקציה ($I$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  box/.style={draw=#1, fill=#1bg, rounded corners=2.5pt, line width=0.8pt, minimum width=3.95cm, minimum height=2.2cm, align=center, inner sep=6pt},
+  hdr/.style={font=\bfseries\small, text=#1}
+]
+  \node[box=navy] (S) at (0,0) {
+    {\color{navy}\bfseries\texthebrew{תמונת שרדינגר}}\\[4pt]
+    \texthebrew{מצב: מתפתח לפי $H_0+V$}\\[2pt]
+    \texthebrew{אופרטור: קבוע}
+  };
+  \node[box=ochre] (I) at (5.45,0) {
+    {\color{ochre}\bfseries\texthebrew{תמונת האינטראקציה}}\\[4pt]
+    \texthebrew{מצב: מתפתח לפי $V_I(t)$}\\[2pt]
+    \texthebrew{אופרטור: מתפתח לפי $H_0$}
+  };
+  \node[box=burgundy] (H) at (10.9,0) {
+    {\color{burgundy}\bfseries\texthebrew{תמונת הייזנברג}}\\[4pt]
+    \texthebrew{מצב: קבוע בזמן}\\[2pt]
+    \texthebrew{אופרטור: מתפתח לפי $H$}
+  };
+
+  \draw[->, slate, line width=1.0pt, >=Stealth] (S.east) -- (I.west)
+    node[midway, above=2pt, font=\scriptsize, text=slate] {$e^{\frac{i}{\hbar}H_0 t}$};
+  \draw[->, slate, line width=1.0pt, >=Stealth] (I.east) -- (H.west)
+    node[midway, above=2pt, font=\scriptsize, text=slate] {$U_I^\dagger(t,0)$};
+\end{tikzpicture}
+\end{english}
+\caption{היררכיית שלוש התמונות במכניקת הקוונטים: תמונת האינטראקציה (כתום) מגשרת בין תמונת שרדינגר (כחול) לתמונת הייזנברג (אדום) בכך שהיא מבודדת את $H_0$ אל האופרטורים ומשאירה רק את ההפרעה $V_I(t)$ כמחוללת ההתפתחות של המצב $|\psi_I(t)\rangle$.}
+\label{fig:three_pictures}
+\end{figure}
+
+\subsection[אופרטור קידום הזמן וטור דייסון (מבט קדימה)]{אופרטור הקידום בזמן בתמונת האינטראקציה וטור דייסון\timestamp{02:44:22}}
+
+מאחר שבמשוואת התנועה~\eqref{eq:int_schrodinger} ההמילטוניאן היעיל $V_I(t)$ הוא \emph{קטן} (בסדר ההפרעה), ניתן כעת לפתח את ההתפתחות בזמן בטור חזקות עולה של $V_I$. נגדיר את \textbf{אופרטור הקידום בזמן בתמונת האינטראקציה}, $U_I(t, t_0)$, המקדם את המצב מרגע ההתחלה $t_0$ אל רגע $t$:
+\begin{equation}
+|\psi_I(t)\rangle = U_I(t, t_0)\,|\psi_I(t_0)\rangle, \qquad U_I(t_0, t_0) = \idop.
+\label{eq:u_i_def}
+\end{equation}
+פיתוחו של $U_I(t, t_0)$ בטור הפרעות (שייחקר לעומק בהרצאה הבאה, ויוביל לכלל הזהב של פרמי) מניב את \textbf{טור דייסון}:
+\begin{equation}
+U_I(t, t_0) = \idop + \left(-\frac{i}{\hbar}\right)\int_{t_0}^{t} dt'\,V_I(t') + \left(-\frac{i}{\hbar}\right)^2 \int_{t_0}^{t} dt'\int_{t_0}^{t'} dt''\,V_I(t')\,V_I(t'') + \cdots.
+\label{eq:dyson_preview}
+\end{equation}
+
+\begin{aibox}[breakable=false]{הבהרה מתמטית: אינטגרציה איטרטיבית (פיקארד) וסידור-זמן}
+הצבת~\eqref{eq:u_i_def} במשוואה~\eqref{eq:int_schrodinger} מניבה את המשוואה האופרטורית $i\hbar\frac{\partial}{\partial t} U_I(t,t_0) = V_I(t) U_I(t,t_0)$ עם תנאי ההתחלה $U_I(t_0,t_0) = \idop$. אינטגרציה מ-$t_0$ עד $t$ הופכת אותה למשוואה אינטגרלית מדויקת:
+\[
+U_I(t, t_0) = \idop - \frac{i}{\hbar}\int_{t_0}^{t} dt'\,V_I(t')\,U_I(t', t_0).
+\]
+הצבה חוזרת (איטרציית פיקארד) של הביטוי ל-$U_I(t', t_0)$ בתוך עצמו מייצרת מיד את טור דייסון~\eqref{eq:dyson_preview}, שבו הגבול העליון $t'$ באינטגרל הפנימי מבטיח כי $t' \ge t''$ — כלומר האופרטור בזמן המאוחר יותר ($V_I(t')$) פועל תמיד משמאל לאופרטור בזמן המוקדם יותר ($V_I(t'')$). באופן קומפקטי ניתן לרשום את הטור כולו באמצעות אופרטור סידור-הזמן $\mathcal{T}$:
+\[
+U_I(t, t_0) = \mathcal{T}\exp\left(-\frac{i}{\hbar}\int_{t_0}^{t} dt'\,V_I(t')\right) = \sum_{k=0}^{\infty} \frac{1}{k!}\left(-\frac{i}{\hbar}\right)^k \int_{t_0}^{t} dt_1 \cdots \int_{t_0}^{t} dt_k\,\mathcal{T}\bigl[V_I(t_1)\cdots V_I(t_k)\bigr],
+\]
+כאשר הגורם $1/k!$ מפצה בדיוק על המעבר מן הסימפלקס הסדור $t_1 \ge t_2 \ge \dots \ge t_k$ אל הקובייה המלאה $[t_0, t]^k$.
+\end{aibox}
+
+\begin{rulebox}[breakable=false]{תובנת המפתח במעבר לתמונת האינטראקציה}
+המעבר ל-$|\psi_I(t)\rangle = e^{\frac{i}{\hbar}H_0 t}|\psi(t)\rangle$ אינו קירוב אלא טרנספורמציה מדויקת המבודדת את התפתחות $H_0$ החופשית אל תוך $V_I(t) = e^{\frac{i}{\hbar}H_0 t}V(t)e^{-\frac{i}{\hbar}H_0 t}$. יתרונה המכריע הוא שכעת הנגזרת $\partial_t|\psi_I\rangle$ פרופורציונית ל-$V_I(t)$ הקטן בלבד, מה שמאפשר לקטוע את טור דייסון~\eqref{eq:dyson_preview} בסדר ראשון או שני ולקבל מיד אמפליטודות והסתברויות מעבר בין רמות $H_0$.
+\end{rulebox}
+
+\end{document}

@@ -1,0 +1,609 @@
+[00:00:00]
+[Lecturer]: ...start from something I owe you. So to remind you, last time we were computing the energy of a free energy of a domain wall between a region with a normal metal plus magnetic field and a superconductor, okay? Where this coordinate is $x$.
+
+[00:00:40]
+[Lecturer]: And then we defined $f$ to be $\psi$ over the square root of $\rho_0$, so this is like a dimensionless field. $\eta$ is $x$ over $\lambda$, the penetration depth; this is a dimensionless coordinate. $a$ is the field, is basically $A$ over $H_c \lambda$. And $b$ is $B$ over $H_c$ in these definitions.
+
+[00:01:20]
+[Lecturer]: And we chose a gauge—in this case, we can choose a gauge, this kind of London gauge—where $\mathbf{a}$ is basically $a(\eta)\hat{\mathbf{y}}$ and $\psi$ is equal to $\psi(\eta)$.
+
+[00:01:45]
+[Lecturer]: In this case, we found that this $\tilde{g}$, the energy associated with this domain wall, is $\frac{\lambda}{L}\frac{\mu^2}{2v_0}\int_{-L/2}^{L/2} d\eta \dots$ This is energy density, this is the condensate energy, this is dimensionless, and the integral gives us length. And remember that this is like an area, so we basically get energy per unit area. This is what we're computing; it's called surface tension.
+
+[00:02:34]
+[Lecturer]: So the surface tension in this case is:
+$$\frac{2}{\kappa^2}(f')^2 + a^2 f^2 - 2f^2 + f^4 + (a' - 1)^2$$
+Okay? And from here we got saddle point equations, which are:
+$$f'' = \kappa^2 \left[\frac{1}{2}(a^2 - 1)f + f^3\right]$$
+and
+$$a'' = a f^2$$
+
+[00:03:46]
+[Lecturer]: We saw that we can combine these two saddle point equations to derive a constant of motion, which is:
+$$\frac{2}{\kappa^2}(f')^2 + (2 - a^2)f^2 - f^4 + (a')^2 = 1$$
+Okay? And then using this constant of motion, we can inject it back into the surface integral, which means—so it's important to note that there is a difference between this expression and these expressions here, okay? This is basically a free energy, in this case it's a generalized, like a Gibbs free energy, which accounts for the energy of any configuration. These are saddle point equations; they're the ones that minimize this free energy, okay? So this is the difference between these two.
+
+[00:05:02]
+[Lecturer]: And this is correct only at the saddle point. Now we inject this back in here, and then we found the following relation: that on the saddle point,
+$$\tilde{g} = \frac{\lambda}{L}\frac{\mu^2}{2v_0}\int d\eta \left[\frac{4}{\kappa^2}(f')^2 + 2a'(a' - 1)\right]$$
+But this is also equal to:
+$$\frac{\lambda}{L}\frac{\mu^2}{2v_0}\int d\eta \left[(a' - 1)^2 - f^4\right]$$
+Okay?
+
+[00:05:54]
+[Lecturer]: Now, we used the first expression to show that when $\kappa \gg 1$, then $\tilde{g}$ is negative, and if $\kappa \ll 1$, then $\tilde{g}$ is positive. Okay, so somewhere in between it must cross. Okay? And the place where I made a mistake was when $\kappa = 1/\sqrt{2}$. Okay? And here I פישלתי קצת, as they say. So let me correct myself just for completeness.
+
+[00:06:40]
+[Lecturer]: So the logic is going to be this: we're going to assume that $\tilde{g} = 0$, which means that there is no surface tension—it's exactly the point where it basically crosses between having vortices and not having vortices. Yeah. And then we're going to show that this is consistent. Okay? And how are we going to do this? Let's assume—okay, so we're looking at this case. Assume—yes?
+
+[00:07:28]
+[Student]: Is this saying that we have equilibrium in the phase transition, or something like that?
+
+[00:07:38]
+[Lecturer]: First of all, we can assume that we have equilibrium in the phase transition regardless. What do you mean by that? Can you explain the question?
+
+[00:07:48]
+[Student]: We have like the same value of $g$, like we have the value when we cross the minus...
+
+[00:07:58]
+[Lecturer]: By the way, I forgot to mention that here $H = H_c = \sqrt{4\pi \mu^2 / v_0}$, so this is a special case where we have this exact magnetic field. Yes, so what is the question?
+
+[00:08:14]
+[Student]: So we have this equilibrium between the phases that it doesn't prefer anything, like creating vortices or not creating vortices? Something like that?
+
+[00:08:36]
+[Lecturer]: Well, indeed, so the point is this. First of all, because we're at the critical field, it implies that the energy of having a magnetic field or a superconductor is the same. Okay? Now what we're looking at is what happens if I create a perturbation. Okay, I come with a finger and I press on the domain wall—whether there is tension to force it back in or not. So the surface tension. When $\tilde{g}$ is exactly equal to zero, it means that basically it doesn't matter. So you could think about it like plastically—like I just come and it just stays, it won't care. Okay? In other cases, it will either become extremely unstable and start creating a lot of bubbles, okay? Or in this case, it will push back. This is the physics.
+
+[00:09:44]
+[Lecturer]: Okay, so the logic is this. So let's assume that this thing is equal to zero, meaning that $a' - 1 = -f^2$. So if we assume this, then this is definitely true, okay, and then $\tilde{g}$ is definitely zero. Okay? So let's assume that. Good.
+
+[00:10:19]
+[Lecturer]: Now take the constant of motion at $\kappa = 1/\sqrt{2}$ with this value of $a'$—so, or $f^2$, it doesn't matter—but basically I'm going to $a' = 1 - f^2$. Okay? So I'm going to plug this equation into this—so I'm talking about this constant of motion, okay? So here I'm going to have 4 instead of $2/\kappa^2$, I'm going to have 4. Okay?
+
+[00:11:14]
+[Lecturer]: So in this case what you'll find is you'll find:
+$$4(f')^2 + (2 - a^2)f^2 - f^4 + (a')^2 = 1$$
+And then when we plug this in—so imagine that instead of $(a')^2$ I put this—then you'll see that a lot of terms here cancel, and you find the equation:
+$$f' = \frac{1}{2} a f$$
+This is the condition. Now this is going to be enough for us to prove that in this case we have consistency. How?
+
+[00:12:05]
+[Lecturer]: How do we do this? We're going to combine this equation with this equation, okay? And then... okay, what am I going to show? Oh, sorry, not this equation, hold on, not this equation—this equation. So I'm going to use this equation and this equation to show that $a''$—so I can compute it, $a''$ I can move this to the other side, or basically maybe actually focus on this equation. They're the same equation, it's just more convenient to look here. I take $a''$, so $a'' = -2f'f$.
+
+[00:13:07]
+[Lecturer]: On the other hand, I can write that $a(1 - a')$—where I'll take $a$ from here and $1 - a'$ I'll take from here—I will get that this is also equal to $-2f'f$. Okay? So this implies, if I sum up what I conclude from these two equations, is that if $\tilde{g} = 0$, then $a'' = a(1 - a')$.
+
+[00:13:57]
+[Lecturer]: But the point is that we can actually arrive at this equation independently, and I'll tell you how. All we need to do is use this equation, okay? And what else? One second. $a'' f$ and... [background chatter: לא לא לא]
+
+[00:14:40]
+[Lecturer]: So I'm going to use this equation and this equation. Okay? So if I use these two equations, I reach the same conclusion. So let's call this, say, (1) and this (2). I can say: on the other hand, this relation is also consistent with equation (1) through equation (2). So if I plug in (2) in (1), I also find that this is consistent.
+
+[00:15:42]
+[Lecturer]: So what does this tell me? It tells me that when $\kappa = 1/\sqrt{2}$, this constant is like this and I get this relation, then I get this equation. But also, if I assume that this is equal to zero, then I get the same equation basically from the saddle point equation. So all you need to do is just plug this in, you get $a'' = a(1 - a')$, which is the same equation. Okay, so that's how you show that it vanishes at $\kappa = 1/\sqrt{2}$ [speaker says "at $\kappa = 2$"].
+
+[00:16:32]
+[Lecturer]: Now, what does all this mean? What is the consequence? So the consequence is that we have two distinct phase diagrams. So if $\kappa > 1/\sqrt{2}$ or $\kappa < 1/\sqrt{2}$, then in this case we basically just have a phase diagram like this—oh sorry, this is $T$, this is $T_c$, this is $H_c$, $H$. And in this case, we have a more complicated phase diagram—sorry, no no no, like this.
+
+[00:17:27]
+[Lecturer]: This is $T_c$. Here we have $H_c$, here we have $H_{c2}$, here we have $H_{c1}$. And $H_{c1} = \frac{\Phi_0}{4\pi \lambda^2} \ln\left(\frac{\lambda}{\xi}\right)$. $H_c = \frac{1}{\sqrt{2}} \frac{\Phi_0}{2\pi \lambda \xi}$. And $H_{c2}$, which we derived last time, is $\frac{\Phi_0}{4\pi \xi^2}$.
+
+[00:18:19]
+[Lecturer]: Okay, so this is the phase diagram. And if I plot the magnetization versus $H$, then I have here $H_c$, I have here $H_{c2}$, I have here $H_{c1}$. Then for a Type I superconductor, remember that $B = H - 4\pi M$. So basically what happens is when I apply $H$, the system develops a magnetization to cancel the magnetic field, and they're just equal, and this abruptly stops at $T_c$.
+
+[00:19:03]
+[Lecturer]: But if you have a Type II superconductor, sorry, then something else happens. It basically goes up all the way to $H_{c1}$, but at $H_{c1}$, vortices start to penetrate into the sample, and we have a behavior that looks like this. Okay?
+
+[00:19:29]
+[Lecturer]: So with that, I'll move on to the next topic, which is the Josephson effect. Unless anyone has any questions about that.
+
+[00:19:42]
+[Student]: Can you explain again this?
+
+[00:19:45]
+[Lecturer]: This plot? Yes. So this is the magnetization of the sample as a function of $H$. So for a Type I superconductor, it just goes—it's linear in a way. This is like $\frac{1}{4\pi} H$, such that it cancels, such that $B = 0$. Okay, this is the Meissner effect; it's screening away the magnetic field.
+
+[00:20:11]
+[Student]: Okay, it's in Type I.
+
+[00:20:13]
+[Lecturer]: It's Type I.
+
+[00:20:14]
+[Student]: Okay.
+
+[00:20:15]
+[Lecturer]: But in a Type II, what happens is that there is an abrupt change at $H_{c1}$ when vortices start to penetrate in. Each vortex that penetrates in can be considered as a reduction in the magnetization, because flux is coming through the sample, right? So if you measure, you know, at the point where it breaks down and you have all these vortices inside—I don't know if you remember, last time I was a bit confused, but eventually we came to the conclusion that there are vortex cores, their typical size is $\xi$, okay? And there is some typical distance between them, $L$. And as we increase the magnetic field, this distance $L$ becomes smaller and smaller and smaller, and at the critical value they basically start to overlap. In that case, basically the magnetic field is penetrating everywhere, and therefore $B = H$, and the magnetization therefore must go to zero.
+
+[00:21:31]
+[Lecturer]: So you understand that each vortex that is penetrating in is allowing magnetic field lines to penetrate. So all the magnetization in the superconductor is canceling the field. Anytime field is penetrating through it, this is a reduction in the magnetization of the superconductor.
+
+[00:21:54]
+[Student]: Yes. In superconducting state, there is a time-reversal symmetry... [indistinct] ...right? There is symmetry.
+
+[00:22:06]
+[Lecturer]: Again, again: in the superconducting state there is a time-reversal symmetry, that's what you're asking?
+
+[00:22:10]
+[Student]: Yes.
+
+[00:22:11]
+[Lecturer]: Well, if we apply a magnetic field, then we broke time-reversal symmetry explicitly.
+
+[00:22:15]
+[Student]: No, so my question is: there is a time-reversal symmetry, but in Type II, when there is a vortex, so specific in this area time-reversal symmetry is breaking, or...
+
+[00:22:30]
+[Lecturer]: So okay, let's go back. First of all, if there is an external magnetic field, time-reversal symmetry is broken explicitly. It doesn't matter if it's Type I or Type II. Now, I think that what you're saying is that if you're deep inside a superconductor of Type I, far, far away from the boundaries, okay, you can't detect any magnetic field; you feel as if there is time-reversal symmetry. Okay? That's what you're saying, that locally it looks to you like there is time-reversal symmetry. But there is no time-reversal symmetry because, remember, that there are Meissner currents going around which are screening the magnetic field.
+
+[00:23:10]
+[Student]: Okay, so how Type II remains superconductor then?
+
+[00:23:14]
+[Lecturer]: How what?
+
+[00:23:15]
+[Student]: How Type II superconductor remains superconductor?
+
+[00:23:19]
+[Lecturer]: Remains?
+
+[00:23:20]
+[Student]: Yes.
+
+[00:23:21]
+[Lecturer]: Ah, because you broke time-reversal symmetry, you mean. So... the fact that you break time-reversal symmetry—okay. I think that what your question is: okay, so why—let me ask you a question in return. Why do you think that any breaking of time-reversal symmetry will immediately destroy the superconductor? What is your intuition? Is your intuition that like the Anderson's theorem or something like that?
+
+[00:23:49]
+[Student]: Yes.
+
+[00:23:50]
+[Lecturer]: Okay, so first of all, I didn't teach the Anderson's theorem, definitely won't do it this year. Yuval is exactly touching on this, but the point is that if you have time-reversal-odd disorder, or you have disorder and you break time-reversal symmetry explicitly like we did,
+
+[00:24:10]
+[Lecturer]: that allows you to break Cooper pairs. Or it creates an imbalance—in your language, it creates an imbalance between, you know, the contribution of the Cooperon, the pair scattering, and the single particle. And that will ruin superconductivity. But as Yuval can tell you, first of all, that doesn't ruin superconductivity immediately. There is a certain strength that it needs to be.
+
+[00:24:39]
+[Lecturer]: And the point is—and then, you know, there's even another effect, which is just that the magnetic field is so large that it just breaks Cooper pairs. This is called the Pauli limit. But the point is that you'll find that in typical superconductors, this $H_{c2}$ is much smaller than the strength of the magnetic field you need for all these effects. So we're talking about very weak fields compared to the effects that you're talking about. To break a Cooper pair is a lot of energy.
+
+[00:25:12]
+[Lecturer]: Okay? So just let me give you numbers. So the superconducting gap, which is comparable to $T_c$, right, in the right units—in millivolts, millielectronvolts. So you can, if you want to do like just hand-waving, back-of-the-envelope calculations, then a Tesla and a Kelvin are the same, and they're both $0.1\text{ meV}$.
+
+[00:25:47]
+[Lecturer]: Now, $T_c$ in these materials is like, I don't know, between 1 and 10. So that means that breaking a Cooper pair will take you a Tesla to 10 Tesla. Okay, more or less, just roughly speaking. The typical magnetic field you destroy superconductivity in a standard superconductor, like a metal or something, is sub-Tesla. It's $0.1$ Tesla, depending of course on the superconductor.
+
+[00:26:22]
+[Lecturer]: Were you in the seminar we had this week by... who gave the seminar this week? Ah, Montassar. Did you go to Montassar's... No? Yael didn't. Yael what? Yael didn't, Yael missed it. So I was talking to Montassar exactly about that. He showed $H_{c2}$ measurements, and his $H_{c2}$ perpendicular—and this is a planar superconductor. The orbital... this is what we call the orbital critical field. It's not spin-related. What you're talking about is spin effect. The orbital critical field was around 9 Tesla and comparable to the in-plane one. So I immediately told him, "Look, this is a huge magnetic field." So that was an example.
+
+[00:27:22]
+[Lecturer]: Okay, let's do the Josephson effect quickly, so we can start BCS today.
+
+[00:27:39]
+[Lecturer]: So if you remember, I made an analogy between the stiffness of a superconductor, okay, and the response of a crystal to shear force. Okay? So now what I want you to imagine is that we have a superconductor—let's call this superconductor 1, and this is superconductor 2. Okay? And in between, there is an insulating layer, a boundary layer. And this layer size is going to be of order $\delta$.
+
+[00:28:26]
+[Lecturer]: Okay, so we can call this coordinate $x$. This will be $x = 0$, this will be $x = \delta$, okay? And $\delta$ is very small. In particular, we want $\delta$ to be smaller or of the order of $\xi$. Okay? If $\delta$ is much larger than $\xi$, you just disconnect these two superconductors. What is $\xi$? Do you remember? $\xi$ is the healing length. So it means that $\xi$ more or less gives you the length scale over which a superconductor decays. Okay, so we want these to be close to each other.
+
+[00:29:06]
+[Lecturer]: In real materials, the way they do this—and this is an extremely important technological advancement. All these superconducting-based quantum computers use this technology. They take aluminum, and they create an oxidized layer on top of it by just allowing it to be exposed to oxygen, and then they grow another layer of aluminum on top of it. And you get aluminum, a thin oxide layer, and aluminum.
+
+[00:29:41]
+[Lecturer]: And for whatever reason, aluminum tends to create extremely clean and uniform oxidation layers. And that creates some of the cleanest and most high-quality Josephson junctions. So this is the kind of thing we're imagining. Okay?
+
+[00:30:15]
+[Lecturer]: Yeah, and what does this Josephson junction do? So I want you to imagine the same thing with a crystal. Imagine that you have a crystal, and then you have like a small, like rubber, very soft material in between. Okay? And then another crystal. So if we apply shear—remember that, you know, if I want to create a gradient of the phase across $x$, across the direction $x$, it's basically like, you know, it's like I have a crystal which is fixed, right, and I apply some force $F$ along this, and I want it to kind of tilt—sorry, tilt like this, right?
+
+[00:31:11]
+[Lecturer]: Now imagine that in between somewhere here, there is like a rubber region where it's extremely soft. So how is it going to respond? It's going to respond differently, right? It's going to look like this. It's actually going to look like this, and then I have my rubber—it's going to, you know, bend basically as much as I want, and then it's just going to continue here.
+
+[00:31:41]
+[Lecturer]: So what happens in these Josephson junctions is that you can imagine that the phase is like super rigid here compared to here. Here the rigidity goes down. How do we understand this? How do we understand this? So if you remember, the stiffness $\rho_s$ is given by $\rho_0 / (2m)$. Okay? This is basically like $|\psi|^2 / (2m)$. Okay, the average $\psi$.
+
+[00:32:18]
+[Lecturer]: Now what happens here is that the superconducting order parameter basically decays here and decays here, so the average $\psi$ in that regime is much, much smaller. So the stiffness is much smaller. Okay, so this is the kind of physics we want.
+
+[00:32:36]
+[Lecturer]: Now let's focus on the current that is going through this junction. So I remind you that the gauge-invariant current operator—or whatever—is:
+
+[00:33:14]
+[Lecturer]: Okay? Now let's discretize this, okay, assuming that $\delta$ is very, very small. So we have that this is equal to:
+$$\frac{e^*}{2mi}\left[\psi^*(0)\frac{\psi(\delta)-\psi(0)}{\delta} - \psi(0)\frac{\psi^*(\delta)-\psi^*(0)}{\delta}\right] - \frac{(e^*)^2}{m} A |\psi_0|^2$$
+
+[00:34:17]
+[Lecturer]: This is kind of—this is not an accurate description, but this is assuming that $\delta$ is very, very small compared to variations and so on and so forth.
+
+[00:34:42]
+[Lecturer]: So this thing is equal to—so what do I have here? So I have $|\psi|^2$ terms. I have... yeah, so what I get is this. So the constant terms cancel here, and I get...
+
+[00:35:47]
+[Lecturer]: Okay, and now using the fact that $e^{-i e^* \int_0^\delta A_x(x')\,dx'}$—so again, I'm going to assume that $A$... the magnetic field, so this is $x$. I'm going to assume that the magnetic field is going inside. So this is $z$, and maybe $y$ can be this direction. So basically $A$ depends only on $x$ and typically points in the $y$ direction, such that the magnetic field... Sorry, no, no, no, no. Ah, no, in this case I want to take... hmm, wait a second. Probably want $A_y$ to depend on $x$. Wait a second, let me see if this matters anyway.
+
+[00:37:17]
+[Lecturer]: I guess it doesn't matter. For now it doesn't matter. So let's write here $A_x\,dx$. This thing is $1 - i e^* \delta A_x(x)$. And therefore, if I use this expression—plus... okay—if I plug this in here, then I get:
+$$\frac{e^*}{2m\delta i}\left[\psi^*(0) e^{-i e^* \int_0^\delta dx'\, A_x(x')} \psi(\delta) - \psi(0) e^{i e^* \int_0^\delta dx'\, A_x(x')} \psi^*(\delta)\right]$$
+
+[00:38:30]
+[Lecturer]: So if you open up, according to this, this expression, you'll get exactly what you have above here. But the nice thing about this is that now this looks like... now I can assume:
+$$\psi(x) = \sqrt{\rho}\,e^{i\theta(x)}$$
+and we're going to neglect variations in $\rho$, although they exist. Okay, they exist, but we're still going to neglect them.
+
+[00:39:10]
+[Lecturer]: Then we're going to get that the current density from left to right takes the following form:
+$$J_{\max} \sin(\Delta\tilde{\theta})$$
+okay, where this $\Delta\tilde{\theta}$ is what we call the gauge-invariant phase difference. So it's basically the phase difference of the superconductor minus $e^*$ times the integral from $0$ to $\delta$:
+$$\Delta\tilde{\theta} = \Delta\theta - e^* \int_0^\delta dx'\, A_x(x')$$
+Okay?
+
+[00:40:05]
+[Lecturer]: And this $J_{\max}$ guy is equal to:
+$$J_{\max} = \frac{e^* \rho}{m \delta}$$
+Okay? So this is what we call the Josephson relation, which was derived by Brian Josephson in 1962. There's kind of a nice story about this, that he actually took a course in Cambridge with Phil Anderson. Phil Anderson gave a course; he was an undergraduate student. During the course he asked a lot of questions. It was like a mini-course about superconductivity.
+
+[00:40:53]
+[Lecturer]: And he approached Anderson, and asked him many, many questions even after. And Anderson kind of guided him until he finally came up with this equation, and eventually he received the Nobel Prize for this. So this was an undergraduate student.
+
+[00:41:24]
+[Lecturer]: Afterwards, I think he went a little bit crazy, but that's a different story. He started—no, seriously—he started doing, to study telepathy and telekinesis or whatever. Stories say, I heard rumors, that he rides around—he used to ride around Cambridge, he's probably very old or passed away, I don't even remember—he used to ride around Cambridge with a helmet that has tinfoil on it, such that people can't steal his ideas. He was looking into telepathy. And I think that if you ever see that in a show or something, he's the origin of that crazy idea.
+
+[00:42:16]
+[Lecturer]: Okay. So this is—yeah, and what does this imply? It implies that if there is a difference in the phase, in the gauge-invariant phase across the superconductor, then a current will flow, and the magnitude of the current is this expression. Now this is called the DC Josephson effect. So let me say: this is DC Josephson effect. Now let's do the AC Josephson effect.
+
+[00:43:18]
+[Lecturer]: Okay, so to do that, let's recall that if we take $\Delta s_{xy}$ to $\Delta \phi$, where $\phi$ is the Coulomb field or the time component of the four-vector gauge field, then this gives us the equation:
+$$\nabla \cdot \mathbf{E} = 4\pi \nu_0 \left(\partial_t \theta + e^* \phi\right)$$
+Okay?
+
+[00:44:25]
+[Lecturer]: Yeah, so now if there are no charges in the system, then we basically conclude that $\partial_t$ of... wait a second, wait a second. Ah, yes. So now what we want to do is imagine we want to take the potential on one side and subtract from it the potential on the other side. So we want to have a bias, a voltage across the barrier; then we'll take $\phi$ at this side and subtract from it $\phi$ on that side. So we're going to find that $e^* \cdot V$, the bias voltage, is equal to:
+$$e^* V = -\partial_t \left(\theta(\delta) - \theta(0)\right)$$
+Okay? Or in other words, this is what we call $\Delta\theta$. This is this $\Delta\theta$ here.
+
+[00:45:42]
+[Lecturer]: So what we conclude is that when there is a bias voltage, then $\Delta\theta$ that appears over there is time-dependent, and it's equal to $-e^* V t$—plus maybe some constant, but that's just a phase shift, it's not interesting. Okay? And therefore we need to correct that equation, so we get that $J_{\text{left}\to\text{right}}$ is equal to:
+$$J_{\max} \sin\left(\Delta\tilde{\theta}(0) - e^* V t\right)$$
+where this $\Delta\tilde{\theta}(0)$ is this expression here. Okay?
+
+[00:46:40]
+[Lecturer]: Now this is quite an astonishing result. What it implies...
+
+[00:46:49]
+[Student]: We should integrate over time $e^* V$, right? It should be a $t$ or something.
+
+[00:46:57]
+[Lecturer]: What? Oh, yeah, $t$. Yeah, this is the same thing. Ah, just a mistake.
+
+[00:47:04]
+[Lecturer]: So what this implies is—there are a few things that are quite astonishing. So let me list them. First, the current is periodic in time. So it's going back and forth, back and forth, although the bias voltage is constant. There's a bias from one side of the barrier to the other, but the current is going back and forth, back and forth. That's the first thing that's quite astonishing.
+
+[00:47:34]
+[Lecturer]: The second thing is that the frequency is actually set by the voltage itself. So initially people thought, you know, when this was discovered originally, people were extremely excited because they thought you could produce any frequency you want with this. There are of course limitations that come from other issues, and for example you can't solve the terahertz problem with this, but potentially that was very interesting—so that you can control the frequency at your will.
+
+[00:48:09]
+[Lecturer]: And finally, the magnitude of the current, $J_{\max}$, doesn't depend on the voltage. Has nothing to do with the voltage. Okay? So this is quite astonishing. We can also compute...
+
+[00:48:20]
+[Lecturer]: Um... okay, I'll skip that. You can also compute the energy of the Josephson effect by calculating the power, $P = I \times V$. Okay, uh, good.
+
+[00:49:18]
+[Lecturer]: Okay, so this is the Josephson effect. Now let's talk about what happens when you put a magnetic field, and then let's talk about SQUIDs, and then we can move to BCS theory. Um, so let's try and do the Josephson effect in a magnetic field, and then uh go for a break. Or you need a break now?
+
+[00:49:40]
+[Student]: Yeah.
+[Lecturer]: אתה הולך.
+
+[00:50:00]
+[Lecturer]: So, what I want to imagine now is that I have... my Josephson junction is like this. Uh, this is if you like, you know, this is like superconductor 1, and this is superconductor 2, and this is the barrier between them. Okay?
+
+[00:50:29]
+[Lecturer]: And uh now I have a magnetic field which is penetrating like this. So we have $\mathbf{B} = B \hat{\mathbf{z}}$. And the coordinate system is like this. So this is the $x$ direction, this is the $z$ direction, and this will be the $y$ direction. Okay?
+
+[00:50:59]
+[Lecturer]: And then, um, we're going to have $\mathbf{A}$ be some $A(x)$ in the $\hat{\mathbf{y}}$ direction. So we can uh make a drawing like this of what we expect. So here we have, say, $0$, here we have $\delta$, and then uh $A$ is doing something like this. Oh, sorry.
+
+[00:51:53]
+[Lecturer]: So here we have uh $A(\infty)$, and this is $A(-\infty)$. Okay? So $A$ is changing. What happens is that because the magnetic field is screened inside the superconductor, then $A$ can only vary close here. So, and what you have here is that if we look at the magnetic field $H$ — let's see if I have another color. Never mind, let's do it dashed — if I plot $H(x)$, then it's basically constant, okay, and then it decays into the sample over a length scale $\lambda$.
+
+[00:52:45]
+[Lecturer]: Okay, and the currents, the screening currents, uh in accordance to the London equation, are basically like that. This is $J$.
+
+[00:53:02]
+[Student]: This depends on the type of the superconductor, right?
+[Lecturer]: Uh, you mean like if there are vortices. Let's assume that we're below $H_{c1}$.
+[Student]: Okay.
+[Lecturer]: Okay? You can have that of course if you — but, but again, you have to remember that, uh, as you're going to see in a moment, what happens is that the magnetic field is going to cause phase shifts across the junction. And if you remember, phase shifts are like this shear force on the crystal. And here we have two crystals connected by an extremely soft rubber piece of material. So, and you can imagine that if you apply too much force, it just tears. Once it tears, they're incoherent with each other, there is no more superflow going through the junction.
+[Student]: Right.
+[Lecturer]: And at that point it becomes resistive, and there's dissipation, and you know, all these things.
+
+[00:54:12]
+[Lecturer]: So, uh, because, you see, before you start injecting what you call them, vortices into the sample, you'll break this, typically you'll break this junction much earlier.
+[Student]: Okay.
+
+[00:54:34]
+[Lecturer]: Okay, so now let's — we can define, so you know, $\mathbf{J} = e_* \mathbf{v}$. This is the superconducting velocity. So just uh taking the same expressions we had on the board before, we can say that the integral over $y$ — so I'm doing an integral in the $y$ direction at a given $z$ and $x$ — $v \, dy$...
+
+[00:55:10]
+[Lecturer]: Ah, so first of all, this is another important thing. So you can ask: remember that we want to screen the magnetic field. So in which direction, in order to screen a magnetic field in the $z$ direction, in which direction are the currents flowing? The screening currents?
+
+[00:55:35]
+[Student]: In the $y$ direction.
+[Lecturer]: In the $y$ direction, right? Because if I — you know, this is like uh when you uh learn, um, איך זה נקרא, electromagnetism, there is this example where there's a surface with constant current in it, and it creates a magnetic field perpendicular to it. So, in this — so, you know, the magnetic field is in the $z$ direction, we want to be perpendicular to it.
+[Student]: So we don't want to enter to the superconductor.
+[Lecturer]: Yes, exactly.
+
+[00:56:15]
+[Lecturer]: So we're going to have the currents going in this direction. Ah, sorry, what I drew before is incorrect. If you have a current like this, then you have a magnetic field like that. Okay? So this is like right-hand law. So, yeah, actually it's going to be opposite, it's going to be like this. Right? Because then — oh, no, no, it's the way I drew it before. So the currents are like this, and therefore they create a magnetic field in the opposite direction. On the other boundary they're going to flow downwards. They're going to screen.
+
+[00:57:00]
+[Lecturer]: So it means that $\mathbf{v}$, this guy, is basically $v_y$ in the $\hat{\mathbf{y}}$ direction. So now I'm going to integrate over $v_y$. And this is going to be an integral from $0$... ah, so let's imagine that I start from some value at $0$ — this is like $y = 0$ — and I'm going up to some value $y$. Okay, so integrate $v_y \, dy'$. So I have here $\int_0^y dy' \, (\partial_{y'} \theta - e_* A_y(\infty))$.
+
+[00:57:58]
+[Lecturer]: Now, why did I write here $\infty$? Let's take $x$ to be smaller, smaller... uh, let's take $x$ to $\infty$. Sorry, $x$ to $\infty$. Okay? So let's say we're, you know, we're deep in this superconductor. So we're not doing this at the junction, we're doing this deep inside.
+
+[00:58:27]
+[Lecturer]: Then what we get is we get $\theta(y) - \theta(0)$, okay, minus $e_* A(\infty) \cdot y$. So why did I go deep inside into the superconductor? Because like we said before, here, because $B$ is zero, $A$ is constant. If $A$ is constant, then I can do this integral easily.
+
+[00:59:16]
+[Lecturer]: So what can I conclude from this? So now you could imagine that I can do the same thing on the other side. Okay? So let's call this $\theta_\infty$, okay? I can do this on the other side, I can do this deep in this space. There I'm going to get — or actually let's call this, sorry, let's call this: this is superconductor 2 and this is superconductor 1. So let's call this $\theta_2$, and then we have therefore that $\theta_1(y) - \theta_1(0) = +e_* A(\infty) \cdot y$, or $-A(-\infty)$, but $A(-\infty) = -A(\infty)$.
+
+[01:00:25]
+[Lecturer]: And therefore I get that $\Delta\theta(y)$ — let's assume that we anchor the phase difference here to be the same — then $\Delta\theta(y)$ is just, um, is just $e_* A(\infty)$... sorry, it's, yeah... what am I saying?
+
+[01:01:05]
+[Lecturer]: Oh, oh! I forgot one last important ingredient, and that's the fact that this is equal to zero. Why is it equal to zero? Because remember that the currents decay to zero deep inside the superconductor. Using the fact that the current is zero there, so this integral is anyway zero. So I can move this to the other side, and then indeed I get $e_* (A(\infty) - A(-\infty))$, which is just $2 e_* A(\infty)$, okay, times $y$. So this is times $y$, and this is times $y$. Okay?
+
+[01:01:44]
+[Lecturer]: So basically it's telling me — what it's telling me is that locally, the phase difference across the boundary is now changing as a function of $y$. So the phase difference here, and here, and here, and here are different because of this magnetic field. That's what the magnetic field is doing. Okay?
+
+[01:02:08]
+[Lecturer]: Um, so we get that locally $J(y)$, this is the current, is $\frac{e_* \rho_0}{m \delta} \sin(\dots)$
+
+[01:02:51]
+[Lecturer]: Ah, okay. Now what we need to do — so I remind you that the... okay, let me remind you that $\Delta\tilde{\theta}$, right, is $\Delta\theta$, okay, minus the integral $x$... wait a second. Wait a second. Ah, yeah. $A_x(y)$...
+
+[01:03:54]
+[Lecturer]: Okay, let's go on a break. I need to figure this one out, something I missed here. So let's take a break here, and what I'm going to show you after the break is that basically — so we already saw that the phase difference across the boundary depends on where we are along $y$, linearly, and now we want to convert that to what is the local current density across the boundary due to this phase difference. Okay?
+
+[01:04:35]
+[Student]: If the height of the superconductor is huge, they are virtually disconnected.
+[Lecturer]: They are what?
+[Student]: Like disconnected, there's like an infinite difference between the phases.
+[Lecturer]: We'll see what it causes. It becomes periodic.
+[Student]: Okay.
+[Lecturer]: Okay? But basically the larger this is, the more flux is going to come in and it's going to create... but, yeah.
+
+[01:05:00]
+[Lecturer]: So, uh, yeah, what I was saying before the break was שטויות במיץ עגבניות. Um, the point is that this just gives you the phase difference, because $A$ is along $y$. $A$ is pointing along the $y$ direction, so there is no — the integral over $A_x$ doesn't give any contribution. And therefore $J_y$, the current density across the boundary as a function of $y$, is given by $\frac{e_* \rho_0}{m \delta} \sin(\Delta\theta)$, so we just get $y e_* (A(\infty) - A(-\infty))$.
+
+[01:06:00]
+[Lecturer]: Okay, now on the other hand, we can connect this to the flux, right? Because imagine that we perform a closed contour like this, okay, and we go deep, deep, deep, deep in. The magnetic field is perpendicular to these two things, and let's do it here along this $y$, okay? So the amount of flux penetrating this thing — so we have that the integral over this closed contour $\oint d\mathbf{l} \cdot \mathbf{A}$, right, is going to be exactly this difference. So it's going to be $y (A(\infty) - A(-\infty))$.
+
+[01:07:22]
+[Lecturer]: Right, this gives me $y A(\infty)$... yeah, okay. Now, what this — but this on the other hand is equal to the total flux. So what is the total flux? The total flux through this region is, um, is $y \cdot (\delta + 2\lambda)$, right, times $B$.
+
+[01:08:06]
+[Lecturer]: Okay?
+[Student]: Yes. You take the difference between the phase far away from the barrier, right?
+[Lecturer]: Yes, here and here, yes.
+[Student]: And then you take the current, but near to the barrier also.
+[Lecturer]: Ah, yeah, you're asking about... um... is that true? Um... yeah, but okay, remember that, um... first of all, remember that when we say "deep inside", we just mean deep inside compared to $\lambda$. That's the first thing, so it doesn't have to be that deep.
+
+[01:09:11]
+[Lecturer]: Um, and in any case, beforehand when we assumed, you know, that we have a phase on one side and a phase on the other side, that was of course also an approximation, because, you know, the phase changes somewhat continuously. Um, so in the same spirit we're neglecting this. We know that, you know, if I look at, you know, if I allow myself some buffer layer which is $\lambda$, then the phase here has to be different than the phase here by that amount. Okay, so the overall phase difference.
+
+[01:10:00]
+[Lecturer]: Now, how do I — how can you think about this? Um... okay, so what can variations like this change? They will diminish the magnitude of the current, because you see here we took $1/\delta$. But if the effective size of this Josephson junction is actually larger, then the current it will carry will be smaller. Gradients will be smaller. But that's the overall — the overall coefficient, in any case this is a very bad approximation, I don't care about that that much, that's not what I'm after. Okay?
+
+[01:10:50]
+[Lecturer]: But the point is that the total flux is basically just $y$ times this times $B$ more or less, because that's the region — I'm basically assuming that...
+[Student]: That's Stokes' theorem, right?
+[Lecturer]: It's Stokes' theorem, yes. Uh, of course, because this is equal — this is $y$, this is $x$ — this is equal to the integral $\int d\mathbf{s} \cdot \mathbf{B}$, right?
+[Student]: Why $\delta + 2\lambda$?
+[Lecturer]: What?
+[Student]: Why is it $2\lambda$?
+[Lecturer]: $2\lambda$ because I'm assuming that the magnetic field also penetrates $\lambda$ into the superconductor. It's more or less approximate. Actually it's not that important, to be honest.
+
+[01:11:36]
+[Lecturer]: So, uh, so what I get — so, so, uh, let's not call this $B$, let's call this $H$, okay? So what I get is, um, is basically, um... what did I want to say? Good question. Yeah, I don't know.
+
+[01:12:18]
+[Lecturer]: Okay, so, you know, I can just write the expression for $J(y)$ to be this $J_{\max}$, whatever it is, times $\sin(\dots)$.
+
+[01:12:30]
+[Lecturer]: Yeah, so I can call this $\phi(y)$, so you can just write here $e^* \phi(y)$, which is the flux up to this $y$. Okay. Now what I want to do is I want to integrate this to get the total current.
+
+[01:13:05]
+[Lecturer]: So, um, so basically imagine that $\Phi_{\text{total}}$ is, let's say that this size of the boundary is something like $L$. So $\Phi_{\text{total}}$ would be something like $\Delta$—$\Delta + 2\lambda$ times $L$, right? Times $A(\infty) - A(-\infty)$—sorry, times $H$, the magnetic field.
+
+[01:13:45]
+[Lecturer]: And therefore I can write $\phi(y)$ times $e^*$, I can write this basically as $\Phi$ divided by $\Phi_0$ times $y$. Okay? Because in my units—ah, times $2\pi$. Right, in my units $e^*$ is equal to $2\pi / \Phi_0$. Okay, because $\hbar = 1$ and $c = 1$ and all these constants.
+
+[01:14:35]
+[Lecturer]: So basically what I get is that $j_y$ is equal to this $j_{\max} \sin\left(2\pi \Phi_{\text{total}}/\Phi_0 \cdot y\right)$—just to make it clear what I mean, this is total flux over $\Phi_0$ times $y$. And now we can get $I$ is equal to the integral $dy$ over this $j_y$, maybe times—we need also some length in the $z$ direction, so some $L$ here, and here we do an integral from $0$ to $L$ of this $dy$.
+
+[01:15:30]
+[Lecturer]: And when you do that, when you do that, what you basically get is the following expression: you get $L^2 j_{\max} \sin\left(\dots\right)$—oh wait, why is it $\pi$? One moment. So probably I made a mistake somewhere. Never mind. Let's just write $\frac{\sin(2\pi \Phi / \Phi_0)}{2\pi \Phi / \Phi_0}$. Yeah. And this is the current.
+
+[01:16:30]
+[Lecturer]: So what we see is that when you put a flux through a Josephson junction, then this is—okay, so first of all, I assumed here that $\Delta\theta$ is zero. So I assumed that besides this, $\Delta\theta$ is zero, so this whole thing is basically the maximal current that the Josephson junction can carry. So for example, if I were to put a bias voltage here, or if I would make a phase difference, then that would create additional current, which would come here, so there would be something like $\sin(\Delta\theta)$ or something like that. But I neglected this. This gives me the maximal current. And what we find basically is that this $I_{\max}$ as a function of $\Phi / \Phi_0$ basically has the structure—
+
+[01:17:30]
+[Lecturer]: Yeah, it's basically like this. And people see this, see these kind of effects. Okay? So this is very useful, because you can use this to detect magnetic fields, for example.
+
+[01:18:00]
+[Lecturer]: First of all, this is a very important phenomenon because I can just give you an example. Recently, people discovered in 2018, when I was in MIT, they discovered that if you take two sheets of graphene and you twist one with respect to the other with a tiny, tiny angle, like a degree, okay? You get this super-pattern which is very long wavelength called moiré pattern. I can maybe show you even with these chairs what a moiré is. And this caused a reconstruction of the band structure and extremely flat bands form. And in these flat bands, they saw superconductivity.
+
+[01:18:40]
+[Lecturer]: But to show that something is a superconductor is not that easy. As you know, for example, you know, a year ago we had this LK-99, everyone thought that it's a room-temperature superconductor, and it took a long while to, you know, prove that it was just some weird magnetic material. And we had many examples of this before.
+
+[01:19:05]
+[Lecturer]: How did they prove without any doubt that this twisted bilayer graphene is indeed a superconductor? They applied a magnetic field in-plane—or maybe, I don't remember if it's in-plane or out-of-plane, I think it's in-plane, but I'm not sure—and they saw these kind of patterns. And what they said is that what they're seeing is basically some spontaneous Josephson junctions that are emerging. For example, imagine that your sample is disordered. There are regions with some angle, a different angle, maybe some regions are superconducting, others are not. And in certain cases, you can have certain, you know, narrow constrictions where it's not superconducting, and a magnetic field can penetrate in there. And when it penetrates across this barrier, it creates these—this is called a Fraunhofer—we also saw this in Math 3, whoever studied Math 3 with me, this is like a Fraunhofer diffraction pattern.
+
+[01:20:05]
+[Lecturer]: So these Fraunhofers are extremely distinctive, and they can be used to detect, you know, you can use them to detect magnetic fields, and you can also use them in the other way to prove that something is a superconductor, because it's—you know, one thing is that your resistance drops to zero. A thousand things can cause that. You can have like a floating contact, you know, bad measurement, all sorts of stuff. But to get a Fraunhofer diffraction pattern like that is not that easy.
+
+[01:20:45]
+[Lecturer]: And there were also like nice experiments where they used these Fraunhofer diffraction patterns to infer what the current structure across the boundary is. There's a lot of stuff that people do with this, so this is an important relation. But one of the disadvantages of this thing is that it's—we have some sort of, איך אומרים, like a—there are two kind of things that are pulling us in different directions. On one hand, for example, we might want to make this device sensitive to magnetic fields, like say we want to detect very small magnetic fields. Then we want the amount of flux penetrating this layer to be very large. But on the other hand, we need the superconductors to be very close, so it's limiting us.
+
+[01:21:40]
+[Lecturer]: So to solve these kind of problems, people came up with a better device, which is actually used here in Bar-Ilan in the group of Bina Kalisky, which is the SQUID.
+
+[01:21:55]
+[Student]: Can I ask a question?
+[Lecturer]: Yes.
+[Student]: The $j_y$, it's for a specific $i$ in the superconductor, right?
+[Lecturer]: It's for a specific what?
+[Student]: $i$ in the superconductor. It's not the difference between $y_0$ to $y$?
+[Lecturer]: No, no, no, it's the $j$ across the boundary. So I remind you that in the beginning of the class we saw that if there is a phase difference between superconductors, there is a current. This is the current from 1 to 2 as a function of where you are in $y$.
+
+[01:22:30]
+[Student]: Okay, so as I close to the magnetic field, I get that the current increases, right?
+[Lecturer]: Well, it's not necessarily increased, it's oscillating. Basically changing. Actually, some of the current is going in this direction, some of it in that direction and back. Right? Okay.
+
+[01:23:10]
+[Lecturer]: So let's do quickly the SQUID and move to BCS theory. So the SQUID geometry, we kind of enjoy both worlds. So instead of creating one Josephson junction, we create two Josephson junctions. Okay? So it looks like this. We imagine something like a ring, and here we have the first Josephson junction, and here we have the second Josephson junction. Okay?
+
+[01:24:00]
+[Lecturer]: So across each one of them we have $\Delta\theta_1$ and $\Delta\theta_2$. Okay? So if we have a current flowing from here to here, okay, then we know that $I$ is equal to some $I_{\max}$, right, $\sin(\widetilde{\Delta\theta}_1) + \sin(\widetilde{\Delta\theta}_2)$. So each Josephson junction gives some—there is some gauge-invariant phase difference across the boundary, and that will give us the current.
+
+[01:24:50]
+[Lecturer]: Now let's assume that we plug in here some flux $\Phi$. Then we know that this flux, right, we can do a closed contour integral around the ring, $\oint d\mathbf{l} \cdot \mathbf{A}$. This thing is just going to be equal to the flux. Or, you know, if you like, $H$ times $A$.
+
+[01:25:35]
+[Lecturer]: Now on the other hand, you know, we can assume that the phase here is very rigid everywhere. Okay? So the phase, you know, here we can have like $\theta_1$ and $\theta_2$—sorry, not $\phi_1$, let's call this $\theta_1$ and $\theta_2$. Then we can understand that $\widetilde{\Delta\theta}_1$ is equal to $\widetilde{\Delta\theta}_2$, right, plus $2\pi \Phi / \Phi_0$.
+
+[01:26:30]
+[Lecturer]: Okay? So what it basically means is that as we do this contour, all the flux that is falling, all the change in $\mathbf{A}$, is all happening across this boundary. Okay? So then if we plug this in, we get that $I$ is equal to $I_{\max}$ times $\sin$ of some $\Delta\theta$—
+
+[01:27:10]
+[Lecturer]: minus—or plus $2\pi \Phi/\Phi_0$, plus $\sin$—ah, sorry, half of that: $\Delta\theta - \pi\Phi/\Phi_0$. Okay? And this we can rewrite as $I_{\max} \cos(\pi \Phi / \Phi_0) \sin(\Delta\theta)$, of whatever $\Delta\theta$ you might have across these two superconductors. This is just by taking the sum and the difference.
+
+[01:27:55]
+[Lecturer]: And this implies that $I_{\max}$ now is very different. It looks like this. Oh, sorry. Okay? So it's not decaying anymore as a function of flux, that's one thing. And also the flux that we can take in—okay, so the reason it doesn't decay as a function of this is because we've neglected the size of the Josephson junction compared to the total flux that is penetrating here. So there is some flux, a little bit of flux that is penetrating through the boundaries, but we've neglected that. If we would zoom in on this region, okay, then we would have again these, you know, these—you know, we would have, and there would be some magnetic field penetrating, it would cause the same Fraunhofer effect, but all that we've neglected, assuming maybe that most of the flux is here, or that these are very small Josephson junctions.
+
+[01:29:15]
+[Lecturer]: But we still enjoy this kind of periodicity, where this is, you know, this is $\pi$—wait a second, $0$ when $\Phi/\Phi_0$—ah, no, sorry, this is $1, 2, 3, -1, -2$, and so on and so on. Is that true? No, no, this is $1/2$, this is $1$, this is $2$, this is $-1$, this is $-2$. Okay.
+
+[01:29:55]
+[Lecturer]: And this is—so for example, what does Bina do? Bina goes, parks the SQUID somewhere along this—so for example, she can apply a magnetic field of her own, a small one to shift it, and she can park here, and then any small change in the magnetic field causes a very strong derivative, and she can lock in on that. And it becomes one of the most sensitive—she has one of the most sensitive magnetic field detectors in the world, using this thing.
+
+[01:30:35]
+[Lecturer]: So this is—and they think, you know, and there are endless applications for that. So for example, I don't know if they've been using these, but, you know, maybe for example you can detect Hamas's tunnels with this thing, because it's extremely, extremely sensitive. I'm just, you know, throwing crazy ideas. Okay? And you can do many other—you can do, for example, you can—there are all sorts of technological advances, like search for metals, you know, do quality control on stuff, endless. Technologically it's a very important capability.
+
+[01:31:35]
+[Lecturer]: Okay, so now how much time do I have left? Like 15 minutes or half an hour?
+[Student]: חצי שעה.
+[Lecturer]: חצי שעה? Okay, so let's do BCS theory.
+
+[01:31:50]
+[Lecturer]: I kind of skipped a few things like the Little-Parks experiment, because of time, we can—maybe I'll just let you solve the Little-Parks in the exercise, in the home exercise. So BCS theory. So let me give you a little bit of background.
+
+[01:32:20]
+[Lecturer]: So BCS theory—so okay, everything we've done up to now was macroscopic. What did we do? We took a Ginzburg-Landau theory of a bunch of bosons—okay, forget about Ginzburg-Landau theory. We had an action for bosons with interactions between the bosons. We lowered the temperature, we saw that at zero temperature they condense, they create a superfluid. That superfluid is a symmetry-breaking state. A consequence of the symmetry breaking is a Goldstone mode and dissipationless current and rigidity. Okay? Same thing happens to a crystal that crystallizes, the analogy exists. It has the topological defects in the form of vortices.
+
+[01:33:20]
+[Lecturer]: Then we gauged this superfluid, which means that we charged the particles that are condensing. We saw that once we gauge the particles, there is no longer symmetry breaking. Instead of symmetry breaking we got the Meissner effect. The Meissner effect means that the boson acquires a mass, and the Goldstone mode gets Higgsed away. So it's very different from symmetry breaking. We don't have any low-energy excitation whatsoever. Everything is gapped. Very different.
+
+[01:34:05]
+[Lecturer]: And then, you know, we took this action and we looked at it in the static limit, we neglected time dependence for the most part of it, and then the action, if you neglect imaginary time dependence, becomes the Ginzburg-Landau theory, and the saddle-point equations are the Ginzburg-Landau equations. And we've studied these and we saw different phenomena: type II, type I, everything we've discussed now, Josephson effect, it all emerges from that.
+
+[01:34:40]
+[Lecturer]: But on top of all this—and by the way, this is how Ginzburg and Landau got to this: they saw an analogy between superfluidity and superconductivity, they wrote a theory for both, one of them gauged and one of them not gauged, and everything worked out beautifully. They could explain a wide range of phenomena, which we've just discussed and much more. But there was still a question that was overarching over this whole thing, or, you know, like a dark cloud that sits, is what the hell, what bosons are we talking about?
+
+[01:35:20]
+[Lecturer]: And this is what BCS theory comes to answer: what are these bosons? These bosons are basically Cooper pairs. So Cooper pairs of electrons. To get Cooper pairs of electrons, we need an attractive interaction. We'll see that in a moment. But the first thing I want to discuss is what is the origin of this attractive interaction.
+
+[01:35:50]
+[Lecturer]: So what happens is that if we think about a scattering process, imagine that you have two electrons entering a vertex $\Gamma$ and coming out. So we have them coming in, $\mathbf{k}$ and $\mathbf{k}'$, and then exchanging some momentum $\mathbf{q}$. So here we have $\mathbf{k} + \mathbf{q}$ and $\mathbf{k}' - \mathbf{q}$. So they exchange some $q$, and $q$ can be a four-vector, so let's assume that it's like $\omega$—let's call it capital $\Omega$—and $\mathbf{q}$ vector. Okay, so they can exchange both momentum and energy in this process. So we need to write this in an action formalism.
+
+[01:36:40]
+[Lecturer]: So in an action formalism, this would mean that the $S_{\text{int}}$ is something like, maybe, $T/L^3 \sum_{k, k', q}$ and then we have this $\Gamma(q)$ is this vertex, then we have $\bar{\psi}_{k+q, \sigma} \bar{\psi}_{k'-q, \sigma'}$. So this can be $\sigma', \sigma', \sigma, \sigma$. These are the spin indices: $\psi_{k', \sigma'} \psi_{k, \sigma}$. Okay, this is a general interaction. It's a density-density interaction, okay? Where this is one density, this guy is one density and this is the other density. And yeah, it's kind of general density-density interaction. Conserves spin, and here the sum is also over $\sigma$ and $\sigma'$. Okay? Questions about this up to now? No.
+
+[01:38:06]
+[Lecturer]: Good. So now typically this $\Gamma$ has two contributions. So this process is actually the direct Coulomb scattering, okay? Plus the exchange of a phonon. Okay? Direct Coulomb, phonon. So this direct Coulomb guy, we can think about it in different ways. So naively, this guy is $4\pi e^2 / q^2$, okay? Which is the Coulomb repulsion. It's the Fourier—this is the Fourier transform of a $1/r$ interaction. But in fact, because we're talking about a Fermi surface, there is screening. So we can take into account the screening in different ways, but let's just take this to be $q^2 + q_{\text{TF}}^2$. This is Thomas-Fermi screening. If we're talking about energies that are significantly smaller than the Fermi energy, this is a very good approximation. Any questions about this approximation? No. Good.
+
+[01:39:41]
+[Lecturer]: Then what is this guy? Well, this guy is basically—first of all, let's start from the fact that this is negative. This is an attractive interaction. Why is it an attractive interaction? It's a second-order process. Second-order perturbation theory typically reduces the energy. Okay, that's maybe one way to see it. You can also view it from the fact that you can derive this interaction by, you know, only taking the bare Coulomb, but also adding to the interaction a coupling, say some sort of—okay, let's call it $g$. Let's call it $g(q) \phi_q \bar{\psi}_{k+q} \psi_k$, where $\phi$ is some phonon, some phonon degree of freedom of $q$. And here you're going to have a sum over $k$ and $q$.
+
+[01:40:51]
+[Lecturer]: And this is some general phonon mode. To be honest, you should be complaining now. Why? What kind of phonon is that? What is $\phi$? What is a phonon even? Do you remember or did you ever learn what a phonon is?
+[Student]: Vibrations of the solid.
+[Lecturer]: Right. But how do we get the phonons?
+[Student]: Acoustic, optical...
+[Lecturer]: Acoustic and optical, that's right. But we don't—actually, something that is important to know is that there are superconductors, for example lead, or niobium, all these metals, you know, the atoms, they form in a Bravais lattice. So there is no basis. What does that tell you? That there is no optical phonon. It's only acoustic phonons. So lead, for example, doesn't have optical phonons.
+
+[01:42:08]
+[Lecturer]: Okay, that's one thing. So I can tell you a funny story that I remember that when I was doing my PhD, Jochen Mannhart came to give a colloquium. Jochen Mannhart was very, you know, was a hotshot back then because of the LAO/STO interface. He was trying to describe their attempt to understand what is the phonon that is responsible for superconductivity in LAO/STO. And they had some—I'm guessing, I don't really remember—but they had some Raman spectroscopy experiment, I'm guessing, to compute the frequency of the phonon as a function of $T$, and they looked for a kink in the phonon spectrum at $T_c$. And he was talking about optical phonons.
+
+[01:43:05]
+[Lecturer]: And all the students were like confused, they were like, "Wait, is superconductivity coming from optical phonons or from acoustic phonons?" And then we started going through all the professors—I won't name them—in Weizmann, asking them if the phonon that's responsible for superconductivity is acoustic or optical. And it was very funny because it was like a survey, everyone had a different answer. And I remember till now, like then I moved to MIT, after I finished my PhD, I was a postdoc, and I was sitting for lunch with Patrick Lee, who was one of my advisors at MIT, and I started to discuss the same debate, and he was like, "How is there even a question? Like, you know, there are metals, they don't even have optical phonons." And no one even raised that point. And it turns out that even that is bull crap because, you know, you can have superconductivity coming from optical phonons, you can have superconductivity from acoustic phonons, they can all contribute. But we'll get to that later.
+
+[01:44:15]
+[Lecturer]: But the point is that if you remember how you derive your—how do you quantize, for example, these phonons? You know, you have a displacement field $\mathbf{u}$, typically it's denoted by $\mathbf{u}$, which is how much the ion is moving compared to its original position, and there is some associated momentum. So here we should have $\mathbf{u}$, right? But that's a vector. A vector can't couple to density. So what is coupling to density? Do you know? Any idea how to couple...
+[Student]: You do the inner product with the lattice vector?
+[Lecturer]: Lattice vector, like $\mathbf{a}$ in some direction? That would break a symmetry, wouldn't it? You're saying that the coupling is only along a certain direction.
+
+[01:45:32]
+[Lecturer]: So the idea is that you need to dot product it with $\mathbf{q}$. And that's not surprising, because this is what we call a gradient coupling. What is a gradient coupling? So a gradient coupling is—imagine that these are the equilibrium positions of the ions. Now let's imagine that I create a gradient. So here the atom is located at its position, here I shift it a little bit to here, here I shift it a little bit to here, okay? Here I shift it even more. Now I start to shift in the other way around. So I take it back, back, back, something like this.
+
+[01:46:24]
+[Lecturer]: So you can see clearly that the distances here and the actual distances between the particles are actually smaller. So it means that if you have a gradient along the direction of $\mathbf{u}$—right, this is parallel to $\mathbf{u}$—then you get density. So when $\mathbf{u}$ and the gradient are in the same direction, you get enhancement of density. And this locally, for example, you could imagine that these are positively charged, they enhance the potential, they create, you know, a term like this. So this thing is typically what we call $\phi$. It's the longitudinal phonon, and if it's a simple metal, then it's going to be the longitudinal acoustic phonon.
+
+[01:47:28]
+[Lecturer]: Okay? Now imagine that we integrate out this $\phi$ thing. What does it mean to integrate out the $\phi$ thing? So remember—wait, did we actually integrate out anything in this course? I don't remember. But imagine that you have another term in the action which is $\phi^2$ with some Green's function, then we complete the square, we're going to get this—you know what I'm talking about or am I losing you?
+[Student]: No.
+[Lecturer]: No. So imagine that we have for $\phi$, we have something like, I don't know, $\frac{1}{2}\phi (-\omega^2 + c^2 q^2) \phi$, where $c$ is the velocity of this phonon. So this is like waves. This is like a low-energy, long-wavelength approximation of these phonons. So now imagine that you complete the square with this $\phi$ here, $\phi_q$. So what you're going to get when you complete the square is a four-fermion interaction.
+
+[01:48:45]
+[Lecturer]: But the contribution to this thing is going to be one over that. And that's exactly this. So what you get here is minus something like $g^2 / (-\omega^2 + c^2 q^2)$ in real time, but if you do Matsubara, then it's going to be plus. Okay? So what it tells you is that you basically have two contributions. One of them is—but let me go back maybe imaginary time. Hold on, my kids are drawing... [pause]
+[Student]: So this is the inverse of the Green's function, the interaction?
+[Lecturer]: It's the inverse of the Green's function? No, it's just the Green's function. This is the Green's function times $g^2$, which is the coupling. Ah, that's the inverse. Yes, of course. That's always the way it is. I don't know if I've shown you this.
+
+[01:50:06]
+[Lecturer]: Okay, so what we basically see here is that at very large—so how does it look like? So our interaction looks like this. If we look at the interaction $\Gamma(q)$ as a function of frequency $\omega$, okay? Then—ah, we called this capital $\Omega$, sorry, let's call it capital $\Omega$. Then at very high frequency, it's repulsive. Then we have some sort of divergence, and then it goes to some lower value. This is basically what happens. Where this is something like $4\pi e^2 / q_{\text{TF}}^2$, more or less of the order, okay? And this guy is $4\pi e^2 / q_{\text{TF}}^2 - g^2 / (c^2 q^2)$, whatever that is.
+
+[01:51:20]
+[Lecturer]: Okay? So this is reduced compared to that. Now, there is a whole story that if you take into account corrections to this interaction, then this repulsive part gets renormalized, but the phonon contribution—only this gets renormalized at high frequency, and this not. I'm not going to get into that. This is all captured by Eliashberg theory and we might get to that later.
+
+[01:51:50]
+[Lecturer]: But the point is that if you cut yourself—ah, and this by the way, this is what we call $\omega_D$. So what do I mean by $\omega_D$? This is also something I need to plot. So here, let me plot the dispersion. So in general, what we really have here is $\omega_q^2$. If I have the entire—so if I plot this $\omega_q$ as a function of $q$, then indeed close to the $\Gamma$ point, it's basically linear, and then it does something like this, where this is like $H$, this is $N$, this is again $\Gamma$, this is $P$, and this is $H$. And this is the phonon—this is of niobium. This is phonon dispersion of niobium.
+
+[01:52:58]
+[Lecturer]: And then we have another mode, which is not that important to us, which is the—so this is the transverse acoustic mode, and this is the longitudinal acoustic mode. And you can see indeed that here at small, near the $\Gamma$ point, at small momentum, it's linear. This is the linear dispersion of the mode that I was writing before. This is the entire spectrum, and this bandwidth is what we call $\omega_D$. So if I kind of integrate over angle, then typically this reduction, this resonance, is now going to get smeared into something like that, okay? It's smeared also because it's damped, putting that aside. But the typical frequency at which this happens is $\omega_D$. $\omega_D$ is the bandwidth of these phonons. When you're much higher than $\omega_D$, nothing happens. When you become much smaller than $\omega_D$, most of the phonon density of states already contributed and reduced your interaction.
+
+[01:54:13]
+[Lecturer]: And if you take into account the renormalization of this due to high-energy effects, which I'm not explaining here, then basically this interaction looks like this. So you get this kind of attractive interaction, and the attractive interaction is below $\omega_D$. So what BCS in the end proposed—which was brilliant, because they didn't understand all this when they wrote their theory, they didn't understand exactly how this renormalization works—was an effective theory which lives in this energy range here with an attractive interaction.
+
+[01:54:54]
+[Lecturer]: So let me write down the Hamiltonian. So they wrote down a Hamiltonian like this:
+$H = \sum_{|\epsilon_k| < \omega_D} v_F (k - k_F) c_{k\sigma}^\dagger c_{k\sigma} - \frac{V}{L^3} \sum_{|\epsilon_k|, |\epsilon_p| < \omega_D} c_{k\uparrow}^\dagger c_{-k\downarrow}^\dagger c_{-p\downarrow} c_{p\uparrow}$.
+
+[01:56:03]
+[Lecturer]: Okay, so what is this? Basically, we're talking about some dispersion relation. The Fermi energy is here. This is $\epsilon_F$. This is $k$. This is $k_F$. And we're focusing on a small window of energies of order $\omega_D$ here in this window. In this window, we can linearize the dispersion. This is this linearization that you see here. And everything away from this energy, we've basically integrated out all of these degrees of freedom. That's how we renormalized and created this attractive interaction. So it's really an effective theory that takes into account only these excitations here. Anything out, we've already integrated out, no need to discuss it. And then within this, effectively the interaction is attractive.
+
+[01:57:08]
+[Lecturer]: Now on top of that, BCS only focused—if you remember the interaction I wrote before, it had three momenta: it had $k$, $k'$, and $q$, okay? But because we're talking about a Fermi surface, this is like $k_y$, $k_x$, and here we might have $k_z$, because this is a Fermi surface, we're actually only focusing on a window... You see there's a width here, which is this width, around the Fermi surface. So this is this window here, and this is a very thin ring, because $\omega_D$, the phonon frequency, is much, much smaller than $\epsilon_F$.
+
+[01:58:15]
+[Lecturer]: In fact, $\epsilon_F$ in a typical metal is $10{,}000$ to $100{,}000$ Kelvin, and the Debye frequency is of the order of $200$ Kelvin, $300$ Kelvin. Okay? So that means that there is somewhere between two to three orders of magnitude at least between the two. Okay? So it means that $\omega_D / \epsilon_F \sim 10^{-2}$. This is called the Migdal parameter. Okay, it's very important to control BCS theory. Okay? And that means that this layer here is very, very thin across.
+
+[01:59:00]
+[Lecturer]: And therefore, in this limit, you can basically have only three types of scatterings that are important, okay? So if you take a particle here, say this is $k$ and this is $k'$, then basically you can either just have density-density interaction where you destroy a particle here and recreate it, destroy a particle here and recreate it—that's like density-density interaction and that's it. You can have the exchange where you destroy a particle here, create it here, and destroy a particle here and create it here—that's exchange. Both of these modes are irrelevant to superconductivity. They're marginal in a Fermi liquid, they remain unchanged, and they can renormalize all sorts of parameters, but besides that they're irrelevant.
+
+[01:59:55]
+[Lecturer]: But if $k'$ and $k$ are exactly antipodal—they're like opposite, so you have $k$ here and $-k$ here—then there is another type of interaction which allows for a large exchange, where we scatter this pair to some $p$ and $-p$. The name of the game is that you have to stay within this thin layer. And staying in this thin layer limits by a large amount what kind of scattering events you can have. And this is called BCS scattering. And this is captured exactly by this Hamiltonian. What this Hamiltonian is describing is that.
+
+[02:00:42]
+[Lecturer]: Now on top of that, we're assuming here a scattering between up and down, and down and up. Okay?
+[Student]: This is only of s-wave, right?
+[Lecturer]: Yes, this is exactly—we've even simplified it further by assuming only s-wave, s-wave scattering, and the scattering is only BCS scattering between $k$ and $-k$, and $p$ and $-p$.
+
+[02:01:08]
+[Lecturer]: I see Einat is already packing, so maybe it's a good time...
+[Student]: It's okay, it's okay.
+[Lecturer]: So maybe it's a good time to stop. Okay, and we'll continue next time, we'll solve this Hamiltonian, and we'll see that for any attractive interaction, we always have an instability to a paired state. This paired state is the superconductor, but this view will give us additional excitations that are not captured by the Ginzburg-Landau theory, which are the Bogoliubov quasiparticles. They're fermionic. And by that we'll obtain a lot of other properties. Okay?
+[Student]: [whispering/packing sounds]
+[Lecturer]: ביי. Actually, אתם יכולים לעזור לי?
+[Student]: כן.
+[Student]: למה אתה באת עם שני בקבוקים?
+[Lecturer]: לא באתי עם שני בקבוקים. הבאתי את הבקבוק הזה ביום שישי ושכחתי אותו.
+[Lecturer]: ג'יז.

@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{8}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=wgpUEudxNE4}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 8: תורת BCS בשדה ממוצע, לכסון בוגוליובוב, משוואת הפער, מצב היסוד והתרמודינמיקה של קוואזי-חלקיקים}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: COVER + GLANCE
+% ============================================================
+\thispagestyle{empty}
+
+\makelectureheader[פרופ' יונתן רוכמן \;|\; אוניברסיטת בר-אילן \;|\; \textenglish{9.7.2024}]{תורת \textenglish{BCS} בשדה ממוצע, משוואת הפער, מצב היסוד והתרמודינמיקה של קוואזי-חלקיקים}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{קירוב השדה הממוצע וייצוג מטריצת נמבו:} פירוק המילטוניאן \textenglish{BCS} המצומצם סביב פרמטר הסדר הזיווגי $\Delta = \frac{V}{L^3}\sum_{\mathbf{k}}\langle c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow}\rangle$ (השובר סימטריית כיול גלובלית \textenglish{$U(1)$}) והזנחת תנודות ריבועיות $\langle\hat{\delta}^\dagger\hat{\delta}\rangle \ll |\Delta/V|^2$ מניבים המילטוניאן ריבועי דו-ממדי במרחב חלקיק--חור, $H_{\mathrm{MF}} = \sum_{\mathbf{k}} \Psi_{\mathbf{k}}^\dagger \bigl(\epsilon_{\mathbf{k}}\sigma_z - \mathrm{Re}(\Delta)\sigma_x + \mathrm{Im}(\Delta)\sigma_y\bigr) \Psi_{\mathbf{k}} + \sum_{\mathbf{k}}\epsilon_{\mathbf{k}} + \frac{L^3|\Delta|^2}{V}$, כאשר $\epsilon_{\mathbf{k}} = \epsilon_{-\mathbf{k}} = v_F(|\mathbf{k}|-k_F)$.
+  \item \textbf{לכסון בוגוליובוב הפרמיוני והעירורים בעלי הפער:} סיבוב אוניטרי $U$ (לעומת בוסט סימפלקטי $\cosh/\sinh$ בבוזונים) מלכסן את $H_{\mathrm{MF}}$ לצורה $H_{\mathrm{MF}} = \sum_{\mathbf{k}} E_{\mathbf{k}}(\alpha_{\mathbf{k}}^\dagger\alpha_{\mathbf{k}} + \beta_{\mathbf{k}}^\dagger\beta_{\mathbf{k}}) + E_{\mathrm{GS}}$ עם דיספרסיה בעלת פער $E_{\mathbf{k}} = \sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2}$. בניגוד לעל-נוזל נייטרלי שבו אופן גולדסטון חסר-פער שולט באנרגיות נמוכות, בעל-מוליך טעון מנגנון אנדרסון--היגס מרים את אופן הפאזה לתדירות הפלזמה $\omega_p \gg \Delta$, ולכן קוואזי-חלקיקי בוגוליובוב הפרמיוניים הם עירורי האנרגיה הנמוכים השולטים בתרמודינמיקה.
+  \item \textbf{משוואת הפער, סינגולריות עיקרית והיחס האוניברסלי $\Delta(0)/T_c$:} עקביות עצמית ב-$\phi = 0$ מניבה $\frac{1}{\lambda} = \int_0^{\omega_D} \frac{d\epsilon}{\sqrt{\epsilon^2+\Delta^2}}\tanh\!\bigl(\frac{\sqrt{\epsilon^2+\Delta^2}}{2T}\bigr)$ עם $\lambda = N(0)V = \frac{k_F^2}{2\pi^2 v_F}V$. באפס המוחלט מתקבל $\Delta(0) = \frac{\omega_D}{\sinh(1/\lambda)} \approx 2\omega_D e^{-1/\lambda}$ (סינגולריות עיקרית לא-הפרעתית ב-$\lambda = 0$), וגבול $\Delta \to 0^+$ מניב אי-יציבות של נוזל פרמי לכל משיכה חלשה כרצוננו, עם $T_c = \frac{2e^\gamma}{\pi}\omega_D e^{-1/\lambda}$ ויחס אוניברסלי $\frac{\Delta(0)}{T_c} = \frac{\pi}{e^\gamma} \approx 1.764$.
+  \item \textbf{מצב היסוד \textenglish{BCS} ואנרגיית העיבוי:} דרישת ריק הבוגוליובונים $\alpha_{\mathbf{k}}|\mathrm{GS}\rangle = \beta_{\mathbf{k}}|\mathrm{GS}\rangle = 0$ בונה מצב קוהרנטי של זוגות קופר, $|\mathrm{GS}\rangle = \prod_{\mathbf{k}}\bigl(\cos\frac{\theta_{\mathbf{k}}}{2} - \sin\frac{\theta_{\mathbf{k}}}{2}\,c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\bigr)|0\rangle$, שמריחת האכלוס שלו ברוחב $\sim \Delta$ סביב $E_F$ מורידה את צפיפות האנרגיה ביחס למתכת הרגילה ב-$\delta\mathcal{E} = -\frac{1}{2}N(0)\Delta^2$ ומכתיבה את אנרגיית הליבה של מערבולת אבריקוסוב $\varepsilon_{\mathrm{core}} \sim \frac{1}{2}N(0)\Delta^2\xi^2$.
+  \item \textbf{תרמודינמיקה של קוואזי-חלקיקים וצפיפות המצבים:} מאנטרופיית הפרמיונים החופשיים $S = -2\sum_{\mathbf{k}}[(1-n_{\mathrm{FD}})\ln(1-n_{\mathrm{FD}}) + n_{\mathrm{FD}}\ln n_{\mathrm{FD}}]$ נגזר קיבול החום $C_V = 2\sum_{\mathbf{k}}\frac{\operatorname{sech}^2(E_{\mathbf{k}}/(2T))}{4T^2}\bigl[E_{\mathbf{k}}^2 - \frac{T}{2}\frac{d(\Delta^2)}{dT}\bigr]$. בתחום $T \ll T_c$ הפער שטוח ($\frac{d(\Delta^2)}{dT} \approx 0$) וקיבול החום נקבע ע"י צפיפות המצבים העל-מוליכה, המתאפסת בתוך הפער $|\varepsilon|<\Delta$ ומתבדרת ב-$\varepsilon = \pm\Delta$ כנמדד במנהור \textenglish{STM}.
+\end{itemize}
+\end{glancebox}
+
+% ============================================================
+% PAGE 2: TOC + NOTATION TABLE
+% ============================================================
+\clearpage
+\thispagestyle{plain}
+
+\tableofcontents
+
+\vspace{0.35em}
+\section*{טבלת סימונים ומוסכמות}
+
+נשמרות היחידות הטבעיות $\hbar = 1$ ו-$k_B = 1$, בנפח מערכת $L^3$ ובממד מרחבי $d = 3$. סימון התנע $\mathbf{k}$ מציין וקטור תלת-ממדי ו-$k \equiv |\mathbf{k}|$ את גודלו; כל סיכומי התנע באינטראקציית \textenglish{BCS} מוגבלים לקליפת דביי $|\epsilon_{\mathbf{k}}| \le \omega_D$ (כלומר $|k - k_F| \le k_D \equiv \omega_D/v_F$).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{11.5cm} R{4.3cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+אופרטורי השמדה ויצירה של אלקטרון בתנע $\mathbf{k}$ וספין $\sigma \in \{\uparrow,\downarrow\}$ & $c_{\mathbf{k}\sigma},\; c_{\mathbf{k}\sigma}^\dagger$ \\
+אנרגיה יחסית לרמת פרמי $\epsilon_{\mathbf{k}} = \frac{k^2}{2m} - \mu \approx v_F(k - k_F)$, תנע ומהירות פרמי & $\epsilon_{\mathbf{k}},\; k_F,\; v_F,\; \mu$ \\
+תדירות דביי, חיתוך התנע $k_D = \omega_D/v_F$ ועוצמת אינטראקציית המשיכה ($V > 0$) & $\omega_D,\; k_D,\; V$ \\
+פרמטר הסדר הזיווגי (פער \textenglish{BCS}) $\Delta = \frac{V}{L^3}\sum_{\mathbf{k}}\langle c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow}\rangle$ והפאזה $\phi = -\arg\Delta$ & $\Delta,\; |\Delta|,\; \phi$ \\
+אופרטור הסטייה מהשדה הממוצע $\hat{\delta} = \frac{1}{L^3}\sum_{\mathbf{k}} c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} - \frac{\Delta}{V}$ & $\hat{\delta},\; \hat{\delta}^\dagger$ \\
+ספינור נמבו $\Psi_{\mathbf{k}} = (c_{\mathbf{k}\uparrow},\, c_{-\mathbf{k}\downarrow}^\dagger)^T$, מטריצות פאולי $\boldsymbol{\sigma}$ ומטריצת הסיבוב האוניטרית $U$ & $\Psi_{\mathbf{k}},\; \boldsymbol{\sigma},\; \hat{\mathbf{n}}_{\mathbf{k}},\; U$ \\
+אנרגיית קוואזי-חלקיקי בוגוליובוב $E_{\mathbf{k}} = \sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2}$ וזווית הערבוב $\theta_{\mathbf{k}} \in [-\pi,0]$ & $E_{\mathbf{k}},\; \theta_{\mathbf{k}}$ \\
+אופרטורי השמדה ויצירה של קוואזי-חלקיקי בוגוליובוב ומקדמי הערבוב $u_{\mathbf{k}}, v_{\mathbf{k}}$ & $\alpha_{\mathbf{k}},\; \beta_{\mathbf{k}},\; u_{\mathbf{k}},\; v_{\mathbf{k}}$ \\
+צפיפות המצבים ליחידת נפח ולספין יחיד ברמת פרמי $N(0) = \frac{k_F^2}{2\pi^2 v_F}$ וקבוע הצימוד $\lambda = N(0)V$ & $N(0),\; \lambda$ \\
+הטמפרטורה הקריטית, הפער ב-$T = 0$ וקבוע אוילר--מסקרוני $\gamma \approx 0.5772$ & $T_c,\; \Delta(0),\; \gamma$ \\
+הריק הפרמיוני המוחלט ($c_{\mathbf{k}\sigma}|0\rangle = 0$), ים פרמי הרגיל ומצב היסוד \textenglish{BCS} & $|0\rangle,\; |\mathrm{FS}\rangle,\; |\mathrm{GS}\rangle$ \\
+אנרגיות מצב היסוד ($E_{\mathrm{GS}}, E_N$), אנרגיית העיבוי $\delta E = E_{\mathrm{GS}}-E_N$ וצפיפותה $\delta\mathcal{E} = \delta E/L^3$ & $E_{\mathrm{GS}},\; E_N,\; \delta E,\; \delta\mathcal{E}$ \\
+התפלגות פרמי--דיראק $n_{\mathrm{FD}}(E) = (e^{E/T}+1)^{-1}$, אנרגיה חופשית, אנטרופיה וקיבול חום & $n_{\mathrm{FD}},\; F_{\mathrm{MF}},\; S,\; C_V,\; c_V$ \\
+צפיפות מצבי עירור בוגוליובוב ($\varepsilon > 0$) וצפיפות המצבים הדו-צדדית למנהור ($\nu_{\mathrm{qp}} = 2\nu_{\mathrm{tun}}$) & $\nu_{\mathrm{qp}}(\varepsilon),\; \nu_{\mathrm{tun}}(\varepsilon)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% CHAPTER 1: MEAN-FIELD BCS & BOGOLIUBOV DIAGONALIZATION
+% ============================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{תורת \textenglish{BCS} בשדה ממוצע ולכסון בוגוליובוב}
+\label{sec:mf-bogoliubov}
+
+\subsection[המילטוניאן \textenglish{BCS} המצומצם וקירוב השדה הממוצע]{המילטוניאן \textenglish{BCS} המצומצם וקירוב השדה הממוצע\timestamp{00:00:00}}
+
+נקודת המוצא המיקרוסקופית של תורת ברדין--קופר--שריפר (\textenglish{BCS}) היא ההמילטוניאן המצומצם המתאר אלקטרונים בקליפת אנרגיה צרה סביב משטח פרמי, שבה אינטראקציית המשיכה האפקטיבית המתווכת ע"י פונונים פעילה (בגבולות $|\epsilon_{\mathbf{k}}|, |\epsilon_{\mathbf{p}}| \le \omega_D$):
+\begin{equation}
+\label{eq:bcs-hamiltonian}
+H_{\mathrm{BCS}} = \sum_{\mathbf{k},\sigma} \epsilon_{\mathbf{k}}\, c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma} - \frac{V}{L^3} \sum_{\mathbf{k},\mathbf{p}} c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger c_{-\mathbf{p}\downarrow} c_{\mathbf{p}\uparrow},
+\qquad
+\epsilon_{\mathbf{k}} = v_F\bigl(|\mathbf{k}| - k_F\bigr),
+\end{equation}
+כאשר $V > 0$ היא עוצמת אינטראקציית המשיכה, $L^3$ הוא נפח המערכת ו-$\epsilon_{\mathbf{k}}$ נמדדת ביחס לאנרגיית פרמי $\mu$. ההמילטוניאן~\eqref{eq:bcs-hamiltonian} אינו גנרי בשני היבטים מרכזיים: ראשית, הוא מניח אינטראקציה מושכת אפקטיבית למרות דחיית קולון החזקה בין אלקטרונים (המושגת הודות לאיחור הפונוני $\omega_D \ll E_F$); שנית, מתוך כלל תהליכי הפיזור האפשריים של אלקטרונים נשמרים בו רק תהליכי פיזור של זוגות אנטיפודליים בעלי תנע כולל אפס וספין סינגלט, $(\mathbf{p}\uparrow, -\mathbf{p}\downarrow) \to (\mathbf{k}\uparrow, -\mathbf{k}\downarrow)$.
+
+הצעד הקונספטואלי המכריע השני של תורת \textenglish{BCS} הוא בחירת פרמטר הסדר לשדה הממוצע. בעוד שבמגנטיות שדה חיצוני מצטמד לביליניארית אינווריאנטית לכיול כגון $\sum_{\mathbf{k}} c_{\mathbf{k}s}^\dagger \boldsymbol{\sigma}_{ss'} c_{\mathbf{k}s'}$, ב-\textenglish{BCS} מניחים שערך התצפית של אופרטור השמדת הזוג --- שאינו משמר מספר חלקיקים ולכן אינו אינווריאנטי לכיול --- מקבל ערך סופי שאינו אפס:
+\begin{equation}
+\label{eq:delta-def}
+\Delta \equiv \frac{V}{L^3} \sum_{\mathbf{k}} \langle c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} \rangle.
+\end{equation}
+הנחה זו מפרקת את סימטריית הכיול הגלובלית \textenglish{$U(1)$} באופן ספונטני, בדומה לתורת גינצבורג--לנדאו (בהיעדר שדה כיול דינמי). למעשה, כל הפיתוח של תורת \textenglish{BCS} שלהלן אינו כולל שדות אלקטרומגנטיים, ולכן הוא תקף באותה מידה גם לעל-נוזלים פרמיוניים נייטרליים כגון הליום-$3$ או גזי אטומים קרים של $^{6}\mathrm{Li}$ במלכודות אופטיות; הטעינה החשמלית וצימוד לשדה הכיול ניתנים להוספה בשלב מאוחר יותר.
+
+כדי לבצע פירוק שדה ממוצע מבוקר, נכתוב את אופרטור סכום הזוגות כסכום של ערכו הממוצע וסטייה אופרטורית $\hat{\delta}$:
+\begin{equation}
+\label{eq:fluctuation-op}
+\frac{1}{L^3} \sum_{\mathbf{k}} c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} = \frac{\Delta}{V} + \hat{\delta},
+\qquad
+\hat{\delta} \equiv \frac{1}{L^3} \sum_{\mathbf{k}} c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} - \frac{\Delta}{V}.
+\end{equation}
+תנאי התקפות של קירוב השדה הממוצע הוא שהשונות של תנודות הזיווג זניחה ביחס לריבוע הערך הממוצע:
+\begin{equation}
+\label{eq:mf-criterion}
+\langle \hat{\delta}^\dagger \hat{\delta} \rangle \ll \left|\frac{\Delta}{V}\right|^2.
+\end{equation}
+במובן הפיזיקלי, אי-שוויון~\eqref{eq:mf-criterion} מקביל לתנאי הזנחת תנודות המשרעת (אופן היגס) בתורת גינצבורג--לנדאו, וכן לקירוב ההרמוני בתורת הגבישים (קריטריון לינדמן להתכה, שבו תנודות האפס של היונים קטנות בהרבה מהמרווח הבין-יוני): בשני המקרים ממירים מערכת לא-ליניארית מורכבת בהמילטוניאן ריבועי (הרמוני) התקף כל עוד התנודות סביב נקודת האוכף קטנות.
+
+נציב את~\eqref{eq:fluctuation-op} באיבר האינטראקציה של~\eqref{eq:bcs-hamiltonian}, תוך שמירה על היות $\Delta$ מרוכב באופן כללי:
+\begin{equation}
+\label{eq:mf-expand}
+-\frac{V}{L^3}\sum_{\mathbf{k},\mathbf{p}} c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger c_{-\mathbf{p}\downarrow} c_{\mathbf{p}\uparrow}
+= -V L^3 \left(\frac{\Delta^*}{V} + \hat{\delta}^\dagger\right)\left(\frac{\Delta}{V} + \hat{\delta}\right)
+\approx -V L^3 \left(\frac{|\Delta|^2}{V^2} + \frac{\Delta^*}{V}\hat{\delta} + \frac{\Delta}{V}\hat{\delta}^\dagger\right),
+\end{equation}
+כאשר הוזנח האיבר הריבועי $-V L^3 \hat{\delta}^\dagger \hat{\delta}$. הצבת ההגדרה של $\hat{\delta}$ ו-$\hat{\delta}^\dagger$ בחזרה למשוואה~\eqref{eq:mf-expand} וקיבוץ הקבועים מניבים את המילטוניאן השדה הממוצע:
+\begin{equation}
+\label{eq:hmf-operators}
+H_{\mathrm{MF}} = \sum_{\mathbf{k},\sigma} \epsilon_{\mathbf{k}}\, c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma} - \sum_{\mathbf{k}} \left(\Delta^* c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} + \Delta c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\right) + \frac{L^3 |\Delta|^2}{V}.
+\end{equation}
+כדי להביא את $H_{\mathrm{MF}}$ לצורה מטריציונית דו-ממדית (ייצוג נמבו), מפרידים את סכום הספינים ל-$\sigma = \uparrow$ ול-$\sigma = \downarrow$, מחליפים באיבר הספין-מטה את משתנה הסיכום $\mathbf{k} \to -\mathbf{k}$, ומשתמשים ביחס האנטי-קומוטציה הפרמיוני $c_{-\mathbf{k}\downarrow}^\dagger c_{-\mathbf{k}\downarrow} = 1 - c_{-\mathbf{k}\downarrow} c_{-\mathbf{k}\downarrow}^\dagger$:
+\begin{equation}
+\label{eq:hmf-nambu}
+H_{\mathrm{MF}} = \sum_{\mathbf{k}}
+\begin{pmatrix} c_{\mathbf{k}\uparrow}^\dagger & c_{-\mathbf{k}\downarrow} \end{pmatrix}
+\begin{pmatrix} \epsilon_{\mathbf{k}} & -\Delta \\ -\Delta^* & -\epsilon_{-\mathbf{k}} \end{pmatrix}
+\begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}
++ \sum_{\mathbf{k}} \epsilon_{\mathbf{k}} + \frac{L^3 |\Delta|^2}{V}.
+\end{equation}
+
+\begin{aibox}[breakable=false]{בדיקת סימן האיבר הקבוע והסטת האנטי-קומוטציה בייצוג נמבו}
+הסימן החיובי של $\frac{L^3|\Delta|^2}{V}$ ב-\eqref{eq:hmf-operators} קריטי להבטחת יציבות האנרגיה: בפתיחת~\eqref{eq:mf-expand} מקבלים
+\begin{align*}
+-V L^3\!\left[\frac{|\Delta|^2}{V^2} + \frac{\Delta^*}{V}\!\left(\frac{1}{L^3}\sum_{\mathbf{k}} c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} - \frac{\Delta}{V}\right) + \frac{\Delta}{V}\!\left(\frac{1}{L^3}\sum_{\mathbf{k}} c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger - \frac{\Delta^*}{V}\right)\right] \\
+= -\sum_{\mathbf{k}}\!\left(\Delta^* c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow} + \Delta c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\right) + \frac{L^3|\Delta|^2}{V},
+\end{align*}
+שכן $-1 + 1 + 1 = +1$ במקדם של $\frac{L^3|\Delta|^2}{V}$. באופן דומה, במעבר ל-\eqref{eq:hmf-nambu} מתקבל עבור איבר הספין-מטה:
+\[
+\sum_{\mathbf{k}} \epsilon_{\mathbf{k}}\, c_{\mathbf{k}\downarrow}^\dagger c_{\mathbf{k}\downarrow}
+= \sum_{\mathbf{k}} \epsilon_{-\mathbf{k}}\, c_{-\mathbf{k}\downarrow}^\dagger c_{-\mathbf{k}\downarrow}
+= \sum_{\mathbf{k}} \epsilon_{-\mathbf{k}}\bigl(1 - c_{-\mathbf{k}\downarrow} c_{-\mathbf{k}\downarrow}^\dagger\bigr)
+= -\sum_{\mathbf{k}} \epsilon_{-\mathbf{k}}\, c_{-\mathbf{k}\downarrow} c_{-\mathbf{k}\downarrow}^\dagger + \sum_{\mathbf{k}} \epsilon_{\mathbf{k}},
+\]
+ולכן הסטת האנטי-קומוטציה תורמת $+\sum_{\mathbf{k}}\epsilon_{\mathbf{k}}$ (בזכות הסימטריה $\sum_{\mathbf{k}}\epsilon_{-\mathbf{k}} = \sum_{\mathbf{k}}\epsilon_{\mathbf{k}}$).
+\end{aibox}
+
+\subsection[לינאריזציה סביב משטח פרמי ולכסון \textenglish{$2\times 2$} אוניטרי]{לינאריזציה סביב משטח פרמי ולכסון \textenglish{$2\times 2$} אוניטרי\timestamp{00:19:20}}
+
+לפני לכסון מטריצת נמבו ב-\eqref{eq:hmf-nambu}, יש לדייק במשמעות האיבר האלכסוני התחתון $-\epsilon_{-\mathbf{k}}$ תחת הלינאריזציה סביב משטח פרמי. עבור דיספרסיה פרבולית $\epsilon_{\mathbf{k}} = \frac{|\mathbf{k}|^2}{2m} - \frac{k_F^2}{2m}$, מגדירים את הסטייה הרדיאלית $q \equiv |\mathbf{k}| - k_F$ כך ש-$|\mathbf{k}| = k_F + q$ ו-$|q| \ll k_F$. פיתוח לריבוע מניב
+\begin{equation}
+\label{eq:linearization}
+\epsilon_{\mathbf{k}} = \frac{(k_F + q)^2 - k_F^2}{2m} = \frac{k_F}{m}q + \mathcal{O}(q^2) \approx v_F\bigl(|\mathbf{k}| - k_F\bigr).
+\end{equation}
+המשתנה $k \equiv |\mathbf{k}|$ בביטוי $v_F(k - k_F)$ הוא \textbf{גודלו של וקטור התנע} ולא רכיב קרטזי שלו. לכן תחת שיקוף מרחבי $\mathbf{k} \to -\mathbf{k}$ הגודל אינו משנה סימן ($|-\mathbf{k}| = |\mathbf{k}|$), ושתי נקודות אנטיפודליות על משטח פרמי נושאות אותה אנרגיה בדיוק (איור~\ref{fig:fermi-antipodal}):
+\begin{equation}
+\label{eq:inversion-sym}
+\epsilon_{-\mathbf{k}} = v_F\bigl(|-\mathbf{k}| - k_F\bigr) = v_F\bigl(|\mathbf{k}| - k_F\bigr) = \epsilon_{\mathbf{k}}.
+\end{equation}
+לו היה מחליף $k$ סימן ל-$-k$, הייתה מתקבלת אנרגיה גדולה בסדר גודל $2 v_F k_F \sim 4 E_F$ הרחוקה ממשטח פרמי, בסתירה לכך שזיווג \textenglish{BCS} מחבר מצבים אנטיפודליים שווי-אנרגיה בתוך קליפת דביי הצרה $|k - k_F| \le k_D$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % Left panel: parabolic dispersion and linearization around +-k_F
+  \begin{scope}[shift={(0,0)}]
+    % Debye window shading around mu
+    \fill[ochre!14] (-2.65, 1.02) rectangle (2.65, 1.62);
+    \draw[slate, dashed, line width=0.6pt] (-2.65, 1.02) -- (2.65, 1.02);
+    \draw[slate, dashed, line width=0.6pt] (-2.65, 1.62) -- (2.65, 1.62);
+    \draw[ochre, <->, >=Stealth, line width=0.75pt] (-2.42, 1.02) -- (-2.42, 1.62);
+    \node[ochre, left, font=\scriptsize] at (-2.44, 1.32) {$2\omega_D$};
+
+    % Axes
+    \draw[->, >=Stealth, line width=0.75pt, slate] (-2.65, 0) -- (2.75, 0) node[right, font=\small] {$k_x$};
+    \draw[->, >=Stealth, line width=0.75pt, slate] (0, -0.3) -- (0, 2.55) node[above, font=\small] {$\varepsilon$};
+
+    % Chemical potential line
+    \draw[burgundy, line width=0.95pt] (-2.65, 1.32) -- (2.65, 1.32) node[right, font=\small, burgundy] {$\mu$};
+
+    % Parabola y = 0.55 * x^2  => crosses y=1.32 at x = +-1.55
+    \draw[navy, line width=1.4pt, domain=-2.08:2.08, samples=80] plot (\x, {0.55*(\x)^2});
+
+    % Linearized tangents at +-k_F (slope = +-1.1*1.55 = +-1.705)
+    \draw[burgundy, line width=1.15pt, dashed] (1.18, 0.69) -- (1.92, 1.95);
+    \draw[burgundy, line width=1.15pt, dashed] (-1.18, 0.69) -- (-1.92, 1.95);
+
+    % Vertical drop lines at +-k_F
+    \draw[slate, dotted, line width=0.75pt] (1.55, 0) -- (1.55, 1.32);
+    \draw[slate, dotted, line width=0.75pt] (-1.55, 0) -- (-1.55, 1.32);
+    \fill[burgundy] (1.55, 1.32) circle (2.1pt);
+    \fill[burgundy] (-1.55, 1.32) circle (2.1pt);
+    \node[below, font=\small] at (1.55, -0.04) {$k_F$};
+    \node[below, font=\small] at (-1.55, -0.04) {$-k_F$};
+    \node[navy, font=\footnotesize, anchor=west] at (1.92, 2.18) {$\epsilon_{\mathbf{k}} \approx v_F(|\mathbf{k}|-k_F)$};
+    \node[font=\small] at (0, -1.08) {\texthebrew{(a) לינאריזציה סביב $\pm k_F$}};
+  \end{scope}
+
+  % Right panel: Fermi sphere cross-section with Debye shell and antipodal pair
+  \begin{scope}[shift={(6.7, 1.15)}]
+    % Annular Debye shell
+    \fill[ochre!18, even odd rule] (0,0) circle (1.55) (0,0) circle (1.15);
+    \draw[ochre!80!black, line width=0.65pt, dashed] (0,0) circle (1.55);
+    \draw[ochre!80!black, line width=0.65pt, dashed] (0,0) circle (1.15);
+    % Fermi surface
+    \draw[navy, line width=1.35pt] (0,0) circle (1.35);
+
+    % Origin
+    \fill[slate] (0,0) circle (1.6pt);
+
+    % Antipodal vectors k and -k
+    \draw[->, >=Stealth, burgundy, line width=1.1pt] (0,0) -- (28:1.35);
+    \draw[->, >=Stealth, burgundy, line width=1.1pt] (0,0) -- (208:1.35);
+    \fill[burgundy] (28:1.35) circle (2.3pt);
+    \fill[burgundy] (208:1.35) circle (2.3pt);
+    \node[burgundy, font=\footnotesize, anchor=west] at (26:1.60) {$(\mathbf{k},\uparrow)$};
+    \node[burgundy, font=\footnotesize, anchor=east] at (208:1.60) {$(-\mathbf{k},\downarrow)$};
+
+    % Scattered pair p and -p
+    \draw[->, >=Stealth, navy, line width=0.95pt, densely dashed] (0,0) -- (118:1.35);
+    \draw[->, >=Stealth, navy, line width=0.95pt, densely dashed] (0,0) -- (298:1.35);
+    \fill[navy] (118:1.35) circle (2.1pt);
+    \fill[navy] (298:1.35) circle (2.1pt);
+    \node[navy, font=\footnotesize, anchor=south] at (118:1.58) {$(\mathbf{p},\uparrow)$};
+    \node[navy, font=\footnotesize, anchor=north] at (298:1.58) {$(-\mathbf{p},\downarrow)$};
+
+    % Thickness arrow 2k_D
+    \draw[<->, >=Stealth, ochre!85!black, line width=0.75pt] (-40:1.15) -- (-40:1.55);
+    \node[ochre!85!black, font=\scriptsize, anchor=west] at (-36:1.58) {$2k_D$};
+
+    % Radius label k_F
+    \node[lblbg=navy, font=\footnotesize] at (158:0.74) {$k_F$};
+    \draw[->, >=Stealth, slate, line width=0.65pt] (0,0) -- (158:1.32);
+
+    \node[font=\small] at (0, -2.23) {\texthebrew{(b) קליפת דביי וזוגות אנטיפודליים}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{לינאריזציית הדיספרסיה וזיווג \textenglish{BCS} בקליפת דביי. (סעיף \textenglish{(a)}) פיתוח ליניארי של העקומה הפרבולית (כחול) סביב רמת פרמי $\mu$ (אדום) בחלון האנרגיה $2\omega_D$ (כתום) מניב $\epsilon_{\mathbf{k}} \approx v_F(|\mathbf{k}|-k_F)$. (סעיף \textenglish{(b)}) חתך של כדור פרמי ברדיוס $k_F$ מוקף בקליפת דביי בעובי $2k_D = 2\omega_D/v_F$; זוגות אנטיפודליים $(\mathbf{k},\uparrow)$ ו-$(-\mathbf{k},\downarrow)$ הם בעלי אנרגיה זהה ($\epsilon_{-\mathbf{k}} = \epsilon_{\mathbf{k}}$) ומתפזרים אל זוגות אנטיפודליים אחרים $(\mathbf{p},\uparrow)$ ו-$(-\mathbf{p},\downarrow)$.}
+\label{fig:fermi-antipodal}
+\end{figure}
+
+לאור~\eqref{eq:inversion-sym}, מטריצת נמבו $h_{\mathbf{k}}$ היא חסרת עקבה וניתנת להרחבה בבסיס מטריצות פאולי $\boldsymbol{\sigma} = (\sigma_x,\sigma_y,\sigma_z)$:
+\begin{equation}
+\label{eq:hk-pauli}
+h_{\mathbf{k}} \equiv \begin{pmatrix} \epsilon_{\mathbf{k}} & -\Delta \\ -\Delta^* & -\epsilon_{\mathbf{k}} \end{pmatrix}
+= \epsilon_{\mathbf{k}}\sigma_z - \mathrm{Re}(\Delta)\sigma_x + \mathrm{Im}(\Delta)\sigma_y
+= E_{\mathbf{k}}\,\hat{\mathbf{n}}_{\mathbf{k}}\cdot\boldsymbol{\sigma},
+\end{equation}
+כאשר הערך העצמי החיובי ווקטור היחידה $\hat{\mathbf{n}}_{\mathbf{k}} = (\sin\theta_{\mathbf{k}}\cos\phi,\,\sin\theta_{\mathbf{k}}\sin\phi,\,\cos\theta_{\mathbf{k}})$ מוגדרים ע"י
+\begin{equation}
+\label{eq:Ek-angles}
+E_{\mathbf{k}} \equiv \sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2},
+\qquad
+\cos\theta_{\mathbf{k}} = \frac{\epsilon_{\mathbf{k}}}{E_{\mathbf{k}}},
+\qquad
+\sin\theta_{\mathbf{k}} = -\frac{|\Delta|}{E_{\mathbf{k}}} \le 0,
+\qquad
+\phi = -\arg(\Delta) = \arg(\Delta^*).
+\end{equation}
+כיוון ש-$\sin\theta_{\mathbf{k}} \le 0$, זווית הערבוב שוכנת בתחום $\theta_{\mathbf{k}} \in [-\pi, 0]$. כדי ללכסן כל מטריצה מהצורה $\hat{\mathbf{n}}\cdot\boldsymbol{\sigma}$, משתמשים בזהות האלגברית היסודית
+\begin{equation}
+\label{eq:pauli-diag}
+U^\dagger (\hat{\mathbf{n}}\cdot\boldsymbol{\sigma}) U = \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},
+\qquad
+U = \begin{pmatrix} \cos\frac{\theta}{2} & e^{-i\phi}\sin\frac{\theta}{2} \\ e^{i\phi}\sin\frac{\theta}{2} & -\cos\frac{\theta}{2} \end{pmatrix},
+\end{equation}
+שבה $U$ היא בו-זמנית אוניטרית והרמיטית ($U^\dagger = U$, $U^2 = \idop$). הצבת $\idop = U U^\dagger$ משני צדי המטריצה $h_{\mathbf{k}}$ ב-\eqref{eq:hmf-nambu} מגדירה את אופרטורי \textbf{קוואזי-חלקיקי בוגוליובוב} $(\alpha_{\mathbf{k}}, \beta_{\mathbf{k}})$:
+\begin{align}
+\label{eq:bogoliubov-transf}
+\begin{pmatrix} \alpha_{\mathbf{k}} \\ \beta_{\mathbf{k}}^\dagger \end{pmatrix}
+&= U^\dagger \begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}
+= \begin{pmatrix} \cos\frac{\theta_{\mathbf{k}}}{2}\,c_{\mathbf{k}\uparrow} + e^{-i\phi}\sin\frac{\theta_{\mathbf{k}}}{2}\,c_{-\mathbf{k}\downarrow}^\dagger \\ e^{i\phi}\sin\frac{\theta_{\mathbf{k}}}{2}\,c_{\mathbf{k}\uparrow} - \cos\frac{\theta_{\mathbf{k}}}{2}\,c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}, \nonumber \\
+\begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \end{pmatrix}
+&= U \begin{pmatrix} \alpha_{\mathbf{k}} \\ \beta_{\mathbf{k}}^\dagger \end{pmatrix}
+= \begin{pmatrix} \cos\frac{\theta_{\mathbf{k}}}{2}\,\alpha_{\mathbf{k}} + e^{-i\phi}\sin\frac{\theta_{\mathbf{k}}}{2}\,\beta_{\mathbf{k}}^\dagger \\ e^{i\phi}\sin\frac{\theta_{\mathbf{k}}}{2}\,\alpha_{\mathbf{k}} - \cos\frac{\theta_{\mathbf{k}}}{2}\,\beta_{\mathbf{k}}^\dagger \end{pmatrix}.
+\end{align}
+מזהויות חצי-זווית עבור $\theta_{\mathbf{k}} \in [-\pi, 0]$ (כך ש-$\cos\frac{\theta_{\mathbf{k}}}{2} \ge 0$ ו-$\sin\frac{\theta_{\mathbf{k}}}{2} \le 0$) מתקבלים המקדמים המפורשים:
+\begin{equation}
+\label{eq:half-angles}
+u_{\mathbf{k}} \equiv \cos\frac{\theta_{\mathbf{k}}}{2} = \frac{1}{\sqrt{2}}\sqrt{1 + \frac{\epsilon_{\mathbf{k}}}{E_{\mathbf{k}}}},
+\qquad
+-v_{\mathbf{k}} \equiv \sin\frac{\theta_{\mathbf{k}}}{2} = -\frac{1}{\sqrt{2}}\sqrt{1 - \frac{\epsilon_{\mathbf{k}}}{E_{\mathbf{k}}}}.
+\end{equation}
+לאחר הלכסון מקבלים $\sum_{\mathbf{k}} E_{\mathbf{k}}(\alpha_{\mathbf{k}}^\dagger\alpha_{\mathbf{k}} - \beta_{\mathbf{k}}\beta_{\mathbf{k}}^\dagger)$. הפיכת סדר האופרטורים של $\beta_{\mathbf{k}}$ באמצעות יחס האנטי-קומוטציה $-\beta_{\mathbf{k}}\beta_{\mathbf{k}}^\dagger = \beta_{\mathbf{k}}^\dagger\beta_{\mathbf{k}} - 1$ תורמת הסטה של $-\sum_{\mathbf{k}} E_{\mathbf{k}}$ ומביאה את המילטוניאן השדה הממוצע לצורתו האלכסונית המלאה.
+
+\begin{defbox}[breakable=false]{המילטוניאן \textenglish{BCS} האלכסוני ואנרגיית מצב היסוד}
+לאחר טרנספורמציית בוגוליובוב האוניטרית~\eqref{eq:bogoliubov-transf}, המילטוניאן השדה הממוצע מתאר גז חופשי של שני מינים של קוואזי-חלקיקים פרמיוניים בעלי אנרגיה חיובית $E_{\mathbf{k}} = \sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2}$:
+\begin{equation}
+\label{eq:hmf-diag}
+H_{\mathrm{MF}} = \sum_{\mathbf{k}} E_{\mathbf{k}}\bigl(\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} + \beta_{\mathbf{k}}^\dagger \beta_{\mathbf{k}}\bigr) + E_{\mathrm{GS}},
+\qquad
+E_{\mathrm{GS}} = \sum_{\mathbf{k}}\bigl(\epsilon_{\mathbf{k}} - E_{\mathbf{k}}\bigr) + \frac{L^3 |\Delta|^2}{V}.
+\end{equation}
+כיוון ש-$E_{\mathbf{k}} > 0$ לכל $\mathbf{k}$, באפס המוחלט אין עירורי בוגוליובוב מאוכלסים ($\langle\alpha_{\mathbf{k}}^\dagger\alpha_{\mathbf{k}}\rangle = \langle\beta_{\mathbf{k}}^\dagger\beta_{\mathbf{k}}\rangle = 0$), ו-$E_{\mathrm{GS}}$ היא אנרגיית מצב היסוד בשדה הממוצע.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{אימות ענף הסימן של $\sin(\theta_{\mathbf{k}}/2)$ ושימור יחסי האנטי-קומוטציה}
+בדיקה ישירה מוודאת את ענף הסימן ב-\eqref{eq:half-angles}: מכפלת $2\cos\frac{\theta_{\mathbf{k}}}{2}\sin\frac{\theta_{\mathbf{k}}}{2} = -\sqrt{1 - \epsilon_{\mathbf{k}}^2/E_{\mathbf{k}}^2} = -|\Delta|/E_{\mathbf{k}} = \sin\theta_{\mathbf{k}}$ משחזרת במדויק את הרכיב הלא-אלכסוני $E_{\mathbf{k}}\sin\theta_{\mathbf{k}}e^{-i\phi} = -|\Delta|e^{i\arg\Delta} = -\Delta$ ב-\eqref{eq:hk-pauli}, בעוד בחירת סימן חיובי ל-$\sin\frac{\theta_{\mathbf{k}}}{2}$ הייתה הופכת את סימן $\Delta$ ולא הייתה מלכסנת את $h_{\mathbf{k}}$.
+בנוסף, יחסי האנטי-קומוטציה הקנוניים נשמרים אוטומטית בזכות האוניטריות של $U$:
+\[
+\{\alpha_{\mathbf{k}}, \alpha_{\mathbf{k}'}^\dagger\}
+= \cos^2\frac{\theta_{\mathbf{k}}}{2}\{c_{\mathbf{k}\uparrow}, c_{\mathbf{k}'\uparrow}^\dagger\} + \sin^2\frac{\theta_{\mathbf{k}}}{2}\{c_{-\mathbf{k}\downarrow}^\dagger, c_{-\mathbf{k}'\downarrow}\}
+= \left(\cos^2\frac{\theta_{\mathbf{k}}}{2} + \sin^2\frac{\theta_{\mathbf{k}}}{2}\right)\delta_{\mathbf{k},\mathbf{k}'} = \delta_{\mathbf{k},\mathbf{k}'},
+\]
+ובאופן דומה $\{\beta_{\mathbf{k}}, \beta_{\mathbf{k}'}^\dagger\} = \delta_{\mathbf{k},\mathbf{k}'}$ ו-$\{\alpha_{\mathbf{k}}, \beta_{\mathbf{k}'}\} = \{\alpha_{\mathbf{k}}, \beta_{\mathbf{k}'}^\dagger\} = 0$.
+\end{aibox}
+
+השוואה לטרנספורמציית בוגוליובוב שנלמדה בעל-נוזל הבוזוני החלש (הרצאה~\textenglish{3}) מדגישה הבדל אלגברי ופיזיקלי יסודי המסוכם בטבלה~\ref{tab:fermion-vs-boson-bog}. עבור בוזונים, דרישת שימור יחסי הקומוטציה $[b_{\mathbf{k}}, b_{\mathbf{k}}^\dagger] = 1$ כופה אילוץ היפרבולי $u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2 = 1$ (טרנספורמציה קנונית סימפלקטית באמצעות $\cosh$ ו-$\sinh$ שאינה אוניטרית), בעוד שעבור פרמיונים האנטי-קומוטטור $\{c, c^\dagger\} = 1$ סימטרי תחת החלפת $c \leftrightarrow c^\dagger$ וכופה אילוץ מעגלי $u_{\mathbf{k}}^2 + v_{\mathbf{k}}^2 = 1$ (סיבוב אוניטרי באמצעות $\cos$ ו-$\sin$).
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{R{5.7cm} R{5.7cm} R{3.9cm}}
+\toprule
+\textbf{על-נוזל בוזוני (בוגוליובוב בוזוני)} & \textbf{על-מוליך \textenglish{BCS} (בוגוליובוב פרמיוני)} & \textbf{מאפיין} \\
+\midrule
+$[a_{\mathbf{k}}, a_{\mathbf{k}}^\dagger] = 1$ (קומוטציה) & $\{c_{\mathbf{k}\sigma}, c_{\mathbf{k}\sigma}^\dagger\} = 1$ (אנטי-קומוטציה) & אלגברה קנונית \\
+היפרבולי: $u_{\mathbf{k}}^2 - v_{\mathbf{k}}^2 = 1$ ($\cosh,\;\sinh$) & מעגלי: $u_{\mathbf{k}}^2 + v_{\mathbf{k}}^2 = 1$ ($\cos,\;\sin$) & אילוץ נורמליזציה \\
+סימפלקטית מסוג \textenglish{$SU(1,1)$}, אינה אוניטרית & אוניטרית מסוג \textenglish{$SU(2)$}, סיבוב הרמיטי $U^\dagger = U$ & מבנה הטרנספורמציה \\
+חסר-פער וליניארי: $\omega_{\mathbf{k}} \simeq c_s k$ (אופן גולדסטון) & בעל פער אנרגיה: $E_{\mathbf{k}} = \sqrt{\epsilon_{\mathbf{k}}^2 + |\Delta|^2} \ge |\Delta|$ & ספקטרום העירורים \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין טרנספורמציית בוגוליובוב הפרמיונית בתורת \textenglish{BCS} לבין הטרנספורמציה הבוזונית בעל-נוזל חלש האינטראקציה.}
+\label{tab:fermion-vs-boson-bog}
+\end{table}
+
+\subsection[ספקטרום הקוואזי-חלקיקים, היברידיזציית פסים ותפקיד הערעורים הפרמיוניים]{ספקטרום הקוואזי-חלקיקים, היברידיזציית פסים ותפקיד הערעורים הפרמיוניים\timestamp{00:41:30}}
+
+הצגה גרפית של ערכי $h_{\mathbf{k}}$ העצמיים מעניקה פרשנות פיזיקלית שקופה לתופעת העל-מוליכות (איור~\ref{fig:bogoliubov-spectrum}). בהיעדר זיווג ($\Delta = 0$), שני האלמנטים האלכסוניים של $h_{\mathbf{k}}$ מתארים שני פסים חוצים: פס האלקטרונים $\epsilon_{\mathbf{k}} = \frac{k^2}{2m} - \mu$ (עבור ספין $\uparrow$) ופס החורים המהופך $-\epsilon_{-\mathbf{k}}$ (עבור ספין $\downarrow$), הנפגשים בדיוק ברמת פרמי ($k = \pm k_F$, $\epsilon = 0$) תוך שמירה מובנית על \textbf{סימטריית חלקיק--חור}. הדלקת פרמטר הזיווג $\Delta$ מחברת בין שני הפסים ויוצרת \textbf{חצייה נמנעת} (\textenglish{avoided crossing}) הפותחת פער אנרגיה כולל ברוחב $2|\Delta|$ בין הענף העליון $+E_{\mathbf{k}}$ לבין הענף התחתון $-E_{\mathbf{k}}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_bogoliubov_spectrum.pdf}
+\end{english}
+\caption{ספקטרום העירורים של תורת \textenglish{BCS}. (סעיף \textenglish{(a)}) תמונת המוליך-למחצה: הכלאה (היברידיזציה) בין פס החלקיקים החופשי $\epsilon_k$ (כחול מקווקו) לבין פס החורים המהופך $-\epsilon_{-k}$ (אדום מקווקו) יוצרת ענפי בוגוליובוב $\pm E_k$ (כחול ואדום מלאים) המופרדים בפער אנרגיה $2\Delta$ (כתום); הענף התחתון מאוכלס במלואו באפס המוחלט (אזור מוצלל). (סעיף \textenglish{(b)}) תמונת עירורי בוגוליובוב החיוביים $E_{\mathbf{k}} = \sqrt{\epsilon_{\mathbf{k}}^2 + \Delta^2}$ (כחול מלא) לעומת המתכת הרגילה $|\epsilon_{\mathbf{k}}|$ (אפור מקווקו), עם סף עירור מינימלי $\Delta$ ב-$k = k_F$ (אדום).}
+\label{fig:bogoliubov-spectrum}
+\end{figure}
+
+קיימות אפוא שתי תמונות שקולות לפירוש הספקטרום:
+\begin{itemize}
+  \item \textbf{תמונת המוליך-למחצה (איור~\ref{fig:bogoliubov-spectrum}, סעיף \textenglish{(a)}):} מחליפים את תפקידי $\beta_{\mathbf{k}}$ ו-$\beta_{\mathbf{k}}^\dagger$ ומשאירים את הענף התחתון באנרגיה שלילית $-E_{\mathbf{k}}$. במערכת פרמיונית באפס המוחלט כל המצבים מתחת לאפס מאוכלסים וכל המצבים מעל לאפס ריקים, כך שמתקבל מוליך-למחצה אפקטיבי בעל פער פס $2\Delta$ --- בדיוק האנרגיה הדרושה לשבירת זוג קופר יחיד. בחיסרון תמונה זו, האיבר הקבוע בהמילטוניאן אינו שווה לאנרגיית מצב היסוד, שכן יש לסכום תחילה את כל המצבים המאוכלסים בענף התחתון.
+  \item \textbf{תמונת ריק הבוגוליובונים (איור~\ref{fig:bogoliubov-spectrum}, סעיף \textenglish{(b)}):} הצורה~\eqref{eq:hmf-diag} הופכת את הענף התחתון לאנרגיה חיובית $+E_{\mathbf{k}}$. כל עירור בודד ($\alpha_{\mathbf{k}}^\dagger$ או $\beta_{\mathbf{k}}^\dagger$) עולה אנרגיה $E_{\mathbf{k}} \ge \Delta$; כיוון ששבירת זוג קופר יוצרת \textbf{שני} קוואזי-חלקיקים פרמיוניים, האנרגיה המינימלית לשבירת זוג היא $2\Delta$, ובאפס המוחלט מצב היסוד ריק לחלוטין מעירורים.
+\end{itemize}
+
+העובדה שתורת \textenglish{BCS} חושפת את עירורי הקוואזי-חלקיקים הפרמיוניים היא בדיוק המרכיב המיקרוסקופי שחסר בתורת גינצבורג--לנדאו (שעוסקת בשדה הבוזוני $\psi$ של זוגות קופר בלבד ומניחה היעדר עירורים פרמיוניים). הדבר קריטי במיוחד בהשוואה בין על-נוזלים נייטרליים לעל-מוליכים טעונים.
+
+\begin{rulebox}[breakable=false]{מדוע עירורים פרמיוניים שולטים בעל-מוליך אך לא בעל-נוזל נייטרלי?}
+בעל-נוזל פרמיוני נייטרלי (כגון $^{3}\mathrm{He}$ מתחת למספר מילי-קלווין), קיים אופן גולדסטון קולקטיבי חסר-פער השוכן באנרגיה נמוכה בהרבה מפער שבירת הזוג $2\Delta$; לכן תורת גינצבורג--לנדאו הבוזונית מספיקה לתיאור הפיזיקה באנרגיות הנמוכות ביותר. לעומת זאת, ב\textbf{על-מוליך טעון}, מנגנון אנדרסון--היגס "בולע" את אופן גולדסטון ומעלה אותו לתדירות הפלזמה העצומה ($\omega_p \gg \Delta$). כתוצאה מכך, קוואזי-חלקיקי בוגוליובוב הפרמיוניים נותרים עירורי האנרגיה הנמוכים ביותר במערכת, והם השולטים בתכונות תרמודינמיות כגון קיבול החום הסגולי (שאינן מוסברות כלל ע"י תורת גינצבורג--לנדאו).
+\end{rulebox}
+
+% ============================================================
+% CHAPTER 2: GAP EQUATION, FERMI-LIQUID INSTABILITY & Tc
+% ============================================================
+\clearpage
+
+\section{משוואת הפער העצמית, אי-היציבות של נוזל פרמי והטמפרטורה הקריטית}
+\label{sec:gap-tc}
+
+\subsection[גזירת משוואת הפער העצמית ומעבר לאינטגרל אנרגיה]{גזירת משוואת הפער העצמית ומעבר לאינטגרל אנרגיה\timestamp{00:48:15}}
+
+עד כה טופל $\Delta$ כפרמטר נתון; כדי לסגור את תורת השדה הממוצע יש לקבוע אותו באופן עקבי עצמית מתוך הגדרתו~\eqref{eq:delta-def}. לצורך הנוחות נבחר פאזה $\phi = 0$ (כלומר $\Delta \in \mathbb{R}_{>0}$). בחירה זו מותרת תמיד ללא הגבלת הכלליות: בעל-נוזל נייטרלי היא משקפת בחירה שרירותית של כיוון שבירת הסימטריה הספונטנית, ובעל-מוליך טעון ניתן תמיד לבטל פאזה קבועה באמצעות טרנספורמציית כיול גלובלית.
+
+בבסיס האלכסוני~\eqref{eq:hmf-diag}, קוואזי-חלקיקי הבוגוליובוב $\alpha_{\mathbf{k}}$ ו-$\beta_{\mathbf{k}}$ מתנהגים כפרמיונים חופשיים בלתי תלויים המאוכלסים תרמית לפי התפלגות פרמי--דיראק:
+\begin{equation}
+\label{eq:qp-occupations}
+\langle \alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}} \rangle = \langle \beta_{\mathbf{k}}^\dagger \beta_{\mathbf{k}} \rangle = n_{\mathrm{FD}}(E_{\mathbf{k}}) \equiv \frac{1}{e^{E_{\mathbf{k}}/T} + 1},
+\qquad
+\langle \alpha_{\mathbf{k}}^\dagger \beta_{\mathbf{k}}^\dagger \rangle = \langle \beta_{\mathbf{k}} \alpha_{\mathbf{k}} \rangle = 0.
+\end{equation}
+נבטא את $c_{-\mathbf{k}\downarrow}$ (ע"י צמוד הרמיטי לשורה השנייה ב-\eqref{eq:bogoliubov-transf} ב-$\phi = 0$) ואת $c_{\mathbf{k}\uparrow}$ במונחי אופרטורי הבוגוליובוב, ונציב ב-\eqref{eq:delta-def}:
+\begin{align}
+\label{eq:gap-deriv}
+\Delta &= \frac{V}{L^3} \sum_{\mathbf{k}} \left\langle \left(\sin\frac{\theta_{\mathbf{k}}}{2}\,\alpha_{\mathbf{k}}^\dagger - \cos\frac{\theta_{\mathbf{k}}}{2}\,\beta_{\mathbf{k}}\right)\left(\cos\frac{\theta_{\mathbf{k}}}{2}\,\alpha_{\mathbf{k}} + \sin\frac{\theta_{\mathbf{k}}}{2}\,\beta_{\mathbf{k}}^\dagger\right) \right\rangle \nonumber \\
+&= \frac{V}{L^3} \sum_{\mathbf{k}} \sin\frac{\theta_{\mathbf{k}}}{2}\cos\frac{\theta_{\mathbf{k}}}{2} \Bigl(\langle\alpha_{\mathbf{k}}^\dagger \alpha_{\mathbf{k}}\rangle - \langle\beta_{\mathbf{k}}\beta_{\mathbf{k}}^\dagger\rangle\Bigr) \nonumber \\
+&= \frac{V}{L^3} \sum_{\mathbf{k}} \frac{1}{2}\sin\theta_{\mathbf{k}} \Bigl[n_{\mathrm{FD}}(E_{\mathbf{k}}) - \bigl(1 - n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr)\Bigr].
+\end{align}
+שימוש בשתי הזהויות $1 - 2n_{\mathrm{FD}}(E_{\mathbf{k}}) = \tanh\!\bigl(\frac{E_{\mathbf{k}}}{2T}\bigr)$ ו-$\sin\theta_{\mathbf{k}} = -\frac{\Delta}{E_{\mathbf{k}}}$ מביא מיד לצורה הבדידה של משוואת הפער:
+\begin{equation}
+\label{eq:gap-sum}
+\Delta = \frac{V}{L^3} \sum_{\mathbf{k}} \frac{\Delta}{2E_{\mathbf{k}}}\,\tanh\!\left(\frac{E_{\mathbf{k}}}{2T}\right).
+\end{equation}
+כיוון שכל איברי הסכום תלויים רק בגודל התנע $k = |\mathbf{k}|$ והסיכום מוגבל לקליפת דביי הספירית $k \in [k_F - k_D,\, k_F + k_D]$ (איור~\ref{fig:fermi-antipodal}, סעיף \textenglish{(b)}), נעבור בגבול התרמודינמי לאינטגרל תלת-ממדי ונבצע אינטגרציה זוויתית ($\int_0^{2\pi} d\varphi \int_{-1}^1 d(\cos\vartheta) = 4\pi$):
+\begin{equation}
+\label{eq:sum-to-int}
+\frac{1}{L^3}\sum_{\mathbf{k}} \longrightarrow \int \frac{d^3 k}{(2\pi)^3}
+\approx \frac{4\pi k_F^2}{(2\pi)^3} \int_{k_F - k_D}^{k_F + k_D} dk
+= \frac{k_F^2}{2\pi^2} \int_{-k_D}^{k_D} dq
+= \underbrace{\frac{k_F^2}{2\pi^2 v_F}}_{N(0)} \int_{-\omega_D}^{\omega_D} d\epsilon,
+\end{equation}
+כאשר הוצב $q = k - k_F$ ו-$\epsilon = v_F q$, וזוהה המקדם $N(0) \equiv \frac{k_F^2}{2\pi^2 v_F}$ כצפיפות המצבים ליחידת נפח \textbf{ולספין יחיד} ברמת פרמי (בממד $d = 3$). מגדירים את \textbf{קבוע הצימוד חסר הממד}:
+\begin{equation}
+\label{eq:lambda-def}
+\lambda \equiv N(0)\,V = \frac{k_F^2}{2\pi^2 v_F}\,V.
+\end{equation}
+לפרמטר $\lambda$ משמעות פיזיקלית ישירה: $N(0)$ מודד כמה מצבים חד-חלקיקיים קיימים בחלון אנרגיה קטן (הופכי למרווח הרמות ליחידת נפח), ול-$V$ ממדים של אנרגיה כפול נפח. לכן $\lambda = N(0)V$ מודד את יחס עוצמת האינטראקציה למרווח הרמות המקומי, כלומר את יכולתה של האינטראקציה לערבב מצבים: כאשר $\lambda \ll 1$, האינטראקציה חלשה ביחס למרווח הרמות ולכאורה אינה צפויה לחולל שינוי דרמטי; כאשר $\lambda \sim 1$, ערבוב המצבים חזק. הצבת~\eqref{eq:sum-to-int} ב-\eqref{eq:gap-sum}, צמצום ב-$\Delta \neq 0$ ושימוש בזוגיות האינטגרנד ב-$\epsilon$ ($\int_{-\omega_D}^{\omega_D} = 2\int_0^{\omega_D}$, המצמצם את הפקטור $\frac{1}{2}$) מניבים את הצורה הקנונית של משוואת הפער.
+
+\begin{defbox}[breakable=false]{משוואת הפער הקנונית של תורת \textenglish{BCS}}
+עבור הפתרון הלא-טריוויאלי ($\Delta > 0$) במשיכה חלשה בקליפת דביי $|\epsilon| \le \omega_D$, הפער $\Delta(T)$ מקיים את המשוואה הלא-ליניארית העקבית-עצמית:
+\begin{equation}
+\label{eq:gap-canonical}
+\frac{1}{\lambda} = \int_0^{\omega_D} \frac{d\epsilon}{\sqrt{\epsilon^2 + \Delta^2}}\,\tanh\!\left(\frac{\sqrt{\epsilon^2 + \Delta^2}}{2T}\right),
+\qquad
+\lambda = N(0)\,V.
+\end{equation}
+\end{defbox}
+
+\subsection[פתרון משוואת הפער באפס המוחלט וסינגולריות עיקרית]{פתרון משוואת הפער באפס המוחלט וסינגולריות עיקרית\timestamp{01:07:55}}
+
+בגבול אפס הטמפרטורה ($T \to 0$) מתקיים $\tanh\!\bigl(\frac{\sqrt{\epsilon^2+\Delta^2}}{2T}\bigr) \to 1$, והאינטגרל ב-\eqref{eq:gap-canonical} מתבצע במדויק באמצעות הפונקציה ההיפרבולית ההפוכה:
+\begin{equation}
+\label{eq:gap-T0-exact}
+\frac{1}{\lambda} = \int_0^{\omega_D} \frac{d\epsilon}{\sqrt{\epsilon^2 + \Delta(0)^2}} = \operatorname{arsinh}\!\left(\frac{\omega_D}{\Delta(0)}\right)
+\;\Longrightarrow\;
+\Delta(0) = \frac{\omega_D}{\sinh(1/\lambda)}.
+\end{equation}
+בגבול הצימוד החלש ($\lambda \ll 1$, שבו התורה המצומצמת אכן תקפה) שולט האיבר המעריכי העולה $\sinh(1/\lambda) = \frac{e^{1/\lambda} - e^{-1/\lambda}}{2} \approx \frac{1}{2}e^{1/\lambda}$, ומתקבלת הנוסחה המפורסמת לפער \textenglish{BCS} באפס המוחלט:
+\begin{equation}
+\label{eq:gap-T0-weak}
+\Delta(0) \approx 2\omega_D\, e^{-1/\lambda} \qquad (\lambda \ll 1).
+\end{equation}
+
+לפונקציה $\Delta(\lambda) = 2\omega_D e^{-1/\lambda}$ תכונה אנליטית עמוקה במיוחד: בנקודה $\lambda = 0$ יש לה \textbf{סינגולריות עיקרית} (\textenglish{essential singularity}), כך שכל הנגזרות שלה מתאפסות בגבול $\lambda \to 0^+$:
+\begin{equation}
+\label{eq:essential-sing}
+\lim_{\lambda \to 0^+} \frac{d^n}{d\lambda^n}\!\left(e^{-1/\lambda}\right) = 0 \qquad \forall n \in \mathbb{N}.
+\end{equation}
+מכאן שלא ניתן לפתח את $\Delta(\lambda)$ לטור חזקות (אף לא אסימפטוטי) סביב $\lambda = 0$. התוצאה~\eqref{eq:gap-T0-weak} היא אפוא \textbf{לא-הפרעתית במהותה}: שום סדר סופי של תורת הפרעות ב-$\lambda$ לא יכול להניב את הפער העל-מוליך, אף שהנוסחה עצמה מדויקת דווקא בגבול הצימוד החלש $\lambda \ll 1$ (ראו איור~\ref{fig:gap-tc-analysis}, סעיף \textenglish{(b)}). תופעה זו אופיינית לתורות שדה ממוצע עקביות-עצמית, המסכמות למעשה אינסוף סדרים הפרעתיים (במקרה זה, טור הסולמות של קופר).
+
+\subsection[חישוב הטמפרטורה הקריטית ואי-היציבות הבלתי נמנעת של נוזל פרמי]{חישוב הטמפרטורה הקריטית ואי-היציבות הבלתי נמנעת של נוזל פרמי\timestamp{01:13:15}}
+
+בצמצום המשוואה~\eqref{eq:gap-sum} ב-$\Delta$ יש לזכור ש-$\Delta = 0$ (המתכת הרגילה) הוא תמיד פתרון טריוויאלי בכל טמפרטורה. הטמפרטורה הקריטית $T_c$ היא הנקודה שבה מתפצל לראשונה הענף הלא-טריוויאלי $\Delta(T) > 0$, ולכן היא מתקבלת מהצבת הגבול $\Delta \to 0^+$ במשוואה~\eqref{eq:gap-canonical}:
+\begin{equation}
+\label{eq:tc-integral}
+\frac{1}{\lambda} = \int_0^{\omega_D} \frac{d\epsilon}{\epsilon}\,\tanh\!\left(\frac{\epsilon}{2T_c}\right).
+\end{equation}
+התנהגות האינטגרנד ב-\eqref{eq:tc-integral} חושפת תכונה דרמטית של מתכות: עבור $\epsilon \ll 2T_c$ מתקיים $\tanh(\frac{\epsilon}{2T_c}) \approx \frac{\epsilon}{2T_c}$, כך שהסינגולריות $1/\epsilon$ מתבטלת והאינטגרנד קבוע ושווה ל-$\frac{1}{2T_c}$; לעומת זאת, עבור $\epsilon \gg 2T_c$ מתקיים $\tanh(\frac{\epsilon}{2T_c}) \approx 1$, והאינטגרנד מתנהג כ-$1/\epsilon$ ותורם התבדרות לוגריתמית $\ln(\omega_D/T_c)$ הנחתכת באנרגיות נמוכות ע"י הסקאלה $2T_c$. לפיכך, ככל ש-$T_c \to 0^+$ ערך האינטגרל שואף לאינסוף, ומכאן שלמשוואה~\eqref{eq:tc-integral} \textbf{קיים פתרון $T_c > 0$ לכל $\lambda > 0$ קטן כרצוננו}, בעוד שאין כלל פתרון עבור אינטראקציה דוחה ($\lambda < 0$).
+
+מסקנה זו מציבה ניגוד עקרוני מול תורת נוזל פרמי של לנדאו: לנדאו הראה שבאנרגיות נמוכות סביב משטח פרמי, הגבלת מרחב הפאזה מדכאת את קצב הפיזור כך שזמן החיים של הקוואזי-חלקיקים מתבדר ומשטח פרמי נותר יציב תחת אינטראקציות גנריות. ואולם, לנדאו לא כלל בניתוח היציבות שלו את ערוץ הפיזור האנטיפודלי (זוגות $\mathbf{k}, -\mathbf{k}$), שגורם ל\textbf{אי-יציבות קופר} המפרקת את נוזל פרמי לכל משיכה חלשה ככל שתהיה. יתר על כן, אף עבור אינטראקציה ממוסכת דוחה וגנרית, הכללת ערוצי תנע זוויתי גבוהים (מעבר לערוץ הסינגלט האיזוטרופי \textenglish{$s$-wave} שנלקח כאן) מניבה תמיד ערוץ מושך כלשהו בתנע זוויתי גבוה (מנגנון קוהן--לטינג'ר), כך שמבחינה עקרונית כל מתכת השומרת על סימטריית היפוך זמן בלתי יציבה להפוך לעל-מוליך בטמפרטורה נמוכה דיה (אף ש-$T_c$ עשויה להיות זעירה באופן מעריכי). במבט רחב יותר, קיימות רק שתי דרכים גנריות לערער יציבות של משטח פרמי: אי-יציבות קופר לזיווג, או צימוד של פרמיוני משטח פרמי לבוזון רך חסר-פער (כגון בוזון גולדסטון או תנודות קריטיות בקרבת נקודה קריטית קוונטית, \textenglish{QCP}).
+
+להערכת האינטגרל~\eqref{eq:tc-integral}, נבחן תחילה קירוב ליניארי למקוטעין של $\tanh(\frac{\epsilon}{2T_c})$ (איור~\ref{fig:gap-tc-analysis}, סעיף \textenglish{(a)}): מחליפים את הפונקציה ב-$\frac{\epsilon}{2T_c}$ בתחום $0 \le \epsilon \le 2T_c$ וב-$1$ בתחום $2T_c \le \epsilon \le \omega_D$:
+\begin{equation}
+\label{eq:tc-rough}
+\frac{1}{\lambda} \approx \int_0^{2T_c} \frac{d\epsilon}{2T_c} + \int_{2T_c}^{\omega_D} \frac{d\epsilon}{\epsilon}
+= 1 + \ln\!\left(\frac{\omega_D}{2T_c}\right)
+\;\Longrightarrow\;
+T_c^{\mathrm{approx}} = \frac{e}{2}\,\omega_D\,e^{-1/\lambda} \approx 1.359\,\omega_D\,e^{-1/\lambda}.
+\end{equation}
+חישוב אסימפטוטי מדויק של האינטגרל~\eqref{eq:tc-integral} בגבול $\omega_D \gg T_c$ משפר רק את המקדם המספרי מערך של $\frac{e}{2} \approx 1.359$ לערך המדויק $\frac{2e^\gamma}{\pi} \approx 1.134$:
+\begin{equation}
+\label{eq:tc-exact}
+\frac{1}{\lambda} = \int_0^{\omega_D/T_c} \frac{dx}{x}\,\tanh\!\left(\frac{x}{2}\right)
+\simeq \ln\!\left(\frac{2 e^\gamma \omega_D}{\pi T_c}\right)
+\;\Longrightarrow\;
+T_c = \frac{2 e^\gamma}{\pi}\,\omega_D\, e^{-1/\lambda} \approx 1.134\,\omega_D\,e^{-1/\lambda},
+\end{equation}
+כאשר $\gamma \approx 0.5772$ הוא קבוע אוילר--מסקרוני.
+
+\begin{aibox}[breakable=false]{גזירת המקדם האסימפטוטי המדויק $2e^\gamma/\pi$ באינטגרל הטמפרטורה הקריטית}
+נסמן $\Lambda \equiv \omega_D/T_c \gg 1$ ונבצע אינטגרציה בחלקים על $I(\Lambda) = \int_0^{\Lambda} \frac{dx}{x}\tanh\frac{x}{2}$ עם $u = \tanh\frac{x}{2}$ ו-$dv = \frac{dx}{x}$:
+\[
+I(\Lambda) = \Bigl[\ln x\,\tanh\frac{x}{2}\Bigr]_0^{\Lambda} - \int_0^{\Lambda} \frac{\ln x}{2\cosh^2(x/2)}\,dx
+= \ln\Lambda - \int_0^{\infty} \frac{\ln x}{2\cosh^2(x/2)}\,dx + \mathcal{O}\bigl(e^{-\Lambda}\bigr).
+\]
+מהזהות הסטנדרטית $\int_0^\infty \frac{\ln x}{\cosh^2(x/2)}\,dx = 2\ln\!\bigl(\frac{\pi}{2e^\gamma}\bigr)$ (הנובעת מנגזרת פונקציית $\eta(s) = (1-2^{1-s})\zeta(s)$ ב-$s=0$) מקבלים מיד
+\[
+I(\Lambda) = \ln\Lambda + \ln\!\left(\frac{2e^\gamma}{\pi}\right) + \mathcal{O}\bigl(e^{-\Lambda}\bigr) = \ln\!\left(\frac{2e^\gamma \omega_D}{\pi T_c}\right),
+\]
+המוביל למשוואה~\eqref{eq:tc-exact}.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_gap_tc_analysis.pdf}
+\end{english}
+\caption{ניתוח אינטגרל $T_c$ והתלות הלא-הפרעתית בקבוע הצימוד $\lambda$. (סעיף \textenglish{(a)}) השוואה בין המקדם התרמי המדויק $\tanh(\epsilon/(2T_c))$ (כחול מלא) לבין הקירוב הליניארי למקוטעין (אדום מקווקו), הממחישה כיצד הסקאלה $2T_c$ (כתום) קוטעת את ההתבדרות הלוגריתמית $\sim 1/\epsilon$. (סעיף \textenglish{(b)}) הפער המדויק $\Delta(0)/\omega_D = 1/\sinh(1/\lambda)$ (כחול מלא), קירוב הצימוד החלש $2e^{-1/\lambda}$ (כתום מקווקו) והטמפרטורה הקריטית המדויקת $T_c/\omega_D$ (אדום מלא) כפונקציה של $\lambda$; השטח המוצלל בכתום מדגיש את השטיחות הקיצונית של הסינגולריות העיקרית סביב $\lambda = 0$.}
+\label{fig:gap-tc-analysis}
+\end{figure}
+
+\subsection[היחס האוניברסלי $\Delta(0)/T_c$ וחריגות בעל-מוליכים בעלי קורלציות חזקות]{היחס האוניברסלי $\Delta(0)/T_c$ וחריגות בעל-מוליכים בעלי קורלציות חזקות\timestamp{01:26:05}}
+
+חלוקת משוואה~\eqref{eq:gap-T0-weak} במשוואה~\eqref{eq:tc-exact} מבטלת לחלוטין הן את הפרמטר המיקרוסקופי $\omega_D$ והן את התלות המעריכית $e^{-1/\lambda}$, ומניבה את אחד הניבויים הכמותיים האוניברסליים המפורסמים ביותר בפיזיקה של מצב מוצק:
+
+\begin{defbox}[breakable=false]{היחס האוניברסלי של תורת \textenglish{BCS} בגבול הצימוד החלש}
+בכל על-מוליך \textenglish{BCS} קונבנציונלי בצימוד חלש ($\lambda \ll 1$), היחס בין פער האנרגיה באפס המוחלט לבין הטמפרטורה הקריטית הוא קבוע טבע חסר ממד ובלתי תלוי בפרטי החומר:
+\begin{equation}
+\label{eq:bcs-ratio}
+\frac{\Delta(0)}{T_c} = \frac{\pi}{e^\gamma} \approx 1.764,
+\qquad
+\hebmath{או באופן שקול}
+\qquad
+\frac{2\Delta(0)}{T_c} \approx 3.528.
+\end{equation}
+\end{defbox}
+
+השוואה לנתונים ניסיוניים מאשרת כי מתכות קונבנציונליות בצימוד חלש כגון אלומיניום ($\mathrm{Al}$), אבץ ($\mathrm{Zn}$), בדיל ($\mathrm{Sn}$) וניוביום ($\mathrm{Nb}$) יושבות בקירוב מצוין על הקו $\Delta(0)/T_c \approx 1.764$ (כאשר $\Delta/\varepsilon_F \sim 10^{-5}\text{--}10^{-3}$). לעומת זאת, ב\textbf{על-מוליכים לא-קונבנציונליים ובעלי קורלציות חזקות} --- כגון על-מוליכי טמפרטורה גבוהה (קופרטים כדוגמת \textenglish{YBCO}, \textenglish{La214}, \textenglish{Bi2223}), על-מוליכים אורגניים (\textenglish{TMTSF}) וגזי פרמי קרים בקרבת רזוננס פשבך --- נמדדת חריגה שיטתית כלפי מעלה:
+\begin{equation}
+\label{eq:strong-corr-ratio}
+\Delta(0) > 1.764\, T_c.
+\end{equation}
+ההסבר הפיזיקלי לחריגה זו נעוץ בהבחנה בין \textbf{יצירת זוגות} לבין \textbf{קוהרנטיות פאזה מאקרוסקופית}: במערכות בעלות צימוד חזק או צפיפות נושאי מטען נמוכה, האינטראקציות החזקות פותחות פער זיווג גדול $\Delta$, אולם מה שמחסל את העל-מוליכות וקובע את $T_c$ אינו סגירת הפער אלא \textbf{תנודות פאזה} (קשיחות על-נוזלית נמוכה, למשל במעבר מסוג \textenglish{BKT}), התוקפות בטמפרטורה נמוכה בהרבה מ-$\Delta/1.764$ ואינן נלקחות בחשבון בקירוב השדה הממוצע.
+
+% ============================================================
+% CHAPTER 3: BCS GROUND STATE & CONDENSATION ENERGY
+% ============================================================
+\clearpage
+
+\section{פונקציית הגל של מצב היסוד \textenglish{BCS} ואנרגיית העיבוי}
+\label{sec:ground-state}
+
+\subsection[בניית מצב היסוד \textenglish{BCS} כמצב קוהרנטי של זוגות קופר]{בניית מצב היסוד \textenglish{BCS} כמצב קוהרנטי של זוגות קופר\timestamp{01:29:25}}
+
+לאחר שההמילטוניאן האלכסוני~\eqref{eq:hmf-diag} קבע כי כל עירורי הבוגוליובוב הם חיוביים, \textbf{מצב היסוד \textenglish{BCS}} $|\mathrm{GS}\rangle$ מוגדר באופן יחיד (עד כדי פאזה כוללת) כריק הבוגוליובונים, כלומר המצב המאופס ע"י כל אופרטורי ההשמדה של הקוואזי-חלקיקים:
+\begin{equation}
+\label{eq:bog-vac-def}
+\alpha_{\mathbf{k}} |\mathrm{GS}\rangle = \beta_{\mathbf{k}} |\mathrm{GS}\rangle = 0 \qquad \forall \mathbf{k}.
+\end{equation}
+נציב את ביטוי $\alpha_{\mathbf{k}}$ מתוך~\eqref{eq:bogoliubov-transf} (בבחירה $\phi = 0$):
+\begin{equation}
+\label{eq:alpha-cond}
+\left(\cos\frac{\theta_{\mathbf{k}}}{2}\,c_{\mathbf{k}\uparrow} + \sin\frac{\theta_{\mathbf{k}}}{2}\,c_{-\mathbf{k}\downarrow}^\dagger\right)|\mathrm{GS}\rangle = 0
+\;\Longrightarrow\;
+c_{\mathbf{k}\uparrow}|\mathrm{GS}\rangle = -\tan\frac{\theta_{\mathbf{k}}}{2}\,c_{-\mathbf{k}\downarrow}^\dagger |\mathrm{GS}\rangle.
+\end{equation}
+מבנה המשוואה~\eqref{eq:alpha-cond} --- שבו פעולת אופרטור השמדה $c_{\mathbf{k}\uparrow}$ מחזירה את המצב כפול גורם אנטי-קומוטטיבי --- מזכיר במדויק את תכונת המצב הקוהרנטי הפרמיוני (גראסמן) מהרצאה~\textenglish{2}: עבור מספר גראסמן $\eta$ המקיים $\{\eta, c^\dagger\} = 0$ ו-$\eta^2 = 0$, המצב $|\eta\rangle = e^{-\eta c^\dagger}|0\rangle$ מקיים $c|\eta\rangle = \eta|\eta\rangle$. כאן האופרטור $\hat{\eta}_{\mathbf{k}} \equiv -\tan\frac{\theta_{\mathbf{k}}}{2}\,c_{-\mathbf{k}\downarrow}^\dagger$ מקיים בדיוק אותן תכונות אלגבריות ביחס ל-$c_{\mathbf{k}\uparrow}, c_{\mathbf{k}\uparrow}^\dagger$ (הוא אנטי-מתחלף עמם ומקיים $\hat{\eta}_{\mathbf{k}}^2 = 0$). לפיכך מתקבל אוטומטית אנסץ של \textbf{מצב קוהרנטי של זוגות קופר}:
+\begin{align}
+\label{eq:bcs-ansatz}
+|\mathrm{GS}\rangle
+&= \prod_{\mathbf{k}} \frac{1}{\mathcal{N}_{\mathbf{k}}} \exp\!\left(-\hat{\eta}_{\mathbf{k}}\, c_{\mathbf{k}\uparrow}^\dagger\right)|0\rangle
+= \prod_{\mathbf{k}} \frac{1}{\mathcal{N}_{\mathbf{k}}} \exp\!\left(\tan\frac{\theta_{\mathbf{k}}}{2}\, c_{-\mathbf{k}\downarrow}^\dagger c_{\mathbf{k}\uparrow}^\dagger\right)|0\rangle \nonumber \\
+&= \prod_{\mathbf{k}} \frac{1}{\mathcal{N}_{\mathbf{k}}} \left(1 - \tan\frac{\theta_{\mathbf{k}}}{2}\, c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\right)|0\rangle,
+\end{align}
+כאשר $|0\rangle$ הוא \textbf{הריק הפרמיוני המוחלט} ($c_{\mathbf{k}\sigma}|0\rangle = 0$ לכל $\mathbf{k},\sigma$), הוחלף סדר אופרטורי היצירה $c_{-\mathbf{k}\downarrow}^\dagger c_{\mathbf{k}\uparrow}^\dagger = -c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger$, וטור האקספוננט נקטע במדויק בסדר ראשון בגלל עקרון פאולי $(c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger)^2 = 0$.
+
+לחישוב קבוע הנורמליזציה $\mathcal{N}_{\mathbf{k}}$, משתמשים באורתוגונליות שבין המצב הריק למצב הזוג בכל תנע $\mathbf{k}$ בנפרד:
+\begin{equation}
+\label{eq:bcs-norm}
+1 = \langle\mathrm{GS}|\mathrm{GS}\rangle = \prod_{\mathbf{k}} \frac{1}{\mathcal{N}_{\mathbf{k}}^2}\left(1 + \tan^2\frac{\theta_{\mathbf{k}}}{2}\right)
+\;\Longrightarrow\;
+\mathcal{N}_{\mathbf{k}} = \sqrt{1 + \tan^2\frac{\theta_{\mathbf{k}}}{2}} = \frac{1}{\cos(\theta_{\mathbf{k}}/2)},
+\end{equation}
+שכן $\cos\frac{\theta_{\mathbf{k}}}{2} > 0$ עבור $\theta_{\mathbf{k}} \in [-\pi, 0]$. הצבת $\frac{1}{\mathcal{N}_{\mathbf{k}}} = \cos\frac{\theta_{\mathbf{k}}}{2}$ ב-\eqref{eq:bcs-ansatz} מניבה את פונקציית הגל המפורסמת של \textenglish{BCS}.
+
+\begin{defbox}[breakable=false]{פונקציית הגל של מצב היסוד \textenglish{BCS}}
+מצב היסוד המנורמל של על-מוליך \textenglish{BCS} (עבור פאזה $\phi = 0$) הוא מכפלה בלתי-מתואמת על פני זוגות תנעים אנטיפודליים:
+\begin{equation}
+\label{eq:bcs-wf}
+|\mathrm{GS}\rangle
+= \prod_{\mathbf{k}} \left(\cos\frac{\theta_{\mathbf{k}}}{2} - \sin\frac{\theta_{\mathbf{k}}}{2}\, c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\right)|0\rangle
+= \prod_{\mathbf{k}} \left(u_{\mathbf{k}} + v_{\mathbf{k}}\, c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\right)|0\rangle,
+\end{equation}
+כאשר $u_{\mathbf{k}} = \cos\frac{\theta_{\mathbf{k}}}{2} = \sqrt{\frac{1}{2}\bigl(1 + \frac{\epsilon_{\mathbf{k}}}{E_{\mathbf{k}}}\bigr)}$ ו-$v_{\mathbf{k}} = -\sin\frac{\theta_{\mathbf{k}}}{2} = \sqrt{\frac{1}{2}\bigl(1 - \frac{\epsilon_{\mathbf{k}}}{E_{\mathbf{k}}}\bigr)}$ הן משרעות ההסתברות לכך שזוג המצבים $(\mathbf{k}\uparrow, -\mathbf{k}\downarrow)$ יהיה ריק או מאוכלס בהתאמה.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{אימות $\beta_{\mathbf{k}}|\mathrm{GS}\rangle = 0$, גבול המתכת הרגילה ושבירת מספר החלקיקים}
+ניתן לאמת ישירות ש-\eqref{eq:bcs-wf} מאופס גם ע"י $\beta_{\mathbf{k}} = \sin\frac{\theta_{\mathbf{k}}}{2}\,c_{\mathbf{k}\uparrow}^\dagger - \cos\frac{\theta_{\mathbf{k}}}{2}\,c_{-\mathbf{k}\downarrow}$:
+\[
+\beta_{\mathbf{k}}\!\left(\cos\frac{\theta_{\mathbf{k}}}{2} - \sin\frac{\theta_{\mathbf{k}}}{2}\,c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger\right)\!|0\rangle
+= \sin\frac{\theta_{\mathbf{k}}}{2}\cos\frac{\theta_{\mathbf{k}}}{2}\,c_{\mathbf{k}\uparrow}^\dagger|0\rangle + \cos\frac{\theta_{\mathbf{k}}}{2}\sin\frac{\theta_{\mathbf{k}}}{2}\,c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger|0\rangle = 0,
+\]
+שכן $c_{-\mathbf{k}\downarrow} c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger|0\rangle = -c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow} c_{-\mathbf{k}\downarrow}^\dagger|0\rangle = -c_{\mathbf{k}\uparrow}^\dagger|0\rangle$.
+יתר על כן, בגבול $\Delta \to 0^+$ מקבלים $v_{\mathbf{k}}^2 \to 1$ ($u_{\mathbf{k}} \to 0$) לכל $k < k_F$ ו-$v_{\mathbf{k}}^2 \to 0$ ($u_{\mathbf{k}} \to 1$) לכל $k > k_F$, כך ש-$|\mathrm{GS}\rangle$ מתכנס במדויק לים פרמי המלא $|\mathrm{FS}\rangle = \prod_{k < k_F} c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger |0\rangle$ --- וזאת דווקא מפני ש-$|0\rangle$ הוא הריק המוחלט (אילו הוצב $|\mathrm{FS}\rangle$ במקום $|0\rangle$, האופרטור $c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger$ היה מאפס את כל המצבים שמתחת ל-$k_F$). עבור $\Delta > 0$, מדרגת פרמי החדה נמרחת על פני חלון ברוחב $\sim \Delta$ סביב $E_F$ (איור~\ref{fig:bcs-ground-state}, סעיף \textenglish{(a)}), והמכפלה ב-\eqref{eq:bcs-wf} מהווה סופרפוזיציה קוהרנטית של מספרים זוגיים שונים של אלקטרונים --- ביטוי ישיר לשבירת סימטריית הכיול \textenglish{$U(1)$}.
+\end{aibox}
+
+פונקציית הגל~\eqref{eq:bcs-wf} מהווה גשר מפורש בין תיאור ריק הבוגוליובונים לבין בסיס האלקטרונים המקוריים $c_{\mathbf{k}\sigma}$, ומאפשרת לחשב ערכי תצפית של אופרטורים מקוריים --- לרבות הגישה הווריאציונית שבה השתמשו ברדין, קופר ושריפר במאמרם המקורי כדי למזער ישירות את $\langle\mathrm{GS}|H_{\mathrm{BCS}}|\mathrm{GS}\rangle$.
+
+\subsection[חישוב אנרגיית העיבוי והקשר לאנרגיית ליבת המערבולת]{חישוב אנרגיית העיבוי והקשר לאנרגיית ליבת המערבולת\timestamp{01:39:25}}
+
+כדי לקבוע את הרווח האנרגטי הנובע מהיווצרות העיבוי העל-מוליך באפס המוחלט, יש להשוות את אנרגיית מצב היסוד~\eqref{eq:hmf-diag} לאנרגיית המתכת הרגילה (ים פרמי $|\mathrm{FS}\rangle$ ב-$\Delta = 0$, עם פקטור $2$ לספין):
+\begin{equation}
+\label{eq:egs-en}
+E_{\mathrm{GS}} = \sum_{\mathbf{k}}\bigl(\epsilon_{\mathbf{k}} - E_{\mathbf{k}}\bigr) + \frac{L^3\Delta^2}{V},
+\qquad
+E_N = \langle\mathrm{FS}|H_0|\mathrm{FS}\rangle = 2\sum_{\mathbf{k}} \epsilon_{\mathbf{k}}\,\theta(k_F - k).
+\end{equation}
+ההפרש $\delta E \equiv E_{\mathrm{GS}} - E_N$ חייב להיות שלילי כדי שהפאזה העל-מוליכה תהיה מועדפת אנרגטית. נפריד את הסכום ב-$E_{\mathrm{GS}}$ לשתי הקליפות $k > k_F$ (שבהן $E_N$ אינו תורם) ו-$k < k_F$ (שבהן מופחת $2\epsilon_{\mathbf{k}}$ כך ש-$\epsilon_{\mathbf{k}} - 2\epsilon_{\mathbf{k}} = -\epsilon_{\mathbf{k}}$):
+\begin{equation}
+\label{eq:deltaE-split}
+\delta E = \sum_{k > k_F}\bigl(\epsilon_{\mathbf{k}} - E_{\mathbf{k}}\bigr) + \sum_{k < k_F}\bigl(-\epsilon_{\mathbf{k}} - E_{\mathbf{k}}\bigr) + \frac{L^3\Delta^2}{V}
+= 2\sum_{k > k_F}\bigl(\epsilon_{\mathbf{k}} - E_{\mathbf{k}}\bigr) + \frac{L^3\Delta^2}{V},
+\end{equation}
+כאשר בשוויון האחרון נוצלה סימטריית חלקיק--חור בקליפת דביי ($\epsilon \leftrightarrow -\epsilon$ הופכת את $-\epsilon_{\mathbf{k}}$ ב-$k < k_F$ ל-$+\epsilon_{\mathbf{k}}$ ב-$k > k_F$, בעוד $E_{\mathbf{k}} = \sqrt{\epsilon_{\mathbf{k}}^2 + \Delta^2}$ זוגית). מעבר לאינטגרל האנרגיה לפי~\eqref{eq:sum-to-int} מניב:
+\begin{equation}
+\label{eq:deltaE-int}
+\delta E = 2 L^3 N(0) \int_0^{\omega_D} d\epsilon\,\left(\epsilon - \sqrt{\epsilon^2 + \Delta^2}\right) + \frac{L^3\Delta^2}{V}.
+\end{equation}
+האינטגרל ב-\eqref{eq:deltaE-int} אלמנטרי (באמצעות האינטגרל הסטנדרטי $\int \sqrt{\epsilon^2+\Delta^2}\,d\epsilon = \frac{1}{2}\epsilon\sqrt{\epsilon^2+\Delta^2} + \frac{1}{2}\Delta^2\ln(\epsilon+\sqrt{\epsilon^2+\Delta^2})$):
+\begin{align}
+\label{eq:deltaE-eval}
+\delta E
+&= L^3 N(0)\omega_D^2\left(1 - \sqrt{1 + \frac{\Delta^2}{\omega_D^2}}\right) + L^3 N(0)\Delta^2 \ln\!\left(\frac{\Delta}{\omega_D + \sqrt{\omega_D^2 + \Delta^2}}\right) + \frac{L^3\Delta^2}{V}.
+\end{align}
+כעת מתגלה ביטול אלגברי מרשים: מהזהות $\ln\!\bigl(\frac{\Delta}{\omega_D + \sqrt{\omega_D^2+\Delta^2}}\bigr) = -\operatorname{arsinh}\!\bigl(\frac{\omega_D}{\Delta}\bigr)$ בשילוב משוואת הפער המדויקת ב-$T = 0$~\eqref{eq:gap-T0-exact} (ובגבול הצימוד החלש: $\frac{\Delta}{\omega_D + \sqrt{\omega_D^2+\Delta^2}} \approx \frac{\Delta}{2\omega_D} = e^{-1/\lambda}$), האיבר הלוגריתמי שווה ל-$-L^3 N(0)\Delta^2 \cdot \frac{1}{N(0)V} = -\frac{L^3\Delta^2}{V}$ ו\textbf{מבטל במדויק} את האיבר האחרון $+\frac{L^3\Delta^2}{V}$! נותר רק האיבר הראשון, שאותו מפתחים בטור טיילור עבור $\Delta \ll \omega_D$:
+\begin{equation}
+\label{eq:deltaE-final}
+\delta E = L^3 N(0)\omega_D^2\left[1 - \left(1 + \frac{\Delta^2}{2\omega_D^2} + \cdots\right)\right] \simeq -\frac{1}{2} L^3 N(0)\Delta^2.
+\end{equation}
+
+\begin{defbox}[breakable=false]{צפיפות אנרגיית העיבוי \textenglish{BCS} והקשר לליבת מערבולת אבריקוסוב}
+צפיפות אנרגיית העיבוי באפס המוחלט (הרווח האנרגטי ליחידת נפח של העל-מוליך ביחס למתכת הרגילה) היא:
+\begin{equation}
+\label{eq:condensation-energy}
+\delta\mathcal{E} \equiv \frac{E_{\mathrm{GS}} - E_N}{L^3} = -\frac{1}{2}\,N(0)\,\Delta^2.
+\end{equation}
+כתוצאה מכך, איפוס פרמטר הסדר בתוך ליבה נורמלית בשטח חתך $\sim \xi^2$ של מערבולת אבריקוסוב (שנדונה במסגרת חישוב השדה הקריטי התחתון $H_{c1}$ בתורת גינצבורג--לנדאו) גורר עלות \textbf{אנרגיית ליבה ליחידת אורך} בסדר גודל:
+\begin{equation}
+\label{eq:vortex-core-energy}
+\varepsilon_{\mathrm{core}} \sim |\delta\mathcal{E}|\,\xi^2 = \frac{1}{2}\,N(0)\,\Delta^2\,\xi^2.
+\end{equation}
+\end{defbox}
+
+לתוצאה~\eqref{eq:condensation-energy} אינטואיציה פיזיקלית חדה: רק האלקטרונים המצויים בתוך קליפת אנרגיה ברוחב $\sim \Delta$ סביב רמת פרמי מושפעים מהזיווג (איור~\ref{fig:bcs-ground-state}, סעיף \textenglish{(a)}); מספרם ליחידת נפח הוא בקירוב $N(0)\Delta$, וכל אחד מהם מוריד את האנרגיה הממוצעת שלו בשיעור $\sim \Delta/2$, מה שמניב מיד $-\frac{1}{2}N(0)\Delta^2$. בהשוואה למשוואת השדה הממוצע כפונקציונל של $\Delta$ כללי, איור~\ref{fig:bcs-ground-state} (סעיף \textenglish{(b)}) ממחיש כי $\delta\mathcal{E}(\Delta) \simeq \frac{1}{2}N(0)\Delta^2\bigl[\ln(\Delta^2/\Delta_0^2) - 1\bigr]$ אכן משיג מינימום גלובלי בדיוק בנקודת שיווי המשקל $\Delta = \Delta_0$ בעומק $-\frac{1}{2}N(0)\Delta_0^2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_bcs_ground_state.pdf}
+\end{english}
+\caption{מבנה מצב היסוד \textenglish{BCS} ונוף אנרגיית העיבוי ב-$T = 0$. (סעיף \textenglish{(a)}) הסתברות אכלוס זוג קופר $v_{\mathbf{k}}^2 = \sin^2(\theta_{\mathbf{k}}/2)$ (כחול מלא) לעומת מדרגת פרמי הרגילה (אפור מקווקו), ומשרעת הזיווג $|u_{\mathbf{k}}v_{\mathbf{k}}| = \Delta/(2E_{\mathbf{k}})$ (אדום מלא) המרוכזת בחלון $|\epsilon_{\mathbf{k}}| \lesssim \Delta$ (מוצלל כתום). (סעיף \textenglish{(b)}) צפיפות אנרגיית העיבוי $\delta\mathcal{E}(\Delta)$ ביחידות $N(0)\Delta_0^2$ כפונקציה של $\Delta/\Delta_0$, המגיעה למינימום $-\frac{1}{2}N(0)\Delta_0^2$ (אדום) בשיווי משקל $\Delta = \Delta_0$.}
+\label{fig:bcs-ground-state}
+\end{figure}
+
+% ============================================================
+% CHAPTER 4: THERMODYNAMICS & DOS PREVIEW
+% ============================================================
+\clearpage
+
+\section{תרמודינמיקה של קוואזי-חלקיקי בוגוליובוב ומבוא לצפיפות המצבים}
+\label{sec:thermo-dos}
+
+\subsection[האנרגיה החופשית והאנטרופיה של קוואזי-חלקיקי בוגוליובוב]{האנרגיה החופשית והאנטרופיה של קוואזי-חלקיקי בוגוליובוב\timestamp{01:53:55}}
+
+יתרונו הגדול של תיאור קוואזי-חלקיקי הבוגוליובוב~\eqref{eq:hmf-diag} הוא שניתן לחשב את התרמודינמיקה של העל-מוליך כאילו היו $\alpha_{\mathbf{k}}$ ו-$\beta_{\mathbf{k}}$ שני מינים זהים של פרמיונים חופשיים המבעבעים מעל מצב היסוד האינטראקטיבי. כזכור מפיתוח אינטגרלי השדה של פרמיונים חופשיים בהרצאה~\textenglish{2}, תרומת העירורים התרמיים לאנרגיה החופשית של הלמהולץ היא
+\begin{align}
+\label{eq:free-energy-mf}
+F_{\mathrm{MF}}(T, \Delta) &= E_{\mathrm{GS}}(\Delta) + \Delta F(T, \Delta), \nonumber \\
+\Delta F(T, \Delta) &= -T \sum_{\mathbf{k},\, j \in \{\alpha,\beta\}} \ln\!\left(1 + e^{-E_{\mathbf{k}}/T}\right) = -2T \sum_{\mathbf{k}} \ln\!\left(1 + e^{-E_{\mathbf{k}}/T}\right).
+\end{align}
+גזירת האנרגיה החופשית לפי הטמפרטורה מניבה את האנטרופיה $S = -\frac{\partial F_{\mathrm{MF}}}{\partial T}$:
+\begin{equation}
+\label{eq:entropy-raw}
+S = 2 \sum_{\mathbf{k}} \left[\ln\!\left(1 + e^{-E_{\mathbf{k}}/T}\right) + \frac{E_{\mathbf{k}}}{T}\, n_{\mathrm{FD}}(E_{\mathbf{k}})\right],
+\end{equation}
+שכן $-\frac{\partial}{\partial T}\bigl[-T\ln(1+e^{-E/T})\bigr] = \ln(1+e^{-E/T}) + \frac{E}{T}\frac{e^{-E/T}}{1+e^{-E/T}}$ ו-$\frac{e^{-E/T}}{1+e^{-E/T}} = \frac{1}{e^{E/T}+1} = n_{\mathrm{FD}}(E)$. כדי להביא את~\eqref{eq:entropy-raw} לצורתה הקומבינטורית השקופה, נשתמש בשתי הזהויות האלגבריות עבור $n_{\mathrm{FD}}(E_{\mathbf{k}}) = (1 + e^{E_{\mathbf{k}}/T})^{-1}$ (ולכן $1 - n_{\mathrm{FD}}(E_{\mathbf{k}}) = \frac{e^{E_{\mathbf{k}}/T}}{1 + e^{E_{\mathbf{k}}/T}} = \frac{1}{1 + e^{-E_{\mathbf{k}}/T}}$):
+\begin{equation}
+\label{eq:nfd-identities}
+\frac{E_{\mathbf{k}}}{T} = \ln\!\bigl(1 - n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr) - \ln\!\bigl(n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr),
+\qquad
+\ln\!\left(1 + e^{-E_{\mathbf{k}}/T}\right) = -\ln\!\bigl(1 - n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr).
+\end{equation}
+הצבת~\eqref{eq:nfd-identities} בתוך~\eqref{eq:entropy-raw} מניבה את אנטרופיית הפרמיונים החופשיים האוניברסלית.
+
+\begin{defbox}[breakable=false]{אנטרופיית קוואזי-חלקיקי בוגוליובוב}
+האנטרופיה של גז קוואזי-חלקיקי הבוגוליובוב (עם הפקטור $2$ משני הענפים הזהים $\alpha_{\mathbf{k}}, \beta_{\mathbf{k}}$) נתונה בנוסחת שנון--פון-נוימן לפרמיונים:
+\begin{equation}
+\label{eq:entropy-shannon}
+S = -2\sum_{\mathbf{k}} \Bigl[\bigl(1 - n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr)\ln\!\bigl(1 - n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr) + n_{\mathrm{FD}}(E_{\mathbf{k}})\ln\!\bigl(n_{\mathrm{FD}}(E_{\mathbf{k}})\bigr)\Bigr].
+\end{equation}
+\end{defbox}
+
+לביטוי~\eqref{eq:entropy-shannon} מבנה אוניברסלי התקף לכל מערכת של פרמיונים חופשיים (בין אם במתכת רגילה, במגנט או בעל-מוליך) ללא תלות בצורת הדיספרסיה $E_{\mathbf{k}}$. הוא משקף ישירות את מידת האי-ודאות באכלוס המצבים: כאשר $n_{\mathrm{FD}} \in \{0, 1\}$ (כמו באפס המוחלט, שבו כל המצבים ריקים לחלוטין), מתקבל $1\cdot\ln 1 + 0\cdot\ln 0 = 0$ והאנטרופיה מתאפסת; רק מצבים המאוכלסים חלקית ($0 < n_{\mathrm{FD}} < 1$) עקב עירור תרמי תורמים לאנטרופיה.
+
+\begin{aibox}[breakable=false]{מדוע הנגזרת $\frac{d\Delta}{dT}$ מתאפסת באנטרופיה $S$ אך מופיעה בקיבול החום $C_V$?}
+אף שהפער $\Delta = \Delta(T)$ תלוי בטמפרטורה, בגזירת האנרגיה החופשית המלאה~\eqref{eq:free-energy-mf} מתקבל לפי כלל השרשרת $\frac{dF_{\mathrm{MF}}}{dT} = \bigl(\frac{\partial F_{\mathrm{MF}}}{\partial T}\bigr)_{\Delta} + \bigl(\frac{\partial F_{\mathrm{MF}}}{\partial \Delta}\bigr)_{T}\frac{d\Delta}{dT}$. חישוב ישיר מראה כי תנאי הסטציונריות של $F_{\mathrm{MF}}$ ביחס ל-$\Delta$ משחזר במדויק את משוואת הפער~\eqref{eq:gap-sum}:
+\[
+\left(\frac{\partial F_{\mathrm{MF}}}{\partial \Delta}\right)_{T}
+= -\sum_{\mathbf{k}}\frac{\Delta}{E_{\mathbf{k}}} + \frac{2L^3\Delta}{V} + 2\sum_{\mathbf{k}} n_{\mathrm{FD}}(E_{\mathbf{k}})\frac{\Delta}{E_{\mathbf{k}}}
+= \frac{2L^3\Delta}{V} - \sum_{\mathbf{k}}\frac{\Delta}{E_{\mathbf{k}}}\tanh\!\left(\frac{E_{\mathbf{k}}}{2T}\right) = 0.
+\]
+לפי משפט המעטפת, האיבר הפרופורציוני ל-$\frac{d\Delta}{dT}$ \textbf{מתבטל זהותית} באנטרופיה $S = -\frac{dF_{\mathrm{MF}}}{dT} = -\bigl(\frac{\partial F_{\mathrm{MF}}}{\partial T}\bigr)_{\Delta}$. לעומת זאת, בגזירה השנייה לקיבול החום $C_V = T\frac{dS}{dT}$, האנטרופיה אינה סטציונרית ביחס ל-$\Delta$, ולכן הנגזרת $\frac{d(\Delta^2)}{dT}$ שורדת ותורמת תרומה מהותית (האחראית לקפיצה הבלתי-רציפה של $C_V$ ב-$T = T_c$).
+\end{aibox}
+
+\subsection[קיבול החום הסגולי והתלות הטמפרטורית של הפער $\Delta(T)$]{קיבול החום הסגולי והתלות הטמפרטורית של הפער $\Delta(T)$\timestamp{01:59:10}}
+
+נגזור כעת את האנטרופיה~\eqref{eq:entropy-shannon} לפי הטמפרטורה כדי לקבל את קיבול החום בנפח קבוע $C_V = T\frac{dS}{dT}$. שימוש בכלל השרשרת עבור $n_{\mathrm{FD}}(E_{\mathbf{k}}/T)$ --- תוך הכללת התלות הטמפרטורית של הפער דרך $\frac{\partial E_{\mathbf{k}}}{\partial \Delta} = \frac{\Delta}{E_{\mathbf{k}}}$ --- מניב:
+\begin{align}
+\label{eq:cv-general}
+C_V = T\frac{dS}{dT}
+&= 2\sum_{\mathbf{k}} \frac{\operatorname{sech}^2\!\bigl(\frac{E_{\mathbf{k}}}{2T}\bigr)}{4T^2} \left(E_{\mathbf{k}}^2 - T E_{\mathbf{k}}\frac{\partial E_{\mathbf{k}}}{\partial \Delta}\frac{d\Delta}{dT}\right) \nonumber \\
+&= 2\sum_{\mathbf{k}} \frac{\operatorname{sech}^2\!\bigl(\frac{E_{\mathbf{k}}}{2T}\bigr)}{4T^2} \left[E_{\mathbf{k}}^2 - \frac{T}{2}\frac{d(\Delta^2)}{dT}\right].
+\end{align}
+
+\begin{aibox}[breakable=false]{גזירת משוואת קיבול החום $C_V$ מתוך אנטרופיית הפרמיונים}
+נגזרת האיבר הפנימי של~\eqref{eq:entropy-shannon} לפי $n \equiv n_{\mathrm{FD}}(E_{\mathbf{k}})$ היא $-\frac{d}{dn}[(1-n)\ln(1-n)+n\ln n] = \ln\frac{1-n}{n} = \frac{E_{\mathbf{k}}}{T}$. בנוסף, נגזרת פונקציית פרמי--דיראק לפי $y \equiv E_{\mathbf{k}}/T$ היא
+\[
+\frac{dn}{dy} = -\frac{e^y}{(e^y+1)^2} = -\frac{1}{(e^{y/2}+e^{-y/2})^2} = -\frac{1}{4}\operatorname{sech}^2\!\left(\frac{y}{2}\right),
+\]
+ונגזרת $y = E_{\mathbf{k}}/T$ לפי $T$ היא $\frac{dy}{dT} = \frac{1}{T}\frac{\partial E_{\mathbf{k}}}{\partial \Delta}\frac{d\Delta}{dT} - \frac{E_{\mathbf{k}}}{T^2}$. מכפלת $2T \cdot \frac{E_{\mathbf{k}}}{T} \cdot \bigl(-\frac{1}{4}\operatorname{sech}^2\frac{E_{\mathbf{k}}}{2T}\bigr) \cdot \frac{dy}{dT}$ עם $E_{\mathbf{k}}\frac{\partial E_{\mathbf{k}}}{\partial \Delta}\frac{d\Delta}{dT} = \Delta\frac{d\Delta}{dT} = \frac{1}{2}\frac{d(\Delta^2)}{dT}$ משחזרת במדויק את~\eqref{eq:cv-general}.
+\end{aibox}
+
+כדי להעריך את~\eqref{eq:cv-general} בגבולות טמפרטורה שונים, יש להכיר את התנהגות הפער $\Delta(T)$ המתקבל מפתרון משוואת הפער~\eqref{eq:gap-canonical} לכל $0 \le T \le T_c$ (איור~\ref{fig:delta-T-dos}, סעיף \textenglish{(a)}). בין שני הגבולות האנליטיים שפתרנו --- $\Delta(0) \approx 2\omega_D e^{-1/\lambda}$ ב-$T=0$ ו-$\Delta(T_c) = 0$ ב-$T = T_c$ --- מתקבלת עקומה מונוטונית יורדת ששיפועה בקרבת $T = 0$ שטוח במיוחד (תיקונים מדוכאים אקספוננציאלית ב-$e^{-\Delta(0)/T}$), ואילו בקרבת $T_c$ היא צונחת בחדות לאפס.
+
+בתחום הטמפרטורות הנמוכות $T \ll T_c$, השטיחות הקיצונית של $\Delta(T) \approx \Delta(0)$ מאפשרת להזניח את האיבר השני $-\frac{T}{2}\frac{d(\Delta^2)}{dT}$ ב-\eqref{eq:cv-general}. כדי להמיר את הסיכום על $\mathbf{k}$ לאינטגרל על אנרגיית הקוואזי-חלקיקים $\varepsilon = E_{\mathbf{k}} \in [\Delta, \sqrt{\omega_D^2 + \Delta^2}]$, מגדירים את \textbf{צפיפות המצבים של עירורי הבוגוליובוב} ליחידת נפח (עבור מין יחיד, $\varepsilon > 0$):
+\begin{equation}
+\label{eq:qp-dos-def}
+\nu_{\mathrm{qp}}(\varepsilon) \equiv \frac{1}{L^3}\sum_{\mathbf{k}} \delta(\varepsilon - E_{\mathbf{k}}),
+\end{equation}
+וכך מתקבל ביטוי אינטגרלי ישיר לקיבול החום ליחידת נפח ($c_V \equiv C_V/L^3$) בתחום $T \ll T_c$:
+\begin{equation}
+\label{eq:cv-low-T-setup}
+c_V \simeq 2 \int_{\Delta}^{\sqrt{\omega_D^2 + \Delta^2}} \frac{\operatorname{sech}^2\!\left(\frac{\varepsilon}{2T}\right)}{4T^2}\,\varepsilon^2\,\nu_{\mathrm{qp}}(\varepsilon)\,d\varepsilon
+\qquad (T \ll T_c).
+\end{equation}
+אינטגרל זה כבר מרמז על ההתנהגות האופיינית לעל-מוליך בטמפרטורות נמוכות: כיוון שגבול האינטגרציה התחתון הוא $\varepsilon = \Delta \gg T$, המקדם $\operatorname{sech}^2(\varepsilon/(2T)) \sim e^{-\varepsilon/T}$ מדכא את קיבול החום באופן מעריכי ($\propto e^{-\Delta/T}$), בניגוד מוחלט להתנהגות הליניארית $c_V = \gamma T$ של מתכת רגילה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_delta_T_dos_preview.pdf}
+\end{english}
+\caption{תלות הפער בטמפרטורה ותצוגה מקדימה לצפיפות המצבים העל-מוליכה. (סעיף \textenglish{(a)}) פתרון נומרי מדויק של משוואת הפער $\Delta(T)/\Delta(0)$ כפונקציה של $T/T_c$ (כחול מלא), המדגים את הפלטו השטוח בתחום $T \ll T_c$ (כתום, שבו $\frac{d(\Delta^2)}{dT} \approx 0$) ואת הירידה התלולה לאפס ב-$T = T_c$ (אדום). (סעיף \textenglish{(b)}) צפיפות המצבים הדו-צדדית למנהור $\nu_{\mathrm{tun}}(\varepsilon)/N(0)$: בעל-מוליך \textenglish{BCS} אידיאלי (כחול מלא) הצפיפות מתאפסת בתוך הפער $|\varepsilon| < \Delta$ ומתבדרת בשולי הפער $\varepsilon = \pm\Delta$, תוך שאיפה לערך המתכת הרגילה $1$ (אפור מנוקד) באנרגיות גבוהות; מריחה ניסיונית במדידות \textenglish{STM} (אדום מקווקו) מעגלת את הפסגות החדות לפסגות קוהרנטיות סופיות.}
+\label{fig:delta-T-dos}
+\end{figure}
+
+\subsection[תצוגה מקדימה של צפיפות המצבים העל-מוליכה ומדידות מנהור \textenglish{STM}]{תצוגה מקדימה של צפיפות המצבים העל-מוליכה ומדידות מנהור \textenglish{STM}\timestamp{02:03:20}}
+
+לחישוב המפורש של אינטגרל קיבול החום~\eqref{eq:cv-low-T-setup} (וגם לניתוח קפיצת קיבול החום בקרבת $T_c$, שיפותחו במלואם בהרצאה הבאה), נדרשת צפיפות המצבים העל-מוליכה. כחתימה להרצאה זו נעמוד איכותית על תכונותיה הניסיוניות הבולטות של צפיפות המצבים החד-חלקיקית הדו-צדדית למנהור $\nu_{\mathrm{tun}}(\varepsilon)$ (שעבורה לכל אנרגיה חיובית $\varepsilon > 0$ מתקיים $\nu_{\mathrm{qp}}(\varepsilon) = \nu_{\mathrm{tun}}(+\varepsilon) + \nu_{\mathrm{tun}}(-\varepsilon) = 2\nu_{\mathrm{tun}}(\varepsilon)$, שכן גם מצבי חלקיקים $\epsilon_{\mathbf{k}} > 0$ וגם מצבי חורים $\epsilon_{\mathbf{k}} < 0$ מתמפים לאותה אנרגיית עירור חיובית $E_{\mathbf{k}} = \varepsilon$):
+\begin{itemize}
+  \item \textbf{פער מלא בתוך $|\varepsilon| < \Delta$:} אין כל מצבים חד-חלקיקיים זמינים בתוך הפער, ולכן $\nu_{\mathrm{tun}}(\varepsilon) = 0$ עבור $|\varepsilon| < \Delta$.
+  \item \textbf{התבדרות בשולי הפער (פסגות קוהרנטיות ב-$\varepsilon = \pm\Delta$):} המצבים "שנדחקו" מתוך חלון הפער אינם נעלמים (שימור מספר המצבים הכולל) אלא מצטופפים מיד מחוץ לפער, ויוצרים התבדרות חדה בשני הצדדים $\varepsilon \to \pm\Delta$ (איור~\ref{fig:delta-T-dos}, סעיף \textenglish{(b)}). באנרגיות גבוהות $|\varepsilon| \gg \Delta$, חוזרת הצפיפות אסימפטוטית לערך המתכת הרגילה, $\nu_{\mathrm{tun}}(\varepsilon)/N(0) \to 1$.
+  \item \textbf{חתימה ניסיונית במנהור \textenglish{STM}:} בניסויי מיקרוסקופ מנהור סורק (\textenglish{STM}), שבהם המוליכות הדיפרנציאלית $dI/dV$ משקפת ישירות את $\nu_{\mathrm{tun}}(\varepsilon)$, מנגנוני מריחה פיזיקליים (טמפרטורה סופית או זמן חיים סופי של קוואזי-חלקיקים) מעגלים את ההתבדרויות החדות לצורת "קרניים" סימטריות סביב $\pm\Delta$ עם שקע עמוק בפער --- אחת החתימות הניסיוניות המובהקות ביותר של תורת \textenglish{BCS}.
+\end{itemize}
+
+\end{document}

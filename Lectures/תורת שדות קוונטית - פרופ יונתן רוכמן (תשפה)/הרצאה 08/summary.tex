@@ -1,0 +1,702 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{8}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=0DL53I9wCTI}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 8: תורת התגובה הלינארית — נוסחת קובו, דיסיפציה, משפט הפלקטואציה-דיסיפציה ואנליטיות}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+\usetikzlibrary{decorations.markings}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.12cm}
+  {\rule{\textwidth}{1.6pt}}\\[0.50em]
+  {\Large תורת שדות קוונטית}\\[0.32em]
+  {\LARGE\bfseries הרצאה 8: תורת התגובה הלינארית --- נוסחת קובו,\\[0.14em] דיסיפציה, משפט הפלקטואציה--דיסיפציה ואנליטיות}\\[0.50em]
+  {\normalsize פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 5.6.2025}\\[0.40em]
+  {\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.16cm}
+
+\begin{glancebox}
+  \begin{itemize}\setlength{\itemsep}{2.2pt}\setlength{\parskip}{0pt}
+    \item \textbf{משוואת התנועה בתמונת האינטראקציה וטור דייסון:} עבור הפיצול $\hat{H}(t)=\hat{H}_0+\hat{V}(t)$, המצב בתמונת האינטראקציה $|\psi_I(t)\rangle = \hat{U}(t)|\psi(0)\rangle$ מתפתח אך ורק תחת ההפרעה $\hat{V}_I(t)=e^{i\hat{H}_0 t}\hat{V}(t)e^{-i\hat{H}_0 t}$:
+    \[
+      \frac{\partial}{\partial t}|\psi_I(t)\rangle = -i\hat{V}_I(t)|\psi_I(t)\rangle\,,
+      \qquad
+      \hat{U}(t) = \mathcal{T}\exp\!\left[-i\int_0^t dt'\,\hat{V}_I(t')\right]\,,
+    \]
+    כאשר סימטריית הסידור בזמן הופכת את תחום האינטגרציה המשולשי $0 \le t_2 \le t_1 \le t$ למכפלה מלאה בפקטור $1/n!$.
+    \item \textbf{נוסחת קובו (\textenglish{Kubo Formula}):} פיתוח לינארי ב-$\hat{V}_I(t)=-\int dx\,f(x,t)\hat{\phi}_I(x,t)$ קובע כי פונקציית התגובה המושהית היא תכונה אינטרינזית של מערכת שיווי המשקל $\hat{H}_0$ ואינה תלויה באילוץ החיצוני:
+    \[
+      \chi(t-t';\,x-x') = i\theta(t-t')\,\bigl\langle\bigl[\hat{\phi}_I(x,t),\,\hat{\phi}_I(x',t')\bigr]\bigr\rangle_0\,,
+      \qquad
+      \delta\phi(\omega,\vec{q}) = \chi(\omega,\vec{q})\,f(\omega,\vec{q})\,.
+    \]
+    \item \textbf{דיסיפציה של אנרגיה והחלק הדיסיפטיבי $\chi''$:} מהגדרת $\chi''(R,\tau)\equiv\frac{1}{2}\langle[\hat{\phi}_I(x,t),\hat{\phi}_I(x',t')]\rangle_0$ (כך ש-$\chi(R,\tau)=2i\theta(\tau)\chi''(R,\tau)$) ושימוש באנטי-סימטריה $\chi''(-\tau)=-\chi''(\tau)$, ההספק הממוצע הנבלע תחת אילוץ מונוכרומטי $f(t)=\frac{1}{2}(f_\omega e^{i\omega t}+f_\omega^* e^{-i\omega t})$ נקבע כולו על ידי $\chi''(\omega)=\operatorname{Im}\chi(\omega)$:
+    \[
+      \overline{P} = \overline{\frac{dE}{dt}} = \frac{\omega}{2}\,|f_\omega|^2\,\chi''(\omega) \ge 0\,.
+    \]
+    \item \textbf{תנאי \textenglish{KMS} ומשפט הפלקטואציה--דיסיפציה (\textenglish{FDT}):} בשיווי משקל תרמי ($\hat{\rho}_0=e^{-\beta\hat{H}_0}/Z$), ציקליות העקבה והזזה בזמן מדומה ($t\to t+i\beta$) מניבות את יחס המאזן המפורט עבור גורם המבנה הדינמי $S(x-x',t-t')=\langle\delta\hat{\phi}(x,t)\delta\hat{\phi}(x',t')\rangle_0$, וממנו נובע משפט הפלקטואציה--דיסיפציה:
+    \[
+      S(x-x',\omega) = e^{\beta\omega}\,S(x'-x,-\omega)
+      \quad\Longrightarrow\quad
+      \chi''(x-x',\omega) = \frac{1}{2}\left(1-e^{-\beta\omega}\right)S(x-x',\omega)\,.
+    \]
+    יחס זה מקשר בין תנודות ספונטניות לבין בליעת אנרגיה, מדגים בליעה לעומת פליטה מאולצת, ומבטיח התאמה לחוק השני של התרמודינמיקה.
+    \item \textbf{אנליטיות בחצי המישור העליון מסיבתיות:} הדרישה הסיבתית $\chi(\tau<0)=0$ גוררת, הן מסגירת מסלול אינטגרציה בחצי המישור העליון והן ישירות מהתמרת לפלס--פורייה $\chi(z)=\int_0^\infty d\tau\,\chi(\tau)e^{iz\tau}$, כי \textbf{$\chi(z)$ אנליטית בכל חצי המישור העליון $\operatorname{Im}z>0$} ודועכת לאפס כש-$|z|\to\infty$ בו --- הבסיס ליחסי קרמרס--קרוניג ולהמשכה האנליטית ממרחב מצוברה.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה ממשיך ישירות מן ההצגה הפורמלית של תמונת האינטראקציה בסוף הרצאה~\textenglish{7}, ומפתח את עמודי התווך של תורת התגובה הלינארית בשיווי משקל: נוסחת קובו, בליעת הספק, משפט הפלקטואציה--דיסיפציה והמבנה האנליטי הנובע מסיבתיות.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\vspace{0.35cm}
+
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{11.5cm} >{\centering\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{משמעות פיזיקלית / מתמטית} & \textbf{סימון} \\
+\midrule
+ההמילטוניאן הכולל: $\hat{H}_0$ חלק בלתי-תלוי בזמן (היכול לכלול אינטראקציות פנימיות) ו-$\hat{V}(t) = -\int_0^L dx\,f(x,t)\hat{\phi}(x)$ הפרעת האילוץ החיצונית. & $\hat{H}(t),\, \hat{H}_0,\, \hat{V}(t)$ \\
+שדה האילוץ הקלאסי הממשי, אופרטור השדה הקוונטי המצומד אליו וסטיית התנודה מאפס שיווי המשקל $\delta\hat{\phi}(x,t)=\hat{\phi}(x,t)-\langle\hat{\phi}\rangle_0$. & $f(x,t),\, \hat{\phi}(x),\, \delta\hat{\phi}(x,t)$ \\
+אופרטור ומצב בתמונת האינטראקציה: $\hat{O}_I(t)=e^{i\hat{H}_0 t}\hat{O}e^{-i\hat{H}_0 t}$, $|\psi_I(t)\rangle=\hat{U}(t)|\psi(0)\rangle$ (ביחידות $\hbar=1$, $k_B=1$). & $\hat{O}_I(t),\, |\psi_I(t)\rangle$ \\
+אופרטור ההתפתחות בתמונת האינטראקציה $\hat{U}(t) \equiv e^{i\hat{H}_0 t}\hat{U}_S(t,0) = \mathcal{T}\exp\bigl[-i\int_0^t dt'\,\hat{V}_I(t')\bigr]$, ו-$\mathcal{T}$ אופרטור הסידור בזמן. & $\hat{U}(t),\, \hat{U}_S(t,0),\, \mathcal{T}$ \\
+ממוצע במצב שיווי משקל תרמי ללא אילוץ: $\langle\hat{O}\rangle_0 = \frac{1}{Z}\operatorname{Tr}(e^{-\beta\hat{H}_0}\hat{O})$, עם $\beta = T^{-1}$ ו-$Z=\operatorname{Tr}(e^{-\beta\hat{H}_0})$. & $\langle\cdot\rangle_0,\, \beta,\, Z$ \\
+פונקציית התגובה הלינארית המושהית (הסוספטיביליות) במרחב-זמן ובמרחב פורייה (עם קואורדינטות יחסיות $R=x-x'$, $\tau=t-t'$). & $\chi(R,\tau),\, \chi(\omega,\vec{q})$ \\
+החלק הדיסיפטיבי (המדומה במרחב התדירות) $\chi''(R,\tau)=\frac{1}{2}\langle[\hat{\phi}_I(x,t),\hat{\phi}_I(x',t')]\rangle_0$ והחלק הראקטיבי $\chi'(\omega)=\operatorname{Re}\chi(\omega)$. & $\chi''(R,\tau),\, \chi'(\omega),\, \chi''(\omega)$ \\
+ההספק הרגעי המושקע במערכת $P(t)=\frac{dE}{dt}=\frac{d}{dt}\langle\hat{H}\rangle$ והספק הבליעה הממוצע על מחזור אילוץ $\overline{P}=\frac{\omega}{2\pi}\int_0^{2\pi/\omega}dt\,P(t)$. & $P(t),\, \overline{P}$ \\
+פונקציית קורלציית התנודות בשיווי משקל (גורם המבנה הדינמי עבור צפיפות): $S(x-x',t-t')=\langle\delta\hat{\phi}(x,t)\delta\hat{\phi}(x',t')\rangle_0$. & $S(R,\tau),\, S(R,\omega)$ \\
+פונקציית התפלגות בוז--איינשטיין $n_B(\omega)=(e^{\beta\omega}-1)^{-1}$ והתדירות המרוכבת להמשכה אנליטית $z=\operatorname{Re}z+i\operatorname{Im}z$. & $n_B(\omega),\, z$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+
+\section{תמונת האינטראקציה, טור דייסון ונוסחת קובו}
+
+\subsection[הגדרת מערכת התגובה הלינארית ושלוש התמונות]{הגדרת מערכת התגובה הלינארית ושלוש התמונות\timestamp{00:00:00}{0}}
+
+בהמשך לדיון בסוף הרצאה~\textenglish{7}, נתבונן במערכת קוונטית המתוארת בפורמליזם ההמילטוניאני על ידי המילטוניאן תלוי-זמן המתפרק לחלק בלתי-תלוי בזמן $\hat{H}_0$ ולהפרעת אילוץ חיצונית $\hat{V}(t)$:
+\begin{equation}
+  \hat{H}(t) = \hat{H}_0 + \hat{V}(t)\,,
+  \qquad
+  \hat{V}(t) = -\int_0^L dx\, f(x,t)\,\hat{\phi}(x)\,.
+  \label{eq:ham_setup}
+\end{equation}
+כאשר מדובר בתורת שדות, $\hat{\phi}(x)$ הוא אופרטור שדה התלוי באינדקס המרחבי $x$ (למשל, במקרה החופשי ניתן לדמיין שדה בוזוני הרמוני חד-ממדי $\hat{H}_0 = \int_0^L dx\,\bigl[\frac{\hat{\Pi}^2}{2M} + \frac{M c^2}{2}(\nabla\hat{\phi})^2\bigr]$), אך חשוב להדגיש כי \textbf{$\hat{H}_0$ אינו חייב להיות חופשי ויכול לכלול אינטראקציות פנימיות מורכבות ככל שנרצה}. המוסכמה של סימן המינוס ב-$\hat{V}(t)$ נובעת משיקולי אנרגיה פיזיקליים (כגון $-\mathbf{B}\cdot\hat{\mathbf{M}}$ למגנטיזציה בשדה מגנטי או $-\mathbf{E}\cdot\hat{\mathbf{d}}$ לדיפול חשמלי), כך ששדה חיצוני חיובי מוריד את האנרגיה עבור תגובה חיובית ומוביל לסוספטיביליות חיובית.
+
+מטרת תורת התגובה הלינארית היא לחשב את השינוי בערך התצפית של השדה, $\delta\phi(x,t) \equiv \langle\hat{\phi}(x,t)\rangle - \langle\hat{\phi}(x,t)\rangle_0$, \textbf{בסדר לינארי בשדה האילוץ החיצוני $f(x,t)$} (כלומר לינארי ב-$\hat{V}(t)$):
+\begin{equation}
+  \delta\phi(x,t) = \int_{-\infty}^{\infty} dt' \int_0^L dx'\, \chi(t-t';\,x-x')\,f(x',t')\,.
+  \label{eq:linear_response_conv}
+\end{equation}
+פונקציית התגובה $\chi(t-t';\,x-x')$ (הסוספטיביליות) מתפקדת כמעין פונקציית גרין מושהית המקשרת את האילוץ בנקודה $(x',t')$ לתגובה בנקודה $(x,t)$.
+
+כדי לבצע את הפיתוח ההפרעתי ב-$\hat{V}(t)$ בצורה נקייה, נרכז תחילה בטבלה~\ref{tab:three_pictures} את התפתחות המצבים והאופרטורים בשלוש התמונות הקוונטיות עבור $\hat{H}(t)$ תלוי-זמן כללי (ביחידות $\hbar=1$), כאשר $\hat{U}_S(t,0) = \mathcal{T}\exp\!\bigl[-i\int_0^t dt'\,\hat{H}(t')\bigr]$ הוא אופרטור ההתפתחות המלא המסודר בזמן (ועל כן $\hat{U}_S^\dagger(t,0)=\widetilde{\mathcal{T}}\exp\!\bigl[+i\int_0^t dt'\,\hat{H}(t')\bigr]$ עם סידור אנטי-כרונולוגי).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{>{\centering\arraybackslash}p{5.5cm} >{\centering\arraybackslash}p{6.6cm} >{\raggedleft\arraybackslash}p{2.9cm}}
+\toprule
+\textbf{התפתחות האופרטור} & \textbf{התפתחות פונקציית הגל} & \textbf{תמונה} \\
+\midrule
+$\hat{O}_S(t) = \hat{O}$ (קבוע) & $|\psi_S(t)\rangle = \mathcal{T}\exp\!\left[-i\int_0^t dt'\,\hat{H}(t')\right]|\psi(0)\rangle$ & שרדינגר \\
+$\hat{O}_H(t) = \hat{U}_S^\dagger(t,0)\,\hat{O}\,\hat{U}_S(t,0)$ & $|\psi_H(t)\rangle = |\psi(0)\rangle$ (קבוע) & הייזנברג \\
+$\hat{O}_I(t) = e^{i\hat{H}_0 t}\,\hat{O}\,e^{-i\hat{H}_0 t}$ & $|\psi_I(t)\rangle = e^{i\hat{H}_0 t}\,\mathcal{T}\exp\!\left[-i\int_0^t dt'\,\hat{H}(t')\right]|\psi(0)\rangle$ & אינטראקציה \\
+\bottomrule
+\end{tabular}
+\caption{התפתחות המצבים והאופרטורים בשלוש התמונות הקוונטיות עבור המילטוניאן תלוי-זמן $\hat{H}(t)=\hat{H}_0+\hat{V}(t)$.}
+\label{tab:three_pictures}
+\end{table}
+
+\subsection[משוואת התנועה בתמונת האינטראקציה וטור דייסון]{משוואת התנועה בתמונת האינטראקציה וטור דייסון\timestamp{00:07:10}{430}}
+
+כפי שהוכח בסוף הרצאה~\textenglish{7}, ערכי התצפית בכל שלוש התמונות זהים במדויק. יתרונה המכריע של תמונת האינטראקציה מתגלה כאשר גוזרים את $|\psi_I(t)\rangle$ לפי הזמן. נפעיל את הנגזרת $\frac{\partial}{\partial t}$ לפי כלל המכפלה על ההגדרה שבטבלה~\ref{tab:three_pictures}, תוך ניצול העובדה ש-$\hat{H}_0$ מתחלף עם עצמו וכי גזירת האקספוננט המסודר בזמן מורידה משמאל את $-i\hat{H}(t)$:
+\begin{align}
+  \frac{\partial}{\partial t}|\psi_I(t)\rangle
+  &= \frac{\partial}{\partial t}\!\left(e^{i\hat{H}_0 t}\,\mathcal{T}e^{-i\int_0^t dt'\,\hat{H}(t')}|\psi(0)\rangle\right) \nonumber\\
+  &= i\,e^{i\hat{H}_0 t}\bigl(\hat{H}_0 - \hat{H}(t)\bigr)\,\mathcal{T}e^{-i\int_0^t dt'\,\hat{H}(t')}|\psi(0)\rangle \nonumber\\
+  &= -i\,e^{i\hat{H}_0 t}\,\hat{V}(t)\,\underbrace{e^{-i\hat{H}_0 t}\,e^{i\hat{H}_0 t}}_{\idop}\,\mathcal{T}e^{-i\int_0^t dt'\,\hat{H}(t')}|\psi(0)\rangle\,,
+  \label{eq:eom_psiI_deriv}
+\end{align}
+כאשר הצבנו $\hat{H}_0 - \hat{H}(t) = -\hat{V}(t)$ והכנסנו את אופרטור היחידה $e^{-i\hat{H}_0 t}e^{i\hat{H}_0 t}=\idop$.
+
+\begin{defbox}{משוואת שרדינגר בתמונת האינטראקציה}
+פונקציית הגל בתמונת האינטראקציה מקיימת משוואת תנועה הנשלטת \textbf{אך ורק על ידי ההפרעה} כשהיא מפותחת תחת $\hat{H}_0$:
+\begin{equation}
+  \frac{\partial}{\partial t}|\psi_I(t)\rangle = -i\,\hat{V}_I(t)\,|\psi_I(t)\rangle\,,
+  \qquad
+  \hat{V}_I(t) \equiv e^{i\hat{H}_0 t}\,\hat{V}(t)\,e^{-i\hat{H}_0 t} = -\int_0^L dx\, f(x,t)\,\hat{\phi}_I(x,t)\,.
+  \label{eq:schrodinger_interaction}
+\end{equation}
+\end{defbox}
+
+יש לדייק בשתי נקודות יסודיות לגבי משוואה~\eqref{eq:schrodinger_interaction}:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{היכן מסתתר $\hat{H}_0$?} במבט ראשון נראה כאילו המצב מתפתח תחת המילטוניאן שהוא $\hat{V}$ בלבד, אולם $\hat{V}_I(t)$ כולל שתי תלויות זמן שונות: התלות החיצונית המפורשת ב-$f(x,t)$ והתלות הפנימית של האופרטור $\hat{\phi}_I(x,t)=e^{i\hat{H}_0 t}\hat{\phi}(x)e^{-i\hat{H}_0 t}$ הנובעת מ-$\hat{H}_0$.
+  \item \textbf{תקפות מדויקת ללא הנחת מצבים עצמיים או אדיאבטיות:} משוואה~\eqref{eq:schrodinger_interaction} היא משוואת שרדינגר תלוית-זמן \textbf{מדויקת לכל מצב קוונטי $|\psi(0)\rangle$}, ואין לה שום קשר למצבים עצמיים של המילטוניאן תלוי-זמן או לקירוב אדיאבטי (שכן עבור המילטוניאן תלוי-זמן, רמות אנרגיה רגעיות $E(t)$ מגדירות רק קירוב אדיאבטי ואינן פתרון מדויק).
+\end{enumerate}
+
+נגדיר כעת את \textbf{אופרטור ההתפתחות בתמונת האינטראקציה}:
+\begin{equation}
+  \hat{U}(t) \equiv e^{i\hat{H}_0 t}\,\hat{U}_S(t,0) = e^{i\hat{H}_0 t}\,\mathcal{T}e^{-i\int_0^t dt'\,\hat{H}(t')}\,,
+  \qquad
+  |\psi_I(t)\rangle = \hat{U}(t)|\psi(0)\rangle\,,
+  \qquad
+  \hat{U}(0) = \idop\,.
+  \label{eq:U_def}
+\end{equation}
+מאחר שמשוואה~\eqref{eq:schrodinger_interaction} תקפה לכל $|\psi(0)\rangle$, האופרטור $\hat{U}(t)$ מקיים את המשוואה הדיפרנציאלית
+\begin{equation}
+  \frac{\partial}{\partial t}\hat{U}(t) = -i\,\hat{V}_I(t)\,\hat{U}(t)\,,
+  \label{eq:U_ode}
+\end{equation}
+ואינטגרציה של שני האגפים מ-$0$ עד $t$ עם תנאי ההתחלה $\hat{U}(0)=\idop$ מניבה משוואה אינטגרלית עקבית-עצמית:
+\begin{equation}
+  \hat{U}(t) = \idop - i\int_0^t dt_1\,\hat{V}_I(t_1)\,\hat{U}(t_1)\,.
+  \label{eq:U_integral}
+\end{equation}
+הצבה חוזרת ונשנית של~\eqref{eq:U_integral} בתוך עצמה בונה את \textbf{טור דייסון} (\textenglish{Dyson series}):
+\begin{equation}
+  \hat{U}(t) = \idop - i\int_0^t dt_1\,\hat{V}_I(t_1) + (-i)^2\int_0^t dt_1\int_0^{t_1} dt_2\,\hat{V}_I(t_1)\hat{V}_I(t_2) + \dots
+  \label{eq:dyson_nested}
+\end{equation}
+באיבר מסדר שני, תחום האינטגרציה הוא המשולש התחתון $0 \le t_2 \le t_1 \le t$ (איור~\ref{fig:dyson_triangle}), כך ש-$\hat{V}_I(t_1)$ (המאוחר יותר) פועל תמיד משמאל ל-$\hat{V}_I(t_2)$ (המוקדם יותר). מאחר ש-$\hat{V}_I(t_1)$ ו-$\hat{V}_I(t_2)$ אינם מתחלפים בהכרח בזמנים שונים, אם נשלים את האינטגרל לריבוע המלא $[0,t]\times[0,t]$ תוך הפעלת \textbf{אופרטור הסידור בזמן} $\mathcal{T}$,
+\begin{equation}
+  \mathcal{T}\bigl[\hat{O}(t_1)\hat{O}(t_2)\bigr] \equiv \theta(t_1-t_2)\,\hat{O}(t_1)\hat{O}(t_2) + \theta(t_2-t_1)\,\hat{O}(t_2)\hat{O}(t_1)\,,
+  \label{eq:time_ordering_def}
+\end{equation}
+האינטגרנד הופך לסימטרי לחלוטין תחת החלפת $t_1 \leftrightarrow t_2$, ולכן שני חצאי הריבוע תורמים באופן זהה ויש לחלק בפקטור $2!$ (ובסדר $n$ יש $n!$ סימפלקסים שווי-תרומה, ולכן מחלקים בפקטור $n!$). כך מתקבל הייצוג הסגור:
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % Left: Nested triangle 0 <= t2 <= t1 <= t
+  \begin{scope}[shift={(0,0)}]
+    \fill[navy!16] (0,0) -- (3.0,0) -- (3.0,3.0) -- cycle;
+    \draw[slate!65, dashed, line width=0.7pt] (0,3.0) -- (3.0,3.0) -- (3.0,0);
+    \draw[navy, line width=1.1pt] (0,0) -- (3.0,3.0);
+    \draw[-{Stealth[length=5pt]}, thick] (-0.2,0) -- (3.6,0) node[right] {$t_1$};
+    \draw[-{Stealth[length=5pt]}, thick] (0,-0.2) -- (0,3.55) node[above] {$t_2$};
+    \node[below] at (3.0,-0.08) {$t$};
+    \node[left] at (-0.08,3.0) {$t$};
+    \node[navy, font=\small, align=center] at (2.06,0.82) {$t_1 > t_2$\\$\hat{V}_I(t_1)\hat{V}_I(t_2)$};
+    \node[slate, font=\footnotesize] at (0.98,2.22) {$t_2 > t_1$};
+    \node[below, font=\small, navy] at (1.5,-0.55) {$\displaystyle\int_0^t dt_1 \int_0^{t_1} dt_2\,\hat{V}_I(t_1)\hat{V}_I(t_2)$};
+  \end{scope}
+
+  % Equals sign in between
+  \node[font=\large, navy] at (4.7,1.5) {$=\;\dfrac{1}{2!}\;\times$};
+
+  % Right: Symmetrized full square [0,t]^2 with T-ordering
+  \begin{scope}[shift={(6.1,0)}]
+    \fill[navy!16] (0,0) -- (3.0,0) -- (3.0,3.0) -- cycle;
+    \fill[ochre!20] (0,0) -- (0,3.0) -- (3.0,3.0) -- cycle;
+    \draw[slate!75, line width=0.8pt] (0,3.0) -- (3.0,3.0) -- (3.0,0);
+    \draw[burgundy, dashed, line width=1.0pt] (0,0) -- (3.0,3.0);
+    \draw[-{Stealth[length=5pt]}, thick] (-0.2,0) -- (3.6,0) node[right] {$t_1$};
+    \draw[-{Stealth[length=5pt]}, thick] (0,-0.2) -- (0,3.55) node[above] {$t_2$};
+    \node[below] at (3.0,-0.08) {$t$};
+    \node[left] at (-0.08,3.0) {$t$};
+    \node[navy, font=\footnotesize, align=center] at (2.14,0.74) {$t_1 > t_2$\\$\hat{V}_I(t_1)\hat{V}_I(t_2)$};
+    \node[ochre!85!black, font=\footnotesize, align=center] at (0.86,2.26) {$t_2 > t_1$\\$\hat{V}_I(t_2)\hat{V}_I(t_1)$};
+    \node[below, font=\small, navy] at (1.5,-0.55) {$\displaystyle\int_0^t dt_1 \int_0^{t} dt_2\,\mathcal{T}\bigl[\hat{V}_I(t_1)\hat{V}_I(t_2)\bigr]$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{סימטריזציה גאומטרית של האינטגרל הכפול בטור דייסון~\eqref{eq:dyson_nested}: תחום המשולש המסודר $0 \le t_2 \le t_1 \le t$ (משמאל) מהווה בדיוק מחצית מן הריבוע $[0,t]^2$ לאחר הפעלת אופרטור הסידור בזמן $\mathcal{T}$ (מימין), ובהכללה לסדר $n$ מתקבל הפקטור $1/n!$.}
+\label{fig:dyson_triangle}
+\end{figure}
+
+\begin{defbox}{האקספוננט המסודר בזמן והקשר לתמונת הייזנברג}
+אופרטור ההתפתחות בתמונת האינטראקציה ניתן על ידי האקספוננט המסודר בזמן, ומקשר בין אופרטור בתמונת הייזנברג המלאה $\hat{O}_H(t)$ לבין אופרטור בתמונת האינטראקציה $\hat{O}_I(t)$:
+\begin{equation}
+  \hat{U}(t) = \mathcal{T}\exp\!\left[-i\int_0^t dt'\,\hat{V}_I(t')\right]\,,
+  \qquad
+  \hat{O}_H(t) = \hat{U}^\dagger(t)\,\hat{O}_I(t)\,\hat{U}(t)\,.
+  \label{eq:U_texp_and_OH}
+\end{equation}
+\end{defbox}
+
+הקשר $\hat{O}_H(t)=\hat{U}^\dagger(t)\hat{O}_I(t)\hat{U}(t)$ נובע מיידית מן ההגדרות, שכן
+\[
+  \hat{U}^\dagger(t)\,\hat{O}_I(t)\,\hat{U}(t)
+  = \hat{U}_S^\dagger(t,0)\,e^{-i\hat{H}_0 t}\!\left(e^{i\hat{H}_0 t}\hat{O}e^{-i\hat{H}_0 t}\right)e^{i\hat{H}_0 t}\,\hat{U}_S(t,0)
+  = \hat{U}_S^\dagger(t,0)\,\hat{O}\,\hat{U}_S(t,0)
+  = \hat{O}_H(t)\,,
+\]
+וכוחו המעשי בכך שהוא מאפשר לפתח את $\hat{U}(t)$ בצורה שיטתית לסדר הרצוי ב-$\hat{V}_I$.
+
+\subsection[פיתוח הפרעתי לינארי, נוסחת קובו ותכונות מבניות]{פיתוח הפרעתי לינארי, נוסחת קובו ותכונות מבניות\timestamp{00:26:05}{1565}}
+
+עד לשלב זה כל הביטויים היו מדויקים לחלוטין. כעת ניישם את \textbf{קירוב התגובה הלינארית} על ידי פיתוח $\hat{U}(t)$ ו-$\hat{U}^\dagger(t)$ לסדר ראשון ב-$\hat{V}_I$:
+\begin{align}
+  \langle\hat{\phi}(x,t)\rangle
+  &= \langle\psi(0)|\hat{U}^\dagger(t)\,\hat{\phi}_I(x,t)\,\hat{U}(t)|\psi(0)\rangle \nonumber\\
+  &= \langle\psi(0)|\!\left(\idop + i\int_0^t dt'\,\hat{V}_I(t') + \dots\right)\hat{\phi}_I(x,t)\!\left(\idop - i\int_0^t dt'\,\hat{V}_I(t') + \dots\right)\!|\psi(0)\rangle \nonumber\\
+  &= \langle\psi(0)|\hat{\phi}_I(x,t)|\psi(0)\rangle + i\int_0^t dt'\,\langle\psi(0)|\bigl[\hat{V}_I(t'),\,\hat{\phi}_I(x,t)\bigr]|\psi(0)\rangle + \mathcal{O}(V^2)\,.
+  \label{eq:kubo_step1}
+\end{align}
+האיבר הראשון $\langle\hat{\phi}_I(x,t)\rangle_0 \equiv \langle\psi(0)|\hat{\phi}_I(x,t)|\psi(0)\rangle$ הוא בדיוק ערך התצפית של השדה \textbf{בהיעדר האילוץ החיצוני} (כאשר ההתפתחות נקבעת על ידי $\hat{H}_0$ בלבד; יצוין שאם המצב ההתחלתי אינו מצב עצמי של $\hat{H}_0$, למשל מצב קוהרנטי במתנד הרמוני, גם איבר זה יכול להיות תלוי-זמן). נציב כעת את צורת האילוץ $\hat{V}_I(t') = -\int_0^L dx'\,f(x',t')\hat{\phi}_I(x',t')$ (ונקח את תחילת הפעלת האילוץ ב-$t_0 \to -\infty$):
+\begin{align}
+  \delta\phi(x,t) \equiv \langle\hat{\phi}(x,t)\rangle - \langle\hat{\phi}_I(x,t)\rangle_0
+  &= -i\int_{-\infty}^t dt'\int_0^L dx'\,\bigl\langle\bigl[\hat{\phi}_I(x',t'),\,\hat{\phi}_I(x,t)\bigr]\bigr\rangle_0\,f(x',t') \nonumber\\
+  &= i\int_{-\infty}^{\infty} dt'\int_0^L dx'\,\theta(t-t')\,\bigl\langle\bigl[\hat{\phi}_I(x,t),\,\hat{\phi}_I(x',t')\bigr]\bigr\rangle_0\,f(x',t')\,,
+  \label{eq:kubo_step2}
+\end{align}
+כאשר בשורה השנייה הפכנו את סדר הקומוטטור ($-[A,B]=+[B,A]$) והרחבנו את גבול האינטגרציה העליון ל-$\infty$ באמצעות פונקציית המדרגה של הביסייד $\theta(t-t')$. בהשוואה להגדרת התגובה הלינארית~\eqref{eq:linear_response_conv} מתקבלת התוצאה המרכזית:
+
+\begin{defbox}{נוסחת קובו (\textenglish{Kubo Formula}) לפונקציית התגובה הלינארית}
+פונקציית התגובה המושהית של שדה $\hat{\phi}$ לאילוץ חיצוני המצומד דרך $\hat{V}(t)=-\int dx\,f(x,t)\hat{\phi}(x)$ היא ערך התצפית של קומוטטור השדות המתפתחים תחת $\hat{H}_0$ בלבד:
+\begin{equation}
+  \chi(t-t';\,x-x') = i\theta(t-t')\,\bigl\langle\bigl[\hat{\phi}_I(x,t),\,\hat{\phi}_I(x',t')\bigr]\bigr\rangle_0\,.
+  \label{eq:kubo_formula}
+\end{equation}
+\end{defbox}
+
+לנוסחת קובו~\eqref{eq:kubo_formula} ארבע תכונות מבניות ועקרוניות החיוניות להמשך הפיתוח:
+\begin{enumerate}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{מצב התחלתי כללי ומצב תרמי מעורב:} הגזירה אינה תלויה בזהות המצב ההתחלתי, ולכן מתאימה לכל מצב טהור או למצב מעורב (מטריצת צפיפות). בפרט, במערכות בשיווי משקל תרמי בטמפרטורה $T=\beta^{-1}$ מחליפים את ערך התצפית בממוצע הקנוני:
+  \begin{equation}
+    \langle\hat{O}\rangle_0 = \frac{1}{Z}\operatorname{Tr}\!\left(e^{-\beta\hat{H}_0}\hat{O}\right)\,,
+    \qquad
+    Z = \operatorname{Tr}\!\left(e^{-\beta\hat{H}_0}\right)\,.
+    \label{eq:thermal_avg}
+  \end{equation}
+  \item \textbf{אינווריאנטיות להזזה ומשפט הקונבולוציה:} התלות של $\chi$ בהפרשים $t-t'$ ו-$x-x'$ בלבד מבטאת אינווריאנטיות להזזות בזמן ובמרחב (שימור אנרגיה ותנע). כאשר סימטריות אלו מתקיימות, משפט הקונבולוציה מפרק את משוואה~\eqref{eq:linear_response_conv} במרחב פורייה למכפלה אלגברית פשוטה:
+  \begin{equation}
+    \delta\phi(\omega,\vec{q}) = \chi(\omega,\vec{q})\,f(\omega,\vec{q})\,.
+    \label{eq:lr_fourier}
+  \end{equation}
+  בהיעדר סימטריית הזזה (למשל בנוכחות אי-סדר או סריג), $\chi$ תלויה בשתי הקואורדינטות בנפרד, $\chi(t,t';x,x')$, ויש לנקוט זהירות במעבר למרחב פורייה.
+  \item \textbf{מבנה של פונקציית גרין ומדויקות בתורות גאוסיות:} משוואה~\eqref{eq:kubo_formula} היא פונקציית גרין מושהית של השדה $\hat{\phi}$. בתורה גאוסית (ריבועית בשדות), משוואות התנועה הן לינאריות מראש, ולכן התגובה הלינארית אינה קירוב אלא תוצאה \textbf{מדויקת} לכל עוצמת אילוץ $f$.
+  \item \textbf{אי-תלות בשדה האילוץ --- מדידה לא-פולשנית של שיווי משקל:} $\chi$ נקבעת אך ורק על ידי ההמילטוניאן הבלתי-מופרע $\hat{H}_0$ ואינה תלויה ב-$f(x,t)$. משום כך, תגובה לינארית היא \textbf{גלאי לא-פולשני} (\textenglish{non-invasive probe}) החושף את ספקטרום העירורים והתכונות הפנימיות של מצב שיווי המשקל (לרבות תכונות טופולוגיות כגון מספר צ'רן ועקמומיות ברי במוליכות הול הקוונטית). לעומת זאת, תופעות שבהן השדה עצמו משנה את הסוספטיביליות, יוצר מסלולים גאומטריים לא-לינאריים או מוציא את המערכת משיווי משקל חורגות מתורת התגובה הלינארית. יש גם לציין כי בהולכה תרמית, השדה המניע הוא גרדיאנט הטמפרטורה $\nabla T$ ולא הטמפרטורה $T$ עצמה (אף שמוליכות החום $\kappa(T)$ תלויה בטמפרטורת הרקע), והטיפול בגרדיאנט טמפרטורה עדין במיוחד משום שאינו מופיע ישירות כאיבר צימוד מפורש בהמילטוניאן.
+\end{enumerate}
+
+\begin{rulebox}{עקרון מפתח: מה לינארי ומה מדויק בנוסחת קובו?}
+בנוסחת קובו~\eqref{eq:kubo_formula} מתבצע פיתוח הפרעתי \textbf{אך ורק באילוץ החיצוני $\hat{V}(t)$} (לינארי ב-$f$), בעוד שכל האינטראקציות הפנימיות בתוך $\hat{H}_0$ נשמרות \textbf{במלואן ללא קירוב}. האתגר החישובי עובר אפוא לחישוב פונקציית הקורלציה של שיווי המשקל $\langle[\hat{\phi}_I(x,t),\hat{\phi}_I(x',t')]\rangle_0$ תחת $\hat{H}_0$ (למשל באמצעות שיטות דיאגרמטיות במרחב מצוברה).
+\end{rulebox}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{דיסיפציה של אנרגיה והתגובה הדיסיפטיבית $\chi''$}
+
+\subsection[קצב השקעת האנרגיה והגדרת החלק הדיסיפטיבי]{קצב השקעת האנרגיה והגדרת החלק הדיסיפטיבי\timestamp{00:44:50}{2690}}
+
+כאשר מופעל אילוץ חיצוני תלוי-זמן $f(x,t)$, הוא מבצע עבודה ומזרים אנרגיה אל תוך המערכת. כדי לכמת את \textbf{דיסיפציית האנרגיה} (\textenglish{dissipation}), נבחן את ההספק הרגעי המושקע במערכת, כלומר קצב השינוי בזמן של ערך התצפית של ההמילטוניאן הכולל:
+\begin{equation}
+  P(t) \equiv \frac{dE}{dt} = \frac{d}{dt}\langle\hat{H}(t)\rangle = \left\langle\frac{\partial\hat{H}(t)}{\partial t}\right\rangle = -\int_0^L dx\,\dot{f}(x,t)\,\langle\hat{\phi}(x,t)\rangle\,,
+  \label{eq:power_instant}
+\end{equation}
+כאשר הסימן השלילי נובע מ-$\hat{V}(t)=-\int_0^L dx\,f(x,t)\hat{\phi}(x)$ ו-$\dot{f}(x,t)\equiv\frac{\partial f}{\partial t}$.
+
+\begin{aibox}{מדוע מתקיים $\frac{d}{dt}\langle\hat{H}(t)\rangle = \left\langle\frac{\partial\hat{H}}{\partial t}\right\rangle$ ללא גזירת $\langle\hat{\phi}(x,t)\rangle$?}
+במבט ראשון עשוי להתעורר ספק מדוע בגזירת $\langle\hat{H}(t)\rangle = \langle\hat{H}_0\rangle - \int dx\,f(x,t)\langle\hat{\phi}(x,t)\rangle$ איננו גוזרים גם את התלות בזמן של ערך התצפית $\langle\hat{\phi}(x,t)\rangle$. התשובה מתקבלת באופן מדויק וקצר בשתי התמונות:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{בתמונת שרדינגר:} האופרטור $\hat{\phi}(x)$ קבוע בזמן ורק $f(x,t)$ תלוי מפורשות בזמן, ואילו המצב מקיים $i\partial_t|\psi(t)\rangle=\hat{H}(t)|\psi(t)\rangle$ ו-$-i\partial_t\langle\psi(t)|=\langle\psi(t)|\hat{H}(t)$:
+  \[
+    \frac{d}{dt}\langle\psi(t)|\hat{H}(t)|\psi(t)\rangle
+    = \underbrace{i\langle\psi|\hat{H}^2|\psi\rangle}_{\langle\dot{\psi}|\hat{H}|\psi\rangle}
+      + \langle\psi|\frac{\partial\hat{H}}{\partial t}|\psi\rangle
+      \underbrace{- i\langle\psi|\hat{H}^2|\psi\rangle}_{\langle\psi|\hat{H}|\dot{\psi}\rangle}
+    = \left\langle\psi(t)\left|\frac{\partial\hat{H}(t)}{\partial t}\right|\psi(t)\right\rangle\,.
+  \]
+  התרומות מגזירת $|\psi(t)\rangle$ (האחראיות לשינוי ב-$\langle\hat{H}_0\rangle$ וב-$\langle\hat{\phi}(x,t)\rangle$) מבטלות זו את זו זהותית!
+  \item \textbf{בתמונת הייזנברג (משפט ארנפסט):} לכל אופרטור מתקיים $\frac{d\hat{O}_H}{dt} = i[\hat{H}_H,\hat{O}_H] + \left(\frac{\partial\hat{O}}{\partial t}\right)_H$, כאשר $\frac{\partial\hat{O}}{\partial t}$ מציין נגזרת לפי התלות \textbf{המפורשת} בזמן בלבד (לפני המעבר לתמונת הייזנברג). בהצבת $\hat{O}=\hat{H}$ מתאפס הקומוטטור $[\hat{H}_H,\hat{H}_H]=0$, ונותר $\frac{d\hat{H}_H}{dt} = \left(\frac{\partial\hat{H}}{\partial t}\right)_H = -\int dx\,\dot{f}(x,t)\hat{\phi}_H(x,t)$.
+\end{itemize}
+\end{aibox}
+
+נציב כעת את קירוב התגובה הלינארית~\eqref{eq:linear_response_conv} לתוך ביטוי ההספק~\eqref{eq:power_instant}:
+\begin{equation}
+  P(t) \approx -\int_0^L dx\,\dot{f}(x,t)\,\langle\hat{\phi}_I(x,t)\rangle_0
+  - \int_0^L dx\int_0^L dx'\int_{-\infty}^{\infty} dt'\,\dot{f}(x,t)\,\chi(t-t';\,x-x')\,f(x',t')\,.
+  \label{eq:power_lr}
+\end{equation}
+כדי להפריד בצורה שקופה בין תפקיד הסיבתיות ($\theta$) לבין תפקיד הקומוטטור בבליעת האנרגיה, נגדיר פונקציית עזר (שבמרחב התדירות תתגלה כחלק המדומה של $\chi(\omega)$) תוך שימוש בקיצור $R \equiv x-x'$ ו-$\tau \equiv t-t'$:
+
+\begin{defbox}{הגדרת פונקציית התגובה הדיסיפטיבית $\chi''$}
+נגדיר את פונקציית הקומוטטור (ללא פונקציית המדרגה הסיבתית $\theta$):
+\begin{equation}
+  \chi''(R,\tau) \equiv \frac{1}{2}\,\bigl\langle\bigl[\hat{\phi}_I(x,t),\,\hat{\phi}_I(x',t')\bigr]\bigr\rangle_0\,.
+  \label{eq:chi_pp_def}
+\end{equation}
+פונקציה זו היא \textbf{אנטי-סימטרית} תחת היפוך בו-זמני של המרחב והזמן, ומתקשרת לפונקציית התגובה המלאה~\eqref{eq:kubo_formula} על ידי:
+\begin{equation}
+  \chi''(-R,-\tau) = -\chi''(R,\tau)\,,
+  \qquad
+  \chi(R,\tau) = 2i\,\theta(\tau)\,\chi''(R,\tau)\,.
+  \label{eq:chi_to_chipp}
+\end{equation}
+\end{defbox}
+
+שימו לב לעקביות המציאותית של~\eqref{eq:chi_to_chipp}: עבור שדה הרמיטי $\hat{\phi}^\dagger=\hat{\phi}$, הקומוטטור $[\hat{\phi}_I(x,t),\hat{\phi}_I(x',t')]$ הוא אנטי-הרמיטי, ולכן $\chi''(R,\tau)$ היא \textbf{מדומה טהורה} במרחב הזמן, כך ש-$\chi(R,\tau)=2i\theta(\tau)\chi''(R,\tau)$ היא פונקציה \textbf{ממשית} כמתחייב מהקשר בין $f$ ממשי ל-$\delta\phi$ ממשי.
+
+\subsection[אילוץ מונוכרומטי, מיצוע על מחזור והספק נבלע]{אילוץ מונוכרומטי, מיצוע על מחזור והספק נבלע\timestamp{00:57:50}{3470}}
+
+נבחן אילוץ מונוכרומטי ממשי בתדירות יחידה $\omega$ (ולשם פשטות נשמיט את התלות המרחבית, כלומר אילוץ אחיד במרחב):
+\begin{equation}
+  f(t) = \frac{1}{2}\!\left(f_\omega e^{i\omega t} + f_\omega^* e^{-i\omega t}\right)\,,
+  \qquad
+  \dot{f}(t) = \frac{i\omega}{2}\!\left(f_\omega e^{i\omega t} - f_\omega^* e^{-i\omega t}\right)\,.
+  \label{eq:mono_drive}
+\end{equation}
+נציב את~\eqref{eq:chi_to_chipp} ו-\eqref{eq:mono_drive} באיבר השני (הריבועי ב-$f$) של ההספק~\eqref{eq:power_lr}. פונקציית המדרגה $\theta(t-t')$ מגבילה את האינטגרציה ל-$t'\in(-\infty,t]$, ומכפלת הגורמים המדומים נותנת $(-1)\cdot(2i)\cdot\frac{i\omega}{2}\cdot\frac{1}{2} = +\frac{\omega}{2}$:
+\begin{align}
+  P^{(2)}(t)
+  &\equiv -\int_{-\infty}^{\infty} dt'\,\dot{f}(t)\,\chi(t-t')\,f(t') \nonumber\\
+  &= \frac{\omega}{2}\int_{-\infty}^{t} dt'\,\left(f_\omega e^{i\omega t} - f_\omega^* e^{-i\omega t}\right)\chi''(t-t')\left(f_\omega e^{i\omega t'} + f_\omega^* e^{-i\omega t'}\right) \nonumber\\
+  &= \frac{\omega}{2}\int_{-\infty}^{t} dt'\,\Bigl\{
+       \underbrace{f_\omega^2 e^{i\omega(t+t')} - (f_\omega^*)^2 e^{-i\omega(t+t')}}_{\text{\beginR איברים מתנודדים בתדירות $2\omega$\endR}}
+       + |f_\omega|^2\left(e^{i\omega(t-t')} - e^{-i\omega(t-t')}\right)
+     \Bigr\}\chi''(t-t')\,,
+  \label{eq:power_expanded}
+\end{align}
+כאשר $e^{i\omega(t-t')}-e^{-i\omega(t-t')} = 2i\sin\bigl[\omega(t-t')\bigr]$.
+
+נחשב כעת את \textbf{ההספק הממוצע על פני מחזור שלם של האילוץ}:
+\begin{equation}
+  \overline{P} \equiv \frac{\omega}{2\pi}\int_0^{2\pi/\omega} dt\, P(t)\,.
+  \label{eq:power_cycle_avg}
+\end{equation}
+במיצוע זה, כל האיברים המתנודדים --- הן האיבר מסדר אפס $-\dot{f}(t)\langle\hat{\phi}_I(t)\rangle_0$ והן האיברים הפרופורציוניים ל-$e^{\pm i\omega(t+t')}$ --- מתאפסים זהותית, ונותר רק האיבר התלוי בהפרש הזמנים $t-t'$ בלבד.
+
+\begin{aibox}{הוכחה מלאה להתאפסות האיברים המתנודדים והבחנה בין הספק ראקטיבי לבליעה}
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{האיבר מסדר אפס ב-$\dot{f}(t)\langle\hat{\phi}_I(t)\rangle_0$:} בכל מצב שיווי משקל סטציונרי ($\hat{\rho}_0=e^{-\beta\hat{H}_0}/Z$ או מצב עצמי של $\hat{H}_0$), מתקיים $[\hat{\rho}_0,\hat{H}_0]=0$. מציקליות העקבה נובע כי $\langle\hat{\phi}_I(t)\rangle_0 = \operatorname{Tr}\bigl(\hat{\rho}_0 e^{i\hat{H}_0 t}\hat{\phi}e^{-i\hat{H}_0 t}\bigr) = \langle\hat{\phi}(0)\rangle_0$ \textbf{קבוע לחלוטין בזמן}. לפיכך, המיצוע על מחזור שלם מתאפס בדיוק:
+  \[
+    -\frac{\omega}{2\pi}\int_0^{2\pi/\omega} dt\,\dot{f}(t)\,\langle\hat{\phi}(0)\rangle_0
+    = -\frac{\omega}{2\pi}\langle\hat{\phi}(0)\rangle_0\,\Bigl[f\!\left(\tfrac{2\pi}{\omega}\right)-f(0)\Bigr] = 0\,.
+  \]
+  (אפילו במצב התחלתי שאינו סטציונרי, איבר זה יתאפס במיצוע ארוך-טווח אלא אם קיימת תהודה מדויקת עם תדירות האילוץ $\omega$.)
+  \item \textbf{האיברים $e^{\pm i\omega(t+t')}$:} בהצבת משתנה ההפרש $\tau=t-t'\in[0,\infty)$ מקבלים $t+t'=2t-\tau$, ולכן
+  \[
+    \int_{-\infty}^t dt'\,e^{\pm i\omega(t+t')}\chi''(t-t') = e^{\pm 2i\omega t}\int_0^\infty d\tau\,e^{\mp i\omega\tau}\chi''(\tau)\,.
+  \]
+  האינטגרל על $\tau$ אינו תלוי ב-$t$, וממוצע הגורם $e^{\pm 2i\omega t}$ על פני מחזור $[0,2\pi/\omega]$ הוא אפס זהותית.
+  \item \textbf{המשמעות הפיזיקלית של $\overline{P}=0$ לעומת מתח \textenglish{AC}:} במתח חילופין ברשת החשמל, המתח $V(t)$ מתאפס בממוצע אך \textbf{ההספק} בנגד $P(t)=I(t)V(t)=V(t)^2/R$ חיובי תמיד וממוצעו $\overline{P}=V_{\mathrm{rms}}^2/R > 0$ (חימום ג'אול). לעומת זאת, כאשר $\overline{P}=0$ (כמו בקבל או סליל אידיאלי), המערכת קולטת אנרגיה בחצי מחזור ומחזירה אותה במלואה למקור בחצי המחזור השני --- זהו \textbf{הספק ראקטיבי} שאינו גורם לחימום נטו.
+\end{enumerate}
+\end{aibox}
+
+נחזור כעת לאיבר הקבוע שאינו מתאפס במיצוע~\eqref{eq:power_expanded}, ונעבור למשתנה האינטגרציה $\tau = t-t' \in [0,\infty)$ (כך ש-$dt'=-d\tau$, וגבול $t'=-\infty$ עובר ל-$\tau=\infty$ ו-$t'=t$ ל-$\tau=0$):
+\begin{equation}
+  \overline{P} = \frac{\omega}{2}|f_\omega|^2 \int_0^\infty d\tau\,\left(e^{i\omega\tau} - e^{-i\omega\tau}\right)\chi''(\tau)\,.
+  \label{eq:power_tau1}
+\end{equation}
+בזכות האנטי-סימטריה של הקומוטטור $\chi''(-\tau) = -\chi''(\tau)$ (משוואה~\eqref{eq:chi_to_chipp}), החלפת המשתנה $\tau\to -\tau$ באיבר השני הופכת אותו בדיוק לחצי השלילי של ציר הזמן:
+\begin{equation}
+  -\int_0^\infty d\tau\,e^{-i\omega\tau}\chi''(\tau)
+  = -\int_{-\infty}^0 d\tau'\,e^{i\omega\tau'}\chi''(-\tau')
+  = +\int_{-\infty}^0 d\tau'\,e^{i\omega\tau'}\chi''(\tau')\,.
+  \label{eq:power_tau_fold}
+\end{equation}
+חיבור שני התחומים $(-\infty,0]$ ו-$[0,\infty)$ מניב את התמרת הפורייה המלאה $\chi''(\omega) \equiv \int_{-\infty}^\infty d\tau\,e^{i\omega\tau}\chi''(\tau)$, ומוביל לנוסחת הדיסיפציה היסודית:
+
+\begin{defbox}{נוסחת הדיסיפציה --- קצב הבליעה הממוצע}
+עבור אילוץ מונוכרומטי~\eqref{eq:mono_drive}, ההספק הרגעי מתפרק לחלק מתנודד (ראקטיבי) שאינו מחמם בממוצע ולחלק קבוע (דיסיפטיבי) השווה להספק הנבלע הממוצע על מחזור:
+\begin{equation}
+  \overline{P} = \overline{\frac{dE}{dt}} = \frac{\omega}{2}\,|f_\omega|^2\,\chi''(\omega)\,,
+  \qquad
+  \chi''(\omega) = \int_{-\infty}^{\infty} d\tau\,e^{i\omega\tau}\,\chi''(\tau)\,.
+  \label{eq:dissipation_formula}
+\end{equation}
+\end{defbox}
+
+במרחב התדירות מתקיים $\chi''(\omega) = \operatorname{Im}\chi(\omega)$ (שוויון שיוכח ישירות מתכונות האנליטיות של $\chi(z)$ בהרצאה הבאה), כאשר $\chi(\omega) = \chi'(\omega) + i\chi''(\omega)$ עם $\chi'(\omega)$ זוגית (ראקטיבית) ו-$\chi''(\omega)$ אי-זוגית וממשית (דיסיפטיבית). משוואה~\eqref{eq:dissipation_formula} קובעת אפוא את העיקרון המרכזי של ספקטרוסקופיית בליעה: \textbf{החלק המדומה של פונקציית התגובה $\chi''(\omega)$ מודד ישירות את קצב בליעת האנרגיה של המערכת בתדירות $\omega$}.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.96\textwidth]{figures/fig_damped_response.pdf}
+\end{english}
+\caption{המחשה מחושבת של התגובה הלינארית עבור מתנד הרמוני מרוסן $\chi(\omega)=\frac{1/m}{\omega_0^2-\omega^2-i\gamma\omega}$: (סעיף \textenglish{(a)}) החלק הממשי (הראקטיבי והזוגי) $\chi'(\omega)$ לעומת החלק המדומה (הדיסיפטיבי והאי-זוגי) $\chi''(\omega)$ עבור $\gamma/\omega_0=0.25$; (סעיף \textenglish{(b)}) ספקטרום ההספק הנבלע $\overline{P}(\omega)=\frac{1}{2}\omega|f_\omega|^2\chi''(\omega)$ עבור שני ערכי ריסון, המדגים כי המכפלה $\omega\chi''(\omega)$ זוגית ואי-שלילית לכל $\omega\in\mathbb{R}$ ושיאה בתדירות התהודה $\omega=\pm\omega_0$.}
+\label{fig:damped_response}
+\end{figure}
+
+\begin{rulebox}{בדיקת עקביות מהירה: המתנד ההרמוני המרוסן}
+עבור מתנד הרמוני קלאסי או קוונטי בעל תדירות עצמית $\omega_0$ ומקדם ריסון $\gamma>0$, פתרון משוואת התנועה מניב $\chi(\omega)=\frac{1/m}{\omega_0^2-\omega^2-i\gamma\omega}$, ולכן $\chi''(\omega)=\operatorname{Im}\chi(\omega)=\frac{\gamma\omega/m}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}$ (איור~\ref{fig:damped_response}). הפונקציה $\chi''(\omega)$ אי-זוגית וחיובית עבור $\omega>0$, כך ש-$\overline{P}=\frac{\omega}{2}|f_\omega|^2\chi''(\omega) \ge 0$ \textbf{לכל תדירות}, והאילוץ אכן משקיע אנרגיה חיובית במערכת ולא שואב ממנה אנרגיה.
+\end{rulebox}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{תנודות תרמיות, מאזן מפורט ומשפט הפלקטואציה--דיסיפציה}
+
+\subsection[גורם המבנה הדינמי והזזה בזמן מדומה (תנאי KMS)]{גורם המבנה הדינמי והזזה בזמן מדומה (תנאי \textenglish{KMS})\timestamp{01:26:25}{5185}}
+
+בפרק הקודם ראינו כי הדיסיפציה נקבעת על ידי קומוטטור של השדה $\hat{\phi}$ במצב שיווי המשקל $\hat{H}_0$, ללא כל תלות בשדה האילוץ החיצוני $\hat{V}(t)$. נעזוב כעת לחלוטין את האילוץ החיצוני ($\hat{V}=0$, $\hat{H}=\hat{H}_0$) ונתמקד \textbf{בתנודות הספונטניות} של המערכת בשיווי משקל תרמי בטמפרטורה $T=\beta^{-1}$. מאחר שאין שדה אילוץ, כל האופרטורים מתפתחים תחת $\hat{H}_0$ בלבד (היינו $\hat{\phi}(x,t)=e^{i\hat{H}_0 t}\hat{\phi}(x)e^{-i\hat{H}_0 t}$, כך שניתן להשמיט את האינדקס $I$).
+
+נגדיר את אופרטור התנודה (הסטייה מהממוצע התרמי),
+\begin{equation}
+  \delta\hat{\phi}(x,t) \equiv \hat{\phi}(x,t) - \langle\hat{\phi}\rangle_0\,,
+  \label{eq:delta_phi_op}
+\end{equation}
+ואת \textbf{פונקציית קורלציית התנודות} (המכונה \textbf{גורם המבנה הדינמי}, \textenglish{Dynamic Structure Factor}, כאשר $\hat{\phi}$ הוא אופרטור צפיפות החלקיקים $\hat{\rho}$):
+\begin{equation}
+  S(x-x',\,t-t') \equiv \bigl\langle\delta\hat{\phi}(x,t)\,\delta\hat{\phi}(x',t')\bigr\rangle_0
+  = \frac{1}{Z}\operatorname{Tr}\!\left[e^{-\beta\hat{H}_0}\,\delta\hat{\phi}(x,t)\,\delta\hat{\phi}(x',t')\right]\,.
+  \label{eq:S_def}
+\end{equation}
+בנקודות שוות ($x=x'$, $t=t'$), $S(0,0)=\langle(\delta\hat{\phi})^2\rangle_0$ הוא השונות (\textenglish{variance}) של השדה; לפיכך $S(x-x',t-t')$ מכמתת את עוצמת התנודות המרחביות-זמניות הספונטניות בשיווי משקל תרמי.
+
+כעת נגזור תכונת סימטריה עמוקה של $S$ בשיווי משקל תרמי --- \textbf{תנאי קובו--מרטין--שווינגר (\textenglish{KMS})}. נכניס לתוך העקבה~\eqref{eq:S_def} את אופרטור היחידה $e^{\beta\hat{H}_0}e^{-\beta\hat{H}_0}=\idop$ מיד לאחר $\delta\hat{\phi}(x,t)$:
+\begin{align}
+  S(x-x',\,t-t')
+  &= \frac{1}{Z}\operatorname{Tr}\!\left[e^{-\beta\hat{H}_0}\,\delta\hat{\phi}(x,t)\,e^{\beta\hat{H}_0}\,e^{-\beta\hat{H}_0}\,\delta\hat{\phi}(x',t')\right] \nonumber\\
+  &= \frac{1}{Z}\operatorname{Tr}\!\left[\delta\hat{\phi}(x,\,t+i\beta)\,e^{-\beta\hat{H}_0}\,\delta\hat{\phi}(x',t')\right] \nonumber\\
+  &= \frac{1}{Z}\operatorname{Tr}\!\left[e^{-\beta\hat{H}_0}\,\delta\hat{\phi}(x',t')\,\delta\hat{\phi}(x,\,t+i\beta)\right] \nonumber\\
+  &= \bigl\langle\delta\hat{\phi}(x',t')\,\delta\hat{\phi}(x,\,t+i\beta)\bigr\rangle_0
+   = S(x'-x,\,t'-t-i\beta)\,,
+  \label{eq:kms_time}
+\end{align}
+כאשר במעבר מהשורה הראשונה לשנייה זיהינו כי הגורמים התרמיים שקולים להזזה ב-$+i\beta$ של הזמן בהתפתחות הייזנברג,
+\begin{equation}
+  e^{-\beta\hat{H}_0}\,\delta\hat{\phi}(x,t)\,e^{\beta\hat{H}_0}
+  = e^{i\hat{H}_0(t+i\beta)}\,\delta\hat{\phi}(x,0)\,e^{-i\hat{H}_0(t+i\beta)}
+  = \delta\hat{\phi}(x,\,t+i\beta)\,,
+  \label{eq:imag_time_shift}
+\end{equation}
+ובמעבר לשורה השלישית השתמשנו ב\textbf{ציקליות העקבה} $\operatorname{Tr}(AB)=\operatorname{Tr}(BA)$. שימו לב להיפוך הסדר בין $(x,t)$ לבין $(x',t')$ בארגומנטים של $S$ בשורה האחרונה: ההפרשים הם עתה $x'-x$ ו-$t'-(t+i\beta) = -(t-t')-i\beta$.
+
+נעבור כעת למרחב התדירות באמצעות התמרת פורייה על $\tau = t-t'$ ונציב את זהות~\eqref{eq:kms_time}:
+\begin{align}
+  S(x-x',\,\omega)
+  &= \int_{-\infty}^{\infty} d\tau\,e^{i\omega\tau}\,S(x-x',\,\tau) \nonumber\\
+  &= \int_{-\infty}^{\infty} d\tau\,e^{i\omega\tau}\,S(x'-x,\,-\tau-i\beta)\,.
+  \label{eq:kms_fourier_step1}
+\end{align}
+נבצע החלפת משתנה $\tilde{\tau} = -\tau - i\beta$ (כך ש-$\tau = -\tilde{\tau} - i\beta$, $d\tau = -d\tilde{\tau}$ עם היפוך גבולות שמתקזז, והאקספוננט הופך ל-$e^{i\omega(-\tilde{\tau}-i\beta)} = e^{\beta\omega}e^{-i\omega\tilde{\tau}}$). בהנחה שניתן להזיז את מסלול האינטגרציה חזרה אל הציר הממשי (ראו הבהרה במסגרת להלן), מתקבל:
+
+\begin{defbox}{יחס המאזן המפורט (\textenglish{Detailed Balance / KMS}) במרחב התדירות}
+בשיווי משקל תרמי בטמפרטורה $T=\beta^{-1}$, גורם המבנה הדינמי בתדירויות חיוביות ושליליות מקיים יחס אקספוננציאלי אוניברסלי:
+\begin{equation}
+  S(x-x',\,\omega) = e^{\beta\omega}\,S(x'-x,\,-\omega)\,.
+  \label{eq:detailed_balance}
+\end{equation}
+\end{defbox}
+
+\begin{aibox}{הצדקת הזזת מסלול האינטגרציה ובדיקה באמצעות ייצוג להמן}
+האם מותר להזיז את מסלול האינטגרציה מן הישר $\operatorname{Im}\tilde{\tau}=-\beta$ חזרה אל הציר הממשי $\operatorname{Im}\tilde{\tau}=0$? נפתח את $S(x'-x,\tilde{\tau})$ בבסיס המצבים העצמיים $|n\rangle$ של $\hat{H}_0$ (בעלי אנרגיות $E_n$ החסומות מלמטה):
+\[
+  S(x'-x,\tilde{\tau})
+  = \frac{1}{Z}\sum_{n,m} e^{-\beta E_n}\,e^{i(E_n-E_m)\tilde{\tau}}\,
+    \langle n|\delta\hat{\phi}(x')|m\rangle\langle m|\delta\hat{\phi}(x)|n\rangle\,.
+\]
+עבור $\tilde{\tau}=\tau_R+i\tau_I$, הגורם האקספוננציאלי של האנרגיות הוא $\exp\bigl[-(\beta+\tau_I)E_n + \tau_I E_m\bigr]$. לכן הטור מתכנס באחידות והפונקציה \textbf{אנליטית בכל הרצועה האופקית $-\beta < \operatorname{Im}\tilde{\tau} < 0$} (שבה גם $\beta+\tau_I > 0$ וגם $-\tau_I > 0$), מה שמצדיק במלואו את הזזת המסלול! יתרה מכך, התמרת פורייה ישירה של הייצוג הספקטרלי נותנת
+\[
+  S(x-x',\omega) = \frac{2\pi}{Z}\sum_{n,m} e^{-\beta E_n}\langle n|\delta\hat{\phi}(x)|m\rangle\langle m|\delta\hat{\phi}(x')|n\rangle\,\delta\bigl(\omega - (E_m-E_n)\bigr)\,,
+\]
+וממנה ניתן לקרוא ישירות $S(x-x',\omega) = e^{\beta\omega}S(x'-x,-\omega)$ (על ידי החלפת אינדקסים $n\leftrightarrow m$ ושימוש ב-$E_m-E_n=\omega$), וכן כי עבור $x=x'$ (ובמרחב התנע $S(\vec{q},\omega)$) מתקיים $S(\omega) \ge 0$ תמיד.
+\end{aibox}
+
+\subsection[משפט הפלקטואציה--דיסיפציה וגבולות פיזיקליים]{משפט הפלקטואציה--דיסיפציה וגבולות פיזיקליים\timestamp{01:45:20}{6320}}
+
+כדי לקשר את $S$ ישירות לחלק הדיסיפטיבי $\chi''$, נבחין תחילה כי ניתן להחליף במדויק את $\hat{\phi}$ ב-$\delta\hat{\phi}=\hat{\phi}-\langle\hat{\phi}\rangle_0$ בתוך הקומוטטור של $\chi''$ (משוואה~\eqref{eq:chi_pp_def}), \textbf{מבלי להניח ש-$\langle\hat{\phi}\rangle_0 = 0$}. הסיבה היא ש-$\langle\hat{\phi}\rangle_0$ הוא מספר קלאסי (\textenglish{$c$-number}) המתחלף עם כל אופרטור, כך שבהרחבת הקומוטטור כל האיברים המעורבים והקבועים מתבטלים זהותית:
+\begin{equation}
+  \bigl[\delta\hat{\phi}(x,t),\,\delta\hat{\phi}(x',t')\bigr]
+  = \bigl[\hat{\phi}(x,t)-\langle\hat{\phi}\rangle_0,\,\hat{\phi}(x',t')-\langle\hat{\phi}\rangle_0\bigr]
+  = \bigl[\hat{\phi}(x,t),\,\hat{\phi}(x',t')\bigr]\,.
+  \label{eq:comm_shift_exact}
+\end{equation}
+לפיכך, במרחב הזמן מתקיים:
+\begin{align}
+  \chi''(x-x',\,t-t')
+  &= \frac{1}{2}\Bigl[\bigl\langle\delta\hat{\phi}(x,t)\delta\hat{\phi}(x',t')\bigr\rangle_0 - \bigl\langle\delta\hat{\phi}(x',t')\delta\hat{\phi}(x,t)\bigr\rangle_0\Bigr] \nonumber\\
+  &= \frac{1}{2}\Bigl[S(x-x',\,t-t') - S(x'-x,\,t'-t)\Bigr]\,.
+  \label{eq:chipp_S_time}
+\end{align}
+נבצע התמרת פורייה על $\tau=t-t'$ (כאשר באיבר השני $\int d\tau\,e^{i\omega\tau}S(x'-x,-\tau) = S(x'-x,-\omega)$):
+\begin{equation}
+  \chi''(x-x',\,\omega) = \frac{1}{2}\Bigl[S(x-x',\,\omega) - S(x'-x,\,-\omega)\Bigr]\,.
+  \label{eq:chipp_S_freq}
+\end{equation}
+הצבת יחס המאזן המפורט~\eqref{eq:detailed_balance}, $S(x'-x,-\omega) = e^{-\beta\omega}S(x-x',\omega)$, מניבה מיד את אחד המשפטים המרכזיים בפיזיקה הסטטיסטית ובפיזיקת חומר מעובה:
+
+\begin{defbox}{משפט הפלקטואציה--דיסיפציה (\textenglish{Fluctuation--Dissipation Theorem, FDT})}
+במערכת קוונטית הנמצאת בשיווי משקל תרמי בטמפרטורה $T=\beta^{-1}$, החלק הדיסיפטיבי של פונקציית התגובה הלינארית נקבע באופן חד-חד-ערכי על ידי ספקטרום התנודות הספונטניות בשיווי משקל:
+\begin{align}
+  \chi''(x-x',\,\omega) &= \frac{1}{2}\left(1 - e^{-\beta\omega}\right) S(x-x',\,\omega)\,, \nonumber\\
+  S(x-x',\,\omega) &= \frac{2\,\chi''(x-x',\,\omega)}{1 - e^{-\beta\omega}}
+  = 2\bigl[1 + n_B(\omega)\bigr]\,\chi''(x-x',\,\omega)\,,
+  \label{eq:fdt}
+\end{align}
+כאשר $n_B(\omega) = (e^{\beta\omega}-1)^{-1}$ היא התפלגות בוז--איינשטיין.
+\end{defbox}
+
+משמעותו הפיזיקלית של משפט~\eqref{eq:fdt} עמוקה ורב-ממדית (איור~\ref{fig:fdt_regimes} וטבלה~\ref{tab:fdt_regimes}):
+\begin{itemize}\setlength{\itemsep}{2.2pt}\setlength{\parskip}{0pt}
+  \item \textbf{קשר בין "רכות" המערכת לבליעה:} אם למערכת יש תנודות ספונטניות חזקות בתדירות $\omega$ (כלומר $S(\omega)$ גדול --- המערכת "רכה" ונוחה לעירור בתדירות זו), אזי בהכרח גם $\chi''(\omega)$ גדול והמערכת תבלע ביעילות אנרגיה מאילוץ חיצוני באותה תדירות.
+  \item \textbf{בליעה לעומת פליטה מאולצת:} שני האיברים ב-$\chi''(\omega)=\frac{1}{2}[S(\omega)-S(-\omega)]$ מייצגים בהתאמה את תהליך ה\textbf{בליעה} (עירור המערכת בתוספת אנרגיה $+\omega$, יחסי ל-$1$) ואת תהליך ה\textbf{פליטה המאולצת} (דעיכה עם מסירת אנרגיה $-\omega$ חזרה לשדה, יחסי ל-$e^{-\beta\omega}$). בטמפרטורה גבוהה ($\beta\omega\ll 1$), האכלוס התרמי של המצבים המעוררים משווה כמעט בין שיעורי הפליטה והבליעה, כך ש-$\chi''(\omega)/S(\omega)\approx\frac{\beta\omega}{2}\to 0$ (כשהטמפרטורה שואפת לאינסוף, המערכת כבר אינה מסוגלת לבלוע אנרגיה נטו).
+  \item \textbf{קשר לחוק השני של התרמודינמיקה:} מאחר שגורם המבנה מקיים $S(\omega)\ge 0$ והפקטור $\omega(1-e^{-\beta\omega})\ge 0$ לכל $\omega\in\mathbb{R}$ ו-$\beta>0$, משפט~\eqref{eq:fdt} מבטיח אוטומטית כי $\omega\chi''(\omega)\ge 0$ ולכן $\overline{P} = \frac{\omega}{2}|f_\omega|^2\chi''(\omega) \ge 0$. לא ניתן אפוא להפיק עבודה מחזורית נטו ממערכת בשיווי משקל תרמי; כל דיסיפציה (חימום) מתורגמת להגברת תנודות ולאנטרופיה מוגברת.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.96\textwidth]{figures/fig_fdt_regimes.pdf}
+\end{english}
+\caption{התנהגות משפט הפלקטואציה--דיסיפציה~\eqref{eq:fdt} בין המשטר הקוונטי למשטר הקלאסי: (סעיף \textenglish{(a)}) גורם ההמרה המנורמל $S(\omega)/(2|\chi''(\omega)|)$ כפונקציה של $\beta\omega=\omega/T$ לעומת הגבול הקלאסי $T/|\omega|$ וגבול $T\to 0$ ($\theta(\omega)$), המדגים תנודות נקודת-אפס עבור $\omega>0$ ודיכוי אקספוננציאלי של פליטה עבור $\omega<0$; (סעיף \textenglish{(b)}) גורם המבנה הדינמי $S(\omega)$ עבור מוד מרוסן ($\gamma/\omega_0=0.35$) בשלוש טמפרטורות, הממחיש את אי-הסימטריה בין שיא סטוקס ($\omega>0$, בליעה) לשיא אנטי-סטוקס ($\omega<0$, פליטה) לפי $S(\omega)/S(-\omega)=e^{\beta\omega}$.}
+\label{fig:fdt_regimes}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{6.2cm} >{\centering\arraybackslash}p{4.6cm} >{\raggedleft\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{מאפיין פיזיקלי} & \textbf{קשר \textenglish{FDT} מקורב} & \textbf{משטר טמפרטורה} \\
+\midrule
+בליעה בלבד ($S(\omega<0)=0$); תנודות נקודת-אפס קוונטיות טהורות ב-$\omega>0$. & $S(\omega) \approx 2\,\theta(\omega)\,\chi''(\omega)$ & גבול קוונטי ($T\to 0$, $\beta|\omega|\gg 1$) \\
+אי-סימטריה אקספוננציאלית בין בליעה (סטוקס) לפליטה (אנטי-סטוקס): $S(\omega)/S(-\omega)=e^{\beta\omega}$. & $S(\omega) = \dfrac{2\,\chi''(\omega)}{1-e^{-\beta\omega}}$ & טמפרטורה סופית ($T \sim |\omega|$) \\
+סימטריה $S(\omega)\approx S(-\omega)$; רעש תרמי קלאסי (ג'ונסון--נייקוויסט / איינשטיין); בליעה נטו יחסית ל-$\beta$. & $S(\omega) \approx \dfrac{2T}{\omega}\,\chi''(\omega)$ & גבול קלאסי ($T\gg|\omega|$, $\beta|\omega|\ll 1$) \\
+\bottomrule
+\end{tabular}
+\caption{סיכום משטרי משפט הפלקטואציה--דיסיפציה~\eqref{eq:fdt} כפונקציה של היחס $\beta\omega=\omega/T$.}
+\label{tab:fdt_regimes}
+\end{table}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{תכונות אנליטיות של פונקציית התגובה מסיבתיות}
+
+\subsection[סיבתיות, סגירת מסלול ואנליטיות בחצי המישור העליון]{סיבתיות, סגירת מסלול ואנליטיות בחצי המישור העליון\timestamp{01:53:30}{6810}}
+
+תכונה מבנית נוספת של פונקציית התגובה~\eqref{eq:kubo_formula} היא \textbf{סיבתיות} (\textenglish{causality}): התגובה אינה יכולה להקדים את הפעלת האילוץ, כלומר
+\begin{equation}
+  \chi(\tau) = 0 \qquad \forall\,\tau < 0\,.
+  \label{eq:causality}
+\end{equation}
+כדי לחלץ את ההשלכות המתמטיות של~\eqref{eq:causality} במרחב התדירות, נכתוב את התמרת הפורייה ההפוכה עבור $\tau < 0$:
+\begin{equation}
+  \chi(\tau < 0) = \int_{-\infty}^{\infty} \frac{d\omega}{2\pi}\,\chi(\omega)\,e^{-i\omega\tau} = 0\,.
+  \label{eq:inv_ft_causality}
+\end{equation}
+נמשיך אנליטית את פונקציית התגובה מהציר הממשי $\omega\in\mathbb{R}$ אל המישור המרוכב $z = \operatorname{Re}z + i\operatorname{Im}z$, ונסגור את מסלול האינטגרציה (קטע~\textenglish{I} לאורך הציר הממשי) באמצעות חצי-מעגל $C_R^+$ (קטע~\textenglish{II}) ברדיוס $R\to\infty$ ב\textbf{חצי המישור העליון} ($\operatorname{Im}z > 0$, איור~\ref{fig:uhp_contour}). עבור $\tau < 0$ ו-$\operatorname{Im}z > 0$ מתקיים:
+\begin{equation}
+  \bigl|e^{-iz\tau}\bigr| = e^{(\operatorname{Im}z)\tau} = e^{-(\operatorname{Im}z)|\tau|} \xrightarrow[\,R\to\infty\,]{} 0\,,
+  \label{eq:exp_decay_uhp}
+\end{equation}
+דעיכה אקספוננציאלית המבטיחה (יחד עם חסימות/דעיכת $\chi(z)$ באינסוף) כי תרומת הקשת העליונה~\textenglish{II} מתאפסת בגבול $R\to\infty$. לפיכך האינטגרל על הציר הממשי שווה לאינטגרל המסלולי הסגור:
+\begin{equation}
+  \chi(\tau < 0) = \oint_{C_+} \frac{dz}{2\pi}\,\chi(z)\,e^{-iz\tau} = 0 \qquad \forall\,\tau < 0\,.
+  \label{eq:contour_uhp_zero}
+\end{equation}
+מכאן נובע כי ל-$\chi(z)$ אין קטבים (או נקודות סינגולריות אחרות) בחצי המישור העליון, ואילו כל הקטבים וחתכי ההסתעפות הפיזיקליים (כגון קטבי המתנד המרוסן $z_\pm = \pm\sqrt{\omega_0^2-\gamma^2/4} - i\gamma/2$) שוכנים אך ורק בחצי המישור התחתון $\operatorname{Im}z < 0$.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.05]
+  % Shaded Upper Half Plane (analytic region)
+  \fill[navy!8] (-3.7,0) rectangle (3.7,2.85);
+  \fill[burgundy!5] (-3.7,-1.55) rectangle (3.7,0);
+
+  % Axes
+  \draw[-{Stealth[length=5.5pt]}, thick, slate] (-3.9,0) -- (4.0,0) node[right, black] {$\operatorname{Re}(z)=\omega$};
+  \draw[-{Stealth[length=5.5pt]}, thick, slate] (0,-1.7) -- (0,3.15) node[above, black] {$\operatorname{Im}(z)$};
+
+  % Closed UHP contour C_+ = I U II
+  % Segment I along real axis
+  \draw[burgundy, line width=1.45pt,
+        postaction={decorate},
+        decoration={markings,
+          mark=at position 0.28 with {\arrow{Stealth[length=6pt]}},
+          mark=at position 0.74 with {\arrow{Stealth[length=6pt]}}}]
+    (-2.95,0.06) -- (2.95,0.06);
+  \node[burgundy, font=\small, fill=white, inner sep=1.2pt] at (1.65,0.36) {I};
+
+  % Segment II upper semicircle
+  \draw[navy, line width=1.45pt,
+        postaction={decorate},
+        decoration={markings,
+          mark=at position 0.25 with {\arrow{Stealth[length=6pt]}},
+          mark=at position 0.75 with {\arrow{Stealth[length=6pt]}}}]
+    (2.95,0.06) arc[start angle=0, end angle=180, radius=2.95];
+  \node[navy, font=\small, fill=white, inner sep=1.2pt] at (2.82,2.45) {II ($R\to\infty$)};
+
+  % Analyticity label inside UHP
+  \node[navy, font=\small, align=center, fill=white, draw=navy!50, rounded corners=2pt, inner sep=3.5pt]
+    at (-1.25,1.45) {$\chi(z)$ \textbf{analytic}\\[-1pt]no poles in $\operatorname{Im}z > 0$};
+
+  % Exponential decay annotation pointing to arc
+  \draw[-{Stealth[length=4.5pt]}, slate, line width=0.8pt] (3.35,1.65) -- (2.78,1.25);
+  \node[slate!90!black, font=\footnotesize, align=left, anchor=west] at (3.38,1.72)
+    {$|e^{-iz\tau}|=e^{-(\operatorname{Im}z)|\tau|}\to 0$\\[-1pt](vanishes for $\tau<0$)};
+
+  % Poles in lower half plane (physical damped excitations)
+  \node[burgundy, font=\bfseries] at (-1.55,-0.72) {$\times$};
+  \node[burgundy, font=\bfseries] at (1.55,-0.72) {$\times$};
+  \node[burgundy, font=\footnotesize, fill=white, inner sep=1.5pt] at (0,-1.18)
+    {Physical poles \& branch cuts lie strictly in $\operatorname{Im}z < 0$};
+\end{tikzpicture}
+\end{english}
+\caption{סגירת מסלול האינטגרציה בחצי המישור העליון של התדירות המרוכבת $z$ עבור $\tau<0$: תרומת הקשת העליונה~\textenglish{II} דועכת אקספוננציאלית בגבול $R\to\infty$, ולכן התנאי הסיבתי $\chi(\tau<0)=0$ כופה על $\chi(z)$ להיות אנליטית בכל חצי המישור העליון $\operatorname{Im}z>0$ ומגביל את כל הקטבים והסינגולריות אל חצי המישור התחתון $\operatorname{Im}z<0$.}
+\label{fig:uhp_contour}
+\end{figure}
+
+\subsection[הוכחה ישירה מהתמרת לפלס--פורייה וייחודיות היעדר הקטבים]{הוכחה ישירה מהתמרת לפלס--פורייה וייחודיות היעדר הקטבים\timestamp{02:00:50}{7250}}
+
+נקודה מתמטית עדינה וחשובה שעולה ממבט במשוואה~\eqref{eq:contour_uhp_zero} היא האם התאפסות האינטגרל המסלולי אכן מבטיחה היעדר מוחלט של קטבים בחצי המישור העליון --- שהרי עבור אינטגרל מסלולי יחיד $\oint f(z)\,dz = 0$ ללא פרמטר, שני קטבים בעלי שאריות מנוגדות יכולים לכאורה לבטל זה את זה!
+
+ניתן לשלול אפשרות זו ולהוכיח את האנליטיות בשתי דרכים קפדניות ומשלימות:
+\begin{enumerate}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{אי-תלות לינארית של השאריות כפונקציה של $\tau<0$:} משוואה~\eqref{eq:contour_uhp_zero} אינה דרישה יחידה אלא משוואה שחייבת להתקיים \textbf{לכל $\tau < 0$ בו-זמנית}. אילו היו ל-$\chi(z)$ קטבים פשוטים בנקודות שונות $\{z_k\}$ בחצי המישור העליון עם שאריות $R_\chi(z_k) = \lim_{z\to z_k}(z-z_k)\chi(z)$, משפט השאריות של קושי היה נותן:
+  \begin{equation}
+    i\sum_k R_\chi(z_k)\,e^{-iz_k\tau} = 0 \qquad \forall\,\tau < 0\,.
+    \label{eq:residue_indep}
+  \end{equation}
+  הפונקציות האקספוננציאליות $\{e^{-iz_k\tau}\}$ עבור $z_k$ שונים הן \textbf{בלתי-תלויות לינארית} על הקרן $(-\infty,0)$ (כל קוטב נושא קצב דעיכה ותדירות תנודה שונים ב-$\tau$), ולכן הן אינן יכולות לבטל זו את זו לכל $\tau<0$ אלא אם כל השאריות מתאפסות זהותית: $R_\chi(z_k)=0$. (גם אילו ניסינו להוסיף ל-$\chi(z)$ פאזה מלאכותית $e^{+iz\tau_0}$ שתבטל את התלות, פאזה כזו הייתה שוברת את התכנסות הקשת העליונה או מזיזה את תנאי הסיבתיות.)
+  \item \textbf{הוכחה ישירה מהתמרת לפלס--פורייה (הגזירה האלגנטית ביותר):} במקום לפעול מהתמרת הפורייה ההפוכה, נבחן ישירות את ההתמרה הישירה של פונקציה סיבתית $\chi(\tau)$ (המתאפסת ל-$\tau<0$):
+  \begin{equation}
+    \chi(z) = \int_{-\infty}^{\infty} d\tau\,\chi(\tau)\,e^{iz\tau}
+            = \int_{0}^{\infty} d\tau\,\chi(\tau)\,e^{i(\operatorname{Re}z)\tau}\,e^{-(\operatorname{Im}z)\tau}\,.
+    \label{eq:direct_laplace}
+  \end{equation}
+  כאשר $\chi(\tau)$ חסומה ואינטגרבילית (כלומר התמרת הפורייה שלה קיימת על הציר הממשי), לכל $z$ בחצי המישור העליון הפתוח ($\operatorname{Im}z > 0$) הגורם $e^{-(\operatorname{Im}z)\tau}$ מספק \textbf{דעיכה אקספוננציאלית חזקה} לאורך כל תחום האינטגרציה $\tau\in[0,\infty)$. לפיכך האינטגרל~\eqref{eq:direct_laplace} וכל נגזרותיו $\chi^{(n)}(z)=\int_0^\infty d\tau\,(i\tau)^n\chi(\tau)e^{iz\tau}$ מתכנסים בהחלט ובאחידות בכל תת-קבוצה קומפקטית של $\operatorname{Im}z>0$, ומכאן מתקבלים מיידית שני המשפטים הבאים:
+\end{enumerate}
+
+\begin{defbox}{אנליטיות ודעיכה אסימפטוטית של פונקציית התגובה בחצי המישור העליון}
+מן הסיבתיות $\chi(\tau<0)=0$ וקיום התמרת הפורייה נובע כי \textbf{פונקציית התגובה $\chi(z)$ אנליטית בכל חצי המישור העליון} ($\operatorname{Im}z > 0$, ללא קטבים או חתכי הסתעפות), ומקיימת דעיכה אסימפטוטית לאפס באינסוף:
+\begin{equation}
+  \chi(z) \in \mathcal{H}\bigl(\{\operatorname{Im}z > 0\}\bigr)\,,
+  \qquad
+  \lim_{\substack{|z|\to\infty \\ 0 < \arg z < \pi}} \chi(z) = 0\,.
+  \label{eq:uhp_theorem}
+\end{equation}
+\end{defbox}
+
+\begin{rulebox}{מבט להמשך: יחסי קרמרס--קרוניג והגשר למרחב מצוברה}
+האנליטיות של $\chi(z)$ בחצי המישור העליון~\eqref{eq:uhp_theorem} מאפשרת ליישם את נוסחת האינטגרל של קושי באמצעות הפונקציה המוסטת
+\[
+  f(\omega\pm i\varepsilon) = \frac{1}{i\pi}\int_{-\infty}^{\infty}\frac{\rho(\omega')}{\omega'-(\omega\pm i\varepsilon)}\,d\omega'\,,
+  \qquad \varepsilon\to 0^+\,,
+\]
+כדי לגזור בהרצאה הבאה שני כלים מרכזיים:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{יחסי קרמרס--קרוניג (\textenglish{Kramers--Kronig}):} קשר אינטגרלי ישיר בין החלק הממשי $\chi'(\omega)$ לחלק המדומה $\chi''(\omega)$ (המאפשר להסיק תגובת החזרה/שבירה ממדידות בליעה ולהפך, ומוכיח פורמלית כי $\chi''(\omega)=\operatorname{Im}\chi(\omega)$).
+  \item \textbf{קשר לפונקציות תגובה במרחב מצוברה:} המשכה אנליטית מן התדירויות המדומות $z=i\Omega_m$ (המחושבות בדיאגרמות פיינמן של זמן מדומה) אל הציר הממשי $z=\omega+i0^+$.
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

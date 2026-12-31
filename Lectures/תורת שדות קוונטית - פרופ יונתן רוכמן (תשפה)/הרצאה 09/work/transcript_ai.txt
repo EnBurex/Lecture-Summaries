@@ -1,0 +1,738 @@
+[00:00:00]
+[Lecturer]: So last time, we talked about linear response theory. So we claimed that our Hamiltonian $H$ is constructed out of a free part—not a free part, a time-independent part—plus a time-dependent perturbation. Okay?
+
+[00:00:35]
+[Lecturer]: And then using this interaction theory and expanding everything to linear order in—up to linear order in $V(t)$—ah, by the way, let me write what this $V(t)$ is. $V(t)$ is some integral over space, because this is a class in field theory, times an operator, which is the field operator, times some $f(x, t)$.
+
+[00:01:20]
+[Lecturer]: And we find that $\phi(x, t) - \phi_I(x, t)$—where we said that the interaction picture is evolving only with $H_0$, so this is kind of the dynamics that doesn't interest us—so the difference between these two is given by $-i \int dt' \int dx' \, \chi(x - x', t - t') f(x', t')$.
+
+[00:02:05]
+[Lecturer]: And this $\chi(x, t)$—let's call it $\chi(\xi, \tau)$—is $i \theta(\tau)$—ah, sorry, no $i$, no minus. Ah, this comes with a minus, sorry, this comes with a minus, and then this cancels out, and then we get that this guy is equal to $\langle [\phi_I(\xi, \tau), \phi(0, 0)] \rangle$. Here I am assuming both translational and temporal invariance.
+
+[00:03:00]
+[Lecturer]: Then we also discussed this issue about dissipation. So we claimed that $\frac{dE}{dt}$, which is the amount of—the power that this field is pumping into the system, okay?—is given by $\frac{d}{dt} \langle H \rangle$, which I claimed was $\langle \frac{\partial H}{\partial t} \rangle$. Okay, and I'll explain this now in a moment, because what Oz said is correct, but let me just explain it explicitly in a moment.
+
+[00:03:45]
+[Lecturer]: And therefore it only gives us the derivative of this $V$ part. So we get $\int_0^L dx \, \dot{f}(x, t)$ times the expectation value of $\phi(x)$ at time $t$. So to be more explicit, let me write it like this: I can write $\langle \psi(t) | \phi(x) | \psi(t) \rangle$, let's call it—it's like the wave function, the field wave function.
+
+[00:05:00]
+[Lecturer]: This is what we mean. And this, basically, this is something we can calculate up to linear order. Up to linear order, we get that this thing is some $\int dx \, \dot{f} \langle \phi_I \rangle$, which is like the trivial part, which because $\phi_I$ has to be oscillatory, this typically doesn't contribute a constant power term. But then we have $\int dx \, dx' \, dt' \, \dot{f}(x, t) \chi(x - x', t - t') f(x', t')$.
+
+[00:05:50]
+[Lecturer]: So let me explain this transition here for a moment. The idea would be that $\frac{d}{dt} \langle H \rangle$ would be actually like writing $\langle \psi(t) | \frac{\partial H}{\partial t} | \psi(t) \rangle + \langle \frac{d\psi}{dt} | H | \psi \rangle + \langle \psi | H | \frac{d\psi}{dt} \rangle$. This is like the full derivative.
+
+[00:06:30]
+[Lecturer]: But the issue is that $\frac{d|\psi\rangle}{dt}$, right? This thing is exactly $\frac{1}{i\hbar} H |\psi\rangle$, right? And $\frac{d\langle\psi|}{dt}$ is therefore equal to $-\frac{1}{i\hbar} \langle\psi| H$. Okay? And therefore these two terms cancel.
+
+[00:07:05]
+[Lecturer]: But this is just another way of writing exactly what Oz was saying last time, that the non-direct time dependence of an operator comes from its commutation relation with the Hamiltonian, and in this case the Hamiltonian doesn't generate its own dynamics. Okay?
+[Student]: Mhm.
+[Lecturer]: So that's that.
+
+[00:07:35]
+[Lecturer]: And then what we saw here is we defined this quantity $\chi''$, okay? Which is $\frac{1}{2} \langle [\phi_I(x, t), \phi_I(x', t')] \rangle$. And therefore we get that $\chi = 2i \theta(t - t') \chi''$. Okay, that's what we get.
+
+[00:08:20]
+[Lecturer]: Today we're going to see that this $\chi''$ is actually the Fourier—like in Fourier space, let's say I transform $\chi''$ and $\chi$ to Fourier space, then $\chi''$ is the imaginary part of $\chi$. And then using this result, we saw that the dissipation, that this $\frac{dE}{dt}$...
+
+[00:09:40]
+[Lecturer]: ...if we average it over a cycle, or average out terms that are not—that don't average out in a cycle, then we get this $\chi''(\omega)$. So what it implies is that this $\chi''$ that we've defined—right now I didn't show you yet that this is the imaginary part of $\chi$ in Fourier space, but I did show you that this $\chi''$ is responsible for dissipation, and today we're going to close the circle and show you indeed that it is the imaginary part of the susceptibility.
+
+[00:10:25]
+[Lecturer]: And that shouldn't surprise you, because as you know, what is the best intuition? For example, you could think of like a response of a dielectric medium, for example, gives rise to an imaginary refractive index, right? So if I plug that in the evolution of the wave equation, that causes decay, for example. Okay, so it's not new to you that when a response function has an imaginary part in its frequency components, that implies decay, okay? Or a lossy medium.
+
+[00:11:10]
+[Lecturer]: Then the next step was we saw the FDT, the fluctuation-dissipation theorem. So for fluctuation-dissipation theorem, we defined another function, which is $S(x, t) = \langle \delta\phi(x, t) \delta\phi(0, 0) \rangle$, again I am assuming translational invariance, and this $\delta\phi$ here is not this $\delta\phi$. It's not the same thing. This is equilibrium.
+
+[00:11:55]
+[Lecturer]: Okay? So this $\delta\phi$ is just $\phi$ minus its average. So there is no interaction picture and no, you know, funny business. There is no $V$, none of that. Okay? It's just the good old fluctuations that we know and love.
+
+[00:12:20]
+[Lecturer]: Okay, and for these fluctuations we found that—at thermal equilibrium, maybe I should write "at thermal equilibrium"—we found that $S(x - x', \omega) = e^{\beta \omega} S(x' - x, -\omega)$.
+
+[00:13:05]
+[Lecturer]: And this implies that we can get $\chi''(x - x', \omega) = \frac{1}{2} (1 - e^{-\beta\omega}) S(x - x', \omega)$. And this is known as the fluctuation-dissipation theorem. It's a direct connection between the dissipative part of the response function in a drive, which is the response to a drive, and the equilibrium fluctuations.
+
+[00:13:55]
+[Lecturer]: Okay, and now the last thing, where we stopped last time, was the analytic properties of $\chi(\omega)$, or I would even call it $\chi(z)$. So I'm extending, I'm analytically continuing $z$ to the entire complex plane, and I want to discuss the analytic properties.
+
+[00:14:40]
+[Lecturer]: So you guys were clever clogs and gave me a hard time. Let's discuss. The point was this: so I was claiming that due to causality, okay, this condition holds: $\chi(t) = 0$ for $t < 0$.
+
+[00:15:20]
+[Lecturer]: Okay? So that implies that if I want to write the Fourier space—if I want to write this $\chi$, okay, let me just write it like this: so I can also write this zero in a very sophisticated manner, which is $\int_{-\infty}^\infty \frac{d\omega}{2\pi} \chi(\omega) e^{-i\omega t}$.
+
+[00:15:55]
+[Lecturer]: And my claim was that because—so this is $\omega$, and here I can put the imaginary part of this $z$, okay? Then I'm basically performing this part of the integral, but my claim was I can always close the contour here, and because of this contribution here that gives an exponential decay, this integral—and I'm assuming that $\chi(\omega)$ doesn't diverge exponentially at infinity—then this thing has to be zero.
+
+[00:16:35]
+[Lecturer]: And therefore I can rewrite this as an integral over a closed contour $\oint \frac{dz}{2\pi} \chi(z) e^{-izt}$. And from here I concluded that $\chi(z)$ is analytic in the upper half-plane, where $\operatorname{Im}(z) > 0$.
+
+[00:17:20]
+[Lecturer]: Okay? Now, you guys claimed that it's possible to find situations where this doesn't hold. So do you still believe that? Did you check that or what?
+[Student]: I didn't check it, I thought about it. Okay. If Jordan's lemma is true in the opposite way, so we can conclude that it's okay, but I didn't really check.
+
+[00:17:55]
+[Lecturer]: Okay, so I don't have rigorous proof, I'm not a mathematician, but I can give you at least—at least we can try. What we can try is we can say: let's assume that $\chi(z)$ is, say, some $g(z)$, and then I'm going to give it two poles, okay? Two poles that sit somewhere in the upper half-plane, and what I demand is that the residue of this integral overall vanishes.
+
+[00:18:50]
+[Lecturer]: So what that implies—it implies that if I look at that, it's basically that $\frac{g(z_1) e^{-i z_1 t}}{z_1 - z_2}$ needs to be equal to $\frac{g(z_2) e^{-i z_2 t}}{z_1 - z_2}$, where I flipped the sign here because I switched sides. Okay?
+[Student]: Mhm.
+
+[00:19:35]
+[Lecturer]: So you agree about this? This is agreeable? So what that implies, that implies that the ratio $\frac{g(z_1)}{g(z_2)}$ needs to be equal to $e^{i(z_1 - z_2)t}$. Okay?
+[Student]: Yes.
+[Lecturer]: Now, yes, you can find a $g$ that will satisfy this for a specific $t$, but not for any $t$.
+[Student]: Okay.
+
+[00:20:05]
+[Lecturer]: Right? Now this is of course not rigorous proof, because I don't know about like fancy branch cuts, whatever, but...
+[Student]: I think there is the opposite theorem to Jordan, but it only happens if on every closed loop in this domain you have zero integral.
+[Lecturer]: Ah. So on every—you mean I can shrink it to zero or something? That's what...
+[Student]: Yeah, or specifically let's say that you have poles, then you don't really have poles because if you have a pole then around it you should have integration zero, but if you have a pole it can't happen, so you don't have poles.
+
+[00:20:50]
+[Lecturer]: So how is it a contradiction to Jordan? In what sense?
+[Student]: No, it's not a contradiction to Jordan. I'm saying that you assume a specific structure of...
+[Lecturer]: Yes, yeah, yeah, yeah, I know. That's what I was saying, I'm not a mathematician, I'm just giving you intuitive arguments.
+[Student]: Yeah, so it can't be of that structure.
+[Lecturer]: It what? It can't be of this structure.
+[Student]: Yes, but maybe of a more complicated structure, but maybe we don't care.
+
+[00:21:20]
+[Lecturer]: No, but let's discuss this for a moment. So what, like—I'm sure that, look, in physics typically for response functions what we have is we have simple poles like this—simple poles like this are like sharp excitations—or you have branch cuts, which are like a continuum. So for branch cuts, that also—we can actually...
+[Student]: No, I don't think you can have a branch cut because a branch cut is like infinite, so this won't be zero.
+[Lecturer]: No, you don't have to have an infinite... you can have a branch cut between two points.
+[Student]: Okay.
+
+[00:21:50]
+[Lecturer]: It doesn't have to be... so you can have like opposite branch cuts like this. But I think that any branch cut that would end at a point would contribute also some oscillatory part, like it would get some...
+[Student]: Yeah, I think this is the main idea in Jordan's lemma.
+[Lecturer]: Okay, so you guys are convinced?
+[Student]: Yes.
+[Lecturer]: Okay. It's easy to fool us. It's easy to fool you?
+[Student]: Yes.
+[Lecturer]: No, I don't think so.
+[Student]: I would say that to not be convinced would waste our time, so...
+
+[00:22:35]
+[Lecturer]: No, but I guess—yeah, that's something I also forgot to mention: I think today's class is going to be shorter. I also need to write an exercise, I remember that, I'm just way behind on everything.
+
+[00:22:55]
+[Lecturer]: Okay, so now what I want to do is I want to take advantage of the fact that $\chi$ is analytic in the upper half-plane. I want to take advantage of that to get some relation between its real and imaginary parts, which is known as the Kramers-Kronig relation.
+
+[00:23:25]
+[Lecturer]: So to do that, I first want to define—okay, let's, so we have a small detour, okay? And I'm just going to discuss analytic functions in general. So let's assume that...
+
+[00:24:10]
+[Lecturer]: $\rho$ of $z$, let's call it $\rho(z)$, is an analytic function. Okay? Then we can define the function $f(\omega)$ is equal to $\frac{1}{i\pi}$ the integral from $-\infty$ to $\infty$ $\frac{\rho(\omega')}{\omega - \omega'} d\omega'$. Now this integral obviously has a problem because it has this divergence when $\omega = \omega'$, which makes it not well-defined.
+
+[00:24:55]
+[Lecturer]: Okay. But, you know, if we displace the pole slightly above or slightly below into the complex plane, then this integral becomes well-behaved and we can use them. And the idea would be to say that if I take $f(\omega + i\epsilon) - f(\omega - i\epsilon)$, then I just get $\rho(\omega)$.
+
+[00:25:38]
+[Lecturer]: And if I look at $\frac{1}{2}[f(\omega + i\epsilon) + f(\omega - i\epsilon)]$, then I get $\frac{1}{i\pi}$ the principal value of the integral from $-\infty$ to $\infty$ $\frac{\rho(\omega')}{\omega - \omega'} d\omega'$. And here I'm using the relation that $\frac{1}{x \pm i\epsilon}$ in the limit where $\epsilon \to 0$ gives us the principal value $\mathcal{P}\frac{1}{x} \mp i\pi\delta(x)$. Okay? Which is also attributed to Dirac, as far as I know.
+
+[00:26:35]
+[Lecturer]: And the principal value in this case, the principal value of this integral from $-\infty$ to $\infty$, $\frac{\rho(\omega')}{\omega' - \omega} d\omega'$, is like writing an integral from $0$ to $\infty$ of $\frac{\rho(\omega + \omega') - \rho(\omega - \omega')}{\omega'} d\omega'$. Wait—sorry, $\omega - \omega'$ over $\omega' - \omega$, $d\omega'$. Yeah, now I understand what I wrote. What this implies is that the principal value is a principal value around the pole.
+
+[00:27:45]
+[Lecturer]: Okay, so basically we're taking the contributions on both sides of the pole with equal weight. Good. So what I'm really going to need is this equation... and this equation.
+
+[00:28:25]
+[Student]: $P$ is an operator?
+
+[Lecturer]: No operators, no operators. $P$ is the principal value. So when you... you see, the problem with these kind of integrals, if you think about $\frac{1}{x}$ as a function that you're integrating over, right? The integral, say, the integral from $-\infty$ to $\infty$ $\frac{dx}{x}$, okay? It could be anything, because...
+
+[00:29:15]
+[Student]: Zero.
+
+[Lecturer]: No, not necessarily, right? Because it depends on how you take your limits.
+
+[Student]: Yes, it's antisymmetric, so naively you could say it's zero, but it also diverges.
+
+[Lecturer]: So this is a... so the principal value is a specific definition, and if you write the principal value of this, then it is zero. It means that I'm taking the two sides of the integral symmetrically and then I'm taking the integral to infinity. Okay? For example. This is known as the principal value.
+
+[00:29:55]
+[Student]: So what's the principal value without an integral?
+
+[Lecturer]: It's like a delta function. By the way, what's a delta function without an integral?
+
+[Student]: So you take... [laughs] Exactly.
+
+[00:30:35]
+[Lecturer]: Okay. Now... okay. So now let's use this analogy. We know we have this function $\chi$, which is analytic in the upper half-plane, so I'm going to plug it in for this $\rho$. So I'm going to define $f(\omega) = \frac{1}{i\pi}$ a closed contour which goes in the upper half-plane, $dz \frac{\chi(z)}{z - \omega}$. Okay?
+
+[00:31:20]
+[Lecturer]: And therefore we can use these two relations to say that $\chi(\omega) = \frac{1}{2}[f(\omega + i\epsilon) - f(\omega - i\epsilon)]$, and $\epsilon$ is—I didn't mention, of course—and $\frac{1}{i\pi} \mathcal{P} \int_{-\infty}^{\infty} d\omega' \frac{\chi(\omega')}{\omega' - \omega} = \frac{1}{2}[f(\omega + i\epsilon) + f(\omega - i\epsilon)]$.
+
+[00:32:20]
+[Lecturer]: Now, so that's the first thing. Now we can take the difference between these two equations, and therefore we get that $f(\omega - i\epsilon) = \frac{1}{i\pi} \mathcal{P} \int_{-\infty}^{\infty} d\omega' \frac{\chi(\omega')}{\omega' - \omega} - \chi(\omega)$. Okay? But on the other hand...
+
+[00:33:50]
+[Student]: Instead of adding them and subtracting them, you can just subtract them. Is that what you meant to do?
+
+[Lecturer]: No, that's not what I meant to do. What I meant to do, but now suddenly seems a bit odd to me, was to argue that because of the properties of $\chi$, which is analytic, then this thing is zero. But maybe it's actually... let's see if that's true.
+
+[00:34:20]
+[Student]: I think the integral is not... like the borders are supposed to be this half-circle. It's not supposed to be from $-\infty$ to $\infty$ because you defined it...
+
+[Lecturer]: Where, here?
+
+[Student]: Yes.
+
+[Lecturer]: No, but this is the principal value. This is something else.
+
+[Student]: But you started with a different integral than what you did before.
+
+[Lecturer]: This?
+
+[Student]: Yes.
+
+[Lecturer]: Ah, you're saying that here it should be... okay, that's one option.
+
+[00:35:25]
+[Lecturer]: So if I take... Wait a second. Okay. But $\chi$ is analytic. However, because $\omega - i\epsilon$... Oh, I see, I see. Yeah, okay, so the point is this. The point is this: that if I plug this, right? $f$, this guy is also like an integral $\frac{1}{i\pi} \int_{-\infty}^{\infty} d\omega' \frac{\chi(\omega')}{\omega' - z_0}$, okay? And this $z_0$ is going to be exactly $\omega - i\epsilon$. Right?
+
+[00:36:35]
+[Student]: Yes.
+
+[Lecturer]: So that means that I have, you know, I have $\omega$ here, here I have the imaginary part of $z$, then $z_0$ is somewhere here. Let's call this $\omega'$. Okay? This is what I'm doing the integral over.
+
+[Student]: Okay.
+
+[Lecturer]: So it means that the pole is shifted downwards. Okay? So if I want—and I want to do this integral. Right? So I can just close the integral here, because I know that $\chi$ is analytic. Okay? And this will cause a decay. So because I know this doesn't give me any poles inside there, and this also doesn't give me poles inside, so this thing is equal to zero. So that's the claim. Okay?
+
+[00:37:30]
+[Student]: Why does the integral on the right give you zero?
+
+[Lecturer]: This, this thing is an integral.
+
+[Student]: All right, right. Okay.
+
+[Lecturer]: But it's an integral where I shifted slightly below.
+
+[Student]: Okay, right, right. When you integrate on the upper half-contour, yes, like it decreases, but what decreases? The integral.
+
+[00:38:00]
+[Lecturer]: No, but I'm taking—no, no, this is—I'm taking it to infinity.
+
+[Student]: Yes, but I'm not sure it decreases fast enough.
+
+[Lecturer]: Ah! Yeah, that's true. But okay, so if $\chi$ is exactly constant everywhere, right? It's just a constant. Okay? Then you're right. Anything that decays faster than that, I'm fine. You agree?
+
+[Student]: Yes, yes.
+
+[00:38:45]
+[Lecturer]: Okay. Now, if $\chi$ is a non-trivial analytic function, then I argue—okay, let's see. First of all, if $\chi$ would be just a constant everywhere, that would be a very sick response function. And you could ask if it is analytic.
+
+[Student]: When you mean constant, constant in frequency space?
+
+[Lecturer]: Yes.
+
+[Student]: Still sick to be constant? What? Is it still sick to be constant in frequency space?
+
+[00:39:20]
+[Student]: But also you can relate that to the derivative. If it's constant, it would be zero. Each integral you can, by Cauchy's theorem, relate it to the derivative, right? So an integral would be zero.
+
+[00:39:40]
+[Lecturer]: You're saying if $\chi(\omega)$... You see, you guys promised to be nice and you're not! [laughs] So if it's just a constant, you're saying that still this thing you can still prove that it's zero?
+
+[Student]: It would be... this would be exactly a constant, and I don't know if it would have any meaning there, because...
+
+[Lecturer]: No, I don't think...
+
+[Student]: Then $\rho$ would be zero, like zero. Because if $f$ is a constant, $\rho$ would be zero.
+
+[00:40:15]
+[Lecturer]: Yes, $\rho$ if $f$ would be constant... No, but we're not talking about $f$. We're talking about $\chi$. So what Zvi is proposing is that when you, you know, when you use these kind of arguments, you need to make sure—right, we're changing the variable $z$ to be some $R e^{i\theta}$, right? And then when you do the integral, the integral becomes, you know, $dR \, R$, right? $\frac{1}{R e^{i\theta}}$. Then this $R$ and this $R$, they cancel.
+
+[Student]: Right, yeah.
+
+[00:40:50]
+[Lecturer]: Okay? So it means that the denominator needs to decay faster than $\frac{1}{x}$. Yes. Okay? And therefore, Zvi is asking, what about a constant response? So a constant response is indeed a delta function in time. What is a delta function in time? So... delta function in time...
+
+[00:41:25]
+[Student]: I think if it's just a constant, then the argument is still valid. You can just move $\chi$ outside the integral. It will give you $1$. Yes, right. So then $\chi$ is equal to $\chi$. I mean, the claim that this whole thing is equal to zero, it's valid if $\chi$ is a constant, by, I mean, you can calculate it.
+
+[Lecturer]: Yeah, but...
+
+[Student]: Then it's okay. It's like...
+
+[00:42:00]
+[Lecturer]: Ah, you're saying this integral will just give me half the $e^{i\pi}$, which would give me $\pi$.
+
+[Student]: Yes, yes, yes, yes. Exactly.
+
+[Lecturer]: Okay. So in this specific case, even this limit works. Okay, good. That's how I like you, much better when you answer your own questions. [laughs] Okay, good.
+
+[00:42:35]
+[Lecturer]: So basically, what we got, okay, let me summarize. Because $\chi(\omega)$ is analytic in the upper half-plane, and we saw this cute relationship between analytic functions, we found that $\chi(\omega)$ is actually related to itself in some funny way: $\frac{1}{i\pi} \mathcal{P} \int_{-\infty}^{\infty} d\omega' \frac{\chi(\omega')}{\omega' - \omega}$.
+
+[00:43:35]
+[Lecturer]: Okay. Now, we can further define $\chi(\omega)$ as $\chi'(\omega) + i\chi''(\omega)$. Okay? And therefore, we get a very interesting relationship, which is basically the Kramers-Kronig relations: that the real part of $\chi$, because of this $\frac{1}{i}$ here, is going to be $\frac{1}{\pi} \mathcal{P} \int_{-\infty}^{\infty} d\omega' \frac{\chi''(\omega')}{\omega' - \omega}$, and $\chi''(\omega)$ is equal to $-\frac{1}{\pi} \mathcal{P} \int_{-\infty}^{\infty} d\omega' \frac{\chi'(\omega')}{\omega' - \omega}$.
+
+[00:44:45]
+[Lecturer]: Okay, so first of all, this relationship by itself is very powerful, because it means that if you know the entire imaginary part of $\chi$, then you also know the real part of $\chi$, and vice versa. Okay? And that's very important in spectroscopy for experimentalists, because many times they can only measure one side. Okay, they have another problem that their frequency range is never infinite. So in order to convert from one to the other, you need the entire range. So that's a bit of a problem.
+
+[00:45:30]
+[Lecturer]: But at least if they assume that they have the major part and so on and so forth, neglecting these inaccuracies, they basically can have the entire response function by just measuring, for example, absorption, okay, or dissipation, and not only the response, or vice versa.
+
+[00:46:10]
+[Lecturer]: Okay, now I want to take advantage of this guy, okay, this equation, to write another version of the Kramers-Kronig relation, because remember that in our case, this guy is zero. Right? So what I want to say... what do I want to say? It's a good question what I wanted to say. Yeah, I wanted to state... I wanted to say that $\chi(\omega)$...
+
+[00:47:05]
+[Lecturer]: Hold on, one moment. Oh, I know, I know. Okay. So there is another way of writing the relations... Okay, so let me define a function similar to this $f$, okay, which I will call $g(\omega)$, which is going to be $\frac{1}{i\pi} \int_{-\infty}^{\infty} d\omega' \frac{\chi''(\omega')}{\omega' - \omega}$. Okay?
+
+[00:48:20]
+[Lecturer]: Now according to what we just, we've just shown, then $G(\omega + i\varepsilon)$...
+
+[00:49:00]
+[Lecturer]: Okay. This guy, okay, so imagine that I take these two equations and I sum them up, like I said before, I can sum them up. So then I can extract this guy, and then on this side I get $\chi''$, and here I get this principal value integral. So I get that this is equal to $\chi''(\omega)$ now plus this $\frac{1}{i\pi}$ the principal value of $\chi''(\omega')$ divided by $\omega - \omega'$. Right? Good. So, but we just got from the Kramers-Kronig relation that this guy, right, is just...
+
+[00:49:45]
+[Student]: (in Hebrew) You wrote $G = \frac{1}{i\pi}$, and another $\frac{1}{i\pi}$...
+[Lecturer]: Where?
+[Student]: (in Hebrew) Over there.
+[Lecturer]: Ah, okay, okay, okay. Thanks.
+[Student]: By the way, there is a minus there.
+[Lecturer]: Where?
+[Student]: In the relation.
+[Lecturer]: Ah, right, right, right. So this $\chi''(\omega)$ is minus, right?
+[Student]: Yeah.
+[Lecturer]: Good, thanks.
+
+[00:50:40]
+[Lecturer]: Yes, yes, yes. This is... Ah, yeah, this is because here, if I plug in the real part, then this is $1/i$, gives me a minus. Okay, good. So this, so exactly, so this thing... what does this give me? This gives me $\chi'(\omega) / i$, right?
+[Student]: Right.
+[Lecturer]: So it means that this whole thing here is like $\chi(\omega) / i$. So what we get is that $G(\omega + i\varepsilon) i$ is $\chi(\omega)$. So now do you see that $\chi''$ is the imaginary part of the response function? Do you see it already?
+
+[00:52:10]
+[Student]: Just multiply by $i$.
+[Lecturer]: No, that's not the point. The point is that if I put, now let me sum this up, so I get that $\chi(\omega)$, okay, is $\frac{1}{\pi} \int_{-\infty}^{\infty} d\omega' \frac{\chi''(\omega')}{\omega' - \omega - i\varepsilon}$. Okay? Now... Sorry. Sorry. This $\chi''$, that's not what I meant. I said it wrong.
+
+[00:53:10]
+[Lecturer]: This $\chi''$ is without a doubt the imaginary part of $\chi$, that's how I defined it here on the board. What I meant is, now you can see that this $\chi''$ is the $\chi''$ that we defined. Let me write it again for you, and then you can see it with your own eyes.
+[Student]: With the theta function.
+[Lecturer]: Yes, exactly, with the theta function. So we had that $\chi(x, t) = 2i \theta(t) \chi''(x, t)$. Or let's forget about $x$, $x$ doesn't matter. Right? Because what is this? It's a convolution. And what is the Fourier transform of the theta function? It's this guy. Okay? Good.
+
+[00:54:25]
+[Lecturer]: So now we've closed the loop. We've proven that this $\chi''$, which we found is responsible for the dissipation, is actually the imaginary part of the response function, and also we found two different ways that you can imagine to obtain both parts, or the entire response function, just from one of the parts, for example the dissipative part. This is known as Kramers-Kronig relation.
+
+[00:55:00]
+[Lecturer]: Okay, and I think now is a good time to go for a break, then we'll have another short session and then... Go ahead, let you guys go with a bit less this time.
+
+[00:55:15]
+[Mid-lecture break]
+
+[00:56:15]
+[Lecturer]: But Zvi, you might be happy that today is the last day of linear response. Okay? That's it. Today we finish with linear response theory, and next lecture will be RG. Okay? And in the exercise, I need to write an exercise, I'll give you to compute the response function, okay, using field-theoretic tools.
+
+[00:57:30]
+[Lecturer]: Okay, second... The spectral representation.
+
+[00:58:20]
+[Lecturer]: Okay, so let's assume by what wizardry we somehow diagonalize the time-independent part of the Hamiltonian, so we have a spectrum. Okay? Now let's look at our definition for $\chi''_j(t)$... I wonder if I need this $i, j$...
+
+[00:59:10]
+[Lecturer]: For some reason I generalized at this point the susceptibility to a vector field instead of a scalar field. I am not confident enough to throw that away. Let's call it $\alpha, \beta$, okay? But maybe it's not that important. The point is that you could imagine that you couple to a vector field instead.
+
+[01:00:00]
+[Lecturer]: So we've defined this to be the expectation value, sorry, $\frac{1}{2}$ the expectation value of $[\hat{\phi}_\alpha(t), \hat{\phi}_\beta(0)]$. And now let's assume that this expectation value here is an expectation value over a thermal state. So we're computing this in a thermal state, so we get $\frac{1}{Z} \text{Tr}(e^{-\beta H_0} e^{i H_0 t} \phi_\alpha \dots)$.
+
+[01:01:20]
+[Lecturer]: Okay, using this spectrum, we can rewrite this as $\frac{1}{Z} \sum_n \langle n | e^{-\beta H_0} \dots$ Maybe let me write this as $e^{i(t + i\beta) H_0}$...
+
+[01:02:35]
+[Student]: You have like...
+[Lecturer]: You know what, tell me now.
+[Student]: What? You have several fields?
+[Lecturer]: You're asking what this $\alpha, \beta$ is?
+[Student]: Yeah.
+[Lecturer]: So it's just, okay, for whatever reason at this point in my notes I generalized susceptibility. Maybe it's a good point to mention that you could also couple to a vector field instead of a...
+
+[01:03:00]
+[Lecturer]: So imagine that you have multiple fields and they're like a vector, and then the susceptibility for example could be a tensor instead of a scalar. Nothing really changes. I don't remember, the problem is I don't really remember if it has some crucial implication, so I don't want to erase it now and then regret later on doing that.
+
+[01:04:00]
+[Lecturer]: Ah, maybe let's write it like this. Then we have $\phi_\beta |n\rangle - \sum_n e^{-\beta H_0} \phi_\beta e^{i H_0 t} \phi_\alpha e^{-i H_0 t} |n\rangle$. Now what I'm going to do is I'm going to insert a complete set of states. Let me denote this in red, if I still have my red. So I'm going to plug this complete set of states here, I'm going to put it here, and here I'm going to put it here. Okay?
+
+[01:05:25]
+[Lecturer]: Now the point is that by doing this, I can act with these $e$'s. So here this guy, for example, right? This guy gives me $e^{-i E_n t}$, right? And these guys here will give me the same thing, so this part for example will give me $e^{-\beta E_n} e^{i E_n t}$, for example. Okay? So with these $m$'s now, I can also act with the internal $H$'s, and I end up with just matrix elements.
+
+[01:06:30]
+[Lecturer]: So I have $\frac{1}{Z} \sum_{n,m}$, which are the energy states, $e^{-\beta E_n}$, and then I have $\phi^\alpha_{nm} \phi^\beta_{mn}$ — which are the matrix elements of these fields — and then we have $e^{i(E_n - E_m)t} - \dots$ Oh, sorry, this is $n, m$. I chose very non-confusing indices. So now it's the other way around, it's $\beta$ first, and then here it's $\phi^\alpha_{mn}$, and then $e^{i(E_m - E_n)t}$. Okay?
+
+[01:07:40]
+[Lecturer]: Okay, so this is $\chi''(t)$, and from this I conclude that $\chi''_{\alpha\beta}(\omega)$, the dissipative part, say $\alpha, \beta$ in this case, is $\frac{1}{Z} \sum_{n, m}$ — so I just Fourier transform this and these guys give me delta functions, right? So I get $2\pi e^{-\beta E_n} \left( \phi^\alpha_{nm} \phi^\beta_{mn} \delta(\omega - E_n + E_m) - \phi^\beta_{nm} \phi^\alpha_{mn} \delta(\omega - E_m + E_n) \right)$. Okay?
+
+[01:09:10]
+[Lecturer]: And what's nice about this expression is that you now get another intuitive point of view on this dissipative part of the response function, because you can see that it's basically a... So these are matrix elements, okay? But these guys, they tell us about the absorption at the many-body energies, okay? So $n$ is like the...
+
+[01:10:00]
+[Lecturer]: The response function, okay. Maybe a good way to think about it, let me see if we've already discussed this. I remember discussing it in one of the courses I taught, but I don't remember which. But the point is that, you know, like in the Fermi golden rule, you kind of think about... So the imaginary part of the response function can be thought of as a kind of Fermi golden rule. And then we can think about these $m$ states as some intermediate state.
+
+[01:11:00]
+[Lecturer]: Now what am I trying to say? What I'm trying to say is that there is an absorption term and an emission term, right? Because this is like the energy of the initial state minus the energy of the final state, and here it's reversed. So there are processes, there are intermediate processes in which, you know, there is emission into the medium and absorption into the medium. And this is what these two terms represent. So that's another kind of powerful intuition about what the dissipative part of the response function is.
+
+[01:11:55]
+[Lecturer]: Now we can further take advantage of what we just derived, the Kramers-Kronig relation.
+[Student]: Yes, can I ask? I think in a way it's basic, but it seems like you have the fields here, but you also have states, like old quantum states in the same... So like how can you...
+[Lecturer]: Ah, you're asking, I think what you're asking, is if these are fields, then what are these states? That's your question?
+[Student]: Yes.
+
+[01:12:35]
+[Lecturer]: So I want to remind you that, first of all, in our first exercise I think I gave you to derive the wave functions of these states, so for these fields. So the fact that we have a field and it's not, you know, it's no longer wave functions say of a single particle in some well-defined coordinate space, but now we've generalized this such that the coordinate is the magnitude of the field, and the coordinate in space is just an index for many, many of these fields, you can still write a wave function. And these wave functions will still have energy. So this relationship still holds.
+
+[01:13:30]
+[Lecturer]: Okay, so the Hamiltonian has well-defined spectrum. Now it could be that the spectrum is continuous or discrete, but still there is such a spectrum. And that's actually all I really need to know, because within this spectrum you have to agree with me that these fields have some expectation value in the eigenstates of the Hamiltonian, okay? And how to compute that, that's a question. Okay, and we'll get to that later on within field theory, for example.
+
+[01:14:20]
+[Lecturer]: But actually you know, you know how to compute these kind of things, because you can use Feynman diagrams, for example, and path integrals to compute such expectation values. Okay? And that's these matrix elements that you see here, and these energies are energies of the many-body Hamiltonian, which that can be challenging. But let's see where we can go with this. Okay?
+
+[01:15:00]
+[Lecturer]: But so what I wanted to do is I wanted to use this Kramers-Kronig relation. In particular, I erased exactly the Kramers-Kronig relation I wanted, which is maybe I'll write it again here. We said that $\chi(\omega) = \frac{1}{\pi} \int d\omega' \frac{\chi''(\omega')}{\omega' - \omega - i\varepsilon}$. I hope I got the signs right.
+[Student]: (in Hebrew) It's reversed, it's $\omega' - \omega$...
+[Lecturer]: I think you're right, I think you're right.
+
+[01:15:50]
+[Lecturer]: Okay, so if we plug this in here, you see that $\chi''(\omega)$ is a bunch of delta functions, and so it's a very fun integral to do, right? So we get that $\chi_{\alpha\beta}(\omega) = \frac{1}{Z} \sum_{n,m} e^{-\beta E_n} \left( \frac{\phi^\alpha_{nm} \phi^\beta_{mn}}{E_n - E_m - \omega - i\varepsilon} - \frac{\phi^\beta_{nm} \phi^\alpha_{mn}}{E_m - E_n - \omega - i\varepsilon} \right)$. Okay.
+
+[01:16:35]
+[Lecturer]: So what you see here is that the response function is just a bunch of poles at the many-body energies, okay, which are shifted slightly below... So, you know, the energies are real, right?
+[Student]: This is some sort of two-point correlation function?
+[Lecturer]: It is for sure a two-point correlation function. Well, that's what we've been discussing for the past... yeah.
+[Student]: Here like you can see it's like...
+[Lecturer]: Well, we also saw it before, because you see, for example this $\chi''$ was this commutator, and the way we got it was from linearizing the response.
+
+[01:17:15]
+[Lecturer]: But what I wanted to mention is that, you know, these energies are real because the Hamiltonian is Hermitian. So this sum over here, basically, you know, especially if you take temperature to zero, you can see that, you know, if I look in $\text{Im}(z)$ and this is $\text{Re}(z)$, which I'd call $\omega$, then I just have a bunch of poles that are, you know, slightly shifted below, such that the response function will be causal. Okay? But you could imagine that if the system is finite, you have a finite number of degrees of freedom, then this spectrum will be discrete, but in the thermodynamic limit, right...
+
+[01:17:20]
+[Lecturer]: You're just going to have a branch cut. Okay, maybe I should draw it like... which is sitting slightly below. Okay? So that's one thing to mention.
+
+[01:17:55]
+[Lecturer]: And another thing to mention is that it looks, if you look at this expression, it looks like, you know, once we have this branch cut business, it looks like this response function is not only analytic in the upper half-plane, it's actually analytic everywhere except for this branch cut. Okay? That's what seems to be implied by this expression.
+
+[01:18:35]
+[Lecturer]: So it's analytic above the branch cut and analytic below the branch cut, but we just have a relationship, right? That if we write the limit of $\chi(\omega - i\epsilon)$ as $\epsilon \to 0$, is not equal to the limit of $\chi(\omega + i\epsilon)$.
+
+[01:19:15]
+[Lecturer]: Okay. And yeah, and this guy is known as the retarded response function, and this guy is known as the advanced.
+
+[01:19:55]
+[Lecturer]: Now, to the main, like the ultimate goal of this whole discussion, I want to discuss the relation between real and imaginary response functions.
+
+[01:20:45]
+[Lecturer]: So, consider, instead of this perturbation we had before, imagine that our action is now some action... So, we're thinking now about a thermal, a thermal... what's the name? Partition function. Using, you know, using path integral formalism to compute the partition function, the quantum partition function.
+
+[01:21:35]
+[Lecturer]: And imagine that to this partition function we add a field. A field that depends on imaginary time. This is of course completely... this has no meaning. Okay, you can't do something like this. But let's imagine for a moment that we do that. Then we can write, we can define an imaginary-time response function, which I will denote as $\chi_M$, okay? This thing is equal to $\frac{1}{Z(0)}$... Ah, okay, sorry, before we do that, let me denote it like this.
+
+[01:22:18]
+[Lecturer]: And then... and $S_0$ is some action. Then we can define $\chi_M(\tau - \tau')$ as $\frac{1}{Z_0} \frac{\delta^2 Z[F]}{\delta F(\tau) \delta F(\tau')}\big|_{F=0}$, and this just gives us the expectation value. This is basically the Green's function, right? This is nothing but the Green's function, it's basically $\langle T_\tau \phi(\tau) \phi(\tau') \rangle$.
+
+[01:23:05]
+[Lecturer]: Okay? We've seen that.
+
+[Student]: Something very similar was in the homework.
+
+[Lecturer]: Yeah, it was completely planned. Okay. So now let's write this guy in the spectral representation.
+
+[01:23:35]
+[Lecturer]: So, I want to argue... and did we ever discuss this time-ordering business?
+
+[Student]: No.
+
+[Student]: We saw causality with...
+
+[Lecturer]: No, no, no, no, no. Time-ordering is not causality. It's a different...
+
+[Student]: You mentioned it by the side.
+
+[Lecturer]: No, we did not. No, we did discuss the time-ordering when we discussed the evolution of... Yes. But okay, but the point is this. The point is what you see here is... Okay, you could ask...
+
+[01:24:25]
+[Lecturer]: Okay, so this thing, I'll have to show it later. But basically when you take these kind of derivatives, okay, you always get the time-ordered... this is general, by the way, it has nothing to do with imaginary time. Always when you write a partition, when you do a path integral, okay, and you couple your field, your, yeah, your field to some external source field in order to compute the correlation function, the correlation function that you get is going to be the time-ordered correlation function. Okay? And I'll have to show you that later. Okay, so this is a *kochavit* [asterisk].
+
+[01:25:10]
+[Lecturer]: Okay? But assuming you have this, okay, assuming that I showed you this, then $\chi_M^{\alpha\beta}(\tau)$ is $\frac{1}{Z(0)} \sum_{l, m} e^{-\beta E_l} \sum_l \dots e^{-H\tau} \phi_\alpha e^{H\tau} \phi_\beta$...
+
+[01:26:05]
+[Lecturer]: ...$\phi_\beta |l\rangle \theta(\tau)$ plus... This is the... So, time-ordering just means that, you know, if $\tau - \tau'$, you know... Okay. Oh my god, oh my god. Okay, this is not $\tau$, let's write this: $-H(\tau - \tau')$ and this is $H(\tau - \tau')$. Okay. So what this means is that when $\tau$ is larger than $\tau'$, then they come in this order. And when $\tau$ is smaller than $\tau'$, they come in the opposite order.
+
+[01:26:50]
+[Student]: Inside the $\theta$-function you have also $\tau - \tau'$?
+
+[Lecturer]: What?
+
+[Student]: Inside the $\theta$-function you have also $\tau - \tau'$?
+
+[Lecturer]: Yes, right, right, right. Okay, okay, okay.
+
+[01:27:05]
+[Lecturer]: Okay, and then I have... maybe I can write it like this. Then I have...
+
+[Student]: Isn't it the same calculation as before?
+
+[Lecturer]: It is... same, I don't know about the same calculation, but it is very similar indeed.
+
+[01:27:45]
+[Lecturer]: One moment. Aha. $\phi_\beta |m\rangle \langle m| e^{-H\tau} |l\rangle \theta(\tau - \tau')$... I say that in my notes I have a lot of mistakes. But this is not... $H\tau$. Okay? And you guys will help me spot the mistakes. Okay, that's why you are here.
+
+[01:28:40]
+[Student]: In the exponent it's $\tau$ or $\tau - \tau'$?
+
+[Lecturer]: It's what?
+
+[Student]: $\tau$ alone or $\tau - \tau'$?
+
+[Lecturer]: Ah, it's $\tau - \tau'$. Yeah, I should have just given it a name.
+
+[01:29:15]
+[Lecturer]: I'm basically assuming time invariance.
+
+[01:30:05]
+[Lecturer]: Okay, then this is equal to $\frac{1}{Z} \sum_{l, m} e^{-\beta E_l} e^{-(E_l - E_m)\tau} \phi_{lm}^\alpha \phi_{ml}^\beta \theta(\tau - \tau')$, this is again $\tau - \tau'$, and then I have plus... Okay, maybe I'll just write it like this... plus...
+
+[01:30:55]
+[Lecturer]: Okay.
+
+[Student]: Can't we have the $\tau$ and $\tau'$ switched in the second expression?
+
+[Lecturer]: Which second expression?
+
+[Student]: This. I guess like what you mean is when $\tau'$ is greater than $\tau$.
+
+[Lecturer]: Ah, this is $\tau' - \tau$.
+
+[Student]: And probably in all, also in the exponents, right?
+
+[Lecturer]: No, why? No, no, this I don't think so. No.
+
+[01:31:35]
+[Student]: Why not?
+
+[Lecturer]: Because, okay, I'll tell you why. Because here, okay, here I am invoking the fact, okay, I'm claiming that this expectation value, okay, I didn't, I should have been more explicit, but the first thing I want to claim is that due to time invariance, this is equal to $\langle T_\tau \phi(\tau - \tau') \phi(0) \rangle$. Okay? That's the first thing.
+
+[01:32:10]
+[Student]: If you assume $\tau$ is greater than $\tau_0$...
+
+[Lecturer]: No, no, no, it has nothing to do with it. The time-ordering will take care of that.
+
+[Student]: This is invariant in time.
+
+[Lecturer]: Okay. And then this thing is equal to $\phi(\tau - \tau') \phi(0) \theta(\tau - \tau')$, okay? Plus $\phi(0) \phi(\tau - \tau') \theta(\tau' - \tau)$. Okay? Sorry for all that mess.
+
+[01:32:50]
+[Lecturer]: This guy is $\frac{1}{Z} \sum \dots$
+
+[01:33:45]
+[Lecturer]: So here I've cheated... I didn't cheat, but I switched the roles of $l$ and $m$ such that this looks exactly like this, this looks exactly like this...
+
+[Student]: $\beta$.
+
+[Lecturer]: What? Ah, $\beta$. And I've made $\beta = 1$ in this term.
+
+[01:34:35]
+[Lecturer]: $\frac{1}{Z}$, I don't even remember... So I get $(e^{-\beta E_l} \theta(\tau - \tau') + e^{-\beta E_m} \theta(\tau' - \tau)) \phi_{lm}^\alpha \phi_{ml}^\beta \times e^{-(E_l - E_m)(\tau - \tau')}$. Okay.
+
+[01:35:45]
+[Lecturer]: Now, okay, what do I want to say? Now, another point is that I want to remind you that all these fields $\phi(\tau)$ are periodic with $\tau \to \tau + \beta$.
+
+[01:36:15]
+[Lecturer]: And because of this invariance I wrote here, this also holds to $\tau - \tau'$. Okay? So if I shift this parameter $\tau - \tau'$... In fact, let me find a new name for $\tau - \tau'$ because if I won't, I will start to get confused. So let me denote this by, let's call it say $\gamma$. So $\gamma = \tau - \tau'$, just so I won't get confused with my notes.
+
+[01:37:00]
+[Lecturer]: Okay? And therefore this whole response function is a function of $\gamma$ and is periodic in $\gamma \to \gamma + \beta$. Okay? And that implies that I can write $\chi_M^{\alpha\beta}(i\omega_n)$, Matsubara frequencies, is equal to an integral from $0$ to $\beta$ $d\tau \, \chi_M^{\alpha\beta}(\tau) e^{i\omega_n \tau}$. Okay, because this is inherently periodic.
+
+[01:37:45]
+[Student]: Why is it periodic?
+
+[Lecturer]: You're asking why does this imply it's periodic, or why in the beginning I implied that it's periodic?
+
+[Student]: Yes.
+
+[Lecturer]: Because this whole formalism is taken from this path integral formalism, which is a... it's basically a way to compute partition functions. Now I remind you that the way we did it was that we started from a trace over $e^{-\beta H}$, okay? And then we wrote this as a sum over $n$, $\langle n | e^{-\beta H} | n \rangle$, and then we opened it up into very small increments, blah, blah, blah, blah, blah, blah, blah. We got some path integral of...
+
+[01:38:35]
+[Student]: Coherent states.
+
+[Lecturer]: What? Coherent states, exactly, a coherent state path integral, where the fact that this is a trace means that we begin and end at the same point.
+
+[Student]: Yes, okay.
+
+[Lecturer]: Okay? Okay. So that means that this thing is periodic.
+
+[01:38:55]
+[Lecturer]: Now, a pokey question you could have asked is what happens if these are fermions? If these are fermions, so then you can ask about this field that we coupled to. Okay? But as you will see... first of all, I want to comment that we don't have probes that couple to a single fermion. If you have one, let me know, you can make millions. But you don't. Okay? So it always is some fermionic bilinear. So that implies that whatever you couple to, it might be a composite of fermions, but effectively it's a bosonic field. Okay?
+
+[01:41:30]
+[Lecturer]: Okay. So that means that it's periodic and not anti-periodic. But even if you would couple to fermions, the response function would still be in bosonic Matsubara frequencies, because it is a function of a pair of fermion fields.
+
+[01:42:00]
+[Lecturer]: So now we can explicitly calculate this thing. And what I claim is that we get $\frac{1}{Z} \sum_{\ell, m}$... here... ah, yes. So we can compute this integral exactly, right? Because we have... oh, $\gamma$. $\gamma$. Okay? That $\gamma$ over there. Okay? So if we do this calculation, we get:
+$$\frac{1}{Z} \frac{\phi^\alpha_{\ell m} \phi^\beta_{m \ell}}{i\omega_n - E_\ell - E_m} \left( e^{-\beta E_\ell} - e^{-\beta E_m} \right)$$
+Wait—$E_m - E_\ell$, minus $e^{-\beta E_m}$. Okay.
+
+[01:43:00]
+[Lecturer]: Now we can compare this result to... oh, I erased that result. Okay, so let me rewrite the result we had before. So before we had:
+$$\chi_{\alpha\beta}(\omega) = \frac{1}{Z} \sum_{n, m} e^{-\beta E_n} \left( \frac{\phi^\alpha_{nm} \phi^\beta_{mn}}{E_n - E_m - \omega - i\epsilon} - \frac{\phi^\beta_{nm} \phi^\alpha_{mn}}{E_m - E_n - \omega - i\epsilon} \right)$$
+
+[01:44:30]
+[Lecturer]: Okay? So now I want to compare these two expressions. So what I can do is I can switch what I call $n$ and what I call $m$. In these two expressions, this thing is equal to:
+$$\frac{1}{Z} \sum_{n, m} \frac{\phi^\alpha_{nm} \phi^\beta_{mn}}{E_n - E_m - \omega - i\epsilon} \left( e^{-\beta E_n} + e^{-\beta E_m} \right)$$
+I don't know why I did it so cumbersome. Okay? So if I compare these two expressions up to $n$ and $\ell$...
+
+[01:45:30]
+[Lecturer]: Oh, sorry, this is a minus. Where did I get this minus from? I don't remember. Minus... No, this is... the point is that this is $\theta(\gamma)$ and this is $\theta(-\gamma)$. So I think that's...
+
+[01:46:25]
+[Lecturer]: That's the point. Okay, we can check that in a moment, but if you believe me...
+
+[Student]: How can you really compare those expressions? Because in this expression you have like Matsubara frequencies, discrete, and here you have continuous... It's the analytic continuation?
+
+[Lecturer]: No, that's okay. No, no, no, I'm not comparing—that's exactly the point. I do have... I did... I do have a problem that they're not exactly the same because of some minus sign. Okay, I was probably a bit sloppy here with the minus sign, but you guys get the message, okay? Let's not be aggressive towards me regarding minus signs.
+
+[01:47:20]
+[Student]: What's the problem with the minus sign?
+
+[Lecturer]: No, the problem is that this... okay, you'll see in a moment. I'll first make the statement and then you can argue about the minus sign.
+
+[Student]: I think I know where we always lost this minus sign.
+
+[Lecturer]: Well, what is... okay.
+
+[Student]: Like in the beginning of the lecture when you related $\chi$ and $\chi''$, like in last lecture you had a minus sign between the relation and this lecture you didn't have a minus sign. So I think the minus sign is from there. I thought to myself that it doesn't matter because when you measure it, you don't care about the minus sign.
+
+[Lecturer]: Okay. So you're willing to accept that here there is just a magical minus sign?
+
+[Student]: Yeah, yeah. On the other... yeah, on the other... yeah.
+
+[Lecturer]: Woo! Thanks! Okay, saved by Tzvi again.
+
+[01:48:20]
+[Lecturer]: Okay. So now, okay, what's the big point here to be made? The big point to be made is that we find that these two expressions are actually identical under the substitution... So, okay, so let me try and make a connection between these two. So the claim is that this guy has, you know, this branch cut sitting on the... So, okay, you know what, let me try and explain what I want to do.
+
+[01:49:10]
+[Lecturer]: So imagine that I look at two functions which I analytically continue into the complex plane. Okay? These are my two functions. Okay? Both of them I analytically continue there. How do they compare one with the other? So if I just, instead of this $i\omega$, I put a $z$ there... sorry, if instead of... oh, sorry, no, no, no, that's not what I mean. I probably mean $iz$. $iz$, because I already wrote the $i$. It's very confusing, these notations, because if you write $i\omega$, it's like already making the substitution. But assume that I take this function and instead of $\omega$ I write $z$.
+
+[01:50:10]
+[Lecturer]: [Someone opens the door] If one more person opens that door, I'm going to shoot you! Okay. If I put a $z$ there, then you see that the entire spectrum that I had here—so let's assume that that branch cut I was talking about before is here, slightly below this axis—then now I have it here on this imaginary axis. Okay? So that's basically what we're seeing. So the two can be related by this kind of Wick rotation. So from here we conclude a very valuable relationship...
+
+[01:51:10]
+[Lecturer]: Ah, yes. Okay. That:
+$$\chi(\omega) = \chi_M(\omega + i\epsilon)$$
+Okay? So if you compute in Matsubara space a function of $i\omega$, you can just analytically continue it to get the response function. This is the key result. This is what I wanted to prove. I don't know if I did a very good job, but this is a very... I don't want, you know, whether I was a bit scattered with everything, I don't want it to ruin the importance of this result.
+
+[01:52:00]
+[Lecturer]: What this result tells you is that you can use all this path integral formalism that we wanted to compute response functions in this insane imaginary time that has no meaning whatsoever, and then use that response function—its frequency, yeah, its Matsubara dependence—to obtain the actual Fourier transform of the real-time response function. Okay? At thermal equilibrium. So notice that we have assumed here thermal equilibrium, and that's very, very important. Because if we wouldn't assume thermal equilibrium, then this whole thing doesn't work. This connection only exists at equilibrium.
+
+[01:52:50]
+[Student]: Why don't you have an $i$ there, like here?
+
+[Lecturer]: Because I defined this with an $i$. That's what I was saying, it's a very confusing notation. But you see, this is like a function of $i\omega$.
+
+[Student]: Yes.
+
+[Lecturer]: Okay? Now why am I writing it this way? Because that's how it's conventionally written. It's kind of like the analytic continuation is already done. It's just a stupid definition. If you like, we could go back and define this... ah, yeah, we could just erase this $i$ here, and then leave everything the same, okay? And then it would be like... so we want to put $i\omega$... so we write here $i\omega - \epsilon$. Is that good? Ah, plus $\epsilon$. Plus. No, no, minus, minus.
+
+[01:53:50]
+[Student]: And then what's the significance again? Like you define it on Matsubara frequencies and then you...
+
+[Lecturer]: What's the significance? The significance is the following one. Calculating response functions in real time, okay, means that you need to calculate all these Green's functions where they have poles. Okay? You have to imagine, for example, that this response function... so this response function, okay, I wrote it here as a spectral function. But you don't have to compute it like that. Look at it here: it's just a correlation function between two fields. So for example, let's look at an example. Let's try... I don't have my notes here, but I'll try to remember.
+
+[01:54:50]
+[Student]: I have your notes.
+
+[Lecturer]: What?
+
+[Student]: I have your old notes.
+
+[Lecturer]: Good, you have my... So let's imagine, for example, that you have a field, okay? So $V(t)$ is some integral over space:
+$$\int dx \, \mu(x, t) \psi^\dagger(x) \psi(x)$$
+or maybe even I'll write, you know, $c^\dagger(x) c(x)$. So these are fermions.
+
+[01:56:00]
+[Lecturer]: And you have something that couples to density. For example, this $\mu(x, t)$ could be, you know, $A^2(x, t)$, which is, you know—imagine that I write something like:
+$$\frac{|(-i\nabla - eA)\psi|^2}{2m}$$
+Sorry, and this term has the expression where $A^2$ couples to $\psi$. Okay? So this term is like a vertex that looks like this. Okay? And for example, one gets... this is if you want to calculate the fermionic response to a Raman experiment, where you have a photon in, photon out. So overall you don't have... this term contributes significantly. So that's why Raman experiments, they're very good at probing density. Okay? Because you see it's coupling to density.
+
+[01:57:10]
+[Lecturer]: So let's say you want to compute the response to this thing. Okay? Now you could try and calculate the real-time response function. Okay? You could try to calculate, you know, okay, so you could say, "Okay, I want to calculate then therefore $\langle [c^\dagger(x, t) c(x, t), c^\dagger(x', t') c(x', t')] \rangle$." Okay? And then I could open this thing, okay, and this is a whole... so I need to take all the... and then I need to compute them in real time. And Green's functions in real time, in real frequency, they have poles, and it's a whole mess, okay?
+
+[01:58:10]
+[Lecturer]: But it turns out that this calculation is much easier to do in imaginary time. So first of all, in imaginary time I don't need to compute this commutator. And the second thing—and this is more important—is that these calculations, they don't have these poles, they don't have these divergences. So it's much easier. I'll talk to you in Peskin—in Peskin, when you read Peskin's book, you go over it, you'll see that many times when he computes, you know, bubble diagrams for example, he does a Wick rotation, right? Did you notice that he does this Wick rotation? He moves to Euclidean time instead of real time. Why does he do this Euclidean time calculation? Why not do it in real time?
+
+[01:59:10]
+[Student]: It's just easier to solve the integral.
+
+[Lecturer]: Exactly. So the same thing is here. It's much easier to compute these correlation functions in Matsubara space. And in Matsubara space, you know, $\chi_M$ of this field $\mu$—let me call it $\mu$—of $i\omega$ and $q$, you know what it is? It's basically this guy [draws a polarization bubble diagram]. Right? Where this is $k$ and $\omega$... oh, sorry, not $\omega$, let me call it $\nu$, and this is $k - q$ and $\nu - \omega$.
+
+[02:00:30]
+[Student]: So it's like the imaginary part of the self-energy, it's the first thing that we saw in the lecture today? Like there's a way to relate that?
+
+[02:00:50]
+[Lecturer]: One moment. It's this. [Someone knocks/opens the door] Okay, I'm going to shoot him. Ah, there's a tutorial ("יש תרגול"). [Brief banter in Hebrew with people at the door about the tutorial session starting].
+
+[02:01:40]
+[Lecturer]: So you remember we calculated this. Okay? That's it. We have the response function. Okay? We know how a Fermi gas, for example, Fermi liquid, would respond to Raman fields. Okay? All we really need to do is to analytically continue this expression to real frequency. And it's that easy. All we really need to do is do this substitution. Okay? So it's super easy.
+
+[02:02:20]
+[Student]: And we know that this susceptibility equals to this bubble because of the correlation function?
+
+[Lecturer]: Because we calculated it.
+
+[Student]: Like, but we know it's the correlation function, right, between...
+
+[Lecturer]: Yes, yes, yes, exactly. Because $\chi_M$—maybe it's erased—but $\chi_M$, I want to remind you that $\chi_M(\omega)$ is the Matsubara version of the imaginary time correlation function $\tau$, right? Which is the time-ordered $\langle T_\tau \phi(\tau) \phi(0) \rangle$. Okay? And this we know how to calculate.
+
+[02:03:00]
+[Student]: So when someone comes to a seminar and says, "I calculated the imaginary part of the self-energy in this experiment," specifically the imaginary part of the self-energy...
+
+[Lecturer]: The imaginary part of the self-energy is the damping. Okay? That's in general. Because, okay, what is a self-energy? A self-energy, when we say self-energy, what we really mean—and we've seen this, right, we've seen this—so it depends on, you know, if it's a bosonic or fermionic field, but a self-energy means that it typically implies an equation like this:
+$$G = G_0 + G_0 \Sigma G$$
+Okay? Where this is the self-energy.
+
+[Student]: Right.
+
+[Lecturer]: This is the bare Green's function and this is the renormalized Green's function.
+
+[Student]: Right.
+
+[Lecturer]: Okay? So that implies that your Green's function has the structure of $(G_0^{-1} - \Sigma)^{-1}$, and therefore the imaginary part of $\Sigma$, you know, assuming that these are sharp excitations, the imaginary part of $\Sigma$ is the damping of these excitations.
+
+[02:04:10]
+[Student]: Okay, okay.
+
+[Lecturer]: Okay? So when people say that they compute the imaginary part of $\Sigma$, they mean in real time. Now many times, for example, if I want to compute $\Sigma$ using Eliashberg theory, okay, it's going to be much, much easier—orders of magnitude easier—to compute $\Sigma$ in Matsubara space and then analytically continue it, instead of trying to calculate it in real frequency to begin with.
+
+[Student]: Okay.
+
+[Lecturer]: Okay? So the last thing I wanted to say... what's the time by the way? Ah, it's late. Okay, I think I can just forgo this part, and I'll just... what I really need to do is write an exercise, and I know I've been neglecting that, but I will do that. I will do that. Okay?
+
+[02:05:40]
+[Student]: [In Hebrew] I have a question about something we saw in the lecture. You said that if the temperature goes to zero, then this becomes a branch cut, right?
+
+[Lecturer]: [In Hebrew] No, I think it's a branch cut... let's see. If the temperature goes to zero, then it's definitely a branch cut. What happens when the temperature is not zero?
+
+[Student]: Why is it definitely a branch cut? Doesn't it depend on the spacing between the energies?
+
+[Lecturer]: No, okay, so here there's a different argument: that the energies are discrete—like there's a sum over the states and their energies. The energies are discrete in a finite system. In an infinite system, usually when we take the thermodynamic limit, you don't have to have a continuum. That is, there can be isolated regions in the spectrum—it's very special by the way when that happens—but generically you get certain regions where there is a continuum.
+
+[02:07:00]
+[Student]: Why does the temperature need to be zero?
+
+[Lecturer]: Ah, I'm not sure I need the temperature to be zero. That's actually a good question, because if the temperature is not zero, then this thing becomes an integral. You're right, it's still probably a branch cut. That is, I think of it as poles, and when you integrate over poles, right—if you take poles to be a continuum and integrate over them, you get a branch cut. It's just a simple $\log$.
+
+[02:07:50]
+[Student]: What bothers me is that the exponents cancel out a bit, no?
+
+[Lecturer]: It's not that they cancel out... ah, you're asking what happens when I take this to zero, like $1 - 1$? Obviously it doesn't vanish; the limit remains finite, yes. It must, otherwise there's no response at zero temperature. Or we made a mistake. Let's look for a second to see if I copied something wrong here. No, but I'll tell you why...
+
+[02:09:00]
+[Lecturer]: Look, you're right that up here I wrote it differently, and that shows you that in order for these not to cancel, you actually need some difference in the matrix elements.
+
+[02:09:30]
+[Lecturer and students]: [End-of-lecture conversation in Hebrew about the upcoming tutorial ("תרגול") at 6:00, and banter about students arriving early to save seats with bags and notebooks in large undergraduate courses.]

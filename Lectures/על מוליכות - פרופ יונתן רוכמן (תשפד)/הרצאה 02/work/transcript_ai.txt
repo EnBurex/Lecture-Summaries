@@ -1,0 +1,731 @@
+[00:00:00]
+[Lecturer]: Talk about coherent states. Okay? So we had $\psi_1, \psi_2$ — so, okay, so $a |\psi\rangle = \psi |\psi\rangle$, these are coherent states. And $|\psi\rangle$ is defined as $e^{\zeta \psi a^\dagger} |0\rangle$ acting on the vacuum. Okay? And here $\zeta$ is $+1$ for bosons and $-1$ for fermions.
+
+[00:01:08]
+[Lecturer]: Okay? And then we saw that the overlap between two such coherent states $\langle \psi_1 | \psi_2 \rangle$ is given by $e^{\bar{\psi}_1 \psi_2}$. And finally, we also saw that one can define the identity matrix in this space in the following manner: an integral $\int d\bar{\psi} d\psi \, e^{-|\psi|^2} |\psi\rangle\langle\psi|$, where we interpret this absolute value as the product of $\bar{\psi}$ and $\psi$, which in the case of Grassmann variables is not exactly absolute value — outer product of $|\psi\rangle$ and $\langle\psi|$.
+
+[00:02:13]
+[Lecturer]: And the only comment to make here is — there are two comments. One of them is that this guy here includes a factor of $\frac{1}{\pi}$ for bosons. Okay? So for example there is normalization. This guy can be $\sum_j |\psi_j|^2$ in the sense that we might think of these $\psi$'s as some sort of vector, in short notation. And the final thing is that this factor here is there to compensate because the coherent state basis is an overcomplete basis. Okay? So good.
+
+[00:03:14]
+[Lecturer]: And then what we were after — what were we after? We were trying to compute the partition function. Partition function. So the partition function — by the way, at which stage can't you see? Okay, that's about it. So next time maybe it's better you sit here, then you'll see better. No?
+
+[00:03:58]
+[Student]: I can't see from here.
+[Lecturer]: Ah, but if I write here, you can't see it.
+[Student]: No. אתה רואה שיש שם נקודה כזאת? ממש קטנה עצמה. אחת למעלה? זאת.
+[Lecturer]: So yeah, so that's exactly what I meant.
+[Student]: תעבור לפה... אבל זה גם לא רואים ממש את החלק הזה.
+[Lecturer]: אה, באמת? Anyways, never mind, never mind. Let's not get into a discussion about that.
+
+[00:04:30]
+[Lecturer]: So the partition function $Z$ is defined as the trace, right, of $e^{-\beta H}$. $H$ is this huge matrix, like a many-body matrix. And to compute the partition function, we want to compute this trace. This is by definition a sum over whatever complete basis you want, $|n\rangle$ — $|n\rangle$ is a complete basis, okay? — $\langle n | e^{-\beta H} | n \rangle$.
+
+[00:05:10]
+[Lecturer]: And we can convert this into an integral over our overcomplete basis. And then we find the following result: $\int d\bar{\psi} d\psi \, e^{-|\psi|^2} \langle \zeta \psi | e^{-\beta H} | \psi \rangle$. Okay, all this is just a reminder of what we did last time. Okay? And this factor of $\zeta$ comes from the fact that if these are fermions, then these coherent states are defined using Grassmann numbers, and when you commute them — in order to get rid of this sum over $n$, you collect this minus sign. And in the last class I told you that there was something I wasn't certain about, but I checked: this always works, and if anyone's interested we can discuss that later.
+
+[00:06:13]
+[Lecturer]: Now the next step we did was we took this factor $e^{-\beta H}$ — sorry, this operator — and we wrote it as a product of many small increments: $(e^{-\delta H})^N$, where of course $\delta = \frac{\beta}{N}$. Okay? And $\delta$ is assumed to be small. To get the path integral, essentially we will take $\delta \to 0$. Okay? And the calculation that we're going to do is only correct up to linear order in $\delta$. We will see that in a moment.
+
+[00:06:58]
+[Lecturer]: Then I'm rewriting this thing here, so I get an integral $\int d\bar{\psi} d\psi \, e^{-|\psi|^2} \langle \zeta \psi | e^{-\delta H} e^{-\delta H} \cdots e^{-\delta H} | \psi \rangle$, and so on and so forth until the last one, $e^{-\delta H}$, and then I have $|\psi\rangle$. Okay? And now what I'm going to do is I'm going to inject this identity matrix in between at $N-1$ locations.
+
+[00:07:48]
+[Lecturer]: So for example, here I'm going to stick an integral $\int d\bar{\psi}_1 d\psi_1 \, e^{-|\psi_1|^2} |\psi_1\rangle\langle\psi_1|$. Okay? And in between these two guys I'm going to put, sorry, $\int d\bar{\psi}_2 d\psi_2 \, e^{-|\psi_2|^2} |\psi_2\rangle\langle\psi_2|$, like this. And then in the last one here, I'm going to put $\int d\bar{\psi}_{N-1} d\psi_{N-1} \, e^{-|\psi_{N-1}|^2} |\psi_{N-1}\rangle\langle\psi_{N-1}|$. Okay?
+
+[00:08:48]
+[Lecturer]: Any questions up to this point? This is basically where we stopped last time.
+
+[00:09:05]
+[Lecturer]: And so what did I want to say here? I just wanted to comment again... Yeah, okay. So what we want to do now is we want to apply this $H$ on these coherent states. And the point is that we assume that $H$ is what we call normal ordered. It means that all the $a$'s, if you like, are on the right side and all the $a^\dagger$'s are on the left.
+
+[00:09:50]
+[Lecturer]: So the $a^\dagger$'s can act left, the $a$'s can act right. So if $H(a^\dagger, a)$ is some function of these operators, then we want to say something like $\langle \psi_{j-1} | H(a^\dagger, a) | \psi_j \rangle = H(\bar{\psi}_{j-1}, \psi_j) \langle \psi_{j-1} | \psi_j \rangle$ — without the operators. This is now a functional of these fields. Okay?
+
+[00:10:40]
+[Lecturer]: Now another comment that I wanted to make... Ah, okay. Now in principle, what we're going to do is we're just going to substitute this $H$ here in the exponent with its function. But you should note — and I mentioned this last time — that we can't do this... this is not exact. This is only up to linear order in $\delta$. You could imagine, if you like, that we expand each one of these exponents into a series, and then we throw everything of order $\delta^2$, and then this equation applies, and then we re-exponentiate.
+
+[00:11:30]
+[Lecturer]: But of course, if you want to look at higher orders in $\delta$, then you could imagine for example that you have like $H^2$, and $H^2$ — if $H$ is normal ordered, $H^2$ is not normal ordered, right? So we can't use that trick anymore. Okay? That's important. Why am I saying that that's important? Why am I emphasizing this? Because if this weren't the case, then already here we could have just computed this expectation value. So the whole process of separating into small increments and obtaining this path integral comes exactly from this — this is the origin of this. It's not that simple. Okay?
+
+[00:12:17]
+[Lecturer]: Now, okay, so now I can summarize what we have. I'm going to use this equation quite often everywhere here, and I'm going to use this equation, okay, under the assumption that I've just explained. So this is not exact; this is approximately what I'm writing now:
+an integral, and now I have $\prod_{j=1}^N d\bar{\psi}_j d\psi_j \, e^{-\sum_{j=1}^N \left( |\psi_j|^2 - \bar{\psi}_{j-1}\psi_j + \delta H(\bar{\psi}_{j-1}, \psi_j) \right)}$.
+
+[00:13:40]
+[Lecturer]: And here I made an assumption, and the assumption is that what I define as $\psi_0$ is $\zeta \psi_N$, okay? And $\bar{\psi}_0 = \zeta \bar{\psi}_N$. What do I mean by that? So here originally we had one $\psi$ which didn't have any sub-index. So now I'm going to denote this guy here as $\zeta \psi_N$ if you like, and this guy as $\psi_N$. So that's all I'm saying. Okay, and now we're almost done. Right?
+
+[00:14:40]
+[Lecturer]: Now we're almost done. Because all I really need to do is rearrange these guys. Okay, I'm going to take a $\delta$ outside. Okay? Outside. And by the way, when I wrote this approximately, this is $+ O(\delta^2)$. Okay, this is what I neglected.
+
+[00:15:20]
+[Lecturer]: So this guy is equal to an integral — so this is $Z$ now — $Z \approx \int \prod_{j=1}^N d\bar{\psi}_j d\psi_j \, e^{-\sum_{j=1}^N \delta \left( \cdots \right)}$. Then let's see what I have here. Oh, this is a mistake, of course. The minus sign should have been inside the brackets. Okay? In particular, this term is positive, this term is negative because it's this correction factor of the overcompleteness of the basis, and this guy also comes negative because it's $e^{-\beta H}$, okay? That's just a silly mistake. Okay.
+
+[00:16:30]
+[Lecturer]: So now what I have here is:
+$\frac{\bar{\psi}_j - \bar{\psi}_{j-1}}{\delta} \psi_j + H(\bar{\psi}_{j-1}, \psi_j)$.
+Yeah, I think I'm going to pay for this. Okay, we'll see later. Maybe I made a mistake here somewhere. And then minus — sorry, plus — $H(\bar{\psi}_{j-1}, \psi_j)$. Okay?
+
+[00:17:27]
+[Lecturer]: And now the last step to obtain the path integral, under this condition (I'm not writing it again) — now the last step I need to get the path integral is just to take $N \to \infty$. And then when we take $N \to \infty$, which is like taking $\delta \to 0$, we get our path integral: $\int D[\bar{\psi}, \psi]$. Okay? This now becomes the measure of the integral, so it's an infinite product of these guys. And then this thing: so we get $e^{-\int_0^\beta d\tau \, \left[ (\partial_\tau \bar{\psi}) \psi + H(\bar{\psi}, \psi) \right]}$.
+
+[00:18:27]
+[Lecturer]: Okay? And I think I made some sort of mistake with the signs, which I'll have to...
+[Student]: What is $\tau$?
+[Lecturer]: $\tau$, I'll explain in a moment what $\tau$ is. $\tau$ is a mysterious entity emerging... yeah. Yeah, I made some sort of mistake. Let me see, hold on one moment. I think I made a mistake in passing from here to there. Let me think about it.
+
+[00:19:27]
+[Lecturer]: It's just that this time derivative is supposed to be the other way around. And I don't see... so I could take this...
+[Student]: Looks right to me.
+[Lecturer]: Okay, never mind. Let's not dwell on this too much.
+[Student]: The sign of $H$ is...
+[Lecturer]: No, he's getting a minus outside. Yeah, minus outside.
+
+[00:20:09]
+[Lecturer]: So, yeah, and the condition is that $\psi(\tau=0) = \zeta \psi(\tau=\beta)$, I'll explain in a moment, and $\bar{\psi}(\tau=0) = \zeta \bar{\psi}(\tau=\beta)$. And to your question, what is $\tau$? So remember that what we basically did here is a Riemann sum. So we define $\tau_j = j \cdot \delta$. Okay? So that gives us a time unit. And then we have an integral — this is the difference between points in this Riemann sum. We take $\delta \to 0$, this becomes an integral. Okay? And as you can see, when $j = N$, it's $\beta$; when $j = 1$, it's essentially like $0$ as you take $\delta \to 0$. Okay?
+
+[00:21:35]
+[Lecturer]: And you know, I'll check it later, but don't be angry at me, but it's supposed to — at least in the books, it's written like this: $\bar{\psi} \partial_\tau \psi + H(\bar{\psi}, \psi)$. I don't know where I made a mistake; I'll check later. Maybe I think it's a matter of convention; I don't think it's really important the sign of this term. This term has less importance regarding the sign. Okay?
+
+[00:22:05]
+[Lecturer]: But now we have found a path integral way of computing this partition function. Okay? So instead of needing to deal with some huge matrix, instead we have a path integral over different configurations of the fields. Okay? And the configurations of the fields are weighted by these two terms: one of them is the Hamiltonian, the energy which we expect, and the second one is this term which we will discuss now in a little bit length.
+
+[00:22:40]
+[Lecturer]: The second comment is that you can see that we have an emergent dimension. Okay? So $\tau$ looks exactly like imaginary time, which is not surprising. Okay? It's not surprising that it's imaginary time because, you see, there is an equivalence between $e^{-i t H}$ as an evolution operator and $e^{-\beta H}$, which is what we just computed, under the assumption that $\beta = i t$. So if you like, this dimension — you could think of it as some sort of analytic continuation of real-time action, okay, into the complex plane, and then this integral is written along the imaginary axis.
+
+[00:23:54]
+[Lecturer]: So that's one comment. But another comment is that — you know, I don't know how much path integral formalism you studied; I know that some of you did, some of you didn't — but I've already mentioned this last class: a path integral gives us the probability of a certain overlap. Now here we have a many-body version of that, and the probability is basically the probability of the state starting at some coherent state and then evolving, whatever.
+
+[00:24:10]
+[Lecturer]: state, starting at some, you know, coherent state, and then, you know, evolving whatever, and then going back to itself or going back to minus itself. And then we sum over all possible such field configurations. Okay? Okay, so and now you could imagine that basically the price that you pay from going—you know, starting with a Hamiltonian which depends say on space—when we go to the action formalism is that we have this emergent dimension. And basically all the particles, in addition to—let's say this is space,
+
+[00:25:12]
+[Lecturer]: and this is imaginary time. So in addition to depending on space, particles also depend on imaginary time, and it's just another dimension. It's of course a mathematical trick, but this is our way of capturing quantum fluctuations, and maybe let me comment about that a little bit. So let me see. So I want to remind you that any place—okay, so let's make a few comments. Any questions first? Yes.
+
+[00:26:03]
+[Student]: What's the capital $\mathcal{D}$?
+
+[Lecturer]: Ah, capital $\mathcal{D}$. So this is like some mathematical object called measure, because you have to remember that here we are making a product—there's a product, a discrete product, of a finite number of integrals. Okay, so we're doing some Gaussian integrals—it doesn't have to be Gaussian, some integrals. Okay? But when we take $N$ to infinity, this becomes an infinite number of such integrals. And, you know, then it's a different mathematical entity. The only way I understand it, the only way I can make sense of it, is when I need to compute something, I make it finite, I compute it, and then I take $N$ to infinity at the end. Okay, so I make it into a discrete product of such—and that's actually how we compute also path integrals.
+
+[00:27:09]
+[Student]: It's basically like some formalism.
+
+[Lecturer]: Yes, it's a formal, yes, formal definition of the $N$ going to infinity limit of this product. Okay? So a few comments. So again, I mentioned this a few times, let me emphasize it again. So the first comment is that when I write $\bar{\psi}(\tau)\psi(\tau)$, this guy very well might contain spatial integration, spin, orbits, okay? So what I actually mean is that these can be vectors in many, many different spaces. So it could be something like $\int dx \sum_{\sigma} \bar{\psi}_{\sigma}(\tau, x)\psi_{\sigma}(\tau, x)$. Okay, so this is a shorthand notation for all these integrals which I have hidden under the rug.
+
+[00:28:25]
+[Lecturer]: Okay, the second comment I want to make: notice that if we assume that the fields are independent on $\tau$, we go back to classical statistical mechanics.
+
+[00:29:20]
+[Lecturer]: Okay? So if I were to assume that the fields don't depend on $\tau$, this term disappears, okay? And this integral just becomes $\beta$. And then all we have is just, you know, $e^{-\beta H}$, and $H$ is like some energy functional of the configurations of the fields. So, you know, whatever your fields are, they would be weighted by this $H$, and this will give you the partition function. So what this gives you—why am I emphasizing this? It tells you that $\tau$ dependence is where the quantum essence lies. Okay? It all comes from there.
+
+[00:30:08]
+[Lecturer]: Okay, so without $\tau$ dependence, it's in principle a classical term. A second comment is I want to make a comment about this term here, this $\bar{\psi}\partial_\tau \psi$. We can associate the $\bar{\psi}\partial_\tau \psi$ term with the commutation relations of $a^\dagger$ and $a$. Okay?
+
+[00:31:21]
+[Lecturer]: So remember that these $\psi$'s are eigenvalues—or these $\psi$'s are functions which are basically eigenvalues of coherent states of $a$, okay? And $\bar{\psi}$ is the same for $a^\dagger$. Okay, and the fact that this term appears here is actually signaling to us that there is some nontrivial commutation relation. So when you have two fields that in the quantum mechanical—sorry, in the Hamiltonian formalism—are not commuting, then in the quantum field theory version, they will be coupled in this way. Okay? So that's an important comment. We can see this in different ways, I can—maybe any questions about that, or this is fine?
+
+[00:32:22]
+[Lecturer]: I'll skip because of this shorter course this year. Any questions? No? Nothing? Okay. So if not, now let's see how to compute things with such an integral. Like, what can we do with this? Okay?
+
+[00:33:12]
+[Lecturer]: Okay, so Matsubara frequencies. Okay? So as usual, it's going to be convenient to transform to Fourier space, and also in time we want to do this. So it's very simple what we do. So we write $\psi(\tau)$ as a sum over $\omega_n$, $e^{-i\omega_n \tau}\psi_n$.
+
+[00:34:00]
+[Lecturer]: Okay, this is the Fourier transform, and the equivalent is that $\psi_n$ is $\frac{1}{\beta} \int_0^\beta d\tau\, e^{i\omega_n \tau} \psi(\tau)$. And the only reason this whole thing is worth noting—because it's quite trivial—is that remember that these fields live on the circumference of some cylinder. Yes? So in order to respect the boundary conditions—so naively you would say, okay, then $\omega_n$ needs to be $2\pi n$, sorry, $\frac{2\pi}{\beta} n$.
+
+[00:35:00]
+[Lecturer]: And this is indeed the case for bosons. But for fermions, remember that they collect this extra minus sign, and therefore they behave weirdly. We need this for fermions [$\omega_n = \frac{2\pi}{\beta}(n + 1/2)$]. Okay. So now let's get a little bit used to this. Example: so let's look at free fermions, free fermions/bosons, okay? Then $H_0$, which is the free part, of $\bar{\psi}$ and $\psi$, is going to be some integral $\int dx$,
+
+[00:36:25]
+[Lecturer]: and then we have something like—let me write something like $\varepsilon(-i\nabla)$ $\psi(x)$. Okay? So this is some generic Hamiltonian. Okay? And for now let's assume that this is diagonal. I'm not going to get into too much sophisticated things. Therefore, the action—oh, I forgot to mention. By the way, this guy here is the action, right? Sorry, this whole thing is the action: $\int_0^\beta d\tau \left[\bar{\psi}\partial_\tau \psi + H(\bar{\psi}, \psi)\right]$.
+
+[00:37:50]
+[Lecturer]: Sorry, I forgot to mention. This is what we call action, and indeed, if you transform from imaginary time to real time, this is exactly the action. Okay? So if anyone ever studied field theory, then this is the action in Euclidean time. Okay, so if this is the Hamiltonian, then $S_0$ is equal to $\int_0^\beta d\tau \int dx\, \bar{\psi}(x,\tau) [\partial_\tau + \varepsilon(-i\nabla)] \psi(x,\tau)$. Okay?
+
+[00:39:01]
+[Lecturer]: Now we perform the Fourier transformation—transform to Fourier space—and we get $S_0 = \beta \sum_{\omega_n, k} (-i\omega_n + \varepsilon_k) \bar{\psi}_{k,\omega_n} \psi_{k,\omega_n}$.
+
+[00:39:50]
+[Student]: What is the difference? Why is there a difference?
+
+[Lecturer]: What? It's just this is in Fourier space and that's in real space. So now basically what I did is: here, this is like a matrix in a Gaussian integral, and in this basis it's not diagonalized, and the Fourier transformation diagonalized the matrix. Okay? And that implies that $Z$—okay, I can compute it immediately—this is the integral $\int \mathcal{D}\bar{\psi}\mathcal{D}\psi\, e^{-S[\bar{\psi},\psi]}$, in this case $S_0$. So this just becomes a product over all $n$ and $k$ of $\beta(-i\omega_n + \varepsilon_k)$, and this one becomes $\frac{1}{\beta(-i\omega_n + \varepsilon_k)}$.
+
+[00:41:16]
+[Lecturer]: Okay? And this is for fermions, and this is for bosons. Okay, then we can conclude that $Z$ is equal to the determinant of a diagonal matrix, which I will call $\beta(-i\hat{\omega} + \hat{H})$, to the power of—oh, sorry, $\zeta$. Okay? And we can use this to compute the free energy.
+
+[00:42:15]
+[Lecturer]: So say you want to look at the free energy of free particles. Okay, that's given by $F = -\frac{1}{\beta} \ln Z$. And then the product becomes a sum, so we get $-\frac{\zeta}{\beta} \sum_{n,k} \ln(-i\omega_n + \varepsilon_k)$. That's it. Okay?
+
+[00:43:14]
+[Student]: Yes, why didn't we start with the grand canonical partition function?
+
+[Lecturer]: Oh, good, good question, good question! This is the grand canonical ensemble. I assume that $\varepsilon(-i\nabla)$ is some $h(-i\nabla) - \mu$. Okay, so I always have a chemical potential to fix the density.
+
+[00:43:40]
+[Student]: Yeah, but doesn't it mean that here we should have $\Omega$, not $F$? Or $G$, however you want to call it.
+
+[Lecturer]: Again?
+
+[Student]: We should have the grand canonical potential, not the Helmholtz energy.
+
+[Lecturer]: This is not the Helmholtz energy, this is the free energy. The free energy is the relevant functional in the grand canonical ensemble—potential. Okay?
+
+[00:44:28]
+[Lecturer]: Okay, so what this expression shows us is that—and this is a common thread in these kind of calculations—is that if we want to make any sense of this kind of field theory, we need to know how to perform what we call Matsubara sums. Okay, so we need a trick to compute the sum over these frequencies $n$. Now what's different compared to $k$—hold on one moment—is that $k$, we often think about it as a continuous variable. Okay, it's momentum, say we have a large system, a large system compared to say the interatomic distance in the material or whatever, so we'll think about it as continuous. But $n$ here is more tricky, because depending on the temperature, it can be discrete in a way that we cannot neglect. So we need a way to compute these sums.
+
+[00:45:33]
+[Student]: אז כל הרעיון היא בשלילה, לא? בין $\ln \frac{1}{\beta}$ בין $-\ln \beta$? כאילו, השארת את השלילה או לא?
+
+[Lecturer]: Let's see. Mark a minus...
+
+[Student]: זה הגיוני שזה צריך להיות פלוס.
+
+[Lecturer]: I mean, okay.
+
+[Student]: ואיך הגעת מהדטרמיננטה כאילו ל...
+
+[Lecturer]: Ah, okay. So first of all I didn't explain exactly what these are. When I write $\hat{\omega}$, what I mean is a matrix that along the space of $\omega$, you know, it has the vector $\omega$ on the diagonal, and along all other spaces it's just the identity matrix. So it depends only on $\omega$, okay, and it's like a diagonal matrix. This guy is the Hamiltonian. So how do you compute the determinant? One very convenient way is to diagonalize this matrix, and then take the product of the eigenvalues. And this is exactly what you see here: this is the product of these eigenvalues, and that's why I denoted it as the determinant to begin with.
+
+[00:46:51]
+[Student]: All right. It's just a Gaussian integral, right?
+
+[Lecturer]: Yes. Yeah, and remember that in the previous lecture we saw that Gaussian integrals give us the determinant. Okay?
+
+[Student]: What letter is there after the equal sign?
+
+[Lecturer]: This?
+
+[Student]: Yeah.
+
+[Lecturer]: $\zeta$. $\beta$.
+
+[Student]: What is this?
+
+[Lecturer]: $\ln$.
+
+[Student]: Okay, $\Sigma$, $\Sigma$.
+
+[Lecturer]: This is a $\Sigma$, $n$ and $k$.
+
+[Student]: This is fine now.
+
+[Lecturer]: Maybe we should take a break?
+
+[Student]: If you want.
+
+[00:47:33]
+[Lecturer]: Yeah, let's take a—okay. So in the next lecture, what I'll discuss is how to perform these kind of integrals. We will use this technique to compute the free energy, which will be useful for us in the future—and it's useful in general to know the expression for the free energy of free particles or quasiparticles. And then after we'll be done with that, maybe a few more comments, and then we'll move finally to do some real physics, and we're going to discuss the weakly interacting Bose gas. So the Bose gas is the segue to the superconductor. It's like the—we will first understand the phenomena of condensation, superfluidity, you know, flowing without friction, all these ideas, symmetry
+
+[00:48:20]
+[Lecturer]: ...the phenomena of condensation, superfluidity, you know, flowing without friction, all these ideas, symmetry breaking, and then we will go to superconductivity. Okay?
+[Student]: אולי יש שוקולד...
+[Lecturer]: Okay, so we want to compute a Matsubara sum. Okay? We will get back to this specific sum, okay? But for now, let us generalize it.
+
+[00:49:05]
+[Lecturer]: So we want to compute Matsubara sums. We're talking about something of this form. How do we compute this? So the way we're going to do this is we're going to notice that the function $g(z) = \frac{\zeta \beta}{e^{\beta z} - \zeta}$ has poles at $\omega_n$.
+
+[00:50:18]
+[Lecturer]: Okay? So this function has poles at $\omega_n$. What does this imply? It implies that using Cauchy's theorem—okay?—imagine that $h(z)$, that $h$ is a function when I analytically continue it, it is properly analytic, or at least it has only some well-defined poles, okay? And then I make a contour, which I'll show you in a moment, such that this sum $\sum_n h(\omega_n)$ is equal to, by Cauchy's theorem, $\frac{1}{2\pi i} \oint dz\, g(z) h(z)$. Okay?
+
+[00:51:16]
+[Lecturer]: So, and this contour I'm going to draw it like this. Like a cucumber contour. And the idea is that imagine that this is $\operatorname{Im}(z)$ and this is $\operatorname{Re}(z)$, okay? Such that $\operatorname{Re}(z)$ is like $t$, and this is like $\tau$... What am I talking about? No, no, no. This is like this $i\omega$. Yeah, so sorry, the imaginary is $\omega$, okay? The imaginary part is this $\omega$, such that the poles are like this for bosons, okay? And for fermions, they're like shifted by half.
+
+[00:52:45]
+[Lecturer]: So for fermions, they do not hit zero. For bosons, they hit zero, okay? And the contour that we're going to have is a contour that goes like this, okay, all the way to infinity, and then closes somehow, comes back. Sorry for the squeaking. Okay, so this is the contour we're going to do.
+
+[00:53:17]
+[Lecturer]: And then it might be that for whatever reason, there are some poles... Okay, maybe let's do it like this. That there are some poles—poles of $h(z)$. So I'm not saying that $h(z)$ can't have poles, but we cannot collect them. They need to be somewhere out. Okay? And then this equation is correct.
+
+[00:53:53]
+[Lecturer]: So now we're going to use this equation to compute the sum. So how do we do that? We're going to deform the contour, okay? So as long as we don't cross any poles, then we can deform the contour. By the way, this guy has poles at the Matsubara frequencies—this you can check by yourself. So no one doubted me, but that can be shown.
+
+[00:54:33]
+[Lecturer]: So what we're going to do is we're going to deform the contour. Deform the contour. You have a question?
+[Student]: Is it $h$ or $\ln$ or...?
+[Lecturer]: $h$.
+[Student]: Which is...?
+[Lecturer]: No, no, so what we're talking about now—okay, again, just to put you into speed, bring you up to speed, sorry. What we want to do—so we saw, for example, that the free energy is a sum over these $n$'s. So this motivates us to understand how to compute such what we call Matsubara sums.
+[Student]: So you say everything that is in the sum, you call this $h$?
+[Lecturer]: Good. So I'm saying that when dealing with these kind of field theories, it's very common that in the end you need to compute some sort of sum like this. Okay?
+
+[00:55:36]
+[Lecturer]: What we're talking about is we have a system at equilibrium. By the way, I forgot to mention this: all this formalism is correct for systems at thermal equilibrium. Right? We're computing a partition function $e^{-\beta H}$. We're assuming the system is at thermal equilibrium and want to compute all sorts of quantities. Turns out that to do that, you often need to compute such sums. So I'm just explaining how to perform such a sum. So this is a specific example; this is a generic expression. Yes, generic expression. And now I'm saying instead of—oh sorry, this is an $i$, should be an $i$ here—instead of computing it this way, let's do an integral in the complex plane, okay?
+
+[00:56:29]
+[Lecturer]: And then what we do—okay, so we have this structure. We have this guy here and this guy here. We have these guys, okay? And we have our contour. Now what we're going to do is we're going to take this contour and kind of inflate it. So imagine that the contour kind of becomes like... okay?
+
+[00:57:40]
+[Lecturer]: Okay. Yes. Like this, like this, okay? Okay, so I've basically inflated this to infinity. And when I do this, pictorially what you can see is that now we can do this integral by virtue of the residue theorem.
+
+[00:58:02]
+[Lecturer]: So instead of doing a sum over an infinite number of Matsubara frequencies, we convert the sum into a finite sum over a finite number of poles that this function $h$ might have. This is, if you like, the advantage. So the idea will be to say that this guy—this guy—is equal to basically this guy.
+
+[00:59:00]
+[Lecturer]: Okay? Now this is an assumption, of course, that nothing bad happens in the middle, and that I can take this contour to infinity and at infinity it vanishes. All this depends on the properties of $h$, and you might need to worry about that. I'm not worrying about that now, I don't care, but, you know, if you do a calculation, you need to make sure that everything is fine. But if everything is fine, then we can do this. And then we've significantly simplified this integral—this sum, sorry. We've significantly simplified the sum because now we can perform it as a very small sum over residues.
+
+[00:59:43]
+[Lecturer]: So what we obtain, let me summarize, is that $\sum h(i\omega_n)$ is equal to the residues of $h(z) g(z)$ at $z = \epsilon_j$. Let's say there's a sum over $j$, okay? And these are these guys. Say this is like $\epsilon_1, \epsilon_2$. These are the poles of $h$. So, poles of $h(z)$.
+
+[01:00:38]
+[Lecturer]: So let's see an example. Example. So this is basically the final result, okay? This is basically what we really want to do, okay? That's the idea. All the rest is just hand-waving. So let's see an example.
+
+[01:01:21]
+[Lecturer]: So we're going to do two examples, okay? One of them is the Green's function, and the second one is going to be this free energy. But let's start from the Green's function. So let's say $h(i\omega_n) = \frac{1}{\beta} \sum_n \frac{1}{-i\omega_n + x}$. Okay? And this could be a Green's function of some fermionic or bosonic mode. Okay?
+[Student]: Green's function of what?
+[Lecturer]: Of some bosonic or fermionic mode. So imagine that you have $\bar{\psi}(-i\omega_n + x)\psi$ as your action, sum over whatever, okay? Then what sits here is basically the inverse Green's function. This is something you know or not really?
+[Student]: I remember something about it, but not totally.
+
+[01:02:37]
+[Lecturer]: So maybe a good way of thinking about it is that if you take a functional derivative with respect to $\bar{\psi}$, you will get a differential equation for... So okay, let's assume for a moment that your action is an integral $d^d x\, d\tau$—okay?—or $dt$ even, something like $\bar{\psi}\left(\partial_\tau + \frac{\nabla^2}{2m} - \mu\right)\psi$. Okay, let's just assume for a moment that this is your thing, okay?
+
+[01:03:17]
+[Lecturer]: And you take a functional derivative $\frac{\delta S}{\delta \bar{\psi}}$ and you equate this to zero. This is what we call the saddle point of the action. The saddle point of the action is—in the semiclassical limit, that's where you get most of the contribution to this field integral. Exactly for the reasons we've discussed before, because each one of them is like... You can think about it in two ways: either you have $e^{-S}$ and you're integrating over this guy, so the minimum of $S$ is where the integral contributes the most, okay? Another way is if you have a complex integral, like you're doing real-time quantum mechanics, then each one contributes a phase, and in the limit where you take $\hbar \to 0$, which is the semiclassical limit, then it turns out that the locations where the phase—it's called caustics, it's like caustics where you have the phase changes very, very slowly, which are like minimum points—contribute a lot to the, you know, you have constructive interference because the change of the phase with whatever parameter you're looking at kind of slows down, and then all the phases accumulate and they don't cancel each other.
+
+[01:05:00]
+[Lecturer]: So in both cases, this part—and if you look at this thing, what you'll find is that this guy looks like $\left(\partial_t + \frac{\nabla^2}{2m} - \mu\right)\psi = 0$. This looks like a differential equation of the kind I teach in my Mathematics 3 course, right? This is the operator $L$, okay, and this is the function $\psi$ that I'm searching. The inverse of this operator is what we call a Green's function. If you have a force field, then the Green's function is used to find the inhomogeneous part of $\psi$, for example.
+
+[01:05:47]
+[Lecturer]: So what this tells you, it tells you that whatever sits in the Gaussian part of the integral—of the field integral, okay?—is related to the operator that will give you the differential equation of the saddle point solution, but also this is the inverse Green's function. So that's why people call this a Green's function. Now, if you Fourier transform—as I also teach in my course—you Fourier transform the Green's function, you convert this complicated differential equation into a simple algebraic equation, which is just one over this, okay? So that's why people call this a Green's function. Okay, that's why I call it a Green's function. And this is very common in fermionic and bosonic field theories; you might find yourself computing these guys. Okay?
+
+[01:06:51]
+[Lecturer]: So according to what we have over there, okay, we want to have a residue, okay? So you see this guy I want to call—so I want to say that $h(z)$ is $\frac{1}{\beta} \sum_n$... sorry, sorry, what did I want to say? Sorry, this is a sum over $n$, okay? So $h(z)$ is $\frac{1}{-z + x}$. Okay? So this means that we have a pole at $x$. The pole is at $x$; it's like the simplest possible thing.
+
+[01:07:45]
+[Lecturer]: So therefore I find that—ah, by the way, this is not $h$, this is a sum over $h$. איזה בלאגן. Okay, so the sum is going to be equal to basically the residue at $x$. So I find $\frac{1}{\beta}$—probably with a minus sign—$g(x)$, which in our case gives $\frac{-\beta}{e^{\beta \dots} - \zeta}$... right? Which indeed—okay, so the minus here, by the way, comes from the fact that this is not $z - x$, but $x - z$. Okay?
+
+[01:08:55]
+[Lecturer]: And yeah, and this we get—and you know what this is, right? This is what we have here is basically $n_{\text{Fermi-Dirac}}(x)$ for fermions, and for bosons we have $-n_{\text{Bose}}(x)$ for bosons. And I'm sorry about the minus sign; I'm not very careful. It might be the other way around, but minus is not a big deal, especially in field theory. Okay? So what this shows you is that the sum over the Green's function, okay, gives you the distribution functions of bosons and fermions respectively. Bose-Einstein. Maybe let's give Einstein some respect. Okay?
+
+[01:09:56]
+[Lecturer]: Okay, second example. Now let's do this guy. So in this case, $h(z)$ is $-\frac{1}{\beta}$—oh, we said it without the minus, you guys corrected me—$\frac{1}{\beta} \sum_k \ln(\epsilon_k - z)$. Okay, this is what we have.
+
+[01:10:34]
+[Lecturer]: So this is a bit different. So this implies, okay, so this implies that $F$ is $\frac{\zeta}{2\pi i \beta} \oint dz \sum_k \ln(\epsilon_k - z)\, g(z)$. Okay? Now, this is a bit different from what we had before because the log, right? If I look at $\ln(z)$, right? Whoa, $\ln(z)$ is going to have a branch cut here. It's not a pole anymore, it's a branch cut. Okay?
+
+[01:11:25]
+[Lecturer]: Now in this case it's $\epsilon_k - z$, so the branch cut looks like this. At least this is the most natural branch cut to choose. It looks like this. Here we have the point $\epsilon_k$, okay, and the branch cut goes along this line. So what that implies is that when I inflate my contour, I cannot cross this branch cut; it's non-analytic. Here I have my Matsubara poles, okay? So what I'm going to do is I'm going to have a contour that goes like this and goes all the way around and comes back. And it's going to be like, you know, a little bit above and a little bit below this branch cut. And then what do we have? So we have... Yeah, so you could imagine that this is an integral from infinity to $\epsilon_k$, and this is an integral from $\epsilon_k$ to...
+
+[01:12:30]
+[Lecturer]: Yeah, so you could imagine that this is an integral from infinity to $\varepsilon_k$, and this is an integral from $\varepsilon_k$ to infinity. Okay? So I can write them both as $\frac{\zeta}{2\pi i \beta}$, an integral from $\varepsilon_k$ to infinity, $dz$, sum over $k$. Now I'm opening the bracket, and I'm writing $\ln(\varepsilon_k - z^+) - \ln(\varepsilon_k - z^-)$, and all this is multiplied by $g(z)$. The minus sign comes because one time I'm going in this direction, one time I'm going in that direction.
+
+[01:13:30]
+[Lecturer]: Okay? Now I'm going to do a dirty trick, and you have to agree with me that if I were to inflate this — like, if instead of turning at $\varepsilon_k$, I would turn here, it would change nothing in the integral, because here there is no jump of $i\pi$ between them, right? So they cancel each other. Only near the branch cut it contributes. So at the same price, I could just write here minus infinity. Should be the same result.
+
+[01:14:05]
+[Student]: Except what if there is a pole at zero?
+
+[01:14:15]
+[Lecturer]: That's true. Yeah, that's true. You're asking for bosons basically — what happens with bosons. Yeah, I'll have to get back to you on that. Let's not worry about it now and worry about it later. So we would have an additional contribution from a pole at zero. We might need to subtract that to get the... but I think that's controlled, I can control that. It just means that in addition to the integral, I'm going to get one additional contribution from this guy which will give me the pole at zero. Ah, but at zero I think they cancel. They cancel each other. Actually, it doesn't matter — this and this, these two will cancel each other.
+
+[01:15:30]
+[Student]: Can you give some intuition?
+
+[Lecturer]: So let me just answer the... you can think about these as like two integrals. Hold on, let me... Okay, I'll have to think about that if that introduces anything. What's the question?
+
+[01:16:00]
+[Student]: Can you give some intuition what do the poles represent in statistical mechanics?
+
+[Lecturer]: This is just a mathematical trick to compute the free energy. There is no... the poles, in this case, the poles are the dispersion of the quasiparticles. By the way, it's not a pole, it's a branch cut.
+
+[Student]: No, I mean on this axis.
+
+[Lecturer]: What?
+
+[Student]: This axis.
+
+[Lecturer]: Ah, this axis — the Matsubara frequencies? Matsubara frequencies are... you know, there no, there I don't think I can give any physical intuition. It's just a mathematical trick to compute these integrals.
+
+[01:16:55]
+[Lecturer]: Okay, so now... hold on. Let me remember. Okay, so now I think we integrate by parts.
+
+[01:17:15]
+[Lecturer]: Okay, so we're going to treat these as — let's call this $u$, and this let's call it $v'$. So we're going to switch to $v$ and $u'$. Okay? And we're doing the integration by parts with respect to $z$.
+
+[01:17:55]
+[Lecturer]: So we get $-\frac{\zeta}{\beta} \sum_k \frac{1}{2\pi i} \int_{-\infty}^{\infty} dz \, \ln(1 - \zeta e^{-\beta z})$. This is basically $v$. Okay, this is $v$. And then $u'$ is just going to be $\frac{1}{\varepsilon_k - z^+} - \frac{1}{\varepsilon_k - z^-}$. Now let me think about this — oh, there's an additional minus sign from here, from these derivatives. Now let me see what I get here. Here I get $\frac{1}{\beta}$, that's another minus sign.
+
+[01:19:00]
+[Lecturer]: Yeah, I think there are two minus signs. Maybe... yeah, I don't know about the minuses.
+
+[Student]: Yeah.
+
+[Lecturer]: It's a mess. I know. And these guys, what they give me, is because one of them is a little bit above and one of them is a little bit below, then they just add up. So here I'm going to use the fact that $\lim_{\varepsilon \to 0} \frac{1}{x - i\varepsilon}$... this guy becomes $i\pi \delta(x)$, right? So I'm going to use that, and then this guy becomes $2\pi i \delta(z - \varepsilon_k)$. Ah, sorry, this is with a minus — this is probably my minus — $2\pi i \delta(z - \varepsilon_k)$. Oh damn, sorry.
+
+[01:20:35]
+[Lecturer]: Okay, then if these are delta functions, we can perform the delta function, and therefore we get that $F = \frac{\zeta}{\beta} \sum_k \ln(1 - \zeta e^{-\beta \varepsilon_k})$. Sorry, this here is $\varepsilon_k$, $\varepsilon_k$. Okay? And this is a very useful expression which we will use as we go along. This is the contribution of say free particles or quasiparticles to the free energy. Okay? And $\zeta$ is, you know, plus or minus for bosons and fermions.
+
+[01:21:30]
+[Lecturer]: I'm not going to comment about Green's functions; I also already commented about that a little bit. Yeah, and with that I'm done with the mathematical introduction, and I want to move to some physics. Questions?
+
+[01:22:00]
+[Student]: What is $\varepsilon_k$?
+
+[Lecturer]: Ah, $\varepsilon_k$. Okay, so I remind you that we just assumed — our starting point was that the Hamiltonian $H$ was some $\int d^d x \, \bar{\psi}(x) \varepsilon(-i\nabla) \psi(x)$. So for example, $\varepsilon(-i\nabla)$ might be something like $-\frac{\nabla^2}{2m} - \mu$, which would be particles in a parabolic dispersion.
+
+[01:22:50]
+[Student]: So this is like that in the momentum space?
+
+[Lecturer]: This is — yes, exactly.
+
+[Student]: It's the spectrum of the Hamiltonian.
+
+[Lecturer]: Yes. It's the spectrum not of the Hamiltonian, but of the free particles — the single-particle spectrum. Now we have many, many particles, and each one of them has this spectrum. So this is a very useful reference point because this is like free particles. So when is this expression relevant? It's of course relevant when you have a gas of free particles, but it's also relevant when you have what we call quasiparticles. It's very, very common that you have an interacting system, but in its low-energy spectrum, you have excitations which behave effectively like free particles. These are called quasiparticles.
+
+[01:23:45]
+[Lecturer]: Okay? And if you want to compute the quasiparticle contribution — and we will use this expression, for example, when we will compute the entropy, the change in entropy across the superconducting transition following BCS theory — we will find this from this expression here. Okay?
+
+[01:24:15]
+[Lecturer]: Okay, so let me, with the remaining time I have, let's move to the weakly interacting Bose gas, and discuss maybe finally some physics.
+
+[01:24:40]
+[Lecturer]: So we're going to use this formalism of actions and integrals over fields to analyze the many problems ahead of us. So I hope it was worthwhile. Also, this was in no way a complete summary of the topic, and you might find it useful to look at some books to understand this more thoroughly.
+
+[01:25:15]
+[Lecturer]: Okay, so what we're going to do now is the weakly interacting Bose gas. Now the reason is — why are we doing this? Because as I explained to you... well, I don't know if I explained to you, but you know, superconductors — I think I discussed this in the first lecture — superconductors are interesting for many reasons. But I think one of the nice points is that they're both fundamentally interesting, like for the theory of basic science, but also important for technological applications and many other things.
+
+[01:26:05]
+[Lecturer]: And even within their theory, there are different fundamental questions you can ask. So one question you could ask is how do they form. Another question is, okay, let's say you have a superconductor, how does it behave? What are its properties? And each one of these turns out to be a whole field of its own.
+
+[01:26:35]
+[Lecturer]: Now, it turns out that chronologically the first, I think, dramatic understanding — well, there are a few dramatic advances, but I think maybe a very important milestone was when Ginzburg and Landau wrote the Ginzburg-Landau theory, and understood that actually superfluids and superconductors are related. They're very similar in their phenomenology. Okay, they have differences, which they by the way understood immediately and where do they come from, but they are related.
+
+[01:27:10]
+[Lecturer]: So they understood that superconductors are somehow a condensate of some charged bosonic liquid. Which is very confusing, right? Why is it confusing?
+
+[Student]: Because electrons are fermions.
+
+[Lecturer]: Because electrons are fermions, right? So you wouldn't expect naively — and this is something they know. So for example, if you take helium-3 and cool it down to say $1\text{ K}$, and you take helium-4 and you cool it down to $1\text{ K}$, you will find that helium-4 undergoes a dramatic phase transition and becomes a superfluid, and helium-3 remains just liquid helium. Okay? And this is what you expect.
+
+[01:28:05]
+[Lecturer]: But somehow the electronic liquid becomes a bosonic condensate. And this is what we call the microscopic mechanism. That's not what we're going to talk about now. What we're going to talk about now is how do such superfluids behave. Later on we'll discuss that. And of course you know the answer — I'm sure you know the answer: the answer is that basically the electrons first form Cooper pairs, these Cooper pairs behave effectively like bosons, and these bosons condense and give you this superfluid. And by the way, it was later discovered that if you cool down helium-3 enough, then it also becomes a superfluid.
+
+[Student]: What?
+
+[Lecturer]: A superfluid. It's a superfluid. And this superfluid is basically a superfluid of pairs of helium atoms. Okay? So it's the same idea.
+
+[01:29:00]
+[Lecturer]: But that's not what we're doing now. Now we're going to discuss — okay, so the first thing we're going to do is we're going to do mean-field theory. Okay, so this is the most basic thing we can do, the mean-field theory. So let's see how it works. So let's start from a Hamiltonian:
+$$H = \sum_k \left(\frac{k^2}{2m} - \mu\right) a_k^\dagger a_k + \frac{1}{2\Omega} \sum_q \rho_q V_q \rho_{-q}$$
+where $\Omega$ is the volume, and $\rho_q$ is the density of such bosons, $\rho_q = \sum_k a_{k+q}^\dagger a_k$. So this is some bosonic liquid. The excitations of this bosonic liquid have a parabolic dispersion. So it's bosons that have some parabolic dispersion.
+
+[01:30:30]
+[Lecturer]: Chemical potential is because we're working in the grand canonical ensemble, as mentioned before. And this is the interaction; $V_q$ is some generic density-density interaction. Okay? Now we're going to study what happens to this Bose liquid, and in particular we're going to take a repulsive interaction. So we assume that $V$ is repulsive.
+
+[01:31:00]
+[Lecturer]: So the way we do this mean-field theory — I didn't show this, I assume that you know this from statistical mechanics — but if you don't have this [interaction], what happens if you cool down the temperature of this gas?
+
+[Student]: Condensation.
+
+[Lecturer]: What kind of condensation?
+
+[Student]: Bose-Einstein.
+
+[Lecturer]: Bose-Einstein condensation. So you have Bose-Einstein condensation, which is a very strict limit. Okay? How do you get Bose-Einstein condensation? You try to compute the occupation numbers and chemical potential self-consistently, and what you find is that at a critical temperature, the occupation of the zero state — at the bottom of this momentum well — starts to grow in a way which is extensive. There's an extensive number of particles that occupy this zero state. This is what we call Bose-Einstein condensation.
+
+[01:32:20]
+[Lecturer]: But this Bose-Einstein condensate is actually very unphysical, because without interactions, these particles don't interact with each other, they are not expected to behave like a superfluid — and we'll see that later. That if you would have a liquid like this, you would cool down and you would have condensation, then this condensate, for example, would have no stiffness whatsoever in the sense that it wouldn't flow in a dissipationless manner. So it would be very, very fragile. And this is because the interactions are important, and we will see this.
+
+[01:33:05]
+[Lecturer]: But the point is that you know that this model has a tendency at a low enough temperature to occupy a macroscopic number in the zero state. And that is exactly what's going to guide us in the mean-field theory. We're going to assume a condensate. Okay, in mean field. So we assume that $a_{k=0} = a_{k=0}^\dagger = \sqrt{N_0}$. $N_0$ is the occupation number in this zero state — the number of bosons in the $k=0$ state.
+
+[01:34:15]
+[Lecturer]: Then what we do in the spirit of mean-field theory is that we're going to denote:
+$$a_k = \begin{cases} \sqrt{N_0} + \delta a_0 & \text{if } k = 0 \\ a_k & \text{if } k \neq 0 \end{cases}$$
+And then we assume that $|\delta a_0|^2$ and $|a_k|^2$ are much, much smaller than $N_0$. Okay? So the idea is that the fluctuation in occupation of these other states is much, much smaller than $N_0$. So we're going to neglect everything in comparison to this $N_0$.
+
+[01:35:25]
+[Lecturer]: So if you do that, what you find is that:
+$$\frac{1}{2\Omega} \sum_{k, k', q} V_q \, a_{k+q}^\dagger a_k \, a_{k'-q}^\dagger a_{k'}$$
+Okay, so now you could imagine taking each one of these guys to be $\sqrt{N_0}$. Now you can convince yourself that it's either taking all of them to be $\sqrt{N_0}$, or pairs of two. And then we have the following terms: so we get $\frac{\rho_0}{2}$ — I'll describe in a moment what $\rho_0$ is — and then we have $2 V_0 a_k^\dagger a_k$. So...
+
+[01:36:40]
+[Lecturer]: ...$\rho_0$ is. And then we have $2 V(0) a_k^\dagger a_k$. So imagine that we take the density to occupy the zero state; that only happens at $q = 0$, so that immediately puts it at $q = 0$, and we have two densities: once this and once that. So that gives a factor of $2$. Okay?
+
+Two... what is this? This is ridiculous.
+
+Ah, okay, then... wait a second, we can also take this and that. Let me see. So we can choose $k + q = 0$ and $k' = 0$.
+
+[01:37:40]
+[Lecturer]: I see, I made a mistake. Okay, I need to fix the notes. But we can take this like that. Okay? And then... ah, I need to sum here, hold on. This is $\frac{\rho_0}{2} \sum_k$. So, you know, this factor of $2$ comes from once where I put these two to be zero, and once when I put these two to be zero. But I can also choose that $k + q = 0$ and $k' = 0$. And that implies that $k$ will be $-q$, and this is also $-q$. Okay? And then what I get—and we can choose this also in two ways—so I have $2 V(k) a_k^\dagger a_k$, like this.
+
+[01:38:40]
+[Lecturer]: And then the last two terms are when I assume that these two are zero, or these two are zero. Okay? So then I get $+ V_k a_k^\dagger a_{-k}^\dagger + V_k a_k a_{-k}$. Okay? And here I've used the notation that $\rho_0 = \frac{N_0}{\Omega}$. So if $N_0$ is the number of particles in the zero state, then $\rho_0$ is their density. Okay?
+
+[Student 1]: The sigma shouldn't be there, because you summed yourself.
+
+[Lecturer]: No, no, no, no, but—so, let's choose any term you want.
+
+[Student 1]: Yeah, you chose it, so you have already summed.
+
+[Lecturer]: No, no, but I chose only two out of three. These are two equations, and I have three sums.
+
+[01:39:40]
+[Lecturer]: So for example, $q$ can be a free parameter.
+
+[Student 1]: Didn't you set $q$ to zero?
+
+[Lecturer]: No, no, here I set $q$ to zero in order to nullify density. But in this term, for example, I assumed that these two are zero, and then I'm left with these two.
+
+[Student 1]: So you got rid of two out of the three sums.
+
+[Lecturer]: Yes. Always two out of the three. Because it's basically two—you need—in each one of these expressions there were two. And then there is a third term...
+
+[Student 2]: Wait, can you explain it again?
+
+[01:40:40]
+[Lecturer]: So I'm taking this expression, okay? And I am... okay. So imagine that instead of this guy here, I write this guy as... let me write this as $a_0$ plus—let me call this for a moment $b_{k+q}$, okay?—and this is $a_0 \delta_{k+q, 0}$. Okay?
+
+[Student 2]: Okay.
+
+[Lecturer]: And then this term is the zero, and this describes the fluctuations around it. So I plug this in here, plug this in here, plug this in here, and plug this in here. Okay?
+
+[01:41:40]
+[Lecturer]: Now this guy, I remind you, is $\sqrt{N_0}$. So this guy is big. Much, much bigger than these guys. So I'm going to take only quadratic order in $b$ everywhere. But then you have different possible combinations depending on these delta functions, which will give you these different terms. Okay?
+
+[Student 3]: Why does it not really equal?
+
+[Lecturer]: Well, because you have quartic terms where $b$ multiplies $b$ multiplies $b$ multiplies $b$. But we assume their contribution to be small. This is mean field. This is what mean field means.
+
+[01:42:30]
+[Student 4]: In Advanced Quantum Mechanics, we said that these kinds of operators are nice, and these kinds are not very nice to deal with.
+
+[Lecturer]: Again, what? These guys?
+
+[Student 4]: Yeah.
+
+[Lecturer]: You said that they're not nice?
+
+[Student 4]: Well, you have twice a dagger, or twice no dagger.
+
+[Lecturer]: Yes. Which—that's what you said, that they're not nice—but did you take care of them or not?
+
+[Student 4]: We said we categorized the operators to one-body, two-body, $n$-body, and we said... I don't remember how we called them.
+
+[01:43:20]
+[Lecturer]: No, you're right that there is something—by the way, this is kind of the point. Okay? We will talk about this later, but the point is that when we assume a condensate—what are we doing here? We're basically assuming that there is some mean-field condensate. And this condensate, okay, it has—there are particles in the condensate, and these particles can be injected out of the zero momentum state into the finite momentum states and back.
+
+[01:44:00]
+[Lecturer]: So this process here, this term here, represents a situation where you have a pair ejected from zero momentum to finite momentum. Okay? And this is the opposite way around, where you have a pair at $k$ and $-k$ which go into zero. And now you can also see why you can only have these quadratic terms, because you need to conserve momentum. So if you have, you know, at zero momentum you have a condensate, you cannot eject a single particle into finite momentum because it has zero momentum. But it can eject a pair, like this. Okay?
+
+So, and this is all a matter of this assumption. We substitute an operator with a number. Okay? And we assume that this number—once we did that—yeah, that basically leads to this kind of bath of particles that can emerge or disappear into this vacuum.
+
+[01:45:00]
+[Student 5]: And the fact that you eject or catch them in pairs, does it mean that also when they are not in the condensation they are still entangled?
+
+[Lecturer]: Again, again, again—whoa, whoa, entangled!
+
+[Student 5]: No?
+
+[Lecturer]: Okay, if you want to talk about entanglement, that requires talking about wave functions. You're of course right that this pair will be entangled in some sense. But I don't want to discuss that because—but what was the question?
+
+[Student 5]: They are entangled in the condensation, right?
+
+[Lecturer]: They are entangled in the condensate.
+
+[Student 5]: And then you eject them in pairs. Yes. So they...
+
+[01:45:50]
+[Lecturer]: No, but you have to understand that at least according—first of all, this formalism is very... not very good to discuss their entanglement. And second, it is of course correct that they are entangled in the condensate. But the pair, you know, they are ejected in pairs because of conservation of momentum. By the way, it can eject more, but you know, we're not... yeah. In principle, this Hamiltonian would also allow higher-order processes. Of course, yeah.
+
+[01:46:40]
+[Lecturer]: Okay, let's see where we go with this. So, okay, so now...
+
+Okay, now... yeah. Okay, so now the next step, what we're going to do is we're going to absorb this and that into the chemical potential of these particles, because it's—you see, it's proportional to density. Okay? So I write $H_{\text{MF}}$ now is equal to a sum over $k$,
+
+$$\sum_{k \neq 0} \left( \frac{k^2}{2m} - \mu(k) \right) a_k^\dagger a_k + \sum_{k \neq 0} \frac{\rho_0 V_k}{2} \left( a_k^\dagger a_{-k}^\dagger + a_k a_{-k} \right) + \frac{\rho_0^2 \Omega V_0}{2}.$$
+
+Oh, by the way, yeah, this here is $k \neq 0$. It's not equal to zero for a very simple reason: because the $k = 0$ part contributes, you know, the condensate.
+
+[01:48:40]
+[Lecturer]: And $\mu(k)$ is... ah, let me even absorb this here. In a moment, so I write:
+
+$$\mu(k) = \mu - \rho_0 V_0 - \frac{\rho_0}{2} \left( V_k + V_{-k} \right).$$
+
+Not that it matters that much, because the interaction is of course symmetric. So, you know what, let me even erase this. I don't need to complicate you with the details: $\mu - \rho_0 V_0 - \rho_0 V_k$. Okay. Questions?
+
+[Student 1]: In the sum there, where you said $k \neq 0$, $k$ goes to infinity and minus infinity?
+
+[Lecturer]: It's all the $k$'s. I didn't even specify what they are. It's a parabolic dispersion, so it can be an $n$-dimensional liquid, I don't care. Okay?
+
+[01:50:15]
+[Lecturer]: Okay, so now this is the Hamiltonian we need to solve, and do you know how to solve this?
+
+[Student]: Yes, of course.
+
+[Lecturer]: And the answer is?
+
+[Student]: We know. MATLAB.
+
+[Lecturer]: Some of you saw it, no? What's the name of the transformation?
+
+[Student]: Bogoliubov.
+
+[Lecturer]: Bogoliubov. We do a Bogoliubov transformation. Okay?
+
+[01:51:05]
+[Lecturer]: So the Bogoliubov transformation is... okay. So we define some new operator $\alpha_k$, okay, which is $u_k a_k + v_k a_{-k}^\dagger$. Okay? And we want—in order for this transformation to be valid, what do I need to make sure that happens? Or what needs to be conserved?
+
+[Student 1]: Momentum.
+
+[Lecturer]: Mm-mm. No.
+
+[Student 2]: Number of particles?
+
+[Lecturer]: What?
+
+[Student 2]: Number of particles.
+
+[Lecturer]: That's related, but how do I make sure? So, what are these guys?
+
+[01:52:00]
+[Student 3]: Creation and destruction.
+
+[Lecturer]: Yes. Okay? So, and what do I want this guy to be?
+
+[Student 3]: An annihilation operator.
+
+[Lecturer]: An annihilation operator, right? So if this guy is an annihilation operator, I need to make sure that what? What makes it an annihilation operator?
+
+[Student 4]: That it diagonalizes the coherence...
+
+[Student 5]: On the vacuum you get zero.
+
+[Lecturer]: That's also true. But the algebra. I need to make sure that the algebra is conserved. So I need to make sure that $[\alpha_k, \alpha_k^\dagger] = 1$, right? This is what I need to make sure.
+
+[01:52:55]
+[Lecturer]: Okay, now what is $[\alpha_k, \alpha_k^\dagger]$? That's $[u_k a_k + v_k a_{-k}^\dagger, u_k^* a_k^\dagger + v_k^* a_{-k}]$. I assume that $u$ and $v$ are real—okay, you know what, let's not assume that. Let's be more general. Now, this guy does not commute with this guy, and this guy does not commute with this guy. So what we get is... ah, now this with that gives me $1$. This with that gives me what?
+
+$[a_k, a_k^\dagger] = 1$, so what is $[a_{-k}^\dagger, a_{-k}]$ for example?
+
+[Student]: $-1$.
+
+[Lecturer]: $-1$, good. So what I get here is $|u_k|^2 - |v_k|^2$. Okay, so if I want to conserve the commutation relation, I need to choose functions that obey this condition, and this motivates us to use $u_k = e^{i\phi} \cosh \theta_k$ and $v_k = e^{i\phi} \sinh \theta_k$. Okay?
+
+[01:55:00]
+[Lecturer]: And yeah, and then the transformation matrix—so if I want to transform from $(\alpha_k, \alpha_{-k}^\dagger)^T$, okay, then what do I have here? I'm going to have something like...
+
+[Student]: Both $-k$ and dagger?
+
+[Lecturer]: You know what, let me—actually, I have more freedom than that. Let me write it like this. I'll explain in a moment why, because this can have a relative phase compared to that one. Okay? Then in this case I have:
+
+$$\begin{pmatrix} \cosh \theta_k & e^{i\phi} \sinh \theta_{-k} \\ e^{-i\phi} \sinh \theta_{-k} & \cosh \theta_{-k} \end{pmatrix} \begin{pmatrix} a_k \\ a_{-k}^\dagger \end{pmatrix}.$$
+
+[01:56:25]
+[Lecturer]: So what I want to comment is that this transformation matrix is non-Hermitian. Okay? It's what we call a canonical transformation, in the sense that it conserves the commutation relation. But it's not—sorry, did I say non-Hermitian? No, I meant non-unitary. It's not a unitary transformation. For fermions, it is unitary. Okay? Because for fermions, when we switch the two, it doesn't matter; it's an anticommutation relation. And then this becomes a plus, and you choose cosine and sine functions, and everything is A-OK. But here it's not a unitary transformation matrix, and that's a problem. I don't know if it's a problem, but that's a property of the Bogoliubov transformation.
+
+[01:57:30]
+[Lecturer]: Okay. Then what we do is we choose these functions $u_k$ and $v_k$:
+
+So choose $u_k$ and $v_k$ such that $[\alpha_p, H_{\text{MF}}] = E_p \alpha_p$. Okay? Why do we do this? Because this implies that $H$ is equal to a sum over $k$:
+
+$$H = \sum_{k \neq 0} E_k \alpha_k^\dagger \alpha_k + E_{\text{GS}},$$
+
+plus some constant which I will denote as the ground state energy. This $k$ is by the way not equal to zero; this is only the $k \neq 0$ part. Okay?
+
+[01:58:50]
+[Lecturer]: And you can choose $u_k$ and $v_k$ that obey this relation; you'll find that:
+
+$$u_k = \sqrt{\frac{\frac{k^2}{2m} - \mu_k}{2 E_k} + \frac{1}{2}}, \qquad v_k = \sqrt{\frac{\frac{k^2}{2m} - \mu_k}{2 E_k} - \frac{1}{2}},$$
+
+and then:
+
+$$E_k = \sqrt{\left(\frac{k^2}{2m} - \mu_k\right)^2 - (\rho_0 V_k)^2}.$$
+
+Okay? And the ground state energy that we get in this case is:
+
+$$E_{\text{GS}} = \Omega \left( \frac{1}{2} \rho_0^2 V_0 - \mu \rho_0 \right) - \sum_{k \neq 0} \frac{1}{2} \left( \frac{k^2}{2m} - \mu_k - E_k \right).$$
+
+[02:00:15]
+[Lecturer]: Okay? So this is basically the solution. Now what does this solution give us? It implies that our Hamiltonian that's written here—this is by the way the mean-field Hamiltonian—is described by these quasiparticles. These are the excitations. Each one of these excitations—this is called a Bogoliubov quasiparticle, or a Bogoliubov excitation—each one of these excitations carries an energy $E_k$. The ground state, at zero temperature, you have no excitations. The energy of the system is going to be $E$...
+
+[02:00:50]
+[Lecturer]: ...energy $E_k$. The ground state, at zero temperature you have no excitations, the energy of the system is going to be $E_{\mathrm{gs}}$. Okay? This is what this describes. This is what we obtained using this transformation. Now let's study this model a little bit. Okay?
+
+[02:01:20]
+[Lecturer]: Now, what we did up to now is we just assumed that there is some fraction, some extensive amount of particles that condensed in the zero momentum state. But in order to make the mean-field theory complete, what we do is we want to determine this condensate fraction self-consistently. Okay? In particular, we want to ask what is the minimum energy or minimum free energy solution.
+
+[02:02:02]
+[Lecturer]: Okay, so you could ask, given a specific temperature, what minimizes the free energy? And you find that actually the fraction, this condensate fraction $\rho_0$, depends on temperature. Okay, is that clear?
+
+[02:02:40]
+[Lecturer]: So we can basically do... Yeah. We can do this in two ways. One of them is self-consistency, and the other one is... Yeah, one moment. Okay, so in the next step, to find $\rho_0$ and $\mu$ that obey the constraint on total particle number, and minimize the free energy.
+
+[02:04:26]
+[Lecturer]: Okay? So in principle what we really need to do is we need to compute $\frac{d}{d\rho_0}(H - TS)$, where $S$ is the entropy. And we need to make sure that $\sum_{k \neq 0} a_k^\dagger a_k + N_0 = N$. Okay? So this is conservation of total particle number, and this is minimizing the free energy.
+
+[02:05:15]
+[Student]: But if we want canonical, shouldn't it be $-\mu N$?
+
+[02:05:30]
+[Lecturer]: You're asking about the... No, no, $H$ contains the $-\mu N$. Okay? But all I'm saying is that the energy itself, okay, is not enough to minimize. You need to take into account entropy.
+
+[02:06:10]
+[Lecturer]: Okay? But there is an equivalent formulation of this. It turns out that this—ah, by the way, I didn't mention, this should be equal to zero. We're minimizing. Okay? There is an equivalent formulation of this, one can show that you can compute $\langle a_k a_{-k} \rangle$ I think is equal to $N_0$.
+
+[02:06:47]
+[Lecturer]: So you can show that... I need to check, I don't remember actually now if this is enough. But I don't want to get too much into the details, and it appears in the literature, it's not something super sophisticated. But basically what we want to do is minimize the free energy while maintaining this constraint.
+
+[02:07:20]
+[Lecturer]: And when you do that—so I'm sorry I'm a bit descriptive, that I'm hand-waving through this. So, okay, what we're going to do is we're going to assume a few simplifications, okay? So to simplify, we assume that $V(q) = V$, which means contact interaction. Okay?
+
+[02:08:05]
+[Lecturer]: So in that case... okay, and in this case we expand the ground state—we expand $E_{\mathrm{gs}}$ to... Oh, no, no, let's expand $\frac{1}{2}\left(\frac{k^2}{2m} - \mu - E_k\right)$ to lowest order in $k$. So what we find is that
+$$\frac{1}{2}\left[\left(\frac{k^2}{2m} - \mu + 2\rho_0 V\right) - \sqrt{\left(\frac{k^2}{2m} - \mu + 2\rho_0 V\right)^2 - (\rho_0 V)^2}\right]$$
+So what I'm doing now is I want to expand this, okay, in $k$. Okay? And what you'll find is that this guy goes like $\frac{\rho_0 V^2 k}{2\sqrt{2m}}$. Okay?
+
+[02:10:02]
+[Lecturer]: Therefore, to lowest order in $V$, the ground state energy is equal to $\frac{\rho_0^2 V}{2} - \mu\rho_0 + \mathcal{O}(V^2)$. Okay? So in the limit where we take a contact interaction and we look at the weakly interacting Bose gas, meaning that $V$ is small, in this case the ground state energy becomes this. Okay?
+
+[02:10:46]
+[Lecturer]: Yeah, let's not erase this result, I'll leave it here. How much time do I have? Ah, three minutes. Okay, quickly, let me just summarize the result. What you find then is that $\frac{dE_{\mathrm{gs}}}{d\rho_0}$, okay... Sorry, this is like this: $E_{\mathrm{gs}} = \frac{\rho_0^2 V}{2} - \mu\rho_0$. Okay? And then this guy is equal to $\rho_0 V - \mu$.
+
+[02:11:58]
+[Lecturer]: And if we equate this to zero, we get that $\mu = \rho_0 V$. Okay? This is one solution. Now plug this in the dispersion $E_k$, okay? Look at $E_k$ here. So $\mu$, I remind you that $\mu$ in this case, this becomes $\sqrt{\left(\frac{k^2}{2m} - \mu + 2\rho_0 V\right)^2 - (\rho_0 V)^2}$.
+
+[02:12:58]
+[Lecturer]: Okay? So if $\mu = \rho_0 V$, like it's written over there, then this and this cancel, and we have $\frac{k^2}{2m} + \rho_0 V$ and then $- (\rho_0 V)^2$ outside. So what we get is
+$$E_k = \sqrt{\frac{k^4}{4m^2} + 2\rho_0 V \frac{k^2}{2m} + (\rho_0 V)^2 - (\rho_0 V)^2}$$
+So this and this cancel. Okay? And then we obtain a very important result, which is basically $\frac{k}{\sqrt{2m}}\sqrt{2\rho_0 V + \frac{k^2}{2m}}$.
+
+[02:14:08]
+[Student]: Why not $4\rho_0 V$? Shouldn't it be one... four $\rho_0$? Here, this? Yeah, if you square it.
+
+[02:14:19]
+[Lecturer]: No, because $\mu = \rho_0 V$, so this... That's the whole point, that at this solution—okay, let me get to the point. So the point is that then this becomes $\sqrt{2\rho_0 V + \frac{k^2}{2m}}$. Okay? So what we found is that the dispersion of these quasiparticles, $E_k$ as a function of $k$, looks something like this. Okay? So here it's basically parabolic, and here it's linear, where the slope here is like $\sqrt{\frac{\rho_0 V}{m}}$. This is like the velocity of these quasiparticles.
+
+[02:15:08]
+[Lecturer]: Now, the point is this: here I needed to do all this hand-waving and assume that the interaction is weak so I can neglect, and you know, I plugged this $\mu$, and it seemed like magic that they exactly cancel each other like some very delicate condition. And that's exactly what you need to get a gapless dispersion here.
+
+[02:15:38]
+[Lecturer]: And this is an important lesson that shows us why working with a quantum field theory is much better than working in a Hamiltonian or doing mean-field theory. Because you'll see in next lecture, you'll see that this wasn't accidental. Actually this must happen all the time. It's because of symmetry. Okay? So these modes are what we call a Goldstone mode. Okay, and they must be gapless by symmetry.
+
+[02:16:10]
+[Lecturer]: But in order to get it in mean-field theory, we need to do all this juggling and all this stuff. This is very bad. This is one comment. The second comment: these Bogoliubov excitations are basically density excitations in the superfluid. And I just want to comment that this is like the weakly interacting. Okay? But if you have a strongly interacting liquid, basically the velocity is also linear, but then you have what they call a roton minimum.
+
+[02:16:56]
+[Lecturer]: Okay? This is what they call roton. Okay? And that's important for all sorts of other stuff that we will discuss later. That's important to know. But to get this line from the mean-field theory is very difficult, because then you can imagine that I can't neglect anything. And like if you do that calculation, it's very hard to make sure that... First of all, then this kind of trick doesn't work, because I need to remember that I'm working with a free energy and not minimizing just the ground state, because there is temperature and entropy and all that. And another issue which complicates things is I need to make sure that the dispersion remains gapless as it should, and it becomes very delicate. And that's like a mess. But we'll see in the field theory that everything becomes much simpler. Okay?
+
+[02:18:00]
+[Lecturer]: So yeah, next time. This is the Bose gas. And—oh, yeah. Actually sorry, sorry, let me correct one thing. So this solution that I did is correct at zero temperature. Okay? So all the comments I made about the entropy, that's only if you want to calculate it at a finite temperature. That's also a complication. But even if you want to do it at zero temperature with this, it's complicated because you need to take all the orders into account consistently such that you get a gapless dispersion, and we'll learn in the next lecture why. And maybe one last comment is that if you would do it at finite temperature, then you would get something like this basically.
+
+[02:19:00]
+[Lecturer]: So this is the condensate fraction as a function of temperature. This is the condensation temperature, so $T_c$ let's call it. And the chemical potential is basically negative, it might change slope, and then it goes up together with... like $\mu$, and $T_c$ is like the order parameter is basically zero above the condensation. Okay.
+
+[02:19:47]
+[Lecturer]: See you next week. Ah, and regarding the question whether we'll have the course, so I decided we will of course continue this course, and I don't think we'll have an exam. I think I'll just give you some sort of exercise to study a well-known paper in superconductivity and write some sort of report or maybe do a presentation. We'll see, we'll arrange it. Okay?
+
+[02:20:17]
+[Lecturer]: Sounds good? No?
+
+[02:20:20]
+[Student]: את המשימה הזאת?
+[Lecturer]: What?
+[Student]: את גם תיתן שיעורי בית?
+[Lecturer]: לא, זה לא אמרתי.
+
+[02:20:40]
+[Student]: יש לי כמה שאלות. עד כמה זמן יש לך?
+[Lecturer]: אני קצת ממהר כי יש לי פגישה...
+[Student]: במייל?
+[Lecturer]: כן, עדיף במייל או שתקפוץ אליי ביום אחר, כי יש לי קצת פגישה ברבע ל-.
+[Student]: אוקיי, אז אני ארשום לך במייל ואם אתה חושב שצריך להיפגש אז...

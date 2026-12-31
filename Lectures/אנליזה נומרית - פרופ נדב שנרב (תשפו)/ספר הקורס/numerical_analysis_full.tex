@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper,leqno,twoside,openright]{book}
+\newcommand{\coursename}{אנליזה נומרית לפיזיקאים}
+\newcommand{\pdftitletext}{אנליזה נומרית לפיזיקאים — סיכומי הרצאות 1--13}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{book_preamble.tex}
+
+\begin{document}
+
+% ==================== COVER PAGE (UNNUMBERED) ====================
+\input{sections/titlepage.tex}
+\cleardoublepage
+
+% ==================== FRONT MATTER (ROMAN NUMERALS) ====================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\pagestyle{fancy}
+\renewcommand{\cftmarktoc}{\markboth{תוכן עניינים}{תוכן עניינים}}
+\thispagestyle{plain}
+{\hypersetup{linkcolor=black}\setlength{\parskip}{0pt}\tableofcontents}
+
+\input{sections/notation_table.tex}
+
+% ==================== MAIN MATTER (ARABIC NUMERALS) ====================
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\input{chapters/chap01.tex}
+\input{chapters/chap02.tex}
+\input{chapters/chap03.tex}
+\input{chapters/chap04.tex}
+\input{chapters/chap05.tex}
+\input{chapters/chap06.tex}
+\input{chapters/chap07.tex}
+\input{chapters/chap08.tex}
+\input{chapters/chap09.tex}
+
+% ==================== BACK MATTER: INDEX ====================
+\frontbackchapter{מפתח עניינים}{מפתח עניינים}
+\IfFileExists{numerical_analysis_full.ind}{\input{numerical_analysis_full.ind}}{}
+
+\end{document}

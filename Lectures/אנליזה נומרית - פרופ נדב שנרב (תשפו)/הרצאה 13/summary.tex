@@ -1,0 +1,543 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{אנליזה נומרית לפיזיקאים}
+\newcommand{\lecturelabel}{הרצאה \textenglish{13}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=PsEo2iql-yE}
+\newcommand{\pdftitletext}{אנליזה נומרית לפיזיקאים — הרצאה 13: התמרת פורייה בדידה (DFT), התמרת פורייה המהירה (FFT) ומשפט הדגימה של נייקוויסט}
+\newcommand{\pdfauthortext}{פרופ' נדב שנרב}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURE AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' נדב שנרב \textenglish{|} 25.1.2026]{התמרת פורייה בדידה (\textenglish{DFT}), התמרת פורייה המהירה (\textenglish{FFT}) ומשפט הדגימה של נייקוויסט}
+
+\begin{glancebox}[title=ההרצאה במבט חטוף]
+\begin{itemize}
+  \item \textbf{שיטות ספקטרליות וטרנספורם פורייה הבדיד (\textenglish{DFT}):} במשוואות דיפרנציאליות ליניאריות כגון משוואת הדיפוזיה $\partial_t \phi = D\nabla^2 \phi$, מעבר לבסיס מודי פורייה מפרק את הדינמיקה למד"ר עצמאיות $\dot{A}_k = -Dk^2 A_k$ שפתרונן $A_k(t) = A_k(0)e^{-Dk^2 t}$. עבור סדרה בדידה $\phi_n$ ($n=0,\dots,N-1$), הטרנספורם הישיר הוא $A_k = \sum_{n=0}^{N-1} \phi_n e^{-2\pi i k n/N}$ וההפוך הוא $\phi_n = \frac{1}{N}\sum_{k=0}^{N-1} A_k e^{+2\pi i k n/N}$.
+  \item \textbf{סימטריה הרמיטית, מטריצת ונדרמונדה וחסם $O(N^2)$:} עבור סדרה ממשית $\phi_n \in \mathbb{R}$, תכונת המחזוריות של שורשי היחידה גוררת $A_{N-k} = A_k^*$, כך שדי בחישוב מחצית המודים. בכתיב מטריציוני $\vec{A} = F\vec{\phi}$ עם $F_{kn} = x^{kn}$ ($x \equiv e^{-2\pi i/N}$, מטריצת ונדרמונדה), החישוב הישיר דורש $N^2$ פעולות כפל (או $N^2/2$ בניצול צמידות) — צוואר בקבוק ריבועי בבעיות גדולות.
+  \item \textbf{התמרת פורייה המהירה (\textenglish{FFT}) ולמת דניאלסון--לנצ'וש:} עבור $N=2^m$, פיצול הסכום לאינדקסים זוגיים ואי-זוגיים נותן שני טרנספורמים באורך $N/2$ המקושרים דרך פקטור הפאזה $W_k \equiv e^{-2\pi i k/N}$: \mbox{$A_k = A_k^{\mathrm{even}} + W_k A_k^{\mathrm{odd}}$} ו-\mbox{$A_{k+N/2} = A_k^{\mathrm{even}} - W_k A_k^{\mathrm{odd}}$}. פירוק רקורסיבי עד זוגות באורך $N=2$ ($A_0=\phi_0+\phi_1,\; A_1=\phi_0-\phi_1$) מפחית את הסיבוכיות מ-$O(N^2)$ ל-$O(N\log_2 N)$ ($\frac{N}{2}\log_2 N$ כפלים מרוכבים על פני $\log_2 N$ שלבים).
+  \item \textbf{משפט הדגימה של נייקוויסט--שנון ושחזור אותות:} אות רציף $x(t)$ חסום-פס שתדריו אינם עולים על $f_c$ ניתן לשחזור מלא ומדויק מתוך דגימותיו במרווח $\Delta t \le \frac{1}{2f_c}$ (תדר נייקוויסט $f_N \equiv \frac{1}{2\Delta t} \ge f_c$) באמצעות נוסחת האינטרפולציה של וויטאקר--שנון: \mbox{$x(t) = \Delta t \sum_{n=-\infty}^{\infty} x(n\Delta t)\,\frac{\sin(2\pi f_c(t-n\Delta t))}{\pi(t-n\Delta t)}$}.
+  \item \textbf{תופעת ה-\textenglish{Aliasing} ואימות התכנסות ספקטרלית:} אם קיימים באות הפיזיקלי תדרים גבוהים מ-$f_N$, כל תדר $f_2 = f_1 + \frac{1}{\Delta t}$ מקיים $e^{-2\pi i f_2 n\Delta t} = e^{-2\pi i f_1 n\Delta t}$ בנקודות הדגימה, ולכן אנרגיית המודים הגבוהים מתקפלת ומעוותת את המודים הנמוכים. בדיקה מעשית היא הקטנה הדרגתית של $\Delta t$ עד להתייצבות ספקטרום פורייה.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת היקף, סימונים וקישורים:} סיכום זה מקיף את הרצאה~13 (הרצאת הסיום של הקורס) בנושא אנליזת פורייה נומרית: הגדרת התמרת פורייה הבדידה (\textenglish{DFT}), אלגוריתם התמרת פורייה המהירה (\textenglish{FFT}) של קולי--טוקי, ומשפט הדגימה של נייקוויסט--שנון ותופעת ה-\textenglish{aliasing}. לאורך הפרקים מסמנת $\phi_n$ ($n=0,\dots,N-1$) סדרת דגימות בדידה, $A_k$ את מקדמי פורייה הבדידים, $W_k \equiv e^{-2\pi i k/N}$ את פקטורי הפאזה ב-\textenglish{FFT}, $\Delta t$ את צעד הדגימה בזמן ו-$f_c$ את התדר המרבי של האות. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהקלטת ההרצאה.
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{4pt}\setlength{\cftbeforesubsecskip}{1pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{8pt}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.7cm} R{4.1cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+שדה רציף (למשל במשוואת הדיפוזיה) וסדרת דגימות בדידה באורך $N$ ($n=0,\dots,N-1$) & $\phi(x,t),\; \phi_n$ \\
+מקדם פורייה הבדיד (\textenglish{DFT}) של המוד $k$ ($k=0,\dots,N-1$) & $A_k$ \\
+מספר הדגימות הכולל (באלגוריתם \textenglish{FFT} בסיס-$2$: חזקת שתיים $N=2^m$) & $N$ \\
+שורש יחידה פרימיטיבי מסדר $N$ בבניית מטריצת ה-\textenglish{DFT} ($x \equiv e^{-2\pi i/N}$) & $x$ \\
+מטריצת ה-\textenglish{DFT} (מטריצת ונדרמונדה סימטרית שאיבריה $F_{kn}=x^{kn}$) & $F$ \\
+תת-הטרנספורמים הבדידים באורך $N/2$ של האינדקסים הזוגיים ($\phi_{2n}$) והאי-זוגיים ($\phi_{2n+1}$) & $A_k^{\mathrm{even}},\; A_k^{\mathrm{odd}}$ \\
+פקטור הסיבוב (\textenglish{twiddle factor}) בשלב הפרפר של ה-\textenglish{FFT} ($W_k \equiv e^{-2\pi i k/N}$) & $W_k$ \\
+אות רציף בזמן, זמן מחזור ($T=1/f_0$) ומרווח הדגימה האחיד בזמן & $f(t),\; x(t),\; T,\; \Delta t$ \\
+התדר המרבי (רוחב הפס) באות חסום-פס ותדר נייקוויסט ($f_N \equiv \frac{1}{2\Delta t}$) & $f_c,\; f_N$ \\
+פונקציית האינטרפולציה המנורמלת $\operatorname{sinc}(u) \equiv \frac{\sin(\pi u)}{\pi u}$ (עם $\operatorname{sinc}(0)=1$) & $\operatorname{sinc}(u)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: DISCRETE FOURIER TRANSFORM (DFT)
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+\section{התמרת פורייה בדידה (\textenglish{DFT}), סימטריה הרמיטית וייצוג מטריציוני}
+
+\subsection[מוטיבציה פיזיקלית: פירוק למודים עצמיים ושיטות ספקטרליות]{מוטיבציה פיזיקלית: פירוק למודים עצמיים ושיטות ספקטרליות\timestamp{00:00:55}}
+
+בבעיות ליניאריות רבות בפיזיקה המתמטית והחישובית — כגון גלים במיתר, משוואת הגלים, משוואת שרדינגר ומשוואת הדיפוזיה — פירוק הפתרון למודים העצמיים של האופרטור המרחבי מפשט את הדינמיקה באופן דרמטי. כאשר המערכת בלתי תלויה בהזזות במרחב (או נתונה עם תנאי שפה מחזוריים), המודים העצמיים הם בדיוק מודי פורייה $e^{ikx}$.
+
+כדוגמה מרכזית, נתבונן במשוואת הדיפוזיה החד-ממדית (ובאופן כללי ב-$d$ ממדים):
+\begin{equation}
+\frac{\partial \phi}{\partial t} = D \nabla^2 \phi.
+\label{eq:diffusion_pde}
+\end{equation}
+אם מפרקים את השדה $\phi(x,t)$ לסופרפוזיציה של מודי פורייה עם אמפליטודות תלויות-זמן $A_k(t)$,
+\begin{equation}
+\phi(x,t) = \sum_k A_k(t)\, e^{ikx},
+\label{eq:fourier_ansatz}
+\end{equation}
+ומציבים את \eqref{eq:fourier_ansatz} במשוואה~\eqref{eq:diffusion_pde}, הפעלת הלפלסיאן $\nabla^2$ על כל מוד מכפילה אותו בגורם $-k^2$. בשל אורתוגונליות המודים מתפרקת המד"ח המצומדת לאוסף משוואות דיפרנציאליות רגילות ובלתי תלויות לכל מספר גל $k$:
+\begin{equation}
+\dot{A}_k = -D k^2 A_k \qquad \Longrightarrow \qquad A_k(t) = A_k(0)\, e^{-D k^2 t}.
+\label{eq:diffusion_modes}
+\end{equation}
+כל מוד דועך (או במשוואת גלים/שרדינגר — צובר פאזה) בנפרד משאר המודים. לפיכך, ב\textbf{שיטות ספקטרליות} לפתרון מד"ח אין צורך לקדם את המשוואה בצעדי זמן זעירים בסריג המרחבי (הכפופים לתנאי יציבות קשיחים כמו $D\Delta t/(\Delta x)^2 \le \frac{1}{2}$): די לעבור ממרחב המקום למרחב התדר באמצעות פירוק פורייה נומרי, לקדם כל מוד אנליטית על ידי הכפלה ב-$e^{-Dk^2 t}$, ולשוב למרחב המקום באמצעות הטרנספורם ההפוך. האתגר הנומרי המרכזי הוא אפוא ביצוע פירוק פורייה של סדרת מספרים בדידה ביעילות ובדיוק.
+
+\subsection[הגדרת ה-\textenglish{DFT} ודוגמה מפורשת עבור $N=5$]{הגדרת ה-\textenglish{DFT} ודוגמה מפורשת עבור $N=5$\timestamp{00:02:58}}
+
+תהי $\phi_0, \phi_1, \dots, \phi_{N-1}$ סדרה סופית של $N$ דגימות (במרחב או בזמן), הממוספרות לפי מוסכמת האינדקס האפסי $n = 0, 1, \dots, N-1$. מספר מודי פורייה הבלתי תלויים שווה בדיוק למספר הנקודות $N$, והמעבר בין הסדרה למודים שלה מוגדר על ידי צמד ההתמרות הבאות.
+
+\begin{defbox}[breakable=false]{הגדרת התמרת פורייה הבדידה (\textenglish{DFT}) וההתמרה ההפוכה (\textenglish{IDFT})}
+עבור סדרה בת $N$ איברים $\{\phi_n\}_{n=0}^{N-1}$, \textbf{התמרת פורייה הבדידה הישירה} מוגדרת לכל $k = 0, 1, \dots, N-1$ על ידי
+\begin{equation}
+A_k = \sum_{n=0}^{N-1} \phi_n \, e^{-2\pi i k n / N},
+\label{eq:dft_def}
+\end{equation}
+ו\textbf{התמרת פורייה הבדידה ההפוכה} משחזרת את הסדרה המקורית על ידי היפוך הסימן באקספוננט וחלוקה בנרמול $N$:
+\begin{equation}
+\phi_n = \frac{1}{N} \sum_{k=0}^{N-1} A_k \, e^{+2\pi i k n / N}, \qquad n = 0, 1, \dots, N-1.
+\label{eq:idft_def}
+\end{equation}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{הבהרה אלגברית: אורתוגונליות שורשי היחידה וגורם הנרמול $1/N$}
+כדי לוודא שמשוואה~\eqref{eq:idft_def} היא אכן ההפוכה של~\eqref{eq:dft_def}, מציבים את $A_k$ בסכום ההפוך ומחליפים את סדר הסכימה:
+\[
+\frac{1}{N}\sum_{k=0}^{N-1} A_k\, e^{2\pi i k n/N}
+= \frac{1}{N}\sum_{m=0}^{N-1} \phi_m \sum_{k=0}^{N-1} e^{2\pi i k (n-m)/N}.
+\]
+הסכום הפנימי הוא סכום סדרה הנדסית שמנתה $q \equiv e^{2\pi i (n-m)/N}$. כאשר $n = m$ (או $n \equiv m \pmod{N}$) מתקיים $q=1$ והסכום שווה ל-$N$. כאשר $n \neq m$ (בתוך $\{0,\dots,N-1\}$) מתקיים $q \neq 1$ אך $q^N = e^{2\pi i (n-m)} = 1$, ולכן
+\[
+\sum_{k=0}^{N-1} q^k = \frac{1 - q^N}{1 - q} = 0.
+\]
+מכאן נובעת \textbf{זהות האורתוגונליות הבדידה} $\sum_{k=0}^{N-1} e^{2\pi i k(n-m)/N} = N\,\delta_{nm}$, המוכיחה את הצורך המדויק בגורם הנרמול $1/N$ ב-\textenglish{IDFT} (לחלופין ניתן לחלק סימטרית ב-$\sqrt{N}$ בשתי ההתמרות כדי להפוך את מטריצת ההתמרה לאוניטרית).
+\end{aibox}
+
+להמחשה מפורשת של החישוב, נבחן את הסדרה בת $N=5$ האיברים $\vec{\phi} = (1, 2, 3, 4, 5)$, כלומר $\phi_n = n + 1$ עבור $n = 0, 1, 2, 3, 4$. נחשב את חמשת המקדמים $A_k$ ישירות מהגדרה~\eqref{eq:dft_def}:
+\begin{itemize}
+  \item עבור $k=0$, כל האקספוננטים הם $e^0 = 1$, ולכן $A_0$ הוא פשוט סכום אברי הסדרה (רכיב ה-\textenglish{DC}, הפרופורציוני לממוצע):
+  \begin{equation}
+  A_0 = \sum_{n=0}^{4} \phi_n e^0 = 1 + 2 + 3 + 4 + 5 = 15.
+  \label{eq:a0_example}
+  \end{equation}
+  \item עבור $k=1,2,3,4$, מכפלת $2kn$ במעריך האקספוננט נותנת במפורש:
+  \begin{align}
+  A_1 &= 1 + 2 e^{-2\pi i / 5} + 3 e^{-4\pi i / 5} + 4 e^{-6\pi i / 5} + 5 e^{-8\pi i / 5}, \label{eq:a1_ex} \\
+  A_2 &= 1 + 2 e^{-4\pi i / 5} + 3 e^{-8\pi i / 5} + 4 e^{-12\pi i / 5} + 5 e^{-16\pi i / 5}, \label{eq:a2_ex} \\
+  A_3 &= 1 + 2 e^{-6\pi i / 5} + 3 e^{-12\pi i / 5} + 4 e^{-18\pi i / 5} + 5 e^{-24\pi i / 5}, \label{eq:a3_ex} \\
+  A_4 &= 1 + 2 e^{-8\pi i / 5} + 3 e^{-16\pi i / 5} + 4 e^{-24\pi i / 5} + 5 e^{-32\pi i / 5}. \label{eq:a4_ex}
+  \end{align}
+\end{itemize}
+בהערכה נומרית מתקבלים הערכים המדויקים $A_1 \approx -2.5 + 3.441i$, $A_2 \approx -2.5 + 0.812i$, $A_3 \approx -2.5 - 0.812i$ ו-$A_4 \approx -2.5 - 3.441i$, החושפים מיד מבנה סימטרי מובהק.
+
+\subsection[סימטריה צמודה (הרמיטית) עבור אותות ממשיים]{סימטריה צמודה (הרמיטית) עבור אותות ממשיים\timestamp{00:11:30}}
+
+התבוננות במעריכים שבמשוואות~\eqref{eq:a1_ex}--\eqref{eq:a4_ex} מגלה שהמקדמים אינם בלתי תלויים כאשר $\phi_n$ ממשיים. מכיוון שלכל $m \in \mathbb{Z}$ מתקיים $e^{-2\pi i m} = 1$, מתקיימים בפרט השוויונות $e^{-10\pi i/5} = e^{-20\pi i/5} = e^{-30\pi i/5} = e^{-40\pi i/5} = 1$. השלמת המעריכים של $A_3$ לכפולות של $10\pi i/5$ מניבה איבר-אחר-איבר:
+\[
+e^{-6\pi i/5} = e^{-(10-4)\pi i/5} = e^{+4\pi i/5} = \left(e^{-4\pi i/5}\right)^*, \qquad
+e^{-12\pi i/5} = e^{-(20-8)\pi i/5} = \left(e^{-8\pi i/5}\right)^*,
+\]
+וכן הלאה עבור $18 = 30 - 12$ ו-$24 = 40 - 16$. מאחר שהמקדמים $\phi_n$ ממשיים, מתקבל מיד $A_3 = A_2^*$, ובאופן זהה $A_4 = A_1^*$. וקטור המודים הוא אפוא $(A_0, A_1, A_2, A_2^*, A_1^*)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.84\textwidth]{figures/fig_dft_n5.pdf}
+\end{english}
+\caption{מבנה ה-\textenglish{DFT} והסימטריה ההרמיטית עבור $N=5$ והסדרה $\vec{\phi}=(1,2,3,4,5)$. \textbf{(a)}~שורשי היחידה החמישיים $x^m = e^{-2\pi i m/5}$ על מעגל היחידה במישור המרוכב: השיקוף סביב הציר הממשי מצמד את $x^1 \leftrightarrow x^4=(x^1)^*$ (כחול) ואת $x^2 \leftrightarrow x^3=(x^2)^*$ (אדום). \textbf{(b)}~ספקטרום האמפליטודה $|A_k|$: רכיב ה-\textenglish{DC} הממשי $A_0=15$ (אפור) ושוויון הגודל הנובע מצמידות מרוכבת, $A_4=A_1^*$ (כחול) ו-$A_3=A_2^*$ (אדום).}
+\label{fig:dft_n5}
+\end{figure}
+
+באופן כללי, לכל אורך $N$ ולכל סדרה ממשית $\phi_n \in \mathbb{R}$, מתקיימת \textbf{סימטריה הרמיטית (צמודה)}:
+\begin{equation}
+A_{N-k} = \sum_{n=0}^{N-1} \phi_n\, e^{-2\pi i (N-k)n/N}
+= \sum_{n=0}^{N-1} \phi_n\, \underbrace{e^{-2\pi i n}}_{=1}\, e^{+2\pi i k n/N}
+= A_k^*, \qquad k = 1, \dots, N-1.
+\label{eq:hermitian_symmetry}
+\end{equation}
+איור~\ref{fig:dft_n5} (סעיף \textenglish{(a)}) ממחיש את מקורה הגאומטרי של סימטריה זו על מעגל היחידה, ואיור~\ref{fig:dft_n5} (סעיף \textenglish{(b)}) מראה את ההתאמה בספקטרום האמפליטודה. יש להבחין בזהירות בין $N$ אי-זוגי ל-$N$ זוגי:
+\begin{itemize}
+  \item \textbf{$N$ אי-זוגי:} רכיב $A_0 \in \mathbb{R}$ ממשי, ושאר $N-1$ המודים מתחלקים ל-$(N-1)/2$ זוגות צמודים $(A_k, A_{N-k}=A_k^*)$ (למשל $A_0, A_1, A_2, A_2^*, A_1^*$ עבור $N=5$).
+  \item \textbf{$N$ זוגי:} הן $A_0 = \sum_n \phi_n$ והן מוד האמצע (מוד נייקוויסט) $A_{N/2} = \sum_{n=0}^{N-1} (-1)^n \phi_n$ הם ממשיים (עצמיים-צמודים, שכן $N - N/2 = N/2$), ואילו שאר המודים יוצרים $N/2 - 1$ זוגות צמודים. כך למשל עבור $N=50$, המודים הממשיים הם $A_0$ ו-$A_{25}$, והצמודים הם $A_{26}=A_{24}^*,\dots,A_{49}=A_1^*$ (בסך הכל $50$ מספרים ממשיים בלתי תלויים — בהתאמה מושלמת למספר דרגות החופש של $\vec{\phi}$).
+\end{itemize}
+
+\subsection[ייצוג מטריציוני (מטריצת ונדרמונדה) וסיבוכיות נאיבית]{ייצוג מטריציוני (מטריצת ונדרמונדה) וסיבוכיות נאיבית\timestamp{00:13:15}}
+
+מאחר שהתמרת פורייה הבדידה היא העתקה ליניארית מ-$\mathbb{C}^N$ לעצמו, ניתן להציגה כמכפלת מטריצה בווקטור. בהגדרת שורש היחידה הפרימיטיבי $x \equiv e^{-2\pi i / N}$ (בדוגמה שלעיל $x = e^{-2\pi i / 5}$), כל איבר בסכום~\eqref{eq:dft_def} הוא מהצורה $x^{kn}\phi_n$, כך שעבור $N=5$ מתקבלת המערכת המטריציונית
+\begin{equation}
+\renewcommand{\arraystretch}{0.95}
+\begin{pmatrix} A_0 \\ A_1 \\ A_2 \\ A_3 \\ A_4 \end{pmatrix}
+=
+\begin{pmatrix}
+1 & 1 & 1 & 1 & 1 \\
+1 & x & x^2 & x^3 & x^4 \\
+1 & x^2 & x^4 & x^6 & x^8 \\
+1 & x^3 & x^6 & x^9 & x^{12} \\
+1 & x^4 & x^8 & x^{12} & x^{16}
+\end{pmatrix}
+\begin{pmatrix} \phi_0 \\ \phi_1 \\ \phi_2 \\ \phi_3 \\ \phi_4 \end{pmatrix}.
+\label{eq:dft_matrix_5}
+\end{equation}
+המטריצה $F$ שאיבריה $F_{kn} = x^{kn}$ ($k,n=0,\dots,N-1$) היא \textbf{מטריצת ונדרמונדה} (הנבנית מחזקות של שורשי היחידה $1, x, x^2, \dots, x^{N-1}$), והיא גם סימטרית ($F^\top = F$): הן השורה הראשונה ($k=0$) והן העמודה הראשונה ($n=0$) מורכבות כולן מאחדים.
+
+חישוב ישיר של המכפלה $\vec{A} = F\vec{\phi}$ דורש עבור כל אחד מ-$N$ המקדמים $A_k$ סכימה של $N$ מכפלות — בסך הכל $N^2$ פעולות כפל (למשל $25$ מכפלות עבור $N=5$). ניצול הסימטריה ההרמיטית~\eqref{eq:hermitian_symmetry} עבור אות ממשי חוצה את מספר הפעולות ל-$N^2/2$, אך אינו משנה את חוק קנה המידה הריבועי $O(N^2)$.
+
+\begin{rulebox}[breakable=false]{כלל אצבע: צוואר הבקבוק של ה-\textenglish{DFT} הנאיבי}
+חישוב ישיר של ה-\textenglish{DFT} באמצעות הכפלה במטריצת ונדרמונדה דורש $O(N^2)$ פעולות אריתמטיות. הגדלת אורך הסדרה פי $10$ (למשל מ-$N=10^3$ ל-$N=10^4$) מגדילה את זמן החישוב פי $100$ (מ-$10^6$ ל-$10^8$ פעולות) ומגבירה הצטברות שגיאות עיגול — מגבלה המונעת ניתוח ספקטרלי מהיר של סדרות ארוכות ללא אלגוריתם יעיל יותר.
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 2: FAST FOURIER TRANSFORM (FFT)
+% ==============================================================================
+\clearpage
+\section{התמרת פורייה המהירה (\textenglish{FFT}): עקרון הפרד ומשול ואלגוריתם קולי--טוקי}
+
+\subsection[רקע פיזיקלי והיסטורי: מגאוס ועד ניטור סיסמי וגלי אורך ורוחב]{רקע פיזיקלי והיסטורי: מגאוס ועד ניטור סיסמי וגלי אורך ורוחב\timestamp{00:17:58}}
+
+השאלה האם ניתן לחשב התמרת פורייה בדידה בסיבוכיות נמוכה מ-$O(N^2)$ עמדה ברקע האנליזה הנומרית במשך יותר ממאה וחמישים שנה. כבר בשנת \textenglish{1805}, במהלך חישוביו האסטרונומיים לשחזור מסלול האסטרואיד צרס (\textenglish{Ceres}) לאחר שהוסתר מאחורי השמש, פיתח קרל פרידריך גאוס שיטת פירוק רקורסיבית זהה במהותה ל-\textenglish{FFT}; ואולם עבודתו נכתבה בלטינית ולא פורסמה בדפוס בחייו, ולכן לא נכנסה לשימוש כללי.
+
+פריצת הדרך המודרנית התרחשה בשנות ה-\textenglish{60} של המאה ה-\textenglish{20} מתוך בעיה פיזיקלית-גאופיזית ממשית: \textbf{ניטור סיסמי של ניסויים גרעיניים תת-קרקעיים} במסגרת הסכמי בקרת נשק. בעוד שפיצוץ מעל פני הקרקע מפיץ איזוטופים רדיואקטיביים באטמוספירה וניתן לגילוי ישיר, פיצוץ בעומק של קילומטרים אחדים יוצר זעזוע חלש בלבד (בסדר גודל של רעידת אדמה בעוצמה $\sim 2$) שיש לאתר במרחק אלפי קילומטרים ולהבדילו מאינספור רעידות אדמה טבעיות קטנות.
+
+ההבחנה הפיזיקלית נשענת על שני סוגי גלים אלסטיים המתקדמים בקרום כדור הארץ:
+\begin{itemize}
+  \item \textbf{גלי אורך (גלי דחיסה, \textenglish{P-waves}):} תנודת החומר מקבילה לכיוון התקדמות הגל וגורמת לדחיסה ומתיחה של הסלע.
+  \item \textbf{גלי רוחב (גלי גזירה, \textenglish{S-waves}):} תנודת החומר מאונכת לכיוון התקדמות הגל וגורמת להסטה צדדית (גזירה) ללא שינוי נפח.
+\end{itemize}
+כמו במיתר או בסריג אלסטי שבו קנה המידה של המהירות והתדר נקבע על ידי $\sim \sqrt{k/m}$ (היחס בין קשיחות התווך $k$ לבין צפיפות המסה), קשיחות הדחיסה של מוצק גבוהה משמעותית מקשיחות הגזירה שלו. לכן \textbf{גלי האורך מהירים מגלי הרוחב}. ברעידת אדמה טקטונית, החלקה יחסית (\textenglish{slip}) לאורך העתק מעבירה את עיקר האנרגיה ההרסנית לגלי הרוחב (ומכאן פעולתן של מערכות התראה מוקדמת, הקולטות את גלי האורך המהירים שניות אחדות לפני הגעת גלי הרוחב). לעומת זאת, פיצוץ נקודתי תת-קרקעי דוחס את הקרקע לכל הכיוונים ויוצר חתימה עתירת גלי אורך. הפרדת האותות הללו מרעש רקע דרשה ניתוח פורייה של סדרות סיסמיות בנות אלפי נקודות ויותר — משימה שחרגה מיכולת המחשבים דאז בסיבוכיות $O(N^2)$. בעקבות צורך זה פיתחו ופרסמו ג'יימס קולי וג'ון טוקי (\textenglish{Cooley \& Tukey, 1965}) את אלגוריתם \textbf{התמרת פורייה המהירה (\textenglish{FFT})}, המוריד את הסיבוכיות מ-$O(N^2)$ ל-$O(N\log N)$ והופך את האנליזה הספקטרלית ואת השיטות הספקטרליות למד"ח לכלי עבודה מרכזיים במדע ובהנדסה.
+
+\subsection[למת דניאלסון--לנצ'וש ופיצול זוגי--אי-זוגי]{למת דניאלסון--לנצ'וש ופיצול זוגי--אי-זוגי\timestamp{00:31:23}}
+
+נניח תחילה כי אורך הסדרה הוא חזקת שתיים, $N = 2^m$ (למשל $N=8$ עם $\phi_0,\dots,\phi_7$; נזכיר שמימושים מודרניים מרחיבים את הרעיון גם לגורמים ראשוניים אחרים). נפרק את הסכום המגדיר את $A_k$ במשוואה~\eqref{eq:dft_def} לשני סכומים — האיברים בעלי אינדקס זוגי ($0, 2, 4, \dots, N-2$) והאיברים בעלי אינדקס אי-זוגי ($1, 3, 5, \dots, N-1$):
+\begin{equation}
+A_k = \sum_{n=0}^{N-1} \phi_n\, e^{-2\pi i k n / N}
+= \sum_{n=0}^{N/2 - 1} \phi_{2n}\, e^{-2\pi i k (2n) / N}
++ \sum_{n=0}^{N/2 - 1} \phi_{2n+1}\, e^{-2\pi i k (2n+1) / N}.
+\label{eq:fft_split_1}
+\end{equation}
+בשלב זה לא נעשה שום קירוב — זוהי זהות אלגברית מדויקת. כעת נבצע שני תמרונים אלגבריים פשוטים במעריכים:
+\begin{enumerate}
+  \item בסכום הראשון נעביר את הפקטור $2$ מהמונה למכנה: \mbox{$\frac{2kn}{N} = \frac{kn}{N/2}$}.
+  \item בסכום השני נוציא מחוץ לסכום את הגורם $e^{-2\pi i k / N}$ (שאינו תלוי באינדקס הסכימה $n$), ונצמצם שוב \mbox{$\frac{2kn}{N} = \frac{kn}{N/2}$}.
+\end{enumerate}
+מתקבלת הזהות היסודית (הידועה כ\textbf{למת דניאלסון--לנצ'וש}):
+\begin{equation}
+A_k = \underbrace{\sum_{n=0}^{N/2 - 1} \phi_{2n}\, e^{-\frac{2\pi i k n}{N/2}}}_{\displaystyle A_k^{\mathrm{even}}}
+\;+\; \underbrace{e^{-2\pi i k / N}}_{\displaystyle W_k}
+\underbrace{\sum_{n=0}^{N/2 - 1} \phi_{2n+1}\, e^{-\frac{2\pi i k n}{N/2}}}_{\displaystyle A_k^{\mathrm{odd}}}.
+\label{eq:danielson_lanczos}
+\end{equation}
+זיהוי שני הסכומים מספק את המפתח: $A_k^{\mathrm{even}}$ הוא \textbf{ה-\textenglish{DFT} באורך $N/2$} של תת-הסדרה הזוגית $(\phi_0,\phi_2,\dots,\phi_{N-2})$, ו-$A_k^{\mathrm{odd}}$ הוא \textbf{ה-\textenglish{DFT} באורך $N/2$} של תת-הסדרה האי-זוגית $(\phi_1,\phi_3,\dots,\phi_{N-1})$. הגורם $W_k \equiv e^{-2\pi i k / N}$ נקרא \textbf{פקטור הסיבוב (\textenglish{twiddle factor})}.
+
+כעת נבדוק מה קורה כאשר מחשבים את המודים בחציו השני של הטווח, כלומר בהזזה $k \mapsto k + \frac{N}{2}$ עבור $k = 0, 1, \dots, \frac{N}{2}-1$. בתוך האקספוננט של תת-הטרנספורמים הזוגי והאי-זוגי מקבלים:
+\begin{equation}
+e^{-\frac{2\pi i (k + N/2) n}{N/2}}
+= e^{-\frac{2\pi i k n}{N/2}} \cdot \underbrace{e^{-2\pi i n}}_{=\,1}
+= e^{-\frac{2\pi i k n}{N/2}},
+\label{eq:half_periodicity}
+\end{equation}
+ומכאן ש-$A_{k+N/2}^{\mathrm{even}} = A_k^{\mathrm{even}}$ ו-$A_{k+N/2}^{\mathrm{odd}} = A_k^{\mathrm{odd}}$ — שני תת-הטרנספורמים מחזוריים במחזור $N/2$. לעומת זאת, פקטור הסיבוב $W_k$ הופך את סימנו:
+\begin{equation}
+W_{k + N/2} = e^{-\frac{2\pi i (k + N/2)}{N}} = e^{-2\pi i k / N} \cdot \underbrace{e^{-\pi i}}_{=\,-1} = -W_k.
+\label{eq:twiddle_flip}
+\end{equation}
+מכאן נובע זוג משוואות הפרפר (\textenglish{butterfly}) המרכזי של ה-\textenglish{FFT}.
+
+\begin{defbox}[breakable=false]{משוואות הפרפר (\textenglish{Radix-2 Butterfly}) של אלגוריתם קולי--טוקי}
+עבור כל סדרה $\phi_0,\dots,\phi_{N-1} \in \mathbb{C}$ באורך זוגי $N$, ובהגדרת $W_k \equiv e^{-2\pi i k/N}$, מתקיימות עבור כל $k = 0, 1, \dots, \frac{N}{2}-1$ הזהויות:
+\begin{align}
+A_k &= A_k^{\mathrm{even}} + W_k\, A_k^{\mathrm{odd}}, \label{eq:butterfly_plus} \\
+A_{k + N/2} &= A_k^{\mathrm{even}} - W_k\, A_k^{\mathrm{odd}}. \label{eq:butterfly_minus}
+\end{align}
+כך, בהינתן $A_k^{\mathrm{even}}$ ו-$A_k^{\mathrm{odd}}$, חישוב אחד של המכפלה $W_k A_k^{\mathrm{odd}}$ (וחיבור/חיסור אחד) מפיק \textbf{בו-זמנית} את זוג המקדמים $(A_k, A_{k+N/2})$.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{הבהרה חשובה: הבדל בין סימטריית הפרפר לבין צמידות הרמיטית}
+יש להבחין בבירור בין שתי תכונות שונות שנראות דומות במבט ראשון:
+\begin{itemize}
+  \item \textbf{יחס הפרפר~\eqref{eq:butterfly_plus}--\eqref{eq:butterfly_minus}} מקשר את $A_k$ אל $A_{k+N/2}$ (הזזה בחצי-מחזור $N/2$), ותקף לכל סדרת קלט — \textbf{גם כאשר $\phi_n \in \mathbb{C}$ מרוכבים}. באופן כללי $A_{k+N/2} \neq A_k^*$ (למשל עבור $N=8$ ו-$\vec{\phi}=(1,\dots,8)$ מתקיים $A_1 \approx -4+9.66i$ ואילו $A_5 \approx -4-1.66i \neq A_1^*$).
+  \item \textbf{הצמידות ההרמיטית~\eqref{eq:hermitian_symmetry}} מקשרת את $A_k$ אל $A_{N-k} = A_k^*$ (שיקוף סביב $N/2$), ותקפה אך ורק לסדרות ממשיות $\phi_n \in \mathbb{R}$ (בדוגמה שלעיל $A_7 = A_1^* \approx -4-9.66i$).
+\end{itemize}
+חיסכון העבודה הדרמטי של ה-\textenglish{FFT} נובע אך ורק מפירוק הפרפר הרקורסיבי, ללא תלות בממשיות הקלט.
+\end{aibox}
+
+\subsection[פירוק רקורסיבי, מקרה הבסיס $N=2$ וניתוח סיבוכיות $O(N\log N)$]{פירוק רקורסיבי, מקרה הבסיס $N=2$ וניתוח סיבוכיות $O(N\log N)$\timestamp{00:42:10}}
+
+הכוח האמיתי של משוואות~\eqref{eq:butterfly_plus}--\eqref{eq:butterfly_minus} מתגלה כאשר מפעילים את אותו הפיצול \textbf{באופן רקורסיבי}. אם $N = 2^m$ (לדוגמה $N = 16 = 2^4$), ניתן להחליף טרנספורם יחיד באורך $16$ בשני טרנספורמים באורך $8$ (זוגיים ואי-זוגיים), כל אחד מהם בשני טרנספורמים באורך $4$, וכל אחד מהם בשני טרנספורמים באורך $2$. תהליך הפירוק עבור $N=16$ מוצג בסכימה שבאיור~\ref{fig:fft_tree}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  >=Stealth,
+  nodebox/.style={draw=navy, fill=navybg, rounded corners=2pt, font=\scriptsize, inner xsep=2.6pt, inner ysep=2.4pt, text=black},
+  leafbox/.style={draw=burgundy, fill=burgundybg, rounded corners=2pt, font=\scriptsize, inner xsep=2.2pt, inner ysep=2.2pt, text=black},
+  lblstage/.style={font=\scriptsize\bfseries, text=slate, anchor=east},
+  edge/.style={draw=slate!80, line width=0.65pt}
+]
+  % Stage labels on left
+  \node[lblstage] at (-0.15, 3.55) {$N=16$};
+  \node[lblstage] at (-0.15, 2.48) {$2 \times 8$};
+  \node[lblstage] at (-0.15, 1.41) {$4 \times 4$};
+  \node[lblstage] at (-0.15, 0.34) {$8 \times 2$};
+
+  % Level 0 (N=16)
+  \node[nodebox] (L0) at (4.70, 3.55) {$0\;1\;2\;3\;4\;5\;6\;7\;8\;9\;10\;11\;12\;13\;14\;15$};
+
+  % Level 1 (2x8)
+  \node[nodebox] (L1a) at (2.25, 2.48) {$0\;2\;4\;6\;8\;10\;12\;14$};
+  \node[nodebox] (L1b) at (7.15, 2.48) {$1\;3\;5\;7\;9\;11\;13\;15$};
+
+  % Level 2 (4x4)
+  \node[nodebox] (L2a) at (1.05, 1.41) {$0\;4\;8\;12$};
+  \node[nodebox] (L2b) at (3.45, 1.41) {$2\;6\;10\;14$};
+  \node[nodebox] (L2c) at (5.95, 1.41) {$1\;5\;9\;13$};
+  \node[nodebox] (L2d) at (8.35, 1.41) {$3\;7\;11\;15$};
+
+  % Level 3 (8x2) - bit-reversed pairs
+  \node[leafbox] (L3a) at (0.45, 0.34) {$0, 8$};
+  \node[leafbox] (L3b) at (1.65, 0.34) {$4, 12$};
+  \node[leafbox] (L3c) at (2.85, 0.34) {$2, 10$};
+  \node[leafbox] (L3d) at (4.05, 0.34) {$6, 14$};
+  \node[leafbox] (L3e) at (5.35, 0.34) {$1, 9$};
+  \node[leafbox] (L3f) at (6.55, 0.34) {$5, 13$};
+  \node[leafbox] (L3g) at (7.75, 0.34) {$3, 11$};
+  \node[leafbox] (L3h) at (8.95, 0.34) {$7, 15$};
+
+  % Edges
+  \draw[edge] (L0.south) -- (L1a.north);
+  \draw[edge] (L0.south) -- (L1b.north);
+  \draw[edge] (L1a.south) -- (L2a.north);
+  \draw[edge] (L1a.south) -- (L2b.north);
+  \draw[edge] (L1b.south) -- (L2c.north);
+  \draw[edge] (L1b.south) -- (L2d.north);
+  \draw[edge] (L2a.south) -- (L3a.north);
+  \draw[edge] (L2a.south) -- (L3b.north);
+  \draw[edge] (L2b.south) -- (L3c.north);
+  \draw[edge] (L2b.south) -- (L3d.north);
+  \draw[edge] (L2c.south) -- (L3e.north);
+  \draw[edge] (L2c.south) -- (L3f.north);
+  \draw[edge] (L2d.south) -- (L3g.north);
+  \draw[edge] (L2d.south) -- (L3h.north);
+
+  % Divider and Radix-2 Butterfly unit on the right with generous clearance
+  \draw[dashed, slate!60, line width=0.6pt] (9.75, -0.05) -- (9.75, 3.92);
+
+  \node[font=\footnotesize\bfseries, text=navy] at (12.15, 3.68) {\texthebrew{יחידת פרפר (\textenglish{Butterfly})}};
+
+  \coordinate (inE) at (10.95, 2.72);
+  \coordinate (inO) at (10.95, 1.05);
+  \coordinate (outP) at (13.35, 2.72);
+  \coordinate (outM) at (13.35, 1.05);
+
+  \fill[navy] (inE) circle (2.0pt);
+  \fill[burgundy] (inO) circle (2.0pt);
+  \fill[navy] (outP) circle (2.0pt);
+  \fill[burgundy] (outM) circle (2.0pt);
+
+  \draw[->, navy, line width=0.95pt] (inE) -- (outP);
+  \draw[->, navy, line width=0.85pt] (inE) -- (outM);
+  \draw[->, burgundy, line width=0.85pt] (inO) -- (outP);
+  \draw[->, burgundy, line width=0.95pt] (inO) -- (outM);
+
+  \node[font=\scriptsize, text=navy, anchor=east] at (10.84, 2.72) {$A_k^{\mathrm{even}}$};
+  \node[font=\scriptsize, text=burgundy, anchor=east] at (10.84, 1.05) {$A_k^{\mathrm{odd}}$};
+  \node[font=\scriptsize, text=navy, anchor=west] at (13.45, 2.72) {$A_k$};
+  \node[font=\scriptsize, text=burgundy, anchor=west] at (13.45, 1.05) {$A_{k+N/2}$};
+
+  \node[text=burgundy, font=\scriptsize] at (12.96, 2.14) {$+W_k$};
+  \node[text=burgundy, font=\scriptsize] at (12.60, 0.76) {$-W_k$};
+  \node[font=\scriptsize, text=slate, align=center] at (12.15, 0.14) {\texthebrew{כפל מרוכב אחד + 2 חיבורים}};
+
+  % Bottom caption label for recursion depth
+  \node[font=\scriptsize, text=slate] at (4.70, -0.28) {\texthebrew{עומק העץ: $\log_2 N$ שלבים (כאן $\log_2 16 = 4$); סדר העלים הוא היפוך סיביות (\textenglish{bit-reversal})}};
+\end{tikzpicture}
+\end{english}
+\caption{עץ הפירוק הרקורסיבי של \textenglish{FFT} בסיס-$2$ עבור $N=16$ (משמאל) ויחידת הפרפר האלמנטרית (מימין). פיצול חוזר לזוגיים ואי-זוגיים מפרק את הבעיה לשמונה תת-טרנספורמים באורך $2$ (באדום), ולאחר מכן מרכיבים את הטרנספורם המלא מלמטה למעלה לאורך $\log_2 N = 4$ קומות.}
+\label{fig:fft_tree}
+\end{figure}
+
+בתחתית העץ ניצבים $N/2$ תת-טרנספורמים טריוויאליים של \textbf{שני מספרים בלבד} ($N=2$). הצבה ישירה בהגדרה~\eqref{eq:dft_def} עבור $N=2$ נותנת:
+\begin{align}
+A_0 &= \sum_{n=0}^{1} \phi_n\, e^{-2\pi i \cdot 0 \cdot n / 2} = \phi_0 + \phi_1, \label{eq:fft_base_0} \\
+A_1 &= \phi_0\, e^0 + \phi_1\, e^{-2\pi i \cdot 1 \cdot 1 / 2} = \phi_0 + \phi_1 e^{-\pi i} = \phi_0 - \phi_1. \label{eq:fft_base_1}
+\end{align}
+כלומר, טרנספורם פורייה של זוג מספרים הוא פשוט \textbf{הסכום וההפרש שלהם} — שתי פעולות חיבור/חיסור בלבד וללא כל כפל מרוכב.
+
+\begin{aibox}[breakable=false]{ספירת פעולות מדויקת וסיבוכיות $\Theta(N\log_2 N)$ + סדר היפוך הסיביות}
+נמנה במדויק את מספר הפעולות בכל קומה של עץ ה-\textenglish{FFT} עבור $N = 2^m$:
+\begin{itemize}
+  \item \textbf{מספר הקומות (השלבים):} בכל חלוקה לשניים מתקצר אורך תת-הסדרה פי $2$, ולכן מספר השלבים מהעלים עד לטרנספורם המלא הוא בדיוק $m = \log_2 N$ (כך $4$ שלבים עבור $N=16$, $5$ שלבים עבור $N=32$, ו-$20$ שלבים עבור $N = 2^{20} \approx 10^6$).
+  \item \textbf{עלות כל קומה:} בקומה $s \in \{1,\dots,\log_2 N\}$ מרכיבים $N / 2^s$ תת-טרנספורמים באורך $2^s$. בכל תת-טרנספורם כזה פועלות $2^{s-1}$ יחידות פרפר~\eqref{eq:butterfly_plus}--\eqref{eq:butterfly_minus}. לכן סך יחידות הפרפר \textbf{בכל קומה} קבוע ואינו תלוי ב-$s$:
+  \[
+  \frac{N}{2^s} \cdot 2^{s-1} = \frac{N}{2} \;\hebmath{פרפרים בכל קומה.}
+  \]
+  כל פרפר דורש כפל מרוכב אחד ($W_k A_k^{\mathrm{odd}}$) ושני חיבורים/חיסורים מרוכבים.
+  \item \textbf{סך הסיבוכיות:} בכפל מספר הקומות בעלות לקומה מתקבלים בדיוק $\frac{N}{2}\log_2 N$ כפלים מרוכבים ו-$N\log_2 N$ חיבורים מרוכבים, כלומר סיבוכיות כוללת של $O(N\log_2 N)$ (השקולה עד לקבוע $\ln 2$ ל-$O(N\ln N)$).
+  \item \textbf{היפוך סיביות (\textenglish{Bit-Reversal}):} סדר האינדקסים בעלי העץ שבאיור~\ref{fig:fft_tree} ($0,8,4,12,\dots,7,15$) אינו אקראי: כל פיצול זוגי/אי-זוגי ממיין לפי הסיבית הפחות משמעותית (\textenglish{LSB}) הבאה של האינדקס הבינארי, ולכן מיקומו של איבר $n$ בעלים מתקבל מהיפוך $m$ סיביותיו (למשל $1 = 0001_2 \mapsto 1000_2 = 8$, $6 = 0110_2 \mapsto 0110_2 = 6$, $3 = 0011_2 \mapsto 1100_2 = 12$). תכונה זו מאפשרת מימוש איטרטיבי "במקום" (\textenglish{in-place}) ללא תקורת רקורסיה.
+\end{itemize}
+\end{aibox}
+
+הפער המעשי בין $O(N^2)$ ל-$O(N\log_2 N)$ ממחיש מדוע ה-\textenglish{FFT} נחשב לאחד האלגוריתמים המשפיעים ביותר בחישוב מדעי. כפי שמוצג באיור~\ref{fig:fft_complexity} ובטבלה~\ref{tab:dft_vs_fft}, עבור $N=10^3$ מושג חיסכון של פי $\sim 100$; עבור $N=10^4$ הסיבוכיות צונחת מ-$10^8$ ל-$\sim 1.3 \times 10^5$ פעולות (חיסכון של פי $\sim 750$); ועבור $N=10^6$ הסיבוכיות צונחת מ-$10^{12}$ ל-$\sim 2 \times 10^7$ פעולות — האצה של פי $\sim 5 \times 10^4$, ההופכת חישוב של שעות לשבריר שנייה ומקטינה במקביל את הצטברות שגיאות העיגול.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_fft_complexity.pdf}
+\end{english}
+\caption{השוואת מספר הפעולות האריתמטיות כפונקציה של אורך הסדרה $N$ בסקאלה לוגריתמית כפולה: \textenglish{DFT} נאיבי $N^2$ (אדום), ניצול צמידות הרמיטית $N^2/2$ (אפור מקווקו), סיבוכיות \textenglish{FFT} כוללת $N\log_2 N$ (כחול), ומספר הכפלים המרוכבים ב-\textenglish{FFT}, $\frac{1}{2}N\log_2 N$ (כתום מנוקד). הפער בין העקומות גדל בקצב $N/\log_2 N$ (האזור המוצלל בכתום).}
+\label{fig:fft_complexity}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{R{4.3cm} R{3.3cm} R{3.3cm} R{4.0cm}}
+\toprule
+\textbf{דרישות והערות} & \textbf{פעולות עבור $N=10^4$} & \textbf{סיבוכיות אסימפטוטית} & \textbf{שיטה} \\
+\midrule
+כפל ישיר במטריצת ונדרמונדה; לכל $N$ & $1.00 \times 10^8$ & $O(N^2)$ & \textenglish{DFT} נאיבי \\
+אות ממשי בלבד ($A_{N-k}=A_k^*$); חצי עבודה & $5.00 \times 10^7$ & $O(N^2)$ & \textenglish{DFT} עם סימטריה הרמיטית \\
+פיצול רקורסיבי (בסיס-$2$ קלאסי, $N=2^m$); קלט כללי $\mathbb{C}^N$ & $\sim 1.33 \times 10^5$ & $O(N\log_2 N)$ & \textenglish{FFT} (קולי--טוקי) \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין אלגוריתמים לחישוב התמרת פורייה הבדידה (לפי ספירת פעולות אופיינית $N^2$, $N^2/2$ ו-$N\log_2 N$).}
+\label{tab:dft_vs_fft}
+\end{table}
+
+\begin{rulebox}[breakable=false]{משמעות חישובית למד"ח ומגבלת ההכללה לבסיסים אחרים}
+הירידה ל-$O(N\log N)$ הופכת \textbf{שיטות ספקטרליות} (מעבר ב-\textenglish{FFT} למרחב $k$, קידום מדויק או אלגברי של המודים, וחזרה ב-\textenglish{IFFT}) לבחירה המועדפת בבעיות ליניאריות רבות כגון משוואת הדיפוזיה או הגלים. עם זאת, טריק הפרפר בנוי במישרין על המבנה הכפלי והמחזורי של פונקציית האקספוננט ($e^{a+b}=e^a e^b$), ולכן אינו מתכליל באופן טריוויאלי לפירוק בבסיסים עצמיים שאינם אקספוננציאליים (כגון פונקציות בסל או לז'נדר).
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 3: NYQUIST-SHANNON SAMPLING THEOREM & ALIASING
+% ==============================================================================
+\clearpage
+\section{משפט הדגימה של נייקוויסט--שנון, שחזור אותות ותופעת ה-\textenglish{Aliasing}}
+
+\subsection[אינטואיציה לדגימת אות מחזורי: גבול הדגימה הקריטי]{אינטואיציה לדגימת אות מחזורי: גבול הדגימה הקריטי\timestamp{00:49:04}}
+
+ה-\textenglish{FFT} מאפשר לפרק במהירות סדרת מספרים נתונה $\phi_n$, אולם בפיזיקה הניסויית והחישובית האות המקורי הוא לרוב פונקציה רציפה בזמן $f(t)$ שאנו דוגמים במרווחים בדידים $\Delta t$: $\phi_n = f(n\Delta t)$. השאלה היסודית היא: \textbf{באיזו צפיפות יש לדגום אות רציף כדי שפירוק פורייה של הדגימות ישמר את מלוא המידע שבו?}
+
+נתחיל באינטואיציה מאות סינוסואידי טהור בעל זמן מחזור $T=1$ (ותדר $f_0 = 1$):
+\begin{equation}
+f(t) = \sin(2\pi t).
+\label{eq:sine_test}
+\end{equation}
+נבחן שלושה משטרי דגימה במרווחים אחידים $\Delta t$ (ראו איור~\ref{fig:nyquist_sampling}):
+\begin{enumerate}
+  \item \textbf{דגימה אחת למחזור ($\Delta t = 1 = T$):} מכל נקודת פתיחה $t_0$, הדגימות $t_n = t_0 + n$ פוגעות בדיוק באותה פאזה בכל מחזור, ולכן $f(t_n) = \sin(2\pi t_0) = \mathrm{const}$. סדרת הזמן המתקבלת היא קו ישר אופקי (אפס תדר) שאינו משקף כלל את התנודה (איור~\ref{fig:nyquist_sampling}, סעיף \textenglish{(a)}).
+  \item \textbf{שתי דגימות למחזור — הגבול הקריטי ($\Delta t = \frac{1}{2} = \frac{T}{2}$):} בפאזה גנרית (למשל $t_0 = \frac{1}{4}$), הדגימות מתחלפות בסימנן בין $+1$ ל-$-1$, כך שהן לוכדות את עצם התנודה האוסילטורית (ואפילו חיבור קווי נותן גל משולשי בתדר הנכון). ואולם זהו גבול רגיש: אם הפאזה פוגעת במקרה בנקודות האפס ($t_n = n/2$), כל הדגימות שוות ל-$0$ והאות נעלם לחלוטין (איור~\ref{fig:nyquist_sampling}, סעיף \textenglish{(b)}).
+  \item \textbf{דגימת יתר צפופה מהגבול הקריטי ($\Delta t = \frac{1}{2} - \epsilon < \frac{1}{2}$):} כאן מרווח הדגימה קצר מחצי-מחזור; הדגימות נסחפות בהדרגה על פני כל הפאזות של הגל, נמנע מקרה האפסים המנוון, והסדרה מכילה די מידע כדי לשחזר באופן יחיד ומדויק הן את התדר והן את האמפליטודה והפאזה של הגל המקורי (איור~\ref{fig:nyquist_sampling}, סעיף \textenglish{(c)}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_nyquist_sampling.pdf}
+\end{english}
+\caption{דגימת האות המחזורי $f(t)=\sin(2\pi t)$ ($T=1$) בשלושה משטרי דגימה. \textbf{(a)}~עבור $\Delta t = 1$, כל הדגימות (אדום) נופלות באותו גובה ויוצרות אות קבוע כוזב. \textbf{(b)}~עבור $\Delta t = \frac{1}{2}$, פאזה גנרית (כחול) לוכדת תנודה לסירוגין, אך פאזת האפסים (עיגולים כתומים ריקים) מחמיצה את האות לחלוטין. \textbf{(c)}~עבור $\Delta t = 0.4 < \frac{1}{2}$, הדגימות (כתום) מאפשרות שחזור מדויק של האות המקורי (כחול מקווקו מתלכד עם אפור) באמצעות נוסחת וויטאקר--שנון.}
+\label{fig:nyquist_sampling}
+\end{figure}
+
+\subsection[משפט הדגימה של נייקוויסט--שנון ונוסחת השחזור של וויטאקר--שנון]{משפט הדגימה של נייקוויסט--שנון ונוסחת השחזור של וויטאקר--שנון\timestamp{00:54:37}}
+
+התובנה האיכותית מהגל המחזורי מתכלילה לאות רציף כללי $x(t)$ (למשל פולס או תנודות לחץ אוויר של אות שמע אקוסטי) שאינו בהכרח מחזורי. כאשר מפרקים את $x(t)$ למודי פורייה, נניח שהאות \textbf{חסום-פס (\textenglish{band-limited})}, כלומר קיים תדר עליון קריטי $f_c$ שמעבר לו אין לאות רכיבי פורייה כלל ($\hat{x}(f) = 0$ לכל $|f| > f_c$). כך למשל בהקלטת שמע דיגיטלית, האוזן האנושית רגישה בקירוב לתדרים עד $f_c \approx 20\,\mathrm{kHz}$, ולכן אין עניין ברכיבים אולטרה-קוליים מעבר לסף זה (בהתאם, תדר הדגימה התקני בתקליטורים הוא $f_s = 44.1\,\mathrm{kHz} > 2f_c$).
+
+\begin{defbox}[breakable=false]{משפט הדגימה של נייקוויסט--שנון ונוסחת השחזור (\textenglish{Whittaker--Shannon})}
+יהי $x(t)$ אות רציף חסום-פס כך שהתמרת פורייה שלו מתאפסת לכל $|f| > f_c$. אם דוגמים את האות במרווח זמן אחיד המקיים את \textbf{תנאי נייקוויסט}:
+\begin{equation}
+\Delta t \le \frac{1}{2 f_c} \qquad \Longleftrightarrow \qquad f_s \equiv \frac{1}{\Delta t} \ge 2 f_c \qquad \Longleftrightarrow \qquad f_c \le f_N \equiv \frac{1}{2\Delta t},
+\label{eq:nyquist_condition}
+\end{equation}
+כאשר $f_N$ הוא \textbf{תדר נייקוויסט}, אזי כל המידע שבאופן רציף מצוי ב-$x(t)$ שמור במלואו באוסף הדגימות הבדיד $\{x(n\Delta t)\}_{n\in\mathbb{Z}}$. בדגימה הקריטית $\Delta t = \frac{1}{2f_c}$ משוחזר האות הרציף במדויק לכל $t \in \mathbb{R}$ באמצעות \textbf{נוסחת האינטרפולציה של וויטאקר--שנון}:
+\begin{equation}
+x(t) = \Delta t \sum_{n=-\infty}^{\infty} x(n\Delta t)\, \frac{\sin\!\big(2\pi f_c (t - n\Delta t)\big)}{\pi (t - n\Delta t)}
+= \sum_{n=-\infty}^{\infty} x(n\Delta t)\, \operatorname{sinc}\!\left(\frac{t - n\Delta t}{\Delta t}\right),
+\label{eq:whittaker_shannon}
+\end{equation}
+כאשר $\operatorname{sinc}(u) \equiv \frac{\sin(\pi u)}{\pi u}$ (עם $\operatorname{sinc}(0) \equiv 1$).
+\end{defbox}
+
+הביטוי $\frac{\sin(2\pi f_c(t-n\Delta t))}{\pi(t-n\Delta t)}$ מוכר מפיזיקה גלית כ\textbf{תבנית עקיפה} מסדק יחיד, וכל דגימה $x(n\Delta t)$ תורמת פונקציית עקיפה ממוקדת סביב $t_n = n\Delta t$ המשחזרת את התנהגות האות בין נקודות המדידה.
+
+\begin{aibox}[breakable=false]{הבהרה מתמטית: אימות נוסחת וויטאקר--שנון והמשמעות במרחב התדר}
+לנוסחה~\eqref{eq:whittaker_shannon} שתי תכונות מבניות משלימות המבטיחות שחזור מדויק:
+\begin{enumerate}
+  \item \textbf{תכונת האינטרפולציה בנקודות הדגימה:} נציב $t = m\Delta t$ ($m \in \mathbb{Z}$) ונשתמש ב-$2 f_c \Delta t = 1$:
+  \[
+  \operatorname{sinc}\!\left(\frac{m\Delta t - n\Delta t}{\Delta t}\right)
+  = \frac{\sin\!\big(\pi(m-n)\big)}{\pi(m-n)} = \delta_{mn}.
+  \]
+  לפיכך, כל גרעין $\operatorname{sinc}$ מתאפס בדיוק בכל שאר נקודות הדגימה ושווה ל-$1$ בנקודה $t_n$ עצמה, כך ש-$x(m\Delta t)$ משוחזר באופן זהה.
+  \item \textbf{מסנן מעביר-נמוכים אידיאלי במרחב התדר:} התמרת פורייה של גרעין ה-$\operatorname{sinc}$ היא פונקציית חלון מלבנית $\Pi(f / (2f_c))$ השווה ל-$1$ בתוך $[-f_c, f_c]$ ואפס מחוצה לו. דגימה ב-$\Delta t$ משכפלת את הספקטרום $\hat{x}(f)$ במחזוריות $1/\Delta t = 2f_c$; כאשר $\hat{x}(f)$ מתאפס מחוץ ל-$[-f_c, f_c]$, העותקים המחזוריים אינם חופפים, והכפלה בחלון המלבני בודדת בדיוק את העותק המרכזי $\hat{x}(f)$ — קונבולוציה בזמן עם $\operatorname{sinc}$ שהיא בדיוק משוואה~\eqref{eq:whittaker_shannon}.
+\end{enumerate}
+(כמו בדוגמת הסינוס, אם קיים מרכיב בדיוק בתדר הקצה $f = f_c$ נדרש אי-שוויון חזק $\Delta t < \frac{1}{2f_c}$ כדי למנוע תלות בפאזה.)
+\end{aibox}
+
+\subsection[תופעת ה-\textenglish{Aliasing} ושיטות מניעה מעשיות]{תופעת ה-\textenglish{Aliasing} ושיטות מניעה מעשיות\timestamp{00:59:50}}
+
+משפט נייקוויסט--שנון מבטיח שחזור מדויק אך ורק תחת ההנחה שהאות הפיזיקלי \textbf{אכן חסר תדרים מעל $f_c$}. ואולם במציאות ניסויית, לעיתים קרובות תדרים גבוהים מ-$f_c$ אינם מעניינים את הצופה (כגון רכיבי $60\,\mathrm{kHz}$ בהקלטת אודיו), אך הם עדיין \textbf{קיימים באות הפיזיקלי}. במצב זה מתרחשת תופעה חמורה הנקראת \textbf{\textenglish{Aliasing}} (התחזות תדרים או קיפול ספקטרלי).
+
+כדי לראות זאת אלגברית, נתבונן בסופרפוזיציה של שני גלים בתדרים $f_1$ ו-$f_2$, הנדגמת בצעד זמן $\Delta t$, כך שהתדר הגבוה מקיים
+\begin{equation}
+f_2 = f_1 + \frac{1}{\Delta t}
+\label{eq:alias_freq}
+\end{equation}
+(ובאופן כללי יותר $f_2 = f_1 + \frac{m}{\Delta t}$ לכל $m \in \mathbb{Z}$, וכן $f_2 = \frac{m}{\Delta t} - f_1$ עבור גלים ממשיים). נבדוק את ערך האקספוננט של המוד הגבוה $f_2$ בנקודות הדגימה הבדידות $t_n = n\Delta t$:
+\begin{equation}
+e^{-2\pi i f_2 (n\Delta t)}
+= e^{-2\pi i \left(f_1 + \frac{1}{\Delta t}\right) n\Delta t}
+= e^{-2\pi i f_1 (n\Delta t)} \cdot \underbrace{e^{-2\pi i n}}_{=\,1}
+= e^{-2\pi i f_1 (n\Delta t)}.
+\label{eq:aliasing_proof}
+\end{equation}
+שני התדרים \textbf{בלתי ניתנים להבחנה} על פני הסריג הבדיד $t_n = n\Delta t$ (איור~\ref{fig:aliasing}, סעיף \textenglish{(a)}). כתוצאה מכך, בעת חישוב ה-\textenglish{DFT/FFT}, האמפליטודה של המוד הגבוה $f_2 > f_N$ אינה נעלמת אלא \textbf{מתווספת באופן כוזב לאמפליטודה של המוד הנמוך $f_1 \in [-f_N, f_N]$} (איור~\ref{fig:aliasing}, סעיף \textenglish{(b)}). אותות בתדרים גבוהים "מתקפלים" אל תוך חלון התדרים הנמוכים ומעוותים את הספקטרום הנמדד בתחום המעניין.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_aliasing.pdf}
+\end{english}
+\caption{המחשת תופעת ה-\textenglish{Aliasing} בזמן ובתדר ($\Delta t = 0.25$, $f_N = 2$). \textbf{(a)}~במישור הזמן: גל בתדר נמוך $f_1 = 0.7$ (כחול) וגל בתדר גבוה $f_2 = f_1 + 1/\Delta t = 4.7$ (אדום) עוברים בדיוק דרך אותן נקודות דגימה $t_n = n\Delta t$ (כתום). \textbf{(b)}~במישור התדר: רכיב מחוץ לחלון נייקוויסט $[-f_N, f_N]$ ב-$f_2$ (אדום) מוסט ב-$-1/\Delta t$ ומתחבר לאמפליטודה האמיתית ב-$f_1$ (כחול) ליצירת פסגה מדומה מוגברת (כתום).}
+\label{fig:aliasing}
+\end{figure}
+
+\clearpage
+\begin{rulebox}[breakable=false]{מניעה מעשית של \textenglish{Aliasing} במדידות ובהדמיות}
+כאשר ספקטרום האות הפיזיקלי אינו ידוע מראש, אין להסתפק בבחירת $\Delta t = \frac{1}{2f_c}$ לפי התדר המרבי ה"מעניין" בלבד:
+\begin{itemize}
+  \item \textbf{בדיקת התכנסות ברזולוציית זמן:} מקטינים את צעד הדגימה $\Delta t$ בהדרגה (מגדילים את תדר הדגימה $f_s$) ובודקים האם מקדמי פורייה בתחום התדרים הרצוי מתייצבים. אם הספקטרום משתנה עם הקטנת $\Delta t$, סימן שמודים גבוהים מתקפלים פנימה.
+  \item \textbf{סינון מקדים בחומרה (\textenglish{Anti-Aliasing Filter}):} במערכות דגימה ניסיוניות (אודיו, אלקטרוניקה, סיסמולוגיה) מעבירים את האות האנלוגי דרך מסנן מעביר-נמוכים המנחית תדרים מעל $f_N$ \textbf{לפני} פעולת הדגימה הבדידה, שכן לאחר ה-\textenglish{aliasing} לא ניתן עוד להפריד אלגברית בין $f_1$ ל-$f_2$.
+\end{itemize}
+\end{rulebox}
+
+טבלה~\ref{tab:sampling_regimes} מסכמת את שלושת משטרי הדגימה ואת ההשלכות הספקטרליות שלהם.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{R{6.1cm} R{4.6cm} R{4.2cm}}
+\toprule
+\textbf{התנהגות הספקטרום ושחזור האות} & \textbf{תנאי על $\Delta t$ ו-$f_N = \frac{1}{2\Delta t}$} & \textbf{משטר דגימה} \\
+\midrule
+שחזור מלא ומדויק באמצעות וויטאקר--שנון~\eqref{eq:whittaker_shannon}; אין חפיפה ספקטרלית & $\Delta t < \frac{1}{2f_c} \quad (f_N > f_c)$ & דגימת יתר (\textenglish{Oversampling}) \\
+גבול השחזור; רכיב בדיוק ב-$f_c$ רגיש לפאזה ועלול להידגם באפסים & $\Delta t = \frac{1}{2f_c} \quad (f_N = f_c)$ & דגימה קריטית (גבול נייקוויסט) \\
+תופעת \textenglish{Aliasing} — תדרים $f_2 > f_N$ מתקפלים לתוך $[-f_N, f_N]$ ומעוותים מודים נמוכים & $\Delta t > \frac{1}{2f_c} \quad (f_N < f_c)$ & דגימת חסר (\textenglish{Undersampling}) \\
+\bottomrule
+\end{tabular}
+\caption{סיכום משטרי הדגימה לפי משפט נייקוויסט--שנון עבור אות שרוחב הפס שלו הוא $f_c$.}
+\label{tab:sampling_regimes}
+\end{table}
+
+\end{document}

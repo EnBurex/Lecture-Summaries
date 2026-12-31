@@ -1,0 +1,1078 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{7}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=Xdfry9Ox1hU}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 7: נקודת הגבול בגינצבורג–לנדאו, אפקט ג'וזפסון, SQUID ומבוא לתורת BCS}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: COVER + GLANCE
+% ============================================================
+\thispagestyle{empty}
+
+\makelectureheader[פרופ' יונתן רוכמן \;|\; אוניברסיטת בר-אילן \;|\; \textenglish{2.7.2024}]{נקודת הגבול בגינצבורג--לנדאו, אפקט ג'וזפסון, \textenglish{SQUID} ומבוא לתורת \textenglish{BCS}}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{התאפסות מתח הפנים בנקודה $\kappa = 1/\sqrt{2}$ ודיאגרמות הפאזות:} בנקודת הגבול שבין על-מוליך מסוג \textenglish{I} ($\kappa < 1/\sqrt{2}$) לעל-מוליך מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$), ההצבה העקבית $a' = 1 - f^2$ בקבוע התנועה של גינצבורג--לנדאו מניבה את משוואת הסדר הראשון $f' = -\frac{1}{2}af$, המקיימת את משוואת האוכף $a'' = af^2 = a(1-a')$ ומאפסת נקודתית את מתח הפנים $\tilde{g} = 0$. לצד שלושת השדות הקריטיים $H_{c1} = \frac{\Phi_0}{4\pi\lambda^2}\ln(\lambda/\xi)$, $H_c = \frac{1}{\sqrt{2}}\frac{\Phi_0}{2\pi\lambda\xi}$ ו-$H_{c2} = \frac{\Phi_0}{2\pi\xi^2}$, מושווה השדה האורביטלי $H_{c2}$ לגבול פאולי הספיני ($1\,\mathrm{T} \sim 1\,\mathrm{K} \sim 0.1\,\mathrm{meV}$).
+  \item \textbf{אפקט ג'וזפסון הישר והחילופי:} דיסקרטיזציה אינווריאנטית לכיול (פקטור פאיירלס) על פני מחסום דק בעובי $\delta \lesssim \xi$ מניבה את יחס ג'וזפסון הישר $J_{LR} = J_{\max}\sin\Delta\tilde{\theta}$ עם $J_{\max} = \frac{e_*\rho}{m^*\delta}$ והפרש הפאזה האינווריאנטי לכיול $\Delta\tilde{\theta} = \Delta\theta - e_*\int_0^\delta A_x(x')\,dx'$. ממתח הטיה קבוע $V \equiv \phi(\delta) - \phi(0)$ נובע דרך חוק גאוס של מודל \textenglish{XY} המכויל אפקט ג'וזפסון החילופי $J_{LR}(t) = J_{\max}\sin(\Delta\tilde{\theta}_0 - e_* V t)$ בעל תדירות $\omega_J = e_* V/\hbar$, ללא דיסיפציה ועם אנרגיית צימוד $E_J(\Delta\tilde{\theta}) = -\frac{I_{\max}}{e_*}\cos\Delta\tilde{\theta}$.
+  \item \textbf{צומת ג'וזפסון בשדה מגנטי ותבנית פראונהופר:} שדה מגנטי מקביל לצומת $\mathbf{B} = B\hat{\mathbf{z}}$ יוצר גרדיאנט פאזה לינארי לאורך הצומת $\Delta\tilde{\theta}(y) = \Delta\theta_0 + 2\pi\frac{\Phi}{\Phi_0}\frac{y}{L_y}$ (עם שטף אפקטיבי $\Phi = B L_y (\delta + 2\lambda)$). אינטגרציה על פני הצומת מניבה תבנית עקיפה של פראונהופר $I_{\max}(\Phi) = I_c(0)\left|\frac{\sin(\pi\Phi/\Phi_0)}{\pi\Phi/\Phi_0}\right|$, המשמשת עדות חותכת לקוהרנטיות פאזה מאקרוסקופית.
+  \item \textbf{התקן ההתאבכות הקוונטית \textenglish{DC SQUID}:} טבעת על-מוליכה בשטח $W$ ובה שני צמתי ג'וזפסון מקביליים מאלצת $\Delta\tilde{\theta}_1 - \Delta\tilde{\theta}_2 = \frac{2\pi\Phi}{\Phi_0} \pmod{2\pi}$ ומפרידה בין דרישת עובי המחסום הדק לשטח לכידת השטף. מתקבל זרם קריטי מחזורי $\tilde{I}_{\max}(\Phi) = 2 I_{\max}\left|\cos(\pi\Phi/\Phi_0)\right|$ בעל אפסים בחצאי קוונטות שטף ורגישות קיצונית למדידת שדות מגנטיים זעירים.
+  \item \textbf{מבוא לתורת \textenglish{BCS} --- משיכה מתווכת פונונים והמילטוניאן אפקטיבי:} פירוק קדקוד הפיזור האלקטרוני $\Gamma(q)$ לדחיית קולון ממוסכת $\frac{4\pi e^2}{q^2 + q_{\mathrm{TF}}^2}$ ולחילוף פונונים אקוסטיים אורכיים ($\phi_{\mathbf{q}} = i\mathbf{q}\cdot\mathbf{u}_{\mathbf{q}}$, תרומה $-\frac{|g_{\mathbf{q}}|^2}{-\Omega^2 + \omega_{\mathbf{q}}^2}$) בשילוב הפרדת הסקאלות $\omega_D / \epsilon_F \sim 10^{-2}$ (פרמטר מיגדל) ורנורמליזציה באנרגיות גבוהות מובילים למשיכה אפקטיבית בקליפה דקה סביב משטח פרמי ולהמילטוניאן \textenglish{BCS} המצומצם לזוגות אנטיפודיים $(\mathbf{k}\uparrow, -\mathbf{k}\downarrow) \to (\mathbf{p}\uparrow, -\mathbf{p}\downarrow)$.
+\end{itemize}
+\end{glancebox}
+
+% ============================================================
+% PAGE 2: TOC + NOTATION TABLE
+% ============================================================
+\clearpage
+\thispagestyle{plain}
+
+\tableofcontents
+
+\vspace{0.35em}
+\section*{טבלת סימונים ומוסכמות}
+
+נשמרות יחידות גאוסיאניות לאלקטרומגנטיות ויחידות טבעיות $\hbar = 1$ (ולכן $h = 2\pi$) ו-$k_B = 1$, תוך שחזור מפורש של $\hbar$ ו-$c$ בנוסחאות השטף, תדירות ג'וזפסון וההמרות האנרגטיות. בפרקים~\ref{sec:gl-boundary}--\ref{sec:squid} מסמנים $e_* = 2e$ ו-$m^*$ את מטען ומסת זוג קופר; בפרק~\ref{sec:bcs-intro} מתייחסים $e, m_e$ לאלקטרון הבודד.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+פרמטר הסדר המנורמל, קואורדינטה חסרת ממדים, פוטנציאל וקטורי ושדה מגנטי מנורמלים בממשק & $f = \psi/\sqrt{\rho_0},\; \eta = x/\lambda,\; a,\; b$ \\
+אנרגיית גיבס העודפת ליחידת שטח (מתח פנים), פרמטר גינצבורג--לנדאו וצפיפות העיבוי & $\tilde{g},\; \kappa = \lambda/\xi,\; \rho_0 = \mu/V_0$ \\
+השדות הקריטיים התחתון, התרמודינמי והעליון; קוונטת השטף $\Phi_0 = hc/e_*$ & $H_{c1},\; H_c,\; H_{c2},\; \Phi_0$ \\
+שדה מגנטי חיצוני, השראה מגנטית מקומית ומגנטיזציה ($\mathbf{B} = \mathbf{H} + 4\pi\mathbf{M}$) & $\mathbf{H},\; \mathbf{B},\; \mathbf{M}$ \\
+קשיחות העל-נוזל (הפאזה) ועובי המחסום המבודד בצומת ג'וזפסון ($\delta \lesssim \xi$) & $\rho_s = |\psi|^2/(2m^*),\; \delta$ \\
+הפרש פאזה גולמי, הפרש פאזה אינווריאנטי לכיול וצפיפות זרם קריטית של הצומת & $\Delta\theta,\; \Delta\tilde{\theta},\; J_{\max} = e_*\rho/(m^*\delta)$ \\
+מתח הטיה קבוע על פני הצומת $V \equiv \phi(\delta)-\phi(0)$, תדירות ג'וזפסון ואנרגיית ג'וזפסון & $V,\; \omega_J = e_* V/\hbar,\; E_J$ \\
+ממדי חתך הצומת, השטף המגנטי הכולל דרכו (או דרך טבעת ה-\textenglish{SQUID}) ושטח הטבעת & $L_y, L_z,\; \Phi,\; W$ \\
+ארבע-תנע מועבר $q = (\Omega,\mathbf{q})$, קדקוד הפיזור ווקטור גל מיסוך תומאס--פרמי & $q,\; \Gamma(q),\; q_{\mathrm{TF}}$ \\
+שדה הזזת היונים, שדה דחיסת הפונון האורכי, צימוד אלקטרון--פונון ותדירות דביי & $\mathbf{u}_{\mathbf{q}},\; \phi_{\mathbf{q}} = i\mathbf{q}\cdot\mathbf{u}_{\mathbf{q}},\; g_{\mathbf{q}},\; \omega_D$ \\
+אנרגיית פרמי, תנע ומהירות פרמי, פרמטר מיגדל ועוצמת המשיכה האפקטיבית ב-\textenglish{BCS} & $\epsilon_F,\; k_F,\; v_F,\; \omega_D/\epsilon_F,\; V$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% CHAPTER 1: GL BOUNDARY POINT, PHASE DIAGRAMS & MAGNETIZATION
+% ============================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{אנרגיית הממשק בנקודה $\kappa = 1/\sqrt{2}$, דיאגרמות הפאזות ומגנטיזציה}
+\label{sec:gl-boundary}
+
+\subsection[הוכחת התאפסות מתח הפנים בנקודת הגבול]{הוכחת התאפסות מתח הפנים בנקודת הגבול $\kappa = 1/\sqrt{2}$\timestamp{00:00:00}}
+
+בהמשך לניתוח אנרגיית הממשק (קיר התחום) מההרצאה הקודמת, נבחן קיר מישורי המפריד לאורך ציר $x$ בין אזור מתכת נורמלית החדור בשדה מגנטי ($x \to -\infty$) לבין אזור על-מוליך ($x \to +\infty$), בדיוק בשדה הקריטי התרמודינמי $H = H_c = \sqrt{4\pi\mu^2/V_0}$, שבו צפיפויות אנרגיית גיבס הנפחיות של שתי הפאזות שוות. נגדיר את המשתנים חסרי הממדים:
+\begin{equation}
+\label{eq:gl-dimless}
+f \equiv \frac{\psi}{\sqrt{\rho_0}}, \qquad
+\eta \equiv \frac{x}{\lambda}, \qquad
+a \equiv \frac{A}{H_c \lambda}, \qquad
+b \equiv \frac{B}{H_c} = a',
+\end{equation}
+כאשר בכיול לונדון נבחר $\mathbf{a} = a(\eta)\hat{\mathbf{y}}$ ו-$f = f(\eta)$ ממשי, וגרש מציין גזירה לפי $\eta$. תנאי השפה של קיר התחום הם $f \to 0,\; a' \to 1$ באזור הנורמלי ($\eta \to -\infty$), ו-$f \to 1,\; a \to 0,\; a' \to 0$ בעומק העל-מוליך ($\eta \to +\infty$). עודף אנרגיית גיבס הממוצע (הפרופורציוני למתח הפנים $\sigma$, קרי אנרגיית הממשק ליחידת שטח) ניתן על ידי הפונקציונל:
+\begin{equation}
+\label{eq:gl-surface-func}
+\tilde{g}[f, a] = \frac{\lambda}{L}\frac{\mu^2}{2V_0} \int_{-L/(2\lambda)}^{L/(2\lambda)} d\eta \left[ \frac{2}{\kappa^2}(f')^2 + a^2 f^2 - 2f^2 + f^4 + (a' - 1)^2 \right].
+\end{equation}
+
+יש להבחין עקרונית בין הפונקציונל~\eqref{eq:gl-surface-func}, המוגדר לכל תצורת שדות אפשרית $(f,a)$, לבין פתרונות \textbf{נקודת האוכף} הממזערים אותו, המקיימים את שתי משוואות גינצבורג--לנדאו המצומדות:
+\begin{equation}
+\label{eq:gl-saddle}
+f'' = \kappa^2 \left[\left(\frac{1}{2}a^2 - 1\right)f + f^3\right],
+\qquad
+a'' = a f^2.
+\end{equation}
+משילוב שתי משוואות האוכף~\eqref{eq:gl-saddle} נובע \textbf{קבוע תנועה} (אינטגרל ראשון) לאורך קיר התחום, שקבועו נקבע מתנאי השפה באינסוף להיות $1$:
+\begin{equation}
+\label{eq:gl-com}
+\frac{2}{\kappa^2}(f')^2 + (2 - a^2)f^2 - f^4 + (a')^2 = 1.
+\end{equation}
+הצבת קבוע התנועה~\eqref{eq:gl-com} חזרה בפונקציונל~\eqref{eq:gl-surface-func} (תקפה אך ורק על פתרון האוכף) וביצוע אינטגרציה בחלקים מניבים שתי צורות שקולות למתח הפנים:
+\begin{equation}
+\label{eq:gl-gtilde-forms}
+\tilde{g} = \frac{\lambda}{L}\frac{\mu^2}{2V_0}\int d\eta \left[\frac{4}{\kappa^2}(f')^2 + 2a'(a'-1)\right]
+= \frac{\lambda}{L}\frac{\mu^2}{2V_0}\int d\eta \left[(a' - 1)^2 - f^4\right].
+\end{equation}
+מן הצורה הראשונה ב-\eqref{eq:gl-gtilde-forms} כבר הוסק שמתח הפנים חיובי כאשר $\kappa \ll 1$ ($\tilde{g} > 0$, קיר יציב המתנגד להגדלת שטח המגע) ושלילי כאשר $\kappa \gg 1$ ($\tilde{g} < 0$, הקיר אינו יציב ונשבר לבועות ומערבולות המגדילות את שטח הממשק). לפיכך קיים ערך גבול שבו $\tilde{g} = 0$, המייצג שיווי משקל אדיש ("פלסטי") שבו לחיצה או עיוות של קיר התחום אינם גוררים כוח מחזיר ואף אינם יוצרים אי-יציבות. להלן הוכחת עקביות מלאה לכך שערך הגבול המדויק הוא $\kappa = 1/\sqrt{2}$.
+
+\begin{defbox}[breakable=false]{התאפסות מדויקת של מתח הפנים בנקודה $\kappa = 1/\sqrt{2}$}
+נניח כי מתח הפנים~\eqref{eq:gl-gtilde-forms} מתאפס נקודתית על ידי הדרישה של סדר ראשון:
+\begin{equation}
+\label{eq:bps-first}
+a' - 1 = -f^2 \quad \Longleftrightarrow \quad a' = 1 - f^2,
+\end{equation}
+המבטיחה מיד כי האינטגרנד $(a'-1)^2 - f^4 = (-f^2)^2 - f^4 \equiv 0$, ולכן $\tilde{g} = 0$.
+בנקודה $\kappa = 1/\sqrt{2}$ מתקיים $2/\kappa^2 = 4$, ולכן קבוע התנועה~\eqref{eq:gl-com} מקבל את הצורה:
+\begin{equation}
+\label{eq:com-critical}
+4(f')^2 + (2 - a^2)f^2 - f^4 + (a')^2 = 1
+\;\Longleftrightarrow\;
+4(f')^2 - a^2 f^2 + (a')^2 = (1 - f^2)^2.
+\end{equation}
+הצבת ההנחה~\eqref{eq:bps-first} במשוואה~\eqref{eq:com-critical} מצמצמת בדיוק את $(a')^2$ מול $(1-f^2)^2$, ומותירה את המשוואה:
+\begin{equation}
+\label{eq:bps-second}
+4(f')^2 = a^2 f^2 \;\implies\; f' = -\frac{1}{2}a f,
+\end{equation}
+כאשר הסימן השלילי נקבע יחידותית מן הפיזיקה של קיר התחום: $f(\eta) > 0$ עולה מ-$0$ ל-$1$ ($f' > 0$), ואילו $a(\eta)$ עולה עם שיפוע חיובי $a' = b > 0$ לעבר $a(+\infty) = 0$, כך ש-$a(\eta) < 0$ לכל $\eta$ סופי.
+\end{defbox}
+
+כעת ניתן להוכיח את העקביות הפנימית של ההנחה~\eqref{eq:bps-first} עם משוואות האוכף~\eqref{eq:gl-saddle} בשני מסלולים בלתי תלויים:
+\begin{enumerate}
+  \item \textbf{גזירת ההנחה~\eqref{eq:bps-first} ושילובה עם~\eqref{eq:bps-second}:} גזירת $a' = 1 - f^2$ נותנת $a'' = -2f'f$. מצד שני, בידוד $a = -2f'/f$ מ-\eqref{eq:bps-second} והכפלתו ב-$1 - a' = f^2$ מ-\eqref{eq:bps-first} מניבים:
+  \begin{equation}
+  \label{eq:consistency-1}
+  a(1 - a') = \left(-\frac{2f'}{f}\right)f^2 = -2f'f = a''
+  \;\implies\;
+  a'' = a(1 - a').
+  \end{equation}
+  \item \textbf{שילוב ישיר של משוואת האוכף השנייה עם~\eqref{eq:bps-first}:} ממשוואת האוכף $a'' = a f^2$ ב-\eqref{eq:gl-saddle} ומהחלפת $f^2 = 1 - a'$ מ-\eqref{eq:bps-first} מתקבלת באופן מיידי אותה משוואה דיפרנציאלית בדיוק:
+  \begin{equation}
+  \label{eq:consistency-2}
+  a'' = a f^2 = a(1 - a').
+  \end{equation}
+\end{enumerate}
+
+\begin{aibox}[breakable=false]{בדיקת משוואת האוכף הראשונה (משוואות בוגומולני)}
+כדי לוודא שהמערכת מסדר ראשון~\eqref{eq:bps-first}--\eqref{eq:bps-second} אכן פותרת את \textbf{שתי} משוואות האוכף של גינצבורג--לנדאו ולא רק את $a'' = af^2$, נגזור ישירות את $f' = -\frac{1}{2}af$:
+\[
+f'' = -\frac{1}{2}a' f - \frac{1}{2}a f'
+= -\frac{1}{2}(1 - f^2)f - \frac{1}{2}a\!\left(-\frac{1}{2}a f\right)
+= \frac{1}{2}\!\left[\left(\frac{1}{2}a^2 - 1\right)f + f^3\right].
+\]
+מאחר שבנקודת הגבול $\kappa^2 = 1/2$, מתקבלת בדיוק משוואת האוכף הראשונה ב-\eqref{eq:gl-saddle}. פירוק זה של משוואות מסדר שני למערכת משוואות סדר ראשון נקרא בספרות \emph{משוואות בוגומולני} (\textenglish{Bogomol'nyi equations}), והוא מתקיים אך ורק בנקודת הדואליות העצמית $\kappa = 1/\sqrt{2}$. איור~\ref{fig:bps-wall} מציג את הפתרון הנומרי המדויק של המערכת~\eqref{eq:bps-first}--\eqref{eq:bps-second}.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.84\textwidth]{figures/fig_bps_domain_wall.pdf}
+\end{english}
+\caption{הפתרון הנומרי המדויק של משוואות הסדר הראשון $f' = -\frac{1}{2}af$ ו-$a' = 1 - f^2$ בנקודת הגבול $\kappa = 1/\sqrt{2}$. הקו הכחול מציג את פרמטר הסדר $f(\eta)$, הקו הכתום המרוסק את צפיפות העיבוי $f^2(\eta)$, והקו האדום את השדה המגנטי המנורמל $b(\eta) = a'(\eta) = B/H_c$. מאחר שמתקיים $b(\eta) + f^2(\eta) \equiv 1$ בכל נקודה, מתח הפנים $\tilde{g}$ מתאפס זהותית.}
+\label{fig:bps-wall}
+\end{figure}
+
+\subsection[דיאגרמות הפאזות, השדות הקריטיים ועקומות המגנטיזציה]{דיאגרמות הפאזות $(H,T)$, השדות הקריטיים ועקומות המגנטיזציה\timestamp{00:16:32}}
+
+שינוי הסימן של מתח הפנים בנקודה $\kappa = 1/\sqrt{2}$ מפצל את כל העל-מוליכים לשתי מחלקות תרמודינמיות נבדלות, שדיאגרמות הפאזות $(T,H)$ שלהן וכן עקומות המגנטיזציה שלהן מוצגות באיור~\ref{fig:phase-mag}. שלושת השדות הקריטיים שפותחו במסגרת תורת גינצבורג--לנדאו (עם קוונטת השטף $\Phi_0 = hc/e_*$) הם:
+\begin{equation}
+\label{eq:three-critical-fields}
+H_{c1} \simeq \frac{\Phi_0}{4\pi\lambda^2}\ln\!\left(\frac{\lambda}{\xi}\right),
+\qquad
+H_c = \frac{1}{\sqrt{2}}\frac{\Phi_0}{2\pi\lambda\xi},
+\qquad
+H_{c2} = \frac{\Phi_0}{2\pi\xi^2} = \sqrt{2}\,\kappa\, H_c.
+\end{equation}
+ניתן לוודא מיד כי בגבול $\kappa = \lambda/\xi = 1/\sqrt{2}$ מתלכדים השדה הקריטי העליון והשדה התרמודינמי ($H_{c2} = H_c$), בעוד שבגבול סוג \textenglish{II} מובהק ($\kappa \gg 1$) מתקיימת ההיררכיה $H_{c1} \ll H_c \ll H_{c2}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_phase_mag.pdf}
+\end{english}
+\caption{השוואה בין על-מוליך מסוג \textenglish{I} ועל-מוליך מסוג \textenglish{II}: (סעיף \textenglish{(a)}) דיאגרמת פאזות $(T,H)$ עבור $\kappa < 1/\sqrt{2}$, שבה מתרחש מעבר יחיד ממצב מייסנר למצב הנורמלי בשדה $H_c(T)$; (סעיף \textenglish{(b)}) דיאגרמת פאזות עבור $\kappa > 1/\sqrt{2}$, שבה נפתח המצב המעורב (מערבולות אבריקוסוב) בין $H_{c1}(T)$ ל-$H_{c2}(T)$ (הקו האפור המרוסק מציין את השדה התרמודינמי $H_c$); (סעיף \textenglish{(c)}) עקומת המגנטיזציה הדיאמגנטית $-4\pi M(H)$ (כחול: סוג \textenglish{I}, אדום מרוסק: סוג \textenglish{II}), כאשר השטח שמתחת לשתי העקומות זהה ושווה ל-$\frac{1}{2}H_c^2$ (אנרגיית העיבוי).}
+\label{fig:phase-mag}
+\end{figure}
+
+קשר ההגדרה הגאוסיאני בין ההשראה המגנטית הממוצעת בדגם, השדה החיצוני והמגנטיזציה הוא:
+\begin{equation}
+\label{eq:b-h-m}
+\mathbf{B} = \mathbf{H} + 4\pi\mathbf{M}.
+\end{equation}
+במצב מייסנר השדה המגנטי נדחק לחלוטין מן הדגם ($B = 0$), ולכן מתפתחת מגנטיזציה דיאמגנטית מושלמת $M = -H/(4\pi)$ (כלומר $-4\pi M = H$), המבטלת את השדה החיצוני באמצעות זרמי שפה. התגובה לשדה גדל נבדלת באופן חד בין שני הסוגים:
+\begin{itemize}
+  \item \textbf{סוג \textenglish{I} ($\kappa < 1/\sqrt{2}$):} המגנטיזציה הדיאמגנטית $-4\pi M = H$ גדלה לינארית עד לשדה הקריטי התרמודינמי $H_c$, ושם צונחת בקפיצה חדה לאפס (מעבר פאזה מסדר ראשון) כשהדגם הופך לנורמלי ($B = H$).
+  \item \textbf{סוג \textenglish{II} ($\kappa > 1/\sqrt{2}$):} עד $H_{c1}$ נשמר מצב מייסנר מושלם ($-4\pi M = H$). ב-$H_{c1}$ חלה שבירת שיפוע חדה עם תחילת חדירת קווי מערבולת; כל מערבולת מחדירה קוונטת שטף $\Phi_0$ ומקטינה את המגנטיזציה הדיאמגנטית הממוצעת. ליבות המערבולות הן בקוטר אופייני $\xi$ ומרחקן הממוצע $L_v$ קטן ככל ש-$H$ גדל, עד שבהגעה ל-$H_{c2}$ הליבות חופפות, השדה חודר במלואו ($B = H$) והמגנטיזציה דועכת ברציפות לאפס (מעבר מסדר שני).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{5.7cm} R{5.7cm} R{3.6cm}}
+\toprule
+\textbf{על-מוליך מסוג \textenglish{II} ($\kappa > 1/\sqrt{2}$)} & \textbf{על-מוליך מסוג \textenglish{I} ($\kappa < 1/\sqrt{2}$)} & \textbf{תכונה} \\
+\midrule
+שלילי ($\tilde{g} < 0$) --- מעדיף פיצול למערבולות & חיובי ($\tilde{g} > 0$) --- מעדיף מיזעור שטח הממשק & מתח פנים בשדה $H_c$ \\
+מייסנר ($H < H_{c1}$),\newline מעורב ($H_{c1} < H < H_{c2}$),\newline נורמלי ($H > H_{c2}$) & מייסנר ($H < H_c$),\newline נורמלי ($H > H_c$) & פאזות בשדה מגנטי \\
+$-4\pi M = H$ עד $H_{c1}$, ואז דעיכה רציפה ל-$0$ ב-$H_{c2}$ & $-4\pi M = H$ עד $H_c$, ואז קפיצה לאפס & מגנטיזציה $-4\pi M(H)$ \\
+מסדר שני ב-$H_{c2}$ (דעיכה רציפה של $M$ ו-$|\psi|^2$) & מסדר ראשון ב-$H_c$ (קפיצה ב-$M$) & סדר המעבר לנורמלי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה תמציתית בין המאפיינים התרמודינמיים והמגנטיים של על-מוליך מסוג \textenglish{I} ועל-מוליך מסוג \textenglish{II}.}
+\label{tab:type1-type2}
+\end{table}
+
+\subsection[שבירת סימטריית היפוך זמן, השדה האורביטלי וגבול פאולי]{שבירת סימטריית היפוך זמן, השדה האורביטלי $H_{c2}$ וגבול פאולי\timestamp{00:21:54}}
+
+שאלה עקרונית שעולה בהקשר של המצב המעורב היא כיצד על-מוליך מסוג \textenglish{II} ממשיך להתקיים בנוכחות שדה מגנטי החודר לתוך הדגם, אף ששדה מגנטי שובר את סימטריית היפוך הזמן (\textenglish{time-reversal symmetry}).
+
+ראשית, הפעלת שדה מגנטי חיצוני $\mathbf{H}$ שוברת את סימטריית היפוך הזמן \textbf{במפורש} בכל על-מוליך, בין אם הוא מסוג \textenglish{I} ובין אם הוא מסוג \textenglish{II}. גם בעומק על-מוליך מסוג \textenglish{I}, שבו השדה המקומי ממוסך ($\mathbf{B} = 0$) כך שהסביבה המקומית נראית כבעלת סימטריית היפוך זמן, הדגם כולו אינו סימטרי להיפוך זמן בשל זרמי המייסנר הסובבים בשפתו. שנית, שבירת סימטריית היפוך זמן לבדה --- בין אם בשל שדה מגנטי חיצוני ובין אם בשל אי-סדר מגנטי (היוצר אי-איזון בין פיזור זוגות קופר לפיזור חלקיק בודד, כפי שמתואר בהקשר של משפט אנדרסון) --- אינה משמידה את העל-מוליכות באופן מיידי בשדה זעיר, אלא דורשת עוצמת שדה סופית העוברת סף אופייני.
+
+קיימים שני מנגנונים פיזיקליים מובחנים שבאמצעותם שדה מגנטי הורס על-מוליכות:
+\begin{enumerate}
+  \item \textbf{המנגנון האורביטלי ($H_{c2}$):} צימוד הפוטנציאל הווקטורי $\mathbf{A}$ לתנועת המטענים (צימוד מינימלי $\nabla - ie_*\mathbf{A}$) מביא להצטופפות מערבולות עד לחפיפת ליבותיהן בשדה האורביטלי $H_{c2} = \Phi_0/(2\pi\xi^2)$. במתכות על-מוליכות רגילות שדה זה הוא לרוב תת-טסלה, מסדר גודל של $H_{c2} \sim 0.1\,\mathrm{T}$.
+  \item \textbf{המנגנון הספיני --- גבול פאולי (\textenglish{Pauli limit}):} צימוד זימן $\pm\mu_B H$ פועל להפוך את אחד הספינים בזוג קופר סינגלטי ולשבור את הזוג ישירות כאשר האנרגיה המגנטית מגיעה לסדר גודל של הפער העל-מוליך $\Delta \sim T_c$.
+\end{enumerate}
+
+\begin{rulebox}[breakable=false]{כלל אצבע להמרת יחידות והשוואת $H_{c2}$ לגבול פאולי}
+להערכות סדרי גודל מהירות של אנרגיה תרמית ($k_B T$) ואנרגיית זימן ($2\mu_B H$), טמפרטורה של $1\,\mathrm{K}$ ושדה מגנטי של $1\,\mathrm{T}$ שקולים בקירוב לאנרגיה של $0.1\,\mathrm{meV}$:
+\[
+k_B \cdot (1\,\mathrm{K}) \approx 0.086\,\mathrm{meV} \sim 0.1\,\mathrm{meV},
+\qquad
+2\mu_B \cdot (1\,\mathrm{T}) \approx 0.116\,\mathrm{meV} \sim 0.1\,\mathrm{meV}.
+\]
+עבור על-מוליך קונבנציונלי ש-$T_c \sim 1\text{--}10\,\mathrm{K}$, שבירת זוגות קופר במנגנון ספיני דורשת שדה של $H_P \sim 1\text{--}10\,\mathrm{T}$ --- גדול בסדר גודל או שניים מהשדה האורביטלי הטיפוסי ($H_{c2} \sim 0.1\,\mathrm{T}$). לפיכך ברוב העל-מוליכים הנפחיים האפקט האורביטלי מכריע הרבה לפני גבול פאולי; יוצאי דופן בולטים הם על-מוליכים דו-ממדיים (מישוריים) בשדה מקביל למישור, שבהם השדה האורביטלי מדוכא וערכי $H_{c2}$ עשויים להגיע לסדרי גודל של כ-$10\,\mathrm{T}$ ולהתחרות בגבול פאולי.
+\end{rulebox}
+
+% ============================================================
+% CHAPTER 2: DC AND AC JOSEPHSON EFFECTS
+% ============================================================
+\clearpage
+
+\section{אפקט ג'וזפסון הישר (\textenglish{DC}) והחילופי (\textenglish{AC})}
+\label{sec:josephson}
+
+\subsection[צומת ג'וזפסון, אנלוגיית הקשיחות ונגזרת אפקט ג'וזפסון הישר]{צומת ג'וזפסון, אנלוגיית הקשיחות ונגזרת אפקט ג'וזפסון הישר\timestamp{00:27:22}}
+
+נתבונן בשני על-מוליכים (על-מוליך $1$ ב-$x < 0$ ועל-מוליך $2$ ב-$x > \delta$) המופרדים בשכבה מבודדת דקה (מחסום מנהור, מבנה \textenglish{SIS}) שעובייה $\delta$. כדי שפרמטרי הסדר משני הצדדים לא יתנתקו זה מזה אלא ידלפו דרך המחסום במנהור קוונטי, נדרש כי עובי המחסום יהיה קטן או מסדר גודל של אורך הריפוי (הקוהרנטיות):
+\begin{equation}
+\label{eq:jj-thickness}
+\delta \lesssim \xi.
+\end{equation}
+מבחינה טכנולוגית, המימוש הנקי והנפוץ ביותר (המשמש כיום כמרכיב היסוד בקיוביטים על-מוליכים במחשבים קוונטיים) מבוסס על אלומיניום: שכבת $\mathrm{Al}$ עוברת חמצון מבוקר היוצר שכבת תחמוצת אחידה ודקיקה ($\mathrm{AlO}_x$), ומעליה מגדלים שכבת $\mathrm{Al}$ נוספת.
+
+כדי להבין את הפיזיקה של הצומת, נחזור לאנלוגיה המכנית שבין קשיחות הפאזה של על-נוזל לבין מודול הגזירה של גביש מוצק. באנרגיה החופשית של מודל \textenglish{XY}, קשיחות הפאזה המקומית היא $\rho_s(x) = |\psi(x)|^2 / (2m^*)$. מאחר שבתוך המחסום המבודד משרעת פרמטר הסדר צונחת משמעותית ($|\psi|^2 \ll \rho_0$), גם הקשיחות המקומית $\rho_s$ קטנה מאוד ביחס לנפח העל-מוליכים. התצורה שקולה אפוא לשני גבישים קשיחים המחוברים ביניהם בשכבת גומי רכה מאוד (איור~\ref{fig:jj-analogy}): בעת הפעלת מאמץ גזירה (כלומר דרישה לגרדיאנט פאזה כולל), כמעט כל העיוות --- וכאן כמעט כל שינוי הפאזה $\Delta\theta$ --- מתרכז בתוך המחסום הרך בעלות אנרגטית קטנה, בעוד הפאזה בנפח שני העל-מוליכים נותרת כמעט אחידה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % ---- Panel (a): SIS Josephson junction & |psi|^2 profile ----
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\small\bfseries] at (-3.1, 2.86) {(a)};
+    \node[anchor=center, font=\small] at (0.15, 2.86) {\texthebrew{צומת ג'וזפסון ודעיכת $|\psi(x)|^2$}};
+
+    % Barrier fill & borders
+    \fill[ochre!18] (-0.55, -0.35) rectangle (0.55, 2.05);
+    \draw[slate, thick] (-0.55, -0.35) -- (-0.55, 2.05);
+    \draw[slate, thick] (0.55, -0.35) -- (0.55, 2.05);
+    % Hatching inside barrier
+    \foreach \y in {-0.1, 0.3, 0.7, 1.1, 1.5} {
+      \draw[ochre!55, thin] (-0.55, \y) -- (0.55, \y+0.35);
+    }
+
+    % x-axis
+    \draw[-{Stealth[length=5pt]}, slate] (-2.9, -0.35) -- (2.9, -0.35) node[right, font=\small] {$x$};
+    \node[below, font=\footnotesize] at (-0.55, -0.35) {$x=0$};
+    \node[below, font=\footnotesize] at (0.55, -0.35) {$x=\delta$};
+
+    % Width arrow delta
+    \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, navy] (-0.55, 2.18) -- (0.55, 2.18)
+      node[midway, above, font=\footnotesize] {$\delta \lesssim \xi$};
+
+    % Superconductor labels
+    \node[navy, font=\footnotesize\bfseries] at (-1.85, 0.25) {\texthebrew{על-מוליך 1}};
+    \node[navy, font=\footnotesize\bfseries] at (1.85, 0.25) {\texthebrew{על-מוליך 2}};
+
+    % Order parameter |psi(x)|^2 curve
+    \draw[burgundy, very thick]
+      (-2.85, 1.55) -- (-1.15, 1.55)
+      .. controls (-0.75, 1.55) and (-0.45, 0.72) .. (0.0, 0.72)
+      .. controls (0.45, 0.72) and (0.75, 1.55) .. (1.15, 1.55)
+      -- (2.85, 1.55);
+    \node[burgundy, left, font=\footnotesize] at (-2.82, 1.55) {$\rho_0$};
+    \node[lblbg=burgundy, font=\scriptsize] at (0.0, 0.35) {$|\psi|^2 \ll \rho_0$};
+  \end{scope}
+
+  % ---- Panel (b): Mechanical shear analogy (crystal + soft rubber) ----
+  \begin{scope}[xshift=7.4cm]
+    \node[anchor=west, font=\small\bfseries] at (-2.65, 2.86) {(b)};
+    \node[anchor=center, font=\small] at (0.55, 2.86) {\texthebrew{אנלוגיית הגזירה: גביש--גומי--גביש}};
+
+    % Fixed base
+    \draw[slate, thick] (-1.9, -0.35) -- (2.3, -0.35);
+    \foreach \x in {-1.7,-1.4,...,2.1} {
+      \draw[slate, thin] (\x, -0.35) -- (\x-0.15, -0.52);
+    }
+
+    % Bottom rigid crystal (hardly tilted)
+    \fill[navy!14] (-1.1, -0.35) -- (0.7, -0.35) -- (0.75, 0.55) -- (-1.05, 0.55) -- cycle;
+    \draw[navy, thick] (-1.1, -0.35) -- (0.7, -0.35) -- (0.75, 0.55) -- (-1.05, 0.55) -- cycle;
+    \node[navy, font=\footnotesize] at (-0.17, 0.10) {\texthebrew{גביש קשיח}};
+
+    % Middle soft rubber layer (strongly sheared!)
+    \fill[ochre!25] (-1.05, 0.55) -- (0.75, 0.55) -- (1.45, 1.05) -- (-0.35, 1.05) -- cycle;
+    \draw[ochre, thick] (-1.05, 0.55) -- (0.75, 0.55) -- (1.45, 1.05) -- (-0.35, 1.05) -- cycle;
+    \node[ochre, font=\scriptsize\bfseries] at (0.20, 0.80) {\texthebrew{שכבה רכה}};
+
+    % Top rigid crystal (shifted but hardly tilted)
+    \fill[navy!14] (-0.35, 1.05) -- (1.45, 1.05) -- (1.50, 1.95) -- (-0.30, 1.95) -- cycle;
+    \draw[navy, thick] (-0.35, 1.05) -- (1.45, 1.05) -- (1.50, 1.95) -- (-0.30, 1.95) -- cycle;
+    \node[navy, font=\footnotesize] at (0.58, 1.50) {\texthebrew{גביש קשיח}};
+
+    % Applied shear force arrow
+    \draw[-{Stealth[length=5.5pt]}, burgundy, very thick] (1.55, 1.85) -- (2.55, 1.85)
+      node[right, font=\footnotesize\bfseries] {$F$};
+    % Phase jump bracket annotation cleanly above top block
+    \draw[slate, dotted] (-1.05, 0.55) -- (-1.05, 2.24);
+    \draw[slate, dotted] (-0.35, 1.95) -- (-0.35, 2.24);
+    \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, burgundy] (-1.05, 2.16) -- (-0.35, 2.16)
+      node[midway, above, font=\footnotesize] {$\Delta\theta$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מבנה צומת ג'וזפסון והאנלוגיה המכנית: (סעיף \textenglish{(a)}) שני על-מוליכים המופרדים במחסום מבודד דק $\delta \lesssim \xi$, שבו צפיפות העיבוי $|\psi(x)|^2$ (אדום) צונחת אך אינה מתאפסת; (סעיף \textenglish{(b)}) האנלוגיה לשני גבישים קשיחים המחוברים בשכבת גומי רכה תחת כוח גזירה $F$, שבה כל העיוות (ובצומת --- הפרש הפאזה $\Delta\theta$) מתרכז בשכבת התווך.}
+\label{fig:jj-analogy}
+\end{figure}
+
+לגזירת הקשר בין על-זרם המנהור להפרש הפאזה נפתח מביטוי צפיפות הזרם האינווריאנטית לכיול מתורת גינצבורג--לנדאו:
+\begin{equation}
+\label{eq:gl-current}
+\mathbf{J} = -\frac{i e_*}{2m^*}\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right) - \frac{e_*^2}{m^*}\mathbf{A}|\psi|^2.
+\end{equation}
+נבצע דיסקרטיזציה של הנגזרת הניצבת למחסום ($\partial_x \psi \approx [\psi(\delta) - \psi(0)]/\delta$) בהנחה ש-$\delta$ קטן דיו:
+\begin{align}
+J_{LR} &\approx \frac{e_*}{2m^* i}\left[\psi^*(0)\frac{\psi(\delta)-\psi(0)}{\delta} - \psi(0)\frac{\psi^*(\delta)-\psi^*(0)}{\delta}\right] - \frac{e_*^2}{m^*}A_x|\psi(0)|^2 \nonumber\\
+       &= \frac{e_*}{2m^*\delta i}\left[\psi^*(0)\psi(\delta) - \psi(0)\psi^*(\delta)\right] - \frac{e_*^2}{m^*}A_x|\psi(0)|^2,
+\label{eq:jj-disc-1}
+\end{align}
+מאחר שהאיברים הריבועיים $-|\psi(0)|^2 + |\psi(0)|^2$ מצטמצמים בדיוק. כעת ננצל את פיתוח טיילור לסדר ראשון של פקטור פאזה אינווריאנטי לכיול (\textenglish{Peierls phase}):
+\begin{equation}
+\label{eq:peierls-expand}
+\exp\!\left(-i e_* \int_0^\delta A_x(x')\,dx'\right) \approx 1 - i e_* \delta\, A_x(0).
+\end{equation}
+הצבת~\eqref{eq:peierls-expand} מאפשרת לספוג את האיבר הדיאמגנטי $-\frac{e_*^2}{m^*}A_x|\psi(0)|^2$ אל תוך שני איברי המנהור ולשחזר צורה מפורשת שהיא אינווריאנטית לכיול לכל גודל של $A_x$:
+\begin{equation}
+\label{eq:jj-peierls}
+J_{LR} \approx \frac{e_*}{2m^*\delta i}\left[\psi^*(0)\,e^{-i e_*\int_0^\delta A_x(x')\,dx'}\,\psi(\delta) - \psi(0)\,e^{+i e_*\int_0^\delta A_x(x')\,dx'}\,\psi^*(\delta)\right].
+\end{equation}
+בהנחת משרעת אפקטיבית אחידה בקירוב בצומת $\psi(x) = \sqrt{\rho}\,e^{i\theta(x)}$ (תוך הזנחת תנודות במשרעת $\rho$ בתוך המחסום, שמצטברות אל תוך הגורם $J_{\max}$), מתקבלת נוסחת אפקט ג'וזפסון הישר (שנגזרה לראשונה בידי בריאן ג'וזפסון בשנת 1962).
+
+\begin{defbox}[breakable=false]{אפקט ג'וזפסון הישר (\textenglish{DC Josephson Effect})}
+צפיפות העל-זרם הזורמת משמאל לימין דרך צומת ג'וזפסון דק ללא מתח חיצוני נתונה על ידי:
+\begin{equation}
+\label{eq:dc-josephson}
+J_{LR} = J_{\max}\sin(\Delta\tilde{\theta}),
+\qquad
+J_{\max} = \frac{e_*\rho}{m^*\delta},
+\end{equation}
+כאשר $\Delta\tilde{\theta}$ הוא \textbf{הפרש הפאזה האינווריאנטי לכיול} על פני הצומת (ביחידות $\hbar=c=1$, וכן בשחזור מפורש של הקבועים):
+\begin{equation}
+\label{eq:gauge-inv-phase}
+\Delta\tilde{\theta} \equiv \theta(\delta) - \theta(0) - e_*\int_0^\delta A_x(x')\,dx'
+= \Delta\theta - \frac{e_*}{\hbar c}\int_0^\delta A_x(x')\,dx'.
+\end{equation}
+המסקנה הפיזיקלית מדהימה: זרם קבוע ללא התנגדות וללא מתח חשמלי זורם דרך מחסום מבודד, אך ורק בשל הפרש פאזה קוונטי בין שני העל-מוליכים, עד לערך קריטי מרבי $J_{\max}$.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{בדיקת אינווריאנטיות לכיול וגבול הרצף $\delta \to 0$}
+תחת טרנספורמציית כיול מקומית $\theta(x) \to \theta(x) + \chi(x)$ ו-$A_x(x) \to A_x(x) + \frac{1}{e_*}\partial_x\chi(x)$, משתנים שני איברי~\eqref{eq:gauge-inv-phase} כך:
+\begin{align*}
+\Delta\theta &\to \Delta\theta + \chi(\delta) - \chi(0), \\
+e_*\int_0^\delta A_x(x')\,dx' &\to e_*\int_0^\delta A_x(x')\,dx' + \int_0^\delta \partial_{x'}\chi\,dx'
+= e_*\int_0^\delta A_x(x')\,dx' + \chi(\delta) - \chi(0).
+\end{align*}
+התרומות $\chi(\delta) - \chi(0)$ מתקזזות בדיוק, כך ש-$\Delta\tilde{\theta}$ (ולכן הזרם $J_{LR}$) אינווריאנטי לחלוטין לכיול. בנוסף, בגבול הרצף $\delta \to 0$ מתקיים $\Delta\tilde{\theta} \approx \delta(\partial_x\theta - e_* A_x) \ll 1$, כך ש-$\sin\Delta\tilde{\theta} \approx \Delta\tilde{\theta}$ ונוסחת ג'וזפסון~\eqref{eq:dc-josephson} מתכנסת במדויק לזרם הרציף $J_x = \frac{e_*\rho}{m^*}(\partial_x\theta - e_* A_x)$.
+\end{aibox}
+
+\subsection[אפקט ג'וזפסון החילופי ואנרגיית הצומת]{אפקט ג'וזפסון החילופי ואנרגיית הצומת\timestamp{00:42:16}}
+
+כדי לקבוע מה מתרחש כאשר מפעילים מתח הטיה קבוע $V$ על פני הצומת, נזכיר את חוק גאוס המתקבל מווריאציית פעולת מודל \textenglish{XY} המכויל $\tilde{S}_{XY}[\theta, A_\mu]$ (הרצאה~\textenglish{5}) לפי הפוטנציאל הסקלרי $\phi$:
+\begin{equation}
+\label{eq:xy-gauss}
+\frac{\delta \tilde{S}_{XY}}{\delta \phi} = 0
+\;\implies\;
+\nabla\cdot\mathbf{E} = 4\pi e_*\,\delta\rho = -\frac{4\pi e_*}{V_0}\left(\partial_t\theta + e_*\phi\right).
+\end{equation}
+בעומק שני העל-מוליכים נשמרת נייטרליות מטען ($\delta\rho = 0$ ו-$\nabla\cdot\mathbf{E} = 0$), ומכאן נובע קשר ג'וזפסון--אנדרסון המקומי להתפתחות הפאזה בזמן:
+\begin{equation}
+\label{eq:phase-evol}
+\partial_t\theta(x,t) = -e_*\phi(x).
+\end{equation}
+בהפרש בין שני צידי המחסום, עם הגדרת מתח ההטיה $V \equiv \phi(\delta) - \phi(0)$, מתקבל:
+\begin{equation}
+\label{eq:dtheta-dt}
+\partial_t\Delta\theta = \partial_t\bigl[\theta(\delta) - \theta(0)\bigr] = -e_*\bigl[\phi(\delta) - \phi(0)\bigr] = -e_* V
+\;\implies\;
+\Delta\theta(t) = \Delta\theta(0) - e_* V t.
+\end{equation}
+הצבת~\eqref{eq:dtheta-dt} ביחס ג'וזפסון הישר~\eqref{eq:dc-josephson} (עבור שדה מגנטי סטטי) מניבה את \textbf{אפקט ג'וזפסון החילופי}.
+
+\begin{defbox}[breakable=false]{אפקט ג'וזפסון החילופי (\textenglish{AC Josephson Effect}) ואנרגיית הצומת}
+בנוכחות מתח קבוע $V \equiv \phi(\delta) - \phi(0)$ על פני הצומת, העל-זרם מתנודד סינוסואידלית בזמן:
+\begin{equation}
+\label{eq:ac-josephson}
+J_{LR}(t) = J_{\max}\sin\!\bigl(\Delta\tilde{\theta}_0 - e_* V t\bigr),
+\qquad
+\Delta\tilde{\theta}_0 = \Delta\theta(0) - e_*\int_0^\delta A_x(x')\,dx',
+\end{equation}
+בתדירות זוויתית (בשחזור $\hbar$) הקבועה אך ורק על ידי המתח ומטען זוג קופר:
+\begin{equation}
+\label{eq:josephson-freq}
+\omega_J = \frac{e_* V}{\hbar} = \frac{2e V}{\hbar}
+\quad\Longleftrightarrow\quad
+\nu_J = \frac{2e}{h}\,V \approx 483.6\,\frac{\mathrm{GHz}}{\mathrm{mV}}\,V.
+\end{equation}
+האנרגיה האגורה בצומת (בעל זרם קריטי $I_{\max} = \mathcal{A} J_{\max}$ לשטח חתך $\mathcal{A}$) היא פונקציה מחזורית שאינה כרוכה בדיסיפציה:
+\begin{equation}
+\label{eq:josephson-energy}
+E_J(\Delta\tilde{\theta}) = -\frac{\hbar I_{\max}}{e_*}\cos(\Delta\tilde{\theta}) = -E_J^{(0)}\cos(\Delta\tilde{\theta}),
+\qquad
+E_J^{(0)} \equiv \frac{\hbar I_{\max}}{e_*}.
+\end{equation}
+\end{defbox}
+
+לתוצאה~\eqref{eq:ac-josephson} שלוש השלכות פיזיקליות מפתיעות ויוצאות דופן:
+\begin{enumerate}
+  \item \textbf{זרם חילופין מתוך מתח ישר:} למרות שמופעל מתח הטיה קבוע בין צידי המחסום, העל-זרם מתהפך הלוך ושוב במחזוריות, וערכו הממוצע בזמן מתאפס.
+  \item \textbf{תדירות הנשלטת ישירות על ידי המתח:} התדירות $\omega_J = 2eV/\hbar$ תלויה אך ורק בקבועי יסוד ובמתח $V$ (עיקרון זה משמש כיום להגדרת תקן הוולט במטרולוגיה, ואף עורר תקווה לייצור מקורות קרינה מתכווננים בכל תדירות, אם כי בפועל מנגנוני אובדן וקרינה מגבילים למשל את תחום הטרה-הרץ).
+  \item \textbf{משרעת בלתי תלויה במתח:} אמפליטודת הזרם $J_{\max} = e_*\rho/(m^*\delta)$ אינה תלויה כלל ב-$V$ (בניגוד מוחלט לחוק אוהם).
+\end{enumerate}
+
+\begin{aibox}[breakable=false]{גזירת אנרגיית ג'וזפסון משני מסלולים בלתי תלויים}
+\textbf{מסלול א' (הספק חשמלי):} מאחר שזרם $I_{LR}$ זורם מ-$x=0$ (בפוטנציאל $\phi(0)$) אל $x=\delta$ (בפוטנציאל $\phi(\delta)$), מפל המתח בכיוון הזרם הוא $\phi(0) - \phi(\delta) = -V$. ההספק שהמקור החיצוני משקיע בצומת הוא אפוא $P_{\mathrm{in}} = I_{LR}\bigl(\phi(0)-\phi(\delta)\bigr) = -I_{LR} V$. משום ש-$-e_* V = \frac{d(\Delta\tilde{\theta})}{dt}$, נקבל:
+\[
+\Delta E_J = \int_{t_1}^{t_2} P_{\mathrm{in}}\,dt
+= \int_{t_1}^{t_2} I_{\max}\sin(\Delta\tilde{\theta})\,\frac{1}{e_*}\frac{d(\Delta\tilde{\theta})}{dt}\,dt
+= \left[-\frac{I_{\max}}{e_*}\cos(\Delta\tilde{\theta})\right]_{t_1}^{t_2}.
+\]
+ההספק הממוצע על מחזור שלם מתאפס --- הצומת פועל כמשרן לא-לינארי חסר דיסיפציה שאוגר ומשחרר אנרגיה מחזורית, עם מינימום אנרגיה ב-$\Delta\tilde{\theta} = 0$.
+
+\textbf{מסלול ב' (אנרגיית גרדיאנט דיסקרטית):} דיסקרטיזציה של צפיפות האנרגיה הקינטית באנרגיה החופשית של גינצבורג--לנדאו על פני המחסום נותנת:
+\begin{align*}
+f_J &= \delta \cdot \frac{1}{2m^*}\left|\frac{e^{-i e_*\int_0^\delta A_x dx'}\psi(\delta) - \psi(0)}{\delta}\right|^2
+= \frac{\rho}{2m^*\delta}\left|e^{i\Delta\tilde{\theta}} - 1\right|^2 \\
+    &= \frac{\rho}{m^*\delta}\bigl(1 - \cos\Delta\tilde{\theta}\bigr)
+= \frac{J_{\max}}{e_*}\bigl(1 - \cos\Delta\tilde{\theta}\bigr).
+\end{align*}
+שני המסלולים מזדהים במדויק עד כדי קבוע חיבורי, והקשר האוניברסלי $I_{LR} = e_*\frac{\partial E_J}{\partial(\Delta\tilde{\theta})}$ מתקיים באופן מיידי.
+\end{aibox}
+
+% ============================================================
+% CHAPTER 3: MAGNETIC FIELD, FRAUNHOFER PATTERN & SQUID
+% ============================================================
+\clearpage
+
+\section{צומת ג'וזפסון בשדה מגנטי והתקן \textenglish{SQUID}}
+\label{sec:squid}
+
+\subsection[פרופיל השדות והפאזה בצומת בנוכחות שדה מגנטי מקביל]{פרופיל השדות והפאזה בצומת בנוכחות שדה מגנטי מקביל\timestamp{00:49:18}}
+
+נתבונן עתה בצומת ג'וזפסון מישורי שממדי חתכו הם $L_y \times L_z$ ועובי מחסומו $\delta$ (לאורך ציר $x$), ומופעל עליו שדה מגנטי חיצוני חלש ($H < H_{c1}$, כך שאין מערבולות אבריקוסוב בנפח העל-מוליכים) בכיוון המקביל למישור הצומת:
+\begin{equation}
+\label{eq:jj-b-field}
+\mathbf{B} = B\,\hat{\mathbf{z}}, \qquad \mathbf{A} = A_y(x)\,\hat{\mathbf{y}},
+\end{equation}
+כך ש-$\mathbf{B} = \nabla\times\mathbf{A} = \partial_x A_y(x)\,\hat{\mathbf{z}}$. השדה חודר באופן אחיד בתוך המחסום המבודד ($0 \le x \le \delta$, שם $B_z(x) = B_0 = H$), ודועך מעריכית לתוך שני העל-מוליכים על פני עומק החדירה של לונדון $\lambda$:
+\begin{equation}
+\label{eq:jj-b-profile}
+B_z(x) =
+\begin{cases}
+  B_0\,e^{x/\lambda}, & x < 0, \\
+  B_0, & 0 \le x \le \delta, \\
+  B_0\,e^{-(x-\delta)/\lambda}, & x > \delta.
+\end{cases}
+\end{equation}
+אינטגרציה של $\partial_x A_y = B_z(x)$ (בכיול האנטי-סימטרי שבו $A_y(\delta/2) = 0$) מראה כי הפוטנציאל הווקטורי $A_y(x)$ גדל מונוטונית על פני תחום המחסום ושכבות החדירה ומגיע לקבועים אסימפטוטיים $A_y(\pm\infty) = \pm B_0(\frac{\delta}{2} + \lambda)$ בעומק העל-מוליכים (איור~\ref{fig:jj-fields}). זרמי המיסוך הזורמים מקביל לפני השטח מקיימים לפי חוק אמפר $\nabla\times\mathbf{B} = \frac{4\pi}{c}\mathbf{J} \implies J_y(x) = -\frac{c}{4\pi}\partial_x B_z(x)$, ולכן זורמים בכיוון $-\hat{\mathbf{y}}$ בעל-מוליך~$1$ ($x < 0$) ובכיוון $+\hat{\mathbf{y}}$ בעל-מוליך~$2$ ($x > \delta$), ויוצרים שדה מגנטי נגדי הממסך את השדה החיצוני בעומק כל על-מוליך. כדאי לציין כי אף שהשדה חלש מ-$H_{c1}$ בנפח, עיקר העיוות של הפאזה מתרכז בצומת ה"רך" (באנלוגיית הגומי), ולכן התאבכות השדה בצומת ניכרת הרבה לפני שנוצרות מערבולות בנפח העל-מוליך.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.86\textwidth]{figures/fig_jj_fields.pdf}
+\end{english}
+\caption{הפרופילים המרחביים המדויקים בקירוב לונדון על פני צומת ג'וזפסון בשדה מקביל $\mathbf{B} = B_0\hat{\mathbf{z}}$: השדה המגנטי $B_z(x)/B_0$ (אדום) קבוע במחסום (האזור המוצלל הכתום $0 \le x \le \delta$) ודועך בעומק $\lambda$ אל תוך שני העל-מוליכים; הפוטנציאל הווקטורי $A_y(x)$ (כחול) מתייצב על הקבועים $A_y(\pm\infty)$ בעומק העל-מוליכים; וזרמי המיסוך $J_y(x) \propto -\partial_x B_z$ (כתום מקווקו-נקודתי) זורמים בכיוונים מנוגדים משני צידי המחסום.}
+\label{fig:jj-fields}
+\end{figure}
+
+כעת נחשב את התלות של הפרש הפאזה לאורך הצומת בקואורדינטה $y$. נזכיר שצפיפות הזרם נתונה על ידי $\mathbf{J} = e_*\rho_0\mathbf{v}_s$, כאשר מהירות העל-נוזל היא $\mathbf{v}_s = \frac{1}{m^*}(\nabla\theta - e_*\mathbf{A})$. בעומק העל-מוליך (כלומר $|x| \gg \lambda$) זרמי המיסוך דועכים לאפס ($\mathbf{v}_s = 0$), וכן $A_y$ קבוע ואינו תלוי ב-$y$. אינטגרציה של $v_{s,y} = 0$ לאורך מסלול אנכי מ-$y'=0$ עד $y'=y$ בעומק על-מוליך~$2$ ($x \to +\infty$) ובעומק על-מוליך~$1$ ($x \to -\infty$) נותנת:
+\begin{align}
+0 &= \int_0^y \bigl(\partial_{y'}\theta_2 - e_* A_y(+\infty)\bigr)\,dy'
+   = \theta_2(y) - \theta_2(0) - e_* A_y(+\infty)\,y, \label{eq:theta2-y} \\
+0 &= \int_0^y \bigl(\partial_{y'}\theta_1 - e_* A_y(-\infty)\bigr)\,dy'
+   = \theta_1(y) - \theta_1(0) - e_* A_y(-\infty)\,y. \label{eq:theta1-y}
+\end{align}
+הפחתת~\eqref{eq:theta1-y} מ-\eqref{eq:theta2-y} קובעת את הפרש הפאזה כתלות במקום $y$ לאורך המחסום:
+\begin{equation}
+\label{eq:dtheta-y}
+\Delta\theta(y) = \theta_2(y) - \theta_1(y) = \Delta\theta(0) + e_*\bigl[A_y(+\infty) - A_y(-\infty)\bigr]\,y.
+\end{equation}
+בכיול שנבחר מתקיים $A_x \equiv 0$, ולכן האינטגרל $\int_0^\delta A_x\,dx'$ מתאפס, והפרש הפאזה האינווריאנטי לכיול $\Delta\tilde{\theta}(y)$ מתלכד בדיוק עם $\Delta\theta(y)$.
+
+כדי לבטא את $A_y(+\infty) - A_y(-\infty)$ באמצעות השטף המגנטי, נתבונן במסלול סגור מלבני $\gamma$ במישור $xy$ (איור~\ref{fig:jj-stokes}) הנמתח מ-$y'=0$ עד $y'=y$ ומשתרע מעומק על-מוליך~$1$ ($x \to -\infty$) אל עומק על-מוליך~$2$ ($x \to +\infty$) בכיוון נגד כיוון השעון. מאחר ש-$\mathbf{A} \parallel \hat{\mathbf{y}}$, רק שתי הצלעות האנכיות תורמות לאינטגרל המסלולי, וממשפט סטוקס מתקבל:
+\begin{equation}
+\label{eq:stokes-flux}
+\Phi(y) \equiv \iint_{S_\gamma} \mathbf{B}\cdot d\mathbf{S} = \oint_\gamma \mathbf{A}\cdot d\mathbf{l}
+= y\bigl[A_y(+\infty) - A_y(-\infty)\bigr] = B_0\,y\,(\delta + 2\lambda),
+\end{equation}
+כאשר העובי המגנטי האפקטיבי $d_{\mathrm{eff}} \equiv \delta + 2\lambda$ נובע משטחי הדעיכה $\int_{-\infty}^0 e^{x/\lambda}\,dx + \int_0^\delta dx + \int_\delta^\infty e^{-(x-\delta)/\lambda}\,dx = \delta + 2\lambda$. מאחר שביחידות הטבעיות $e_* = 2\pi/\Phi_0$, הפרש הפאזה בצומת משתנה לינארית עם $y$, וצפיפות הזרם המקומית החוצה את המחסום בנקודה $y$ היא:
+\begin{equation}
+\label{eq:local-jy}
+J(y) = J_{\max}\sin\!\bigl(\Delta\theta(0) + e_*\Phi(y)\bigr)
+= J_{\max}\sin\!\left(\Delta\theta(0) + 2\pi\frac{\Phi}{\Phi_0}\frac{y}{L_y}\right),
+\end{equation}
+כאשר $\Phi \equiv B_0 L_y(\delta + 2\lambda)$ הוא השטף המגנטי הכולל החודר דרך הצומת. כאן מונח במרומז כי הפאזה משתנה בעיקר על פני המחסום (ושכבת חיץ בעובי $\sim \lambda$); תיקונים עדינים לפרופיל הפאזה בשכבת החיץ משפיעים רק על הגורם הקדמי $J_{\max}$, אך אינם משנים את תבנית התלות בשטף.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % ---- Panel (a): 3D Junction Geometry ----
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\small\bfseries] at (-2.6, 2.95) {(a)};
+    \node[anchor=center, font=\small] at (0.35, 2.95) {\texthebrew{גיאומטריית הצומת והשדה}};
+
+    % Barrier slab in 3D oblique projection
+    \fill[ochre!22] (-0.25, 0) -- (0.25, 0) -- (0.25, 1.95) -- (-0.25, 1.95) -- cycle;
+    \fill[ochre!34] (0.25, 0) -- (1.10, 0.55) -- (1.10, 2.50) -- (0.25, 1.95) -- cycle;
+    \fill[ochre!14] (-0.25, 1.95) -- (0.25, 1.95) -- (1.10, 2.50) -- (0.60, 2.50) -- cycle;
+
+    \draw[navy, thick] (-0.25, 0) -- (0.25, 0) -- (0.25, 1.95) -- (-0.25, 1.95) -- cycle;
+    \draw[navy, thick] (0.25, 0) -- (1.10, 0.55) -- (1.10, 2.50) -- (0.25, 1.95);
+    \draw[navy, thick] (-0.25, 1.95) -- (0.60, 2.50) -- (1.10, 2.50);
+    \draw[navy, dashed, thin] (-0.25, 0) -- (0.60, 0.55) -- (0.60, 2.50);
+    \draw[navy, dashed, thin] (0.60, 0.55) -- (1.10, 0.55);
+
+    % Dimensions
+    \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, slate] (-0.25, -0.22) -- (0.25, -0.22)
+      node[midway, below, font=\footnotesize] {$\delta$};
+    \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, slate] (-0.46, 0.0) -- (-0.46, 1.95)
+      node[midway, left, font=\footnotesize] {$L_y$};
+    \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, slate] (0.38, -0.14) -- (1.23, 0.41)
+      node[midway, below right, font=\footnotesize] {$L_z$};
+
+    % Magnetic field arrow B = B z_hat
+    \draw[-{Stealth[length=5.5pt]}, burgundy, very thick] (1.15, 1.75) -- (2.15, 2.40)
+      node[right, font=\footnotesize\bfseries] {$\mathbf{B} = B\hat{\mathbf{z}}$};
+
+    % Superconductor labels
+    \node[navy, font=\footnotesize\bfseries] at (-1.85, 1.25) {\texthebrew{על-מוליך 1}};
+    \node[navy, font=\footnotesize\bfseries] at (2.00, 1.10) {\texthebrew{על-מוליך 2}};
+
+    % Coordinate triad
+    \begin{scope}[shift={(-2.30, -0.25)}]
+      \draw[shortarrow, slate] (0,0) -- (0.65,0) node[right, font=\scriptsize] {$x$};
+      \draw[shortarrow, slate] (0,0) -- (0,0.65) node[above, font=\scriptsize] {$y$};
+      \draw[shortarrow, slate] (0,0) -- (0.42,0.28) node[above right, font=\scriptsize, inner sep=0.5pt] {$z$};
+    \end{scope}
+  \end{scope}
+
+  % ---- Panel (b): 2D Stokes Contour in the xy-plane ----
+  \begin{scope}[xshift=7.6cm]
+    \node[anchor=west, font=\small\bfseries] at (-3.05, 2.95) {(b)};
+    \node[anchor=center, font=\small] at (0.30, 2.95) {\texthebrew{מסלול סטוקס הסגור $\gamma$ במישור $xy$}};
+
+    % Barrier + lambda penetration zones
+    \fill[ochre!24] (-0.30, -0.15) rectangle (0.30, 2.30);
+    \fill[burgundy!8] (-1.05, -0.15) rectangle (-0.30, 2.30);
+    \fill[burgundy!8] (0.30, -0.15) rectangle (1.05, 2.30);
+    \draw[slate, thick] (-0.30, -0.15) -- (-0.30, 2.30);
+    \draw[slate, thick] (0.30, -0.15) -- (0.30, 2.30);
+    \draw[slate, dotted] (-1.05, -0.15) -- (-1.05, 2.30);
+    \draw[slate, dotted] (1.05, -0.15) -- (1.05, 2.30);
+
+    % B-field out-of-page dots in active magnetic region
+    \foreach \xx in {-0.68, 0.0, 0.68} {
+      \foreach \yy in {0.55, 1.10, 1.65} {
+        \draw[burgundy!75, thin] (\xx, \yy) circle (2.2pt);
+        \fill[burgundy!75] (\xx, \yy) circle (0.7pt);
+      }
+    }
+
+    % Axes
+    \draw[-{Stealth[length=4.5pt]}, slate] (-2.7, 0.25) -- (2.9, 0.25) node[right, font=\footnotesize] {$x$};
+    \draw[-{Stealth[length=4.5pt]}, slate] (-0.30, -0.25) -- (-0.30, 2.48) node[right, font=\footnotesize] {$y'$};
+
+    % Closed rectangular Stokes contour gamma (CCW)
+    \draw[burgundy, very thick] (-2.25, 0.25) rectangle (2.25, 1.95);
+    \draw[-{Stealth[length=5pt]}, burgundy, very thick] (-0.8, 0.25) -- (0.75, 0.25);
+    \draw[-{Stealth[length=5pt]}, burgundy, very thick] (2.25, 0.85) -- (2.25, 1.35);
+    \draw[-{Stealth[length=5pt]}, burgundy, very thick] (0.75, 1.95) -- (-0.8, 1.95);
+    \draw[-{Stealth[length=5pt]}, burgundy, very thick] (-2.25, 1.35) -- (-2.25, 0.85);
+
+    % Labels
+    \node[burgundy, right, font=\footnotesize\bfseries] at (2.30, 1.12) {$\gamma$};
+    \node[lblbg=navy, font=\scriptsize] at (2.25, 2.15) {$x \to +\infty$};
+    \node[lblbg=navy, font=\scriptsize] at (-2.25, 2.15) {$x \to -\infty$};
+    \node[lblbg=slate, font=\scriptsize] at (-0.44, 1.95) {$y$};
+    \node[below, font=\scriptsize] at (-0.30, -0.15) {$0$};
+    \node[below, font=\scriptsize] at (0.30, -0.15) {$\delta$};
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, burgundy] (-1.05, -0.68) -- (1.05, -0.68)
+      node[midway, below, font=\scriptsize] {$\delta + 2\lambda$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{צומת ג'וזפסון בשדה מגנטי מקביל: (סעיף \textenglish{(a)}) תרשים תלת-ממדי של הצומת ($L_y \times L_z \times \delta$) והשדה $\mathbf{B} = B\hat{\mathbf{z}}$; (סעיף \textenglish{(b)}) מסלול האינטגרציה המלבני הסגור $\gamma$ (אדום) במישור $xy$ המשמש להפעלת משפט סטוקס ולוכד שטף מגנטי על פני הרוחב האפקטיבי $\delta + 2\lambda$.}
+\label{fig:jj-stokes}
+\end{figure}
+
+\subsection[תבנית העקיפה של פראונהופר ויישומיה הניסיוניים]{תבנית העקיפה של פראונהופר ויישומיה הניסיוניים\timestamp{01:12:18}}
+
+כדי למצוא את הזרם הכולל $I$ העובר דרך הצומת, נסכם את צפיפות הזרם המקומית~\eqref{eq:local-jy} על פני שטח החתך כולו. נוח לבחור את ראשית הציר $y = 0$ במרכז הצומת, כך שהאינטגרציה מתבצעת בתחום הסימטרי $y \in [-L_y/2, L_y/2]$ (עם פאזת אמצע $\Delta\theta_0$):
+\begin{align}
+I(\Delta\theta_0, \Phi) &= L_z \int_{-L_y/2}^{L_y/2} dy\; J_{\max}\sin\!\left(\Delta\theta_0 + 2\pi\frac{\Phi}{\Phi_0}\frac{y}{L_y}\right) \nonumber\\
+&= L_z J_{\max}\sin(\Delta\theta_0) \int_{-L_y/2}^{L_y/2} \cos\!\left(2\pi\frac{\Phi}{\Phi_0}\frac{y}{L_y}\right) dy
+  + L_z J_{\max}\cos(\Delta\theta_0)\underbrace{\int_{-L_y/2}^{L_y/2} \sin\!\left(2\pi\frac{\Phi}{\Phi_0}\frac{y}{L_y}\right) dy}_{=\,0},
+\label{eq:fraunhofer-int}
+\end{align}
+מאחר שהאיבר השני אי-זוגי בתחום סימטרי. חישוב האינטגרל הראשון נותן ישירות:
+\begin{equation}
+\label{eq:fraunhofer-exact}
+I(\Delta\theta_0, \Phi) = L_y L_z J_{\max}\,\frac{\sin(\pi\Phi/\Phi_0)}{\pi\Phi/\Phi_0}\,\sin(\Delta\theta_0).
+\end{equation}
+(אם במקום זאת מבצעים אינטגרציה על $[0, L_y]$, מתקבל אותו מקדם $\frac{\sin(\pi\Phi/\Phi_0)}{\pi\Phi/\Phi_0}$ בדיוק כפול $\sin\!\bigl(\Delta\theta(0) + \pi\Phi/\Phi_0\bigr)$, כלומר פאזת אמצע מוסטת.)
+
+מיקסום הביטוי~\eqref{eq:fraunhofer-exact} ביחס לפאזה החופשית $\Delta\theta_0$ (כלומר בחירת $\sin\Delta\theta_0 = \pm 1$ בהתאם לסימן פונקציית ה-$\mathrm{sinc}$) מניב את \textbf{תבנית העקיפה של פראונהופר} לזרם הקריטי המרבי של הצומת:
+
+\begin{defbox}[breakable=false]{תבנית פראונהופר בצומת ג'וזפסון יחיד}
+הזרם הקריטי המרבי שצומת ג'וזפסון מלבני ואחיד יכול לשאת כתלות בשטף המגנטי הכולל $\Phi = B L_y (\delta + 2\lambda)$ העובר דרכו הוא:
+\begin{equation}
+\label{eq:fraunhofer-max}
+I_{\max}(\Phi) = I_c(0)\left|\frac{\sin(\pi\Phi/\Phi_0)}{\pi\Phi/\Phi_0}\right|,
+\qquad
+I_c(0) \equiv L_y L_z J_{\max}.
+\end{equation}
+הזרם הקריטי מתאפס בכל כפולה שלמה שונה מאפס של קוונטת השטף, $\Phi = n\Phi_0$ ($n = \pm 1, \pm 2, \dots$), משום שבערכים אלו הפאזה המקומית משלימה $n$ מחזורים מלאים לאורך $L_y$, כך שאזורים שבהם העל-זרם זורם קדימה מקזזים בדיוק אזורים שבהם העל-זרם זורם אחורה.
+\end{defbox}
+
+תבנית פראונהופר~\eqref{eq:fraunhofer-max} (איור~\ref{fig:fraunhofer-squid}, סעיף~\textenglish{(a)}) בעלת חשיבות ניסיונית מכרעת משתי סיבות עיקריות:
+\begin{itemize}
+  \item \textbf{עדות חותכת לקוהרנטיות על-מוליכה:} התאפסות מדידה של התנגדות חשמלית אינה מספיקה כשלעצמה להוכחת על-מוליכות, שכן תקלות מדידה, מגעים צפים או אפקטים מגנטיים חריגים עלולים לחקות ירידה בהתנגדות. לעומת זאת, תצפית בתבנית עקיפה מחזורית של פראונהופר מהווה "טביעת אצבע" בלתי ניתנת לערעור של קוהרנטיות פאזה קוונטית מאקרוסקופית וקינטוז שטף ביחידות $\Phi_0 = hc/(2e)$. דוגמה מודרנית בולטת היא גילוי העל-מוליכות בגרפן דו-שכבתי מסובב בזווית קסם (\textenglish{twisted bilayer graphene}, סריג מוארה בעל פסים שטוחים), שבה הופעת תבנית פראונהופר מצמתי ג'וזפסון ספונטניים בתוך הדגם סיפקה את ההוכחה המכרעת לקיום על-מוליכות אמיתית. יתר על כן, ניתוח הפורייה של תבנית $I_{\max}(\Phi)$ מאפשר לשחזר ניסיונית את התפלגות צפיפות הזרם לאורך שפת הצומת.
+  \item \textbf{מגבלת הרגישות הגיאומטרית של צומת יחיד:} אף שתבנית פראונהופר מאפשרת עקרונית חישת שדות מגנטיים, צומת יחיד כפוף לסתירה הנדסית: כדי להשיג רגישות גבוהה לשדה מגנטי חלש נרצה שטח לכידת שטף גדול ככל האפשר, אולם עובי המחסום $\delta$ מוגבל בקשיחות לתנאי המנהור $\delta \lesssim \xi$, כך שהשטח המגנטי $L_y(\delta + 2\lambda)$ זעיר מאוד.
+\end{itemize}
+
+\subsection[התקן ההתאבכות הקוונטית העל-מוליכה (DC SQUID)]{התקן ההתאבכות הקוונטית העל-מוליכה (\textenglish{DC SQUID})\timestamp{01:23:10}}
+
+כדי לעקוף את המגבלה הגיאומטרית של צומת יחיד וליהנות משני העולמות --- מנהור חזק דרך מחסום דק לצד שטח לכידת שטף מאקרוסקופי גדול --- הומצא \textbf{התקן ההתאבכות הקוונטית העל-מוליכה} (\textenglish{Superconducting Quantum Interference Device}, ובקיצור \textenglish{SQUID}). ההתקן מורכב מטבעת על-מוליכה הכולאת שטח גדול $W$ ומשלבת שני צמתי ג'וזפסון זהים במקביל (איור~\ref{fig:squid-geom}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0]
+  % Outer and inner circles of superconducting ring
+  \fill[navy!12, even odd rule] (0,0) circle (1.55cm) (0,0) circle (1.18cm);
+  \draw[navy, very thick] (0,0) circle (1.55cm);
+  \draw[navy, very thick] (0,0) circle (1.18cm);
+
+  % Left and right superconducting leads
+  \fill[navy!12] (-2.65, -0.18) rectangle (-1.45, 0.18);
+  \fill[navy!12] (1.45, -0.18) rectangle (2.65, 0.18);
+  \draw[navy, very thick] (-2.65, 0.18) -- (-1.53, 0.18);
+  \draw[navy, very thick] (-2.65, -0.18) -- (-1.53, -0.18);
+  \draw[navy, very thick] (1.53, 0.18) -- (2.65, 0.18);
+  \draw[navy, very thick] (1.53, -0.18) -- (2.65, -0.18);
+
+  % Junction 1 (top) and Junction 2 (bottom)
+  \fill[ochre!45] (-0.11, 1.16) rectangle (0.11, 1.57);
+  \draw[burgundy, thick] (-0.11, 1.18) -- (-0.11, 1.55);
+  \draw[burgundy, thick] (0.11, 1.18) -- (0.11, 1.55);
+  \fill[ochre!45] (-0.11, -1.57) rectangle (0.11, -1.16);
+  \draw[burgundy, thick] (-0.11, -1.55) -- (-0.11, -1.18);
+  \draw[burgundy, thick] (0.11, -1.55) -- (0.11, -1.18);
+
+  % Current arrows
+  \draw[-{Stealth[length=5.5pt]}, burgundy, very thick] (-2.55, 0.42) -- (-1.85, 0.42)
+    node[midway, above, font=\small\bfseries] {$I$};
+  \draw[-{Stealth[length=5.5pt]}, burgundy, very thick] (1.85, 0.42) -- (2.55, 0.42)
+    node[midway, above, font=\small\bfseries] {$I$};
+
+  % Branch current & phase labels
+  \node[above, font=\small] at (0, 1.64) {$\Delta\tilde{\theta}_1$};
+  \node[below, font=\small] at (0, -1.64) {$\Delta\tilde{\theta}_2$};
+  \node[navy, font=\footnotesize] at (-1.10, 1.82) {\texthebrew{צומת 1}};
+  \node[navy, font=\footnotesize] at (-1.10, -1.82) {\texthebrew{צומת 2}};
+
+  % Flux inside ring (out of page)
+  \draw[burgundy, thick] (0, 0.28) circle (4.5pt);
+  \fill[burgundy] (0, 0.28) circle (1.5pt);
+  \node[burgundy, font=\small\bfseries] at (0, -0.22) {$\Phi = B W$};
+  \node[slate, font=\footnotesize] at (0, -0.62) {\texthebrew{שטח $W$}};
+
+  % Dashed integration contour inside bulk of ring
+  \draw[slate, dashed, thick] (0,0) circle (1.365cm);
+  \draw[-{Stealth[length=4.5pt]}, slate, thick] (1.365, -0.05) -- (1.365, 0.12);
+\end{tikzpicture}
+\end{english}
+\caption{מבנה טבעתי של התקן \textenglish{DC SQUID}: שני צמתי ג'וזפסון דקים (כתום) מחוברים במקביל סביב חור בשטח $W$ שדרכו חודר שטף מגנטי $\Phi = BW$. המסלול המרוסק בתוך זרועות העל-מוליך משמש לגזירת תנאי הקוונטיזציה של הפרשי הפאזה $\Delta\tilde{\theta}_1 - \Delta\tilde{\theta}_2 = 2\pi\Phi/\Phi_0 \pmod{2\pi}$.}
+\label{fig:squid-geom}
+\end{figure}
+
+עבור שני צמתים זהים בעלי זרם קריטי $I_{\max}$ כל אחד, הזרם הכולל החוצה את הטבעת משמאל לימין הוא סכום הזרמים בשתי הזרועות:
+\begin{equation}
+\label{eq:squid-sum}
+I = I_{\max}\bigl(\sin\Delta\tilde{\theta}_1 + \sin\Delta\tilde{\theta}_2\bigr).
+\end{equation}
+כאשר שטף מגנטי $\Phi = \oint_{\mathrm{ring}}\mathbf{A}\cdot d\mathbf{l} = B W$ חודר דרך פנים הטבעת, פאזת העל-מוליך נותרת קשיחה בזרועות הנפחיות (שם הזרם מוגבל לשפה ועמוק בתוך הזרוע $\mathbf{v}_s = 0$, כלומר $\nabla\theta = e_*\mathbf{A}$), כך שכל קפיצות הפאזה האינווריאנטיות לכיול מרוכזות בשני הצמתים. דרישת החד-ערכיות של פונקציית הגל סביב הטבעת ($\oint\nabla\theta\cdot d\mathbf{l} = 2\pi n$) לאורך מסלול סגור נגד כיוון השעון (החוצה את צומת~$2$ בכיוון הזרם ואת צומת~$1$ נגד כיוון הזרם) נותנת:
+\begin{align}
+2\pi n &= \oint_{\mathrm{ring}} \nabla\theta\cdot d\mathbf{l}
+= (\Delta\theta_2 - \Delta\theta_1) + e_*\int_{\mathrm{arms}}\mathbf{A}\cdot d\mathbf{l} \nonumber\\
+&= \underbrace{\left(\Delta\theta_2 - e_*\int_2 \mathbf{A}\cdot d\mathbf{l}\right)}_{\Delta\tilde{\theta}_2}
+ - \underbrace{\left(\Delta\theta_1 - e_*\int_1 \mathbf{A}\cdot d\mathbf{l}\right)}_{\Delta\tilde{\theta}_1}
+ + e_*\oint_{\mathrm{ring}}\mathbf{A}\cdot d\mathbf{l}
+= \Delta\tilde{\theta}_2 - \Delta\tilde{\theta}_1 + \frac{2\pi\Phi}{\Phi_0},
+\label{eq:squid-loop}
+\end{align}
+ומכאן הקשר המאלץ בין שני הפרשי הפאזה (עד כדי כפולת $2\pi$ שאינה משפיעה על הסינוס):
+\begin{equation}
+\label{eq:squid-constraint}
+\Delta\tilde{\theta}_1 - \Delta\tilde{\theta}_2 = \frac{2\pi\Phi}{\Phi_0} \pmod{2\pi}.
+\end{equation}
+נסמן את הפאזה הממוצעת $\Delta\theta \equiv \frac{1}{2}(\Delta\tilde{\theta}_1 + \Delta\tilde{\theta}_2)$, כך ש-$\Delta\tilde{\theta}_1 = \Delta\theta + \frac{\pi\Phi}{\Phi_0}$ ו-$\Delta\tilde{\theta}_2 = \Delta\theta - \frac{\pi\Phi}{\Phi_0}$. הצבה ב-\eqref{eq:squid-sum} ושימוש בזהות הטריגונומטרית $\sin(\alpha+\beta) + \sin(\alpha-\beta) = 2\sin\alpha\cos\beta$ מניבים את תבנית ההתאבכות של ה-\textenglish{SQUID}.
+
+\begin{defbox}[breakable=false]{תבנית ההתאבכות של התקן \textenglish{DC SQUID}}
+הזרם הכולל והזרם הקריטי המרבי של \textenglish{DC SQUID} סימטרי (בהזנחת השטף הזעיר החודר בתוך כל צומת בודד) נתונים על ידי:
+\begin{equation}
+\label{eq:squid-current}
+I = I_{\max}\left[\sin\!\left(\Delta\theta + \frac{\pi\Phi}{\Phi_0}\right) + \sin\!\left(\Delta\theta - \frac{\pi\Phi}{\Phi_0}\right)\right]
+= 2 I_{\max}\cos\!\left(\frac{\pi\Phi}{\Phi_0}\right)\sin(\Delta\theta),
+\end{equation}
+ולאחר מיקסום ביחס לפאזה הממוצעת $\Delta\theta$:
+\begin{equation}
+\label{eq:squid-imax}
+\tilde{I}_{\max}(\Phi) = 2 I_{\max}\left|\cos\!\left(\frac{\pi\Phi}{\Phi_0}\right)\right|.
+\end{equation}
+הזרם הקריטי מגיע למקסימום $2 I_{\max}$ בכפולות שלמות $\Phi = n\Phi_0$, ומתאפס בהתאבכות הורסת מלאה בחצאי קוונטות שטף $\Phi = \bigl(n + \frac{1}{2}\bigr)\Phi_0$.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.95\textwidth]{figures/fig_fraunhofer_squid.pdf}
+\end{english}
+\caption{השוואה בין תבנית העקיפה של צומת ג'וזפסון יחיד להתאבכות בהתקן \textenglish{DC SQUID}: (סעיף \textenglish{(a)}) תבנית פראונהופר $|\mathrm{sinc}(\Phi/\Phi_0)|$ הדועכת כ-$1/\Phi$ עם אפסים ב-$\Phi/\Phi_0 = \pm 1, \pm 2, \dots$; (סעיף \textenglish{(b)}) תבנית $|\cos(\pi\Phi/\Phi_0)|$ של \textenglish{SQUID} אידיאלי (כחול) שאינה דועכת ומתאפסת בחצאי קוונטות שטף ($\pm\frac{1}{2}, \pm\frac{3}{2},\dots$), לצד האפנון האיטי במעטפת פראונהופר (אדום מרוסק) כשמביאים בחשבון את השטח הסופי של כל צומת. הנקודה הכתומה מדגימה נקודת עבודה על הדופן התלולה לחישת שטף ברגישות מרבית.}
+\label{fig:fraunhofer-squid}
+\end{figure}
+
+שני היבטים נוספים של ההתנהגות~\eqref{eq:squid-imax} מודגמים באיור~\ref{fig:fraunhofer-squid} (סעיף~\textenglish{(b)}): ראשית, היעדר הדעיכה של האמפליטודה ב-\eqref{eq:squid-imax} נובע מהזנחת השטף המגנטי החודר דרך שטח המחסום הסופי של כל צומת בודד. אם משקללים גם שטף משני זה $\Phi_{\mathrm{jj}} \ll \Phi$, תבנית הקוסינוס המהירה מוכפלת במעטפת פראונהופר איטית $|\mathrm{sinc}(\Phi_{\mathrm{jj}}/\Phi_0)|$ — האנלוג המדויק להתאבכות שני סדקים בעלי רוחב סופי באופטיקה. שנית, לצורכי מגנטומטריה רגישה במיוחד, "מחנים" את ההתקן בעזרת שדה הטיה קטן בנקודת עבודה על הדופן התלולה של עקומת $|\cos(\pi\Phi/\Phi_0)|$ (בסביבת $\Phi/\Phi_0 \approx \frac{1}{4}$ או $\frac{3}{4}$), שם הנגזרת $|d\tilde{I}_{\max}/d\Phi|$ גדולה במיוחד, וכך כל שינוי זעיר בשטף --- אף שבריר זעיר של $\Phi_0$ --- מתורגם לאות מתח או זרם מדיד, והופך את ה-\textenglish{SQUID} לאחד מגלאי השדה המגנטי הרגישים ביותר הקיימים.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{5.7cm} R{5.7cm} R{3.6cm}}
+\toprule
+\textbf{התקן \textenglish{DC SQUID}} & \textbf{צומת ג'וזפסון יחיד} & \textbf{מאפיין} \\
+\midrule
+שטח הטבעת $W$ (ניתן להגדלה מאקרוסקופית) & שטח המחסום $L_y(\delta + 2\lambda)$ (קטן, מוגבל ב-$\delta \lesssim \xi$) & שטח לכידת השטף \\
+$2 I_{\max}\left|\cos(\pi\Phi/\Phi_0)\right|$ (במעטפת פראונהופר איטית) & $I_c(0)\left|\frac{\sin(\pi\Phi/\Phi_0)}{\pi\Phi/\Phi_0}\right|$ & תלות הזרם הקריטי בשטף \\
+$\Phi = \bigl(n + \frac{1}{2}\bigr)\Phi_0$ & $\Phi = n\Phi_0 \quad (n \neq 0)$ & מיקום האפסים \\
+התאבכות שני סדקים (מגנטומטר אולטרה-רגיש) & עקיפת סדק יחיד (הוכחת קוהרנטיות פאזה) & אנלוגיה אופטית ויישום עיקרי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין צומת ג'וזפסון יחיד בשדה מגנטי לבין התקן \textenglish{DC SQUID}.}
+\label{tab:jj-vs-squid}
+\end{table}
+
+% ============================================================
+% CHAPTER 4: INTRO TO BCS THEORY
+% ============================================================
+\clearpage
+
+\section{מבוא לתורת \textenglish{BCS} --- מקור המשיכה האפקטיבית וההמילטוניאן המצומצם}
+\label{sec:bcs-intro}
+
+\subsection[מן התיאור המאקרוסקופי אל המיקרוסקופי ואינטראקציית אלקטרון--אלקטרון]{מן התיאור המאקרוסקופי אל המיקרוסקופי ואינטראקציית אלקטרון--אלקטרון\timestamp{01:31:50}}
+
+עד כה התמקד הקורס בתיאור מאקרוסקופי ופנומנולוגי: פתחנו בפעולה של בוזונים בעלי אינטראקציה דוחה, ראינו כי בהתעבותם מתקבל על-נוזל השובר סימטריית $\mathrm{U}(1)$ גלובלית עם אופן גולדסטון, קשיחות פאזה ומערבולות; משכיולנו את התיאוריה לשדה אלקטרומגנטי ("טעינת הבוזונים") נעלמה שבירת הסימטריה והוחלפה במנגנון אנדרסון--היגס ובאפקט מייסנר שבו הפוטון מקבל מסה וכל העירורים הם בעלי פער; ובגבול הסטטי צמחה תורת גינצבורג--לנדאו שהסבירה בהצלחה כבירה את סוגי העל-מוליכים, השדות הקריטיים, מערבולות אבריקוסוב ואפקט ג'וזפסון.
+
+אף על פי כן, מעל התיאור הפנומנולוגי ריחפה שאלת יסוד מיקרוסקופית: \textbf{נושאי המטען במתכת הם אלקטרונים --- פרמיונים הדוחים זה את זה באינטראקציה קולונית חזקה --- ואם כן, מהם אותם בוזונים מתעבים?} את המענה לכך סיפקה בשנת 1957 תורת ברדין--קופר--שריפר (\textenglish{BCS}): האלקטרונים סביב משטח פרמי יוצרים זוגות קשורים (\textbf{זוגות קופר}) בעלי מטען $e_* = 2e$, שהם הבוזונים האפקטיביים של תורת גינצבורג--לנדאו. תנאי הכרחי להיווצרות זוגות אלו הוא קיום אינטראקציה אפקטיבית \textbf{מושכת} בין אלקטרונים, ועל כן נבחן תחילה כיצד צומחת משיכה מתוך מערכת שבה הכוחות היסודיים הם אלקטרוסטטיים.
+
+נתבונן בתהליך פיזור כללי של שני אלקטרונים בעלי ארבע-תנעים $k = (\omega_n, \mathbf{k})$ ו-$k' = (\omega_{n'}, \mathbf{k}')$ וספינים $\sigma, \sigma'$, המחליפים ארבע-תנע $q = (\Omega_m, \mathbf{q})$ (הכולל הן העברת תנע מרחבי $\mathbf{q}$ והן העברת אנרגיה/תדירות $\Omega$) ויוצאים במצבים $k+q$ ו-$k'-q$ תוך שימור ספין. בפורמליזם הפעולה האוקלידית (בנרמול פורייה $\psi(\tau) = \sqrt{T}\sum_{\omega_n} e^{-i\omega_n\tau}\psi_{\omega_n}$), אינטראקציית צפיפות--צפיפות כללית זו נכתבת:
+\begin{equation}
+\label{eq:bcs-sint}
+S_I[\bar\psi, \psi] = \frac{T}{2 L^3} \sum_{\substack{k, k', q \\ \sigma, \sigma'}} \Gamma(q)\,\bar\psi_{k+q,\sigma}\bar\psi_{k'-q,\sigma'}\psi_{k',\sigma'}\psi_{k,\sigma},
+\end{equation}
+כאשר סדר שדות הגרסמן שווה זהותית ל-$\bar\psi_{k+q,\sigma}\psi_{k,\sigma}\bar\psi_{k'-q,\sigma'}\psi_{k',\sigma'}$ (מכפלת שתי צפיפויות; העברת $\psi_{k,\sigma}$ על פני שני שדות גרסמן כופלת ב-$(-1)^2 = +1$). קדקוד האינטראקציה $\Gamma(q)$ מתפרק לשתי תרומות מרכזיות (איור~\ref{fig:feynman-phonon}, סעיף~\textenglish{(a)}):
+\begin{equation}
+\label{eq:gamma-decomp}
+\Gamma(\Omega, \mathbf{q}) = V_C(\Omega, \mathbf{q}) + V_{\mathrm{ph}}(\Omega, \mathbf{q}).
+\end{equation}
+התרומה הראשונה היא \textbf{דחיית קולון הישירה}. בריק התמרת הפורייה של אינטראקציית $1/r$ היא $4\pi e^2 / q^2$, אך במתכת בעלת משטח פרמי אלקטרוני ההולכה ממסכים את המטען. באנרגיות הנמוכות בהרבה מאנרגיית פרמי ומתדירות הפלזמה ($\Omega \ll \omega_p$), קירוב תומאס--פרמי (\textenglish{Thomas--Fermi screening}, או סיכום לולאות הקיטוב האלקטרוניות ב-\textenglish{RPA}) נותן אינטראקציה דוחה קצרת-טווח ומיידית בקירוב:
+\begin{equation}
+\label{eq:thomas-fermi}
+V_C(\mathbf{q}) \approx \frac{4\pi e^2}{q^2 + q_{\mathrm{TF}}^2},
+\qquad
+q_{\mathrm{TF}}^2 = 8\pi e^2 N(0),
+\end{equation}
+כאשר $q_{\mathrm{TF}}$ הוא וקטור הגל של מיסוך תומאס--פרמי ו-$N(0)$ היא צפיפות המצבים לספין אחד באנרגיית פרמי.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.88]
+  % ---- Panel (a): 4-fermion vertex decomposition ----
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\small\bfseries] at (-1.75, 2.72) {(a)};
+    \node[anchor=center, font=\small] at (3.00, 2.72) {\texthebrew{פירוק קדקוד הפיזור $\Gamma(q)$}};
+
+    % Full vertex Gamma_q
+    \draw[navy, thick] (-0.95, 0.25) -- (-0.25, 0.85);
+    \draw[navy, thick] (-0.25, 1.25) -- (-0.95, 1.85);
+    \draw[navy, thick] (0.95, 0.25) -- (0.25, 0.85);
+    \draw[navy, thick] (0.25, 1.25) -- (0.95, 1.85);
+    \draw[-{Stealth[length=4pt]}, navy] (-0.68, 0.48) -- (-0.50, 0.64);
+    \draw[-{Stealth[length=4pt]}, navy] (-0.50, 1.46) -- (-0.68, 1.62);
+    \draw[-{Stealth[length=4pt]}, navy] (0.68, 0.48) -- (0.50, 0.64);
+    \draw[-{Stealth[length=4pt]}, navy] (0.50, 1.46) -- (0.68, 1.62);
+    \fill[navy!14] (0, 1.05) circle (0.37cm);
+    \draw[navy, thick] (0, 1.05) circle (0.37cm);
+    \node[navy, font=\footnotesize\bfseries] at (0, 1.05) {$\Gamma_q$};
+    \node[below left, font=\scriptsize] at (-0.88, 0.26) {$k,\sigma$};
+    \node[above left, font=\scriptsize] at (-0.88, 1.84) {$k+q,\sigma$};
+    \node[below right, font=\scriptsize] at (0.88, 0.26) {$k',\sigma'$};
+    \node[above right, font=\scriptsize] at (0.88, 1.84) {$k'-q,\sigma'$};
+
+    \node[font=\normalsize] at (1.92, 1.05) {$=$};
+
+    % Direct screened Coulomb
+    \begin{scope}[xshift=3.25cm]
+      \draw[navy, thick] (-0.70, 0.35) -- (0.0, 1.05) -- (-0.70, 1.75);
+      \draw[navy, thick] (0.70, 0.35) -- (0.0, 1.05) -- (0.70, 1.75);
+      \fill[burgundy] (0.0, 1.05) circle (2.2pt);
+      \node[above, font=\scriptsize, burgundy] at (0.0, 1.80) {\texthebrew{קולון ממוסך}};
+      \node[below, font=\scriptsize, burgundy] at (0.0, 0.16) {$\dfrac{4\pi e^2}{q^2 + q_{\mathrm{TF}}^2}$};
+    \end{scope}
+
+    \node[font=\normalsize] at (4.45, 1.05) {$+$};
+
+    % Phonon exchange
+    \begin{scope}[xshift=6.05cm]
+      \draw[navy, thick] (-1.00, 0.35) -- (-0.42, 1.05) -- (-1.00, 1.75);
+      \draw[navy, thick] (1.00, 0.35) -- (0.42, 1.05) -- (1.00, 1.75);
+      \draw[ochre, very thick, decorate, decoration={snake, amplitude=1.8pt, segment length=5.0pt}]
+        (-0.42, 1.05) -- (0.42, 1.05);
+      \fill[ochre] (-0.42, 1.05) circle (2pt);
+      \fill[ochre] (0.42, 1.05) circle (2pt);
+      \node[above, font=\scriptsize, ochre] at (0.0, 1.18) {$q$};
+      \node[above, font=\scriptsize, ochre] at (0.0, 1.80) {\texthebrew{חילוף פונון}};
+      \node[below, font=\scriptsize, ochre] at (0.0, 0.16) {$-\dfrac{|g_{\mathbf{q}}|^2}{-\Omega^2 + \omega_{\mathbf{q}}^2}$};
+    \end{scope}
+  \end{scope}
+
+  % ---- Panel (b): 1D longitudinal ion displacement (gradient coupling) ----
+  \begin{scope}[xshift=8.55cm]
+    \node[anchor=west, font=\small\bfseries] at (-0.1, 2.72) {(b)};
+    \node[anchor=center, font=\small] at (3.00, 2.72) {\texthebrew{דחיסת יונים אורכית ($\mathbf{q}\parallel\mathbf{u}$)}};
+
+    % q || u indicator cleanly above equilibrium row
+    \draw[-{Stealth[length=4.5pt]}, navy, thick] (0.35, 2.15) -- (1.35, 2.15)
+      node[right, font=\scriptsize] {$\mathbf{q} \parallel \mathbf{u}$};
+
+    % Equilibrium positions
+    \foreach \i in {0,...,8} {
+      \fill[slate!55] (0.2 + 0.65*\i, 1.44) circle (1.6pt);
+    }
+    \node[above, font=\scriptsize, slate] at (2.8, 1.54) {\texthebrew{מצב שיווי משקל}};
+
+    % Displaced ions (longitudinal wave)
+    \foreach \x/\dx in {0.2/0.0, 0.85/0.16, 1.50/0.25, 2.15/0.18, 2.80/0.0, 3.45/-0.18, 4.10/-0.25, 4.75/-0.16, 5.40/0.0} {
+      \draw[slate!40, dotted] (\x, 1.40) -- (\x, 0.66);
+      \fill[navy] (\x+\dx, 0.66) circle (3.2pt);
+      \ifdim\dx pt=0pt\else
+        \draw[shortarrow, burgundy] (\x, 0.96) -- (\x+\dx, 0.96);
+      \fi
+    }
+
+    % Highlight compression region around center
+    \draw[ochre, thick, dashed, rounded corners=3pt] (1.92, 0.40) rectangle (3.68, 0.88);
+    \node[below, font=\scriptsize, ochre] at (2.80, 0.30) {\texthebrew{עודף צפיפות מטען חיובי ($\nabla\cdot\mathbf{u} < 0$)}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{המנגנון המיקרוסקופי לאינטראקציית אלקטרון--אלקטרון במתכת: (סעיף \textenglish{(a)}) פירוק קדקוד הפיזור $\Gamma(q)$ לדחיית קולון ממוסכת ולחילוף פונון אקוסטי; (סעיף \textenglish{(b)}) שרשרת יונים חד-ממדית המדגימה כי הזזה אורכית ($\mathbf{q} \parallel \mathbf{u}$) יוצרת דחיסה מקומית של מטען היונים החיובי ($\phi \propto \nabla\cdot\mathbf{u}$), המצומדת לצפיפות האלקטרונים.}
+\label{fig:feynman-phonon}
+\end{figure}
+
+\subsection[פונונים אקוסטיים אורכיים, אינטגרציה גאוסית ופיגור]{פונונים אקוסטיים אורכיים, אינטגרציה גאוסית ופיגור (\textenglish{Retardation})\timestamp{01:39:41}}
+
+התרומה השנייה בקדקוד~\eqref{eq:gamma-decomp} היא חילוף \textbf{פונון} --- קוונט של תנודות הסריג היוני --- והיא תרומה \textbf{מושכת} (שלילית) באנרגיות נמוכות, שכן תהליך החלפה מסדר שני בהפרעה מוריד בדרך כלל את אנרגיית מצב היסוד. על-מוליכים יסודיים רבים כגון עופרת ($\mathrm{Pb}$) וניוביום ($\mathrm{Nb}$) מתגבשים בסריג בראווה פשוט (אטום אחד לתא יחידה ללא בסיס), ולכן \textbf{אין להם כלל פונונים אופטיים}, אלא פונונים אקוסטיים בלבד (במערכות מורכבות בעלות בסיס רב-אטומי הן פונונים אקוסטיים והן פונונים אופטיים יכולים לתרום לצימוד).
+
+כיצד בדיוק מצטמד הפונון לצפיפות האלקטרונים? תנודת הסריג מתוארת על ידי שדה ההזזה הווקטורי $\mathbf{u}(\mathbf{r})$ של היונים משיווי משקל. מאחר שצפיפות האלקטרונים היא סקלר, לא ניתן לצמד אליה וקטור $\mathbf{u}$ במישרין מבלי לשבור את סימטריית הסיבוב; הצימוד הסקלרי הפשוט ביותר שומר הסימטריה הוא \textbf{צימוד גרדיאנט} (\textenglish{gradient coupling}) לדיברגנץ $\nabla\cdot\mathbf{u}$, שבמרחב התנע הוא המכפלה הפנימית $i\mathbf{q}\cdot\mathbf{u}_{\mathbf{q}}$:
+\begin{equation}
+\label{eq:el-ph-coupling}
+S_{\mathrm{el\text{-}ph}} = \sum_{k,q,\sigma} g_{\mathbf{q}}\,\phi_q\,\bar\psi_{k+q,\sigma}\psi_{k,\sigma},
+\qquad
+\phi_q \equiv i\mathbf{q}\cdot\mathbf{u}_q.
+\end{equation}
+משמעותו הפיזיקלית של השדה הסקלרי $\phi_q = i\mathbf{q}\cdot\mathbf{u}_q$ פשוטה ומוחשית (איור~\ref{fig:feynman-phonon}, סעיף~\textenglish{(b)}): רק רכיב ההזזה \textbf{האורכי} המקביל לכיוון וקטור הגל ($\mathbf{q}\parallel\mathbf{u}$) יוצר שינוי בנפח המקומי ובצפיפות היונים החיוביים, המושך אליו אלקטרונים. לעומת זאת, תנודת גזירה רוחבית ($\mathbf{q}\perp\mathbf{u}$) אינה משנה את צפיפות המטען היוני לסדר ראשון. לפיכך במתכת פשוטה האופן המצומד הוא \textbf{הפונון האקוסטי האורכי} (\textenglish{LA}).
+
+באורך גל ארוך, פעולת הפונונים האקוסטיים החופשיים היא פעולת גלים עם מהירות קול $v_s$ (או יחס נפיצה כללי $\omega_{\mathbf{q}}$, כאשר $\omega_{\mathbf{q}} \simeq v_s q$ סמוך לנקודת $\Gamma$):
+\begin{equation}
+\label{eq:phonon-action}
+S_\phi = \frac{1}{2}\sum_q \phi_{-q}\bigl(\Omega_m^2 + \omega_{\mathbf{q}}^2\bigr)\phi_q
+\quad\xrightarrow{i\Omega_m \to \Omega + i0^+}\quad
+\frac{1}{2}\sum_q \phi_{-q}\bigl(-\Omega^2 + \omega_{\mathbf{q}}^2\bigr)\phi_q.
+\end{equation}
+אינטגרציה גאוסית (השלמה לריבוע) על שדה הפונון $\phi_q$ מתוך $S_\phi + S_{\mathrm{el\text{-}ph}}$ יוצרת אינטראקציה אפקטיבית בת ארבעה פרמיונים שפרופגטור הפונון עומד במרכזה:
+\begin{equation}
+\label{eq:vph-propagator}
+V_{\mathrm{ph}}(i\Omega_m, \mathbf{q}) = -\frac{|g_{\mathbf{q}}|^2}{\Omega_m^2 + \omega_{\mathbf{q}}^2},
+\qquad
+V_{\mathrm{ph}}(\Omega, \mathbf{q}) = -\frac{|g_{\mathbf{q}}|^2}{-\Omega^2 + \omega_{\mathbf{q}}^2}.
+\end{equation}
+
+\begin{aibox}[breakable=false]{השלמה לריבוע באינטגרל המסלול וגבול $q \to 0$ הסופי}
+נסמן בקיצור את אופרטור צפיפות האלקטרונים $\rho_q \equiv \sum_{k,\sigma}\bar\psi_{k+q,\sigma}\psi_{k,\sigma}$ (כך ש-$\rho_{-q} = \rho_q^*$). הפעולה האוקלידית התלויה ב-$\phi$ היא:
+\begin{align*}
+S_\phi + S_{\mathrm{el\text{-}ph}}
+&= \frac{1}{2}\sum_q \left[\bigl(\Omega_m^2 + \omega_{\mathbf{q}}^2\bigr)|\phi_q|^2 + g_{\mathbf{q}}\phi_q\rho_{-q} + g_{-\mathbf{q}}\phi_{-q}\rho_q\right] \\
+&= \frac{1}{2}\sum_q \bigl(\Omega_m^2 + \omega_{\mathbf{q}}^2\bigr)\left|\phi_q + \frac{g_{-\mathbf{q}}\rho_q}{\Omega_m^2 + \omega_{\mathbf{q}}^2}\right|^2
+  - \frac{1}{2}\sum_q \frac{|g_{\mathbf{q}}|^2}{\Omega_m^2 + \omega_{\mathbf{q}}^2}\rho_q\rho_{-q}.
+\end{align*}
+אינטגרציה על $\phi_q$ מסלקת את האיבר הריבועי המוסט ומותירה במדויק את תרומת המשיכה~\eqref{eq:vph-propagator} עם הסימן השלילי. יתר על כן, מאחר שהגדרת צימוד הגרדיאנט מניבה $|g_{\mathbf{q}}|^2 = (D^2/\rho_{\mathrm{ion}})\,q^2$ (כאשר $D$ פוטנציאל הדפורמציה ו-$\rho_{\mathrm{ion}}$ צפיפות המסה היונית) ו-$\omega_{\mathbf{q}} = v_s q$, בגבול הסטטי $\Omega = 0$ מצטמצם $q^2$ ומתקבל גבול \textbf{סופי} ובלתי תלוי ב-$q$: $V_{\mathrm{ph}}(0,\mathbf{q}) = -D^2/(\rho_{\mathrm{ion}} v_s^2)$.
+\end{aibox}
+
+בחינת סך האינטראקציה $\Gamma(\Omega) = V_C + V_{\mathrm{ph}}(\Omega)$ כתלות בתדירות הממשית $\Omega$ (איור~\ref{fig:phonon-int}) חושפת את תופעת ה\textbf{פיגור} (\textenglish{retardation}), שהיא המפתח להיווצרות משיכה אפקטיבית:
+\begin{itemize}
+  \item \textbf{תדירויות גבוהות ($\Omega \gg \omega_D$):} הפונונים כבדים מדי מכדי להגיב לשינויים מהירים, כך ש-$V_{\mathrm{ph}} \sim +|g_{\mathbf{q}}|^2/\Omega^2 \to 0$, ונותרת דחיית קולון הממוסכת $\Gamma(\Omega) \to \sim 4\pi e^2 / q_{\mathrm{TF}}^2 > 0$.
+  \item \textbf{רוחב הפס הפונוני $\omega_D$:} איור~\ref{fig:phonon-int} (סעיף~\textenglish{(a)}) מציג את יחס הנפיצה האקוסטי (ענף אורכי \textenglish{LA} וענף רוחבי \textenglish{TA}) במתכת בראווה דוגמת ניוביום, שבו ספקטרום הפונונים תחום ברוחב פס אופייני --- \textbf{תדירות דביי} $\omega_D$ (בניוביום כ-$300\,\mathrm{cm}^{-1} \approx 37\,\mathrm{meV} \sim 400\,\mathrm{K}$). לאחר מיצוע זוויתי וריסון, קוטב התהודה ב-$\Omega = \omega_{\mathbf{q}}$ נמרח למעבר חד סביב $\Omega \sim \omega_D$.
+  \item \textbf{תדירויות נמוכות ($\Omega \ll \omega_D$) ורנורמליזציה:} מתחת ל-$\omega_D$ תורם הפונון הפחתה משמעותית, $\Gamma(\Omega) \sim \frac{4\pi e^2}{q_{\mathrm{TF}}^2} - \frac{|g_{\mathbf{q}}|^2}{(v_s q)^2}$. אף שהדחייה הגולמית עשויה עדיין לעלות על משיכת הפונונים, אינטגרציה על דרגות החופש האלקטרוניות באנרגיות הגבוהות שבין $\omega_D$ ל-$\epsilon_F$ (מנגנון הרנורמליזציה של מורל--אנדרסון, המטופל במלואו במסגרת תורת אליאשברג) מדכאת משמעותית את הדחייה הקולונית המיידית בעוד משיכת הפונונים המפגרת אינה מדוכאת באותה מידה. התוצאה היא אינטראקציה אפקטיבית \textbf{מושכת} ($\Gamma_{\mathrm{eff}}(\Omega) < 0$) בחלון האנרגיות הנמוכות $|\Omega| < \omega_D$ (האזור המוצלל הכתום באיור~\ref{fig:phonon-int}, סעיף~\textenglish{(b)}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_phonon_interaction.pdf}
+\end{english}
+\caption{מקור המשיכה המתווכת פונונים: (סעיף \textenglish{(a)}) סכימת יחס הנפיצה הפונוני של מתכת בראווה דמוית ניוביום (ענפים אקוסטיים בלבד: \textenglish{LA} בכחול, \textenglish{TA} באדום מרוסק), התחום בתדירות דביי $\omega_D$; (סעיף \textenglish{(b)}) האינטראקציה האפקטיבית $\Gamma(\Omega)$ כתלות בתדירות: הסכום הגולמי המרוסן (כחול) מול האינטראקציה לאחר רנורמליזציה באנרגיות גבוהות (אדום), היורדת לתחום המשיכה ($\Gamma < 0$, הצללה כתומה) עבור $\Omega < \omega_D$, ומודל המדרגה האפקטיבי של \textenglish{BCS} (כתום מרוסק).}
+\label{fig:phonon-int}
+\end{figure}
+
+\subsection[המילטוניאן BCS המצומצם ושיקולי מרחב הפאזות סביב משטח פרמי]{המילטוניאן \textenglish{BCS} המצומצם ושיקולי מרחב הפאזות סביב משטח פרמי\timestamp{01:54:54}}
+
+מבוססת על ההבנה שהמשיכה האפקטיבית פועלת רק בתחום אנרגיות מוגבל מתחת ל-$\omega_D$, מציעה תורת \textenglish{BCS} המילטוניאן אפקטיבי החי אך ורק בקליפת עירורים צרה סביב אנרגיית פרמי $|\varepsilon_{\mathbf{k}}| < \omega_D$ (כאשר כל המצבים מחוץ לקליפה זו כבר עברו אינטגרציה והוטמעו ברנורמליזציית הפרמטרים).
+
+המפתח לתוקפה של תיאוריה אפקטיבית זו הוא \textbf{הפרדת הסקאלות הקיצונית} במתכות: אנרגיית פרמי הטיפוסית היא $\epsilon_F \sim 10^4\text{--}10^5\,\mathrm{K}$ (לדוגמה $\epsilon_F \approx 5.3\,\mathrm{eV} \approx 6.15\times 10^4\,\mathrm{K}$), בעוד תדירות דביי של הפונונים היא $\omega_D \sim 200\text{--}400\,\mathrm{K}$. היחס חסר הממדים ביניהן --- \textbf{פרמטר מיגדל} (\textenglish{Migdal parameter}) --- קטן בלפחות שני סדרי גודל:
+\begin{equation}
+\label{eq:migdal}
+\frac{\omega_D}{\epsilon_F} \sim 10^{-2} \ll 1.
+\end{equation}
+כתוצאה מ-\eqref{eq:migdal}, הקליפה הפעילה סביב משטח פרמי דקיקה ביותר, בעובי תנע $2k_D = 2\omega_D/v_F \ll k_F$, ובתוכה ניתן ללניאר במדויק את יחס הנפיצה האלקטרוני (ביחס לאנרגיית פרמי):
+\begin{equation}
+\label{eq:linear-disp}
+\varepsilon_{\mathbf{k}} \approx v_F (k - k_F), \qquad |\varepsilon_{\mathbf{k}}| < \omega_D.
+\end{equation}
+
+יתר על כן, הדרישה הקינמטית שכל האלקטרונים המשתתפים בפיזור (שני הנכנסים ושני היוצאים) ייוותרו כולם בתוך הקליפה הדקיקה $|\varepsilon| < \omega_D$ מגבילה בצורה דרמטית את ערוצי הפיזור האפשריים מבין סכום התנעים הכללי $(k, k', q)$ (איור~\ref{fig:fermi-bcs}). ישנם שלושה ערוצים בלבד השומרים על כל ארבעת התנעים בתוך הקליפה:
+\begin{enumerate}
+  \item \textbf{פיזור קדימה (צפיפות--צפיפות, $\mathbf{q} \approx 0$):} שני אלקטרונים $\mathbf{k}, \mathbf{k}'$ מתפזרים עם שינוי תנע זעיר חזרה אל עצמם ($\mathbf{k} \to \mathbf{k}$, $\mathbf{k}' \to \mathbf{k}'$).
+  \item \textbf{פיזור חילוף (\textenglish{exchange}, $\mathbf{k}' - \mathbf{k} \approx \mathbf{q}$):} שני האלקטרונים מחליפים ביניהם את התנעים ($\mathbf{k} \to \mathbf{k}'$, $\mathbf{k}' \to \mathbf{k}$). שני הערוצים הראשונים הם שוליים (\textenglish{marginal}) בנוזל פרמי: הם מרנרמלים פרמטרים כמו מסה אפקטיבית ודחיסות (פרמטרי לנדאו), אך אינם יוצרים אי-יציבות לעל-מוליכות.
+  \item \textbf{פיזור \textenglish{BCS} (זוגות אנטיפודיים, $\mathbf{k}' = -\mathbf{k}$):} כאשר שני האלקטרונים הנכנסים נמצאים בנקודות \textbf{אנטיפודיות} (הפוכות בדיוק) על משטח פרמי, תנע מרכז המסה שלהם מתאפס ($\mathbf{P} = \mathbf{k} + \mathbf{k}' = 0$), ואז הם יכולים להתפזר עם העברת תנע גדולה אל \textbf{כל} זוג אנטיפודי אחר $(\mathbf{p}, -\mathbf{p})$ על פני מלוא הזווית המרחבית של הקליפה הדקה, בלי לחרוג ממנה כלל!
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % ---- Panel (a): Linearized dispersion & Debye energy window ----
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\small\bfseries] at (-2.95, 3.12) {(a)};
+    \node[anchor=center, font=\small] at (0.35, 3.12) {\texthebrew{ליניאריזציה בחלון $2\omega_D$ סביב $\epsilon_F$}};
+
+    % Axes
+    \draw[-{Stealth[length=4.5pt]}, slate] (-2.55, 0) -- (2.65, 0) node[right, font=\footnotesize] {$k$};
+    \draw[-{Stealth[length=4.5pt]}, slate] (0, -0.15) -- (0, 2.58) node[right, font=\footnotesize] {$\epsilon(k)$};
+
+    % Shaded Debye window around E_F = 1.55 (width +/- 0.25)
+    \fill[ochre!22] (-2.4, 1.30) rectangle (2.4, 1.80);
+    \draw[burgundy, thick] (-2.4, 1.55) -- (2.4, 1.55);
+    \draw[ochre, dashed, thin] (-2.4, 1.30) -- (2.4, 1.30);
+    \draw[ochre, dashed, thin] (-2.4, 1.80) -- (2.4, 1.80);
+
+    % Parabola E(k) = 0.52 * k^2
+    \draw[navy, very thick, domain=-2.15:2.15, samples=80] plot (\x, {0.52*(\x)^2});
+
+    % Highlight thin momentum intervals around +-k_F
+    \fill[navy!18] (1.58, 0) rectangle (1.86, 1.30);
+    \fill[navy!18] (-1.86, 0) rectangle (-1.58, 1.30);
+    \draw[slate, dotted] (1.726, 0) -- (1.726, 1.55);
+    \draw[slate, dotted] (-1.726, 0) -- (-1.726, 1.55);
+    \node[below, font=\footnotesize] at (1.726, 0) {$k_F$};
+    \node[below, font=\footnotesize] at (-1.726, 0) {$-k_F$};
+
+    % E_F arrow
+    \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, burgundy] (2.25, 0) -- (2.25, 1.55)
+      node[midway, right, font=\footnotesize] {$\epsilon_F$};
+    % 2*omega_D bracket
+    \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, ochre] (-2.28, 1.30) -- (-2.28, 1.80)
+      node[midway, left, font=\footnotesize] {$2\omega_D$};
+  \end{scope}
+
+  % ---- Panel (b): Thin Fermi shell & antipodal BCS pair scattering ----
+  \begin{scope}[xshift=7.65cm, yshift=1.18cm]
+    \node[anchor=west, font=\small\bfseries] at (-3.05, 1.94) {(b)};
+    \node[anchor=center, font=\small] at (0.55, 1.94) {\texthebrew{פיזור \textenglish{BCS} אנטיפודי בקליפת פרמי}};
+
+    % Thin Debye shell
+    \fill[ochre!22, even odd rule] (0,0) circle (1.36cm) (0,0) circle (1.00cm);
+    \draw[ochre, dashed, thin] (0,0) circle (1.36cm);
+    \draw[ochre, dashed, thin] (0,0) circle (1.00cm);
+    \draw[navy, very thick] (0,0) circle (1.18cm);
+
+    % Axes kx, ky, kz dot
+    \draw[-{Stealth[length=4pt]}, slate] (-1.85, 0) -- (1.85, 0) node[right, font=\footnotesize] {$k_x$};
+    \draw[-{Stealth[length=4pt]}, slate] (0, -1.62) -- (0, 1.56) node[right, font=\footnotesize] {$k_y$};
+    \draw[slate, fill=white] (0,0) circle (2.8pt);
+    \fill[slate] (0,0) circle (1.0pt);
+    \node[below right, font=\scriptsize, slate] at (0.04, -0.02) {$k_z$};
+
+    % Antipodal pair (k, -k)
+    \draw[-{Stealth[length=5pt]}, navy, thick] (0,0) -- (22:1.18cm)
+      node[right, font=\footnotesize\bfseries] {$\mathbf{k}\uparrow$};
+    \draw[-{Stealth[length=5pt]}, navy, thick] (0,0) -- (202:1.18cm)
+      node[left, font=\footnotesize\bfseries] {$-\mathbf{k}\downarrow$};
+
+    % Scattered antipodal pair (p, -p)
+    \draw[-{Stealth[length=5pt]}, burgundy, thick] (0,0) -- (115:1.18cm)
+      node[above left, font=\footnotesize\bfseries] {$\mathbf{p}\uparrow$};
+    \draw[-{Stealth[length=5pt]}, burgundy, thick] (0,0) -- (295:1.18cm)
+      node[below right, font=\footnotesize\bfseries] {$-\mathbf{p}\downarrow$};
+
+    % Curved scattering arrows inside shell
+    \draw[-{Stealth[length=4.5pt]}, ochre, very thick] (28:1.18cm) arc (28:109:1.18cm);
+    \draw[-{Stealth[length=4.5pt]}, ochre, very thick] (208:1.18cm) arc (208:289:1.18cm);
+
+    % Shell width annotation
+    \draw[{Stealth[length=2.8pt]}-{Stealth[length=2.8pt]}, slate] (-35:1.00cm) -- (-35:1.36cm);
+    \node[font=\scriptsize, slate] at (-35:1.68cm) {$2k_D$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מרחב הפאזות של תורת \textenglish{BCS}: (סעיף \textenglish{(a)}) יחס הנפיצה האלקטרוני וליניאריזציה שלו בתוך חלון האנרגיות הדק $2\omega_D \ll \epsilon_F$ סביב רמת פרמי; (סעיף \textenglish{(b)}) קליפת פרמי הדקה בעובי $2k_D = 2\omega_D/v_F$ במרחב התנע, שבה זוג אנטיפודי $(\mathbf{k}\uparrow, -\mathbf{k}\downarrow)$ בעל תנע מרכז מסה אפס מתפזר בחופשיות לכל זוג אנטיפודי אחר $(\mathbf{p}\uparrow, -\mathbf{p}\downarrow)$ בתוך הקליפה.}
+\label{fig:fermi-bcs}
+\end{figure}
+
+בהגבלה לערוץ \textenglish{BCS} האנטיפודי בלבד ובהנחת אינטראקציה קבועה, מושכת ואיזוטרופית (גל-$s$, \textenglish{$s$-wave} --- כלומר בלתי תלויה בזווית בין $\mathbf{k}$ ל-$\mathbf{p}$ ומצמדת ספינים הפוכים $\uparrow,\downarrow$), מתקבל \textbf{המילטוניאן \textenglish{BCS} המצומצם}.
+
+\begin{defbox}[breakable=false]{המילטוניאן \textenglish{BCS} המצומצם (\textenglish{Reduced $s$-Wave BCS Hamiltonian})}
+התיאוריה המיקרוסקופית האפקטיבית לזיווג אלקטרונים בתוך קליפת דביי סביב משטח פרמי מתוארת על ידי ההמילטוניאן:
+\begin{equation}
+\label{eq:bcs-hamiltonian}
+H = \sum_{\substack{|\varepsilon_{\mathbf{k}}| < \omega_D \\ \sigma}} v_F(k - k_F)\,c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma}
+  - \frac{V}{L^3} \sum_{|\varepsilon_{\mathbf{k}}|,\,|\varepsilon_{\mathbf{p}}| < \omega_D}
+    c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger c_{-\mathbf{p}\downarrow} c_{\mathbf{p}\uparrow},
+\end{equation}
+כאשר $V > 0$ מייצג את עוצמת המשיכה האפקטיבית הקבועה בתחום $|\varepsilon| < \omega_D$, ו-$c_{\mathbf{k}\sigma}^\dagger, c_{\mathbf{k}\sigma}$ הם אופרטורי היצירה וההשמדה של אלקטרונים בתנע $\mathbf{k}$ ובספין $\sigma \in \{\uparrow, \downarrow\}$.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{המעבר מאינטראקציית צפיפות--צפיפות אל ערוץ מרכז המסה $\mathbf{P} = 0$}
+אינטראקציית הארבע-פרמיונים הכללית במרחב התנע,
+\[
+H_I = \frac{1}{2L^3}\sum_{\mathbf{k},\mathbf{k}',\mathbf{q},\,\sigma,\sigma'} \Gamma(\mathbf{q})\,c_{\mathbf{k}+\mathbf{q},\sigma}^\dagger c_{\mathbf{k}'-\mathbf{q},\sigma'}^\dagger c_{\mathbf{k}',\sigma'} c_{\mathbf{k},\sigma},
+\]
+ניתנת לסידור מחדש באמצעות החלפת משתנים לתנע מרכז המסה $\mathbf{P} \equiv \mathbf{k} + \mathbf{k}'$ ולתנעים היחסיים $\mathbf{p} \equiv \mathbf{k}$ ו-$\mathbf{l} \equiv \mathbf{k} + \mathbf{q}$ (כך ש-$\mathbf{q} = \mathbf{l} - \mathbf{p}$, $\mathbf{k}' = -\mathbf{p} + \mathbf{P}$ ו-$\mathbf{k}' - \mathbf{q} = -\mathbf{l} + \mathbf{P}$). הגבלת הסכום לסקטור $\mathbf{P} = 0$ (זוגות אנטיפודיים), בחירת ערוץ הסינגלט $\sigma = \uparrow, \sigma' = \downarrow$ (הכופלת ב-$2$ מול $\sigma=\downarrow,\sigma'=\uparrow$ ומבטלת את הגורם $\frac{1}{2}$), וקירוב $\Gamma(\mathbf{l}-\mathbf{p}) \approx -V$ קבוע בתוך קליפת דביי משחזרים במדויק את איבר האינטראקציה בהמילטוניאן~\eqref{eq:bcs-hamiltonian}.
+\end{aibox}
+
+המילטוניאן~\eqref{eq:bcs-hamiltonian} ישמש בסיס להרצאה הבאה, שבה יימצא פתרונו בקירוב שדה ממוצע ויתברר כי לכל משיכה חלשה ככל שתהיה ($V > 0$) נוזל פרמי אינו יציב ועובר למצב על-מוליך מזווג --- תוך חשיפת עירורים פרמיוניים חדשים (\textbf{קוואזי-חלקיקי בוגוליובוב}) שאינם כלולים בתיאוריה הבוזונית הפנומנולוגית של גינצבורג--לנדאו.
+
+\end{document}

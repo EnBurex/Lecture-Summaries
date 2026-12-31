@@ -1,0 +1,479 @@
+[00:00:00]
+[Lecturer]: This is very much relevant to many systems, including especially metals, and it's a profound extension, I would say, of Pauli's exclusion principle. So in principle, what we want to do today and also next week is consider the so-called electrons in metal. So we have a box, and we have inside $N$ electrons, and the box has a volume $V$, and today we are going to assume that the system has a temperature $T$, so we are going to work with the canonical distribution.
+
+[00:00:40]
+We are not brave enough to do this with the microcanonical distribution, but in fact there is a third ensemble called the grand canonical ensemble, which is also suitable for this one, and the grand canonical ensemble is a second method to use, and we will use that not today, but maybe in the future. So I encourage you to read about the grand canonical ensemble.
+
+[Student]: In Reif?
+
+[Lecturer]: Yeah, you can read it in Reif, whatever.
+
+[00:01:20]
+So yeah, now we're going to focus on this thing. But let us start discussing. First of all, as usual, there are two limits of these fermions. The fermions do not like to occupy the same state—so two fermions cannot have the same quantum numbers in a system. That is essentially the exclusion principle of Pauli. And this has vast consequences also on small systems and also on big systems. Today we will have in mind big systems, but statistical physics can also describe smaller systems, and you will need to kind of navigate between the two.
+
+[00:02:05]
+So let us consider a small system, and maybe the easiest system would be, let's say, the hydrogen—even though its partition function is not normalized, let's look at this like this at zero temperature. So we have the charge of the particle, that is of the nucleus, the positive proton, and then you have these energy levels. I'm not drawing them very precisely, it doesn't matter. And then what do we say? That at very low temperatures you are in the ground state of the system, your energy is the minimal, and then we say, okay, fine, where is the electron? It is in the ground state, so it is here.
+
+[00:02:55]
+And then if we have the next in line, we have hydrogen, helium. So again, here there are already approximations: we are neglecting the electron-electron interaction, so we have this shell model. So we have the same energy levels like the hydrogen—okay, the $Z$, the number of protons, is twice—but what will happen according to kind of a simple-minded picture, you'll have here two electrons in this ground state, one with spin up and one with spin down; this is a nice way to think about it. And then if you go to the next stage, which is lithium, then you'll have two electrons here, and then one in the excited state already.
+
+[00:03:50]
+Now let us think about this. So I think you understand what I'm doing here is I'm minimizing the energy always, so you have no high-energy excitation; that corresponds to zero temperature, very cold, so everyone is frozen in the lowest energy possible. However, there is an exclusion principle, and that's why you start occupying more and more states. And what will happen if I add one more electron? Okay, this would be in spin down, and then if you have degeneracy in these states, okay, you might have a degeneracy with respect to the quantum number $l$, so you may have more than two in this state.
+
+[00:04:40]
+This is the shell model in a nutshell that you may have heard about or may not have heard about, but this is essentially the basis of the table of elements, as you know. And now I want to jump. I want to jump to this system: many, many particles, an Avogadro number of electrons in a box. A box, let's say a small box, $1\text{ cm}$ by $1\text{ cm}$ by $1\text{ cm}$. What happens there? First of all, the energy levels are not so distant like here, right? Here the energy levels are a distance of roughly $1\text{ eV}$, as you know from the hydrogen atom.
+
+[00:05:25]
+In a box, the quantization—it's nearly continuum, right? Because the box is macroscopic, right? So you have nearly continuum. But inside here you have these energy levels—let's say in one dimension just for the sake—you know, you have these energy levels like that, etc., and they are very dense, they are very close one to the other. But how many electrons do we have inside? We have a huge number of electrons. So we can ask how many electrons, and what is the meaning of electrons inside this box? And this is a non-trivial question.
+
+[00:06:10]
+So let's say this is copper. How many electrons do we have that are free to participate in interactions with this—in, let's say, the specific heat or the energy—that are more or less free electrons? So it turns out, this is not trivial, that the copper donates one electron. So each copper atom has one electron that it is giving, which is roughly free inside here. So you need to think about a soup of electrons, and each copper donates one; maybe in silver it's something similar, all these metals it's something similar, one or two—these are for conductors, of course, not for other things.
+
+[00:06:55]
+So each atom contributes one electron. We neglect the interaction between the electrons, and then we neglect the interaction with the positive background—so each copper, if you take out one electron, it is positive, so they are not interacting due to the fact that the total system is neutral. So let us assume this number, so it's a gigantic number. What is the density of these electrons? What is the size of an atom? It's roughly $1\text{ \AA}$ distance between each atom.
+
+[Student]: Yeah.
+
+[Lecturer]: So you can imagine there is a huge number of electrons here inside.
+
+[00:07:35]
+So what will happen? On the one hand, the energy levels are very close by, but then you start occupying them because of the Pauli exclusion principle, so you'll have, let's say—forget about the spin—you'll have one here. So here are the energy levels, and let's say you have in the system, just for the sake of it, $10^{23}$ electrons. $10^{23}$, this is related to Avogadro's number, just a number. So what will happen is you start, you occupy this state, then this is occupied, I cannot occupy this, you go up, you go up, and then eventually this becomes like a huge atom, like this filling of the energy levels. Again, the difference is now the energy differences are very small because it's a big system, and you fill in all these things.
+
+[00:08:25]
+And then, this is again at temperature zero, as I mentioned. And then all this is filled, and what will happen? There are more energy levels up here; they are not full. Some are empty, some are full. This energy is called the Fermi energy. We will study this—this is the same Fermi from Fermi-Dirac—this is the Fermi energy. And all the states will be occupied up to this level. Again, at zero temperature; at higher temperatures it's much more complicated.
+
+[00:09:05]
+And then you can ask yourself a basic question: what is the scale of Fermi energy for something like copper, for example? Anyone wants to guess in units of, let's say, temperature, Kelvin? So I take this energy, I divide by $k_B$. So we are here at room temperature, that is $300\text{ K}$. What is the Fermi energy? Anyone knows or wants to guess, or what will it be? I mean, you are cold today. What?
+
+[Student]: Can you explain again, please, what is the Fermi energy?
+
+[00:09:35]
+[Lecturer]: So I have energy levels of particles in a box in this big box. And I just write them down—we will later do this mathematically: energy one, energy two, energy three; they might be also degenerate. And then I have these $10^{23}$ electrons, like here. I take the first one, I put it here. I take the second one, I put it here. They cannot occupy the same states, right? I put one after the other; I start this process of filling in the energy levels. It goes up until you are full. So I'm just pouring electrons into a cup and it becomes, you know, half full, full—it will just go up.
+
+[Student]: So it's the occupation of the ground state?
+
+[00:10:20]
+[Lecturer]: No, this is not the ground—okay, this is the ground state of the energy. However, yeah, it's the ground state, you're right, so we must distinguish: the total energy of all the electrons is the lowest energy possible taking into account the Pauli exclusion principle.
+
+[Student]: Okay.
+
+[Lecturer]: Right? So this is indeed the energy of the ground state, but it's not this energy, right? Because you occupy more and more. You can say that what is this Fermi energy? If I now come and add one more particle to the system, how much energy does it have to have? $E_F$. So this is the energy that this particle will have to have if you want to add it to the system.
+
+[00:11:05]
+This is going to be soon connected to a concept called chemical potential. This is the chemical potential at zero temperature. What is the chemical potential at zero temperature? It is the energy needed to add one more particle to the system, and this is exactly a chemical potential. But again, going back to my question: we are now at room temperature—it feels like Siberia, but it's roughly $300\text{ K}$—so this Fermi energy, do you know, someone knows or wants to guess, or just for the fun, what is it? It's a metal. So you hold it with your hand. What would you expect, or maybe, I don't know.
+
+[Student]: For it to be fairly low, because...
+
+[00:11:50]
+[Lecturer]: Fairly low. You're fairly wrong. It is $80{,}000\text{ K}$. $80{,}000$. Which is a very—in concepts of temperature that we are used to, it's much higher. And you can say, wait, if it's so high, how come I touch a metal and this is the energy of the electron, it won't create some havoc? So it's not a trivial statement. In condensed matter physics this is so well known that it turns into triviality, but it's a very high temperature relative to the room temperature. But it doesn't mean that it is a temperature. The temperature I mentioned here is $T = 0$.
+
+[00:12:35]
+So what is happening here? It gets full, full, full, full; this is like a kind of a sea of particles. But when you think about them, this guy that is down here, deep down—above him there are millions and billions of electrons—what can it do really? I mean, can you take it out? What will happen if you give it some energy? If you want to move this guy out, you need to give it a huge energy to [excite it]. So out of all these many, many electrons, most of them are not doing anything; they are just frozen down in the sea.
+
+[00:13:15]
+These electrons on the top, if you have some finite temperature, you can excite them, because if you are here and you give them some temperature, you can hop and change them. So the crème de la crème of the electrons are only those that are up here, and here the temperature is important—what is going on for these guys—while all the other guys are just frozen deep inside. It's like you go to, I don't know, to Antarctica, there is a huge iceberg, and down there there's a lot of ice, but what is on top is going to matter—matter for what? For things like specific heat, also for things like that, also for all kinds of conduction problems.
+
+[00:14:00]
+So this is what is going to happen. On the one hand, this is a huge, gigantic atom, and the scale of energy is gigantic, but it doesn't mean that you translate this energy to temperature. And this is also related to the simple fact that energy is a relative concept. So the fact that it has a lot of energy doesn't mean that you immediately translate it into something that you call heat. Heat is something, and energy scale is something else. So this is where we are going, and it will take us some time.
+
+[00:14:40]
+So we will want to calculate things like—let us write some equation: $E = \sum_s n_s E_s$—I use $s$. Yeah. So what we would like to calculate is something like this. This is the energy of—and this is divided to many different systems; eventually we want to do it in particles in a box, but it can be any system with any energy levels, at the beginning at least. So we have here $\epsilon_1, \epsilon_2, \epsilon_3$, which you calculate from some calculation of some quantum problem. For example, these could be the energy levels of these atoms, if you want.
+
+[00:15:35]
+So we have these energies, they might have degeneracies and things like that, and I have a generic energy level I'm going to call $E_s$, and then it continues more and more. There can be all kinds of differences of the energies and whatever you want. And then what we are after is this $n_s$. What is $\langle n_s \rangle$? It is the average number of particles in each state. So what is going on here? If I have a system, let's say it's not very big—capital $N$, the total number of particles, is not big—so maybe I have here occupancy $0, 1, 1, 1, 1, 0$, etc. These are just some occupancies.
+
+[00:16:25]
+Why do I write $0$ and $1$? Because these are fermions, and they cannot have $2$. I don't take into consideration here spin. So that is the idea of Pauli, that each energy level—let's say these are non-degenerate—has either $0$ or $1$, etc., etc. So when I sum here over the $s$'s, some of the energies can have the same energy level if you have degeneracy; you need to take that into consideration, but let us consider there are non-degenerate energy levels, for simplicity. And then this occupancy has an average. So this is $n_1$, this is $n_3$, and $n_1, n_3$, etc., they are random numbers: they can be either $0$ or $1$.
+
+[00:17:15]
+And there's a probability for them to be either $0$ or $1$, which we can calculate with statistical physics. And then there is an average, so the average of this is the average occupancy in this state $E_s$, and I sum here over all the $s$. So this says on average there is a certain amount of fermions in this state, and then I need to sum over all the states $s$ to get the average energy. Of course, the energy is also fluctuating, because there's a fluctuation: $\langle n_s^2 \rangle$ is not equal to $\langle n_s \rangle^2$, right? So this is what we want to calculate. If we can calculate this, then we can calculate the average energy, which depends on what? It depends on temperature, it depends on volume, and of course it depends on what are these energies—so it depends on many things. And we want to calculate this $\langle n_s \rangle$ in principle, and then go to thermodynamic limits and all these types of things. Yes?
+
+[00:18:10]
+[Student]: We haven't discussed how we are calculating the energy levels of the large system depending on the microscopic situation, right? We haven't said how, if I have a box of helium...
+
+[Lecturer]: Yeah, wait, slowly, yes. You are absolutely right. So what I'm doing now at the beginning, I'm saying there is some system where these are the energy levels. You need to give them to me. And with that, let us calculate everything given these numbers. Given these numbers. Then eventually what I will do, I'll say, okay, let us assume these are particles in a box, they are not interacting, so the Hamiltonian is $p^2/(2m)$, the simplest Hamiltonian. Then I know the energy levels in a box, and then I can identify, then I need to do density of states, all kinds of nasty things.
+
+[00:19:00]
+[Student]: Okay.
+
+[Lecturer]: But I can say at this stage I'm not doing that. I'm just starting from the most basic thing. Yeah, there are millions of problems like this.
+
+[Student]: So you're just saying there are some energy levels, we don't...
+
+[00:19:15]
+[Lecturer]: Yeah, yeah, we don't care at this stage what are the energy levels. This is at the beginning, we say: this is the beauty of statistical physics, it doesn't care what are the energy levels from the fundamental point of view. Then to apply things—
+
+[Student]: Mm-hmm.
+
+[00:19:25]
+[Lecturer]: —of course you need to say something on the energy levels, because if you don't put something into the theory you cannot get anything out, but the theory is very general, so this is a general theory. And we know something about this average $\langle n_s \rangle$. What do we know about it? Something very simple. For fermions, it's less or equal than $1$. So it's something like that, somewhere between there. This will depend on temperature, energy states, etc., etc., things like that, but beyond that we don't know. This is the average, but also without the average this is true.
+
+
+[00:20:05]
+Okay, so how do we do this? How do we approach this type of problems? So, we have here the Pauli principle, but we have here a constraint. The constraint is that the sum over $n_i$ is equal $N$: $\sum_i n_i = N$. What is this $i$ here? The $i$ is the index of the energy levels. So let us write it: index of energy levels.
+
+[00:20:50]
+The $n_i$'s again are random numbers. They can be whatever you want, and $n_i$, or a generic one of them, is $1$ or $0$. So, what is the energy? Here I wrote the average energy. The energy is, if you think about it, related to a vector $\vec{n}$. This vector $\vec{n}$, the size of it is how many energy levels you have in the system.
+
+[00:21:35]
+Remember that the problem here is the two things: you have here number of particles in the system, and you have the number of energy levels in the system. And we need to sum over both. And this is a little bit confusing, you need to get used to it. So, what is this thing? This is the sum over $i$, the energy states, $E_i$. Here there's no average, unlike this. So this thing and this thing is the same, just I want to annoy you, I put here $s$ instead of $i$. But if you average this—so you see here there's no average—then I'll get this equation. But this energy itself is a random energy in the sense that it depends on this vector of $\vec{n}$.
+
+[00:22:25]
+I hope you understand what do I mean by this vector of $\vec{n}$. So this vector of $\vec{n}$ here is: the first entry has $0$, the second entry has $1$, the third entry has $0$, the fourth one $1, 1, 0$. So it's a huge bit with $0, 0, 1$ that depends on the microscopical occupations. And you can have two different vectors like this, and they will have different probabilities of occupying this, and they might have equal or different energy depending what is this vector. But we know one thing. We know the probability for a system with $N$ particles—again, $N$ doesn't have to be very big or very small—for this vector $\vec{n}$, is simply given by the exponential $\exp\left(-\beta \sum_i n_i E_i\right)$ divided by $Z$.
+
+[00:23:15]
+This is in the canonical distribution: the probability of a state, again a long vector, is determined by the states—but you need to weigh each one of them according to the energy, and $\beta$ is one over the $k$ Boltzmann temperature, and $Z$ is the normalizing partition function. What is this $Z$? I'll write it as $Z_N$, because you have $N$ particles. $Z$ is... So I hope this is clear. This is just the basic assumption of the canonical ensemble; it's not anything new.
+
+[00:24:00]
+What is $Z_N$? $Z_N$ is the normalization: I need to sum over all microscopical states. But what do I mean by the word "all microscopical states"? In this configuration I have here $0, 1$; I need to think about all the microscopical states, how to occupy these states. So, all the variations, which can be of course a very difficult or not so difficult task, but $Z_N$ is equal to sum over the vector $\vec{n}$, and importantly $\sum_i n_i = N$, exponential $-\beta \sum_i n_i \epsilon_i$.
+
+[00:24:45]
+So, what do I need to do? I need to construct these bits of $\vec{n}$, all the possibilities. For each possibility I calculate the energy and weigh it with this exponential. I have to do it—I cannot do it arbitrarily, I cannot do this—so I can do it, let's say all these guys are zeros up here. So here $1, 1, 1$, here there are three particles. So I need to consider only these vectors which have one, two, three particles, so this is this constraint here, $\sum_i n_i = N$.
+
+[00:25:35]
+This is very general, and yeah, I can give you any energy levels, I can give you any capital $N$, and then you know the probability of this state. Not a big system, not anything, whatever you want—it can be a three-level system, four-level system, etc. And then we are done, and then in principle we have these probabilities, and then you need to multiply this probability here by this energy, and then you sum over all the states, and then you get your average state.
+
+[00:26:20]
+So, what is the key issue here? That these guys $n_i$ are $1$ and $0$. So you construct them and you calculate this. And again, for a small system it might be complicated—if it's very small it's easy, if it's not so small it might be very dirty because you have all kinds of options—and then when it's very big, we can do these calculations; instead of summation we'll have all kinds of integrations. But yes, this is—it is what it is, but this is essentially in principle everything in some sense.
+
+[00:27:00]
+[Student]: Are we assuming infinite levels of energy?
+[Lecturer]: You can assume whatever you want, that's the point. Provided that the number of particles is less than the number of energies, because otherwise you'll get a contradiction.
+[Student]: Okay.
+[Lecturer]: So you can have a finite number of energies, you can have an infinite number; this is not a problem at all from this point of view. So, let us focus—I'll delete this—let us focus on state $s$.
+
+[00:27:45]
+I just choose one of the states. So here I have $E_s$. I have all kinds of energy levels, and here is $E_1, E_2$, and this is $E_s$, and I have other ones. So, I have two options here. So, what am I doing now? I'm taking this partition function and I'm going to divide it into two cases. Case number one is when this state $s$ is occupied, and case number two is when it is not occupied. So I'll have two types of partition functions down here—I'll soon explain that—and this will be easy, this will lead us to certain conclusions.
+
+[00:28:30]
+So, generally speaking, we can have in a system: state $s$ is occupied. What does it mean? It means that $n_s = 1$. And then you can have state $s$ is not occupied, and that means $n_s$, the random number $n_s$, is $0$. So we have in these infinite sums, you can have these two situations for this particular energy level. So, what is $Z_N$? Let us write it. We wrote it just now, but we are going to write it slightly differently. So, we can write it like this. Let me write it: sum over all these $n$'s, but now $i \neq s$, $\sum_{i \neq s} n_i = N$. It's a bit complicated. So here state $s$ is empty. So I'll add here an $s$.
+
+[00:29:15]
+So, let us focus on what I wrote here. I sum over the $n_i$, this $s$ means excluding this $s$—this is not part of it. State $s$ is empty, which means $n_s = 0$, so the sum of the $n_i$ excluding—you see, $i \neq s$—is still $N$, right? Because if $n_s = 0$, then the sum of the other $n_i$'s is equal $N$, that's all. Then this is simply given by exponential $-\beta \sum_{i \neq s} n_i \epsilon_i$.
+
+[00:30:00]
+Then I can write plus a sum—this is when state $s$ is occupied. Then I want to write it like this. First I have $e^{-\beta E_s}$. So you see, I deleted this, but if state $s$ is occupied, in the $Z_N$ I'll have $-\beta \cdot 1 \cdot E_s$. This is this factor here that is in front of here. You had a similar factor here, it was $e^{-\beta \cdot 0 \cdot E_s}$, that gives you $1$.
+
+[00:30:45]
+And here I need to say I'm going to sum over all the vectors $\vec{n}$, again $i \neq s$, sum over the $n_i$ (excluding $s$) equal what now?
+[Student]: $N - 1$.
+[Lecturer]: $N - 1$. And this is the important thing: exponential $-\beta \sum_{i \neq s} n_i \epsilon_i$. So, we have here two situations: one where state $s$ is empty, one where state $s$ is occupied; $n_s$ is $1$ or $0$. If this state is empty, then the sum of the rest, not including $i = s$, is $N$; otherwise it is $N - 1$.
+
+[00:31:35]
+And you need to sum here over all the other states: $n_1, n_2, n_3, n_4$, not with the $n_s$; they can be either $0$ or $1$. This is the sum over this vector $\vec{n}$, it's the same thing, but you see the constraints are different. Here there is a system... So what is this object? This object is essentially a partition function, but with how many particles? $N - 1$ particles. That is the difference. So, we will write this—I'll write it here. Where is this? We're going to write it as a sum of two terms, because it is two terms.
+
+[00:32:25]
+I'm going to write it like this: $Z_N^{(s)}$. This index $s$ means $s$ is outside the sum, there is no $s$. This means excluding $s$. Plus $e^{-\beta E_s}$, now I have $Z_{N-1}^{(s)}$, and also here I exclude $s$, because I took care of it here. So I have these two things.
+
+[00:33:15]
+So again, it should be very clear, but this is $Z_N^{(s)}$, and similarly for this junk, this is $Z_{N-1}^{(s)}$. And these are partition functions, because you see they are partition functions, that's why I call them $Z$. What did I do up to now? I essentially added a constraint, if you want, with respect to $n_s$ only. So now we can look at, for example, what do I want to look at? I want to look at the probability...
+
+[00:34:00]
+Yeah, let's look at the probability of $n_s$ being $0$. What is it? Yeah. So the probability of $n_s = 0$: what is this probability? You see, I have this state $n_s$, and then here I can have $n_s = 0$ or $n_s = 0$—or $1$ or $0$. So I want to know what is the probability that this is occupied, and what is the probability this is not occupied, that's all. So, what is the probability that $n_s = 0$, not occupied? It's simply, if you think about it a bit, $Z_N^{(s)} / Z_N$.
+
+[00:34:50]
+So, remember what is $Z_N$? $Z_N$ is the total normalization of everything, this plus this. $Z_N^{(s)}$ just tells you this is all the states—you see these vectors $n_i$—all the states that have this $n_s = 0$, and then you get this ratio between these two states. On the other hand, the probability of $n_s = 1$ is simply the remaining. So we will stop here, we don't need this one, but now I'm going to repeat this a little bit, but a little bit differently.
+
+[00:35:35]
+Let us now look at—I need a bigger board—let us look at the average $\langle n_s \rangle$. First of all, I want to note that this is a little bit more complicated than photons. So these constraints that we add, they make the system like interacting-like. I mean, you need to take into consideration—there's no real interaction, but there is the constraint which makes things much more complicated compared to previous lesson. So you need to think about what I'm doing here, maybe it's not clear to everyone, but that's why I'm also going to be slow a little bit.
+
+[00:36:15]
+So what is average $\langle n_s \rangle$? Let us write it again slightly differently. It's sum over $n_1, n_2$, blah blah blah, $n_s$, exponential $-\beta (E_1 n_1 + E_2 n_2 + \dots + n_s \epsilon_s + \dots)$, all this divided by the sum of $n_1, n_2, \dots$ exponential $-\beta (\epsilon_1 n_1 + \epsilon_2 n_2 + \dots + n_s \epsilon_s + \dots)$.
+
+[00:37:05]
+The dots are of course with respect to the energy levels in the system. Actually, this is not limited to fermions. This is general for any statistics, including photons. The limitation here comes from what exactly am I summing here. For fermions, I'm summing $n_1$ and $n_2$, etc., can be $0, 1$, and the total sum is equal capital $N$. For bosons, I'm doing something a bit different.
+
+[00:37:55]
+So, I can write this again—let's take $n_s$ outside. I can write it as $n_s$, and one of these energies are here, $e^{-\beta E_s}$, sum over $n_s$, multiplied by sum over $n_1, n_2$ ($s$ is excluded), exponential $-\beta (\epsilon_1 n_1 + \beta$—sorry, $\epsilon_2 n_2$, etc.), but with no $s$ now.
+
+[00:38:40]
+[Student]: When you say sum over $n_s$, you mean over the possible values of $n_s$, so like $0$ and $1$?
+[Lecturer]: Yeah, but if it's photons it's something else.
+[Student]: Yes.
+
+[Lecturer]: So, and here I'm doing—it's exactly what I had over there, it's not very different. Here I have $e^{-\beta \epsilon_s}$, sum over $n_s$, sum over $n_1, n_2$ without $s$. The difference here is this $n_s$, because I'm averaging over $n_s$, so this $n_s$ appears here in the average. This is $-\beta (\epsilon_1 n_1 + \epsilon_2 n_2 + \dots)$, etcetera.
+
+[00:39:30]
+So, for fermions, again, fermions, sum over the $n_i$, now I don't have this $s$ here. All of them, all of them, all of them, is equal $N$. This is what we need to solve.
+
+Now, if you look at it naively at the beginning, you might say: ah, this is some multiplication. This multiplied by that, this multiplied by that, and what you have up here and down here of this part, the sum, it's the same. Can I cancel it? No.
+
+[00:40:20]
+[Student]: Why?
+
+[Lecturer]: Not for fermions, because the constraints here are different. This is given one value, the sum of these $n_i$'s will be different in each case. So these sums are misleading. This is an important point, because again, the sum over $n_i$—$n_1 + n_2$, all of them excluding $s$: if $n_s$ is $1$,
+
+[Student]: It's $N - 1$.
+
+[Lecturer]: It's $N - 1$. If $n_s$ is $0$, it is $N$. So the constraint enters here. So this is a constrained sum. So these sums are not totally trivial, and you cannot cancel them in general.
+
+[00:41:05]
+So, but for photons, this is exactly what you do. So let us look at photons again. What do we do for photons? $n_s$, or any $n_i$, goes from $0$ to $\infty$. There are no constraints; there's no constraint on the total number of particles. Why? Because photons can be created and annihilated. This was last week; I'm just going back for a second to see the differences. And then in that case, what you get: this guy, this part, will be canceled with this part. And then for photons—this is what we know already—we just get sum over $n_s$, $e^{-\beta \epsilon_s}$—whatever these energy levels are—over sum over $e^{-\beta \epsilon_s}$.
+
+[00:42:00]
+So here: due to constraints, no cancellation of [these sums].
+
+This one, we showed—it's very easy to show here—when you allow them to go over all the values. So now we are summing over $n_s$, not about the energy levels, because we are looking at a specific energy level now. And this $n_s$, as I mentioned here, goes from $0$ to $\infty$. These summations are very trivial: you can do it with looking at $\log$ of what you have downstairs and taking the derivative.
+
+[00:42:55]
+Wait, this is wrong. This is with $n_s$, and this is with $n_s$. But this is simply $1$ over—how do I want to write it?—$e^{\beta \epsilon_s} - 1$. You can show this; this was shown already.
+
+What is important here: that this $\langle n_s \rangle$—you see, this number can be any number between $0$ and $\infty$ in principle... I mean, sorry, between $1$ and $\infty$, this one, because $\epsilon_s$, let's take them positive, $\beta$ is positive, this is something between $1$ and $\infty$, and then this goes between $0$ and $\infty$.
+
+[00:43:45]
+Very different than what we will get for fermions obviously, but I just wanted to point this out again, just to make some connections. Now we want to do it for fermions.
+
+So we want to calculate something similar to this average $\langle n_s \rangle$—this was related to Planck distribution, but now for fermions. This is what we are doing. So let us do that. We need to do these constraints again: sum of them is equal $N$, and I want to do these guys as $0$ and $1$.
+
+[00:44:35]
+So, let us look now at what I called before $Z_N$—I called it $Z_N^s$, remember. This was excluding the $s$, just as before. So $s$ is excluded. Let us write it again. This was simply sum over $n_1, n_2$, all of them, not over $s$—$s$ is excluded—exponential of $-\beta (\epsilon_1 n_1 + \dots)$, let's write the second one, $\epsilon_2 n_2 + \dots$. This is this $Z_s(N)$, and here the sum over the $n_i$, not including the $s$, is equal $N$.
+
+[00:45:30]
+So, what is $\langle n_s \rangle$ average? We had it before, but now I'm going to write it again and again just so it will stick in. It is $0$—what is this $0$? This $0$ is when this $n_s = 0$. So this is $n_s = 0$. Then we need to multiply by something that gives the probability of that, but we don't care because $0$ times some probability is not important, and then we have $e^{-\beta \epsilon_s}$. Here, in fact, if you want to think about it, here I have $1$ multiplied by this. This $1$ is simply $n_s = 1$, multiplied by the probability that this is the case. And this is what we called $Z_s$—what did we have here?—$N - 1$. Because if $n_s$ is $1$, so this is $n_s = 1$, I have here $N - 1$ for the rest of the particles, and we wrote already this expression.
+
+[00:46:30]
+And here I had these two sums: this $Z$ not including $s$, but now for $N$. So I take out the energy level $\epsilon_s$ I have in the sums, like here. I take that out. I have, however, here I have $n_s = 0$, so we have the sum $n_1, n_2$ without the $n_s$ is equal $N$. And here I have $e^{-\beta \epsilon_s} Z_s(N - 1)$.
+
+[00:47:20]
+What is all this junk downstairs? That is the total partition function of all the system, taking into consideration that the occupancy of $s$ could be either $0$ or $1$. So this is $n_s = 0$, this is $n_s = 1$. That's why you have $N - 1$ here, and you have this prefactor here, etcetera. And again, this $\epsilon_s$ is actually $\epsilon_s$ multiplied by $n_s$, but $n_s$ is $1$. Here you also have $e^{-\beta \epsilon_s n_s}$, but $n_s$ is $0$, that's $1$. So they don't see the energy, like you see here, the energy of the microstate. Yeah?
+
+[00:48:00]
+[Student]: Why doesn't $Z_s(N)$ have a prefactor of $e^{-\beta \epsilon_s}$? Because we don't have—
+
+[Lecturer]: This one?
+
+[Student]: Yes, because we don't have $n_s$ in the expression downstairs. What takes away the prefactor?
+
+[Lecturer]: No, no, no, no, no, this is simply wrong. Yeah, we should have $n_s$ here.
+
+[Student]: Okay.
+
+[Lecturer]: Thank you very much for this comment. Let's see if I made—I think here I didn't make the same mistake. Yeah, no, here it's okay.
+
+[Student]: Okay.
+
+[Lecturer]: Yeah, this is very important, because otherwise for both states you will have the same energy, and that's wrong. Obviously, if $n_s = 0$, the energy is zero, because there's no particle in that state.
+
+[Student]: Yeah, okay.
+
+[Lecturer]: Thank you.
+
+[00:48:45]
+Okay, so now I'm going to massage this a little bit, and then I'm going to write this $\langle n_s \rangle$ in the following way. You see I have these factors, so I can write it like $e^{\beta \epsilon_s}$—see, I do it like the photons, right? Simply I have here minus and minus, so I'm going to write it here as a plus, just by taking the common thing—and here I have $Z_s(N)$, I'm going to divide it by $Z_s(N - 1)$. Again, ratio of partition functions where the state $s$ was excluded, once with $N$ particles, once with $N - 1$, and here I have a $+ 1$, and $1$ divided by [that].
+
+[00:49:45]
+And this is—okay, this is only a step, but it is an important step here. So we get this expression, and we can compare to photons. So these are for fermions. Up till now, by the way, it's not a big system or a small system; it's some system. I didn't do any approximation here, so this is true in general. Soon we want to take the limit of large $N$. Large $N$ limit we will take it; large $N$ limit is the thermodynamic limit. Small exercises we can do it already here if we want—we don't need to, but we can.
+
+[00:50:30]
+So now we can have some comments. Compared to photons—so the photons are this case—what are the differences? We have a plus versus a minus. And this is very important, because this number is always bigger than $1$—all this junk, whatever it is, it's bigger than $1$. Then we have here $1$, $1$ plus something, so the denominator is smaller than the numerator, or equal, and then we have $\langle n_s \rangle$ is always between $0$ and $1$, which is expected—it's totally expected, because this is what we constructed—but this is a sanity check, whereas for photons it was any number it could be occupied. So this is as expected from fermions.
+
+[00:51:20]
+But again, where does it come from? The difference comes from this plus compared to this minus, essentially. Now it's more complicated because we have this junk. This junk—this $\beta \epsilon_s$ we more or less understand it, this ratio is the difficult part. I'm not here, so I won't accept calls. No, I'm kidding.
+
+Okay, so now we want to look at this ratio: what is this thing, this ratio of these two things? So now I'm going to use some physical intuition.
+
+[00:52:10]
+I'm going to argue the following. So now I'm going to take the thermodynamic limit. So $N$ is very large; we're looking at a macroscopical system actually. And then I can use some arguments from extensivity. So I'm going to look at the thermodynamic limit: large volume, large everything.
+
+[00:52:55]
+And then, from extensivity I argue—and you'll soon see why—from extensivity, I hope you remember what is this word, extensivity, do you remember? So I can claim that $Z_N$—$Z_s$—first of all, when you have a macroscopical system, if you take out one energy level in the middle it doesn't do anything essentially. That's the first thing; it's a common sense issue, maybe not a mathematical statement. You have an Avogadro number of energy levels and you take one of them out, and then this is not going to be influential.
+
+[00:53:40]
+But we are just saying that this is going to be proportional to exponential of some $N \alpha$. $\alpha$ is some number, and soon we will identify what is this number. Why do I say this? Because what is $\log Z$? $\log Z$ is the free energy. And $\log Z$ is the free energy; it has to be proportional to $N$ in order to be extensive. So we are going to assume this. We are not going to prove this, we're going to assume this, but this is why this is going to be extensivity.
+
+[00:54:35]
+If this is correct—let us assume this at this stage—you have here $\langle n_s \rangle$, I'm going to rewrite. You see you have here $Z(N)$ and here I have $N - 1$. So I'm going to write, or propose, $1$ over—this is Fermi, these are Dirac, these people are suggesting—$e^{\beta \epsilon_s + \alpha} - 1$. So again, why? Because this is, you see, this factor with $N$, the other one is with $N - 1$, one divided by the other: $N - 1$ minus $N - 1$ gives you $+1$. Do you see it from here? Is it clear or no?
+
+[Student]: Mhm.
+
+[Lecturer]: So this comes from here.
+
+[00:55:25]
+And now we have this $\alpha$, which is unknown, and we need to do several things: we need to identify what is this $\alpha$—I'm going to claim this $\alpha$ is related to the chemical potential—and then we need to explain how do we calculate this chemical potential. How do you get it? What is it? So $\beta$ we know what it is, one over the temperature. The energy levels we know in principle; these are mechanical properties, we know what they are. And now we need to focus on this $\alpha$.
+
+[00:56:15]
+So, what is it? So, first of all, let us remind ourselves of thermodynamics. So the free energy—free energy, this is not force, Helmholtz free energy, and this is a reminder—is $-k_B T \log Z$. I think you know this, I assume you know this.
+
+So the free energy, what do I want to write? So, okay, we are using again that $Z$ is proportional to exponential of some $\alpha N$. There are of course prefactors here that depend on temperature, volume, or other quantities which are not important at this stage—and you'll soon see why they're not important at this stage. They are important, super important for other things, if you want to calculate the average energy or the specific heat, but from the point of view of dependence of $N$, everything enters through this factor.
+
+[00:57:10]
+So let us write this—and again, this is extensivity, I'm just proving this—so what is $F$? It is $-k_B T$—exponential, so I'll have here $\alpha N$, plus some constant. What do I mean by constant is some constant that depends, for example, on temperature, but not on $N$.
+
+Now, what is—yeah, so now, one second, let me remind myself what I want to see. Okay, so what is $\frac{\partial F}{\partial N}$ when the volume and temperature are the same?
+
+
+[00:58:00]
+[Lecturer]: So you immediately see this is $-k_B T$ times $\alpha$. But what is this by definition—and I'll remind you soon, I hope I remind you and not teach you—this is by definition the chemical potential. In words, what does it mean? The change of the free energy of the system when you increase the number of particles in the system by one, when you fix $V$ and $T$, is the chemical potential. This is just, if you want, a definition, and I'll soon remind you.
+
+[00:58:45]
+[Lecturer]: But what is important right now is that I identified what is $\alpha$: $\alpha$ is $-\beta$ times $\mu$. And $\beta$ is, as usual, $k_B T$. So what did I manage to do? I managed in this equation to relate between this $\alpha$ and $\mu$, which means I managed to relate between some chemical potential and the occupancy.
+
+[Student]: $\alpha$ is $\mu$ over $\beta$?
+
+[Lecturer]: $\mu$... No, because I divide by $k_B T$.
+
+[Student]: Ah, true, yeah, okay.
+
+[Lecturer]: So, and anyway, you also want—you see this $\beta$ here? You want it to be elegant, so...
+
+[Student]: Ah, yeah.
+
+[00:59:30]
+[Lecturer]: So what do I get? I get that $n_s$, the occupancy, is $1$ over $e^{\beta(E_s - \mu)}$—whatever that $\mu$ is, I don't know, I'm not saying what is $\mu$ at this stage, you don't know what is $\mu$, we need to find it—and then there is $+ 1$. This is the famous Fermi-Dirac distribution. Again, it's different than the photons where we didn't have a chemical potential, and there we had a minus instead of plus.
+
+[01:00:15]
+[Lecturer]: But this is a very basic thing, because if I know $\mu$, then I can calculate, for example, the average energy, right? Because then I need to take $E_s$, multiply it by $n_s$, sum over $s$—that will be complicated, but the key point here all over this lesson is that if I know the average occupancy, I know, for example, the average energy; if I know the average energy, I know the specific heat, and this is why this is so important, because we want to know, for example, the occupancy. Let me remind you, or just add to your notebook, why is this—how is this found in thermodynamics? I think you saw this, but we can have a recap.
+
+[01:01:05]
+[Lecturer]: What do I mean? This equation, this relation, how is it formulated? You usually say free energy is $U$—this is energy. What is the meaning of energy here? This is actually the average energy of the system, because in thermodynamics you take the average energy as the thermodynamic energy. And then we say $dF$, in Bina's course, is $dU - T dS - S dT$. But $dU$ is $-P dV$—this is the basic formula—yeah, plus, sorry, $+ T dS$, that is the heat, then you have $+ \mu dN$, minus $T dS$, minus $S dT$—these are these two guys.
+
+[01:01:55]
+[Lecturer]: So again, this is just saying that the change of the energy is related to work, $P dV$, to heat, and if you want, this is the usual definition of change of $U$: you add one particle, you get $\mu$. But it depends on what constraint you use. If it's $F$, you fix $T$ and $V$, and you can fix various external parameters. So then here you get that this $T dS$ and this one is absent,
+
+[01:02:45]
+[Lecturer]: and then you get $dF$ is $-P dV$—usual work, mechanical work—minus $S dT$ plus $\mu dN$. And this is a well-known equation, and it tells you two things, for us at least. So first of all, $F$, the free energy, is a function of $V$, $T$, and $N$. So this is the ensemble we are working in. This is the canonical ensemble, where the temperature is fixed, the volume is fixed, and $N$ is fixed. So the corresponding good energy, thermodynamic energy, is the free energy.
+
+[01:03:30]
+[Lecturer]: This is a consequence of this, because you see this $dV$, $dT$, $dN$. And another consequence of this is that $\frac{\partial F}{\partial N}$, where $V$ and $T$ are fixed, is $\mu$. And this is exactly what I used before, so I'm not saying anything new here; I'm just reminding you what is the philosophy here behind what I did already. And this was just a reminder of thermodynamics that I just give you now, so maybe you forgot it already. So yeah, again, this is what I used here. Okay?
+
+[01:04:15]
+[Lecturer]: So now we are approaching this—this is the main equation. And now the final thing is—not the final, the beginning of the end—which means up to now we are not calculating; we are just doing some general arguments, and we are not really calculating anything because we are not saying what are the energy levels. Now we can say what is $\mu$, however. How will I close this? And this is maybe the most important equation, or one of the most important equations. So how do I close this? How do I determine what is $\mu$? Because again, in thermodynamics you have some $\mu$; how to determine it, you can measure it, whatever you want to do. But in statistical physics you need to say what it is. So how will I determine what is $\mu$? Any ideas?
+
+[01:05:00]
+[Student]: Experiment?
+
+[Lecturer]: No, no, we are theoreticians now. Experiments I leave for Bina. You know, if I do an experiment, the lab will blow up for sure. So how do we determine—sorry, the chemical potential? It's very simple. We know something. What didn't we use up to now? We said it here: we have that $N$ is fixed, right? We said it many times, but where did we use it? We didn't use it. So if we didn't use something, we better use it. So what do we know? We know that the sum over $\langle n_s \rangle$ average is equal to $N$. Also the sum of the $n_s$ not averaged is equal to $N$, but if you average something which is equal to $N$, it's still equal to $N$.
+
+[01:05:45]
+[Lecturer]: So the equation that closes all this story is the sum over $\frac{1}{e^{\beta(E_s - \mu)} + 1}$ is equal to $N$. And what is this summation here? This is summation on the energy levels, yes? Energy states. It's not the summation on $n_1, n_2, n_3$ that we had before; it's the summation on these states here, $E_s$. You need to give them to me, and then I can calculate.
+
+[01:06:30]
+[Lecturer]: What does it mean? How will I calculate it? I will not do it today, but we will, and you should read about it. For example, if $E_s$ is the particle in the box—it's not a relativistic particle, it's the spectrum of a usual particle with mass $m$. What is mass $m$, for example? Mass of an electron in a box. Then you need to calculate the density of states, do this integral, and then the difficulty is that the $\mu$ is on this side and the $N$ is on this side. So you get $N$ as a function of $\mu$, but then you need to invert it to get $\mu$ as a function of $N$. That can be difficult.
+
+[01:07:15]
+[Lecturer]: And then if you know $\mu$—and you see what $\mu$ depends on: it depends on the energy levels, it depends on temperature, and it depends on $N$. It's not an easy beast in general; it can be complicated. In some cases it's very simple; in some cases it's more complicated. But in general, $\mu$ is a function of $N$, all the energy levels, and temperature. Yeah, and depending on the problem, sometimes you cannot solve it exactly, but you can solve it, for example, numerically, and then we are done, because once we have $\mu$, we go back, we can calculate the occupancy in various states, in principle.
+
+[01:07:55]
+[Lecturer]: Okay, this is the general scheme. You have any questions? No? You don't have any questions? No. Yes.
+
+[Student]: For each material you have another $\mu$?
+
+[Lecturer]: For each material you have another $\mu$? Because, for example, let's say—yes, it's a big jungle. That's why there's a subfield in physics called condensed matter that work on this, you don't know how much. So, for example, you can ask—I alluded to it, and I'm going to allude to it soon—but let's say we have copper.
+
+[01:08:40]
+[Lecturer]: So we have these atoms of copper, but then you can ask the simplest question: what is capital $N$? These are the number of electrons I mentioned before. But what does it mean? We need to think about it; we'll soon need to answer. So what is this capital $N$ inside copper? Is it the total number of electrons? The answer is no. The reason is that in copper, or any silver, whatever you want, aluminum, most of the electrons are so tightly bound to the nucleus, they are not participating; they are not part of this $N$. Secondly, what are these $E_s$? So I can have a small system or with whatever energy level, that's fine.
+
+[01:09:25]
+[Lecturer]: There are some generalities. What are the generalities? The most common situation, the most important situation, that was also analyzed by Fermi, which is very general, is to assume that these particles are particles in a box. This is the simplest assumption, with no interaction between them, and then there are generalities, and this is what we are going to do now. But their number is not trivial. Okay? You understand the difference. The spectrum $E_s$, the simplest textbook case is particles in a box—like for the photons, by the way, right? We did it already. But now particles with a mass. So the mass of the electron will enter here.
+
+[01:10:15]
+[Lecturer]: But these are just electrons; now you have many different types of fermions. So the most famous ones are electrons in a box, non-interacting. Why are they so famous? Because they are a metal, and then if you have current experiments, they are very important. But the number of possibilities of Fermi and Dirac are gigantic, and there are many, many different systems. The most famous one, again, electrons in metal. No doubt. So let us discuss this: electrons in metal. The simplest picture based on this.
+
+[01:11:00]
+[Lecturer]: So what is the simplest case? Is to look at the temperature equals zero. So I want to look at very low temperature, zero temperature. It turns out that this is a good approximation even for finite temperatures. Why? This we'll soon show, because what I called this highest occupancy is $80{,}000\text{ K}$. That is the scale to be compared to. So if that is true—I'm not saying it is true, but we will soon show—and let's say you are at room temperature, so $300\text{ K}$ compared to $80{,}000\text{ K}$ is the same as saying, okay, $300\text{ K}$, which looks to us warm, is actually like zero.
+
+[01:11:45]
+[Lecturer]: There are corrections. The corrections are very interesting, because it allows me and other, you know, not the gods of physics like Fermi and Dirac and Pauli, all these great guys—we can look for the corrections, and they are very important because they are signatures of electrons in metal. I'm not underestimating them, but to a zeroth-order approximation we can say even at room temperature you are nearly temperature equals zero, because of this diverging, crazy scale of the Fermi energy that I'm now going to explain. So let us say we have temperature equals zero, and then we have this $\langle n_s \rangle$ average is exponential—I just copy this equation—$\beta(E_s - \mu) + 1$, one over this.
+
+[01:12:30]
+[Lecturer]: And I'm even not calculating $\mu$, I'm not telling you what is $\mu$. There is some $\mu$, and we will soon calculate it. In this case, this $\mu$ is called the Fermi energy. But let us say we calculated it; it's some number. What do we know? We know something very simple: because we are at zero temperature, this is either $1$ or $0$.
+
+[01:13:15]
+[Lecturer]: When is it $1$? It is $1$ when $E_s$ is less than $\mu$. It is $0$ when $E_s$ is greater than $\mu$. Why? So $E_s$, let's say greater than $\mu$: this is a positive number, $E_s - \mu$, multiplied by $\beta$. What is $\beta$? $1$ over temperature. That is some positive number divided by zero, because temperature is zero. This is $e$ to infinity. $1$ over $e$ to infinity is $0$. And the opposite is true here, because then it will be $e$ to the minus infinity, right? And then you'll have this is $0$, $1$ divided by $1$ is $1$.
+
+[01:14:00]
+[Lecturer]: So this is what is happening, whatever this $\mu$ is. And from this we can go back with ease, without solving this constraint; we can understand what is the meaning of this $\mu$—again, only at $T = 0$, and only for macroscopical systems, because I assumed already a macroscopical system, because I used this extensivity argument. And then we can understand the following, which is actually simple when you think about it. So you have some energy levels: tak, tak, tak, tak, tak, tak, whatever they are. And then here I have some chemical potential $\mu$. Here I have some more energy levels. But here the occupancy is $1$, all of them they are $1$, and here everything is $0$.
+
+[01:14:45]
+[Lecturer]: And this is exactly what we expect from Pauli, that you occupy all the low energy levels. But now we added something: we understand what is this $\mu$. This $\mu$, as I already said, will be the energy needed if you add one more particle to the system. Don't take too seriously where exactly it is between—where exactly it is between is not so important, because we think about a macroscopical system; actually these energy levels form a continuum, so we don't care about this small, you know, what will happen when it's exactly there. There is no energy level there exactly, so we don't care about this thing.
+
+[01:15:30]
+[Lecturer]: So this is what I call a gigantic atom filled with, let's say, $10^{23}$ electrons up to this level. Where will this level be? Depends how many electrons you have, because $1 + 1$, all these ones have to add up to the number of electrons in the system. If you have $20$ electrons—$20$ is a small number, no, $20$ is not good—if you have a big number $A$ or big number $B$, then you can vary this based on how many particles you have in your system.
+
+[01:16:15]
+[Lecturer]: What is the classical picture, just to understand why this is dramatic? The classical picture: so this is $E_1$. Everyone is in the ground state, right? They are non-interacting particles. At temperature equals zero, all the system wants to be in the lowest energy possible. Lowest energy possible is $E_1$. They are distinguishable, they don't care about each other, so okay, everyone will occupy this ground state. And you can immediately understand: this is a gigantic energy, this is much smaller. If you call $E_1$ the zero energy—call it, it has zero energy—here the energy is zero, and here it is, you know, sum all these energies up to $\mu$, a big number.
+
+[01:16:50]
+[Lecturer]: So, what is the time now? Okay. So let us look at this again, kind of a little bit hand-waving, and next lesson we will go more and more into the details: what happens at small temperatures? I'm not saying exactly compared to this state. So what am I saying? Think about it in a perturbation kind of way.
+
+[01:17:25]
+[Lecturer]: That is, we start at temperature equals zero; there is some energy—I hinted this should be $80{,}000\text{ K}$ in copper, we'll soon derive it. Let us assume this is correct, but now add a small temperature, not zero, but something. What will happen to this $n_s$, to this $n_s$?
+
+
+[01:17:50]
+[Lecturer]: So, let us introduce the Fermi energy—this is the Fermi energy... Fermi function, sorry, this is the Fermi function. So, this Fermi function as a function of energy—so what is this function? This is exactly this function. And this picture is for $T = 0$. You see, this is this $1$ for $E_s$. So, what is it? It's exactly this, but at temperature equal zero. So this is a step function: here is $1$, this is $0$, and this $\mu_0$ is what I'm going to call now $\mu_0^F$, for Fermi. What is the zero? The zero is for zero temperature. What is the $F$?
+
+[01:18:35]
+[Student]: Fermi? For the Fermi energy.
+
+[Lecturer]: Fermi, Fermi, Fermi, not free energy, Fermi. So this $F$ is for Fermi, this $0$ is for zero temperature. This picture is generic, is a bit more general, because usually Fermi energy is for electrons in metal, but this can be any energy states. But you have this step function, which—what does it mean? That our $n_s$ is, for energy less than this Fermi energy, is $1$—this is this $1$—and above it, it is $0$.
+
+[01:19:15]
+[Lecturer]: Now, what you can hand-wave, at $T$ small, in some sense which we are not really defining, this Fermi function—what is this Fermi function? Maybe it's not so clear: it's this function, simply this function. So, it looks something like this. So what am I actually doing here? I'm saying that $\mu$ is equal more or less like $\mu_0$ plus some small corrections, but I don't care about them. Why do I say that? Because the temperature is small. So to zeroth-order approximation, the $\mu_0$ is this, but I plug in here $\mu$, but, you know, the temperature is small, but not exactly zero, so you smear this out. You get some width here which is roughly $k_B T$.
+
+[01:20:05]
+[Lecturer]: So this is again energy. What am I doing here? I'm not writing $E_s$ because I'm thinking already about some continuum energy; I just call it $E$. But if you want to add here $E_s$, you can add it, but it's a continuum energy because we are thinking already about electrons in a metal. So there is some function, it's a bit smoothed out, and again, mathematics will come later, and it looks like this.
+
+[01:20:35]
+[Lecturer]: Now, what does this smearing of this due to finite temperature mean? You see, there are these electrons that occupy here—these are occupancies, so here there are many electrons; these are these electrons down here. They are kind of—I'll call them, without a better word, they are stuck. Nothing happens to them. Why? You can see this: these are the—let's say $\mu$ is roughly $\mu_0$, and then I take an energy which is down here, $E_s = 0$, let's say. $\beta$ is small—this is $e$ to the minus something which is terribly big. Yeah, this one is very big, and then it's $1 / 1$, you're $1$ here.
+
+[01:21:25]
+[Lecturer]: So only when the energy is of order $\mu_0$, divided by $k_B T$ is of order $1$, then you get the smearing over here. Because otherwise this function will be either zero, far away, or one—sorry, either zero or infinity. So, when I'm here at a finite temperature, finite but small, this function is simply $e^{-\infty}$, this is $0$, this is $1$; this is this $1$ here. When I'm far away here, it's the opposite: this one is diverging, then this is $0$. Only when $E_s - \mu$—and I take $\mu$ as $\mu_0$—$\beta$ is of order... this difference, you see, this difference is of order temperature. This is what I said here: there is this window here of scale of temperature. This function is not trivial. That is my point.
+
+[01:22:20]
+[Lecturer]: So, this $(E_s - \mu)$, which is approximated by $\mu_0$, divided by temperature, if it's of order $1$, this is not infinity or zero. I hope this is clear. So there is only a window here of $k_B T$ that you smear it out. Now, this $\mu_0$ I mentioned, this was, you know, $80{,}000\text{ K}$. This $k_B T$, let's say you are at $1\text{ K}$, this is $1$ compared to $80{,}000$. These are where the changes are happening; they are happening along this kind of kink. You have this broadening which is of scale of $k_B T$.
+
+[01:23:10]
+[Lecturer]: And the reason is that the temperature of the bath, let's call it—this is all the lattice, all the vibrations, you know, they can give the electrons some energy, but if you are here and you get this energy, you cannot do with it anything, because let's say you are supposed to gain some energy because of some interaction with the phonons, with something that are in the environment, but you are here, and then you are supposed, with the added energy, to go here, but that state is already occupied, so nothing happens. You are just stuck.
+
+[01:23:55]
+[Lecturer]: So, only the electrons that are around here are going to contribute to what? What is this function? You see this function here: if I multiply by the energy and integrate, only these guys are going to contribute. And again, the details will be in the next lesson. But now we can hand-wave and try to calculate things. But should I do it here or now? Okay, but I'll stop here, I'll stop here, and next lesson we will continue from this stage, and we will calculate the Fermi energy. Or do I have time? Maybe I have a bit more time. Yeah, let us do it a bit more.
+
+[01:24:50]
+[Lecturer]: So let us calculate this state, and later we'll come back to that. So, let us do it quickly. The reason I can do it quickly is because we already calculated density of states for the photons. And what are the differences now? The differences are in the dispersion. For photons, remember what we had was that the momentum is proportional—sorry, the energy was proportional to frequency, the frequency was proportional to momentum. That was for fermions, and here it will be momentum squared. Why momentum squared? Because electrons have a mass, and then you get to the usual dispersion relation.
+
+[01:25:40]
+[Lecturer]: But the calculation of the density of states will just—it will change a bit, but it is very similar to what we had already. And that's why I allow myself to do it rather quickly. So, we have—okay, so these are particles in a box. The particles I mean actually electrons eventually, so the mass is $10^{-31}\text{ kg}$ multiplied by $9$; it's more or less the mass of the electron. So we have $E = p^2 / (2m)$. And then I do the usual trick: I go into $k$-space. Why do I do that? Because $k$ is related to the quantum number of quantization of particle in the box. Remember this, you have these sines, so $k$ is proportional to $n_x$.
+
+[01:26:30]
+[Lecturer]: And I'm actually calculating the quantum numbers, the number of quantum numbers. So what I'm doing: I have here kind of quantum numbers, let's say this is $n_y$, this is $n_x$. These are quantum numbers of particle in a box. And then I will define a sphere $k$, with some vector $k$ at the beginning—some general $k$, $k$ can change—and I want to know how many states I have here inside. And this will be the total number of states, but I want to calculate in fact only the number of states in a small ring around $k$, $k + \Delta k$: how many states I have here inside.
+
+[01:27:20]
+[Lecturer]: Why do I want to do this? Because this will give me the constraint on capital $N$, on the number of particles. So this density of states, you must relate—why do I say this? Let's say I have here some $k$. So, okay, what I'm going to do is like this: there is some energy which we called $\mu_0^F$, which is also called the $E_F$, Fermi energy—different books mention this. This implies also some $k_F$, some wave vector $k_F$. Why? Because of this relation.
+
+[01:28:05]
+[Lecturer]: So, what is this Fermi energy? This is the maximum energy under which all the states are occupied. So, how many electrons will be occupied and how many states? So I need to count the number of states up to some $k_F$. This number of states—all of them are filled, because of this $1, 0$ thing at zero temperature, right? All of them are filled, so I need to know how many states are there that will match the capital $N$, the total number of particles. This is what I'm going to do now. Okay? Is it more or less clear what is the plan? And we can do it and then maybe it will be either more clear or less clear, let's see.
+
+[01:28:50]
+[Lecturer]: So, what is the $\mu_0^F$? It is some $k_F$ which I'm looking for—this is the Fermi momentum if you want, $\hbar k_F$, squared over $2m$. Then we have this $k_x$. Now here I'm doing it with periodic boundary conditions; previously I did it with zero wave functions on the origin, but these are numbers, these are not so important. So this is $k_x = 2\pi n_x / L_x$, and similarly for $L_y$ and $L_z$. So I have here the box: $L_x$, $L_y$, and one of them is $L_z$. All of them eventually will be the same; $L_x$ multiplied by $L_y$ multiplied by $L_z$ will give you the volume of the box eventually.
+
+[01:29:45]
+[Lecturer]: And these are the quantum numbers due to periodic boundary conditions, the solution of the Schrödinger equation—again, this was already nearly the same here previously. But this is a famous relation: you remember that $k_x^2$ gives you $n_x^2$. $n_x^2$ is what you have for the energy of a particle in a box, right? So, again, $k_x^2$ will give you contribution from $k$ to the energy, and that will be $n_x^2$—this is a famous equation for particles in a box. And that means that $\Delta n_x = \frac{L_x}{2\pi} dk_x$.
+
+[01:30:40]
+[Lecturer]: So, if I want to count number of states, I turn it into counting number of $k$-states. And of course, because of units, I have here the size $L_x dk$ gives you something which is dimensionless. So, if I do this—okay, now I need also to take into consideration what exactly are the energies, because here it's with respect to a quantum number, this $\vec{k}$, actually a vector. Now we need to write it in terms of $n_x$ and $n_y$ and $n_z$. So I have three quantum numbers; this is only one of them.
+
+[01:31:20]
+[Lecturer]: So the energy—this is with periodic boundary conditions, so the $2$ might be a bit strange for you—divided by $m$, mass of the electron, is equal $(n_x / L_x)^2$... this is a famous quantization of a particle in a three-dimensional box. So, the density of states—so, this is the total number of states in $k, k + \Delta k$ in three dimensions. So $\rho$ is the density of states.
+
+[01:32:05]
+[Lecturer]: So, this is simply equal $\Delta n_x \Delta n_y \Delta n_z$, which means I'm counting here how many $n_x$'s are, $n_y$'s are, $n_z$'s are in this—this depends on $k$, this is for a specific $k$ here. This is equal to, from here, $V$ multiplied by—how do I want to write it?—$\frac{d^3k}{(2\pi)^2}$... to power $3$. So this is from here.
+
+[01:32:45]
+[Student]: Because we assume $L_x, L_y, L_z$ are the same magnitude?
+
+[Lecturer]: Not really, because $V$ is $L_x$ multiplied by $L_y$ multiplied by $L_z$. Whatever the shape is—the shape is not important, and only the volume enters here. So, what are the total number of states? So total number of states—and here, this is the important part—is the integral from $0$ to $k_F$ of $\rho \, d^3k$. This is $k_F$. So, remember all the states: I have some $k_F$, the Fermi $k_F$, and everything is full here. What do I mean by full? There are many quantum numbers, and all of them are filled with a particle. So the number of states is equal what? Capital $N$, the number of electrons.
+
+[01:33:45]
+[Lecturer]: So, more specifically: $2$—there's a $2$ here because of spin half—integral, I just plug in this $\frac{V \, d^3k}{(2\pi)^3}$, from $0$ to $k_F$, all this is equal $N$. And this integral is trivial, because volume goes out; integral here gives you a sphere. So all it says here: there is a sphere of size $k$—the volume of the sphere in three dimensions, proportional to $k_F^3$, like a ball—multiplied by $V$ is equal $N$.
+
+[01:34:30]
+[Lecturer]: So, if I use this, I immediately get the Fermi energy—Fermi wave vector, I call it—which is the following, and this will be the last. So we find $k_F = \left(3\pi^2 \frac{N}{V}\right)^{1/3}$—to the power three over... one third. Why is this? Because here I get $k_F^3$, $N/V$, you'll get this $1/3$. The units are correct: $V$ has units of $\text{m}^3$, $1/3$ gives you meter, $1/\text{m}$ is the $k$. This is the $k_F$, $k$-Fermi.
+
+[01:35:25]
+[Lecturer]: So, it was a bit quick, maybe not so clear how I count states, but again, I counted the states already in the previous class. The difference was that previously you had here a $k$ and not $k^2$. You must go over this calculation of the density of states and how I reach this. And we will start next lesson—we will start with this $k_F$. From the $k_F$, I can calculate the energy of the $E_F$: just square it. From there I get the chemical potential at zero temperature, and that is the Fermi, that is what I called $80{,}000\text{ K}$. This I'll do in next lesson. Okay? So please go over this and try to understand why this equation is correct, and this will be the starting point next week.
+
+[01:36:25]
+[Lecturer]: Okay, thank you.
+
+[Student]: Thank you.

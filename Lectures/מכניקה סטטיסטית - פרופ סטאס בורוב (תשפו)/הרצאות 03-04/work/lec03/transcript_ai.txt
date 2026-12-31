@@ -1,0 +1,491 @@
+[00:00:00]
+[Lecturer]: Uh, hi everybody, we are starting our lecture. The last thing that we managed to achieve yesterday was this equation: $dE = T\,dS - P\,dV$. Uh, we will talk also about other generalized coordinates and generalized forces a little bit later. What I told you is that this equation, although it was developed for a very specific transition, since we're talking about equilibrium states, and if we connect equilibrium states, this equation is very general and always holds. Okay?
+
+[00:01:02]
+[Lecturer]: Now, what can we do with this equation? Because I will remind you that we talk about equilibrium, we talk about equilibrium states, but we still have no idea how exactly to find this equilibrium state, right? We wrote these definitions that in an equilibrium state, the state itself is going to be independent of time, it's going to be independent of exactly how this state was reached. The only thing that matters are what are the generalized coordinates and generalized forces—they define this specific state. But how do we find it? How do we calculate it? And the idea is to use some sort of variational principle.
+
+[00:01:53]
+[Lecturer]: Now, variational principles is a very general technique that is broadly used in physics, and the idea in two words is, well, something has to be at a maximal or at a minimal value. So I assume that you all studied analytical mechanics, and in analytical mechanics, the first lecture or the second lecture starts like that: "Well, yes, you already know what Newton's laws are, and there are some specific laws, conservation of momentum, etc., etc., but let's forget about it, right? Let's write some sort of a general form, we call it action. What exactly is this action? Well, we don't really know, but there is an action, and this action has to be maximal, right? The principle of maximal action." And there you go, you assume something that has a maximal value, and from this—only this small assumption of maximality of this action—you develop everything: the Lagrangian form of mechanics, the Hamiltonian form, Hamilton-Jacobi, if you manage to reach there, etc., etc., etc. It's all based on a very small assumption: there is an action, and the action has to be maximal. Why? It's an assumption.
+[Student]: Minimal.
+[Lecturer]: Minimal, sorry. Yeah, minimal action. Okay?
+
+[00:03:20]
+[Lecturer]: Now, where this idea comes from—it actually comes from the idea of Fermat of how light travels, right? The light will travel from one place to another through a path that takes a minimal amount of time. The same idea of maximality goes also in statistical physics and many other aspects of physics. Okay? So we should find something, and this something has to be minimal or maximal. Okay, so these values of minimality or maximality are very important. The same we're going to use over here. So what is exactly minimal or maximal for statistical physics or for thermodynamics?
+
+[00:04:00]
+[Lecturer]: Remember the second law, as we generated it, states the following: if we have state $A$ and we have state $B$, we don't really care if they are equilibrium or not—usually they are some sort of an equilibrium—and if there is an adiabatic transition from state $A$ to state $B$, [that] means that $S_B \ge S_A$. So the entropy grows. When the system evolves adiabatically from one specific state to another, the entropy will grow.
+
+[00:04:50]
+[Lecturer]: This leads to the following variational principle. If you leave the system—okay, so remember my question was last week: I have a box, and I have a lot of molecules inside. Some of them are blue, some of them are green, purple, whatever. And I have a membrane inside this. And the position of this membrane can vary, okay? Let's assume this is $x$. This is the position of my membrane. It can vary because it's bombarded by those molecules from the left and to the right, and it fluctuates. And the question is, okay, so what is the equilibrium position of my membrane?
+
+[00:05:40]
+[Lecturer]: So I know the following. If I put the system—I will control the heat such that it won't enter my system, so I put adiabatic boundary conditions. And somehow, I will put, eventually, my membrane to some position $x$, okay? What will happen? So the system is left alone, the membrane is at some general position $x$, and I know that eventually it will evolve to an equilibrium, right? If the system is kept unconnected to the outside world, there is no flow of heat inside or outside, I'm not doing anything, I just started it from some specific initial conditions—what will happen? Eventually it will reach equilibrium.
+
+[00:06:42]
+[Lecturer]: Since we are talking about statics here, we don't really care how much time it will take the system to reach equilibrium, but eventually it will reach an equilibrium. In this equilibrium, this membrane will be somewhere, and this specific position will be the equilibrium position of my membrane inside the system. Now, the system reached the state where the membrane is located at an equilibrium position by doing what? By maximizing its entropy. So for any process, because I reached this equilibrium process adiabatically, the entropy will only grow. This means that at equilibrium, the entropy is maximal.
+
+[00:07:38]
+[Lecturer]: And this is my variational principle, right? I found something that is getting a maximal value at equilibrium. So this is the path that I can use in order to determine what my equilibrium state is. I have to compute the entropy of the system, I will find the maximal value of this entropy—maximal value with respect to what? Not to the energy, because the energy is kept constant because everything was adiabatic and I haven't done anything to my system—but with respect to internal constraints, okay? Some internal properties. And with respect to those internal constraints, the entropy is going to be maximal. Okay? So this is the principle of how we find equilibrium, right? We just compute entropy.
+
+[00:08:40]
+[Lecturer]: The problem is that it's actually really hard to compute entropy, yes, because we don't really understand what it is, but still, we can do it. So this maximal value of entropy, if we want to plot it, looks like follows. So if we have entropy, let's assume here we have our constraint—you can imagine that this is the position of this membrane somehow, but it's a general constraint $x$, okay?—and this is my energy. Okay. So what do I know? I know for the first thing: it doesn't matter what is the value of this $x$, the entropy is a growing function of energy, okay? So it looks like something like that. So we have a three-, four-dimensional manifold, okay? And for any $x$, $S$ is growing as a function of $E$. Great.
+
+[00:09:49]
+[Lecturer]: Now, what do we do? We constrain the system such that we want—the system has to reach equilibrium, so everything is kept constant, including energy. So I somehow... well, I'm really bad at that. So let's assume that this is my manifold, and I cut it by a plane that crosses $E$ and is parallel to the $S\text{-}x$ plane, okay? What will happen? So what happens is that it crosses this manifold at different positions. And what I'm claiming—so if you try to imagine where exactly this plane crosses the manifold, I will have eventually one single line, okay? The line where one plane crosses the manifold where $S$ is defined as a function of $E$ and $x$.
+
+[00:11:04]
+[Lecturer]: And this "entropy is maximal" states that on this crossing line, there exists one specific point—let's call it $x_0$—where the entropy is maximal. And this specific point where the entropy is maximal, of crossing of the two planes—manifold of the entropy and the plane that's parallel to the $S\text{-}x$ plane—exactly this crossing point where the crossing line is maximal, this is the equilibrium state. This is how we define equilibrium: find the entropy, condition on a specific value of the energy, modify your internal constraints, okay? At some point you will find a maximum; this is your equilibrium state.
+
+[00:12:00]
+[Student]: Yes. Can you repeat what are those violet lines again?
+[Lecturer]: Okay, so this is my failing attempt to present to you a three-dimensional picture. So you have a manifold. This manifold, the purple manifold, assume that this is how $S$ depends on $E$ and $x$. So think about it as a two-dimensional structure, okay? A two-dimensional plane, but it's not a fixed plane. Now, I have another plane where I fix energy. So you have two planes: one, $S$ as a function of $E$ and $x$, and another one is a plane that goes through a specific value of $E$, okay, and it's constant, independent of $S$ and of $x$. So those two manifolds somehow cross each other, okay? And the crossing produces a single line. Or maybe I'll put it somewhere here.
+
+[00:13:22]
+[Lecturer]: Okay. So when they cross each other, there's a single line that's constructed due to crossing of two planes, okay? And I'm going on this line, and I will find one specific point where this line is maximal, where $S$ is maximal as a function of $x$. I find this point, I call it $x_0$, and this is the equilibrium. Okay?
+[Student]: Yes. How high you draw the line from $E$ to...
+[Lecturer]: So if you have two planes, they always—unless they are parallel, okay—there has to be a one-dimensional object that's the crossing between those two planes.
+[Student]: But you draw the... how far...
+[Lecturer]: I'm very bad at drawing, so it's like—think about this. Let's think about this, guys. So you have... well, it won't work. So you have one plane that goes like this, okay, and another plane that will go like this. And there is one specific line where they cross each other, okay? That's it.
+
+[00:14:40]
+[Lecturer]: Now, the thing is, you will always have a dependence of $S$ on $x$ such that it's not exactly a very nice plane—it's somehow curved, okay? And due to this curvature, there's going to be a maximal point. Okay? Any other questions? Yes.
+
+[00:15:02]
+[Student]: When I look at a graph like this, I instinctively think that the highest point is supposed to be unstable.
+[Lecturer]: Why?
+[Student]: What?
+[Lecturer]: Yes, why?
+[Student]: The change in entropy must be always bigger than zero, right? So can you explain to me how at the highest point of the graph, if there's only ways to go down... supposedly it looks unstable, how can it be the most stable?
+[Lecturer]: So you will see, maybe today or next week, that there are specific properties of how $S$ depends on $E$. So for now, I only told you that $S$ is a growing function of the energy. I haven't told you anything [else]. The stability criteria that we will discover later will tell you something about, well, how the derivatives of $S$ as a function of $E$ look like, and how the second derivatives of $S$ as a function of $x$ look like. Okay? But I will discuss this later. You're absolutely right—there are some other properties that have to be hidden inside due to some stabilities. What do I mean by stability? The equilibrium has to be stable. If I push my system a little bit to the left or a little bit to the right—if I have this equilibrium position of the membrane, I push it to the left or I push it to the right—eventually the system has to return to its original point. This is what equilibrium is about: you leave the system on its own, it reaches equilibrium, right? Now, this means something about how $S$ depends on $E$, all right? And how exactly this manifold that I haven't managed to draw properly looks like. I will discuss it later, okay?
+
+[00:16:51]
+[Student]: Yes. What about the case where there are multiple maxima to $S$?
+[Lecturer]: You always take the highest one. Right? So the same of what you've done in analytical mechanics, right? It's always the same questions. You assume that there is a highest or a minimal point of the action, and you take this point. That's it. Assumptions, assumptions. Are there any crazy systems that have several maxima or minima? Yes. What happens if I have two points that seem to be equilibrium? There can be something that we call a phase transition; we will discuss it later. Okay, so we have this...
+[Student]: Yes. Is there a specific name for this relationship or this graph?
+[Lecturer]: Uh, it's a variational principle. No other name that I'm familiar with. Okay, any other questions? Suggestions, corrections?
+
+[00:17:50]
+[Lecturer]: Okay, so this is the dependence of entropy on energy. But I still want to have—first of all, this is nice, how entropy behaves, but it's less practical. Why is it less practical? Because I don't really understand what entropy is. If I had some sort of variational principle that will describe to me the behavior of the energy, it would be much more practical, right?
+[Student]: But in analytical mechanics, we know that energy is described by canonical coordinates.
+[Lecturer]: Mhm.
+[Student]: But the problem here is that we have so many different states...
+[Lecturer]: Yes.
+[Student]: ...microstates.
+[Lecturer]: No, you don't care. You don't care. So this is a good question. You don't care about the microstates of the system. The only thing that you care about are those generalized coordinates that are inside your equation, okay? And that's it. This is the only thing that you care about. It's a thermodynamical description. It's not a microscopical description, it's a macroscopical description. I forget, and I haven't told you anything about what happens to each single molecule. I started with axioms. I started: what are the axioms—thermodynamical law number one, thermodynamical law number two? It's assumptions about a macroscopical behavior of the system. I haven't made any connection to the microscopical world.
+
+[00:19:28]
+[Student]: How can you describe energy without describing micro...
+[Lecturer]: So in the 19th century, did they have any idea about atoms? When was it proven that atoms exist? In 1907, okay? So you don't need atoms, you don't need anything—you just know there is energy. How do I define energy? Well, you can say, "Oh, it's a jiggling of a lot of molecules," etc., etc., but you don't care about what happens inside, okay? You can perform work on the system, you can heat it up, and this is how you define the energy. That's it.
+
+[00:20:16]
+[Lecturer]: Great. So I want now—any other questions? I want now to go to the variational principle... Yes? No? Okay. ...to the variational principle for the energy, okay? How will I describe it? So first of all, what we know is that for entropy at equilibrium, since $S$ is maximal, so we know that $\left(\frac{\partial S}{\partial x}\right)_E = 0$—and $x$ is some coordinate inside my system, some constraint that I'm using. Right? In order to be maximal, the first derivative has to be zero. Okay? It's not enough for the maximal point; we also know that $\left(\frac{\partial^2 S}{\partial x^2}\right)_E < 0$. So this is some sort of stability, right? This I have to assume.
+
+[00:21:29]
+[Lecturer]: Great. So this is the variational principle, what it tells us about the entropy. Now I want to take those equations and describe what happens to the energy of the system. Now, beforehand, I have taken my energy and I made it constant. In order to describe what happens to the energy, I have to make constant something else, okay? So what is the constant that I'm making? I'm taking the entropy to be constant, okay? So $S(E, x) = \text{const}$, okay?
+
+[00:22:12]
+[Lecturer]: Now, the next step is to produce some equations that look like this, but for energy. This is how my variational principle will operate. I will start with: well, if this is a constant, I know that $dS = 0$. The differential of my entropy—because I'm only looking at the macroscopical states for which $S$ is constant—the differential equals zero, and I will write it as:
+$$\left(\frac{\partial S}{\partial E}\right)_x dE + \left(\frac{\partial S}{\partial x}\right)_E dx = 0.$$
+Okay. Right? You're fine with that? Okay. Now, next step is to describe what $dE$ is. So:
+$$dE = -\frac{\left(\frac{\partial S}{\partial x}\right)_E}{\left(\frac{\partial S}{\partial E}\right)_x} dx.$$
+
+[00:23:19]
+[Student]: Why isn't $dE$ zero? Didn't you say we were working with a constant energy?
+[Lecturer]: No, no, no, no, no, no. This was obtained for constant energy. Now, I'm working with constant entropy. Okay.
+
+[00:23:36]
+[Lecturer]: We look on this, and we say, well, if I managed to write this equation, whatever stands in front of $dx$ is simply $\left(\frac{\partial E}{\partial x}\right)_S$. Do you agree with me? According to the rules of calculus. So we have:
+$$\left(\frac{\partial E}{\partial x}\right)_S = -\frac{\left(\frac{\partial S}{\partial x}\right)_E}{\left(\frac{\partial S}{\partial E}\right)_x}.$$
+Great. So here I have some sort of derivative that describes to me the variation of energy with respect to the internal constraint $x$. Okay. So if I'll take $E$ as... [ends at 00:24:20]
+
+[00:24:10]
+[Lecturer]: ...of energy with respect to the internal constraint $x$. Okay. So if I'll take $A$ as $\left(\frac{\partial E}{\partial x}\right)_S$, and this is constant entropy, because this is my assumption was, okay, this is whatever is written over here, it's:
+$$-\frac{\left(\frac{\partial S}{\partial x}\right)_E}{\left(\frac{\partial S}{\partial E}\right)_x}$$
+And let me rewrite it as: what is $\frac{\partial S}{\partial E}$?
+
+[Student]: $T$.
+
+[Lecturer]: $T$, or $1/T$, right? So I have $-T \left(\frac{\partial S}{\partial x}\right)_E$.
+
+[00:25:05]
+[Lecturer]: Okay, but $\left(\frac{\partial S}{\partial x}\right)_E = 0$. Okay, so at equilibrium, at equilibrium, we know that there is some sort of, call it criticality — it's not really criticality, but the first derivative of the energy is zero. Okay, so we can say, well, can be maximal, can be minimum, can be, well, whatever. So in order to find if it's indeed a variational principle, we have to go to the second derivative now. So first derivative, great, this equals zero. Fine. Let's go to the second derivative.
+
+[00:25:57]
+[Lecturer]: So this is extremal point, right? Let's go to the second derivative. So the second derivative is $\left(\frac{\partial^2 E}{\partial x^2}\right)_S$. So this is simply $\left(\frac{\partial A}{\partial x}\right)_S$. I have to take the derivative of this guy with respect to constant $S$, namely the derivative of whatever is standing inside those parentheses. So I will write it down first, before taking everything, I'll write it down as:
+$$\left(\frac{\partial A}{\partial E}\right)_x \left(\frac{\partial E}{\partial x}\right)_S + \left(\frac{\partial A}{\partial x}\right)_E \frac{\partial x}{\partial x}$$
+So this is a chain rule, basically.
+
+[00:27:10]
+[Lecturer]: Right? Because I don't know if the dependence — what?
+
+[Student]: $\frac{\partial x}{\partial x}$?
+
+[Lecturer]: It's a chain rule. I know that it depends directly on $E$ and it depends directly on $x$. But I'm taking — but $E$ also depends on $x$ somehow, so I need to perform two kinds of derivatives, partial derivatives. $\frac{\partial x}{\partial x}$ is simply $1$, that's it. Okay.
+
+[00:27:42]
+[Lecturer]: So out of this mess, what comes out? It is $\left(\frac{\partial A}{\partial E}\right)_x \left(\frac{\partial E}{\partial x}\right)_S$ — what is $\left(\frac{\partial E}{\partial x}\right)_S$? Well, let's write it as $A$. So we have $\left(\frac{\partial A}{\partial E}\right)_x A + \left(\frac{\partial A}{\partial x}\right)_E \cdot 1$. So as you said, we're operating at this extremal point where $\left(\frac{\partial E}{\partial x}\right)_S = 0$, right? This is our equilibrium. So it simply equals to $\left(\frac{\partial A}{\partial x}\right)_E$.
+
+[00:28:40]
+[Lecturer]: The moment that it's a constant energy, I can start and operate on this derivative. Okay? So what I'm doing, it's simply $\left(\frac{\partial}{\partial x}\right)_E$ of this large structure that I have inside. Okay. It is:
+$$\left(\frac{\partial}{\partial x} \left[ -\frac{\left(\frac{\partial S}{\partial x}\right)_E}{\left(\frac{\partial S}{\partial E}\right)_x} \right]\right)_E$$
+
+[00:29:25]
+[Lecturer]: Now, it's a simple derivative of a ratio of two functions.
+
+[Student]: Sorry?
+
+[Lecturer]: Yes.
+
+[Student]: Why from the top line to the second, what was the...
+
+[Lecturer]: The assumption that I'm working at the extremal point, therefore $A = 0$.
+
+[Student]: Okay.
+
+[00:29:47]
+[Lecturer]: Great. So what we have here? So let's take the derivative of this guy. So it is:
+$$-\frac{\left(\frac{\partial^2 S}{\partial x^2}\right)_E}{\left(\frac{\partial S}{\partial E}\right)_x}$$
+Right? So I'm taking derivative only of whatever is on the top of this ratio. And the second guy is $\left(\frac{\partial S}{\partial x}\right)_E$ — so I have $-\left(\frac{\partial S}{\partial x}\right)_E$ from this, and I'm taking the derivative of $\frac{1}{\left(\frac{\partial S}{\partial E}\right)_x}$. Okay, so it is:
+$$-\frac{1}{\left[\left(\frac{\partial S}{\partial E}\right)_x\right]^2} \frac{\partial^2 S}{\partial x \partial E}$$
+And here on top I have an inner derivative of this guy with respect to $x$. So it is $\frac{\partial^2 S}{\partial x^2}$ — $\frac{\partial^2 S}{\partial x \partial E}$, right? And that's it.
+
+[00:31:07]
+[Lecturer]: Okay. Now, it looks complicated, but it's actually not. Why? Because again, we all the time work in the vicinity, at this extremal point. So what do we know? At the extremal point, what happens to $\left(\frac{\partial S}{\partial x}\right)_E$?
+
+[Student]: Zero.
+
+[Lecturer]: It's zero! Right? Because the entropy is maximal at equilibrium, and we're working at this equilibrium. So this is simply zero, so all of this gets away.
+
+[00:31:45]
+[Lecturer]: Okay. Now, we look on this part. This part, we have $\left(\frac{\partial S}{\partial E}\right)_x$. What is $\left(\frac{\partial S}{\partial E}\right)_x$?
+
+[Student]: $1/T$.
+
+[Lecturer]: $1/T$, so it goes up, so we have $-T \left(\frac{\partial^2 S}{\partial x^2}\right)_E$. Now, we again work at the extremal point. At the extremal point, the system is at equilibrium. What happens at equilibrium? $\left(\frac{\partial^2 S}{\partial x^2}\right)_E$ is...
+
+[Student]: Less than zero.
+
+[Lecturer]: Less than zero. So all of this guy is greater than zero.
+
+[00:32:30]
+[Lecturer]: Okay. So what this mess means eventually? The entropy — this is our axiom. The outcome of the axiom, or the second law of thermodynamics, is that at equilibrium, the entropy has to be maximal. Great. The outcome of this some sort of axiom is that the energy, for constant entropy, has to be minimal. Okay. So the beauty and the somehow headache of thermodynamics: you have a very small number of assumptions, and then you assume that all the functions are smooth, that you can perform a lot of derivatives, and some very general laws suddenly appear. Okay? So I'm assuming something small about the entropy, I'm inventing a function, I mess or massage all those equations a little bit, and I understand that well, if the entropy is maximal, the energy is minimal. Okay? So the second variational principle, that is much more useful for any purposes, is that the energy at equilibrium, for constant entropy, has to be minimal. The system wants — right, there is nobody that wants anything, but the system will reach such a state where the energy is at its minimum.
+
+[00:33:56]
+[Lecturer]: So variational principle: for constant $S$, $E$ reaches — or is — minimal.
+
+[00:34:25]
+[Lecturer]: Now, what this means again? This means if I'll try to plot this three-dimensional structure, so I have $E$, I have $S$, and I have $x$... I really don't know how to plot it. So let's assume that this is... no, I'm going to... So let's assume that this is my two-dimensional manifold. So $S$ is somehow growing with $E$. Okay? Now, beforehand I put a plane — yes?
+
+[Student]: $E$ goes into the origin?
+
+[Lecturer]: It's easier for me to plot it like that. Otherwise I had to reverse the growth of $S$. That's it.
+
+[00:35:18]
+[Lecturer]: So beforehand I had a constant $E$, so I have a plane that was vertical, right? Now, if I'm constraining $S$ to be constant, there is a plane that looks like this. Right. And it crosses somehow this two-dimensional manifold. This variational principle for constant $S$, $E$ is minimal — we look on the crossing points, where exactly this plane crosses our manifold, and we'll find that the crossing point will look like this. Okay. And this $x_0$ is where the crossing line is at minimum. Which actually $E$ is minimal with respect to $x$, for constant entropy.
+
+[00:36:35]
+[Lecturer]: Right. Two variational principles. Yes.
+
+[Student]: I'm having trouble understanding your assumption that the entropy is constant.
+
+[Lecturer]: What do you mean?
+
+[Student]: That's what you wrote...
+
+[Lecturer]: Do you know what entropy is?
+
+[Student]: Uh...
+
+[Lecturer]: I don't know what entropy is! Nobody really knows what entropy is yet, okay, because it's actually you need a microscopical definition to understand what it is. It's the amount of disorder in the system. So if I'm telling you there is a function and the function grows, so I can also assume that this function is constant. How I make this function constant, I have no idea whatsoever so far. But I know if I make it constant — and I know that it's somehow related to heat, so I basically do not allow heat exchange with the environment and I make the heat always constant, okay, inside the system — I can make the entropy constant. Okay? This is the idea. So if you have in mind — it's not exact, but if you have in mind that $T\,dS = \dbar Q$ for a quasi-static process, then you know how to make $dS = 0$. That's the idea.
+
+[00:37:50]
+[Student]: I just don't understand how you assume that it's a constant function — what does it mean when you start looking at the derivatives and the... I just don't understand what it means if it's...
+
+[Lecturer]: It means a mathematical operation that I perform when I'm taking one of the variables to be constant. That is what it means. So if your question is how exactly I make entropy constant in my lab, I have to go and make the heat almost constant. That's what I have to do.
+
+[Student]: But it's still a mathematical function that you can...
+
+[Lecturer]: There is something that's called entropy. Okay? There is something like that. It has a microscopical meaning. You can say it's the amount of heat, but it's something that's called how the system is disordered, or you can say how much the energy is spread inside the system. You can make it constant. Mathematically you can. Okay.
+
+[00:38:50]
+[Lecturer]: Any other questions? Yes.
+
+[Student]: I'm confused. How did you reach that principle?
+
+[Lecturer]: I started from the maximum principle and I reached this principle. This is what I've done in the last twenty minutes.
+
+[Student]: Which equation?
+
+[Lecturer]: So this equation. This is the second derivative. So what happens if the first derivative is zero and the second derivative at a given point is less than zero?
+
+[Student]: Maximum, but it's not the energy...
+
+[Lecturer]: First of all, it's not maximum, it's minimum, if it's greater than zero. It is the energy! What all of this was? It was equal to $\left(\frac{\partial^2 E}{\partial x^2}\right)_S$. This is what I started from. Okay? I had a lot of bunch of equations that started over here, I did all of that, and I managed to obtain that this second derivative is greater than zero. That's all.
+
+[00:40:00]
+[Lecturer]: Any other questions? So let's try and see how we use those variational principles in a very trivial way to understand what happens to the system. So, two simple examples. First of all, let's assume that I have a system, or two systems. Okay? So the energy of this system is $E_1$, the temperature of the system is $T_1$, the entropy of the system is $S_1$. The same goes here: $E_2$, $T_2$, and $S_2$. Now, those energies, temperatures, entropies are obtained after I connected those two systems, heat was exchanged — whatever was exchanged between those two systems — and eventually those two systems are in equilibrium.
+
+[00:41:10]
+[Lecturer]: So, in equilibrium. Okay. So what happens in equilibrium? Specifically, I want to see how the temperatures $T_1$ and $T_2$ of two systems that are in equilibrium, how they're connected to each other. So is $T_2$ larger than $T_1$, is $T_1$ larger than $T_2$? So there's two ways to start thermodynamical descriptions. There is a way to describe what happens to temperature, hot bodies, cool bodies, etc., etc., etc. And what I'm trying to describe to you in this class is: we start with a description of entropy, it's very abstract, very mathematical, and everything that you have learned about temperatures, flow of energy, will come out naturally from the variational principles that we now derived.
+
+[00:42:10]
+[Lecturer]: Okay. So I want to obtain the connection between $T_1$ and $T_2$. What do I do? I would say: if they are in some sort of an equilibrium, I know that if I push the system a little bit out of this equilibrium, the entropy will go down. $\Delta S \le 0$ for any change that I will perform on the system. Okay? Why? Because the first variational principle tells me that the entropy has to be at maximum.
+
+[00:42:45]
+[Lecturer]: Okay. Now, I did something, but remember: when the entropy is at maximum, I haven't modified the total energy of the system. So I know that $\Delta E_1 + \Delta E_2 = 0$. Right? Because the energy was constant. I did something to the system, the entropy went down a little bit — you can call it a fluctuation — the energy was kept constant, nothing happened over there. Okay? And those are my two assumptions. So when I'm saying that the entropy went down, the total entropy went down. It can be that the entropy of this guy went a little bit up, the entropy of that guy went a little bit down. The variational principle tells me something that happens to the whole system, and not to some small part of it.
+
+[00:43:53]
+[Lecturer]: Okay. So when I'm writing what is $\Delta S$, $S = S_1 + S_2$. So this $\Delta S$ is $\Delta(S_1 + S_2)$, which is simply $\Delta S_1 + \Delta S_2$. What is the next step? So what is $\Delta S_1$? It's the modification of the entropy of this system with respect to the energy, right? I can say that this is $\frac{\partial S_1}{\partial E_1} \Delta E_1$. And this guy is $\frac{\partial S_2}{\partial E_2} \Delta E_2$.
+
+[00:44:57]
+[Lecturer]: Now, why am I writing this in this form? Because whatever stands over here and over there, it's just one over the temperature. We defined the temperature as the derivative of the energy with respect to the entropy. So we have:
+$$\frac{1}{T_1} \Delta E_1 + \frac{1}{T_2} \Delta E_2$$
+Okay. And the next step is to say, well, but we kept the total energy constant. So if the total energy is constant, $\Delta E_1 = -\Delta E_2$. You can modify the energy of this system a little bit — you can lower it, and then the energy of this system will go up — or you can lower the energy of the right-hand side, and then the energy on the left-hand side has to go up. But the total energy was kept constant. Okay.
+
+[00:46:00]
+[Lecturer]: So what happens is:
+$$\frac{1}{T_1} \Delta E_1 + \frac{1}{T_2}(-\Delta E_1)$$
+So I obtain the following equation:
+$$\left(\frac{1}{T_1} - \frac{1}{T_2}\right) \Delta E_1$$
+
+[00:46:29]
+[Lecturer]: Now, remember this constraint, that whatever I have calculated, this $\Delta S$, has to be smaller or equal to zero. You introduce some perturbation, okay, something happens to the system, and you know that the effect of this perturbation is either zero — basically you almost haven't done anything — or it's smaller than zero. But $\Delta E_1$ was completely arbitrary. Okay? So it holds for any $\Delta E_1$. When can this equation hold no matter what $\Delta E_1$ is — $\Delta E_1$ is positive, $\Delta E_1$ is negative, it's large, it's small? It will always hold, and it will always hold only for one specific condition: when $\frac{1}{T_1} = \frac{1}{T_2}$, namely $T_1 = T_2$.
+
+[00:47:36]
+[Lecturer]: That's the result. The result of the maximal principle for entropy means that when you have two systems in contact, and those two systems are in equilibrium, the temperature of one part of the system equals exactly to the temperature of the other part of the system. Okay. This is sometimes called a zeroth law. So if you take two bodies, you contact them, you wait a while, and the temperatures — this is the equilibration — the temperatures will be equal to each other. We haven't started with this assumption; instead we started with assumptions about entropy, okay, and then we obtained this law over here. Yes.
+
+[00:48:20]
+[Student]: What about... when you calculated the variation in the entropy...
+
+[Lecturer]: There is no information. We haven't talked about...
+
+[Student]: Variation?
+[Lecturer]: Variation, okay.
+[Student]: We... don't you need to add a term for the derivative, partial derivative of $S$ by $T$?
+[Lecturer]: No, no, because $T$ are not the variables of the system.
+[Student]: But don't you— don't...
+[Lecturer]: $T$ are not variables of the system. Okay? I will describe it in a little bit. $T$ is not a variable. $T$ is not a variable. Remember the equation? So this is important, people:
+$$dE = T\,dS - P\,dV$$
+
+[00:49:00]
+[Lecturer]: What are the variables? The variables are only those things that stand as the differentials on the right-hand side. So $S$ is a variable, $V$ is a variable. $P$ is not a variable, $T$ is not a variable. Okay?
+[Student]: So don't we need to add another derivative for $P$?
+[Lecturer]: No, no. If I kept it constant, I don't. It depends if I modified $P$ or not. I haven't modified $P$. Any other questions?
+
+[00:49:30]
+[Lecturer]: Okay, so this example—yes?
+[Student]: When you write a delta like this, when you hold something...
+[Lecturer]: Mhm. It's not a differential, it's a small change. It's a variation.
+[Student]: But I thought energy is independent...
+[Lecturer]: Well, I haven't told you what exactly have I done. I just said I've done a perturbation to the system such that there was a modification of the energy of the left-hand side and the modification of the energy to the right-hand side. Mathematically speaking, I've performed a variation of energy somehow. Okay?
+
+[00:50:10]
+[Lecturer]: Great. So this example, this example we started at equilibrium. We started at equilibrium. What will happen, what will happen if we will start out of equilibrium? Okay? If we start out of equilibrium.
+
+[00:50:40]
+[Lecturer]: Okay. So I had two systems: one had $E_1, T_1, S_1$, the other one had $E_2, T_2, S_2$. I connect them, okay? And I look what happens. Okay. So first of all, now the system—so I taken my adiabatic boundary conditions, I put the adiabatic boundary conditions on top of those two systems.
+
+[00:51:10]
+[Lecturer]: Adiabatic boundary conditions. Okay? And I let the system go. So what will happen? Due to these adiabatic boundary conditions, what do I know? What happens when the system evolves on its own and everything is adiabatic?
+[Student]: The entropy must increase.
+[Lecturer]: The entropy has to grow. Right? This is the assumption: if I'm starting from state A and I'm reaching state B adiabatically, the entropy grows. Second law of thermodynamics for us. Okay.
+
+[00:51:50]
+[Lecturer]: So what we know, we know that $\Delta S > 0$. What is $\Delta S$? Is $\Delta S_1 + \Delta S_2 \ge 0$. Again, the same trick as I did before. What is $\Delta S$? Is:
+$$\frac{\partial S_1}{\partial E_1}\,\Delta E_1 + \frac{\partial S_2}{\partial E_2}\,\Delta E_2$$
+And I know—so this is $\Delta S$—and I know that it has to be greater than zero this time.
+
+[00:52:35]
+[Lecturer]: Again, the energy, the total energy—there is no escape of the energy to the outside. I assume that the energy is extensive, so the total energy $E = E_1 + E_2$ and constant. This means that $\Delta E_1 + \Delta E_2 = 0$, and $\Delta E_1 = -\Delta E_2$.
+
+[00:53:10]
+[Lecturer]: The same trick applies. This is one over temperature, this is one over temperature. See, the only thing that I've done, I played with: is entropy larger than zero or smaller than zero? So what we obtain over here is that:
+$$\frac{1}{T_1}\,\Delta E_1 + \frac{1}{T_2}\,(-\Delta E_1) > 0$$
+[Student]: Minus $\Delta E_1$.
+[Lecturer]: Minus $\Delta E_1$. This is greater than zero.
+
+[00:53:55]
+[Lecturer]: So I obtain this:
+$$\left(\frac{1}{T_1} - \frac{1}{T_2}\right)\Delta E_1 > 0$$
+Okay. Now, so out of this, it starts to be a little bit more interesting than the previous example. So what will happen if $\Delta E_1 > 0$?
+
+[00:54:30]
+[Lecturer]: What I mean is that I made a contact and a heat has flown from the system on the right-hand side to the system on the left-hand side. Okay. So if $\Delta E_1 > 0$, then this guy is also greater than zero, right? So if this guy is greater than zero, $T_2 > T_1$.
+[Student]: No, the opposite.
+[Lecturer]: Why?
+[Student]: No, no, yes, yes.
+[Lecturer]: Yes. Yes or no? This is greater than zero, this has to be greater than zero.
+[Student]: Yes, no, that's right.
+[Lecturer]: It's okay?
+
+[00:55:15]
+[Lecturer]: So what it means—again, I started with two systems. The systems somehow equilibrated. They equilibrated by doing what? That some portion of the energy have flown in terms of heat from the right-hand side to the left-hand side. It means that the temperature on the right-hand side was higher than the temperature on the left-hand side. Right? A trivial fact. But since we don't really know what temperature is—some derivatives, etc., etc.—okay, it's reasonable for us, that we got it. Okay? So heat flows from hot systems to cool systems, from systems with higher temperatures to the systems with lower temperatures.
+
+[00:56:05]
+[Lecturer]: I do the same thing if $\Delta E_1 < 0$, right? I will obtain that $T_1 > T_2$. The same idea. If heat has flown from this part, from the left-hand side to the right-hand side, it means that the temperature of the left-hand side was higher than the temperature on the right-hand side. A trivial—we understand it from daily life, right? So if I somehow connect two systems, one is hot, one is cool, eventually the hot system will get cooler, the cool system will get hotter, and it means that heat had flown from one system to another. Where it always flows? Flows from the system with higher temperature to the system with the lower temperature. That's it.
+
+[00:56:55]
+[Lecturer]: Okay. And it's all related to simple principles of what is entropy and how it depends on energy. That's the only thing that you have to assume. Yes, questions? No questions. Yes.
+[Student]: Uh, the first one we were in equilibrium and now we're not?
+[Lecturer]: Yes.
+[Student]: Okay.
+[Lecturer]: Two different examples. Okay, great.
+
+[00:57:30]
+[Lecturer]: What else I want to tell you about those variational principles—and it's actually related to the question that was raised beforehand—why I am taking derivative with respect to $S$ and I'm not taking derivative with respect to $T$, and what are exactly the variables of the system. Okay. Question is: what are the variables of the system?
+
+[00:58:00]
+[Lecturer]: And the answer is—because it's like a mathematical theory—you have to look on the function you are interested in. And the only function that we have so far is the function for the energy, right? So for the energy, we develop the following function from the first law of thermodynamics that:
+$$dE = T\,dS - P\,dV + \tau\,dL$$
+And if we have some sort of a tension inside the system, plus $\tau\,dL$, for example. Okay? And we know that those are generalized coordinates, variables, and those are generalized forces. Okay. So: variables, forces.
+
+[00:59:10]
+[Lecturer]: Okay. So from a mathematical perspective, when I write a differential of any function, and I get a bunch of different differentials multiplied by something, it means the following. So for this case, I know that $E$ is a function of $S$, $V$, and $L$. Okay. Whatever stands in the differentials are the variables of my system. This is how I recognize them.
+
+[00:59:50]
+[Lecturer]: Whatever stands in front of the differentials—those generalized forces—is the derivatives. So:
+$$T = \left(\frac{\partial E}{\partial S}\right)_{V,L}, \quad -P = \left(\frac{\partial E}{\partial V}\right)_{S,L}, \quad \tau = \left(\frac{\partial E}{\partial L}\right)_{S,V}$$
+Now here I have to keep everything else constant, so here it's $V$ and $L$ is constant, here $S$ and $L$ is constant, and here $S$ and $V$ is constant.
+
+[01:00:25]
+[Lecturer]: So the answer—with respect to what to take a derivative and with respect to what not to take a derivative—the energy depends on whatever stands in the differentials, so it is $S, V, L$. Any other—my generalized forces—are how the energy of the system is modified when I modify one of the generalized coordinates of the system. That's it. Okay? So force is always how the energy—you remember this from mechanics, right? So $F = -\frac{dU}{dx}$. Right? So if I have a potential energy and I take the derivative of this potential energy with respect to the coordinate $x$, I have a minus over here, I get a force. The same thing happens over here. The moment I have written my differential for the energy in this way, those prefactors—this is why I call them generalized forces. The same idea comes from mechanics: it's how your energy is modified with respect to modification of one of the coordinates.
+
+[01:01:30]
+[Lecturer]: Great. Now, are those the only generalized coordinates that we will treat in this class? The answer is no. There are many generalized coordinates that you can use. Mainly we will use entropy, volume, length. We will later use magnetization, but for now on, we can also use the number of different species for different kinds of particles that we have inside our system.
+
+[01:02:10]
+[Lecturer]: So let's assume that I have $N_1$ is the number of black particles, and $N_2$ is the number of red particles, and $N_3$ the number of purple particles inside the system. So in general, when I'm writing my energy, I have to assume that it depends on the entropy—it always has to depend on entropy—volume, okay? Let's assume that I have a length of my system, but doesn't really matter.
+
+[01:02:50]
+[Lecturer]: And it can also depend, for example, on the different kind of particles that I have inside the system. So it can depend on $N_1$, and on—let's be consistent—and $N_2$, and $N_3$. Okay. The presence of different particles, different molecules, okay, affects the energy. Now, so they have to be present somehow. This means that $dE$, it is what? So we know it is $T\,dS$, we know it's $-P\,dV$, we know it's $\tau\,dL$, okay, and since those are generalized coordinates—the energy depends on $N_1, N_2, N_3$—so we'll have here $dN_1$, we have here $dN_2$, and we have here $dN_3$.
+[Student]: Each one has its own constant?
+[Lecturer]: Sure.
+
+[01:03:45]
+[Lecturer]: So I will call this guy $\mu_1$, plus $\mu_2$, plus $\mu_3$. And this is chemical potential. Chemical potential.
+[Student]: Are you including the interaction between the molecules?
+[Lecturer]: So, uh, in some sense yes. So it depends on how many molecules of this guy, this guy, etc. Now, the answer to your question is: what exactly are $\mu_1$ and $\mu_2$ and $\mu_3$? Okay? And that's important. So in general, $\mu_1$ can depend on $N_2$ and $N_3$, okay, and then the interactions are included.
+
+[01:04:30]
+[Lecturer]: So you can say, "Well, Stas, it's just a definition," but if I'm including additional particles inside the system, the energy of the system can go up or it can go down. Therefore it has to depend on those constitutional numbers, okay? And the chemical potential is simply—as over here—the derivative of the energy with respect to the associated coordinate. So we have over here that:
+$$\mu_1 = \frac{\partial E}{\partial N_1}, \quad \mu_2 = \frac{\partial E}{\partial N_2}, \quad \mu_3 = \frac{\partial E}{\partial N_3}$$
+
+[01:05:20]
+[Lecturer]: Now, if you think about another generalized coordinate, okay, it's important that this generalized coordinate has to be extensive, okay? I will define a generalized force which is going to be simply the derivative of the energy with respect to your new generalized coordinate. Now, since $E$ is extensive, $S$ extensive, $V$ extensive, $L$ extensive, $N_1$ also extensive, $N_2$ extensive, and $N_3$ also extensive, what is $T$? It's intensive quantity. And $P$ is intensive quantity, and $\tau$ is intensive quantity, and $\mu_1$ and $\mu_2$ and $\mu_3$, they're all intensive quantities. They are independent of the size of the system. Okay? Great.
+
+[01:06:10]
+[Lecturer]: So we have 20 minutes left. And the thing that we will do next—after we have those generalized energies and entropies and variational principles—is to ask the following question. Well, I'm a theorist, so I don't really care how things are measured inside the lab. But let's assume that I want to cooperate with an experimentalist, okay? So you pick up your favorite experimentalist in our department—for example, I will pick up Eli Sloutskin—and I will come to Eli Sloutskin's lab and I say, "Eli, I want you to perform this experiment, and I want you to make the entropy to be ten something."
+
+[01:07:00]
+[Lecturer]: He said, "What?" "Yeah, yeah, the entropy for this experiment should be ten." He would kick me out of the lab—or because Eli is nice, so he won't kick me out—he'll say, "Well, Stas, I don't know how to make entropy ten." Or he starts to argue with me, "Maybe we'll make a heat, or we won't heat, or we will heat the system." The entropy—and this is related to your question—it's a very, I won't say mysterious, but not really properly defined quantity so far. So when I'm talking about energy and that it depends on the entropy, it makes the life of all the experimentalists—and sometimes also of the theorists—really hard, right? Because it's not a very natural quantity to operate with. Okay? So how—
+
+[01:07:40]
+[Lecturer]: ...and also the serious, really hard, right? Because it's not a very natural quantity to operate with, okay? So how can we make our life simpler, or more natural, and look on everything — on everything, including our variational principles — without, without looking on the entropy? Okay? So basically what I want to say is, I want to perform, or to display, everything in terms of variables that do not depend on the entropy at all. Okay?
+
+[01:08:25]
+[Lecturer]: What I mean is as follows. I know that $S$ somehow depends on $E$. There is some sort of a dependence, or make it the other way around: $E$ somehow depends on $S$, okay? And it grows somehow. And I know that $E$ is a function of $S$.
+
+[01:09:00]
+[Lecturer]: Now, I want to perform some sort of a change of variables such that I will encapsulate the physics of the problem, but I will get rid of this variable $S$. Okay? I don't want it over there. I'm trying to make a... a change of variables such that I would obtain a function that is independent of $S$. Okay?
+
+[01:09:30]
+[Lecturer]: So what will I do in order to get this function? So you look on this specific point over here. And at this specific point, you can say, well, this is $S_1$, and this is $E_1$. Okay? Now, I would like to make the following construction and define the whole — and the behavior of the system is encapsulated in how exactly $E$ is growing as a function of $S_1$. Now, I want to describe a similar curve, but I don't want $S$'s and $E$'s inside. Okay, so what do I do?
+
+[01:10:15]
+[Lecturer]: So first of all, I want to describe the curve not just by taking the position along the $x$-axis and the position along the $y$-axis. I would take the derivative, or the slope, of this curve at this point $(S_1, E_1)$. Okay? But it's not enough, right? Because in order to describe this curve, I need a bunch of two coordinates: I need $S_1$'s and $E_1$'s. Okay, so what do I do? So I take the slope, or this tangential line to this point, and I will continue till it crosses the $y$-axis. Okay? And over here, I will describe this point as $F_1$. Okay?
+
+[01:11:05]
+[Lecturer]: Now, what do I have? I have the slope, okay, of this tangential line, and I have another point that crosses the $y$-axis over here. And what I'm claiming, what I'm claiming, that I can describe this whole curve instead of looking on the $x$-coordinate and the $y$-coordinate, I can describe this whole curve by looking on the tangents at each point and the crossing points of the $y$-axis. Okay? Why should I do it? Why should I do it?
+
+[01:11:45]
+[Lecturer]: So I can do the following thing. So what is, what is $\frac{dE}{dS}$ at this specific point? How I obtain this slope? I can do the following thing. I can say, well, it's actually:
+$$E_1 - F_1$$
+divided by:
+$$S_1 - 0$$
+equals to $\frac{dE}{dS}$. Do you agree with me? At this specific point, the tangent to this line, or the slope of this line, is just the $\Delta y$ divided by...
+
+[01:12:40]
+[Lecturer]: ...$\Delta x$. $\frac{\Delta y}{\Delta x}$ is the slope, and the slope, or the tangent of the slope, is exactly this derivative over here. Okay? But this guy, $\frac{dE}{dS}$, it is $T$. Right? The derivative of the energy with respect to the entropy is the temperature. So I obtain the following transformation. Instead of saying along the curve — this curve encapsulates what the physics is inside the system — so instead of saying what is the $x$-axis and what is the $y$-axis, I would say what is $F$ and what is $\frac{dE}{dS}$. Okay?
+
+[01:13:25]
+[Lecturer]: So from here on, I obtain:
+$$E_1 - F_1 = S_1 \cdot T$$
+Okay? Or:
+$$F_1 = E_1 - S_1 T$$
+
+[Student]: Like Helmholtz?
+
+[Lecturer]: Legendre transformation. Now, I don't care about if I do it for specific $E_1, S_1$. I do it for any $E$ and $S$, and I obtain the representation of this curve, okay, in terms of:
+$$F = E - S T$$
+
+[01:14:15]
+[Lecturer]: You can say, "Well, Stas, this is great, but it's not clear why it's helpful. Why to do this?" Right? So you can maybe, you maybe can invent some other function, okay, that is going to describe this curve. Why to do explicitly this Legendre transformation? So the Legendre transformation has another interesting property. Okay, so this is just a transformation. In order to understand what are the functions, or what are the variables that $F$ depends on, I have to describe what is $dF$.
+
+[01:15:00]
+[Lecturer]: So $dF$ is:
+$$dF = d(E - ST) = dE - d(ST)$$
+It equals to — $dE$ we know what it is, it's $T\,dS - P\,dV$, okay, minus $P\,dV$. And here I have minus $S\,dT$ minus $T\,dS$. Right? So this guy goes into this formation. Specifically, $T\,dS$ cancels out, and we obtain that:
+$$dF = -S\,dT - P\,dV$$
+
+[01:15:55]
+[Student]: Plus $d$...
+
+[Lecturer]: Plus what?
+
+[Student]: $dE$?
+
+[Lecturer]: Huh? Where's $dE$? $dE$ disappeared! Instead of $dE$, we have written $T\,dS - P\,dV$. Okay? So what we obtained is that $F$ is a function of what? Temperature and volume. Okay? So this is the point of why I have to perform this Legendre transform. Legendre transform — okay, Legendre transform is specifically designed to make a change of variables such that if you have a function — and I remind you, $dE = T\,dS - P\,dV$ — and if what you want to do is to describe a new function such that instead of using $S$, you would like to use as a coordinate whatever stands in front of the differential of $S$, you perform this Legendre transform:
+$$F = E - TS$$
+
+[01:17:05]
+[Lecturer]: Okay? If for example, if for example, I would like to make a different — so a different kind of transformation. I could say to you, "Look, I'm fine with entropy. I'm fine with entropy, but I absolutely don't like volume. I don't like volume. I want a function..."
+
+[01:17:30]
+[Lecturer]: "...that is a function of $S$ and a function of $P$." Okay? And a function of $P$. So what should I do? I would again describe to you $E$ as a function of something, I would perform a Legendre transform, and this Legendre transform would look like:
+$$H = E - (-P)V$$
+Okay? So whatever the coordinate that you want to get rid of, okay, you take the original function, you take minus the generalized force multiplied by the coordinate that you want it to disappear. Okay?
+
+[01:18:15]
+[Lecturer]: Let's see what happens. So:
+$$dH = d(E + PV) = dE + d(PV) = T\,dS - P\,dV + P\,dV + V\,dP$$
+You obtain that:
+$$dH = T\,dS + V\,dP$$
+So $H$ is a function of $S$ and a function of $P$.
+
+[01:18:55]
+[Lecturer]: By using those Legendre transformations, you can transform from one coordinate to another coordinate. Those coordinates — it's not just you can go from $S$ to $V$. This is not allowed. The only thing that you can perform is to go from a coordinate to whatever is called a conjugated coordinate. Okay? So if you write our energy once again:
+$$dE = T\,dS - P\,dV$$
+Let's assume $+\mu\,dN$, okay? So $S$ and $T$: you can go and describe a function in terms of either $S$ or in terms of $T$. You can go from $V$ and describe it either in terms of $V$ or in terms of $P$. Let's do it $V, P$ over here. You can go from $N$, the number of particles that you have inside your system, or $\mu$. Those are called conjugated variables.
+
+[01:20:05]
+[Lecturer]: And you can pick up whatever variable that you prefer. You can pick up either $S$ or $T$, either $V$ or $P$, either $N$ or $\mu$. Why? Well, it depends on the problem at hand. It depends what exactly what you want to describe and what you want to solve, etc., etc. The thing is that any transformation, any transformation, any transformation is modifying your energy. So energy is a thermodynamical potential. Potential.
+
+[01:21:00]
+[Lecturer]: Now, when you modify the variables of your thermodynamical potential, you still have some kind of energy, right? You started with the energy, you modified the coordinate, but it's still an energy. So all the other, all the other quantities — and $G$, it is $E - TS - (-P)V$: it is Gibbs free energy. $F$, which is $E - TS$: it is Helmholtz free energy. What other stuff that we have? $H = E - (-P)V$: it is enthalpy.
+
+[01:22:20]
+[Lecturer]: And $\Psi$, which is $E - TS - \mu N$: it is grand canonical potential.
+
+[01:22:45]
+[Lecturer]: All of them, absolutely all of them, are energies. All of them thermodynamical potentials. It's just the different coordinates that we used in order to describe them are not $S, V, \mu, L$; it's something else. Okay? So for $F$ is $T, V,$ and $N$. And for $G$ is a function of $T, P,$ and $N$. And for $H$, it's a function of $S, P,$ and $N$. And for $\Psi$, it's a function of $T, V,$ and $\mu$.
+
+[01:23:45]
+[Lecturer]: You want to use different coordinates? Do as you like, as long as those new coordinates are conjugated to the old coordinates. This is great. And also something else, which I won't prove to you, but the proof goes exactly as it was done for the energy: at equilibrium, all the thermodynamical potentials are at minimum.
+
+[01:24:30]
+[Lecturer]: So there is a general variational principle that is applied to any thermodynamical potential that you like. You want to look on the Helmholtz free energy? At equilibrium it's going to be minimal. You prefer to use chemical potential, okay, and temperature? So look on the grand canonical potential; it's going to be at a minimum value. Why to use this or that depends on the problem. We'll see that the most important for in this class is going to be Helmholtz free energy and the grand canonical potential. But in chemistry and chemical physics, they use all kind of different functions. It will depend on what are your variables that you prefer to use and what is the problem at hand.
+
+[01:25:15]
+[Lecturer]: Um, so we'll stop here, and we'll continue to stability, because it's just saying something about the minimum. But we haven't told you, I haven't told you, is this minimum stable, non-stable, and how it affects the different parts of the system. Thank you very much.
+
+[01:25:35]
+[Student]: $\Psi$ זה $T, P, \mu$ או $T, V, \mu$?
+
+[Lecturer]: $\Psi$... למה $V$? לא כתבתי $P$? אה, צודק. זה תמיד לגמרי $V$.
+
+[Student]: תודה.
+
+[01:25:55]
+[Student]: אני גם עשיתי אבל...
+
+[Lecturer]: לא, זה תמיד — אני בוחר באיזה פוטנציאל להשתמש...

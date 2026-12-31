@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper,leqno,twoside,openright]{book}
+\input{book_preamble.tex}
+
+\begin{document}
+
+% ==================== COVER PAGE (UNNUMBERED) ====================
+\input{sections/titlepage.tex}
+\cleardoublepage
+
+% ==================== FRONT MATTER (ROMAN NUMERALS) ====================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\pagestyle{fancy}
+\renewcommand{\cftmarktoc}{\markboth{תוכן עניינים}{תוכן עניינים}}
+\thispagestyle{plain}
+{\hypersetup{linkcolor=black}\setlength{\parskip}{0pt}\tableofcontents}
+
+\input{sections/notation_table.tex}
+
+% ==================== MAIN MATTER (ARABIC NUMERALS) ====================
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+\input{chapters/lec01.tex}
+\input{chapters/lec02.tex}
+\input{chapters/lec03.tex}
+\input{chapters/lec04.tex}
+\input{chapters/lec05.tex}
+\input{chapters/lec06.tex}
+\input{chapters/lec07.tex}
+\input{chapters/lec08.tex}
+\input{chapters/lec09.tex}
+\input{chapters/lec10.tex}
+\input{chapters/lec11.tex}
+\input{chapters/lec12.tex}
+
+% ==================== BACK MATTER: INDEX ====================
+\frontbackchapter{מפתח עניינים}{מפתח עניינים}
+\IfFileExists{qft_full.ind}{\input{qft_full.ind}}{}
+
+\end{document}

@@ -1,0 +1,660 @@
+% ==================== CHAPTER 02 (הרצאה 02) ====================
+\renewcommand{\lectureurl}{https://www.youtube.com/watch?v=eNad2yPjSwg}
+\graphicspath{{../הרצאה 02/}}
+\renewcommand{\fslash}[1]{\slashed{#1}}
+\lecturechapter{פרק~\textenglish{2} (הרצאה~\textenglish{2})}{אינטגרציה נומרית}{אינטגרציה נומרית}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{שיטת הטרפז וסדר השגיאה:} חלוקת התחום $[a,b]$ לפרוסות ברוחב $h$ וחיבור נקודות סמוכות בקו ישר מניבים את הקירוב $I \approx h\bigl[\frac{1}{2}f(a) + f(a+h) + \dots + \frac{1}{2}f(b)\bigr]$. השגיאה המקומית היא $O(h^3)$ והשגיאה הכוללת היא $O(h^2)$.
+  \item \textbf{נוסחת אוילר--מקלורן ואינטגרציית \textenglish{Romberg}:} טור השגיאה האסימפטוטי של שיטת הטרפז מכיל חזקות זוגיות של $h$ בלבד דרך נגזרות הקצה ומספרי ברנולי $B_{2k}$. שילוב שתי רשתות מקוננות $S(h)$ ו-$S(h/2)$ מבטל את איבר $O(h^2)$ ומעלה את הדיוק ל-$O(h^4)$ לפי $\frac{4}{3}S(h/2)-\frac{1}{3}S(h)$, ובחזרה שיטתית מתקבלת התכנסות מהירה לסדרים גבוהים.
+  \item \textbf{אינטגרלים מוכללים ("רשעים") וריבוי ממדים:} סינגולריות מתכנסת בקצה (כגון $\int_0^1 t^{-1/2}\,dt$) מטופלת באמצעות נוסחת נקודת האמצע הפתוחה (שבה חידוש רשת משמר נקודות מתבצע בקפיצות $h \to h/3$) או בהחלפת משתנים (כגון $x=1/t$ לתחום אינסופי). בממד $d$, שיטות סריג דורשות $O(N^d)$ נקודות ונכשלות בשפות מורכבות ובפיקים צרים.
+  \item \textbf{שיטת מונטה קרלו:} הערכת אינטגרלים על ידי דגימה אקראית אחידה ($I \approx S\frac{m}{N}$ או $I \approx \frac{S}{N}\sum \tilde{f}(\mathbf{x}_i)$), עם קצב התכנסות אוניברסלי $O(1/\sqrt{N})$ שאינו תלוי בממד $d$ ואינו רגיש לצורת השפה $\Omega$.
+  \item \textbf{אלגוריתם מטרופוליס ודגימת חשיבות:} בחישוב סכומי בולצמן מרובי חלקיקים נעלם גורם הנרמול $Z$ ביחס ההסתברויות $P(\alpha)/P(\beta) = e^{-\Delta E/(k_B T)}$. קבלת צעדים מורידי אנרגיה בוודאות וקבלת צעדים מעלי אנרגיה בהסתברות $e^{-\Delta E/(k_B T)}$ (תוך ספירה חוזרת של המצב הנוכחי בעת דחייה) ממקדות את הדגימה באזורי התרומה הדומיננטיים ומאפשרות בריחה ממינימה מקומיים.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+\pagestyle{fancy}
+
+\section{שיטת הטרפז, סדר השגיאה ואקסטרפולציית \textenglish{Romberg}}
+
+\subsection[הצגת הבעיה וקירוב הטרפז]{הצגת הבעיה וקירוב הטרפז\timestamp{00:00:00}}
+
+בעוד גזירה של פונקציות אנליטיות היא פעולה מכנית פשוטה יחסית, אינטגרציה אנליטית של פונקציה כללית אינה אפשרית ברוב הבעיות הפיזיקליות. לפיכך נדרשות שיטות נומריות להערכת האינטגרל המסוים
+\begin{equation}
+\label{eq:integral_def}
+I = \int_a^b f(x)\,dx.
+\end{equation}
+נוסחת אינטגרציה יכולה להיות \textbf{סגורה} (\textenglish{closed}), כלומר כזו המשתמשת בערכי האינטגרנד $f(a)$ ו-$f(b)$ בנקודות הקצה, או \textbf{פתוחה} (\textenglish{open}), שאינה דוגמת את קצות הקטע ונחוצה כאשר הפונקציה מתבדרת בקצה.
+
+הרעיון הבסיסי מבוסס על סכומי רימן\index{IDX0031}: חלוקת הקטע $[a,b]$ ל-$N = \frac{b-a}{h}$ פרוסות ברוחב אחיד $h$, כך שמתקבל סכום שטחי הפרוסות, $I \approx \sum_{i=0}^{N-1} S_i$. בגישה המסורתית מניחים מודל פולינומי מקומי עבור $f(x)$ בכל פרוסה, שיהפוך למדויק בגבול $h \to 0$.
+
+ב\textbf{שיטת הטרפז\index{IDX0032}} מוחלפת הפונקציה בכל מקטע $[x_i, x_{i+1}]$ (כאשר $x_i = a + ih$ ו-$x_{i+1} = x_i + h$) בקו ישר המחבר את $(x_i, f(x_i))$ עם $(x_{i+1}, f(x_{i+1}))$, כמוראה באיור~\ref{fig:trapezoid_slice}. ניתן לפרק את שטח הפרוסה למלבן שגובהו $f(x_i)$ ולמשולש שגובהו $f(x_i+h)-f(x_i)$:
+\begin{equation}
+\label{eq:single_trapezoid}
+S_i = h f(x_i) + h\,\frac{f(x_i+h) - f(x_i)}{2} = h\left[\frac{1}{2}f(x_i) + \frac{1}{2}f(x_i+h)\right].
+\end{equation}
+כאשר סוכמים על כל הפרוסות מ-$x_0 = a$ ועד $x_N = b$, כל נקודה פנימית $x_i$ ($1 \leq i \leq N-1$) מופיעה פעמיים עם מקדם $\frac{1}{2}$ (פעם כגבול ימני של המקטע הקודם ופעם כגבול שמאלי של המקטע הבא), בעוד נקודות הקצה $a$ ו-$b$ מופיעות פעם אחת בלבד. מתקבלת נוסחת הטרפז הסגורה:
+
+\begin{defbox}[breakable=false]{נוסחת שיטת הטרפז הסגורה}
+עבור חלוקת הקטע $[a,b]$ ל-$N$ תת-קטעים ברוחב $h = (b-a)/N$, קירוב הטרפז הוא
+\begin{equation}
+\label{eq:trapezoid_rule}
+I = \int_a^b f(x)\,dx \approx T(h) = h\left[\frac{1}{2}f(a) + f(a+h) + f(a+2h) + \dots + f(b-h) + \frac{1}{2}f(b)\right].
+\end{equation}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.05]
+  % Axes
+  \draw[->, slate, thick] (-0.3,0) -- (7.6,0) node[right] {$x$};
+  \draw[->, slate, thick] (0,-0.3) -- (0,3.8) node[above] {$f(x)$};
+
+  % Highlighted slice [x_1, x_2]
+  \def\xa{1.8}
+  \def\xb{3.4}
+  \def\ya{2.479}
+  \def\yb{2.771}
+
+  % Rectangle part h*f(x_i)
+  \fill[navy!12] (\xa,0) rectangle (\xb,\ya);
+  % Triangle part 0.5*h*(f(x_{i+1})-f(x_i))
+  \fill[ochre!25] (\xa,\ya) -- (\xb,\ya) -- (\xb,\yb) -- cycle;
+
+  % True function curve f(x)
+  \draw[navy, very thick, smooth, domain=0.6:6.8, samples=80]
+    plot (\x, {1.2 + 0.9*sin(0.65*\x r) + 0.25*\x});
+
+  % Piecewise linear chord segments
+  \draw[burgundy, thick] (0.8, 1.849) -- (1.8, 2.479);
+  \draw[burgundy, very thick] (1.8, 2.479) -- (3.4, 2.771);
+  \draw[burgundy, thick] (3.4, 2.771) -- (5.0, 2.361);
+  \draw[burgundy, thick] (5.0, 2.361) -- (6.6, 2.025);
+
+  % Curvature error shading between curve and chord on [1.8, 3.4]
+  \fill[burgundy!30, domain=1.8:3.4, samples=40]
+    plot (\x, {1.2 + 0.9*sin(0.65*\x r) + 0.25*\x}) -- (3.4, 2.771) -- (1.8, 2.479) -- cycle;
+
+  % Vertical dashed grid lines and sample points
+  \foreach \xp/\lbl in {0.8/$a$, 1.8/$x_i$, 3.4/$x_i+h$, 5.0/$x_{i+2}$, 6.6/$b$} {
+    \pgfmathsetmacro{\yp}{1.2 + 0.9*sin(0.65*\xp r) + 0.25*\xp}
+    \draw[slate!70, dashed] (\xp,0) -- (\xp,\yp);
+    \fill[navy] (\xp,\yp) circle (2pt);
+    \node[below, font=\small] at (\xp,0) {\lbl};
+  }
+
+  % Step width h brace
+  \draw[<->, slate] (1.8,-0.55) -- (3.4,-0.55) node[midway, fill=white, inner sep=1.5pt, font=\small] {$h$};
+
+  % Re-draw rectangle + triangle strictly under the chord at (1.8,2.479)--(3.4,2.771)
+  \draw[navy!70, thin] (1.8,2.479) -- (3.4,2.479);
+
+  % Labels
+  \node[lblbg=navy, font=\footnotesize] at (2.6, 1.0) {\texthebrew{מלבן} $h f(x_i)$};
+  \draw[shortarrow, ochre] (4.3, 3.15) to[bend left=18] (2.9, 2.60);
+  \node[lblbg=ochre, font=\footnotesize, right] at (4.3, 3.18) {\texthebrew{שטח משולש ואי-ליניאריות}};
+  \draw[shortarrow, burgundy] (2.6, 3.45) -- (2.55, 2.78);
+  \node[lblbg=burgundy, font=\footnotesize, above] at (2.6, 3.45) {\texthebrew{שגיאת עקמומיות מקומית $\sim \frac{1}{12}h^3 f''$}};
+\end{tikzpicture}
+\end{english}
+\caption{קירוב הטרפז של $f(x)$ על ידי מיתרים ליניאריים (אדום) בין נקודות דגימה במרווח $h$. הפער בין העקומה הכחולה למיתר נובע מן האיבר הריבועי בפיתוח טיילור ומניב שגיאה מקומית מסדר $O(h^3)$ בכל פרוסה.}
+\label{fig:trapezoid_slice}
+\end{figure}
+
+\subsection[ניתוח השגיאה והשפעת גודל הצעד]{ניתוח השגיאה והשפעת גודל הצעד\timestamp{00:13:05}}
+
+כדי להעריך עד כמה הקירוב~\eqref{eq:trapezoid_rule} רחוק מן הערך המדויק $I$ עבור צעד $h$ נתון, נבחן את ההתנהגות בפרוסה יחידה. אילו הפונקציה $f(x)$ הייתה ליניארית לגמרי, חיבור הקצוות בקו ישר היה מדויק לחלוטין (ואף מותר היה לבחור $h = b-a$). בפועל $f(x)$ אינה ליניארית, ולכן נפתח את טור טיילור סביב $x_i$:
+\begin{equation}
+\label{eq:taylor_slice}
+f(x_i+h) = f(x_i) + h f'(x_i) + \underbrace{\frac{1}{2} h^2 f''(x_i)}_{\text{האיבר המוביל המוזנח}} + O(h^3).
+\end{equation}
+הקירוב הליניארי מתחשב בשני האיברים הראשונים בלבד. הסטייה של העקומה מן הקו הישר בגובה היא מסדר גודל של $\sim h^2 f''(x_i)$, ולאורך רוחב פרוסה $h$ מתקבל שטח מוחמץ מקומי מסדר
+\begin{equation}
+\label{eq:local_trap_error}
+\varepsilon_{\mathrm{local}} \sim h \cdot \left(\frac{1}{2} h^2 f''(x_i)\right) \sim O(h^3).
+\end{equation}
+(החישוב המדויק עבור אינטגרל המיתר על פני הקטע נותן שגיאה מקומית $-\frac{1}{12}h^3 f''(\xi_i)$.) עתה יש לסכום את השגיאות על פני כל $N = \frac{b-a}{h}$ הפרוסות בקטע. בתרחיש הגרוע שבו השגיאות אינן מבטלות זו את זו, השגיאה הכוללת היא
+\begin{equation}
+\label{eq:global_trap_error}
+\varepsilon_{\mathrm{total}} \sim \frac{b-a}{h} \cdot O(h^3) = O(h^2).
+\end{equation}
+
+\begin{aibox}[breakable=false]{דיוק לוקלי מדויק של כלל הטרפז והשוואה לכלל סימפסון}
+ניתן לוודא את הקדם המדויק $\frac{1}{12}$ של השגיאה המקומית על ידי שילוב הפיתוח $f(x) = f_0 + f'_0(x-x_0) + \frac{1}{2}f''_0(x-x_0)^2 + \dots$ באינטגרל על $[x_0, x_0+h]$:
+\begin{align*}
+\int_{x_0}^{x_0+h} f(x)\,dx &= f_0 h + \frac{1}{2}f'_0 h^2 + \frac{1}{6}f''_0 h^3 + O(h^4), \\
+S_0 = \frac{h}{2}\bigl[f_0 + f(x_0+h)\bigr] &= f_0 h + \frac{1}{2}f'_0 h^2 + \frac{1}{4}f''_0 h^3 + O(h^4).
+\end{align*}
+חיסור שני הביטויים נותן $\int_{x_0}^{x_0+h} f\,dx - S_0 = -\frac{1}{12}f''_0 h^3 + O(h^4)$. עבור פונקציות חלקות שבהן $f''$ חסום, חציית גודל הצעד $h \to h/2$ מקטינה אפוא את השגיאה הכוללת פי $4$.
+
+ניתן להשתמש בפולינום ממעלה גבוהה יותר בכל זוג פרוסות, כגון פרבולה (שיטת סימפסון), שבה מקבלים $I \approx \frac{h}{3}[f_0 + 4f_1 + f_2]$ עם שגיאה כוללת מסדר $O(h^4)$. ואולם, בפרקטיקה המודרנית מעדיפים לרוב את שיטת הטרפז הפשוטה משני טעמים מרכזיים המובאים להלן.
+\end{aibox}
+
+\subsection[רשתות מקוננות ונוסחת אוילר--מקלורן]{רשתות מקוננות ונוסחת אוילר--מקלורן\timestamp{00:21:10}}
+
+הסיבה הראשונה לעדיפותה של שיטת הטרפז היא \textbf{קלות הוספת הנקודות ברשתות מקוננות}: אם חישבנו את הקירוב בצעד $h$ ואנו מבקשים להכפיל את הרזולוציה לצעד $h/2$ כדי להקטין את השגיאה פי $4$, אין צורך לחשב את $f(x)$ מחדש בכל הנקודות. שומרים את הסכום הקודם, כופלים אותו ב-$\frac{1}{2}$, ומוסיפים רק את הערכים בנקודות האמצע החדשות (איור~\ref{fig:nested_grids}). כך כל חצייה של $h$ מוסיפה $N$ חישובים חדשים בלבד (ולא $2N$), כלומר בכל הכפלה של הרזולוציה העבודה החדשה שווה בדיוק לעבודה שכבר נעשתה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0]
+  % Grid 1: h
+  \node[left, font=\small] at (-0.4, 1.6) {$h$:};
+  \draw[slate, thick] (0,1.6) -- (8,1.6);
+  \foreach \x/\lbl in {0/$a$, 4/$a+h$, 8/$b$} {
+    \fill[navy] (\x,1.6) circle (3pt);
+    \node[above=3pt, font=\footnotesize] at (\x,1.6) {\lbl};
+  }
+
+  % Grid 2: h/2
+  \node[left, font=\small] at (-0.4, 0.8) {$h/2$:};
+  \draw[slate, thick] (0,0.8) -- (8,0.8);
+  \foreach \x in {0,4,8} {
+    \fill[navy] (\x,0.8) circle (3pt);
+  }
+  \foreach \x in {2,6} {
+    \fill[ochre] (\x,0.8) circle (3pt);
+  }
+
+  % Grid 3: h/4
+  \node[left, font=\small] at (-0.4, 0.0) {$h/4$:};
+  \draw[slate, thick] (0,0.0) -- (8,0.0);
+  \foreach \x in {0,2,4,6,8} {
+    \fill[navy] (\x,0.0) circle (3pt);
+  }
+  \foreach \x in {1,3,5,7} {
+    \fill[burgundy] (\x,0.0) circle (3pt);
+  }
+
+  % Legend
+  \fill[navy] (1.2,-0.7) circle (2.6pt);
+  \node[right, font=\footnotesize] at (1.35,-0.7) {\texthebrew{נקודה שמורה משלב קודם}};
+  \fill[ochre] (4.8,-0.7) circle (2.6pt);
+  \node[right, font=\footnotesize] at (4.95,-0.7) {\texthebrew{תוספת ב-$h/2$}};
+  \fill[burgundy] (7.2,-0.7) circle (2.6pt);
+  \node[right, font=\footnotesize] at (7.35,-0.7) {\texthebrew{תוספת ב-$h/4$}};
+\end{tikzpicture}
+\end{english}
+\caption{רשתות מקוננות בשיטת הטרפז הסגורה: מעבר מ-$h$ ל-$h/2$ (נקודות כתומות) ומ-$h/2$ ל-$h/4$ (נקודות אדומות) מנצל את כל חישובי הפונקציה הקודמים (נקודות כחולות).}
+\label{fig:nested_grids}
+\end{figure}
+
+הסיבה השנייה — והמכריעה ביותר — היא המבנה המדויק של טור השגיאה, הניתן על ידי \textbf{נוסחת אוילר--מקלורן\index{IDX0033}} (\textenglish{Euler--Maclaurin}):
+
+\begin{defbox}[breakable=false]{נוסחת אוילר--מקלורן}
+עבור פונקציה חלקה $f(x)$ על $[a,b]$, ההפרש בין האינטגרל המדויק לבין קירוב הטרפז $T(h)$ נתון על ידי הטור האסימפטוטי בחזקות זוגיות של $h$:
+\begin{align}
+\int_a^b f(x)\,dx &= h\left[\frac{1}{2}f(a) + f(a+h) + \dots + \frac{1}{2}f(b)\right] \nonumber\\
+&\quad - \frac{B_2 h^2}{2!}\bigl[f'(b) - f'(a)\bigr]
+- \frac{B_4 h^4}{4!}\bigl[f^{(3)}(b) - f^{(3)}(a)\bigr] - \dots, \label{eq:euler_maclaurin}
+\end{align}
+כאשר התיקון הכללי מסדר $2k$ הוא $-\frac{B_{2k} h^{2k}}{(2k)!}\bigl[f^{(2k-1)}(b) - f^{(2k-1)}(a)\bigr]$, ו-$B_k$ הם \textbf{מספרי ברנולי}:
+\[
+B_0 = 1,\qquad B_1 = -\frac{1}{2},\qquad B_2 = \frac{1}{6},\qquad B_4 = -\frac{1}{30},\qquad B_6 = \frac{1}{42},\qquad (B_{2k+1}=0\;\;\text{עבור } k \geq 1).
+\]
+\end{defbox}
+
+העובדה המרכזית בנוסחה~\eqref{eq:euler_maclaurin} היא היעדרן של חזקות אי-זוגיות של $h$: כל תיקון מקומי קופץ בשני סדרי גודל ($h^2, h^4, h^6, \dots$), והמקדמים תלויים אך ורק בנגזרות אי-זוגיות בקצות הקטע $a$ ו-$b$. לכן, כל ביטול של איבר מוביל אחד מקפיץ את הדיוק בשני סדרים בבת אחת.
+
+\subsection[אינטגרציית Romberg ושיפור סדר הדיוק]{אינטגרציית \textenglish{Romberg} ושיפור סדר הדיוק\timestamp{00:25:10}}
+
+נסמן ב-$S(h)$ את תוצאת כלל הטרפז בצעד $h$. לפי משוואה~\eqref{eq:euler_maclaurin}, מתקיימות שתי משוואות עבור הרשתות $h$ ו-$h/2$:
+\begin{align}
+I &= S(h) - \frac{B_2 h^2}{2!}\bigl[f'(b) - f'(a)\bigr] + O(h^4), \label{eq:romberg_h} \\
+I &= S(h/2) - \frac{B_2 h^2}{8}\bigl[f'(b) - f'(a)\bigr] + O(h^4), \label{eq:romberg_h2}
+\end{align}
+שכן החלפת $h \to h/2$ מכניסה גורם $1/4$ ומחליפה את המכנה $2! = 2$ ב-$8$. כדי לחסל את איבר השגיאה מסדר $h^2$ בלי לדעת את $f'(a)$ או $f'(b)$, נכפול את משוואה~\eqref{eq:romberg_h2} ב-$\frac{4}{3}$ ונחסיר ממנה $\frac{1}{3}$ ממשוואה~\eqref{eq:romberg_h}. מכיוון ש-$\frac{4}{3} - \frac{1}{3} = 1$ וכן $\frac{4}{3}\cdot\frac{1}{8} - \frac{1}{3}\cdot\frac{1}{2} = \frac{1}{6} - \frac{1}{6} = 0$, מתבטל איבר $O(h^2)$ לחלוטין:
+\begin{equation}
+\label{eq:romberg_1}
+I = \frac{4}{3}S(h/2) - \frac{1}{3}S(h) + O(h^4).
+\end{equation}
+זוהי אקסטרפולציית ריצ'רדסון, והחזרה השיטתית עליה מכונה \textbf{אינטגרציית \textenglish{Romberg\index{IDX0034}}}. ביטול זה מעלה את הדיוק מ-$O(h^2)$ ל-$O(h^4)$ ללא צורך בגזירה אנליטית. יתר על כן, הצירוף הליניארי $\frac{4}{3}S(h/2) - \frac{1}{3}S(h)$ מתלכד אלגברית עם נוסחת סימפסון על הרשת של $h/2$ (איור~\ref{fig:romberg_conv} מדגים את קפיצת סדרי ההתכנסות).
+
+\begin{aibox}[breakable=false]{השלב הבא של \textenglish{Romberg}: השגת דיוק $O(h^6)$ משלוש רשתות}
+אם מחשבים את כלל הטרפז בשלוש רשתות מקוננות $T_N = S(h)$, $T_{2N} = S(h/2)$ ו-$T_{4N} = S(h/4)$, ניתן לכתוב עד סדר $h^4$:
+\begin{align*}
+T_N &= I + c_1 h^2 + c_2 h^4 + O(h^6), \qquad
+T_{2N} = I + \frac{c_1 h^2}{4} + \frac{c_2 h^4}{16} + O(h^6), \\
+T_{4N} &= I + \frac{c_1 h^2}{16} + \frac{c_2 h^4}{256} + O(h^6).
+\end{align*}
+חיפוש צירוף $\alpha T_{4N} + \beta T_{2N} + \gamma T_N$ המשמר את $I$ ומאפס הן את $c_1$ והן את $c_2$ מוביל למערכת
+\[
+\alpha + \beta + \gamma = 1, \qquad
+\frac{\alpha}{16} + \frac{\beta}{4} + \gamma = 0, \qquad
+\frac{\alpha}{256} + \frac{\beta}{16} + \gamma = 0,
+\]
+שפתרונה הוא $\alpha = \frac{64}{45}$, $\beta = -\frac{20}{45}$ ו-$\gamma = \frac{1}{45}$, כלומר
+\[
+I = \frac{64 T_{4N} - 20 T_{2N} + T_N}{45} + O(h^6).
+\]
+בדרך זו בנויה שגרת האינטגרציה הסטנדרטית בספריות חישוב מדעי.
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_romberg_convergence.pdf}
+\end{english}
+\caption{השגיאה המוחלטת בחישוב $\int_0^1 e^x\,dx = e - 1$ כתלות בגודל הצעד $h$: כלל הטרפז (כחול) מתכנס כ-$O(h^2)$, שלב רומברג הראשון $R_1$ (כתום) מתכנס כ-$O(h^4)$, והשלב השני $R_2$ (אדום) מתכנס כ-$O(h^6)$ עד לגבול דיוק המכונה.}
+\label{fig:romberg_conv}
+\end{figure}
+
+% ==============================================================================
+% CHAPTER 2: IMPROPER INTEGRALS AND HIGH DIMENSIONS
+% ==============================================================================
+\clearpage
+\section{אינטגרלים מוכללים ("רשעים") ואינטגרציה בממדים גבוהים}
+
+\subsection[הבחנה בין אינטגרלים מתבדרים לאינטגרלים מוכללים מתכנסים]{הבחנה בין אינטגרלים מתבדרים לאינטגרלים מוכללים מתכנסים\timestamp{00:30:00}}
+
+עד כה הנחנו שהפונקציה $f(x)$ חסומה וחלקה על קטע סופי $[a,b]$. לפני שמטפלים באינטגרלים בעייתיים, יש להבחין הפרדה חדה בין \textbf{אינטגרל מתבדר} לבין \textbf{אינטגרל מוכלל ("רשע") מתכנס}:
+\begin{itemize}
+  \item אינטגרלים כגון $\int_0^1 \frac{dt}{t^2} = \infty$ או $\int_0^\infty \cos x\,dx$ הם מתבדרים באמת. חיתוך שרירותי של הגבול התחתון (למשל $t=0.2$) מפיק מספר סופי שקרי; הבעיה אינה בנומריקה אלא בניסוח הפיזיקלי של המודל.
+  \item לעומת זאת, אינטגרל מוכלל תקין הוא אינטגרל שערכו סופי ומוגדר היטב, אך הפעלה ישירה של נוסחת אינטגרציה סגורה נכשלת. דוגמה פשוטה היא
+  \begin{equation}
+  \label{eq:improper_sqrt}
+  \int_0^1 \frac{dt}{\sqrt{t}} = \left[2\sqrt{t}\right]_0^1 = 2,
+  \end{equation}
+  שהוא מתכנס וסופי, אך הצבת הגבול התחתון $t=0$ בנוסחת הטרפז הסגורה גורמת לחלוקה באפס ($\frac{1}{\sqrt{0}} \to \infty$). דוגמה שנייה היא תחום אינטגרציה אינסופי אך מתכנס, כגון $\int_0^\infty \frac{dx}{(2+x)^2} = \frac{1}{2}$, שאי-אפשר לחלקו ישירות לפרוסות ברוחב $h$ על גבי קטע באורך אינסופי.
+\end{itemize}
+
+\subsection[נוסחת נקודת האמצע הפתוחה וחידוש רשת פי 3]{נוסחת נקודת האמצע הפתוחה וחידוש רשת פי $3$\timestamp{00:33:50}}
+
+כאשר האינטגרנד מתבדר (או גדול מאוד) באחד מקצות הקטע, עוברים ל\textbf{נוסחה פתוחה} שאינה דוגמת את נקודות הקצה כלל. הצורה הבסיסית היא \textbf{נוסחת נקודת האמצע\index{IDX0035}} (\textenglish{midpoint rule}):
+
+\begin{defbox}[breakable=false]{נוסחת נקודת האמצע הפתוחה}
+בצעד $h = (b-a)/N$, נדגום את הפונקציה במרכז כל תת-קטע בלבד:
+\begin{equation}
+\label{eq:midpoint_rule}
+\int_a^b f(x)\,dx \approx M(h) = h\left[f\left(a+\frac{h}{2}\right) + f\left(a+\frac{3h}{2}\right) + \dots + f\left(b-\frac{h}{2}\right)\right].
+\end{equation}
+\end{defbox}
+
+בשיטה זו לא מציבים את $a$ או את $b$ לעולם. אולם, כאשר מקטינים את הצעד ל-$h/2$, הנקודות החדשות ($a + \frac{h}{4}, a + \frac{3h}{4}, \dots$) אינן מתלכדות עם נקודות הרשת הקודמות ($a + \frac{h}{2}$). כדי לשמר את הנקודות שכבר חושבו ולהפעיל אקסטרפולציה יעילה, יש להקטין את הצעד בכל שלב \textbf{פי $3$} ($h \to h/3$), כמתואר באיור~\ref{fig:midpoint_refine}: כל נקודה ישנה $(k+\frac{1}{2})h$ נשארת נקודת אמצע של התת-קטע האמצעי בשליש הצעד החדש, ומתווספות רק שתי נקודות חדשות משני צידיה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0]
+  % Grid h
+  \node[left, font=\small] at (-0.4, 0.9) {$h$:};
+  \draw[slate, thick] (0,0.9) -- (9,0.9);
+  \foreach \x in {0,3,6,9} \draw[slate, thick] (\x,0.78) -- (\x,1.02);
+  \foreach \x in {1.5,4.5,7.5} \fill[navy] (\x,0.9) circle (3pt);
+
+  % Grid h/3
+  \node[left, font=\small] at (-0.4, 0.0) {$h/3$:};
+  \draw[slate, thick] (0,0.0) -- (9,0.0);
+  \foreach \x in {0,1,2,3,4,5,6,7,8,9} \draw[slate, thick] (\x,-0.12) -- (\x,0.12);
+  \foreach \x in {1.5,4.5,7.5} \fill[navy] (\x,0.0) circle (3pt);
+  \foreach \x in {0.5,2.5,3.5,5.5,6.5,8.5} \draw[burgundy, thick, fill=white] (\x,0.0) circle (3pt);
+
+  % Legend
+  \fill[navy] (1.6,-0.7) circle (2.6pt);
+  \node[right, font=\footnotesize] at (1.75,-0.7) {\texthebrew{נקודה שמורה משלב קודם}};
+  \draw[burgundy, thick, fill=white] (5.5,-0.7) circle (2.6pt);
+  \node[right, font=\footnotesize] at (5.65,-0.7) {\texthebrew{נקודה חדשה ב-$h/3$}};
+\end{tikzpicture}
+\end{english}
+\caption{עידון רשת בנוסחת נקודת האמצע הפתוחה: חלוקת כל מקטע ל-$3$ חלקים ($h \to h/3$) משמרת את כל הדגימות הקודמות (נקודות כחולות מלאות) ומוסיפה שתי נקודות חדשות סביב כל אחת מהן (טבעות אדומות).}
+\label{fig:midpoint_refine}
+\end{figure}
+
+\begin{aibox}[breakable=false]{קשר בין כלל נקודת האמצע לנוסחת אוילר--מקלורן}
+נשים לב כי הוספת נקודות האמצע הופכת את קירוב הטרפז $T(h)$ ל-$T(h/2) = \frac{1}{2}\bigl[T(h) + M(h)\bigr]$, ומכאן $M(h) = 2T(h/2) - T(h)$. הצבה בנוסחת אוילר--מקלורן~\eqref{eq:euler_maclaurin} מראה כי גם לנוסחת נקודת האמצע יש טור שגיאות בחזקות זוגיות של $h$:
+\[
+I = M(h) + \frac{B_2 h^2}{4}\bigl[f'(b)-f'(a)\bigr] + O(h^4) = M(h) + \frac{h^2}{24}\bigl[f'(b)-f'(a)\bigr] + O(h^4).
+\]
+לכן שגיאת נקודת האמצע קטנה פי $2$ והפוכה בסימנה משגיאת הטרפז, וניתן לבצע אקסטרפולציית \textenglish{Romberg} גם על בסיס עידון פי $3$ ($I = \frac{9}{8}M(h/3) - \frac{1}{8}M(h) + O(h^4)$).
+\end{aibox}
+
+\subsection[החלפת משתנים לתחומים אינסופיים וסינגולריות קצה]{החלפת משתנים לתחומים אינסופיים וסינגולריות קצה\timestamp{00:35:50}}
+
+כדי לחשב אינטגרל על תחום אינסופי כגון $\int_0^\infty \frac{dx}{(2+x)^2}$, מחליפים משתנה\index{IDX0036} כך שהגבול האינסופי יועתק לנקודה סופית. עבור ההצבה $x = \frac{1}{t}$ מתקבל $dx = -\frac{dt}{t^2}$, ולכן לכל $ab > 0$:
+\begin{equation}
+\label{eq:inv_sub}
+\int_a^b f(x)\,dx = \int_{1/b}^{1/a} \frac{1}{t^2} f\left(\frac{1}{t}\right)\,dt.
+\end{equation}
+חשוב לשים לב כי אם $a=0$ ו-$b=\infty$, ההצבה $x=1/t$ אינה מתאימה ישירות לכל הקטע $[0,\infty)$, שכן $x=0$ עובר ל-$t=\infty$ (וגם כאשר $a$ ו-$b$ הפוכי סימן חוצה $t$ את $0$). לכן מפצלים את התחום בנקודת ביניים נוחה $x_c > 0$ (למשל $x_c = 1$):
+\begin{equation}
+\label{eq:split_inf}
+\int_0^\infty \frac{dx}{(2+x)^2} = \int_0^1 \frac{dx}{(2+x)^2} + \int_0^1 \frac{dt}{(2t+1)^2} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}.
+\end{equation}
+כך כל אחד משני האינטגרלים מוגדר על קטע סופי $[0,1]$ ללא סינגולריות. (אם נותר אינטגרנד רגיש בגבול $t=0$ — למשל כאשר $\tilde{b}=1/b \to 0$ באינטגרל $\int_a^\infty f(x)\,dx$ עם $a>0$ — מפעילים עליו את נוסחת נקודת האמצע הפתוחה המתחילה ב-$t = \frac{h}{2}$.)
+
+\begin{aibox}[breakable=false]{החלפות משתנים משלימות להתבדרות חזקתית ודעיכה אקספוננציאלית}
+\begin{itemize}
+  \item \textbf{התבדרות חזקתית בקצה:} כאשר $f(x) \sim (x-a)^{-\gamma}$ עם $0 \leq \gamma < 1$, ההצבה $x = a + t^{\frac{1}{1-\gamma}}$ מעלימה את הסינגולריות:
+  \[
+  \int_a^b f(x)\,dx = \frac{1}{1-\gamma}\int_0^{(b-a)^{1-\gamma}} t^{\frac{\gamma}{1-\gamma}}\, f\left(a + t^{\frac{1}{1-\gamma}}\right)\,dt.
+  \]
+  לדוגמה, עבור $\gamma = \frac{1}{2}$ (כגון $\int_0^1 t^{-1/2}\,dt$) מקבלים אינטגרנד חסום $2\int_0^{\sqrt{b-a}} t\,f(a+t^2)\,dt$.
+  \item \textbf{דעיכה אקספוננציאלית:} עבור אינטגרלים מהצורה $\int_a^\infty e^{-x} f(x)\,dx$, ההצבה $t = e^{-x}$ (כאשר $x = -\ln t$ ו-$dx = -\frac{dt}{t}$) הופכת את התחום לסופי:
+  \[
+  \int_a^\infty e^{-x} f(x)\,dx = \int_0^{e^{-a}} f(-\ln t)\,dt.
+  \]
+\end{itemize}
+\end{aibox}
+
+טבלה~\ref{tab:quad_compare} מסכמת את השיטות החד-ממדיות שנלמדו ואת תחומי היישום שלהן.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואת שיטות אינטגרציה דטרמיניסטיות חד-ממדיות.}
+\label{tab:quad_compare}
+\begin{tabular}{R{6.2cm} R{3.2cm} R{2.4cm} R{3.4cm}}
+\toprule
+\textbf{יישום מתאים ועידון רשת} & \textbf{סדר השגיאה} & \textbf{סוג נקודות הקצה} & \textbf{השיטה / הטרנספורמציה} \\
+\midrule
+אינטגרנד חלק על קטע סופי; עידון ב-$h \to h/2$ משמר נקודות & $O(h^2)$ & סגורה & שיטת הטרפז \\
+שילוב רשתות מקוננות ($h, h/2, h/4,\dots$) ללא נגזרות אנליטיות & $O(h^4),\, O(h^6),\dots$ & סגורה & אינטגרציית \textenglish{Romberg} \\
+סינגולריות מתכנסת בקצה; עידון ב-$h \to h/3$ משמר נקודות & $O(h^2)$ & פתוחה & נוסחת נקודת האמצע \\
+פיצול והעתקת זנב אינסופי $[x_c,\infty) \to (0, 1/x_c]$ & תלוי ברשת על $t$ & פתוחה ב-$t=0$ & החלפת משתנים $x = 1/t$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[אינטגרציה בממד גבוה ומגבלת הפיקים החדים]{אינטגרציה בממד גבוה ומגבלת הפיקים החדים\timestamp{00:36:50}}
+
+כאשר עוברים לאינטגרל רב-ממדי בממד $d$, חלוקה של כל ציר ל-$N$ נקודות דורשת $N^d$ דגימות — גידול מעריכי שהופך לבלתי אפשרי חישובית כבר בממדים מתונים ("קללת הממדיות"). עבור תחומים בעלי שפה פשוטה הניתנת לפרמטריזציה אנליטית, כגון עיגול היחידה $x^2 + y^2 \leq 1$, ניתן לקנן שגרות אינטגרציה חד-ממדיות:
+\begin{equation}
+\label{eq:nested_2d}
+I = \int_{-1}^{1} dx \int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}} dy\, f(x,y) = \int_{-1}^{1} G(x)\,dx,
+\qquad
+G(x) = \int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}} f(x,y)\,dy,
+\end{equation}
+כך שלכל ערך של $x$ מחשבים השגרה הפנימית את $G(x)$ והשגרה החיצונית מאנטגרלת על $x$ (איור~\ref{fig:unit_disk_nested}). אם קיימת סימטריה כדורית או גלילית, רצוי כמובן להפוך את האינטגרל לחד-ממדי מראש בעזרת קואורדינטות מתאימות.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0]
+  % Axes
+  \draw[->, slate, thick] (-2.1,0) -- (2.2,0) node[right] {$x$};
+  \draw[->, slate, thick] (0,-2.0) -- (0,2.1) node[above] {$y$};
+
+  % Shaded unit disk
+  \fill[navy!10] (0,0) circle (1.5);
+  \draw[navy, very thick] (0,0) circle (1.5);
+
+  % Vertical slices G(x)
+  \foreach \x in {-1.2,-0.9,-0.6,-0.3,0.3,0.6,0.9,1.2} {
+    \pgfmathsetmacro{\ymax}{sqrt(2.25 - (\x)^2)}
+    \draw[burgundy!75, thick] (\x,-\ymax) -- (\x,\ymax);
+  }
+  \pgfmathsetmacro{\yslice}{sqrt(2.25 - (0.6)^2)}
+  \fill[ochre] (0.6,\yslice) circle (2pt) node[above right, font=\tiny, color=ochre] {$\sqrt{1-x^2}$};
+  \fill[ochre] (0.6,-\yslice) circle (2pt) node[below right, font=\tiny, color=ochre] {$-\sqrt{1-x^2}$};
+
+  \node[below left, font=\footnotesize] at (-1.5,0) {$-1$};
+  \node[below right, font=\footnotesize] at (1.5,0) {$1$};
+\end{tikzpicture}
+\end{english}
+\caption{אינטגרציה מקוננת על עיגול היחידה: לכל $x \in [-1,1]$ מאנטגרלים לאורך החתך האנכי $y \in [-\sqrt{1-x^2}, \sqrt{1-x^2}]$ כדי לקבל את $G(x)$, ולאחר מכן מאנטגרלים את $G(x)$ לאורך ציר $x$.}
+\label{fig:unit_disk_nested}
+\end{figure}
+
+למרות זאת, שיטות סריג דטרמיניסטיות נתקלות בשתי מגבלות קשות:
+\begin{enumerate}
+  \item \textbf{גבולות אינטגרציה מורכבים בממד גבוה\index{IDX0037}:} כאשר שפת התחום $\Omega$ מפותלת, מרובת רכיבים או מוגדרת רק באופן סתום (למשל אי-שוויונות רב-ממדיים), פרמטריזציה של גבולות השגרה הפנימית לכל $x$ היא משימה מורכבת ביותר.
+  \item \textbf{פיקים צרים וחדים באינטגרנד:} אם לפונקציה $f(x)$ יש שיאים צרים מאוד באזורים מצומצמים ויתר התחום כמעט אפס (איור~\ref{fig:narrow_peaks} (סעיף \textenglish{(a)})), צעד דגימה $h$ גדול מרוחב הפיק פשוט "מדלג" מעל הפיקים ומפיק תוצאה שגויה לחלוטין.
+\end{enumerate}
+
+\begin{rulebox}[breakable=false]{כלל מעשי לפני אינטגרציה נומרית}
+לפני הפעלת אלגוריתם אינטגרציה על פונקציה חדשה, יש לצייר את האינטגרנד (כאשר הדבר אפשרי) כדי לאתר מראש פיקים צרים, סינגולריות או שינויים חדים, ולוודא שגודל הצעד $h$ קטן מסקאלת השינוי האופיינית.
+\end{rulebox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_narrow_peaks.pdf}
+\end{english}
+\caption{(א) צעד סריג גס $h$ (נקודות אדומות) מחמיץ לחלוטין פיקים צרים באינטגרנד הכחול. (ב) הפונקציה $\ln x\, e^{100x}$ על $[1,4]$ (מנורמלת ב-$e^{400}$): כמעט כל התרומה לאינטגרל מרוכזת בקצה הימני סמוך ל-$x=4$, בעוד הקטע $[1,3.5]$ תורם פחות משבריר של $\sim e^{-50} \approx 2\times 10^{-22}$.}
+\label{fig:narrow_peaks}
+\end{figure}
+
+% ==============================================================================
+% CHAPTER 3: MONTE CARLO METHOD
+% ==============================================================================
+\clearpage
+\section{שיטת מונטה קרלו (\textenglish{Monte Carlo})}
+
+\subsection[עקרון הדגימה האקראית וסקר דעת קהל]{עקרון הדגימה האקראית וסקר דעת קהל\timestamp{00:41:40}}
+
+כדי להתמודד עם אינטגרלים מרובי ממדים ועם גבולות מסובכים, עוברים מגישת רימן לגישה הסתברותית: \textbf{שיטת מונטה קרלו} (שפותחה במקור על ידי סטניסלב אולם וג'ון פון נוימן בפרויקט מנהטן בלוס אלמוס עבור פיזור ניוטרונים ובדיקת הסתברויות במשחק סוליטר).
+
+הרעיון מקביל ל\textbf{סקר דעת קהל\index{IDX0038}}: כדי לאמוד מהו שיעור התמיכה באוכלוסייה גדולה, איננו פונים לכל פרט אלא דוגמים מדגם אקראי ובלתי מוטה בגודל $N$. אם מתוך $N=100$ נשאלים נמצאו $58$ תשובות חיוביות, השגיאה הסטטיסטית האופיינית בספירה היא $\sim \sqrt{N} = 10$, כלומר $58 \pm 10$, או ביחס לאוכלוסייה $0.58 \pm 0.10$. הגדלת המדגם פי $100$ ל-$N=10{,}000$ נותנת $5800 \pm 100$, כלומר שגיאה יחסית $0.58 \pm 0.01$ — שיפור של פי $10$ בלבד. זהו חוק ההתכנסות היסודי של מונטה קרלו:
+\begin{equation}
+\label{eq:mc_scaling}
+\varepsilon_{\mathrm{MC}} \propto \frac{1}{\sqrt{N}}.
+\end{equation}
+אף שקצב $O(N^{-1/2})$ אטי ביחס ל-$O(N^{-2})$ של כלל הטרפז בממד אחד (שיפור הדיוק פי $2$ דורש הגדלת $N$ פי $4$), יתרונו האדיר הוא שהחזקה $-\frac{1}{2}$ \textbf{אינה תלויה כלל בממד האינטגרל $d$}.
+
+\subsection[דוגמה: חישוב $\int_1^4 \ln x\,dx$ בדגימת פגיעה והחטאה]{דוגמה: חישוב $\int_1^4 \ln x\,dx$ בדגימת פגיעה והחטאה\timestamp{00:47:30}}
+
+נדגים את השיטה על אינטגרל בעל פתרון אנליטי ידוע:
+\begin{equation}
+\label{eq:lnx_exact}
+I = \int_1^4 \ln x\,dx = \Bigl[x\ln x - x\Bigr]_1^4 = 4\ln 4 - 3 \approx 2.545.
+\end{equation}
+נחסום את הגרף $y = \ln x$ בתחום $x \in [1,4]$ בתוך מלבן\index{IDX0039} שרוחבו $4-1 = 3$ וגובהו $\ln 4$, כך ששטחו הוא
+\begin{equation}
+\label{eq:lnx_rect}
+S = 3\ln 4 \approx 4.159.
+\end{equation}
+אנו מגרילים $N$ נקודות אקראיות באחידות בתוך המלבן בעזרת מחולל $\mathrm{rand} \in [0,1)$:
+\[
+x_i = 1 + 3\cdot \mathrm{rand}, \qquad y_i = (\ln 4)\cdot \mathrm{rand}.
+\]
+לכל נקודה $(x_i, y_i)$ בודקים האם היא מתחת לעקומה, כלומר האם מתקיים התנאי $y_i < \ln x_i$. אם מתוך $N$ הגרלות התקיימו $m$ "פגיעות" חיוביות, ההערכה לאינטגרל היא
+\begin{equation}
+\label{eq:mc_hit_miss}
+I \approx S\,\frac{m}{N} = 3\ln 4\,\frac{m}{N}.
+\end{equation}
+איור~\ref{fig:mc_lnx} (סעיף \textenglish{(a)}) מציג פיזור של $N=400$ נקודות בתוך המלבן, ואיור~\ref{fig:mc_lnx} (סעיף \textenglish{(b)}) מדגים את תנודות ההערכה של שלוש הרצות בלתי תלויות המתכנסות אל הערך המדויק בקצב $1/\sqrt{N}$.
+
+\begin{figure}[htb!]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_mc_lnx.pdf}
+\end{english}
+\caption{אינטגרציית מונטה קרלו של $\int_1^4 \ln x\,dx$: (א) דגימת פגיעה והחטאה של $N=400$ נקודות אקראיות בתוך המלבן $S = 3\ln 4$ (כחול מתחת לעקומה האדומה, אפור מעליה). (ב) התכנסות שלוש הרצות עצמאיות על ציר לוגריתמי של $N$ אל הערך המדויק $4\ln 4 - 3 \approx 2.545$ בתוך מעטפת סטיית התקן $\pm 2\sigma \propto 1/\sqrt{N}$ (קווים אפורים מקווקווים).}
+\label{fig:mc_lnx}
+\end{figure}
+
+\subsection[אינטגרציה על תחומים מורכבים ומגבלת הפיקים]{אינטגרציה על תחומים מורכבים ומגבלת הפיקים\timestamp{00:54:20}}
+
+כאשר נדרש לחשב $\iint_\Omega f(x,y)\,dx\,dy$ (או בממד כללי $d$) על תחום $\Omega$ בעל שפה מסובכת שאינה ניתנת לפרמטריזציה פשוטה, עוטפים את $\Omega$ בתיבה מלבנית פשוטה $B$ שנפחה $S$ ידוע, ומגדירים פונקציה מורחבת:
+\begin{equation}
+\label{eq:mc_domain_ext}
+\tilde{f}(\mathbf{x}) =
+\begin{cases}
+f(\mathbf{x}), & \mathbf{x} \in \Omega,\\
+0, & \mathbf{x} \notin \Omega.
+\end{cases}
+\end{equation}
+מגרילים $N$ נקודות אחידות $\mathbf{x}_1,\dots,\mathbf{x}_N$ בתיבה $B$; כל נקודה שנבדקת ונמצאת בתוך $\Omega$ תורמת את ערכה $f(\mathbf{x}_i)$, ונקודה שמחוץ לתחום תורמת $0$ (איור~\ref{fig:mc_omega}). האומד לאינטגרל הוא
+\begin{equation}
+\label{eq:mc_estimator_general}
+I = \int_\Omega f(\mathbf{x})\,d^d x = \int_B \tilde{f}(\mathbf{x})\,d^d x \approx \frac{S}{N}\sum_{i=1}^{N} \tilde{f}(\mathbf{x}_i).
+\end{equation}
+בשיטה זו נפתרת כליל בעיית השפות המסובכות: נדרש רק קריטריון בדיקה נקודתי $\mathbf{x} \in \Omega$.
+
+\begin{figure}[htb!]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.84]
+  % Bounding box B of area S
+  \fill[ochre!8] (0,0) rectangle (4.8,3.2);
+  \draw[burgundy, thick] (0,0) rectangle (4.8,3.2);
+  \node[above right, font=\small, color=burgundy] at (4.8,3.2) {$S$};
+
+  % Irregular domain Omega
+  \draw[navy, very thick, fill=navy!12]
+    plot [smooth cycle, tension=0.7] coordinates {(0.9,0.7) (2.1,0.5) (3.7,0.9) (4.0,1.9) (3.1,2.6) (2.3,2.0) (1.3,2.5) (0.7,1.6)};
+  \node[font=\normalsize, color=navy] at (2.15, 1.35) {$\Omega$};
+
+  % Random points inside (navy) and outside (slate)
+  \foreach \x/\y in {1.2/1.2, 1.8/0.9, 2.7/1.1, 3.4/1.5, 3.0/2.2, 1.5/2.0, 2.4/1.6, 1.1/1.7, 3.5/1.1}
+    \fill[navy] (\x,\y) circle (1.7pt);
+  \foreach \x/\y in {0.3/0.4, 0.5/2.7, 2.3/2.7, 4.3/2.7, 4.4/0.5, 3.1/0.3, 0.4/1.5, 4.2/1.4, 1.7/2.9}
+    \fill[slate!65] (\x,\y) circle (1.6pt);
+\end{tikzpicture}
+\end{english}
+\caption{אינטגרציית מונטה קרלו על תחום $\Omega$ בעל שפה מורכבת (קו כחול): מקיפים את $\Omega$ בתיבה מלבנית ששטחה $S$ ידוע (אדום), מגרילים נקודות אקראיות אחידות בתיבה, וממצעים את $\tilde{f}(\mathbf{x}_i)$ על פני כל הנקודות (כחולות בפנים, אפורות מאופסות בחוץ).}
+\label{fig:mc_omega}
+\end{figure}
+
+ואולם, דגימה אקראית אחידה \textbf{אינה פותרת את בעיית הפיקים\index{IDX0040} הקיצוניים}. כפי שממחיש איור~\ref{fig:narrow_peaks} (סעיף \textenglish{(b)}), באינטגרל
+\begin{equation}
+\label{eq:peak_exp}
+I = \int_1^4 \ln x\, e^{100x}\,dx,
+\end{equation}
+האינטגרנד מגיע בקצה $x=4$ לשיא עצום של $e^{400}\ln 4$, בעוד שכל נקודה בקטע $[1,3.5]$ תורמת שבריר זניח מסדר $\lesssim e^{-50} \approx 2\times 10^{-22}$ מן האינטגרל. כמעט כל הנקודות המוגרלות באחידות אינן תורמות דבר. כדי להתמודד עם פיקים חדים בממד גבוה, יש לכוון את הדגימה ישירות אל אזורי התרומה העיקרית — וזהו תפקידו של אלגוריתם מטרופוליס.
+
+% ==============================================================================
+% CHAPTER 4: METROPOLIS ALGORITHM
+% ==============================================================================
+\clearpage
+\section{אלגוריתם מטרופוליס ודגימת חשיבות בפיזיקה סטטיסטית}
+
+\subsection[הבעיה הפיזיקלית: גז לא אידיאלי ופונקציית החלוקה]{הבעיה הפיזיקלית: גז לא אידיאלי ופונקציית החלוקה\timestamp{00:58:00}}
+
+במכניקה סטטיסטית של מערכת בשיווי משקל תרמודינמי בטמפרטורה $T$, ההסתברות להימצא במצב מיקרוסקופי $\alpha$ שאנרגייתו $E_\alpha$ נתונה על ידי \textbf{התפלגות בולצמן\index{IDX0043}}:
+\begin{equation}
+\label{eq:boltzmann}
+P(\alpha) = \frac{e^{-\beta E_\alpha}}{Z} = \frac{e^{-E_\alpha/(k_B T)}}{Z},
+\qquad
+Z = \sum_\alpha e^{-E_\alpha/(k_B T)},
+\qquad
+\beta = \frac{1}{k_B T},
+\end{equation}
+כאשר $Z$ היא פונקציית החלוקה\index{IDX0042} המנרמלת. בגז אידיאלי החלקיקים אינם מקיימים אינטראקציה זה עם זה, ולכן האינטגרל מתפרק למכפלה של אינטגרלים חד-חלקיקיים. לעומת זאת, בגז אמיתי (לא אידיאלי) של $M$ חלקיקים בקופסה הפועל ביניהם פוטנציאל זוגי $U(\mathbf{r}_i - \mathbf{r}_j)$, אנרגיית הקונפיגורציה $\mathbf{r} = (\mathbf{r}_1, \dots, \mathbf{r}_M)$ היא $E(\mathbf{r}) = \sum_{i<j} U(\mathbf{r}_i - \mathbf{r}_j)$. פונקציית החלוקה ותוחלת של גודל מדיד $B(\mathbf{r})$ מתקבלות מאינטגרל רב-ממדי ב-$3M$ משתנים:
+\begin{equation}
+\label{eq:partition_integral}
+Z = \int d^3 r_1\, d^3 r_2 \cdots d^3 r_M\, e^{-E(\mathbf{r}_1,\dots,\mathbf{r}_M)/(k_B T)},
+\qquad
+\langle B \rangle = \frac{1}{Z} \int d^3 r_1 \cdots d^3 r_M\, B(\mathbf{r})\, e^{-E(\mathbf{r})/(k_B T)}.
+\end{equation}
+
+הפעלת מונטה קרלו נאיבי על~\eqref{eq:partition_integral} — כלומר הגרלת $N$ קונפיגורציות אקראיות בקופסה, חישוב $E_\alpha$, שקלול בפקטור בולצמן $e^{-E_\alpha/(k_B T)}$ וסיכום — נכשלת לחלוטין. במרחב פאזה בעל ממד גבוה, כמעט כל ($99.9999\%$) הקונפיגורציות המוגרלות באקראי הן בלתי רלוונטיות פיזיקלית (למשל זוג חלקיקים דוחים קרובים מאוד), כך שאנרגייתן גבוהה ומשקל בולצמן שלהן אפסי לעומת הקונפיגורציות התורמות באמת.
+
+\subsection[עקרון מטרופוליס וכלל הקבלה והדחייה]{עקרון מטרופוליס וכלל הקבלה והדחייה\timestamp{01:11:30}}
+
+הרעיון המבריק של \textbf{אלגוריתם מטרופוליס\index{IDX0045}} (\textenglish{Metropolis algorithm}) מתחיל מן האבחנה שאמנם איננו יודעים לחשב את ההסתברות המוחלטת $P(\alpha) = e^{-E_\alpha/(k_B T)}/Z$ (כי $Z$ אינו ידוע), אך \textbf{יחס ההסתברויות} בין שתי קונפיגורציות $\alpha$ ו-$\beta$ אינו תלוי ב-$Z$ כלל:
+\begin{equation}
+\label{eq:metropolis_ratio}
+\frac{P(\beta)}{P(\alpha)} = \frac{e^{-E_\beta/(k_B T)} / Z}{e^{-E_\alpha/(k_B T)} / Z} = e^{-(E_\beta - E_\alpha)/(k_B T)} = e^{-\Delta E/(k_B T)},
+\qquad \Delta E \equiv E_\beta - E_\alpha.
+\end{equation}
+ממקור זה נבנה הילוך אקראי המפיק שרשרת מצבים השוכנת בשיעור מותאם להתפלגות בולצמן (דגימת חשיבות\index{IDX0041}). בכל איטרציה מציעים \textbf{צעד} (\textenglish{move}) אקראי מן המצב הנוכחי $\alpha$ למצב מועמד $\beta$ (למשל הזזת חלקיק אחד בווקטור אקראי) ומחשבים את האנרגיות $E_{\mathrm{old}} = E_\alpha$ ו-$E_{\mathrm{new}} = E_\beta$:
+
+\begin{defbox}[breakable=false]{כלל ההחלטה של אלגוריתם מטרופוליס}
+\begin{enumerate}
+  \item \textbf{אם $\Delta E = E_{\mathrm{new}} - E_{\mathrm{old}} \leq 0$:} הצעד מוביל לקונפיגורציה סבירה יותר (אנרגיה נמוכה יותר) — \textbf{מקבלים} את הצעד בהסתברות $1$.
+  \item \textbf{אם $\Delta E = E_{\mathrm{new}} - E_{\mathrm{old}} > 0$:} הצעד מוביל לקונפיגורציה סבירה פחות — \textbf{מקבלים} את הצעד בהסתברות $e^{-\Delta E/(k_B T)}$ (מגרילים $r \in [0,1)$ ומקבלים אם $r < e^{-\Delta E/(k_B T)}$); אחרת \textbf{דוחים} אותו ונשארים ב-$\alpha$.
+\end{enumerate}
+\end{defbox}
+
+\begin{rulebox}[breakable=false]{כלל ספירה קריטי בעת דחיית צעד}
+כאשר צעד מוצע נדחה, המערכת נשארת בקונפיגורציה הקודמת $\alpha$, \textbf{וחובה לספור את המצב $\alpha$ פעם נוספת} ברשימת הדגימות. אי-ספירת הישארות במצב הקודם שוברת את שיווי המשקל ומעוותת את התפלגות בולצמן ואת חישוב הממוצע $\langle B \rangle$.
+\end{rulebox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  box/.style={draw=navy, thick, rounded corners=2pt, fill=navybg, align=center, font=\footnotesize, inner sep=5pt, minimum height=0.9cm},
+  decision/.style={draw=ochre, thick, fill=ochrebg, align=center, font=\footnotesize, inner sep=4pt, rounded corners=2pt},
+  accept/.style={draw=navy, thick, rounded corners=2pt, fill=navy!10, align=center, font=\footnotesize, inner sep=5pt},
+  reject/.style={draw=burgundy, thick, rounded corners=2pt, fill=burgundybg, align=center, font=\footnotesize, inner sep=5pt},
+]
+  \node[box] (alpha) {\texthebrew{מצב נוכחי $\alpha$}\\$E_\alpha$};
+  \node[box, right=0.85cm of alpha] (beta) {\texthebrew{מצב מוצע $\beta$}\\$E_\beta$};
+  \node[decision, right=0.85cm of beta] (d1) {$\Delta E = E_\beta - E_\alpha \leq 0$?};
+  \node[accept, above right=0.45cm and 1.15cm of d1] (acc) {\texthebrew{מקבלים: עוברים ל-$\beta$}\\\texthebrew{ורושמים $(\beta, E_\beta, B_\beta)$}};
+  \node[decision, below=0.90cm of d1] (d2) {$r < e^{-\Delta E / (k_B T)}$?};
+  \node[reject, below=0.75cm of d2] (rej) {\texthebrew{דוחים: נשארים ב-$\alpha$}\\\texthebrew{ורושמים שוב $(\alpha, E_\alpha, B_\alpha)$}};
+
+  \draw[shortarrow, navy, thick] (alpha) -- (beta) node[midway, above, font=\scriptsize] {\textenglish{move}};
+  \draw[shortarrow, navy, thick] (beta) -- (d1);
+  \draw[shortarrow, navy, thick] (d1.east) -- ++(0.35,0) |- (acc.west) node[pos=0.25, left, font=\scriptsize] {\texthebrew{כן}};
+  \draw[shortarrow, ochre, thick] (d1.south) -- (d2.north) node[midway, left, font=\scriptsize] {\texthebrew{לא}};
+  \draw[shortarrow, navy, thick] (d2.east) -| (acc.south) node[pos=0.25, above, font=\scriptsize] {\texthebrew{כן}};
+  \draw[shortarrow, burgundy, thick] (d2.south) -- (rej.north) node[midway, left, font=\scriptsize] {\texthebrew{לא}};
+\end{tikzpicture}
+\end{english}
+\caption{תרשים זרימה של צעד באלגוריתם מטרופוליס: צעד מוריד אנרגיה מתקבל בוודאות, צעד מעלה אנרגיה נבדק מול $r \in [0,1)$, ובדחייה רושמים שוב את המצב הנוכחי $\alpha$.}
+\label{fig:metropolis_flow}
+\end{figure}
+
+\subsection[דוגמה מפורטת: מערכת בעלת שני מצבים]{דוגמה מפורטת: מערכת בעלת שני מצבים\timestamp{01:16:56}}
+
+נתבונן במערכת פשוטה בעלת שתי רמות אנרגיה\index{IDX0046} $E_1 < E_2$ (למשל ספין בשדה מגנטי) בטמפרטורה שבה
+\begin{equation}
+\label{eq:two_state_ratio}
+e^{-(E_2 - E_1)/(k_B T)} = \frac{1}{3}.
+\end{equation}
+בשיווי משקל, יחס האכלוס הצפוי בין $E_2$ ל-$E_1$ הוא $\frac{1}{3}$. הצעד היחיד האפשרי מכל מצב הוא היפוך למצב השני: מ-$E_2$ יורדים תמיד ל-$E_1$ בהסתברות $1$ (ללא צורך במספר אקראי), ומ-$E_1$ עולים ל-$E_2$ רק אם $r < \frac{1}{3}$. נתחיל במצב $E_1$ ($t=0$) ונריץ $12$ צעדים בעזרת סדרת המספרים האקראיים $\{0.51, 0.70, 0.90, 0.10, 0.20, 0.02, 0.60, 0.35, 0.45\}$; מהלך השרשרת מובא בטבלה~\ref{tab:metropolis_two_state}.
+
+\begin{table}[htbp]
+\centering
+\caption{מעקב אחר $12$ צעדי מטרופוליס במערכת שני מצבים עם $e^{-(E_2-E_1)/(k_B T)} = 1/3$ (התחלה ב-$E_1$ בזמן $t=0$).}
+\label{tab:metropolis_two_state}
+\begin{tabular}{C{2.0cm} C{2.2cm} C{1.8cm} C{1.8cm} C{2.4cm} C{1.8cm}}
+\toprule
+\textbf{תוצאה} & \textbf{החלטה} & \textbf{$r$} & \textbf{הצעה} & \textbf{מצב קודם} & \textbf{צעד $t$} \\
+\midrule
+$E_1$ & דחייה & $0.51$ & $\uparrow$ & $E_1$ & $1$ \\
+$E_1$ & דחייה & $0.70$ & $\uparrow$ & $E_1$ & $2$ \\
+$E_1$ & דחייה & $0.90$ & $\uparrow$ & $E_1$ & $3$ \\
+$E_2$ & קבלה & $0.10$ & $\uparrow$ & $E_1$ & $4$ \\
+$E_1$ & קבלה & --- & $\downarrow$ & $E_2$ & $5$ \\
+$E_2$ & קבלה & $0.20$ & $\uparrow$ & $E_1$ & $6$ \\
+$E_1$ & קבלה & --- & $\downarrow$ & $E_2$ & $7$ \\
+$E_2$ & קבלה & $0.02$ & $\uparrow$ & $E_1$ & $8$ \\
+$E_1$ & קבלה & --- & $\downarrow$ & $E_2$ & $9$ \\
+$E_1$ & דחייה & $0.60$ & $\uparrow$ & $E_1$ & $10$ \\
+$E_1$ & דחייה & $0.35$ & $\uparrow$ & $E_1$ & $11$ \\
+$E_1$ & דחייה & $0.45$ & $\uparrow$ & $E_1$ & $12$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+לאחר $12$ צעדים שהתה המערכת $9$ פעמים במצב $E_1$ ו-$3$ פעמים במצב $E_2$ — בדיוק ביחס $\frac{3}{9} = \frac{1}{3}$ התואם את~\eqref{eq:two_state_ratio}, ולכן האומד לאנרגיה הממוצעת הוא
+\begin{equation}
+\label{eq:avg_energy_two_state}
+\langle E \rangle = \frac{9 E_1 + 3 E_2}{12}.
+\end{equation}
+אילו דחינו צעדים בלי לספור את ההישארות ב-$E_1$, היו נרשמות $3$ כניסות ל-$E_1$ ו-$3$ כניסות ל-$E_2$ (יחס שגוי של $1:1$ במקום $3:1$).
+
+\begin{aibox}[breakable=false]{הוכחת התפלגות השיווי משקל מתוך מאזן מפורט (\textenglish{Detailed Balance})}
+מדוע אלגוריתם מטרופוליס מבטיח כי בגבול הארוך תבקר המערכת בכל מצב בתדירות בולצמן $P(\alpha) \propto e^{-E_\alpha/(k_B T)}$? עבור שתי קונפיגורציות שביניהן מוצע מעבר בסיכוי סימטרי $q(\alpha\to\beta) = q(\beta\to\alpha)$ (למשל, במקרה הדו-מצבי $q=1$), נניח $E_1 < E_2$. אזי הסתברויות המעבר הן $W(1\to 2) = e^{-(E_2-E_1)/(k_B T)}$ ו-$W(2\to 1) = 1$. נבדוק את תנאי ה\textbf{מאזן המפורט\index{IDX0047}} עבור $\pi_i = e^{-E_i/(k_B T)}/Z$:
+\[
+\pi_1 W(1\to 2) = \frac{e^{-E_1/(k_B T)}}{Z}\, e^{-(E_2-E_1)/(k_B T)} = \frac{e^{-E_2/(k_B T)}}{Z} = \pi_2 W(2\to 1).
+\]
+מכיוון שהזרימה הכוללת\index{IDX0048} מ-$1$ ל-$2$ שווה לזרימה מ-$2$ ל-$1$, התפלגות בולצמן היא אכן ההתפלגות הסטציונרית של תהליך מרקוב זה.
+\end{aibox}
+
+\subsection[חשיבות קבלת צעדים מעלי אנרגיה: יציאה ממינימה מקומיים]{חשיבות קבלת צעדים מעלי אנרגיה: יציאה ממינימה מקומיים\timestamp{01:22:10}}
+
+מדוע אין מסתפקים בכלל חמדני המקבל אך ורק צעדים מורידי אנרגיה ($\Delta E < 0$)? נניח שנוף האנרגיה $E(R)$ כפונקציה של פרמטר הקונפיגורציה $R$ מכיל מינימום מקומי רדוד המופרד באמצעות מחסום פוטנציאל ממינימום גלובלי עמוק הרבה יותר (איור~\ref{fig:local_vs_global}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_local_vs_global_min.pdf}
+\end{english}
+\caption{נוף אנרגיה בעל מינימום מקומי רדוד ומינימום גלובלי עמוק. ירידה דטרמיניסטית בלבד ($\Delta E < 0$, חץ אדום) לוכדת את המערכת במינימום המקומי ומחמיצה את עיקר התרומה לאינטגרל; תנודות תרמיות מבוקרות בהסתברות $e^{-\Delta E/(k_B T)}$ (חץ כתום מקווקו) מאפשרות לחצות את המחסום.}
+\label{fig:local_vs_global}
+\end{figure}
+
+אם המערכת מתחילה באזור השמאלי ומקבלת רק ירידות באנרגיה, היא צונחת לתחתית המינימום המקומי ונלכדת בו לנצח בלי להכיר כלל את אזור המינימום הגלובלי שבו טמונה התרומה המכרעת לאינטגרל $\int e^{-E/(k_B T)}\,dR$. אישור מבוקר של צעדים מעלי אנרגיה בהסתברות $e^{-\Delta E/(k_B T)}$ מקנה למערכת סיכוי סופי לטפס מעל מחסום האנרגיה ולמצוא עמקים עמוקים יותר.
+
+רעיון זה ממחיש איזון יסודי החוצה תחומים רבים במדע ובחישוב — האיזון בין \textbf{אופטימיזציה מקומית\index{IDX0095}} (\textenglish{exploitation}) לבין \textbf{חקירה} (\textenglish{exploration}). תופעה דומה מתקיימת גם בטבע, למשל בתנועת הכימוטקסיס של חיידקי \textenglish{E. coli} בסגנון \textenglish{run and tumble}: החיידק חש את גרדיאנט המזון לאורך גופו ונע למרחקים ארוכים יותר בכיוון הריכוז העולה, אך מדי פעם עוצר ומסתובב לכיוון אקראי כדי שלא להילכד בריכוז מזון מקומי ולהחמיץ מקור עשיר בהרבה בסביבה.
+
+
+\clearpage

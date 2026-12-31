@@ -1,0 +1,996 @@
+% ==================== LECTURE 06 ====================
+\renewcommand{\lectureurl}{https://www.youtube.com/watch?v=M3wFdoeBH-4}
+\graphicspath{{../הרצאה 06/}}
+\renewcommand{\fslash}[1]{\slashed{#1}}
+\renewcommand{\fslash}[1]{\slashed{#1}}
+
+\tikzset{
+  fermion/.style={
+    thick, draw=navy,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt,width=4pt]}}}
+  },
+  fermionrev/.style={
+    thick, draw=navy,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrowreversed{Stealth[length=5pt,width=4pt]}}}
+  },
+  boson/.style={thick, densely dashed, draw=burgundy},
+  dboson/.style={thick, double, double distance=1.4pt, densely dashed, draw=burgundy},
+  photon/.style={thick, draw=burgundy, decorate, decoration={snake, amplitude=1.7pt, segment length=5.5pt}},
+  imp/.style={thick, densely dotted, draw=ochre},
+  vtx/.style={circle, fill=black, inner sep=1.45pt},
+  impx/.style={font=\scriptsize\bfseries, text=ochre, inner sep=0.5pt}
+}
+\lecturechapter{אנרגיה עצמית של אלקטרונים, יציבות נוזל פרמי, כללי פיינמן ל-\textenglish{QED} ומערכות לא-מסודרות}{אנרגיה עצמית של אלקטרונים, יציבות נוזל פרמי,\\[0.14em] כללי פיינמן ל-\textenglish{QED} ומערכות לא-מסודרות}
+
+\begin{glancebox}
+  \begin{itemize}\setlength{\itemsep}{2.4pt}\setlength{\parskip}{0pt}
+    \item \textbf{אנרגיה עצמית פרמיונית בתורת יוקאווה ושליטה בדיאגרמות:} הרחבת פרופגטור האלקטרון $G(k)$ סביב התורה החופשית מניבה טור דיאגרמות שסיכומו נותן את משוואת דייסון $G = (G_0^{-1}-\Sigma)^{-1}$. בקו פרמיוני פתוח אין לולאה סגורה ולכן הסימן הגרסמני חיובי וגורם הסימטריה הוא $S=1$. בחירת תת-קבוצת דיאגרמות מבוקרת מתאפשרת באמצעות צימוד חלש ($\lambda\ll 1$), גבול \textenglish{large-$N$} של $N$ זני פרמיונים (שבו לולאות הבועה מוגברות בפקטור $N$), או הפרדת סקאלות תדירות (בוזון איטי ביחס ל-$E_F$).
+    \item \textbf{חישוב $\Sigma(i\omega_n,\vec{k}_F)$ ויציבות נוזל פרמי (טיעון לנדאו):} הכנסת פרופגטור הבוזון המלובש ב-\textenglish{RPA} בגבול המסה הגדולה ($\tilde{m}^2 \gg \lambda^2|\delta\Pi| \gg \Omega_m^2, c^2 q^2$) ואינטגרציה על זוויות ותדירות בוזונית בתלת-ממד מניבות בקרבת משטח פרמי
+    \[
+      \Sigma(i\omega_n,\vec{k}_F) = i\gamma\,\omega_n^2\operatorname{sign}(\omega_n)\,,
+      \qquad
+      \gamma = \frac{\lambda^4 N(0)\,\Lambda_q}{16\pi\,\tilde{m}^4 v_F^2}\,,
+      \qquad
+      \Sigma^R(\omega,\vec{k}_F) = -i\gamma\,\omega^2\,.
+    \]
+    מאחר שקצב הדעיכה $\Gamma(\omega) = \gamma\omega^2$ דועך \textbf{מהר יותר} מאנרגיית העירור $\omega$ בגבול $\omega\to 0$, היחס $\Gamma(\omega)/\omega\to 0$, הקוואזי-חלקיקים נעשים חדים יותר ויותר ומתקבלת \textbf{יציבות משטח פרמי} (בניגוד לבוזון חסר מסה המניב $\Gamma(\omega)\propto |\omega|^\alpha$ עם $\alpha < 1$).
+    \item \textbf{כללי פיינמן ל-\textenglish{QED} בזמן ממשי:} בכיול פיינמן ($\partial_\mu A^\mu = 0$ עם $\xi=1$) מוגדרים הפרופגטורים והצומת: $D_{\mu\nu}(q) = \frac{-i g_{\mu\nu}}{q^2 + i0^+}$, $G_0(k) = \frac{i}{\fslash{k} - m + i0^+}$ וצומת $-ie\gamma^\mu$. בניגוד לתורת יוקאווה הסקלרית, נוכחות המבנה הספינורי, השדה הווקטורי וסימטריית הכיול מחייבת זהירות רבה בבחירת תת-קבוצות של דיאגרמות.
+    \item \textbf{תורת הפרעות למערכות לא-מסודרות ואיבוד פאזה אלסטי:} עבור פוטנציאל זיהומים סטטי $V(\vec{r}) = \sum_{j=1}^{N_i} u(\vec{r}-\vec{R}_j)$ (ללא שימור תנע במימוש יחיד וללא סיכום תדירות), המיצוע על מיקומי הזיהומים משחזר סימטריית הזזה. התרומה בסדר $m=1$ מסתכמת להזזה טריוויאלית של הפוטנציאל הכימי $\mu$, ואילו \textbf{דיאגרמת האוהל} בסדר $m=2$ (קירוב בורן) מניבה באמצעות אינטגרציית מסלול במישור המרוכב
+    \[
+      \Sigma_{\mathrm{imp}}(i\omega_n) = -i\pi n_i u^2 N(0)\operatorname{sign}(\omega_n) = -\frac{i\operatorname{sign}(\omega_n)}{2\tau}\,,
+      \qquad
+      \tau = \frac{1}{2\pi n_i N(0) u^2}\,.
+    \]
+    \item \textbf{המשכה אנליטית של $\operatorname{sign}(\omega_n)$ לחצי המישור העליון:} שמירה על חיתוך רוחב פס $\Lambda$ מציגה את $\Sigma_{\mathrm{imp}}(i\omega_n) = \frac{1}{2\pi\tau}\ln\!\bigl(\frac{i\omega_n+\Lambda}{i\omega_n-\Lambda}\bigr)$, ומראה כי תחת $i\omega_n \to \omega + i0^+$ מתקיים הכלל האוניברסלי $\operatorname{sign}(\omega_n)\to +1$. לפיכך $G^R(\omega,\vec{k}) = \bigl(\omega - \varepsilon_{\vec{k}} + \frac{i}{2\tau}\bigr)^{-1}$, כך שאי-סדר סטטי גורם ל\textbf{איבוד פאזה אלסטי} סופי גם ב-$\omega\to 0$ ומטשטש את משטח פרמי.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה ממשיך את פיתוח תורת ההפרעות הדיאגרמטית מהרצאה~\textenglish{5}: מן האנרגיה העצמית של הבוזון אל האנרגיה העצמית של הפרמיון ויציבות נוזל פרמי, משם אל כללי פיינמן של \textenglish{QED}, ואל תורת הפרעות למערכות עם אי-סדר סטטי והמשכתה האנליטית.}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+\section{אנרגיה עצמית של אלקטרונים בתורת יוקאווה ושליטה בתת-קבוצות דיאגרמות}
+\label{sec:fermion_self_energy_setup}
+
+\subsection[סיכום ביניים של תורת יוקאווה וקירוב \textenglish{RPA}]{סיכום ביניים של תורת יוקאווה וקירוב \textenglish{RPA}\timestamp{00:00:00}{0}}
+
+בהמשך לפיתוח תורת ההפרעות הדיאגרמטית בהרצאה~\textenglish{5}, נסכם בקצרה את המבנה הפיזיקלי והפורמלי של \textbf{תורת יוקאווה} האוקלידית לצימוד בין פרמיונים לבוזון סקלרי ממשי:
+\begin{equation}
+  \mathcal{L} = \bar{\psi}\bigl(\partial_\tau + \varepsilon(-i\nabla)\bigr)\psi
+  + \frac{1}{2}\,\phi\bigl(-\partial_\tau^2 - c^2\nabla^2 + m^2\bigr)\phi
+  + \lambda\,\phi\bar{\psi}\psi\,.
+  \label{eq:yukawa_recap}
+\end{equation}
+מודל זה מהווה תיאור אפקטיבי כללי בכל מערכת שבה שדה בוזוני מצומד לצפיפות פרמיונית $\bar{\psi}\psi$ (או לתבנית ביליניארית אחרת בעלת הסימטריה המתאימה):
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{צימוד אלקטרון--פונון:} בפונונים אקוסטיים השדה היסודי הוא שדה העתקה וקטורי $\vec{u}(\vec{r})$, ושינוי צפיפות היונים יחסי לדיברגנץ $\delta\rho_{\mathrm{ion}} \propto \nabla\cdot\vec{u}$, מה שמכניס תלות מרחבית בצימוד; מודל יוקאווה הסקלרי מתפקד כמודל צעצוע אפקטיבי יעיל (ובמדויק יותר לצימוד לפונון אופטי או לבוזון היגס סקלרי).
+  \item \textbf{תנודות מגנטיות:} כאשר השדה הבוזוני מתאר תנודות ספין, הצומת $\lambda\phi\bar{\psi}\psi$ מוחלף בצימוד הכולל מטריצות פאולי $\vec{\phi}\cdot\bar{\psi}\vec{\sigma}\psi$ בהתאם לסימטריית הספין.
+\end{itemize}
+
+בהרצאה~\textenglish{5} חושב תיקון האנרגיה העצמית לבוזון דרך \textbf{בועת הקיטוב הפרמיונית} $\Pi(i\Omega_m,\vec{q})$ (המכילה פקטור $(-1)$ בגין הלולאה הפרמיונית הסגורה), ובסיכום טור השרשראות האינסופי התקבל פרופגטור \textenglish{RPA}:
+\begin{equation}
+  D_{\mathrm{RPA}}(i\Omega_m,\vec{q}) = \frac{1}{D_0^{-1}(i\Omega_m,\vec{q}) - \lambda^2 \Pi(i\Omega_m,\vec{q})}\,,
+  \label{eq:D_rpa_recap}
+\end{equation}
+כאשר בגבול $T\to 0$ ו-$q\ll k_F$ סביב משטח פרמי כדורי בתלת-ממד ($G_0(i\omega_n,\vec{k}) = \bigl[i\omega_n - v_F(|\vec{k}|-k_F)\bigr]^{-1}$, $N(0) = \frac{k_F^2}{2\pi^2 v_F}$):
+\begin{equation}
+  \Pi(i\Omega_m,\vec{q}) = N(0)\!\left[1 - \frac{i\Omega_m}{2 v_F q}\ln\!\left(\frac{i\Omega_m + v_F q}{i\Omega_m - v_F q}\right)\right]
+  = N(0)\!\left[1 - \frac{\pi}{2}\,\frac{|\Omega_m|}{v_F q} + O\!\left(\frac{\Omega_m^2}{v_F^2 q^2}\right)\right].
+  \label{eq:Pi_recap}
+\end{equation}
+הקבוע $N(0)$ מרכך את מסת הבוזון ל-$\tilde{m}^2 = m^2 - \lambda^2 N(0)$, ואילו החלק הסינגולרי בתדירות נמוכה מניב בהמשכה אנליטית ל-$i\Omega_m\to\omega+i0^+$ \textbf{ריסון לנדאו} בתוך רצף חלקיק--חור ($|\omega| < v_F q$). מבחינה פיזיקלית, החלק המדומה של $\Pi^R$ משמש כמקבילה השדתית ל\textbf{כלל הזהב של פרמי}: מאחר שאנו מטילים את התהליך על פרופגטור הבוזון היחיד (ואינו עוקב אחר כל מצבי הרבים הנוצרים בעירורים הווירטואליים), המעבר המותר קינמטית ליצירת זוגות חלקיק--חור על משטח פרמי מתבטא בזמן חיים סופי של המוד הקיבוצי.
+
+\subsection[פיתוח פרטיורבטיבי לפרופגטור הפרמיוני ושליטה בדיאגרמות]{פיתוח פרטיורבטיבי לפרופגטור הפרמיוני ושליטה בדיאגרמות\timestamp{00:17:58}{1078}}
+
+נעבור כעת לתמונה המשלימה --- חישוב השפעת הבוזון על האלקטרונים באמצעות \textbf{האנרגיה העצמית הפרמיונית\index{IDX0109}} $\Sigma(i\omega_n,\vec{k})$. הפיתוח הפרטיורבטיבי של פרופגטור הפרמיון הוא
+\begin{equation}
+  G(k) = -\frac{1}{Z}\int\mathcal{D}[\bar{\psi},\psi,\phi]\,\psi_k\bar{\psi}_k
+  \sum_{m=0}^{\infty}\frac{(-1)^m}{m!}\,S_{\phi\psi}^m\,e^{-S_\psi - S_\phi}\,,
+  \label{eq:G_pert_expansion}
+\end{equation}
+כאשר הסימן המינוס החיצוני נובע ממוסכמת $G_0(k) = \frac{1}{i\omega_n - \varepsilon_{\vec{k}}} = -\langle\psi_k\bar{\psi}_k\rangle_0$ (כפי שנבדוק במפורש להלן). רק סדרים זוגיים ב-$m$ תורמים, ובסדרים הראשונים מתקבלות דיאגרמת קשת הבוזון הבסיסית ($O(\lambda^2)$), דיאגרמות קשת כפולה מקוננת ("קשת בענן"), דיאגרמות חוצות (תיקוני צומת), ודיאגרמות שבהן הקו הבוזוני הפנימי מולבש בבועות קיטוב (איור~\ref{fig:fermion_self_energy_diagrams}, סעיף~\textenglish{(a)}).
+
+במקום להסתפק בבוזון חשוף $D_0$, ניתן להחליף את הקו הבוזוני הפנימי ב\textbf{פרופגטור הבוזון המלובש ב-\textenglish{RPA}}, כלומר לסכם במקביל את כל שרשראות הבועות שעל הקשת הבוזונית (איור~\ref{fig:fermion_self_energy_diagrams}, סעיף~\textenglish{(b)}). שאלת המפתח בתורת הפרעות דיאגרמטית היא \textbf{כיצד שולטים בבחירת תת-קבוצת הדיאגרמות} ומצדיקים הזנחת דיאגרמות אחרות (כגון קשתות חוצות):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{גבול הצימוד החלש ($\lambda \ll 1$):} הסדר הנמוך ביותר שולט בטור באופן מבוקר, וסיכום שרשרת הבועות שומר על העקביות הפרטיורבטיבית תוך לכידת אפקטים לא-טריוויאליים (ריסון לנדאו, מיסוך תומאס--פרמי ופלזמונים).
+  \item \textbf{גבול \textenglish{large-$N$} (ריבוי זני פרמיונים):} מרחיבים את הלגרנז'יאן ל-$N$ עותקים בלתי-תלויים של פרמיונים המצומדים לאותו שדה בוזוני $\phi$:
+  \begin{equation}
+    \mathcal{L}_N = \sum_{a=1}^{N}\bar{\psi}_a G_0^{-1}\psi_a + \frac{1}{2}\phi D_0^{-1}\phi + \lambda\phi\sum_{a=1}^{N}\bar{\psi}_a\psi_a\,.
+    \label{eq:large_N_yukawa}
+  \end{equation}
+  כל לולאה פרמיונית סגורה (בועת קיטוב) כוללת סכימה חופשית על אינדקס הזן $a=1,\dots,N$ ולכן תורמת פקטור $N$, בעוד דיאגרמות חוצות או תיקוני צומת באותו סדר ב-$\lambda$ אינן מכילות לולאה נוספת ולכן קטנות בפקטור $1/N$ (ראו איור~\ref{fig:fermion_self_energy_diagrams}, סעיף~\textenglish{(c)}). בגבול $N\to\infty$ (עם $\lambda^2 N$ קבוע) דיאגרמות ה-\textenglish{RPA} נעשות מדויקות.
+  \item \textbf{הפרדת סקאלות תדירות (קירוב מיגדל\index{IDX0110} / אובדן קוהרנטיות):} כאשר הבוזון איטי בהרבה מהאלקטרונים ($\Omega_{\mathrm{boson}} \ll E_F$, כגון פונונים במתכת שבהם $c_s \ll v_F$), דיאגרמות צומת חוצות דורשות תיאום קינמטי מורכב ומדוכאות בפקטור היחס הקטן $\Omega_{\mathrm{boson}}/E_F \ll 1$.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.88, every node/.style={font=\small}]
+  % (a) Perturbative expansion of G(k)
+  \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.4, 2.50) {(a) Perturbative expansion of $G(k)$:};
+  \node[anchor=east] at (0.85, 1.35) {$G(k)\;=$};
+  % Bare
+  \draw[fermion] (1.05,1.35) -- (2.15,1.35);
+  \node at (2.42,1.35) {$+$};
+  % 1-loop rainbow
+  \draw[fermion] (2.68,1.35) -- (3.15,1.35);
+  \draw[fermion] (3.15,1.35) -- (4.35,1.35);
+  \draw[fermion] (4.35,1.35) -- (4.82,1.35);
+  \draw[boson] (3.15,1.35) to[out=78,in=102] (4.35,1.35);
+  \node[vtx] at (3.15,1.35) {}; \node[vtx] at (4.35,1.35) {};
+  \node at (5.10,1.35) {$+$};
+  % Dressed bubble rainbow
+  \draw[fermion] (5.35,1.35) -- (5.80,1.35);
+  \draw[fermion] (5.80,1.35) -- (7.20,1.35);
+  \draw[fermion] (7.20,1.35) -- (7.65,1.35);
+  \draw[boson] (5.80,1.35) to[out=78,in=195] (6.26,1.94);
+  \draw[fermion] (6.26,1.94) to[out=65,in=115] (6.74,1.94);
+  \draw[fermion] (6.74,1.94) to[out=-115,in=-65] (6.26,1.94);
+  \draw[boson] (6.74,1.94) to[out=-15,in=102] (7.20,1.35);
+  \node[vtx] at (5.80,1.35) {}; \node[vtx] at (7.20,1.35) {};
+  \node[vtx] at (6.26,1.94) {}; \node[vtx] at (6.74,1.94) {};
+  \node at (7.92,1.35) {$+$};
+  % Nested rainbow
+  \draw[fermion] (8.18,1.35) -- (10.18,1.35);
+  \draw[boson] (8.45,1.35) to[out=80,in=100] (9.91,1.35);
+  \draw[boson] (8.82,1.35) to[out=72,in=108] (9.54,1.35);
+  \node[vtx] at (8.45,1.35) {}; \node[vtx] at (8.82,1.35) {};
+  \node[vtx] at (9.54,1.35) {}; \node[vtx] at (9.91,1.35) {};
+  \node at (10.45,1.35) {$+$};
+  % Crossed diagram
+  \draw[fermion] (10.70,1.35) -- (12.75,1.35);
+  \draw[boson] (11.00,1.35) to[out=75,in=105] (12.00,1.35);
+  \draw[boson] (11.45,1.35) to[out=-75,in=-105] (12.45,1.35);
+  \node[vtx] at (11.00,1.35) {}; \node[vtx] at (11.45,1.35) {};
+  \node[vtx] at (12.00,1.35) {}; \node[vtx] at (12.45,1.35) {};
+  \node[anchor=west] at (12.88,1.35) {$+\;\cdots$};
+
+  % Divider
+  \draw[slate!35] (-0.4, 0.35) -- (13.6, 0.35);
+
+  % (b) RPA-dressed self-energy diagram
+  \begin{scope}[shift={(0,-1.45)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.4, 1.48) {(b) RPA-dressed self-energy $\Sigma(k)$:};
+    \draw[fermion] (0.0, 0.0) -- (0.95, 0.0);
+    \draw[fermion] (0.95, 0.0) -- (2.85, 0.0);
+    \draw[fermion] (2.85, 0.0) -- (3.80, 0.0);
+    \draw[dboson] (0.95, 0.0) to[out=72,in=108] (2.85, 0.0);
+    \node[vtx] at (0.95,0.0) {}; \node[vtx] at (2.85,0.0) {};
+    \node[below=2pt, font=\scriptsize, text=navy] at (0.48, 0.0) {$k$};
+    \node[below=2pt, font=\scriptsize, text=navy] at (1.90, 0.0) {$k-q$};
+    \node[below=2pt, font=\scriptsize, text=navy] at (3.32, 0.0) {$k$};
+    \node[above=2pt, font=\scriptsize, text=burgundy] at (1.90, 0.72) {$D_{\mathrm{RPA}}(q)$};
+    \node[anchor=west, font=\footnotesize] at (4.10, 0.0) {$=\;\lambda^2 G_0^2(k)\!\displaystyle\int\!\frac{d^{d+1}q}{(2\pi)^{d+1}}\,D_{\mathrm{RPA}}(q)\,G_0(k-q)$};
+  \end{scope}
+
+  % Divider
+  \draw[slate!35] (-0.4, -2.20) -- (13.6, -2.20);
+
+  % (c) Large-N dominance
+  \begin{scope}[shift={(0,-3.85)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.4, 1.25) {(c) Large-$N$ counting at order $O(\lambda^4)$:};
+    % O(N) bubble diagram
+    \draw[fermion] (0.2, 0.0) -- (2.9, 0.0);
+    \draw[boson] (0.7, 0.0) to[out=78,in=195] (1.28, 0.72);
+    \draw[fermion] (1.28, 0.72) to[out=65,in=115] (1.82, 0.72);
+    \draw[fermion] (1.82, 0.72) to[out=-115,in=-65] (1.28, 0.72);
+    \draw[boson] (1.82, 0.72) to[out=-15,in=102] (2.4, 0.0);
+    \node[vtx] at (0.7,0.0) {}; \node[vtx] at (2.4,0.0) {};
+    \node[vtx] at (1.28,0.72) {}; \node[vtx] at (1.82,0.72) {};
+    \node[font=\scriptsize, text=navy] at (1.55, 0.72) {$a$};
+    \node[below=3pt, font=\scriptsize, text=navy] at (1.55, -0.05) {$\propto \lambda^4 N$ (sum over $a=1,\dots,N$)};
+
+    \node[font=\large, text=burgundy] at (4.65, 0.30) {$\gg$};
+
+    % O(1) crossed diagram
+    \draw[fermion] (5.8, 0.0) -- (8.8, 0.0);
+    \draw[boson] (6.2, 0.0) to[out=75,in=105] (7.6, 0.0);
+    \draw[boson] (7.0, 0.0) to[out=-75,in=-105] (8.4, 0.0);
+    \node[vtx] at (6.2,0.0) {}; \node[vtx] at (7.0,0.0) {};
+    \node[vtx] at (7.6,0.0) {}; \node[vtx] at (8.4,0.0) {};
+    \node[below=2pt, font=\scriptsize, text=burgundy] at (7.3, -0.58) {$\propto \lambda^4 \cdot 1$ (fixed flavor)};
+
+    % Effective fermion-fermion exchange on right
+    \draw[slate!35] (9.75, -0.65) -- (9.75, 1.15);
+    \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (10.0, 1.12) {(d) Mediated interaction:};
+    \draw[fermion] (10.5, -0.55) -- (11.1, 0.15);
+    \draw[fermion] (11.1, 0.15) -- (10.5, 0.85);
+    \draw[fermion] (13.0, -0.55) -- (12.4, 0.15);
+    \draw[fermion] (12.4, 0.15) -- (13.0, 0.85);
+    \draw[boson] (11.1, 0.15) -- (12.4, 0.15);
+    \node[vtx] at (11.1, 0.15) {}; \node[vtx] at (12.4, 0.15) {};
+    \node[above=1pt, font=\scriptsize, text=burgundy] at (11.75, 0.15) {$D(q)$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textenglish{(a)} הפיתוח הפרטיורבטיבי של פרופגטור הפרמיון $G(k)$ בתורת יוקאווה. \textenglish{(b)} דיאגרמת האנרגיה העצמית הפרמיונית עם פרופגטור הבוזון המלובש ב-\textenglish{RPA} (קו מקווקו כפול). \textenglish{(c)} השוואת ספירת \textenglish{large-$N$} בסדר $O(\lambda^4)$: לולאת בועה צוברת פקטור $N$ לעומת קשת חוצה. \textenglish{(d)} חילוף בוזון מתווך המשרה אינטראקציה אפקטיבית בין שני פרמיונים.}
+\label{fig:fermion_self_energy_diagrams}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.9cm} @{}}
+\toprule
+\textbf{דוגמה פיזיקלית ומשמעות} & \textbf{המנגנון המתמטי} & \textbf{מנגנון השליטה} \\
+\midrule
+אלקטרודינמיקה קוונטית ($\alpha \approx 1/137$); שולט בתיקונים המובילים. & הזנחת סדרים גבוהים בחזקות קבוע הצימוד $\lambda \ll 1$. & צימוד חלש \\
+פרמיונים בעלי מספר זנים גדול ($N\to\infty$ עם $\lambda^2 N$ קבוע). & כל לולאה פרמיונית סגורה תורמת פקטור $N$; תיקוני צומת מדוכאים ב-$1/N$. & גבול \textenglish{large-$N$} \\
+צימוד אלקטרון--פונון במתכות ($c_s/v_F \sim \sqrt{m/M} \ll 1$). & אי-התאמה קינמטית מדכאת תיקוני צומת בפקטור $\Omega_{\mathrm{boson}}/E_F \ll 1$. & בוזון איטי (מיגדל) \\
+\bottomrule
+\end{tabular}
+\caption{שלושה מנגנונים מרכזיים לשליטה בבחירת תת-קבוצת דיאגרמות בתורת הפרעות פרמיונית--בוזונית.}
+\label{tab:diagram_control}
+\end{table}
+
+\subsection[חישוב דיאגרמת האנרגיה העצמית, סימן גרסמני וגורם הסימטריה]{חישוב דיאגרמת האנרגיה העצמית, סימן גרסמני וגורם הסימטריה\timestamp{00:26:35}{1595}}
+
+נתמקד בדיאגרמת האנרגיה העצמית מסדר $m=2$ באיור~\ref{fig:fermion_self_energy_diagrams} (סעיף~\textenglish{(b)}), שבה פרמיון בתנע $k$ פולט בוזון בתנע $q$, מתקדם כפרמיון ביניים בתנע $k-q$, ובולע חזרה את הבוזון. בייצוג אינטגרל המסלול (לפני סיכום ה-\textenglish{RPA} על הבוזון):
+\begin{equation}
+  G^{(2)}(k) = -\frac{1}{Z}\int\mathcal{D}[\bar{\psi},\psi,\phi]\,
+  \psi_k^{(1)}\bar{\psi}_k^{(2)}\,\frac{\lambda^2}{2!}\,
+  \phi_q\phi_{-q}\,
+  \bigl(\bar{\psi}_{k-q}^{(a)}\psi_k^{(a)}\bigr)
+  \bigl(\bar{\psi}_k^{(b)}\psi_{k-q}^{(b)}\bigr)\,e^{-S_\psi - S_\phi}\,,
+  \label{eq:G2_path_integral}
+\end{equation}
+כאשר התגים העליונים $(1),(2)$ מסמנים את הרגליים החיצוניות ו-$(a),(b)$ את שני הצמתים הפנימיים (לאחר אכיפת שימור ארבע-תנע בכל צומת). שני פרטים קומבינטוריים-אלגבריים קובעים את המקדם והסימן:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{גורם הסימטריה ($S=1$):} קיימות בדיוק $2$ דרכים לחבר את הרגל החיצונית הנכנסת לאחד משני הצמתים (ולאחר מכן שאר ההתכווצויות קבועות באופן יחיד עקב כיווניות החצים); פקטור $2$ זה מבטל במדויק את $\frac{1}{2!}$ מטור טיילור. כתוצאה מכך, בדומה לבועת הקיטוב ולתורת \textenglish{QED}, כל הדיאגרמות הבסיסיות בתורת יוקאווה הן בעלות גורם סימטריה $1$.
+  \item \textbf{הסימן הגרסמני ($+1$):} כדי ליצור את ההתכווצות הקשירה --- $\psi_k^{(1)}$ עם $\bar{\psi}_k^{(b)}$, $\psi_k^{(a)}$ עם $\bar{\psi}_k^{(2)}$, ו-$\psi_{k-q}^{(b)}$ עם $\bar{\psi}_{k-q}^{(a)}$ --- נעביר את השדות הגרסמניים האנטי-חילופיים:
+  \begin{align}
+    \psi_k^{(1)}\bar{\psi}_k^{(2)}\bar{\psi}_{k-q}^{(a)}\psi_k^{(a)}\bar{\psi}_k^{(b)}\psi_{k-q}^{(b)}
+    &= (-1)^2\,\psi_k^{(1)}\psi_k^{(a)}\bar{\psi}_k^{(2)}\bar{\psi}_{k-q}^{(a)}\bar{\psi}_k^{(b)}\psi_{k-q}^{(b)} \nonumber\\
+    &= (-1)^{2+3}\,\bigl(\psi_k^{(1)}\bar{\psi}_k^{(b)}\bigr)\bigl(\psi_k^{(a)}\bar{\psi}_k^{(2)}\bigr)\bigl(\bar{\psi}_{k-q}^{(a)}\psi_{k-q}^{(b)}\bigr) \nonumber\\
+    &= +\,\bigl(\psi_k^{(1)}\bar{\psi}_k^{(b)}\bigr)\bigl(\psi_k^{(a)}\bar{\psi}_k^{(2)}\bigr)\bigl(\psi_{k-q}^{(b)}\bar{\psi}_{k-q}^{(a)}\bigr)\,.
+    \label{eq:grassmann_open_line}
+  \end{align}
+  סך הכול בוצעו $6$ חילופים (זוגי), כך שאין סימן מינוס --- בהתאם לכלל הכללי שאין פקטור $(-1)$ בקו פרמיוני פתוח ללא לולאה סגורה.
+\end{itemize}
+
+הצבת $\langle\psi_p\bar{\psi}_p\rangle_0 = -G_0(p)$ בשלושת הזוגות מניבה $-(-G_0(k))(-G_0(k))(-G_0(k-q)) = +G_0^2(k)G_0(k-q)$, וכאשר מלבישים את קו הבוזון בפרופגטור \textenglish{RPA} מתקבל:
+\begin{equation}
+  G^{(2)}_{\mathrm{RPA}}(k) = G_0^2(k)\,\Sigma(k)\,,
+  \qquad
+  \Sigma(k) = \lambda^2 \int\frac{d^{d+1}q}{(2\pi)^{d+1}}\,D_{\mathrm{RPA}}(q)\,G_0(k-q)\,.
+  \label{eq:sigma_yukawa_def}
+\end{equation}
+סיכום הטור הגאומטרי של שרשראות אנרגיה עצמית על קו האלקטרון מניב את \textbf{משוואת דייסון\index{IDX0111} הפרמיונית}:
+\begin{equation}
+  G(i\omega_n,\vec{k}) = G_0 + G_0\Sigma G_0 + G_0\Sigma G_0\Sigma G_0 + \cdots
+  = \frac{1}{G_0^{-1}(i\omega_n,\vec{k}) - \Sigma(i\omega_n,\vec{k})}\,.
+  \label{eq:dyson_fermion}
+\end{equation}
+
+\begin{aibox}{אינטראקציה אפקטיבית בין פרמיונים המתווכת על ידי בוזון מסיבי}
+אף שבלגרנז'יאן יוקאווה~\eqref{eq:yukawa_recap} אין איבר אינטראקציה ישיר של ארבעה פרמיונים, חילוף של בוזון וירטואלי בין שני אלקטרונים (איור~\ref{fig:fermion_self_energy_diagrams}, סעיף~\textenglish{(d)}) משרה אינטראקציה אפקטיבית $V_{\mathrm{eff}}(q) = -\lambda^2 D(q)$:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item ב-\textenglish{QED}, חילוף פוטון חסר מסה בגבול הסטטי ($\Omega\to 0$) מניב את אינטראקציית קולון ארוכת-הטווח $V(\vec{q}) \propto e^2/\vec{q}^2$.
+  \item בבוזון בעל מסה גדולה ($\tilde{m}^2 \gg \Omega_m^2, c^2\vec{q}^2$), הפרופגטור החשוף כמעט קבוע $D_0(q) \approx 1/m^2$, כלומר מדובר ב\textbf{אינטראקציית מגע קצרת-טווח} (פונקציית דלתא במרחב ובזמן), שהתלות הדינמית שלה נולדת דווקא מתוך הקיטוב הפרמיוני $\delta\Pi(i\Omega_m,\vec{q})$ בתוך $D_{\mathrm{RPA}}$.
+\end{itemize}
+\end{aibox}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{חישוב האנרגיה העצמית במתכת ויציבות נוזל פרמי (טיעון לנדאו)}
+\label{sec:fermi_liquid_stability}
+
+\subsection[קירוב האינטראקציה קצרת-הטווח ואינטגרציה זוויתית]{קירוב האינטראקציה קצרת-הטווח ואינטגרציה זוויתית\timestamp{00:40:05}{2405}}
+
+נחשב כעת במפורש את האנרגיה העצמית~\eqref{eq:sigma_yukawa_def} עבור מתכת תלת-ממדית ($d=3$) בטמפרטורה אפס ($T\to 0$, כך ש-$T\sum_{\Omega_m} \to \int_{-\infty}^{\infty}\frac{d\Omega}{2\pi}$) בקרבת משטח פרמי כדורי, כלומר עבור $|\vec{k}| = k_F$ ותדירות נמוכה $|\omega| \ll E_F$:
+\begin{equation}
+  \Sigma(i\omega,\vec{k}) = \lambda^2 \int_{-\infty}^{\infty}\frac{d\Omega}{2\pi}
+  \int\frac{d^3 q}{(2\pi)^3}\,
+  \frac{1}{\Omega^2 + c^2 q^2 + m^2 - \lambda^2\Pi(i\Omega,\vec{q})}\,
+  \frac{1}{i(\omega - \Omega) - v_F\bigl(|\vec{k}-\vec{q}| - k_F\bigr)}\,.
+  \label{eq:sigma_3d_full}
+\end{equation}
+נפריד את בועת הקיטוב~\eqref{eq:Pi_recap} לחלקה הסטטי הקבוע $N(0)$ ולחלקה הדינמי הסינגולרי במשטר ריסון לנדאו ($|\Omega|\ll v_F q$):
+\begin{equation}
+  \Pi(i\Omega,\vec{q}) = N(0) + \delta\Pi(i\Omega,\vec{q})\,,
+  \qquad
+  \delta\Pi(i\Omega,\vec{q}) \simeq -\frac{\pi}{2}\,N(0)\,\frac{|\Omega|}{v_F q}\,.
+  \label{eq:delta_Pi_def}
+\end{equation}
+החלק הקבוע נספג במסה המרונרמלת $\tilde{m}^2 = m^2 - \lambda^2 N(0)$. במשטר המסה הגדולה (אינטראקציה קצרת-טווח וחלשה יחסית), שבו $\tilde{m}^2 \gg \lambda^2|\delta\Pi| \gg \Omega^2, c^2 q^2$, נפתח את פרופגטור ה-\textenglish{RPA} לסדר מוביל ב-$\delta\Pi/\tilde{m}^2$:
+\begin{align}
+  D_{\mathrm{RPA}}(i\Omega,\vec{q})
+  &= \frac{1}{\Omega^2 + c^2 q^2 + \tilde{m}^2 - \lambda^2\delta\Pi(i\Omega,\vec{q})} \nonumber\\
+  &\approx \frac{1}{\tilde{m}^2}\!\left(1 + \frac{\lambda^2\,\delta\Pi(i\Omega,\vec{q})}{\tilde{m}^2}\right)
+  = \frac{1}{\tilde{m}^2}\!\left(1 - \frac{\pi\lambda^2 N(0)}{2\tilde{m}^2}\,\frac{|\Omega|}{v_F q}\right).
+  \label{eq:D_rpa_expansion}
+\end{align}
+האיבר הקבוע $\frac{1}{\tilde{m}^2}$ אינו תלוי ב-$\Omega$ ולכן אינו תורם לחלק הדעיכתי התלוי בתדירות (אינטגרציה סימטרית על $\Omega$ על פונקציה אי-זוגית ב-$\omega-\Omega$ מתאפסת, ועם גורם ההתכנסות בזמן מדומה נותרת רק הזזה סטטית של הפוטנציאל הכימי). לפיכך התרומה הסינגולרית ל-$\Sigma(i\omega,\vec{k}_F)$ מגיעה מן האיבר השני ב-\eqref{eq:D_rpa_expansion}:
+\begin{equation}
+  \Sigma(i\omega,\vec{k}_F) = -\frac{\pi\lambda^4 N(0)}{2\tilde{m}^4}
+  \int_0^{\Lambda_q}\frac{q^2\,dq}{(2\pi)^2}
+  \int_{-\infty}^{\infty}\frac{d\Omega}{2\pi}\,\frac{|\Omega|}{v_F q}
+  \int_{-1}^{1} du\,\frac{1}{i(\omega - \Omega) - v_F\bigl(|\vec{k}_F - \vec{q}| - k_F\bigr)}\,,
+  \label{eq:sigma_singular_integral}
+\end{equation}
+כאשר $u = \cos\theta$ היא הזווית בין $\vec{k}_F$ ל-$\vec{q}$, והאינטגרציה על זווית האזימוט $\varphi\in[0,2\pi]$ צמצמה את $(2\pi)^3$ ל-$(2\pi)^2$.
+
+עבור עירורים בקרבת משטח פרמי עם $q \ll k_F$, נבצע לינאריזציה של ההפרש הרדיאלי:
+\begin{equation}
+  |\vec{k}_F - \vec{q}| - k_F
+  = \sqrt{k_F^2 + q^2 - 2 k_F q\cos\theta} - k_F
+  \simeq k_F\!\left(1 - \frac{q}{k_F}\cos\theta\right) - k_F
+  = -q\cos\theta\,.
+  \label{eq:linearize_k_minus_q}
+\end{equation}
+הצבת~\eqref{eq:linearize_k_minus_q} במכנה הפרמיוני נותנת את האינטגרל הזוויתי הבסיסי (עבור תדירות כללית $W \equiv \omega - \Omega$):
+\begin{equation}
+  \int_{-1}^{1}\frac{du}{iW + v_F q\, u}
+  = \frac{1}{v_F q}\ln\!\left(\frac{iW + v_F q}{iW - v_F q}\right)
+  = -\frac{2i}{v_F q}\arctan\!\left(\frac{v_F q}{W}\right)
+  \xrightarrow{\;|W| \ll v_F q\;} -\frac{i\pi}{v_F q}\operatorname{sign}(W)\,.
+  \label{eq:angular_int_sign}
+\end{equation}
+המעבר האסימפטוטי ב-\eqref{eq:angular_int_sign} תקף במשטר התדירויות הנמוכות $|\omega - \Omega| \ll v_F q$ (המשטר שבו הלוגריתם נשלט על ידי שינוי פאזה של $\pm i\pi$, כפי שיוכח בריגורוזיות בפרק~\ref{sec:disordered_systems}).
+
+\subsection[אינטגרציית התדירות והתוצאה $\Sigma(i\omega_n) \propto i\omega_n^2\operatorname{sign}(\omega_n)$]{אינטגרציית התדירות והתוצאה $\Sigma(i\omega_n) \propto i\omega_n^2\operatorname{sign}(\omega_n)$\timestamp{00:52:40}{3160}}
+
+נציב את~\eqref{eq:angular_int_sign} עם $W = \omega - \Omega$ בתוך~\eqref{eq:sigma_singular_integral}. נשים לב לשתי תכונות חשובות בממד $d=3$:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{ביטול החזקות של $q$:} גורם הנפח הכדורי $q^2$ מתבטל בדיוק מול שני הגורמים $1/(v_F q)$ (האחד מ-$\delta\Pi$ והשני מן האינטגרל הזוויתי), כך שהאינטגרל על התנע הוא $\int_0^{\Lambda_q} dq = \Lambda_q$, כאשר $\Lambda_q \lesssim k_F$ הוא חיתוך התנע האולטרה-סגול של קירוב התנע הקטן.
+  \item \textbf{אינטגרל התדירות $\int_{-\Lambda_\Omega}^{\Lambda_\Omega} d\Omega\,|\Omega|\operatorname{sign}(\omega - \Omega)$:} עם חיתוך תדירות סימטרי $\Lambda_\Omega \gg |\omega|$, הפונקציה $|\Omega|$ היא זוגית, ואילו $\operatorname{sign}(\omega-\Omega)$ מחליפה סימן בנקודה $\Omega = \omega$ (איור~\ref{fig:freq_sign_cancellation}). לכן:
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item עבור $\omega > 0$: הקטעים $[-\Lambda_\Omega, -\omega]$ (שבו $\operatorname{sign}=+1$) ו-$[\omega, \Lambda_\Omega]$ (שבו $\operatorname{sign}=-1$) מבטלים זה את זה במדויק, ונותר רק התחום $[-\omega,\omega]$:
+    \[
+      \int_{-\Lambda_\Omega}^{\Lambda_\Omega} d\Omega\,|\Omega|\operatorname{sign}(\omega-\Omega)
+      = \int_{-\omega}^{\omega} |\Omega|\,d\Omega
+      = 2\int_0^{\omega}\Omega\,d\Omega = +\omega^2\,.
+    \]
+    \item עבור $\omega < 0$: באופן סימטרי הזנבות $[-\Lambda_\Omega,\omega]$ ו-$[-\omega,\Lambda_\Omega]$ מתבטלים, ונותר התחום $[\omega,-\omega]$ שבו $\operatorname{sign}(\omega-\Omega) = -1$, מה שמניב $-\omega^2$.
+  \end{itemize}
+\end{enumerate}
+איחוד שני המקרים נותן את הזהות המדויקת
+\begin{equation}
+  \int_{-\Lambda_\Omega}^{\Lambda_\Omega} d\Omega\,|\Omega|\operatorname{sign}(\omega - \Omega) = \omega^2\operatorname{sign}(\omega)\,.
+  \label{eq:freq_integral_exact}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.88, every node/.style={font=\small}]
+  % Left: omega > 0
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0, 1.72) {(a) $\omega > 0$: positive window $[-\omega,\omega]$};
+    % Canceling shaded tails
+    \fill[slate!22] (-2.75, 0) rectangle (-1.05, 0.95);
+    \fill[slate!22] (1.05, 0) rectangle (2.75, -0.95);
+    % Surviving window
+    \fill[ochre!25] (-1.05, 0) rectangle (1.05, 0.95);
+    % Axes
+    \draw[->, slate, thick] (-3.1, 0) -- (3.2, 0) node[right, font=\scriptsize, text=black] {$\Omega$};
+    \draw[->, slate, thick] (0, -1.30) -- (0, 1.48) node[right=2pt, font=\scriptsize, text=black] {$\mathrm{sign}(\omega-\Omega)$};
+    % Step curve
+    \draw[navy, very thick] (-2.75, 0.95) -- (1.05, 0.95);
+    \draw[navy, very thick] (1.05, -0.95) -- (2.75, -0.95);
+    \draw[navy, dashed, thin] (1.05, 0.95) -- (1.05, -0.95);
+    \draw[slate, dashed, thin] (-1.05, 0.95) -- (-1.05, 0);
+    % Ticks
+    \draw[slate] (-2.75,0.08) -- (-2.75,-0.08) node[below, font=\scriptsize, text=black] {$-\Lambda_\Omega$};
+    \draw[slate] (2.75,0.08) -- (2.75,-0.08) node[above=2pt, font=\scriptsize, text=black] {$\Lambda_\Omega$};
+    \draw[slate] (-1.05,0.08) -- (-1.05,-0.08) node[below, font=\scriptsize, text=black] {$-\omega$};
+    \draw[slate] (1.05,0.08) -- (1.05,-0.08) node[below left=1pt, font=\scriptsize, text=black] {$\omega$};
+    \node[font=\scriptsize, text=slate] at (-1.90, 0.48) {cancels};
+    \node[font=\scriptsize, text=slate] at (1.90, -0.48) {cancels};
+    \node[font=\scriptsize, text=ochre!90!black] at (0.50, 0.48) {$+\omega^2$};
+  \end{scope}
+
+  % Divider
+  \draw[slate!35, thick] (3.85, -1.40) -- (3.85, 1.90);
+
+  % Right: omega < 0
+  \begin{scope}[shift={(7.75,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=burgundy] at (0, 1.72) {(b) $\omega < 0$: negative window $[\omega,-\omega]$};
+    % Canceling shaded tails
+    \fill[slate!22] (-2.75, 0) rectangle (-1.05, 0.95);
+    \fill[slate!22] (1.05, 0) rectangle (2.75, -0.95);
+    % Surviving window
+    \fill[burgundy!18] (-1.05, 0) rectangle (1.05, -0.95);
+    % Axes
+    \draw[->, slate, thick] (-3.1, 0) -- (3.2, 0) node[right, font=\scriptsize, text=black] {$\Omega$};
+    \draw[->, slate, thick] (0, -1.30) -- (0, 1.48) node[right=2pt, font=\scriptsize, text=black] {$\mathrm{sign}(\omega-\Omega)$};
+    % Step curve
+    \draw[burgundy, very thick] (-2.75, 0.95) -- (-1.05, 0.95);
+    \draw[burgundy, very thick] (-1.05, -0.95) -- (2.75, -0.95);
+    \draw[burgundy, dashed, thin] (-1.05, 0.95) -- (-1.05, -0.95);
+    \draw[slate, dashed, thin] (1.05, -0.95) -- (1.05, 0);
+    % Ticks
+    \draw[slate] (-2.75,0.08) -- (-2.75,-0.08) node[below, font=\scriptsize, text=black] {$-\Lambda_\Omega$};
+    \draw[slate] (2.75,0.08) -- (2.75,-0.08) node[above=2pt, font=\scriptsize, text=black] {$\Lambda_\Omega$};
+    \draw[slate] (-1.05,0.08) -- (-1.05,-0.08) node[above right=1pt, font=\scriptsize, text=black] {$\omega$};
+    \draw[slate] (1.05,0.08) -- (1.05,-0.08) node[above, font=\scriptsize, text=black] {$-\omega$};
+    \node[font=\scriptsize, text=slate] at (-1.90, 0.48) {cancels};
+    \node[font=\scriptsize, text=slate] at (1.90, -0.48) {cancels};
+    \node[font=\scriptsize, text=burgundy] at (-0.48, -0.48) {$-\omega^2$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{התנהגות $\operatorname{sign}(\omega-\Omega)$ כפונקציה של $\Omega$ באינטגרל התדירות~\eqref{eq:freq_integral_exact}. בשני המקרים הזנבות האפורים $|\Omega|>|\omega|$ מבטלים זה את זה עקב זוגיות $|\Omega|$, והחלון הנותר $(-|\omega|,|\omega|)$ מניב $\omega^2\operatorname{sign}(\omega)$.}
+\label{fig:freq_sign_cancellation}
+\end{figure}
+
+הכפלת כל הגורמים ב-\eqref{eq:sigma_singular_integral} (שני סימני המינוס מ-$\delta\Pi$ ומן האינטגרל הזוויתי מבטלים זה את זה לסימן $+i$) מניבה את \textbf{האנרגיה העצמית הפרמיונית של נוזל פרמי\index{IDX0112} בתלת-ממד}:
+
+\begin{defbox}{האנרגיה העצמית הפרמיונית בקרבת משטח פרמי ($d=3$, בוזון מסיבי)}
+\begin{equation}
+  \Sigma(i\omega_n,\vec{k}_F)
+  = i\gamma\,\omega_n^2\operatorname{sign}(\omega_n)\,,
+  \qquad
+  \gamma = \frac{\lambda^4 N(0)\,\Lambda_q}{16\pi\,\tilde{m}^4 v_F^2}
+  = \frac{\pi}{8}\,g^2\,\frac{\Lambda_q}{k_F}\,\frac{1}{v_F k_F} > 0\,,
+  \label{eq:sigma_fl_matsubara}
+\end{equation}
+כאשר $g \equiv \frac{\lambda^2 N(0)}{\tilde{m}^2}$ הוא קבוע הצימוד חסר-הממדים. בהמשכה אנליטית לחצי המישור העליון ($i\omega_n \to \omega + i0^+$, שבה $\operatorname{sign}(\omega_n)\to +1$ ו-$\omega_n^2 = -(i\omega_n)^2 \to -\omega^2$, ראו סעיף~\ref{subsec:analytic_cont_sign}):
+\begin{equation}
+  \Sigma^R(\omega,\vec{k}_F) = -i\gamma\,\omega^2\,,
+  \qquad
+  G^R(\omega,\vec{k}) = \frac{1}{\omega - v_F(k - k_F) + i\gamma\,\omega^2}\,.
+  \label{eq:sigma_fl_retarded}
+\end{equation}
+\end{defbox}
+
+\begin{aibox}{בדיקת ממדים ועקביות סיבתיות של האנרגיה העצמית}
+מאחר ש-$\tilde{m}^2 = m^2 - \lambda^2 N(0)$, הגודל $g = \lambda^2 N(0)/\tilde{m}^2$ הוא חסר-ממדים, ו-$N(0) = \frac{k_F^2}{2\pi^2 v_F}$ בעל ממדים של $(\text{אנרגיה}\cdot\text{נפח})^{-1}$. מכאן של-$\gamma = \frac{\pi}{8} g^2 (\Lambda_q/k_F) (v_F k_F)^{-1}$ יש ממדים של $(\text{אנרגיה})^{-1}$, ולכן $\gamma\omega^2 \sim g^2\,\omega^2/E_F$ בעל ממדי אנרגיה מדויקים (בפרט, התלות הליניארית ב-$\Lambda_q$ הכרחית ממדית). בנוסף, הקוטב של $G^R(\omega,\vec{k})$ נמצא ב-$\omega = \varepsilon_{\vec{k}} - i\gamma\varepsilon_{\vec{k}}^2$ --- \textbf{בחצי המישור התחתון} לכל $\varepsilon_{\vec{k}}\neq 0$, כנדרש מסיבתיות ומתנאי חיוביות הפונקציה הספקטרל\index{IDX0113}ית $A(\omega,\vec{k}) = -\frac{1}{\pi}\operatorname{Im}G^R(\omega,\vec{k}) > 0$.
+\end{aibox}
+
+\subsection[קריטריון לנדאו ליציבות משטח פרמי והשוואה לנוזל לא-פרמי]{קריטריון לנדאו ליציבות משטח פרמי והשוואה לנוזל לא-פרמי\timestamp{00:59:55}{3595}}
+
+התוצאה~\eqref{eq:sigma_fl_retarded} מגלמת את \textbf{הטיעון המפורסם של לנדאו ליציבות נוזל פרמי} בנוכחות אינטראקציות קצרות-טווח. כאשר בוחנים עירור בעל אנרגיה $\omega$ ביחס לאנרגיית פרמי, קצב הדעיכה שלו הוא $\Gamma(\omega) = -\operatorname{Im}\Sigma^R(\omega) = \gamma\omega^2$. העובדה ש-$\Gamma(\omega)\to 0$ כש-$\omega\to 0$ אינה מספיקה כשלעצמה, שכן גם תדירות התנודה של גל הקוואזי-חלקיק שואפת לאפס כ-$\omega$; המדד הפיזיקלי הקובע האם העירור מוגדר היטב הוא \textbf{מספר המחזורים הקוהרנטיים שהחלקיק מבצע לפני דעיכתו}, כלומר היחס
+\begin{equation}
+  \frac{\Gamma(\omega)}{|\omega|} = \gamma\,|\omega| \xrightarrow{\;\omega\to 0\;} 0\,.
+  \label{eq:landau_stability_ratio}
+\end{equation}
+ככל שמתקרבים למשטח פרמי, היחס $\Gamma(\omega)/|\omega|$ נעלם ומספר התנודות הקוהרנטיות שואף לאינסוף: הקוואזי-חלקיקים נעשים חדים יותר ויותר, הפונקציה הספקטרלית $A(\omega,\vec{k})$ מציגה שיא חד וצר סביב $\omega = \varepsilon_{\vec{k}}$ (איור~\ref{fig:fermi_liquid_vs_nfl}), ופונקציית ההתפלגות $n(\vec{k})$ שומרת על קפיצה סופית ב-$k = k_F$. בכך מוסברת הצלחתו המפתיעה של תיאור האלקטרונים החופשיים (מודל זומרפלד) במתכות אמיתיות למרות האינטראקציות החזקות בין האלקטרונים. מבחינה קינמטית, הדעיכה המהירה $\Gamma\propto\omega^2$ נובעת ממגבלות מרחב הפאזה של עקרון האיסור של פאולי בקרבת משטח פרמי (כפי שמתקבל גם בחישוב ישיר מכלל הזהב של פרמי).
+
+לעומת זאת, אם מכווננים את מסת הבוזון לאפס ($\tilde{m} \to 0$, כגון בנקודה קריטית קוונטית), הפיתוח~\eqref{eq:D_rpa_expansion} נשבר, והתרומה התלויה ב-$q$ יוצרת קצב דעיכה $\Gamma(\omega) \propto |\omega|^\alpha$ עם \textbf{$\alpha < 1$} (למשל $\alpha = 2/3$ בבוזון קריטי דו-ממדי). במצב זה $\Gamma(\omega)/|\omega| \propto |\omega|^{\alpha-1} \to \infty$ בגבול $\omega\to 0$: העירורים הם בריסון-יתר (\textenglish{overdamped}), שיא הקוואזי-חלקיק נמרח (איור~\ref{fig:fermi_liquid_vs_nfl}), והקפיצה ב-$n(\vec{k})$ נעלמת --- זהו \textbf{נוזל לא-פרמי\index{IDX0114} (\textenglish{Non-Fermi Liquid})}.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.98\textwidth]{figures/fig_fermi_liquid_vs_nfl.pdf}
+\end{english}
+\caption{\textenglish{(a)} השוואה בין קצב הדעיכה $\Gamma(\omega) = -\operatorname{Im}\Sigma^R(\omega)$ לבין סקאלת האנרגיה $\omega$: בנוזל פרמי ($\gamma\omega^2$) הקוואזי-חלקיק מצוי במשטר תת-מרוסן לכל $\omega$ קטן, ואילו בנוזל לא-פרמי ($\omega^{2/3}$) ובמתכת לא-מסודרת ($1/(2\tau)=\mathrm{const}$) הדעיכה עולה על $\omega$ בגבול $\omega\to 0$. \textenglish{(b)} הפונקציה הספקטרלית המחושבת $A(\omega,\vec{k})$ בקרבת משטח פרמי ($\varepsilon_{\vec{k}}=0.25$): שיא קוואזי-חלקיק חד בנוזל פרמי לעומת שיא רחב ובלתי-קוהרנטי בנוזל לא-פרמי והרחבה לורנציאנית קבועה עקב אי-סדר.}
+\label{fig:fermi_liquid_vs_nfl}
+\end{figure}
+
+\begin{rulebox}{קריטריון לנדאו ליציבות קוואזי-חלקיקים (והאנלוג ב-\textenglish{QED})}
+עירור פרמיוני בעל קצב דעיכה $\Gamma(\omega) \propto |\omega|^\alpha$ מגדיר משטח פרמי יציב וקוואזי-חלקיקים קוהרנטיים אם ורק אם \textbf{$\alpha > 1$} (כך ש-$\Gamma(\omega)/|\omega| \to 0$ כאשר $\omega\to 0$). עבור אינטראקציה קצרת-טווח (בוזון מסיבי) מתקבל $\alpha = 2$; עבור אי-סדר סטטי $\alpha = 0$ (דעיכה קבועה). ראוי לציין כי אותה דיאגרמת אנרגיה עצמית חד-לולאתית, כאשר מיושמת לפרמיוני דיראק בריק של \textenglish{QED}, אחראית בין היתר ל\textbf{הזזת למב (\textenglish{Lamb shift})} של רמות האנרגיה באטום המימן.
+\end{rulebox}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{כללי פיינמן לאלקטרודינמיקה קוונטית (\textenglish{QED}) בזמן ממשי}
+\label{sec:qed_feynman_rules}
+
+\subsection[פעולת \textenglish{QED}, טנזור השדה וכיול פיינמן--לורנץ]{פעולת \textenglish{QED}, טנזור השדה וכיול פיינמן--לורנץ\timestamp{01:08:50}{4130}}
+
+הרחבת הפורמליזם של תורת יוקאווה אל \textbf{אלקטרודינמיקה קוונטית (\textenglish{QED\index{IDX0115}})} מתבצעת ב-$3+1$ ממדים בזמן ממשי (מרחב מינקובסקי עם מטריקה $g_{\mu\nu} = \operatorname{diag}(+1,-1,-1,-1)$ ו-$x^\alpha = g^{\alpha\beta}x_\beta$). הפעולה הכוללת $S_{\mathrm{QED}} = S_\psi + S_A + S_{A\psi}$ מורכבת משלושה חלקים:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{פעולת פרמיוני דיראק החופשיים:}
+  \begin{equation}
+    S_\psi = \int d^4x\,\bar{\psi}\bigl(i\fslash{\partial} - m\bigr)\psi\,,
+    \qquad
+    \fslash{\partial} \equiv \gamma^\mu\partial_\mu\,,
+    \qquad
+    \bar{\psi} \equiv \psi^\dagger\gamma^0\,,
+    \label{eq:qed_dirac_action}
+  \end{equation}
+  כאשר $\gamma^\mu$ הן מטריצות דיראק בגודל $4\times 4$ (בייצוג דיראק הסטנדרטי: $\gamma^0 = \begin{pmatrix}\idop & 0 \\ 0 & -\idop\end{pmatrix}$ ו-$\gamma^j = \begin{pmatrix}0 & \sigma^j \\ -\sigma^j & 0\end{pmatrix}$).
+  \item \textbf{פעולת שדה הפוטונים\index{IDX0116} (מקסוול):} באמצעות טנזור השדה האלקטרומגנטי $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ ובאינטגרציה בחלקים:
+  \begin{equation}
+    S_A = -\frac{1}{4}\int d^4x\,F_{\mu\nu}F^{\mu\nu}
+    = \frac{1}{2}\int d^4x\,A_\mu\bigl(\partial^2 g^{\mu\nu} - \partial^\mu\partial^\nu\bigr)A_\nu\,,
+    \label{eq:qed_maxwell_action}
+  \end{equation}
+  כאשר $\partial^2 \equiv \partial_\mu\partial^\mu = \partial_t^2 - \nabla^2$ הוא אופרטור ד'אלמבר.
+  \item \textbf{אינטראקציית הצימוד המינימלי\index{IDX0117}:} הזרם היחסותי השמור $j^\mu = \bar{\psi}\gamma^\mu\psi$ מצומד לארבע-פוטנציאל $A_\mu$ דרך
+  \begin{equation}
+    S_{A\psi} = -e\int d^4x\,\bar{\psi}\gamma^\mu\psi\,A_\mu\,,
+    \label{eq:qed_interaction_action}
+  \end{equation}
+  הנובע ישירות מן הנגזרת הקוואריאנטית $i\fslash{D} = i\fslash{\partial} - e\fslash{A}$.
+\end{enumerate}
+
+במרחב התנע האופרטור ב-\eqref{eq:qed_maxwell_action} הוא $(-q^2 g^{\mu\nu} + q^\mu q^\nu) = -q^2\bigl(g^{\mu\nu} - \frac{q^\mu q^\nu}{q^2}\bigr)$, המהווה \textbf{מטיל על הרכיבים הרוחביים} ולכן אינו הפיך (הגרעין שלו כולל את כל השינויים הכיוליים הטהורים $A_\mu \propto q_\mu$). כדי להגדיר פרופגטור פוטוני יש לבצע קיבוע כיול.
+
+\begin{aibox}{קיבוע כיול קוואריאנטי: כיול לורנץ, כיול פיינמן וכיול לנדאו}
+כדי להפוך את האופרטור הקינטי של הפוטון באופן שומר אינוואריאנטיות לורנץ, מוסיפים ללגרנז'יאן מקסוול איבר קיבוע כיול קוואריאנטי $-\frac{1}{2\xi}(\partial_\mu A^\mu)^2$ (תנאי לורנץ הארבע-ממדי הוא $\partial_\mu A^\mu = \frac{1}{c}\partial_t\varphi + \nabla\cdot\vec{A} = 0$). לאחר אינטגרציה בחלקים מתקבל:
+\[
+  \mathcal{L}_{A,\mathrm{eff}} = \frac{1}{2}A_\mu\!\left[\partial^2 g^{\mu\nu} - \left(1 - \frac{1}{\xi}\right)\partial^\mu\partial^\nu\right]\!A_\nu
+  \;\;\Longrightarrow\;\;
+  D_{\mu\nu}(q) = \frac{-i}{q^2 + i0^+}\!\left[g_{\mu\nu} - (1 - \xi)\,\frac{q_\mu q_\nu}{q^2}\right].
+\]
+שני מקרים שימושיים במיוחד הם:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+  \item \textbf{כיול פיינמן\index{IDX0118} ($\xi = 1$):} האיבר $\partial^\mu\partial^\nu$ מתבטל בדיוק, הפעולה מצטמצמת ל-$\frac{1}{2}\int d^4x\,A_\mu\partial^2 g^{\mu\nu}A_\nu$, והפרופגטור הפשוט ביותר הוא $D_{\mu\nu}(q) = \frac{-i g_{\mu\nu}}{q^2 + i0^+}$.
+  \item \textbf{כיול לנדאו ($\xi = 0$):} אוכף במדויק את תנאי לורנץ $\partial_\mu A^\mu = 0$ (כלומר $q^\mu D_{\mu\nu}(q) = 0$), והפרופגטור הוא $D_{\mu\nu}(q) = \frac{-i}{q^2 + i0^+}\bigl(g_{\mu\nu} - \frac{q_\mu q_\nu}{q^2}\bigr)$.
+\end{itemize}
+\end{aibox}
+
+\subsection[כללי פיינמן, מבנה מטריציוני ואתגר שימור הכיול]{כללי פיינמן, מבנה מטריציוני ואתגר שימור הכיול\timestamp{01:12:20}{4340}}
+
+ממשוואות~\eqref{eq:qed_dirac_action}--\eqref{eq:qed_interaction_action} בכיול פיינמן ($\xi=1$) נובעים \textbf{כללי פיינמן של \textenglish{QED}} במרחב הארבע-תנע (איור~\ref{fig:qed_feynman_rules}):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{פרופגטור פוטוני\index{IDX0119} (חסר מסה):} $D_{\mu\nu}(q) = \dfrac{-i g_{\mu\nu}}{q^2 + i0^+}$ (כאשר $q^2 = q_0^2 - \vec{q}^2$).
+  \item \textbf{פרופגטור פרמיון דיראק:} $G_0(k) = \dfrac{i}{\fslash{k} - m + i0^+} = \dfrac{i(\fslash{k} + m)}{k^2 - m^2 + i0^+}$ (מטריצה בגודל $4\times 4$).
+  \item \textbf{צומת האינטראקציה:} $-i e\,\gamma^\mu$.
+  \item \textbf{שימור ארבע-תנע, אינטגרציה וסימן:} אוכפים שימור ארבע-תנע בכל צומת, מבצעים אינטגרציה $\int\frac{d^4 p}{(2\pi)^4}$ על כל ארבע-תנע פנימי בלתי-קבוע, עוקבים אחר כפל המטריצות הספינוריות נגד כיוון חץ הפרמיון (ועקבה $\operatorname{Tr}$ על לולאה סגורה), וכופלים ב-$(-1)^F$ עבור $F$ לולאות פרמיוניות סגורות. בדומה ליוקאווה, אין גורמי סימטריה בדיאגרמות הבסיסיות.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small}]
+  % Left: QED Feynman rules
+  \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.3, 1.98) {(a) QED Feynman rules (Feynman gauge):};
+
+  % Photon propagator
+  \draw[photon] (0.1, 1.20) -- (1.85, 1.20);
+  \node[left=1pt, font=\scriptsize, text=burgundy] at (0.1, 1.20) {$\mu$};
+  \node[right=1pt, font=\scriptsize, text=burgundy] at (1.85, 1.20) {$\nu$};
+  \node[above=3pt, font=\scriptsize, text=burgundy] at (0.98, 1.22) {$q$};
+  \node[anchor=west, font=\footnotesize] at (2.25, 1.20) {$=\; D_{\mu\nu}(q) = \dfrac{-i g_{\mu\nu}}{q^2 + i0^+}$};
+
+  % Dirac propagator
+  \draw[fermion] (0.1, 0.25) -- (1.85, 0.25);
+  \node[above=2pt, font=\scriptsize, text=navy] at (0.98, 0.25) {$k$};
+  \node[anchor=west, font=\footnotesize] at (2.25, 0.25) {$=\; G_0(k) = \dfrac{i}{\fslash{k} - m + i0^+}$};
+
+  % QED vertex
+  \draw[photon] (0.1, -0.82) -- (1.10, -0.82);
+  \node[left=1pt, font=\scriptsize, text=burgundy] at (0.1, -0.82) {$\mu$};
+  \draw[fermion] (1.78, -1.30) -- (1.10, -0.82);
+  \draw[fermion] (1.10, -0.82) -- (1.78, -0.34);
+  \node[vtx] at (1.10, -0.82) {};
+  \node[right=1pt, font=\scriptsize, text=navy] at (1.78, -1.28) {$k$};
+  \node[right=1pt, font=\scriptsize, text=navy] at (1.78, -0.36) {$k+q$};
+  \node[anchor=west, font=\footnotesize] at (2.25, -0.82) {$=\; -i e\,\gamma^\mu$};
+
+  % Divider
+  \draw[slate!35, thick] (7.55, -1.45) -- (7.55, 2.08);
+
+  % Right: Static photon exchange -> Coulomb repulsion
+  \begin{scope}[shift={(8.55,0.25)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.45, 1.73) {(b) Static limit $\to$ Coulomb:};
+    \draw[fermion] (0.0, -1.05) -- (0.75, 0.0);
+    \draw[fermion] (0.75, 0.0) -- (0.0, 1.05);
+    \draw[fermion] (3.45, -1.05) -- (2.70, 0.0);
+    \draw[fermion] (2.70, 0.0) -- (3.45, 1.05);
+    \draw[photon] (0.75, 0.0) -- (2.70, 0.0);
+    \node[vtx] at (0.75, 0.0) {};
+    \node[vtx] at (2.70, 0.0) {};
+    \node[above=3pt, font=\scriptsize, text=burgundy] at (1.72, 0.05) {$q=(0,\vec{q})$};
+    \node[below=4pt, font=\scriptsize, text=slate] at (1.72, -0.08) {$D_{00} = +i/\vec{q}^2$};
+    \node[below=2pt, font=\scriptsize, text=navy] at (1.72, -1.15) {$V(\vec{q}) = +e^2/\vec{q}^2$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textenglish{(a)} כללי פיינמן של \textenglish{QED} בזמן ממשי בכיול פיינמן. \textenglish{(b)} חילוף פוטון יחיד בגבול הסטטי ($q_0\to 0$) משחזר את דחיית קולון $V(\vec{q}) \propto e^2/\vec{q}^2$.}
+\label{fig:qed_feynman_rules}
+\end{figure}
+
+לצד הדמיון המבני לתורת יוקאווה, ל-\textenglish{QED} שלושה הבדלים מהותיים המסבכים את חישובי ההפרעות (ראו טבלה~\ref{tab:yukawa_vs_qed}): המבנה המטריציוני של ספינורי דיראק, אופיו הווקטורי של הפוטון, ובעיקר \textbf{אינוואריאנטיות הכיול\index{IDX0120}}. בתורת כיול, חישוב תת-קבוצה חלקית של דיאגרמות עלול לשבור את שימור הכיול (למשל ליצור מסה מדומה לפוטון או תלות לא-פיזיקלית בפרמטר הכיול $\xi$); רק שילוב עקבי של דיאגרמות באותו סדר (המקיים את זהויות וורד--טקהאשי) מבטל את התרומות המפרות ומבטיח תוצאה פיזיקלית אינוואריאנטית לכיול.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{3.6cm} @{}}
+\toprule
+\textbf{\textenglish{QED} (זמן ממשי, $3+1$ ממדים)} & \textbf{תורת יוקאווה (אוקלידית)} & \textbf{תכונה} \\
+\midrule
+ספינור דיראק בן $4$ רכיבים; $G_0 = i/(\fslash{k}-m+i0^+)$ & פרמיון סקלרי סביב $k_F$; $G_0 = (i\omega_n-\varepsilon_{\vec{k}})^{-1}$ & שדה הפרמיון \\
+שדה כיול וקטורי חסר מסה $A_\mu$; $D_{\mu\nu} = -ig_{\mu\nu}/(q^2+i0^+)$ & בוזון סקלרי מסיבי $\phi$; $D_0 = (\Omega_m^2+c^2\vec{q}^2+m^2)^{-1}$ & השדה המתווך \\
+צומת מטריציוני $-ie\gamma^\mu$ (ללא גורמי סימטריה) & צומת סקלרי $-\lambda$ (ללא גורמי סימטריה) & צומת האינטראקציה \\
+סימטריית כיול מקומית; מחייבת שמירה על זהויות וורד בכל קירוב & אין סימטריית כיול; סיכום \textenglish{RPA} בטוח ופשוט יותר & אילוצים דיאגרמטיים \\
+\bottomrule
+\end{tabular}
+\caption{השוואה מבנית בין תורת יוקאווה הסקלרית לבין אלקטרודינמיקה קוונטית (\textenglish{QED}).}
+\label{tab:yukawa_vs_qed}
+\end{table}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{תורת הפרעות למערכות לא-מסודרות והמשכה אנליטית של $\operatorname{sign}(\omega_n)$}
+\label{sec:disordered_systems}
+
+\subsection[פוטנציאל אי-סדר סטטי, מיצוע על מימושי זיהומים ומומנטי צפיפות]{פוטנציאל אי-סדר סטטי, מיצוע על מימושי זיהומים ומומנטי צפיפות\timestamp{01:23:10}{4990}}
+
+שיטת דיאגרמות פיינמן שימושית לא רק לאינטראקציות בין חלקיקים אלא גם לתיאור \textbf{אלקטרונים במתכת לא-מסודרת\index{IDX0121}} הנעים בפוטנציאל חיצוני סטטי אקראי הנוצר על ידי $N_i$ זיהומים זהים הממוקמים באקראי בנקודות $\{\vec{R}_j\}_{j=1}^{N_i}$ בתוך דגם בנפח $\Omega$:
+\begin{equation}
+  V(\vec{r}) = \sum_{j=1}^{N_i} u(\vec{r} - \vec{R}_j)
+  \;\;\Longrightarrow\;\;
+  V_{\vec{q}} = \int_\Omega d^3r\,e^{-i\vec{q}\cdot\vec{r}}\,V(\vec{r}) = u_{\vec{q}}\,\rho_{\vec{q}}\,,
+  \qquad
+  \rho_{\vec{q}} \equiv \sum_{j=1}^{N_i} e^{-i\vec{q}\cdot\vec{R}_j}\,,
+  \label{eq:disorder_potential}
+\end{equation}
+כאשר $u_{\vec{q}} = \int d^3r\,e^{-i\vec{q}\cdot\vec{r}}\,u(\vec{r})$ הוא התמרת פורייה של פוטנציאל זיהום בודד, ו-$\rho_{\vec{q}}$ הוא \textbf{גורם המבנה\index{IDX0122}} המקודד את מיקומי הזיהומים. הפעולה האוקלידית במרחב התנע היא
+\begin{equation}
+  S[\bar{\psi},\psi] = S_0[\bar{\psi},\psi]
+  + \frac{1}{\Omega}\sum_{\omega_n}\sum_{\vec{k},\vec{q}} u_{\vec{q}}\,\rho_{\vec{q}}\,\bar{\psi}_{\omega_n,\vec{k}+\vec{q}}\psi_{\omega_n,\vec{k}}\,.
+  \label{eq:disorder_action}
+\end{equation}
+לתורה~\eqref{eq:disorder_action} שני מאפיינים ייחודיים המבדילים אותה מתורת שדות עם בוזון דינמי:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{אין שימור תנע במימוש יחיד:} הזיהומים שוברים את אינוואריאנטיות ההזזה המרחבית וסופגים העברות תנע $\vec{q}$ מהאלקטרונים.
+  \item \textbf{אין סיכום על תדירות (פיזור אלסטי):} הפוטנציאל $V(\vec{r})$ הוא פוטנציאל חיצוני סטטי ואינו שדה דינמי שעליו מתבצע אינטגרל מסלול (אין לו פרופגטור תלוי-תדירות ותנודות קוונטיות). לכן \textbf{תדירות מצוברה $\omega_n$ נשמרת לאורך כל קו האלקטרון}.
+\end{itemize}
+
+בפיתוח הפרטיורבטיבי של פונקציית גרין למימוש נתון של הזיהומים, מאחר שהפעולה ריבועית ב-$\psi$, כל סדר $m$ מניב שרשרת ליניארית יחידה של $m$ פיזורים עוקבים (איור~\ref{fig:disorder_diagrams}, סעיף~\textenglish{(a)}):
+\begin{equation}
+  G(k) = -\frac{1}{Z}\int\mathcal{D}[\bar{\psi},\psi]\,\psi_k\bar{\psi}_k
+  \sum_{m=0}^{\infty}\frac{(-1)^m}{m!}\!\left(\frac{1}{\Omega}\sum_{\vec{k}',\vec{q}} V_{\vec{q}}\,\bar{\psi}_{\vec{k}'+\vec{q}}\psi_{\vec{k}'}\right)^m e^{-S_0}\,.
+  \label{eq:disorder_G_fixed}
+\end{equation}
+מימוש יחיד של $\{\vec{R}_j\}$ אינו נגיש ניסיונית ותלוי בפרטים המיקרוסקופיים של הדגם; לכן מחשבים את \textbf{פונקציית גרין הממוצעת על אי-הסדר} (בהנחת \textbf{מיצוע עצמי — \textenglish{self-averaging}} בגבול התרמודינמי, שבה מיצוע מרחבי בדגם מקרוסקופי שקול למיצוע על צבר מימושים):
+\begin{equation}
+  \overline{G(\vec{k},i\omega_n)} \equiv \frac{1}{\Omega^{N_i}}\int_\Omega\!\left(\prod_{j=1}^{N_i} d^3 R_j\right) G(\vec{k},i\omega_n)\,.
+  \label{eq:disorder_average_def}
+\end{equation}
+הבחירה במודל זיהומים נקודתיים זהים במיקומים אקראיים מתאימה למצב של סוג זיהום דומיננטי יחיד בגביש (כגון אטומי ארגון בפרוסת סיליקון), בעוד במערכות שבהן הזיהומים מצויים במרחקים משתנים מהאלקטרונים (כגון מצע תחת גרפן) מקובל למצע גם על משרעת הפוטנציאל (שדה אקראי גאוסי); שני המודלים מניבים תוצאות דומות בסדרים המובילים.
+
+מאחר שרק גורמי המבנה $\rho_{\vec{q}}$ תלויים ב-$\{\vec{R}_j\}$, יש לחשב את מומנטי המיצוע שלהם. בסדר ראשון ($m=1$), בכל איבר בסכום $\sum_{j=1}^{N_i} e^{-i\vec{q}\cdot\vec{R}_j}$, האינטגרלים על $N_i-1$ המיקומים האחרים מבטלים $\Omega^{N_i-1}$, ונותר:
+\begin{equation}
+  \overline{\rho_{\vec{q}}} = \sum_{j=1}^{N_i}\frac{1}{\Omega}\int_\Omega d^3 R_j\,e^{-i\vec{q}\cdot\vec{R}_j}
+  = N_i\,\delta_{\vec{q},0}\,.
+  \label{eq:rho_first_moment}
+\end{equation}
+בסדר שני ($m=2$) נפריד את הסכום הכפול למונחים מאותו זיהום ($i=j$) ולזוגות של זיהומים שונים ובלתי-מתואמים ($i\neq j$):
+\begin{align}
+  \overline{\rho_{\vec{q}_1}\rho_{\vec{q}_2}}
+  &= \sum_{j=1}^{N_i}\overline{e^{-i(\vec{q}_1+\vec{q}_2)\cdot\vec{R}_j}}
+   + \sum_{i\neq j}\overline{e^{-i\vec{q}_1\cdot\vec{R}_i}}\,\overline{e^{-i\vec{q}_2\cdot\vec{R}_j}} \nonumber\\
+  &= N_i\,\delta_{\vec{q}_1+\vec{q}_2,0} + N_i(N_i - 1)\,\delta_{\vec{q}_1,0}\,\delta_{\vec{q}_2,0}
+  \;\simeq\; N_i\,\delta_{\vec{q}_1+\vec{q}_2,0} + N_i^2\,\delta_{\vec{q}_1,0}\,\delta_{\vec{q}_2,0}\,,
+  \label{eq:rho_second_moment}
+\end{align}
+בגבול התרמודינמי $N_i \gg 1$ ובריכוז זיהומים קבוע $n_i \equiv N_i/\Omega$. בפרט, המיצוע \textbf{משחזר את שימור התנע הכולל} (התנע הנכנס $\vec{k}$ שווה לתנע היוצא).
+
+\subsection[תרומת סדר ראשון, דיאגרמת האוהל (קירוב בורן) ואינטגרציית המסלול]{תרומת סדר ראשון, דיאגרמת האוהל (קירוב בורן) ואינטגרציית המסלול\timestamp{01:44:05}{6245}}
+
+הצבת~\eqref{eq:rho_first_moment} בסדר $m=1$ מניבה $\frac{1}{\Omega}\overline{V_{\vec{k}_1-\vec{k}}} = n_i u_0\,\delta_{\vec{k}_1,\vec{k}}$, וסיכום השרשרת של פיזורים בלתי-מתואמים ($n_i u_0$, $(n_i u_0)^2$, וכו' מן האיבר $N_i^2\delta_{\vec{q}_1,0}\delta_{\vec{q}_2,0}$ ב-\eqref{eq:rho_second_moment}) מסתכם ל:
+\begin{equation}
+  G_0(k) + G_0^2(k)\,n_i u_0 + G_0^3(k)\,(n_i u_0)^2 + \cdots
+  = \frac{1}{G_0^{-1}(k) - n_i u_0}\,.
+  \label{eq:disorder_mu_shift}
+\end{equation}
+הקבוע $n_i u_0$ הוא פשוט ממוצע פוטנציאל הזיהומים המרוח על פני הדגם, ומהווה \textbf{הזזה טריוויאלית של הפוטנציאל הכימי} $\mu \to \mu - n_i u_0$. מאחר ש-$\mu$ הוא כופל לגראנז' הקובע את הצפיפות, ניתן לספוג הזזה זו ב-$\mu$ (או להניח ללא הגבלת הכלליות $u_0 = 0$).
+
+הפיזיקה הלא-טריוויאלית מופיעה בסדר $m=2$ מן האיבר המתואם $i=j$ ב-\eqref{eq:rho_second_moment}, שבו האלקטרון מתפזר פעמיים \textbf{מאותו זיהום} --- \textbf{דיאגרמת האוהל\index{IDX0123} (\textenglish{tent / Born diagram}, איור~\ref{fig:disorder_diagrams}, סעיף~\textenglish{(b)})}. חלוקה ב-$\Omega^2$ משני הצמתים נותנת $\frac{N_i}{\Omega^2} = n_i\cdot\frac{1}{\Omega}$, והמעבר לגבול הרצף $\frac{1}{\Omega}\sum_{\vec{p}} \to \int\frac{d^3p}{(2\pi)^3}$ מניב את האנרגיה העצמית בקירוב בורן:
+\begin{equation}
+  \Sigma_{\mathrm{imp}}(i\omega_n,\vec{k})
+  = n_i\int\frac{d^3 p}{(2\pi)^3}\,\bigl|u_{\vec{p}-\vec{k}}\bigr|^2\,G_0(i\omega_n,\vec{p})\,.
+  \label{eq:sigma_born_general}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.88, every node/.style={font=\small}]
+  % (a) Fixed realization order m
+  \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.3, 2.28) {(a) Order-$m$ scattering chain (fixed realization, no momentum conservation):};
+  \draw[fermion] (0.0, 0.70) -- (1.3, 0.70);
+  \draw[fermion] (1.3, 0.70) -- (2.7, 0.70);
+  \draw[fermion] (2.7, 0.70) -- (4.1, 0.70);
+  \draw[fermion] (4.1, 0.70) -- (5.2, 0.70);
+  \node at (5.65, 0.70) {$\cdots$};
+  \draw[fermion] (6.1, 0.70) -- (7.4, 0.70);
+  \draw[fermion] (7.4, 0.70) -- (8.8, 0.70);
+  \foreach \x/\lbl in {1.3/$V_{\vec{k}_1-\vec{k}}$, 2.7/$V_{\vec{k}_2-\vec{k}_1}$, 4.1/$V_{\vec{k}_3-\vec{k}_2}$, 7.4/$V_{\vec{k}_m-\vec{k}_{m-1}}$}{
+    \draw[imp] (\x, 0.70) -- (\x, 1.38);
+    \node[vtx] at (\x, 0.70) {};
+    \node[impx] at (\x, 1.43) {$\times$};
+    \node[above=3pt, font=\scriptsize, text=ochre!90!black] at (\x, 1.42) {\lbl};
+  }
+  \node[below=2pt, font=\scriptsize, text=navy] at (0.65, 0.70) {$\vec{k}$};
+  \node[below=2pt, font=\scriptsize, text=navy] at (2.00, 0.70) {$\vec{k}_1$};
+  \node[below=2pt, font=\scriptsize, text=navy] at (3.40, 0.70) {$\vec{k}_2$};
+  \node[below=2pt, font=\scriptsize, text=navy] at (4.70, 0.70) {$\vec{k}_3$};
+  \node[below=2pt, font=\scriptsize, text=navy] at (6.75, 0.70) {$\vec{k}_{m-1}$};
+  \node[below=2pt, font=\scriptsize, text=navy] at (8.10, 0.70) {$\vec{k}_m$};
+
+  % Divider
+  \draw[slate!35] (-0.3, 0.12) -- (13.4, 0.12);
+
+  % (b) Disorder average at m=2
+  \begin{scope}[shift={(0,-1.70)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.3, 1.42) {(b) Disorder average at $m=2$:};
+    % Unaveraged pair under overbar
+    \draw[fermion] (0.0, 0.0) -- (0.85, 0.0);
+    \draw[fermion] (0.85, 0.0) -- (1.85, 0.0);
+    \draw[fermion] (1.85, 0.0) -- (2.70, 0.0);
+    \draw[imp] (0.85, 0.0) -- (0.85, 0.62);
+    \draw[imp] (1.85, 0.0) -- (1.85, 0.62);
+    \node[vtx] at (0.85,0.0) {}; \node[vtx] at (1.85,0.0) {};
+    \node[impx] at (0.85,0.68) {$\times$}; \node[impx] at (1.85,0.68) {$\times$};
+    \draw[black, thick] (0.0, 0.88) -- (2.70, 0.88);
+    \node at (3.15, 0.15) {$=$};
+    % Uncorrelated (i != j)
+    \node[font=\footnotesize] at (3.72, 0.15) {$n_i^2$};
+    \draw[fermion] (4.05, 0.0) -- (4.75, 0.0);
+    \draw[fermion] (4.75, 0.0) -- (5.55, 0.0);
+    \draw[fermion] (5.55, 0.0) -- (6.25, 0.0);
+    \draw[imp] (4.75, 0.0) -- (4.75, 0.58);
+    \draw[imp] (5.55, 0.0) -- (5.55, 0.58);
+    \node[vtx] at (4.75,0.0) {}; \node[vtx] at (5.55,0.0) {};
+    \node[impx] at (4.75,0.64) {$\times$}; \node[impx] at (5.55,0.64) {$\times$};
+    \node[above=2pt, font=\scriptsize, text=ochre!90!black] at (4.75,0.66) {$u_0$};
+    \node[above=2pt, font=\scriptsize, text=ochre!90!black] at (5.55,0.66) {$u_0$};
+    \node[below=2pt, font=\scriptsize, text=slate] at (5.15, -0.04) {($\mu$-shift)};
+    \node at (6.72, 0.15) {$+$};
+    % Correlated tent (i = j)
+    \node[font=\footnotesize] at (7.22, 0.15) {$n_i$};
+    \draw[fermion] (7.55, 0.0) -- (8.35, 0.0);
+    \draw[fermion] (8.35, 0.0) -- (9.65, 0.0);
+    \draw[fermion] (9.65, 0.0) -- (10.45, 0.0);
+    \draw[imp] (8.35, 0.0) -- (9.00, 0.78);
+    \draw[imp] (9.65, 0.0) -- (9.00, 0.78);
+    \node[vtx] at (8.35,0.0) {}; \node[vtx] at (9.65,0.0) {};
+    \node[impx] at (9.00,0.82) {$\times$};
+    \node[below=2pt, font=\scriptsize, text=navy] at (7.95,0.0) {$\vec{k}$};
+    \node[below=2pt, font=\scriptsize, text=navy] at (9.00,0.0) {$\vec{p}$};
+    \node[below=2pt, font=\scriptsize, text=navy] at (10.05,0.0) {$\vec{k}$};
+    \node[left=1pt, font=\scriptsize, text=ochre!90!black] at (8.68,0.52) {$u_{\vec{p}-\vec{k}}$};
+    \node[right=1pt, font=\scriptsize, text=ochre!90!black] at (9.32,0.52) {$u_{\vec{k}-\vec{p}}$};
+    \node[anchor=west, font=\scriptsize, text=navy] at (10.65, 0.12) {(Born tent)};
+  \end{scope}
+
+  % Divider
+  \draw[slate!35] (-0.3, -2.42) -- (13.4, -2.42);
+
+  % (c) Dyson summation of non-crossing tents
+  \begin{scope}[shift={(0,-3.92)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.3, 1.15) {(c) Born approximation (Dyson series of non-crossing tent diagrams):};
+    \draw[fermion, double, double distance=1.3pt] (0.0, 0.0) -- (1.35, 0.0);
+    \node at (1.70, 0.0) {$=$};
+    \draw[fermion] (2.05, 0.0) -- (3.25, 0.0);
+    \node at (3.60, 0.0) {$+$};
+    % 1 tent
+    \draw[fermion] (3.95, 0.0) -- (5.85, 0.0);
+    \draw[imp] (4.45, 0.0) -- (4.90, 0.60) -- (5.35, 0.0);
+    \node[vtx] at (4.45,0.0) {}; \node[vtx] at (5.35,0.0) {};
+    \node[impx] at (4.90,0.65) {$\times$};
+    \node at (6.20, 0.0) {$+$};
+    % 2 tents
+    \draw[fermion] (6.55, 0.0) -- (9.85, 0.0);
+    \draw[imp] (7.00, 0.0) -- (7.45, 0.60) -- (7.90, 0.0);
+    \draw[imp] (8.50, 0.0) -- (8.95, 0.60) -- (9.40, 0.0);
+    \node[vtx] at (7.00,0.0) {}; \node[vtx] at (7.90,0.0) {};
+    \node[vtx] at (8.50,0.0) {}; \node[vtx] at (9.40,0.0) {};
+    \node[impx] at (7.45,0.65) {$\times$}; \node[impx] at (8.95,0.65) {$\times$};
+    \node[anchor=west] at (10.05, 0.0) {$+\;\cdots\;=\;\dfrac{1}{G_0^{-1} - \Sigma_{\mathrm{imp}}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textenglish{(a)} שרשרת פיזורי אי-סדר בסדר $m$ עבור מימוש נתון. \textenglish{(b)} מיצוע אי-הסדר בסדר $m=2$: זיהומים בלתי-מתואמים (הזזת $\mu$) מול דיאגרמת האוהל המתואמת המשחזרת שימור תנע. \textenglish{(c)} סיכום דייסון של שרשראות האוהל הבלתי-חוצות בקירוב בורן.}
+\label{fig:disorder_diagrams}
+\end{figure}
+
+נבחן כעת זיהומים נקודתיים קצרי-טווח ("פונקציית דלתא במרחב"), שבהם $u_{\vec{p}-\vec{k}} = u = \mathrm{const}$ (אמפליטודת פיזור אחידה לכל התנעים). בתלת-ממד ($d=3$), האינטגרציה הזוויתית והמעבר למשתנה האנרגיה $\varepsilon = v_F(p - k_F)$ סביב משטח פרמי ($dp = d\varepsilon/v_F$, $N(0) = \frac{k_F^2}{2\pi^2 v_F}$) נותנים:
+\begin{equation}
+  \Sigma_{\mathrm{imp}}(i\omega_n)
+  = n_i u^2 \int\frac{d^3 p}{(2\pi)^3}\,\frac{1}{i\omega_n - v_F(p - k_F)}
+  = n_i u^2 N(0)\underbrace{\int_{-\infty}^{\infty}\frac{d\varepsilon}{i\omega_n - \varepsilon}}_{\equiv\, I(\omega_n)}\,.
+  \label{eq:sigma_imp_eps_integral}
+\end{equation}
+שימו לב כי גבולות $\varepsilon$ נמשכים מ-$-\infty$ עד $+\infty$ משום שהאנרגיה נמדדת יחסית לאנרגיית פרמי (המצבים המאוכלסים מתחת ל-$E_F$ הם בעלי $\varepsilon < 0$ והריקים מעל $E_F$ בעלי $\varepsilon > 0$; עקרון פאולי יבוא לידי ביטוי בעת סיכום על תדירויות מצוברה $\omega_n$ בחישוב גדלים תרמודינמיים).
+
+לחישוב האינטגרל $I(\omega_n) = \int_{-\infty}^{\infty}\frac{d\varepsilon}{i\omega_n - \varepsilon}$ נשתמש ב\textbf{אינטגרציית מסלול במישור המרוכב} $z$ ($\operatorname{Re}z = \varepsilon$), תוך תשומת לב לכך שהאינטגרנד דועך כ-$1/|z|$ ולכן \textbf{התרומה על הקשת החצי-מעגלית בגבול $R\to\infty$ אינה מתאפסת} (איור~\ref{fig:contour_and_branchcut}):
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{עבור $\omega_n > 0$:} הקוטב הפשוט $z = +i\omega_n$ נמצא בחצי המישור העליון. נסגור את המסלול בחצי המישור \textbf{התחתון} (כיוון השעון, ללא קטבים בפנים) בפרמטריזציה $z = R e^{-i\theta}$, $\theta\in[0,\pi]$, $dz = -i R e^{-i\theta}\,d\theta$. לפי משפט קושי:
+  \begin{align}
+    0 = \oint_{\mathcal{C}_-}\frac{dz}{i\omega_n - z}
+      &= I(\omega_n) + \lim_{R\to\infty}\int_0^\pi\frac{-i R e^{-i\theta}\,d\theta}{i\omega_n - R e^{-i\theta}} \nonumber\\
+      &= I(\omega_n) + \int_0^\pi (+i)\,d\theta = I(\omega_n) + i\pi
+    \;\;\Longrightarrow\;\; I(\omega_n) = -i\pi\,.
+    \label{eq:contour_pos_w}
+  \end{align}
+  \item \textbf{עבור $\omega_n < 0$:} הקוטב $z = i\omega_n$ נמצא בחצי המישור התחתון. נסגור בחצי המישור \textbf{העליון} (נגד כיוון השעון) עם $z = R e^{i\theta}$, $\theta\in[0,\pi]$, $dz = i R e^{i\theta}\,d\theta$:
+  \begin{align}
+    0 = \oint_{\mathcal{C}_+}\frac{dz}{i\omega_n - z}
+      &= I(\omega_n) + \lim_{R\to\infty}\int_0^\pi\frac{i R e^{i\theta}\,d\theta}{i\omega_n - R e^{i\theta}} \nonumber\\
+      &= I(\omega_n) + \int_0^\pi (-i)\,d\theta = I(\omega_n) - i\pi
+    \;\;\Longrightarrow\;\; I(\omega_n) = +i\pi\,.
+    \label{eq:contour_neg_w}
+  \end{align}
+\end{itemize}
+מכאן ש-$I(\omega_n) = -i\pi\operatorname{sign}(\omega_n)$, והאנרגיה העצמית בזמן מדומה בקירוב בורן היא:
+
+\begin{defbox}{האנרגיה העצמית וזמן הפיזור האלסטי בקירוב בורן (זיהומים נקודתיים)}
+\begin{equation}
+  \Sigma_{\mathrm{imp}}(i\omega_n) = -i\pi n_i u^2 N(0)\operatorname{sign}(\omega_n)
+  = -\frac{i\operatorname{sign}(\omega_n)}{2\tau}\,,
+  \qquad
+  \tau \equiv \frac{1}{2\pi n_i N(0) u^2}\,,
+  \label{eq:sigma_imp_matsubara}
+\end{equation}
+וסיכום דייסון של שרשראות האוהל (איור~\ref{fig:disorder_diagrams}, סעיף~\textenglish{(c)}) נותן
+\begin{equation}
+  \overline{G(i\omega_n,\vec{k})} = \frac{1}{i\omega_n - \varepsilon_{\vec{k}} + \dfrac{i\operatorname{sign}(\omega_n)}{2\tau}}\,.
+  \label{eq:G_imp_matsubara}
+\end{equation}
+\end{defbox}
+
+\subsection[המשכה אנליטית של $\operatorname{sign}(\omega_n)$ לחצי המישור העליון]{המשכה אנליטית של $\operatorname{sign}(\omega_n)$ לחצי המישור העליון}
+\label{subsec:analytic_cont_sign}
+
+הן באנרגיה העצמית מאינטראקציות~\eqref{eq:sigma_fl_matsubara} והן באנרגיה העצמית מאי-סדר~\eqref{eq:sigma_imp_matsubara} מופיעה הפונקציה הלא-אנליטית $\operatorname{sign}(\omega_n)$ לאורך ציר מצוברה. כיצד ממשיכים אותה אנליטית אל \textbf{חצי המישור העליון} ($i\omega_n \to \omega + i\eta$ עם $\eta \to 0^+$) כדי לקבל את פונקציית גרין המושהית $G^R(\omega,\vec{k})$?
+
+המפתח הוא לשמור לרגע על \textbf{חיתוך רוחב הפס הסופי} $\Lambda$ לפני נטילת הגבול $\Lambda\to\infty$ באינטגרל~\eqref{eq:sigma_imp_eps_integral}:
+\begin{equation}
+  \Sigma_{\mathrm{imp}}(i\omega_n)
+  = \frac{1}{2\pi\tau}\int_{-\Lambda}^{\Lambda}\frac{d\varepsilon}{i\omega_n - \varepsilon}
+  = \frac{1}{2\pi\tau}\ln\!\left(\frac{i\omega_n + \Lambda}{i\omega_n - \Lambda}\right),
+  \label{eq:sigma_imp_cutoff_log}
+\end{equation}
+כאשר $\tau = \bigl(2\pi n_i N(0) u^2\bigr)^{-1}$. נבחר את \textbf{חתך הענף (\textenglish{branch cut})} של הלוגריתם המרוכב לאורך הציר הממשי השלילי $(-\infty,0]$ (איור~\ref{fig:contour_and_branchcut}, סעיף~\textenglish{(c)}):
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{על ציר מצוברה ($z = i\omega_n$):} עבור $\Lambda/|\omega_n| \to \infty$, הארגומנט של $i\omega_n + \Lambda$ שואף ל-$0$, ואילו $i\omega_n - \Lambda$ מצוי ברביע השני (אם $\omega_n > 0$, ארגומנט $\to +\pi$) או ברביע השלישי (אם $\omega_n < 0$, ארגומנט $\to -\pi$). לפיכך
+  \begin{equation}
+    \lim_{\Lambda\to\infty}\ln\!\left(\frac{i\omega_n + \Lambda}{i\omega_n - \Lambda}\right) = -i\pi\operatorname{sign}(\omega_n)\,,
+    \label{eq:log_limit_matsubara}
+  \end{equation}
+  במדויק כפי שקיבלנו מאינטגרציית המסלול (וראו איור~\ref{fig:analytic_continuation_log}, סעיף~\textenglish{(a)}).
+  \item \textbf{המשכה אנליטית\index{IDX0124} לחצי המישור העליון ($i\omega_n \to \omega + i\eta$, $\eta > 0$):} עבור \textbf{כל} תדירות ממשית $\omega\in\mathbb{R}$ המקיימת $|\omega| < \Lambda$ (חיובית או שלילית כאחד!), המספר $\omega + i\eta + \Lambda$ שוכן ברביע הראשון ($\arg\to 0^+$) ואילו $\omega + i\eta - \Lambda$ שוכן \textbf{תמיד ברביע השני} ($\arg\to +\pi^-$) מבלי לחצות את חתך הענף! לכן
+  \begin{equation}
+    \lim_{\Lambda\to\infty}\ln\!\left(\frac{\omega + i\eta + \Lambda}{\omega + i\eta - \Lambda}\right) = -i\pi
+    \qquad \forall\,\omega\in\mathbb{R}\,.
+    \label{eq:log_limit_uhp}
+  \end{equation}
+\end{itemize}
+
+\begin{defbox}{כלל ההמשכה האנליטית של $\operatorname{sign}(\omega_n)$ לחצי המישור העליון}
+בהמשכה האנליטית המושהית $i\omega_n \to \omega + i0^+$ אל חצי המישור העליון מתקיים הכלל האוניברסלי
+\begin{equation}
+  \operatorname{sign}(\omega_n) \;\xrightarrow{\;i\omega_n \to \omega + i0^+\;}\; +1
+  \qquad \forall\,\omega\in\mathbb{R}\,.
+  \label{eq:sign_continuation_rule}
+\end{equation}
+יישום ישיר על שתי תוצאות ההרצאה מניב פונקציות גרין מושהות המקיימות סיבתיות מלאה (קטבים אך ורק בחצי המישור התחתון):
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{אי-סדר סטטי (קירוב בורן):}
+  \begin{equation}
+    \Sigma_{\mathrm{imp}}(i\omega_n) = -\frac{i\operatorname{sign}(\omega_n)}{2\tau}
+    \to \Sigma_{\mathrm{imp}}^R(\omega) = -\frac{i}{2\tau}\,,
+    \quad
+    G^R(\omega,\vec{k}) = \frac{1}{\omega - \varepsilon_{\vec{k}} + \frac{i}{2\tau}}\,.
+    \label{eq:retarded_disorder}
+  \end{equation}
+  \item \textbf{אינטראקציות קצרות-טווח (נוזל פרמי):}
+  \begin{equation}
+    \Sigma_{\mathrm{int}}(i\omega_n) = i\gamma\,\omega_n^2\operatorname{sign}(\omega_n)
+    \to \Sigma_{\mathrm{int}}^R(\omega) = -i\gamma\,\omega^2\,,
+    \quad
+    G^R(\omega,\vec{k}) = \frac{1}{\omega - \varepsilon_{\vec{k}} + i\gamma\,\omega^2}\,.
+    \label{eq:retarded_fl}
+  \end{equation}
+\end{itemize}
+\end{defbox}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.86, every node/.style={font=\small}]
+  % (a) Contour for w_n > 0
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0, 1.78) {(a) Contour ($\omega_n > 0$)};
+    \draw[->, slate, thick] (-1.85, 0) -- (1.95, 0) node[right, font=\scriptsize, text=black] {$\operatorname{Re}z$};
+    \draw[->, slate, thick] (0, -1.55) -- (0, 1.56) node[right=2pt, font=\scriptsize, text=black] {$\operatorname{Im}z$};
+    % Lower semicircle contour (clockwise)
+    \draw[navy, very thick, postaction={decorate},
+      decoration={markings, mark=at position 0.28 with {\arrow{Stealth[length=5pt]}}, mark=at position 0.72 with {\arrow{Stealth[length=5pt]}}}]
+      (-1.28, 0) -- (1.28, 0);
+    \draw[navy, very thick, postaction={decorate},
+      decoration={markings, mark=at position 0.35 with {\arrow{Stealth[length=5pt]}}, mark=at position 0.70 with {\arrow{Stealth[length=5pt]}}}]
+      (1.28, 0) arc (0:-180:1.28);
+    % Pole at +i w_n
+    \node[circle, fill=burgundy, inner sep=1.8pt] at (0, 0.72) {};
+    \node[right=2pt, font=\scriptsize, text=burgundy] at (0, 0.72) {$+i\omega_n$};
+    \node[below right, font=\scriptsize, text=navy] at (0.76, -0.92) {$R e^{-i\theta}$};
+    \node[font=\scriptsize, text=slate, fill=white, inner sep=1.5pt] at (0, -0.56) {pole-free};
+  \end{scope}
+
+  % Divider 1
+  \draw[slate!35, thick] (2.60, -1.60) -- (2.60, 2.02);
+
+  % (b) Contour for w_n < 0
+  \begin{scope}[shift={(5.05,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0, 1.78) {(b) Contour ($\omega_n < 0$)};
+    \draw[->, slate, thick] (-1.85, 0) -- (1.95, 0) node[right, font=\scriptsize, text=black] {$\operatorname{Re}z$};
+    \draw[->, slate, thick] (0, -1.55) -- (0, 1.56) node[right=2pt, font=\scriptsize, text=black] {$\operatorname{Im}z$};
+    % Upper semicircle contour (CCW)
+    \draw[navy, very thick, postaction={decorate},
+      decoration={markings, mark=at position 0.28 with {\arrow{Stealth[length=5pt]}}, mark=at position 0.72 with {\arrow{Stealth[length=5pt]}}}]
+      (-1.28, 0) -- (1.28, 0);
+    \draw[navy, very thick, postaction={decorate},
+      decoration={markings, mark=at position 0.35 with {\arrow{Stealth[length=5pt]}}, mark=at position 0.70 with {\arrow{Stealth[length=5pt]}}}]
+      (1.28, 0) arc (0:180:1.28);
+    % Pole at i w_n < 0
+    \node[circle, fill=burgundy, inner sep=1.8pt] at (0, -0.72) {};
+    \node[right=2pt, font=\scriptsize, text=burgundy] at (0, -0.72) {$i\omega_n$};
+    \node[above right, font=\scriptsize, text=navy] at (0.76, 0.88) {$R e^{i\theta}$};
+    \node[font=\scriptsize, text=slate, fill=white, inner sep=1.5pt] at (0, 0.56) {pole-free};
+  \end{scope}
+
+  % Divider 2
+  \draw[slate!35, thick] (7.65, -1.60) -- (7.65, 2.02);
+
+  % (c) Branch cut of ln(w) for analytic continuation to UHP
+  \begin{scope}[shift={(10.60,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=burgundy] at (0, 1.78) {(c) Branch cut in $\ln(w)$ plane};
+    % Branch cut along negative real axis
+    \draw[burgundy, very thick, decorate, decoration={zigzag, amplitude=1.4pt, segment length=4.5pt}] (-2.15, 0) -- (0, 0);
+    \draw[->, slate, thick] (0, 0) -- (2.25, 0) node[right, font=\scriptsize, text=black] {$\operatorname{Re}w$};
+    \draw[->, slate, thick] (0, -1.45) -- (0, 1.48) node[right=2pt, font=\scriptsize, text=black] {$\operatorname{Im}w$};
+    \node[circle, fill=burgundy, inner sep=1.6pt] at (0, 0) {};
+    % Two arguments z + Lambda and z - Lambda for z = omega + i eta (UHP)
+    \node[font=\scriptsize\bfseries, text=navy] at (1.55, 0.36) {$\times$};
+    \node[above=2pt, font=\scriptsize, text=navy] at (1.42, 0.42) {$\omega+i\eta+\Lambda$};
+    \node[font=\scriptsize\bfseries, text=ochre] at (-1.35, 0.36) {$\times$};
+    \node[above=2pt, font=\scriptsize, text=ochre!90!black] at (-1.28, 0.42) {$\omega+i\eta-\Lambda$};
+    % Phase arrows from origin
+    \draw[->, navy, dashed, thin] (0,0) -- (1.45, 0.33);
+    \draw[->, ochre, dashed, thin] (0,0) -- (-1.26, 0.33);
+    \node[below, font=\scriptsize, text=burgundy] at (-1.15, -0.22) {branch cut};
+    \node[below, font=\scriptsize, text=slate] at (1.05, -0.58) {$\arg\to 0^+$};
+    \node[below, font=\scriptsize, text=slate] at (-1.05, -0.82) {$\arg\to \pi^-$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textenglish{(a)--(b)} מסלולי האינטגרציה הסגורים לחישוב $I(\omega_n) = \int_{-\infty}^\infty \frac{d\varepsilon}{i\omega_n-\varepsilon}$ עבור $\omega_n>0$ ו-$\omega_n<0$ (הקשת האינסופית תורמת $\pm i\pi$). \textenglish{(c)} מישור $w$ של הלוגריתם $\ln\bigl(\frac{z+\Lambda}{z-\Lambda}\bigr)$ עם חתך ענף לאורך הציר הממשי השלילי: לכל $z=\omega+i\eta$ בחצי המישור העליון, שני הגורמים נמצאים מעל החתך והפרש הפאזה הוא $-i\pi$ קבוע.}
+\label{fig:contour_and_branchcut}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+  \includegraphics[width=0.98\textwidth]{figures/fig_analytic_continuation_log.pdf}
+\end{english}
+\caption{המחשה נומרית של ההמשכה האנליטית~\eqref{eq:sigma_imp_cutoff_log}: \textenglish{(a)} לאורך ציר מצוברה $z = i\omega_n$, החלק המדומה מתכנס לפונקציית הקפיצה $-\pi\operatorname{sign}(\omega_n)$ בגבול $\Lambda\to\infty$. \textenglish{(b)} לאורך הציר הממשי המוסט $z = \omega + i\eta$ בחצי המישור העליון, הערך נשאר קבוע ושווה ל-$-\pi$ לכל $|\omega| < \Lambda$, כך ש-$\operatorname{sign}(\omega_n)\to +1$.}
+\label{fig:analytic_continuation_log}
+\end{figure}
+
+\newpage
+\subsection[איבוד פאזה אלסטי לעומת דעיכה אי-אלסטית והשוואה בין אינטראקציות לאי-סדר]{איבוד פאזה אלסטי לעומת דעיכה אי-אלסטית והשוואה בין אינטראקציות לאי-סדר\timestamp{02:09:20}{7760}}
+
+התוצאה~\eqref{eq:retarded_disorder} חושפת ניגוד פיזיקלי חד בין \textbf{אינטראקציות קצרות-טווח} לבין \textbf{אי-סדר סטטי}:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{השפעה על משטח פרמי:} בעוד אינטראקציות אלקטרון--אלקטרון (בוזון מסיבי) מותירות את משטח פרמי חד ויציב ($\Gamma_{\mathrm{int}}\propto\omega^2\ll|\omega|$), אי-סדר סטטי משרה רוחב ספקטרלי סופי וקבוע $\frac{1}{2\tau}$ שאינו נעלם גם בגבול $\omega\to 0$, ולכן מטשטש את הקפיצה החדה ב-$k_F$ והורס את הקוואזי-חלקיקים החדים של התנע.
+  \item \textbf{איבוד פאזה\index{IDX0125} אלסטי (\textenglish{dephasing}) לעומת דעיכת אנרגיה (\textenglish{dissipation}):} כל הפיזורים מן הזיהומים הסטטיים הם \textbf{אלסטיים} לחלוטין (האלקטרון אינו מאבד אנרגיה). לפיכך $\tau$ אינו זמן איבוד אנרגיה אלא \textbf{זמן איבוד פאזה ותנע} של גלי האלקטרון המתפשטים בתווך אקראי (תופעה גלית כללית המשותפת גם לגלים קלאסיים בתווך אקראי).
+  \item \textbf{מדוע האיבוד מופיע רק בסדר שני ($m=2$)?} משום שמדובר ב\textbf{פונקציית גרין הממוצעת}: במימוש נתון ההמילטוניאן הרמיטי וללא איבוד, והמומנט הראשון של פוטנציאל אקראי תורם רק להזזה אחידה ($n_i u_0$); רק במומנט השני (השונות $\propto n_i u^2$) בא לידי ביטוי הפיזור המפזר פאזה בין מסלולים שונים ומניב דעיכה מעריכית $e^{-t/(2\tau)}$ של הפרופגטור הממוצע.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{3.7cm} @{}}
+\toprule
+\textbf{אי-סדר סטטי (קירוב בורן)} & \textbf{אינטראקציה קצרת-טווח (יוקאווה/\textenglish{RPA})} & \textbf{מאפיין} \\
+\midrule
+פוטנציאל חיצוני סטטי $V(\vec{r})$ (ללא דינמיקה) & שדה בוזוני דינמי $\phi$ (תנודות קוונטיות) & מקור ההפרעה \\
+אין סיכום תדירות (פיזור אלסטי; $\omega_n$ נשמרת) & סיכום/אינטגרציה על תדירות פנימית $\Omega_m$ & תדירות בלולאה \\
+נשבר במימוש יחיד; משוחזר לאחר מיצוע & נשמר בכל צומת ובכל דיאגרמה & שימור תנע \\
+$\Sigma_{\mathrm{imp}}(i\omega_n) = -\frac{i\operatorname{sign}(\omega_n)}{2\tau} \to -\frac{i}{2\tau}$ & $\Sigma_{\mathrm{int}}(i\omega_n) = i\gamma\omega_n^2\operatorname{sign}(\omega_n) \to -i\gamma\omega^2$ & אנרגיה עצמית \\
+איבוד פאזה אלסטי ($\alpha = 0$); מטשטש את $k_F$ & דעיכה אי-אלסטית ($\alpha = 2 > 1$); משטח פרמי יציב & יציבות נוזל פרמי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה מסכמת בין השפעת אינטראקציות קצרות-טווח (בוזון מסיבי) לבין השפעת אי-סדר סטטי על אלקטרונים במתכת.}
+\label{tab:interactions_vs_disorder}
+\end{table}
+
+
+\clearpage

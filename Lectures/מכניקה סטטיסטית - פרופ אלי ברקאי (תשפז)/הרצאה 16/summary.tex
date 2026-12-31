@@ -1,0 +1,864 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.05cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[justification=raggedleft,singlelinecheck=false,labelfont=bf,font=small]{caption}
+\usepackage{tocloft}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,positioning,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\usepackage[no-math]{fontspec}
+\usepackage[bidi=default,layout=sectioning.tabular.lists]{babel}
+\babelprovide[import,main]{hebrew}
+\babelprovide[import]{english}
+\babelfont{rm}[Ligatures=TeX]{David CLM}
+\babelfont{sf}[Ligatures=TeX]{David CLM}
+\babelfont{tt}{Miriam Mono CLM}
+\babelfont[english]{rm}[Ligatures=TeX]{Latin Modern Roman}
+\babelfont[english]{sf}[Ligatures=TeX]{Latin Modern Sans}
+\babelfont[english]{tt}{Latin Modern Mono}
+\newcommand{\textenglish}[1]{\foreignlanguage{english}{#1}}
+\newenvironment{english}{\begin{otherlanguage}{english}}{\end{otherlanguage}}
+
+\numberwithin{equation}{section}
+
+% Keep equation tags in proper LTR parentheses (1.1) under babel bidi=default
+\makeatletter
+\def\tagform@#1{\maketag@@@{\textenglish{(\ignorespaces#1\unskip\@@italiccorr)}}}
+\makeatother
+
+% Compact Table of Contents so TOC + Notation Table fit cleanly on Page 2
+\setlength{\cftbeforesecskip}{3.5pt}
+\setlength{\cftbeforesubsecskip}{0.5pt}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{navy}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-4pt}}
+
+% Tight spacing around figures and captions
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\renewcommand{\labelitemi}{$\bullet$}
+
+% Unified Academic Color Palette (Navy, Burgundy, Ochre, Slate)
+\definecolor{navy}{RGB}{22,56,96}
+\definecolor{navybg}{RGB}{242,246,251}
+\definecolor{burgundy}{RGB}{139,30,36}
+\definecolor{burgundybg}{RGB}{252,244,244}
+\definecolor{ochre}{RGB}{192,108,40}
+\definecolor{ochrebg}{RGB}{254,249,242}
+\definecolor{slate}{RGB}{90,103,114}
+
+% YouTube base URL
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=TqLdTKobQjk}
+
+% Clickable timestamp for \section and \subsection: \timestamp{00:14:38}{878}
+\newcommand{\timestamp}[2]{%
+  \texorpdfstring{%
+    \hfill{\normalfont\footnotesize\textenglish{%
+      \ifx\lectureurl\empty
+        \textcolor{slate}{[#1]}%
+      \else
+        \href{\lectureurl&t=#2s}{\textcolor{slate}{[#1]}}%
+      \fi
+    }}%
+  }{}%
+}
+
+% Running headers (activated from Chapter 1)
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy!35}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{פרק~\textenglish{\thesection}:\ #1}{}}
+\fancyhead[R]{\footnotesize\textcolor{slate}{\beginR\leftmark\endR}}
+\fancyhead[L]{\footnotesize\textcolor{slate}{\beginR מכניקה סטטיסטית --- הרצאה \textenglish{16}\endR}}
+\fancyfoot[C]{\footnotesize\textenglish{\textcolor{slate}{\thepage}}}
+
+\newtcolorbox{glancebox}{
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=navybg,
+  colframe=navy,
+  fonttitle=\bfseries\color{white},
+  title=ההרצאה במבט חטוף,
+  boxrule=0.6pt,
+  arc=2pt,
+  top=5pt,
+  bottom=5pt
+}
+
+\newtcolorbox{defbox}[1]{
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=navybg,
+  colframe=navy,
+  fonttitle=\bfseries\color{white},
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{rulebox}[1]{
+  breakable,
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=burgundybg,
+  colframe=burgundy,
+  fonttitle=\bfseries\color{white},
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\newtcolorbox{aibox}[1]{
+  breakable,
+  enhanced,
+  before=\par\medskip\selectlanguage{english}\noindent,
+  after=\par\selectlanguage{hebrew}\medskip,
+  before title=\selectlanguage{hebrew},
+  before upper=\selectlanguage{hebrew},
+  halign title=left,
+  colback=ochrebg,
+  colframe=ochre,
+  fonttitle=\bfseries\color{white},
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  top=4pt,
+  bottom=4pt
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=burgundy,
+  linktoc=section,
+  pdftitle={מכניקה סטטיסטית — הרצאה 16: סטטיסטיקת פרמי-דיראק ואלקטרונים במתכת},
+  pdfauthor={פרופ' אלי ברקאי}
+}
+
+% Prevent XeTeX babel bidi=default from reversing hyperref pdf:bann / pdf:eann
+% specials in RTL text: wrap internal \ref/\eqref and TOC links in an outer LTR
+% box with inner RTL direction so links never leak onto body text or figures.
+\makeatletter
+\AtBeginDocument{%
+  \let\orig@hyper@link@\hyper@link@
+  \def\hyper@link@[#1]#2#3#4{%
+    \mbox{\beginL\orig@hyper@link@[#1]{#2}{#3}{\beginR #4\endR}\endL}%
+  }%
+  \let\orig@Hy@toclinkstart\Hy@toclinkstart
+  \let\orig@Hy@toclinkend\Hy@toclinkend
+  \def\Hy@toclinkstart{\mbox\bgroup\beginL\orig@Hy@toclinkstart\beginR}%
+  \def\Hy@toclinkend{\endR\orig@Hy@toclinkend\endL\egroup}%
+}
+\makeatother
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.2cm}
+  {\color{navy}\rule{\textwidth}{1.6pt}}\\[0.55em]
+  {\LARGE\bfseries\color{navy} מכניקה סטטיסטית}\\[0.35em]
+  {\LARGE\bfseries\color{navy} הרצאה 16: סטטיסטיקת פרמי--דיראק ואלקטרונים במתכת}\\[0.55em]
+  {\normalsize\color{slate} פרופ' אלי ברקאי $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 8.12.2026}\\[0.45em]
+  {\color{navy}\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.55cm}
+
+\begin{glancebox}
+  \begin{itemize}
+    \item \textbf{פרמיונים תחת עקרון האיסור של פאולי:} מערכת של $N$ פרמיונים אידיאליים בנפח $V$ ובטמפרטורה $T$ מתוארת בצבר הקנוני באמצעות וקטור אכלוס $\vec{n} = (n_1, n_2, \dots)$ שבו $n_i \in \{0, 1\}$ תחת האילוץ הגלובלי $\sum_i n_i = N$. עקרון האיסור הופך את האלקטרונים החופשיים במתכת ל"אטום ענק" הממלא רמות עד לאנרגיית פרמי $E_F$ (בנחושת $T_F = E_F/k_B \approx 80{,}000\,\mathrm{K} \gg 300\,\mathrm{K}$).
+    \item \textbf{פירוק מדויק של פונקציית החלוקה והאכלוס הממוצע:} בידוד מצב יחיד $s$ מפריד בין המצב הפנוי ($n_s = 0$) למצב המאיוכלס ($n_s = 1$), $Z_N = Z_N^{(s)} + e^{-\beta \varepsilon_s} Z_{N-1}^{(s)}$, ומניב נוסחה מדויקת התקפה לכל $N$ סופי:
+    \[
+      \bar{n}_s = \frac{1}{e^{\beta \varepsilon_s}\,\dfrac{Z_N^{(s)}}{Z_{N-1}^{(s)}} + 1}\,, \qquad 0 \le \bar{n}_s \le 1.
+    \]
+    בניגוד לגז הפוטונים (שם אין אילוץ על $N$ ומתקבל $\bar{n}_s = (e^{\beta \varepsilon_s} - 1)^{-1}$), האילוץ $\sum_i n_i = N$ מצמד בין המצבים ומונע צמצום של הסכומים הנותרים.
+    \item \textbf{הגבול התרמודינמי והתפלגות פרמי--דיראק:} בגבול $N \gg 1$, אקסטנסיביות האנרגיה החופשית $F = -k_B T \ln Z_N$ וזיהוי הפוטנציאל הכימי $\mu = \left(\partial F / \partial N\right)_{V,T}$ נותנים $Z_N^{(s)} / Z_{N-1}^{(s)} \to e^{-\beta \mu}$, ומכאן מתקבלת \textbf{התפלגות פרמי--דיראק} עם תנאי הסגירה הקובע את $\mu(N, \{\varepsilon_s\}, T)$:
+    \[
+      \bar{n}_s = \frac{1}{e^{\beta(\varepsilon_s - \mu)} + 1}\,, \qquad \sum_s \frac{1}{e^{\beta(\varepsilon_s - \mu)} + 1} = N.
+    \]
+    \item \textbf{ים פרמי ב-$T=0$ וחסימת פאולי בטמפרטורות נמוכות:} באפס המוחלט $\bar{n}_s$ הופכת לפונקציית מדרגה חדה סביב $\mu(0) = \mu_0^F = E_F$. כאשר $k_B T \ll E_F$, המדרגה נמרחת רק בחלון תרמי צר ברוחב $\sim k_B T$ סביב $E_F$; האלקטרונים העמוקים "תקועים" עקב חסימת פאולי, ורק האלקטרונים בקרבת $E_F$ תורמים לקיבול החום ולהולכה.
+    \item \textbf{אלקטרונים חופשיים בקופסה ווקטור הגל של פרמי:} מתוך יחס הנפיצה $\varepsilon(\mathbf{k}) = \hbar^2 k^2 / (2m)$, צפיפות המצבים $\rho(\mathbf{k})\,d^3k = \frac{V}{(2\pi)^3}\,d^3k$ וניוון ספין-$1/2$ ($g_s = 2$), אינטגרציה על כדור פרמי $|\mathbf{k}| \le k_F$ מניבה:
+    \[
+      k_F = \left(3\pi^2 \frac{N}{V}\right)^{1/3}\,.
+    \]
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize\color{slate} מסמך זה מציג את התורה הסטטיסטית של פרמיונים אידיאליים כבסיס לתיאור גז האלקטרונים במתכות.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\vspace{0.35cm}
+
+\section*{\color{navy}טבלת סימונים ומוסכמות}
+\vspace{0.05cm}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{} p{12.6cm} >{$}c<{$} @{}}
+\toprule
+\textbf{משמעות פיזיקלית והגדרות} & \multicolumn{1}{c@{}}{\textbf{סימון}} \\
+\midrule
+מספר החלקיקים הכולל, נפח הקופסה ($V = L_x L_y L_z$) והטמפרטורה המוחלטת. & N,\, V,\, T \\
+טמפרטורה הפוכה, $\beta = 1/(k_B T)$, כאשר $k_B$ הוא קבוע בולצמן. & \beta \\
+אנרגיה חד-חלקיקית של המצב הקוונטי $s$ (או $i$). & \varepsilon_s,\, \varepsilon_i \\
+מספר האכלוס האקראי של מצב $s$ ($n_s \in \{0,1\}$) ווקטור האכלוס $\vec{n} = (n_1, n_2, \dots)$. & n_s,\, \vec{n} \\
+האכלוס הממוצע (תוחלת) של מצב $s$; במערכת פרמיונים $0 \le \bar{n}_s \le 1$. & \bar{n}_s \\
+אנרגיית מצב מיקרוסקופי $E\{\vec{n}\} = \sum_i n_i \varepsilon_i$ והאנרגיה הממוצעת $\langle E \rangle = \sum_s \bar{n}_s \varepsilon_s$. & E\{\vec{n}\},\, \langle E \rangle \\
+פונקציית החלוקה הקנונית של $N$ פרמיונים תחת האילוץ $\sum_i n_i = N$. & Z_N \\
+פונקציית חלוקה מצומצמת עבור $N$ (או $N-1$) חלקיקים במערכת שבה מצב $s$ הוצא מן הסכום. & Z_N^{(s)},\, Z_{N-1}^{(s)} \\
+אנרגיית הלמהולץ החופשית $F = -k_B T \ln Z_N = U - TS$, אנרגיה פנימית, אנטרופיה ולחץ. & F,\, U,\, S,\, P \\
+פרמטר הגידול האקסטנסיבי בגבול התרמודינמי ($Z_N \propto e^{\alpha N}$); מתקיים $\alpha = -\beta \mu$. & \alpha \\
+הפוטנציאל הכימי, $\mu = (\partial F / \partial N)_{V,T}$. & \mu \\
+אנרגיית פרמי באפס המוחלט: $\mu_0^F \equiv E_F = \hbar^2 k_F^2/(2m)$, וטמפרטורת פרמי $T_F = E_F/k_B$. & \mu_0^F,\, E_F,\, T_F \\
+פונקציית פרמי--דיראק הרציפה: $f(\varepsilon) = \left[e^{\beta(\varepsilon - \mu)} + 1\right]^{-1}$. & f(\varepsilon) \\
+וקטור הגל, וקטור הגל של פרמי $k_F = (3\pi^2 N/V)^{1/3}$, וצפיפות המצבים $\rho(\mathbf{k}) = V/(2\pi)^3$. & \mathbf{k},\, k_F,\, \rho(\mathbf{k}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+
+\section{עקרון האיסור של פאולי: מאטומים בודדים לאלקטרונים במתכת}
+
+\subsection[מסגרת הבעיה, הצבר הקנוני ומודל הקליפות האטומי]{מסגרת הבעיה, הצבר הקנוני ומודל הקליפות האטומי \timestamp{00:00:00}{0}}
+
+סטטיסטיקת פרמי--דיראק מהווה הרחבה תרמודינמית עמוקה של \textbf{עקרון האיסור של פאולי}, והיא חיונית לתיאור מערכות רבות בטבע, ובראשן גז האלקטרונים במתכות. במרכז הדיון עומדת מערכת אידיאלית של $N$ פרמיונים (ובפרט אלקטרונים) הכלואים בקופסה בעלת נפח $V$ ונמצאים בשיווי משקל תרמי בטמפרטורה $T$.
+
+הניתוח שלהלן מתבצע במסגרת \textbf{הצבר הקנוני} (שבו $N$, $V$ ו-$T$ קבועים). גישה זו נמנעת מן הקשיים הקומבינטוריים הישירים של הצבר המיקרו-קנוני, אך משמרת את האילוץ המדויק על מספר החלקיקים. שיטה אלטרנטיבית וטבעית נוספת לטיפול במערכות פרמיונים היא \textbf{הצבר הגרנד-קנוני}, שבו מספר החלקיקים רשאי להתחלף עם מאגר; בהמשך נגלה כי בגבול התרמודינמי שתי הגישות מניבות את אותה התפלגות פרמי--דיראק בדיוק.
+
+על פי עקרון האיסור של פאולי, שני פרמיונים זהים אינם יכולים לאכלס את אותו המצב הקוונטי (כלומר לשאת מערכת זהה של מספרים קוונטיים). להבנת ההשלכות הדרמטיות של עיקרון זה, מועיל להשוות בין מערכות קטנות (אטומים) לבין מערכות מקרוסקופיות (מתכות) בגבול הטמפרטורה האפסית ($T=0$), שבו המערכת שואפת לאנרגיה הכוללת המינימלית האפשרית ללא עירורים תרמיים:
+\begin{itemize}
+  \item \textbf{אטום מימן ($\mathrm{H}$):} אלקטרון יחיד סביב גרעין חיובי מאכלס את רמת היסוד הנמוכה ביותר.
+  \item \textbf{אטום הליום ($\mathrm{He}$):} בהזנחת האינטראקציה בין האלקטרונים (קירוב מודל הקליפות), שני האלקטרונים יכולים לאכלס את אותה רמת היסוד המרחבית בזכות דרגת החופש של הספין --- אחד בספין מעלה ($\uparrow$) ואחד בספין מטה ($\downarrow$).
+  \item \textbf{אטום ליתיום ($\mathrm{Li}$) ואטומים כבדים יותר:} האלקטרון השלישי אינו יכול להצטרף לרמת היסוד המלאה ונאלץ לאכלס רמה מעוררת גבוהה יותר. ברמות בעלות ניוון נוסף (למשל ביחס למספר הקוונטי התנע-זוויתי $l$), ניתן לאכלס יותר משני אלקטרונים באותה אנרגיה. מנגנון מילוי זה הוא היסוד הפיזיקלי למבנה הטבלה המחזורית.
+\end{itemize}
+
+\subsection[מילוי רמות במערכת מקרוסקופית, ים פרמי ואנרגיית פרמי]{מילוי רמות במערכת מקרוסקופית, ים פרמי ואנרגיית פרמי \timestamp{00:04:40}{280}}
+
+המעבר מאטום יחיד למתכת מקרוסקופית --- כגון קוביית נחושת בנפח $1\,\mathrm{cm}^3$ --- משנה דרמטית את סקלת האנרגיות. בעוד שבאטום המימן המרווח האופייני בין רמות האנרגיה הוא מסדר $\sim 1\,\mathrm{eV}$, בקופסה מקרוסקופית רמות האנרגיה החד-חלקיקיות צפופות מאוד ויוצרות בקירוב רצף (קוואזי-רצף). עם זאת, מספר האלקטרונים הממלאים רמות אלה הוא עצום.
+
+במתכות מוליכות כדוגמת נחושת או כסף, רוב האלקטרונים קשורים חזק לגרעיני האטומים ואינם משתתפים בהולכה או בתכונות התרמיות; כל אטום נחושת "תורם" בקירוב אלקטרון הולכה חופשי אחד ל"מרק" האלקטרונים שבקופסה. כיוון שהמרחק האופייני בין אטומים במוצק הוא מסדר $\sim 1\,\mathrm{\mathring{A}}$, צפיפות אלקטרוני ההולכה עצומה ומספרם בקופסה מקרוסקופית הוא מסדר מספר אבוגדרו ($N \sim 10^{23}$). במודל האלקטרונים החופשיים מזניחים הן את האינטראקציה הישירה בין האלקטרונים והן את האינטראקציה עם רקע היונים החיוביים (שהופך את המערכת כולה לניטרלית מבחינה חשמלית).
+
+באפס המוחלט ($T=0$), אכלוס $N \sim 10^{23}$ האלקטרונים מציית לעקרון פאולי בדיוק כמו באטום: מאכלסים את הרמה הנמוכה ביותר, אחריה את הבאה בתור, וכן הלאה כלפי מעלה, עד שכל $N$ האלקטרונים משובצים. המערכת פועלת אפוא כמעין \textbf{"אטום ענק"} שכל רמותיו עד לסף מסוים מלאות לחלוטין, וכל הרמות שמעליו ריקות (ראו איור~\ref{fig:pauli_filling}).
+
+\begin{defbox}{אנרגיית פרמי ($E_F$) וים פרמי ב-$T=0$}
+  \textbf{אנרגיית פרמי} $E_F$ (המסומנת בהמשך גם $\mu_0^F$) היא האנרגיה של הרמה המאיוכלסת הגבוהה ביותר במצב היסוד הרב-חלקיקי של מערכת פרמיונים אידיאליים באפס המוחלט ($T=0$). באופן שקול, $E_F$ היא האנרגיה המינימלית הנדרשת כדי להוסיף פרמיון אחד נוסף למערכת ב-$T=0$ --- תכונה המקשרת אותה ישירות אל \textbf{הפוטנציאל הכימי באפס המוחלט}, $\mu(T=0) = E_F$. אוסף כל המצבים המאיוכלסים מתחת ל-$E_F$ מכונה \textbf{ים פרמי}.
+\end{defbox}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Latex, font=\small]
+    % Left panel: Atomic shell model (H, He, Li)
+    \begin{scope}[xshift=0cm]
+      \node[font=\bfseries\small, color=navy] at (2.3, 3.65) {Atomic Shells ($T = 0$)};
+      % H
+      \draw[slate, thick] (0.5, 2.0) circle (0.42);
+      \draw[slate, thick] (0.5, 2.0) circle (0.82);
+      \fill[burgundy] (0.5, 2.0) circle (0.06);
+      \draw[navy, very thick, ->] (0.92, 1.82) -- (0.92, 2.22);
+      \node[slate] at (0.5, 0.85) {$\mathrm{H}\;(Z=1)$};
+      % He
+      \draw[slate, thick] (2.35, 2.0) circle (0.42);
+      \draw[slate, thick] (2.35, 2.0) circle (0.82);
+      \fill[burgundy] (2.35, 2.0) circle (0.06);
+      \draw[navy, very thick, ->] (2.77, 1.82) -- (2.77, 2.22);
+      \draw[burgundy, very thick, ->] (1.93, 2.22) -- (1.93, 1.82);
+      \node[slate] at (2.35, 0.85) {$\mathrm{He}\;(Z=2)$};
+      % Li
+      \draw[slate, thick] (4.2, 2.0) circle (0.42);
+      \draw[slate, thick] (4.2, 2.0) circle (0.82);
+      \fill[burgundy] (4.2, 2.0) circle (0.06);
+      \draw[navy, very thick, ->] (4.62, 1.82) -- (4.62, 2.22);
+      \draw[burgundy, very thick, ->] (3.78, 2.22) -- (3.78, 1.82);
+      \draw[ochre, very thick, ->] (4.2, 2.62) -- (4.2, 3.04);
+      \node[slate] at (4.2, 0.85) {$\mathrm{Li}\;(Z=3)$};
+      \node[font=\footnotesize, color=slate] at (2.35, 0.25) {$\Delta\varepsilon \sim 1\,\mathrm{eV}$};
+    \end{scope}
+
+    % Divider arrow
+    \draw[->, very thick, slate!70] (5.4, 2.0) -- (6.3, 2.0) node[midway, above, font=\footnotesize, color=slate] {$N \sim 10^{23}$};
+
+    % Right panel: Macroscopic metal Fermi sea
+    \begin{scope}[xshift=7.0cm]
+      \node[font=\bfseries\small, color=navy] at (2.6, 3.65) {Metal Box ($T = 0$, Quasi-Continuum)};
+      % Energy axis
+      \draw[->, thick, slate] (0.2, 0.25) -- (0.2, 3.35) node[left, font=\footnotesize] {$\varepsilon$};
+      % Filled sea shading
+      \fill[navy!14] (0.55, 0.40) rectangle (3.15, 2.25);
+      % Active band near E_F
+      \fill[ochre!28] (0.55, 2.00) rectangle (3.15, 2.25);
+      % Dense occupied lines
+      \foreach \y in {0.45,0.58,0.71,0.84,0.97,1.10,1.23,1.36,1.49,1.62,1.75,1.88,2.01,2.14} {
+        \draw[navy!85, thin] (0.60, \y) -- (3.10, \y);
+      }
+      % Empty levels above E_F
+      \foreach \y in {2.42,2.58,2.74,2.90,3.06} {
+        \draw[slate!65, dashed, thin] (0.60, \y) -- (3.10, \y);
+      }
+      % Fermi level line
+      \draw[burgundy, very thick] (0.45, 2.25) -- (3.35, 2.25) node[right, font=\small\bfseries, color=burgundy] {$E_F = \mu_0^F$};
+      % Labels
+      \node[font=\footnotesize, color=slate, anchor=west] at (3.35, 2.78) {Empty ($\bar{n}_s = 0$)};
+      \node[font=\footnotesize, color=ochre!90!black, anchor=west] at (3.35, 1.66) {Active for $T>0$};
+      \draw[->, ochre!90!black, thin] (3.32, 1.72) -- (3.12, 2.10);
+      \node[font=\footnotesize, color=navy, anchor=west] at (3.35, 1.04) {Frozen Fermi sea};
+      \node[font=\footnotesize, color=navy, anchor=west] at (3.35, 0.70) {($\bar{n}_s = 1$)};
+      \draw[->, navy, thin] (3.32, 0.98) -- (3.12, 0.98);
+    \end{scope}
+  \end{tikzpicture}
+  \end{english}
+  \caption{מעבר מעקרון האיסור של פאולי באטומים בודדים ($\mathrm{H}, \mathrm{He}, \mathrm{Li}$) אל מודל האלקטרונים החופשיים במתכת מקרוסקופית ב-$T=0$. הצפיפות העצומה של הרמות יחד עם $N \sim 10^{23}$ אלקטרונים יוצרות ים פרמי מלא עד לאנרגיית פרמי $E_F$.}
+  \label{fig:pauli_filling}
+\end{figure}
+
+תוצאה מפתיעה במיוחד של מבנה זה היא \textbf{סקלת האנרגיה של אנרגיית פרמי במתכות}. כאשר ממירים את $E_F$ ליחידות טמפרטורה באמצעות \textbf{טמפרטורת פרמי} $T_F \equiv E_F / k_B$, מתקבל עבור נחושת הערך העצום (אשר ייגזר בפרק~\ref{sec:kF}):
+\[
+  T_F = \frac{E_F}{k_B} \approx 80{,}000\,\mathrm{K}\,.
+\]
+ערך זה גבוה ביותר מפי $250$ מטמפרטורת החדר ($T \approx 300\,\mathrm{K}$). אף על פי כן, מגע בחתיכת נחושת אינו גורם לכוויה ואינו משחרר חום אדיר, משום ש-$T_F$ היא \textbf{סקלת אנרגיה ולא טמפרטורה תרמודינמית}: המערכת יכולה להיות אף ב-$T = 0$ ועדיין לאצור אנרגיית יסוד עצומה עקב אילוץ פאולי. מאחר שאנרגיה היא גודל יחסי, האלקטרונים הנמצאים עמוק בתוך ים פרמי אינם יכולים לפלוט או לקלוט אנרגיה תרמית קטנה $\sim k_B T$, שכן כל המצבים הסמוכים להם מאיוכלסים כבר. לכן רוב האלקטרונים במתכת "קפואים" בתוך הים, ורק השכבה העליונה הדקה של אלקטרונים בסביבת $E_F$ מגיבה לשינויי טמפרטורה ומשפיעה על קיבול החום ועל תופעות ההולכה.
+
+\subsection[תיאור סטטיסטי כללי: אכלוס ממוצע ואנרגיה ממוצעת]{תיאור סטטיסטי כללי: אכלוס ממוצע ואנרגיה ממוצעת \timestamp{00:14:40}{880}}
+
+כוחה של המכניקה הסטטיסטית טמון בכך שהפיתוח היסודי אינו תלוי בצורתו הספציפית של ספקטרום האנרגיה. נניח אפוא מערכת קוונטית כללית בעלת רמות אנרגיה חד-חלקיקיות נתונות $\varepsilon_1, \varepsilon_2, \varepsilon_3, \dots, \varepsilon_s, \dots$ (אם ישנו ניוון --- כולל ניוון ספין --- רושמים כל מצב קוונטי מובחן כאינדקס $s$ נפרד). לכל מצב $s$ משייכים משתנה אקראי של מספר אכלוס $n_s$. עקב עקרון האיסור של פאולי, עבור פרמיונים כל $n_s$ יכול לקבל שני ערכים בלבד:
+\begin{equation}
+  n_s \in \{0, 1\}\,.
+  \label{eq:pauli_binary}
+\end{equation}
+עבור ממוצע האכלוס $\bar{n}_s \equiv \langle n_s \rangle$ נובע מיד החסם הבסיסי
+\begin{equation}
+  0 \le \bar{n}_s \le 1\,,
+  \label{eq:occ_bound}
+\end{equation}
+והאנרגיה הממוצעת של המערכת מתקבלת מסכימה על כל המצבים החד-חלקיקיים:
+\begin{equation}
+  \langle E \rangle = \sum_s \bar{n}_s\,\varepsilon_s\,.
+  \label{eq:avg_energy}
+\end{equation}
+ידיעת $\bar{n}_s$ כפונקציה של $T$, $V$ והספקטרום $\{\varepsilon_s\}$ מאפשרת אפוא לחשב את האנרגיה הממוצעת $\langle E \rangle$, וממנה גדלים מדידים כגון קיבול החום $C_V = (\partial \langle E \rangle / \partial T)_{V,N}$.
+
+\begin{aibox}{תנודות אכלוס של משתנה בינארי פרמיוני}
+  האכלוס בכל מצב $s$ מתנודד סטטיסטית, כלומר $\langle n_s^2 \rangle \ne \langle n_s \rangle^2$. עבור פרמיונים, מאחר ש-$n_s \in \{0,1\}$, מתקיימת הזהות האלגברית $n_s^2 = n_s$, ולכן $\langle n_s^2 \rangle = \bar{n}_s$. מכאן ששונות האכלוס של מצב יחיד היא בדיוק:
+  \[
+    \mathrm{Var}(n_s) = \langle n_s^2 \rangle - \langle n_s \rangle^2 = \bar{n}_s(1 - \bar{n}_s)\,.
+  \]
+  השונות מתאפסת הן במצבים מלאים לגמרי ($\bar{n}_s = 1$) והן במצבים ריקים לגמרי ($\bar{n}_s = 0$), ומקבלת ערך מרבי של $1/4$ בדיוק כאשר $\bar{n}_s = 1/2$ (בסביבת הפוטנציאל הכימי $\varepsilon_s = \mu$).
+\end{aibox}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{ניסוח בצבר הקנוני ופירוק פונקציית החלוקה}
+
+\subsection[וקטור האכלוס, ההתפלגות הקנונית ופונקציית החלוקה $Z_N$]{וקטור האכלוס, ההתפלגות הקנונית ופונקציית החלוקה $Z_N$ \timestamp{00:20:05}{1205}}
+
+מצב מיקרוסקופי שלם של $N$ פרמיונים בלתי-תלויים מאופיין במלואו באמצעות \textbf{וקטור האכלוס} $\vec{n} = (n_1, n_2, \dots)$, שאורכו כמספר המצבים החד-חלקיקיים במערכת (סופי או אינסופי, ובלבד שמספר המצבים אינו קטן מ-$N$). כל רכיב $n_i \in \{0,1\}$ מקיים את \textbf{אילוץ שימור מספר החלקיקים}, והאנרגיה המיקרוסקופית של מצב נתון $\vec{n}$ נקבעת מן האכלוסים:
+\begin{equation}
+  \sum_i n_i = N\,, \qquad E\{\vec{n}\} = \sum_i n_i\,\varepsilon_i\,,
+  \label{eq:particle_constraint}
+\end{equation}
+כאשר $i$ רץ על כל המצבים החד-חלקיקיים. בצבר הקנוני בטמפרטורה $T$ (כאשר $\beta = 1/(k_B T)$), ההסתברות למצוא מערכת בת $N$ חלקיקים במצב המיקרוסקופי $\vec{n}$ נתונה על ידי משקל בולצמן המנורמל:
+\begin{equation}
+  \mathrm{Prob}_N(\vec{n}) = \frac{\exp\!\left(-\beta \sum_i n_i \varepsilon_i\right)}{Z_N}\,,
+  \label{eq:canonical_prob}
+\end{equation}
+כאשר \textbf{פונקציית החלוקה הקנונית} $Z_N$ היא סכום משקלי בולצמן על פני כל וקטורי האכלוס החוקיים המקיימים את האילוץ~\eqref{eq:particle_constraint}:
+\begin{equation}
+  Z_N = \sum_{\substack{\vec{n} \\ \sum_i n_i = N}} \exp\!\left(-\beta \sum_i n_i \varepsilon_i\right)\,.
+  \label{eq:ZN_def}
+\end{equation}
+ניסוח זה כללי לחלוטין ותקף לכל מספר חלקיקים $N$ (קטן או גדול) ולכל ספקטרום אנרגיות $\{\varepsilon_i\}$. הקושי החישובי נובע מן האילוץ הגלובלי $\sum_i n_i = N$, המגביל את הסכימה רק לוקטורים בינאריים המכילים בדיוק $N$ ספרות $1$.
+
+\subsection[בידוד מצב $s$: פירוק $Z_N$ והסתברויות האכלוס]{בידוד מצב $s$: פירוק $Z_N$ והסתברויות האכלוס \timestamp{00:27:45}{1665}}
+
+כדי לחלץ את התנהגותו של מצב חד-חלקיקי יחיד $s$ בעל אנרגיה $\varepsilon_s$, מפרקים את סכום פונקציית החלוקה $Z_N$ לשני מקרים זרים וממצים:
+\begin{enumerate}
+  \item \textbf{מצב $s$ פנוי (כלומר $n_s = 0$):} הגורם של מצב $s$ באקספוננט הוא $e^{-\beta \cdot 0 \cdot \varepsilon_s} = 1$, ואילו שאר הרמות ($i \ne s$) מאכלסות יחד את כל $N$ החלקיקים, כך ש-$\sum_{i \ne s} n_i = N$.
+  \item \textbf{מצב $s$ מאיוכלס (כלומר $n_s = 1$):} יוצא החוצה גורם משקל $e^{-\beta \varepsilon_s}$, ואילו שאר הרמות ($i \ne s$) מאכלסות יחד את $N - 1$ החלקיקים הנותרים, כך ש-$\sum_{i \ne s} n_i = N - 1$.
+\end{enumerate}
+
+נגדיר אפוא את \textbf{פונקציית החלוקה המצומצמת} $Z_M^{(s)}$ עבור $M$ חלקיקים במערכת שבה מצב $s$ הוצא החוצה מן הסכום:
+\begin{equation}
+  Z_M^{(s)} \equiv \sum_{\substack{\{n_i\}_{i \ne s} \\ \sum_{i \ne s} n_i = M}} \exp\!\left(-\beta \sum_{i \ne s} n_i \varepsilon_i\right)\,.
+  \label{eq:Z_reduced}
+\end{equation}
+במונחים אלה מתקבל פירוק מדויק של פונקציית החלוקה הקנונית:
+\begin{equation}
+  Z_N = Z_N^{(s)} + e^{-\beta \varepsilon_s}\,Z_{N-1}^{(s)}\,.
+  \label{eq:ZN_decomp}
+\end{equation}
+מתוך פירוק זה מתקבלות ישירות ההסתברויות המדויקות לכך שמצב $s$ פנוי או מאיוכלס:
+\begin{equation}
+  \mathrm{Prob}(n_s = 0) = \frac{Z_N^{(s)}}{Z_N}\,, \qquad \mathrm{Prob}(n_s = 1) = \frac{e^{-\beta \varepsilon_s}\,Z_{N-1}^{(s)}}{Z_N}\,,
+  \label{eq:prob_ns}
+\end{equation}
+וכנדרש, סכום שתי ההסתברויות שווה ל-$1$ לפי משוואה~\eqref{eq:ZN_decomp}.
+
+\subsection[האכלוס הממוצע $\bar{n}_s$ והשוואה לסטטיסטיקת פוטונים]{האכלוס הממוצע $\bar{n}_s$ והשוואה לסטטיסטיקת פוטונים \timestamp{00:35:35}{2135}}
+
+כדי להבין את ייחודו של אילוץ שימור מספר החלקיקים, נרשום תחילה את הגדרת האכלוס הממוצע $\bar{n}_s$ בצורה כללית (המתאימה לכל סטטיסטיקה קוונטית) ונפריד את המשתנה $n_s$ מיתר המשתנים:
+\begin{equation}
+  \bar{n}_s = \frac{\sum_{\vec{n}} n_s \exp\!\left(-\beta \sum_i n_i \varepsilon_i\right)}{\sum_{\vec{n}} \exp\!\left(-\beta \sum_i n_i \varepsilon_i\right)} = \frac{\sum_{n_s} n_s\,e^{-\beta \varepsilon_s n_s} \sum_{\{n_i\}_{i \ne s}}^{(s)} \exp\!\left(-\beta \sum_{i \ne s} n_i \varepsilon_i\right)}{\sum_{n_s} e^{-\beta \varepsilon_s n_s} \sum_{\{n_i\}_{i \ne s}}^{(s)} \exp\!\left(-\beta \sum_{i \ne s} n_i \varepsilon_i\right)}\,.
+  \label{eq:ns_general_split}
+\end{equation}
+
+בנקודה זו מתגלה הבדל מהותי בין \textbf{פוטונים} (בוזונים שמספרם אינו נשמר) לבין \textbf{פרמיונים} בעלי מספר חלקיקים קבוע $N$:
+\begin{itemize}
+  \item \textbf{גז פוטונים (בהמשך לדיון מן ההרצאה הקודמת):} פוטונים יכולים להיווצר ולהיבלע בקירות הקופסה, ולכן אין אילוץ על $\sum_i n_i$, וכל אכלוס מקבל ערכים $n_i = 0, 1, 2, \dots, \infty$ באופן בלתי-תלוי. כתוצאה מכך, הסכומים על $\{n_i\}_{i\ne s}$ במונה ובמכנה של משוואה~\eqref{eq:ns_general_split} אינם תלויים ב-$n_s$ ו\textbf{מצטמצמים לחלוטין}, ומתקבלת התפלגות פלאנק:
+  \begin{equation}
+    \bar{n}_s^{\mathrm{ph}} = \frac{\sum_{n_s=0}^{\infty} n_s\,e^{-\beta \varepsilon_s n_s}}{\sum_{n_s=0}^{\infty} e^{-\beta \varepsilon_s n_s}} = \frac{1}{e^{\beta \varepsilon_s} - 1} \in (0, \infty)\,.
+    \label{eq:planck_occ}
+  \end{equation}
+  \item \textbf{פרמיונים תחת אילוץ $\sum_i n_i = N$:} הסכום על $\{n_i\}_{i \ne s}$ תלוי ישירות בערכו של $n_s$ (שכן $\sum_{i\ne s} n_i = N - n_s$). \textbf{לכן לא ניתן לצמצם את הסכומים הנותרים.} האילוץ הגלובלי משרה צימוד אפקטיבי דמוי-אינטראקציה בין המצבים, אף על פי שהפרמיונים חופשיים ואינם מפעילים כוחות זה על זה.
+\end{itemize}
+
+\begin{aibox}{גזירת נוסחת הפוטונים באמצעות טור גאומטרי}
+  במשוואה~\eqref{eq:planck_occ}, נסמן $x = \beta \varepsilon_s > 0$. פונקציית החלוקה של אופן יחיד היא טור גאומטרי מתכנס, ונגזרתו הלוגריתמית נותנת ישירות את האכלוס הממוצע:
+  \[
+    z(x) = \sum_{n=0}^{\infty} e^{-x n} = \frac{1}{1 - e^{-x}} \quad \Longrightarrow \quad \bar{n}_s^{\mathrm{ph}} = -\frac{d}{dx}\ln z(x) = \frac{e^{-x}}{1 - e^{-x}} = \frac{1}{e^{\beta \varepsilon_s} - 1}\,.
+  \]
+\end{aibox}
+
+עבור פרמיונים (שבהם $n_s \in \{0, 1\}$), הצבת שני הערכים האפשריים במשוואה~\eqref{eq:ns_general_split} במונחי~\eqref{eq:Z_reduced} וחלוקת המונה והמכנה ב-$e^{-\beta \varepsilon_s}\,Z_{N-1}^{(s)}$ נותנות:
+\begin{equation}
+  \bar{n}_s = \frac{0 \cdot Z_N^{(s)} + 1 \cdot e^{-\beta \varepsilon_s}\,Z_{N-1}^{(s)}}{Z_N^{(s)} + e^{-\beta \varepsilon_s}\,Z_{N-1}^{(s)}} = \frac{1}{e^{\beta \varepsilon_s}\,\dfrac{Z_N^{(s)}}{Z_{N-1}^{(s)}} + 1}\,.
+  \label{eq:ns_exact_canonical}
+\end{equation}
+
+\begin{defbox}{נוסחת האכלוס המדויקת לפרמיונים בצבר הקנוני (לכל $N$)}
+  משוואה~\eqref{eq:ns_exact_canonical} היא \textbf{זהות מדויקת} ללא שום קירוב, התקפה הן למערכת זעירה והן למערכת מקרוסקופית. כיוון ש-$e^{\beta \varepsilon_s} > 0$ ו-$Z_N^{(s)}, Z_{N-1}^{(s)} > 0$, הסימן $+1$ במכנה מבטיח ש-$0 < \bar{n}_s < 1$ לכל טמפרטורה סופית ($0 \le \bar{n}_s \le 1$ כולל $T \to 0$) --- בהתאמה מלאה לעקרון פאולי.
+\end{defbox}
+
+טבלה~\ref{tab:fermions_vs_photons} מסכמת את ההבדלים המבניים בין פרמיונים לפוטונים.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{} >{\centering\arraybackslash}p{5.1cm} >{\centering\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.3cm} @{}}
+    \toprule
+    \textbf{פוטונים (קרינת גוף שחור)} & \textbf{פרמיונים (מספר חלקיקים שמור)} & \textbf{תכונה} \\
+    \midrule
+    $\{0, 1, 2, \dots, \infty\}$ & $\{0, 1\}$ (עקרון האיסור של פאולי) & ערכי אכלוס מותרים $n_s$ \\
+    אין אילוץ (יצירה ובליעה חופשיות) & $\sum_i n_i = N$ קבוע & אילוץ על מספר חלקיקים \\
+    מצטמצמים זהותית & אינם מצטמצמים (תלות ב-$N - n_s$) & הפרדת סכומים על $i \ne s$ \\
+    $-1$ & $+1$ & סימן במכנה של $\bar{n}_s$ \\
+    $0 < \bar{n}_s < \infty$ & $0 \le \bar{n}_s \le 1$ & טווח האכלוס הממוצע $\bar{n}_s$ \\
+    $\mu = 0$ & נקבע מתנאי הסגירה $\sum_s \bar{n}_s = N$ & פוטנציאל כימי $\mu$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{השוואה מבנית בין סטטיסטיקת פרמיונים בצבר הקנוני לבין סטטיסטיקת פוטונים.}
+  \label{tab:fermions_vs_photons}
+\end{table}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{הגבול התרמודינמי, הפוטנציאל הכימי והתפלגות פרמי--דיראק}
+
+\subsection[אקסטנסיביות בגבול $N \gg 1$ והופעת הפרמטר $\alpha$]{אקסטנסיביות בגבול $N \gg 1$ והופעת הפרמטר $\alpha$ \timestamp{00:52:10}{3130}}
+
+הקושי היחיד שנותר במשוואה~\eqref{eq:ns_exact_canonical} הוא הערכת היחס $Z_N^{(s)} / Z_{N-1}^{(s)}$. לשם כך עוברים כעת אל \textbf{הגבול התרמודינמי} (שבו $N \gg 1$ ו-$V \gg 1$ בצפיפות $N/V$ קבועה), שבו מתקיימות שתי תכונות פיזיקליות מרכזיות:
+\begin{enumerate}
+  \item \textbf{זניחות השמטת רמה יחידה:} במערכת מקרוסקופית שבה קיימות אינספור רמות (מסדר $10^{23}$), הוצאת מצב יחיד $s$ מתוך פונקציית החלוקה אינה משנה את התלות המקרוסקופית של $Z$ במספר החלקיקים, כלומר $Z_N^{(s)}$ מתנהגת באותו אופן כמו $Z_N$.
+  \item \textbf{אקסטנסיביות האנרגיה החופשית:} אנרגיית הלמהולץ החופשית $F = -k_B T \ln Z_N$ היא גודל אקסטנסיבי הגדל לינארית עם גודל המערכת. מבחינת התלות במספר החלקיקים $N$ (עד כדי מקדמים התלויים ב-$T$ וב-$V$), פונקציית החלוקה מתנהגת אפוא כאקספוננט ב-$N$:
+  \begin{equation}
+    Z_N^{(s)} \propto \exp(\alpha N)\,,
+    \label{eq:Z_extensivity}
+  \end{equation}
+  כאשר $\alpha$ הוא פרמטר חסר-ממדים שיש לזהותו.
+\end{enumerate}
+
+הצבת היחס~\eqref{eq:Z_extensivity} עבור $N$ ועבור $N-1$ נותנת
+\begin{equation}
+  \frac{Z_N^{(s)}}{Z_{N-1}^{(s)}} = \frac{e^{\alpha N}}{e^{\alpha(N-1)}} = e^{\alpha}\,,
+  \label{eq:Z_ratio_alpha}
+\end{equation}
+והצבה במשוואה~\eqref{eq:ns_exact_canonical} מובילה לביטוי הביניים
+\begin{equation}
+  \bar{n}_s = \frac{1}{e^{\beta \varepsilon_s + \alpha} + 1}\,.
+  \label{eq:ns_with_alpha}
+\end{equation}
+
+\begin{aibox}{הצדקה מתמטית מדויקת ליחס $Z_N^{(s)} / Z_{N-1}^{(s)}$ בגבול התרמודינמי}
+  באופן מדויק, עבור נפח קבוע $V$, האנרגיה החופשית $F(V,T,N)$ אינה פונקציה לינארית טהורה של $N$ (היא לינארית כאשר מגדילים את $N$ ואת $V$ יחד). עם זאת, היחס~\eqref{eq:Z_ratio_alpha} נגזר באופן ריגורוזי גם ללא הנחת לינאריות גלובלית, באמצעות פיתוח טיילור מסדר ראשון של $\ln Z_N^{(s)}$ סביב $N \gg 1$ בשינוי $\Delta N = -1$:
+  \[
+    \ln\!\left(\frac{Z_N^{(s)}}{Z_{N-1}^{(s)}}\right) = \ln Z_N^{(s)} - \ln Z_{N-1}^{(s)} \simeq \left(\frac{\partial \ln Z_N^{(s)}}{\partial N}\right)_{V,T} \simeq \left(\frac{\partial \ln Z_N}{\partial N}\right)_{V,T}\,.
+  \]
+  מאחר ש-$\ln Z_N = -\beta F(V,T,N)$, מקבלים מיד את הזהות המדויקת בגבול $N \gg 1$:
+  \[
+    \alpha = \left(\frac{\partial \ln Z_N}{\partial N}\right)_{V,T} = -\beta \left(\frac{\partial F}{\partial N}\right)_{V,T} = -\beta \mu\,, \qquad \frac{Z_N^{(s)}}{Z_{N-1}^{(s)}} \xrightarrow{N \to \infty} e^{-\beta \mu}\,.
+  \]
+  השגיאה היחסית בקירוב זה היא מסדר $\mathcal{O}(1/N)$, כך שההתכנסות מהירה מאוד אפילו עבור עשרות בודדות של חלקיקים, כמודגם באיור~\ref{fig:canonical_convergence}\textenglish{(a)}.
+\end{aibox}
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \includegraphics[width=0.96\textwidth]{figures/fig_canonical_convergence.pdf}
+  \end{english}
+  \caption{\textenglish{(a)} השוואה בין האכלוס הממוצע המדויק בצבר הקנוני (משוואה~\eqref{eq:ns_exact_canonical}) עבור $N=3$ ו-$N=20$ (בספקטרום אחיד של $M = 3N$ רמות) לבין התפלגות פרמי--דיראק בגבול התרמודינמי; כבר ב-$N=20$ ההתאמה כמעט מושלמת. \textenglish{(b)} השוואה בין התפלגות פרמי--דיראק ($+1$ במכנה, חסומה ע"י $\bar{n}_s \le 1$), התפלגות הפוטונים של פלאנק ($-1$ במכנה, מתבדרת ב-$\beta\varepsilon_s \to 0$) והתפלגות בולצמן הקלאסית $e^{-\beta\varepsilon_s}$.}
+  \label{fig:canonical_convergence}
+\end{figure}
+
+\subsection[זיהוי $\alpha$ באמצעות תרמודינמיקה של האנרגיה החופשית]{זיהוי $\alpha$ באמצעות תרמודינמיקה של האנרגיה החופשית \timestamp{00:56:15}{3375}}
+
+כדי לזהות את משמעותו הפיזיקלית של הפרמטר $\alpha$, מחברים את ההתנהגות~\eqref{eq:Z_extensivity} אל אנרגיית הלמהולץ החופשית $F = -k_B T \ln Z_N$:
+\begin{equation}
+  F(V, T, N) = -k_B T\,\alpha N + C(V, T)\,,
+  \label{eq:F_alpha}
+\end{equation}
+כאשר $C(V,T)$ כולל מקדמים שאינם תלויים ב-$N$. גזירה חלקית לפי $N$ בנפח ובטמפרטורה קבועים נותנת:
+\begin{equation}
+  \left(\frac{\partial F}{\partial N}\right)_{V,T} = -k_B T\,\alpha\,.
+  \label{eq:dFdN_alpha}
+\end{equation}
+
+מן התרמודינמיקה הבסיסית, אנרגיית הלמהולץ החופשית מוגדרת כ-$F = U - TS$ (כאשר $U = \langle E \rangle$ היא האנרגיה התרמודינמית). הדיפרנציאל השלם שלה הוא $dF = dU - T\,dS - S\,dT$. באמצעות החוק הראשון המשולב למערכת פתוחה, $dU = -P\,dV + T\,dS + \mu\,dN$, האיברים $\pm T\,dS$ מתבטלים ומתקבל:
+\begin{equation}
+  dF = -P\,dV - S\,dT + \mu\,dN\,.
+  \label{eq:dF_thermo}
+\end{equation}
+משוואה~\eqref{eq:dF_thermo} מדגישה שתי עובדות יסודיות: ראשית, המשתנים הטבעיים של $F$ הם $(V, T, N)$ --- בדיוק הפרמטרים המוחזקים קבועים בצבר הקנוני; שנית, \textbf{הפוטנציאל הכימי} $\mu$ הוא השינוי באנרגיה החופשית בעת הוספת חלקיק אחד בנפח ובטמפרטורה קבועים:
+\begin{equation}
+  \mu = \left(\frac{\partial F}{\partial N}\right)_{V,T}\,.
+  \label{eq:mu_def}
+\end{equation}
+מהשוואת משוואות~\eqref{eq:dFdN_alpha} ו-\eqref{eq:mu_def} מתקבל הזיהוי החד-משמעי
+\begin{equation}
+  \alpha = -\frac{\mu}{k_B T} = -\beta \mu\,.
+  \label{eq:alpha_mu}
+\end{equation}
+הצבת~\eqref{eq:alpha_mu} במשוואה~\eqref{eq:ns_with_alpha} מניבה את התוצאה המרכזית של התורה הסטטיסטית לפרמיונים אידיאליים:
+
+\begin{defbox}{התפלגות פרמי--דיראק ותנאי הסגירה}
+  בגבול התרמודינמי, האכלוס הממוצע של מצב חד-חלקיקי $s$ בעל אנרגיה $\varepsilon_s$ בגז פרמי אידיאלי הוא
+  \begin{equation}
+    \bar{n}_s = \frac{1}{e^{\beta(\varepsilon_s - \mu)} + 1}\,, \qquad \beta = \frac{1}{k_B T}\,.
+    \label{eq:fermi_dirac}
+  \end{equation}
+  הפוטנציאל הכימי $\mu = \mu(N, \{\varepsilon_s\}, T)$ נקבע באופן חד-משמעי מתוך \textbf{תנאי הסגירה של שימור מספר החלקיקים הממוצע}:
+  \begin{equation}
+    \sum_s \bar{n}_s = \sum_s \frac{1}{e^{\beta(\varepsilon_s - \mu)} + 1} = N\,.
+    \label{eq:closure_mu}
+  \end{equation}
+\end{defbox}
+
+\subsection[תנאי הסגירה לקביעת הפוטנציאל הכימי $\mu$]{תנאי הסגירה לקביעת הפוטנציאל הכימי $\mu$ \timestamp{01:04:15}{3855}}
+
+עד לשלב זה הוכנס הפוטנציאל הכימי $\mu$ כפרמטר תרמודינמי שערכו טרם נקבע. במסגרת המכניקה הסטטיסטית נדרש לחשב את $\mu$ מתוך הפרמטרים המיקרוסקופיים והמקרוסקופיים של המערכת. העובדה שטרם נוצלה לאחר המעבר לגבול התרמודינמי היא שערך המספר הכולל של החלקיקים הוא $N$. כיוון ש-$\sum_s n_s = N$ בכל מצב מיקרוסקופי, גם תוחלת הסכום שווה ל-$N$, ומכאן נובע תנאי הסגירה~\eqref{eq:closure_mu}.
+
+יש להבחין היטב בין סוגי הסכימות: בסכום~\eqref{eq:closure_mu} האינדקס $s$ רץ על \textbf{מצבי האנרגיה החד-חלקיקיים} $\{\varepsilon_s\}$, ולא על וקטורי האכלוס המיקרוסקופיים $\vec{n}$ כפי שהיה בהגדרת $Z_N$. עבור ספקטרום נתון (למשל חלקיקים בעלי מסה $m$ בקופסה), מחליפים לרוב את הסכום באינטגרל באמצעות צפיפות המצבים; החישוב מניב את $N$ כפונקציה של $\mu$ ושל $T$, ואז יש \textbf{להפוך} קשר זה (אנליטית בגבולות אסימפטוטיים או נומרית במקרה הכללי) כדי לקבל את $\mu(N, \{\varepsilon_s\}, T)$.
+
+מתוך משוואה~\eqref{eq:closure_mu} ברור מדוע לחומרים שונים יש פוטנציאל כימי שונה: הפוטנציאל הכימי תלוי הן בצפיפות האלקטרונים החופשיים $N/V$ (שכפי שהוסבר בפרק 1, אינה כוללת את האלקטרונים הקשורים בגרעין האטום) והן בספקטרום האנרגיה $\{\varepsilon_s\}$ (ובפרט במסת החלקיקים).
+
+\begin{rulebox}{מתכון העבודה המלא למערכת פרמיונים אידיאליים}
+  \begin{enumerate}
+    \item \textbf{ספקטרום:} קובעים את רמות האנרגיה החד-חלקיקיות $\{\varepsilon_s\}$ (או צפיפות המצבים) ואת ניוון הספין.
+    \item \textbf{קביעת $\mu(T)$:} פותרים את משוואת הסגירה $\sum_s \left[e^{\beta(\varepsilon_s - \mu)} + 1\right]^{-1} = N$ לקבלת הפוטנציאל הכימי.
+    \item \textbf{אכלוס:} מציבים את $\mu(T)$ בהתפלגות פרמי--דיראק~\eqref{eq:fermi_dirac} לקבלת האכלוס הממוצע $\bar{n}_s$.
+    \item \textbf{תרמודינמיקה:} מחשבים את האנרגיה הממוצעת $\langle E \rangle = \sum_s \bar{n}_s \varepsilon_s$ ונגזרותיה (כגון קיבול החום $C_V$).
+  \end{enumerate}
+\end{rulebox}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{גבול האפס המוחלט ($T=0$) והמריחה התרמית בטמפרטורות נמוכות}
+
+\subsection[התפלגות פרמי--דיראק ב-$T=0$: פונקציית מדרגה מול התמונה הקלאסית]{התפלגות פרמי--דיראק ב-$T=0$: פונקציית מדרגה מול התמונה הקלאסית \timestamp{01:11:00}{4260}}
+
+אף שרוב הניסויים במתכות מתבצעים בטמפרטורות סופיות כגון טמפרטורת החדר ($T \approx 300\,\mathrm{K}$), גבול האפס המוחלט ($T \to 0$) מהווה קירוב מסדר אפס מצוין למתכות בשל סקלת הענק של $T_F \approx 80{,}000\,\mathrm{K}$ (עבור נחושת $T/T_F \approx 0.0037 \ll 1$). התיקונים לטמפרטורה סופית קטנים יחסית, אך בעלי חשיבות פיזיקלית מכרעת משום שהם קובעים את התכונות התרמיות של האלקטרונים במתכת.
+
+בגבול $T \to 0$, מתקיים $\beta = 1/(k_B T) \to +\infty$, ולכן האקספוננט בהתפלגות פרמי--דיראק~\eqref{eq:fermi_dirac} מתנהג באופן חד כתלות בסימן ההפרש $\varepsilon_s - \mu$:
+\begin{itemize}
+  \item עבור $\varepsilon_s > \mu$: מתקיים $\beta(\varepsilon_s - \mu) \to +\infty$, ולכן $e^{\beta(\varepsilon_s - \mu)} \to \infty$ ו-$\bar{n}_s \to 0$.
+  \item עבור $\varepsilon_s < \mu$: מתקיים $\beta(\varepsilon_s - \mu) \to -\infty$, ולכן $e^{\beta(\varepsilon_s - \mu)} \to 0$ ו-$\bar{n}_s \to 1$.
+\end{itemize}
+כך מתקבלת \textbf{פונקציית מדרגה} מדויקת באפס המוחלט:
+\begin{equation}
+  \bar{n}_s(T = 0) = \begin{cases}
+    1\,, & \varepsilon_s < \mu_0^F\,, \\
+    0\,, & \varepsilon_s > \mu_0^F\,,
+  \end{cases}
+  \label{eq:fd_step}
+\end{equation}
+כאשר $\mu_0^F \equiv \mu(T = 0) = E_F$ הוא הפוטנציאל הכימי באפס המוחלט (האינדקס התחתון $0$ מציין $T=0$, והאינדקס העליון $F$ מציין \textenglish{Fermi}). במערכת מקרוסקופית שבה הרמות מהוות קוואזי-רצף, מיקומה המדויק של $\mu_0^F$ בין שתי רמות בדידות סמוכות חסר חשיבות; מיקום הסף נקבע ישירות ממספר החלקיקים הכולל $N$ כך שסכום כל ה-$1$-ים מתחת ל-$\mu_0^F$ יהיה שווה ל-$N$.
+
+כדי להמחיש את הדרמטיות של ההתנהגות הקוונטית, כדאי להשוות אותה ל\textbf{תמונה הקלאסית} של $N$ חלקיקים בלתי-תלויים הניתנים להבחנה ב-$T=0$ (איור~\ref{fig:quantum_vs_classical}). בחלקיקים קלאסיים אין איסור אכלוס, ולכן באפס המוחלט כולם מתרכזים יחד ברמת היסוד הנמוכה ביותר $\varepsilon_1$ (ואם בוחרים $\varepsilon_1 = 0$, האנרגיה הכוללת של המערכת הקלאסית מתאפסת). לעומת זאת, בפרמיונים עקרון פאולי כופה מילוי עד ל-$\mu_0^F$, מה שמקנה למערכת אנרגיית מצב-יסוד מקרוסקופית עצומה $\sum_{\varepsilon_s \le \mu_0^F} \varepsilon_s$.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Latex, font=\small]
+    % Left: Quantum Fermions at T=0
+    \begin{scope}[xshift=0cm]
+      \node[font=\bfseries\small, color=navy] at (2.1, 3.6) {Quantum Fermions ($T=0$)};
+      \draw[->, thick, slate] (0.1, 0.2) -- (0.1, 3.2) node[left, font=\footnotesize] {$\varepsilon$};
+      % Occupied levels
+      \foreach \y/\lbl in {0.45/\varepsilon_1, 0.78/, 1.11/, 1.44/, 1.77/} {
+        \draw[navy, thick] (0.55, \y) -- (2.65, \y);
+        \fill[navy] (1.60, \y) circle (0.085);
+        \node[right, font=\footnotesize, color=navy] at (2.75, \y) {$\bar{n}_s = 1$};
+      }
+      \node[left, font=\footnotesize, color=slate] at (0.50, 0.45) {$\varepsilon_1$};
+      % Fermi level
+      \draw[burgundy, very thick, dashed] (0.35, 2.08) -- (3.05, 2.08) node[right, font=\small\bfseries, color=burgundy] {$\mu_0^F = E_F$};
+      % Empty levels
+      \foreach \y in {2.40, 2.73, 3.06} {
+        \draw[slate!65, thick] (0.55, \y) -- (2.65, \y);
+        \node[right, font=\footnotesize, color=slate] at (2.75, \y) {$\bar{n}_s = 0$};
+      }
+      \node[font=\footnotesize, color=navy] at (1.9, -0.25) {$E_{\mathrm{gs}} = \sum_{\varepsilon_s \le E_F} \varepsilon_s \gg N\varepsilon_1$};
+    \end{scope}
+
+    % Right: Classical Distinguishable Particles at T=0
+    \begin{scope}[xshift=7.0cm]
+      \node[font=\bfseries\small, color=burgundy] at (2.1, 3.6) {Classical Picture ($T=0$)};
+      \draw[->, thick, slate] (0.1, 0.2) -- (0.1, 3.2) node[left, font=\footnotesize] {$\varepsilon$};
+      % Ground state with all particles
+      \draw[burgundy, very thick] (0.55, 0.45) -- (2.65, 0.45);
+      \foreach \x in {0.72, 0.94, 1.16, 1.38, 1.60, 1.82, 2.04, 2.26, 2.48} {
+        \fill[burgundy] (\x, 0.45) circle (0.075);
+      }
+      \node[left, font=\footnotesize, color=slate] at (0.50, 0.45) {$\varepsilon_1$};
+      \node[right, font=\footnotesize, color=burgundy] at (2.75, 0.45) {$n_1 = N$};
+      % All higher levels empty
+      \foreach \y in {0.95, 1.45, 1.95, 2.45, 2.95} {
+        \draw[slate!65, thick] (0.55, \y) -- (2.65, \y);
+        \node[right, font=\footnotesize, color=slate] at (2.75, \y) {$n_s = 0$};
+      }
+      \node[font=\footnotesize, color=burgundy] at (1.9, -0.25) {$E_{\mathrm{gs}} = N\varepsilon_1$ ($=0$ if $\varepsilon_1 = 0$)};
+    \end{scope}
+  \end{tikzpicture}
+  \end{english}
+  \caption{השוואה באפס המוחלט ($T=0$) בין גז פרמיונים קוונטיים (משמאל), שבהם כל רמה עד ל-$\mu_0^F$ מאיוכלסת בפרמיון יחיד ואנרגיית היסוד עצומה, לבין גז קלאסי בלתי-אינטראקטיבי (מימין), שבו כל $N$ החלקיקים צונחים יחד לרמת היסוד $\varepsilon_1$.}
+  \label{fig:quantum_vs_classical}
+\end{figure}
+
+\subsection[פונקציית פרמי בטמפרטורות נמוכות ($k_B T \ll E_F$) וחסימת פאולי]{פונקציית פרמי בטמפרטורות נמוכות ($k_B T \ll E_F$) וחסימת פאולי \timestamp{01:17:20}{4640}}
+
+עבור ספקטרום קוואזי-רציף של אלקטרונים במתכת, נוח להגדיר את \textbf{פונקציית פרמי} כפונקציה רציפה של האנרגיה $\varepsilon$:
+\begin{equation}
+  f(\varepsilon) = \frac{1}{e^{\beta(\varepsilon - \mu)} + 1}\,.
+  \label{eq:fermi_function}
+\end{equation}
+כאשר מעלים מעט את הטמפרטורה מאפס המוחלט כך ש-$0 < k_B T \ll E_F$, הפוטנציאל הכימי כמעט שאינו משתנה (כלומר $\mu(T) \simeq \mu_0^F$ בקירוב מסדר אפס), ואילו המדרגה החדה של $f(\varepsilon)$ \textbf{נמרחת} באזור צר בלבד סביב $\mu_0^F$, כפי שממחיש איור~\ref{fig:fermi_function}.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \includegraphics[width=0.96\textwidth]{figures/fig_fermi_function.pdf}
+  \end{english}
+  \caption{\textenglish{(a)} פונקציית פרמי--דיראק המחושבת $f(\varepsilon)$ עבור גז פרמי תלת-ממדי ב-$T=0$, בנחושת בטמפרטורת החדר ($k_B T / E_F \approx 0.0037$, כמעט זהה לפונקציית מדרגה), וב-$k_B T / E_F = 0.05,\, 0.15$ (תוך פתרון מספרי מדויק של $\mu(T)$ מתנאי הסגירה). \textenglish{(b)} פרופיל העירור התרמי $-E_F\,\partial f/\partial\varepsilon$, המרוכז בחלון צר ברוחב $\sim k_B T$ סביב $\mu$.}
+  \label{fig:fermi_function}
+\end{figure}
+
+הסיבה המתמטית לרוחב הצר של המריחה ברורה ישירות מהאקספוננט $e^{(\varepsilon - \mu)/(k_B T)}$:
+\begin{itemize}
+  \item לכל אנרגיה עמוק מתחת ל-$\mu$ המקיימת $(\mu - \varepsilon)/(k_B T) \gg 1$, האקספוננט קטן באופן מעריכי ($e^{-\infty} \to 0$) ולכן $f(\varepsilon) \simeq 1$ כמעט ללא שינוי.
+  \item לכל אנרגיה גבוהה המקיימת $(\varepsilon - \mu)/(k_B T) \gg 1$, האקספוננט מתבדר ולכן $f(\varepsilon) \simeq 0$.
+  \item רק כאשר מתקיים $|\varepsilon - \mu| / (k_B T) \sim \mathcal{O}(1)$ הפונקציה משתנה באופן לא-טריוויאלי מ-$1$ ל-$0$. לכן \textbf{אזור המריחה הוא חלון אנרגיה ברוחב אופייני $\sim k_B T$ סביב $E_F$}.
+\end{itemize}
+
+למבנה זה משמעות פיזיקלית עמוקה המכונה \textbf{חסימת פאולי} (\textenglish{Pauli blocking}): האמבט התרמי של המתכת (תנודות הסריג --- הפונונים) יכול להעביר לאלקטרון מנת אנרגיה אופיינית מסדר $\sim k_B T$. אלקטרון הנמצא עמוק בתוך ים פרמי ($\varepsilon \ll E_F$) היה אמור לעבור בעקבות קליטת האנרגיה לרמה $\varepsilon + k_B T$, אך רמה זו כבר מאיוכלסת במלואה ($f \simeq 1$). לפיכך האלקטרונים העמוקים "תקועים" ואינם מסוגלים להגיב תרמית. רק חלקיק יחסי קטן מסדר $\sim k_B T / E_F$ מן האלקטרונים --- אלה המצויים בחלון שרוחבו $\sim k_B T$ סביב $E_F$ --- פוגשים מצבים פנויים מעליהם ויכולים להשתתף בעירורים תרמיים, בקיבול החום האלקטרוני ובתהליכי הולכה.
+
+\begin{aibox}{אפיון כמותי של רוחב אזור המריחה}
+  בנקודה $\varepsilon = \mu$ מתקיים בדיוק $f(\mu) = 1/2$ לכל טמפרטורה $T > 0$. נגזרת פונקציית פרמי היא
+  \[
+    -\frac{\partial f}{\partial \varepsilon} = \frac{\beta\,e^{\beta(\varepsilon - \mu)}}{\left[e^{\beta(\varepsilon - \mu)} + 1\right]^2} = \frac{\beta}{4\cosh^2\!\left[\frac{\beta(\varepsilon - \mu)}{2}\right]}\,,
+  \]
+  פונקציה זוגית סביב $\varepsilon = \mu$ שהאינטגרל עליה הוא $1$ (ושואפת ל-$\delta(\varepsilon - \mu)$ כאשר $T \to 0$). שיפוע המשיק ב-$\varepsilon = \mu$ הוא $-\frac{1}{4 k_B T}$, כך שהמשיק חותך את הקווים $f=1$ ו-$f=0$ בנקודות $\mu \mp 2 k_B T$ (רוחב משיק כולל של $4 k_B T$, שבו $f$ יורדת מ-$0.881$ ל-$0.119$). הרוחב המלא בחצי הגובה ($\mathrm{FWHM}$) של שיא $-\partial f/\partial\varepsilon$ (איור~\ref{fig:fermi_function}, פאנל~\textenglish{b}) הוא $4\,\mathrm{arccosh}(\sqrt{2})\,k_B T \approx 3.53\,k_B T$.
+\end{aibox}
+
+% ==================== CHAPTER 5 ====================
+\clearpage
+\section{מודל האלקטרונים החופשיים בקופסה וחישוב וקטור הגל של פרמי $k_F$}
+\label{sec:kF}
+
+\subsection[יחס הנפיצה, תנאי שפה מחזוריים וצפיפות המצבים במרחב $k$]{יחס הנפיצה, תנאי שפה מחזוריים וצפיפות המצבים במרחב $k$ \timestamp{01:24:50}{5090}}
+
+כעת עוברים מן המסגרת הכללית אל המודל הקנוני של אלקטרונים חופשיים (בלתי-יחסותיים) במתכת: $N$ אלקטרונים בעלי מסה $m$ ($m_e \approx 9.11 \times 10^{-31}\,\mathrm{kg}$) הכלואים בתיבה מלבנית בעלת צלעות $L_x, L_y, L_z$ ונפח $V = L_x L_y L_z$. להבדיל מפוטונים חסרי מסה שבהם יחס הנפיצה לינארי ($\varepsilon = \hbar c k$), לאלקטרונים בעלי מסה $m$ יחס נפיצה ריבועי:
+\begin{equation}
+  \varepsilon(\mathbf{k}) = \frac{p^2}{2m} = \frac{\hbar^2 k^2}{2m}\,,
+  \label{eq:dispersion_electron}
+\end{equation}
+כאשר $\mathbf{p} = \hbar \mathbf{k}$ ו-$k = |\mathbf{k}| = \sqrt{k_x^2 + k_y^2 + k_z^2}$.
+
+פתרון משוואת שרדינגר לחלקיק חופשי בתיבה תחת \textbf{תנאי שפה מחזוריים} (גלים מישוריים $e^{i\mathbf{k}\cdot\mathbf{r}}$ המקיימים $\psi(x+L_x, y, z) = \psi(x,y,z)$ וכן בצירים $y,z$) קובע קוונטיזציה בדידה של רכיבי וקטור הגל:
+\begin{equation}
+  k_x = \frac{2\pi n_x}{L_x}\,, \qquad k_y = \frac{2\pi n_y}{L_y}\,, \qquad k_z = \frac{2\pi n_z}{L_z}\,, \qquad n_x, n_y, n_z \in \mathbb{Z}\,.
+  \label{eq:pbc_k}
+\end{equation}
+הצבת~\eqref{eq:pbc_k} ביחס הנפיצה~\eqref{eq:dispersion_electron} נותנת את רמות האנרגיה המקוונטטות:
+\begin{equation}
+  \varepsilon(n_x, n_y, n_z) = \frac{2\pi^2 \hbar^2}{m}\left[\left(\frac{n_x}{L_x}\right)^2 + \left(\frac{n_y}{L_y}\right)^2 + \left(\frac{n_z}{L_z}\right)^2\right]\,.
+  \label{eq:box_energy_pbc}
+\end{equation}
+
+בגבול התיבה המקרוסקופית ($L_x, L_y, L_z$ גדולים), נקודות הסריג $(k_x, k_y, k_z)$ צפופות מאוד. מספר המספרים הקוונטיים בתחום אינפיניטסימלי $dk_x$ הוא $\Delta n_x = \frac{L_x}{2\pi}\,dk_x$, ובאופן דומה עבור $y$ ו-$z$. לכן מספר המצבים המרחביים (לפני הוספת ניוון הספין) באלמנט הנפח $d^3k = dk_x\,dk_y\,dk_z$ במרחב $k$ הוא:
+\begin{equation}
+  \rho(\mathbf{k})\,d^3k = \Delta n_x\,\Delta n_y\,\Delta n_z = \frac{L_x L_y L_z}{(2\pi)^3}\,d^3k = \frac{V}{(2\pi)^3}\,d^3k\,.
+  \label{eq:dos_k}
+\end{equation}
+שימו לב כי הביטוי תלוי ב\textbf{נפח הכולל $V = L_x L_y L_z$ בלבד}, ואינו דורש שצלעות הקופסה יהיו שוות (כלומר $L_x = L_y = L_z$); צורת הקופסה אינה משפיעה על צפיפות המצבים במרחב $k$.
+
+\begin{aibox}{שקילות תנאי שפה מחזוריים ותנאי שפה קשיחים (קירות אינסופיים)}
+  אם במקום תנאי שפה מחזוריים מטילים תנאי שפה קשיחים ($\psi = 0$ על דפנות הקופסה, כלומר גלי סינוס עומדים), מקבלים $k_\alpha = \frac{\pi n_\alpha}{L_\alpha}$ עם מספרים שלמים \textbf{חיוביים בלבד} $n_\alpha \in \{1, 2, 3, \dots\}$ ואנרגיה $\varepsilon = \frac{\pi^2\hbar^2}{2m}\sum_\alpha (n_\alpha/L_\alpha)^2$. במקרה זה צפיפות הנקודות גדולה פי $8$: $\Delta n_x \Delta n_y \Delta n_z = \frac{V}{\pi^3}\,d^3k$, אך האינטגרציה מתבצעת רק על השמינית החיובית של מרחב $k$ (שבה $k_x, k_y, k_z > 0$), שנפחה $\frac{1}{8}$ מנפח הכדור המלא. שני הגורמים של $8$ מצטמצמים בדיוק:
+  \[
+    \frac{1}{8} \cdot \frac{V}{\pi^3} \cdot 4\pi k^2\,dk = \frac{V}{(2\pi)^3} \cdot 4\pi k^2\,dk\,,
+  \]
+  ולכן מתקבלת צפיפות מצבים זהה לחלוטין וערך זהה ל-$k_F$.
+\end{aibox}
+
+\subsection[כדור פרמי, ניוון ספין וגזירת $k_F$]{כדור פרמי, ניוון ספין וגזירת $k_F$ \timestamp{01:32:45}{5565}}
+
+באפס המוחלט ($T=0$), כל המצבים בעלי אנרגיה $\varepsilon(\mathbf{k}) \le E_F = \mu_0^F$ מאיוכלסים במלואם, וכל המצבים שמעליהם ריקים. מתוך יחס הנפיצה האיזוטרופי~\eqref{eq:dispersion_electron}, אנרגיית פרמי מגדירה \textbf{וקטור גל של פרמי} $k_F$ באמצעות הקשר
+\begin{equation}
+  E_F = \mu_0^F = \frac{\hbar^2 k_F^2}{2m}\,,
+  \label{eq:EF_kF}
+\end{equation}
+כך שכל המצבים המאיוכלסים במרחב $k$ ממלאים כדור מלא ברדיוס $k_F$ המכונה \textbf{כדור פרמי} (איור~\ref{fig:fermi_sphere}).
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+  \begin{tikzpicture}[>=Latex, font=\small, scale=0.84, transform shape]
+    % Grid of k-space points (2D slice k_z = 0)
+    \fill[navy!12] (0,0) circle (1.95);
+    % Thin shell k to k+dk inside/on sphere
+    \draw[ochre, line width=4.2pt, opacity=0.35] (0,0) circle (1.35);
+    \draw[ochre, thin, dashed] (0,0) circle (1.27);
+    \draw[ochre, thin, dashed] (0,0) circle (1.43);
+
+    % Axes
+    \draw[->, thick, slate] (-2.75, 0) -- (2.90, 0) node[right, font=\small] {$k_x$};
+    \draw[->, thick, slate] (0, -2.45) -- (0, 2.65) node[above, font=\small] {$k_y$};
+
+    % Lattice points
+    \foreach \x in {-2.4,-2.0,-1.6,-1.2,-0.8,-0.4,0,0.4,0.8,1.2,1.6,2.0,2.4} {
+      \foreach \y in {-2.0,-1.6,-1.2,-0.8,-0.4,0,0.4,0.8,1.2,1.6,2.0} {
+        \pgfmathparse{\x*\x + \y*\y <= 1.95*1.95 ? 1 : 0}
+        \ifnum\pgfmathresult=1
+          \fill[navy] (\x, \y) circle (0.048);
+        \else
+          \fill[slate!45] (\x, \y) circle (0.032);
+        \fi
+      }
+    }
+
+    % Fermi sphere boundary
+    \draw[burgundy, very thick] (0,0) circle (1.95);
+
+    % Radius vector k_F
+    \draw[->, burgundy, very thick] (0,0) -- (38:1.95);
+    \node[burgundy, font=\small\bfseries, fill=white, inner sep=1.5pt] at (38:1.12) {$k_F$};
+
+    % Radius vector k to shell
+    \draw[->, ochre!90!black, thick] (0,0) -- (142:1.35);
+    \node[ochre!90!black, font=\footnotesize\bfseries, fill=white, inner sep=1.2pt] at (142:0.75) {$k$};
+    \node[ochre!90!black, font=\footnotesize, anchor=east] at (-2.55, 1.45) {Shell $[k, k+dk]$};
+    \draw[->, ochre!90!black, thin] (-2.50, 1.40) -- (148:1.45);
+
+    % Lattice spacing callout
+    \draw[<->, slate, thick] (1.6, -2.25) -- (2.0, -2.25);
+    \node[slate, font=\footnotesize, below] at (1.8, -2.28) {$2\pi / L_x$};
+
+    % Annotations
+    \node[navy, font=\footnotesize\bfseries, anchor=west] at (2.45, 1.35) {Occupied ($|\mathbf{k}| \le k_F$)};
+    \node[slate, font=\footnotesize, anchor=west] at (2.45, 0.90) {2 spins ($\uparrow, \downarrow$) per point};
+    \node[burgundy, font=\footnotesize, anchor=west] at (2.45, -1.35) {Fermi surface ($|\mathbf{k}| = k_F$)};
+    \draw[->, burgundy, thin] (2.40, -1.32) -- (-32:1.98);
+  \end{tikzpicture}
+  \end{english}
+  \caption{חתך דו-ממדי ($k_z = 0$) של מרחב $k$ עבור תנאי שפה מחזוריים. נקודות הסריג מרווחות ב-$2\pi/L_\alpha$, וכל נקודה בתוך כדור פרמי ($|\mathbf{k}| \le k_F$) מאיוכלסת בשני אלקטרונים בעלי ספינים הפוכים ($\uparrow,\downarrow$).}
+  \label{fig:fermi_sphere}
+\end{figure}
+
+מכיוון שלאלקטרון יש ספין-$1/2$, כל מצב וקטור-גל $\mathbf{k}$ מתפצל לשני מצבים קוונטיים מובחנים ($g_s = 2$: ספין מעלה וספין מטה). דרישת הסגירה שלפיה המספר הכולל של המצבים המאיוכלסים בתוך כדור פרמי שווה למספר האלקטרונים $N$ נותנת את האינטגרל התלת-ממדי:
+\begin{equation}
+  N = 2 \int_{|\mathbf{k}| \le k_F} \rho(\mathbf{k})\,d^3k = 2 \int_{|\mathbf{k}| \le k_F} \frac{V}{(2\pi)^3}\,d^3k = 2\,\frac{V}{(2\pi)^3} \cdot \frac{4\pi}{3}\,k_F^3 = \frac{V k_F^3}{3\pi^2}\,.
+  \label{eq:N_fermi_sphere}
+\end{equation}
+חילוץ $k_F$ ממשוואה~\eqref{eq:N_fermi_sphere} מניב את הנוסחה היסודית לוקטור הגל של פרמי:
+
+\begin{defbox}{וקטור הגל של פרמי לגז אלקטרונים חופשיים בתלת-ממד}
+  \begin{equation}
+    k_F = \left(3\pi^2 \frac{N}{V}\right)^{1/3}\,.
+    \label{eq:kF_final}
+  \end{equation}
+  \textbf{בדיקת ממדים:} צפיפות החלקיקים $N/V$ היא בעלת ממדים של $\mathrm{m}^{-3}$, ולכן $[k_F] = (\mathrm{m}^{-3})^{1/3} = \mathrm{m}^{-1}$ --- בדיוק הממד של וקטור גל.
+\end{defbox}
+
+\begin{rulebox}{בדיקת סדר גודל לנחושת והשלכה להרצאה הבאה}
+  בנחושת ($\mathrm{Cu}$, צפיפות מסה $8.96\,\mathrm{g/cm^3}$, מסה מולרית $63.55\,\mathrm{g/mol}$, אלקטרון הולכה אחד לאטום), צפיפות האלקטרונים היא $N/V \approx 8.49 \times 10^{28}\,\mathrm{m}^{-3}$. הצבה במשוואות~\eqref{eq:kF_final} ו-\eqref{eq:EF_kF} נותנת:
+  \[
+    k_F \approx 1.36 \times 10^{10}\,\mathrm{m}^{-1}\,, \qquad E_F = \frac{\hbar^2 k_F^2}{2m_e} \approx 7.04\,\mathrm{eV}\,, \qquad T_F = \frac{E_F}{k_B} \approx 8.17 \times 10^{4}\,\mathrm{K}\,.
+  \]
+  תוצאה זו מאמתת ישירות את ההערכה $T_F \approx 80{,}000\,\mathrm{K}$ ואת קירוב הטמפרטורה הנמוכה $T_{\mathrm{room}}/T_F \approx 0.0037 \ll 1$, ותשמש נקודת הפתיחה לחישוב האנרגיה הכוללת, הלחץ וקיבול החום של גז האלקטרונים בהרצאה הבאה.
+\end{rulebox}
+
+לסיום, טבלה~\ref{tab:electrons_vs_photons} מרכזת את ההקבלה ואת ההבדלים בין חישוב צפיפות המצבים והתכונות המרכזיות של גז האלקטרונים החופשיים לעומת גז הפוטונים שנדון בהרצאה הקודמת.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{} >{\centering\arraybackslash}p{4.9cm} >{\centering\arraybackslash}p{5.3cm} >{\raggedright\arraybackslash}p{4.7cm} @{}}
+    \toprule
+    \textbf{גז פוטונים בקופסה} & \textbf{אלקטרונים חופשיים במתכת} & \textbf{מאפיין} \\
+    \midrule
+    $\hbar c k$ (חלקיק חסר מסה) & $\hbar^2 k^2 / (2m)$ (חלקיק בעל מסה) & יחס נפיצה $\varepsilon(k)$ \\
+    $V/(2\pi)^3\,d^3k$ & $V/(2\pi)^3\,d^3k$ & צפיפות מצבים מרחבית במרחב $k$ \\
+    $2$ (שני מצבי קיטוב רוחבי) & $2$ (שני מצבי ספין-$1/2$) & פקטור ניוון פנימי $g$ \\
+    $\left[e^{\beta\varepsilon} - 1\right]^{-1}$ & $\left[e^{\beta(\varepsilon - \mu)} + 1\right]^{-1}$ & התפלגות אכלוס $\bar{n}(\varepsilon)$ \\
+    ואקום ללא פוטונים (כלומר $N = 0$) & ים פרמי מלא עד $k_F = (3\pi^2 N/V)^{1/3}$ & מצב ב-$T = 0$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{השוואה בין תיאור גז האלקטרונים החופשיים בקופסה לבין גז הפוטונים בקופסה.}
+  \label{tab:electrons_vs_photons}
+\end{table}
+
+\end{document}

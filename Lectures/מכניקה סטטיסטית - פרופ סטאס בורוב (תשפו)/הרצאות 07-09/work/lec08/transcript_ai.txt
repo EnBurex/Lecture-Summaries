@@ -1,0 +1,238 @@
+[00:00:00]
+[Lecturer]: Good morning, everybody. We are starting. So first, a short announcement: there is going to be a quiz, not this week, not next week, so two weeks from now, a week before Hanukkah. I think it's scheduled on Wednesday morning, but an official announcement will be sent to you, hopefully today or tomorrow. Also, this announcement will include what is the material for the quiz. I remind you that the quiz is 22 percent of the final grade. Great.
+
+[00:00:46]
+[Lecturer]: So where are we located in our material? So we are dealing with micro—or before that, we had the following expression, which is: sum over $i$, $P(E_i) E_i$. This is the expectation, right? The expectation of the energy for the system, or in general, for any observable. For any observable $O$, the average value is sum over all the possible states, the probability of the system to occupy the state, multiplied by the value of the observable in the state. So $O$ is observable.
+
+[00:01:48]
+[Lecturer]: What we are trying to do is to make specific assumptions about the probabilities and the energies using specific models—let's call them ensembles—which are assumptions regarding $P(E_i)$ and $E_i$ itself. Each ensemble that we will use—and we will use three different ensembles in this class—they are specific assumptions about the probabilities of being in a specific state, and the different values of the state.
+
+[00:02:35]
+[Lecturer]: We started to treat the microcanonical ensemble. Microcanonical ensemble. Where are three different assumptions. So:
+1. Probabilities are homogeneous. Homogeneous. Right?
+2. Energies are the same for all states.
+3. We use this definition of the entropy: $S = k_B \ln \Omega$. $\Omega$ is the number of states. Number of states.
+
+[00:03:45]
+[Student]: [Inaudible question]
+
+[00:03:47]
+[Lecturer]: Sorry? Energies are the same for all states. Same. Okay. So those are our assumptions, and the path to calculate anything, okay, is based on the third guy over here. We'll see that this entropy actually has a more general definition, and this specific form is applicable only to the microcanonical ensemble, slightly different for different ensembles. But the path to calculating anything, okay... Okay, it is calculating—three: calculate $S$. Okay, or...
+
+[00:04:50]
+[Lecturer]: Call it the algorithm. The algorithm for solving problems in the microcanonical ensemble:
+0. Set $E$.
+1. Calculate $\Omega$.
+2. Calculate $S = k_B \ln \Omega$.
+3. Use $\frac{1}{T} = \frac{\partial S}{\partial E}$.
+
+[00:05:45]
+[Lecturer]: The number of states is actually dependent on your energy. So let's say, zero: set $E$. Use $\frac{1}{T} = \frac{\partial S}{\partial E}$ to obtain thermodynamical relation. Right? It's actually very, very simple. The only problem is this. Everything else is very, very, very technical, and very, very, very simple. Some simple algebraic steps. The only problem is calculating the number of states that you have in the system.
+
+[00:06:42]
+[Lecturer]: As in all the problems in statistical mechanics, you have to have a model in order to see what's happening. So you need to use examples. So this is what we're going to do. We're going to use specific examples to observe the behavior based on the assumptions of the microcanonical ensemble and the algorithm for solving any problem that you might encounter when you're dealing with microcanonical ensemble.
+
+[00:07:15]
+[Lecturer]: So: Two-state model. Two-state model. That's what we're going to solve; hopefully we'll manage to solve it till the end of the class.
+
+[00:07:35]
+[Lecturer]: What is a two-state model? So first of all, we start with a gas of particles. Why do we start with a gas of particles? Oh, because usually we can solve—and I will explain later why—systems where the interactions are not too strong, okay? So we're starting with a system where the particles do not interact with each other, okay? And there is total $N$ particles in the system.
+
+[00:08:18]
+[Lecturer]: Now, the energy of each particle—the energy of each particle... So the particles are not interacting; it's very important. The moment that they start to interact, we are doomed. But unless they are interacting, we can solve almost everything. Now, if they are not interacting, I need somehow to define the energy of each particle. What I'm saying is that for each particle—every single particle—two states exist, okay?
+
+[00:09:05]
+[Lecturer]: So this is the energetic spectrum of the particle: energy of a single particle. And the energy, in this minimal model, is either $0$ or $\epsilon$. Okay, that's it. Very simple two-state model. There are many examples in physics that you can look on different systems and you can basically say, "Well, I actually have only two states in this system." We need this discretization because it makes life simpler, and it's not something which is completely made up, because you have a bunch of systems where you have this separation. And actually it was extremely applicable to the physics of semiconductors, because you have conducting bands and there are separations between the bands, and you can say that each band is a specific state of the particle.
+
+[00:10:08]
+[Lecturer]: Great. So I want to understand something about this system: how it behaves as a function of temperature. What happens if I heat up this system? Specifically, a very applicable or experimentally measured quantity is the heat capacity. So we want to look on $\frac{dE}{dT}$. Because this is something that can be measured, and explained, and observed. So we want to calculate the heat capacity for this system. On the way, we want to obtain what is the energy of the system, etc., etc., etc., etc., as a function of the temperature.
+
+[00:11:13]
+[Lecturer]: Okay. So we have our algorithm, and we work according to this algorithm. As I told you, everything becomes simple when you understand what you're doing. And here, everything is set of computing the number of states in the system. This is what you do in microcanonical ensemble. So stage number zero: we set energy. So energy is $E$. So this is the energy of the system.
+
+[00:11:48]
+[Lecturer]: Okay. Next, we need to compute the number of states for the system as a function of the energy. How do I compute the number of states? So what do I know? I know that some of the particles are sitting in the ground state—they are in the ground state and they have zero energy. Some of the particles sit in the excited state, at the $\epsilon$. So the number of states, if you think about it, the number of states is basically: how many particles are in the excited states, how many particles are in the ground state, and how I can move them around.
+
+[00:12:34]
+[Lecturer]: So for example, let's assume that I have a blue particle, a red particle, and a green particle—or black particle. Okay. And I tell you the following thing—this is setting the energy: I'm saying that the total energy of this system is $\epsilon$. The energy is set to $\epsilon$. Right? This is a specific system with $N = 3$, I set the energy to $\epsilon$, and now I want to compute what is the number of states in my system.
+
+[00:13:28]
+[Lecturer]: So I'm looking on the different representations of the energetic spectrum. I can have the following state. Now, when I mean "state," it's not the state of a single particle; this is the state of the whole system, right? So I can look on the system and I can say, "Well, in the ground state, I have two particles: the red particle and the black particle. And the excited state, I have only one particle, which is the blue particle." This is one specific state of the system.
+
+[00:14:15]
+[Lecturer]: What is the energy of the system in this state? $\epsilon$, right? You count, because they are not interacting, the total energy is the sum of the energies of the different particles: $0 + 0 + \epsilon$, the total energy is $\epsilon$. Great. This sets the constraint that the total energy is $\epsilon$.
+
+[00:14:36]
+[Lecturer]: I'm looking on another situation. Here I would have: blue particle at the ground state, red particle at the ground state, and black particle in the excited state. Right? This satisfies the constraint that the total energy is $\epsilon$. Great, yes. So this is another state of the system.
+
+[00:15:06]
+[Lecturer]: I'm going again, and now I'm looking at the excited state: I finally put the red particle in the excited state, blue particle at the ground state, and the black particle is also in the ground state. This state satisfies the total constraint that the energy of the system is $\epsilon$. Great. This is also a state of the system.
+
+[00:15:34]
+[Lecturer]: Do I have any additional states? I have three particles. I have three particles; the constraint is that the total energy is set to $\epsilon$. Can I have different configurations of those three particles such that the total energy is going to be $\epsilon$? What do you think?
+
+[00:15:55]
+[Student]: No.
+
+[00:15:56]
+[Lecturer]: No. There are no other configurations. I counted all of them. So for this system, $\Omega(\epsilon) = 3$.
+
+[00:16:08]
+[Lecturer]: Okay. So what I understand from this specific realization, when the total energy is $\epsilon$ and the number of particles is 3, is that in order to obtain the number of states, I need to calculate the total number of configurations possible to the system under the constraint—what is my constraint? I set the energy to be $E$. This is a specific constraint, okay? Not any configuration is possible, right? So it's a combinatorial problem, right? Some of the particles I'm going to put in the excited state, some of the particles I'm going to put in the ground state. How many configurations I'm going to have?
+
+[00:17:00]
+[Lecturer]: Okay. If we look for general $N$ and $E$—not a very specific $\epsilon$ and 3—how many particles are in the excited state? In the excited state?
+
+[00:17:32]
+[Student]: $E$ over $\epsilon$.
+
+[00:17:35]
+[Lecturer]: $E$ over $\epsilon$? No—
+
+[00:17:40]
+[Student]: $N$ choose $E$ over $\epsilon$.
+
+[00:17:41]
+[Lecturer]: Wait—no, no, no. Or maybe yes? What do you think? It's not about choosing. I'm saying if I add up—I'm looking on all the different systems, all the particles, and I'm saying all the excited particles have energy $\epsilon$, and they sum up to $E$. So you were right: it's $E / \epsilon$. Right?
+
+[00:18:08]
+[Lecturer]: So I have $E / \epsilon$ in the excited state. The number of configurations, like I plotted for you over here, is going to be what? I have total $N$ particles. I'm going to choose out of those particles $E / \epsilon$ particles that are going to be in the excited state. I don't care about the order, how do I choose them, right? And the moment that I chose a single particle, I'm not delivering it back to the pool. So it's a combinatorial problem of choosing $E / \epsilon$ out of $N$, right? So whatever you said, "choose"—what is this? It is:
+$$\binom{N}{E/\epsilon} = \frac{N!}{(E/\epsilon)!(N - E/\epsilon)!}$$
+
+[00:19:22]
+[Lecturer]: This is the total number, right? I took a physical problem, and I translated it into a combinatorial problem of choosing such and such number of particles of such and such total number of particles, and this is the answer.
+
+[00:19:39]
+[Lecturer]: Okay. So I did—this was zero. I set it and it's okay. The next one was to compute the number of states, and I also succeeded in it. This is number one. What was number two?
+
+[00:20:06]
+[Student]: Get the entropy.
+
+[00:20:07]
+[Lecturer]: The entropy! Great. So two was the entropy: $S = k_B \ln \Omega(E)$.
+
+[00:20:19]
+[Lecturer]: All right, so here we have to play a little bit, okay? In a little game called algebra. Because eventually you want to take a derivative out of it with respect to the energy, etc., etc. So you need to massage this expression a little bit. It's not enough just to plug this guy inside and say, "Oh, $S = k_B \ln \left( \frac{N!}{(E/\epsilon)!(N - E/\epsilon)!} \right)$." It's not enough, because in number three you have to take a derivative and you have these ugly factorials inside, and you want to do something about them.
+
+[00:21:00]
+[Student]: Use the Stirling's approximation.
+
+[00:21:02]
+[Lecturer]: Great. We're going to use the Stirling approximation. So we're going to massage this a little bit and we're going to use Stirling approximation. So some algebra. Something like 3–4 minutes. Not too much.
+
+[00:21:18]
+[Lecturer]: Okay. So what do we do with the algebra? We start first by the logarithm rule. So:
+$$S = k_B \left[ \ln(N!) - \ln\left(\left(\frac{E}{\epsilon}\right)!\right) - \ln\left(\left(N - \frac{E}{\epsilon}\right)!\right) \right]$$
+This is what we have, right?
+
+[00:21:50]
+[Lecturer]: Now, as you said, we need to use some sort of approximation. So first of all, what do we do? Remember the following thing: what is $N!$? Do you remember? It is $\sqrt{2\pi N} \left(\frac{N}{e}\right)^N$. So this is the Stirling approximation. Stirling approximation. Where you've usually been told it in a slightly different way—you forgot about the prefactor over here, right? And the Stirling approximation, how it's usually described to you, is that:
+$$\ln(N!) \approx N \ln N - N$$
+Right? This is what you've been told.
+
+[00:23:03]
+[Lecturer]: You've also been told another story: when does this approximation work?
+
+[00:23:09]
+[Student]: Only for big $N$.
+
+[00:23:10]
+[Lecturer]: Big $N$, right? How big?
+
+[00:23:13]
+[Student]: Very big.
+
+[00:23:14]
+[Lecturer]: Very big. What is very big?
+
+[00:23:17]
+[Student]: Much as we want to.
+
+[00:23:18]
+[Lecturer]: Three is big? It depends on—Three is big. This approximation, despite whatever you've been told about a large, large, large, large, large number, works from 2.5 already very good, exceptionally good. $N$ can be 3, and you won't notice a big difference between $N!$ and this guy. $N$ does not have to be big, okay? This is a lie. Okay, so we're using it. In our case we can use $N$ is big, but it doesn't really matter because 3 is actually good enough. 10, 100 is—wow, you need a microscope in order to see anything.
+
+[00:24:00]
+[Lecturer]: Okay, so we're using this approximation. We are forgetting about the $\sqrt{2\pi N}$ because it'll, you know, get out. And we start
+
+[00:24:10]
+[Lecturer]: ...to look what we have in all those parentheses. So it equals to, we have $k_B$ outside of the parentheses. Here we have $N \ln N - N$. This is this part. This part goes as minus what we have inside: $\frac{E}{\epsilon} \ln\left(\frac{E}{\epsilon}\right)$, and minus $\frac{E}{\epsilon}$. So this is this, this is this, and the final guy is minus, inside the parentheses we have $\left(N - \frac{E}{\epsilon}\right) \ln\left(N - \frac{E}{\epsilon}\right) - \left(N - \frac{E}{\epsilon}\right)$. And we have a lot of parentheses over here, but we are done.
+
+[00:25:16]
+[Student]: Why do you need Stirling's approximation?
+[Lecturer]: Why do you need Stirling's approximation? Because eventually, I want to take a derivative of this with respect to $E$ — and what is the derivative of $(E/\epsilon)!$ with respect to $E$?
+[Student]: Technically you can use the fact that factorial is like a multiplication and you can like switch...
+[Lecturer]: So you'll have $E/\epsilon$ multiplications of a lot of stuff, and you have to take a derivative of a multiplication of $E/\epsilon$ things.
+[Student]: But you can use the logarithmic characteristic, you can switch it and make it a sum of a bunch of logs.
+[Lecturer]: That's what I'm doing.
+[Student]: No, but inside the factorial you switched it into a bunch of smaller ones.
+[Lecturer]: What is the nicest expression when I take the logarithm of this guy, okay? The nicest expression that afterwards I can actually take a derivative. The answer is Stirling. In Stirling, you have two terms and that's it. Now, if you do whatever you're suggesting that we do, I will have $N - E/\epsilon$ terms that I will have to take a derivative of each and every one of them — to $N - E/\epsilon$. Unlike $N$, this can be extremely large, okay? The answer is, yes, I can make the multiplications of the factorial explicit and take the derivative term by term, where I'm going to have a sum, or I'm going to replace this log by two terms, which is also a sum, but a very small one. Okay?
+
+[00:27:03]
+[Lecturer]: Other questions? Yes.
+[Student]: Can't we replace the factorial with the Gamma function and then...
+[Lecturer]: It's exactly the same thing, exactly the same thing. Gamma function and $n!$ is exactly the same thing; just the Gamma function is defined on non-integer $n$'s. That's it.
+[Student]: Yeah, but then like you get...
+[Lecturer]: You're going to use Stirling's approximation. It doesn't matter. You cannot escape the Stirling approximation. This is the simplest thing that you can do. Anything else, any other transformations, is going to make your life extremely harder. Don't do it. Okay.
+
+[00:27:40]
+[Lecturer]: Okay. Now, we have to play with it a little bit. We can take the derivative out of it, but it's usually preferable to play with things before you do something. Okay, so first of all, let's delete stuff that we don't need. What do we don't need? We have $-N$ here, and we have $-(-N)$. So this guy goes away, this guy goes away. We have $-(-E/\epsilon)$, so this is $+E/\epsilon$, and we have $-(-(-E/\epsilon))$ — this guy also goes away. Okay. And we're left with:
+$k_B \left[ N \ln N - \frac{E}{\epsilon} \ln\left(\frac{E}{\epsilon}\right) - \left(N - \frac{E}{\epsilon}\right) \ln\left(N - \frac{E}{\epsilon}\right) \right]$.
+
+[00:28:50]
+[Lecturer]: Okay. Well, basically I can take the derivative already now, but I want to describe to you that we can make all of this even nicer. So what we are going to do, we're going to take all the $N$'s together, okay? $N$'s not inside the logarithm, and outside of the logarithm. So we have $k_B$, we have $N$, and here we're going to have — so I'm taking this $N$ together with this guy. Okay. So we have $N \ln\left(\frac{N}{N - E/\epsilon}\right)$. Okay, so those are those two terms. In addition, I'm going to take the $E/\epsilon$ and this term over here. So this is $-\frac{E}{\epsilon} \ln\left(\frac{E/\epsilon}{N - E/\epsilon}\right)$. Okay.
+
+[00:30:36]
+[Lecturer]: Great. So what else can we do? So first of all, I would like to take $N$ outside of the parentheses. Okay. Now, why should I do that? I will explain to you in a second. So we have $N k_B$. Here we have — so let's cancel all the $N$'s: $N, N, N$. So we have $\ln\left(\frac{1}{1 - E/(N\epsilon)}\right)$. Okay. And we have $-\frac{E}{N\epsilon} \ln\left(\frac{E/(N\epsilon)}{1 - E/(N\epsilon)}\right)$.
+
+[00:31:53]
+[Lecturer]: First of all, why have I done that? I'm looking at this — this is my $S$ — looking at this, well, I actually did something okay. All my approximations so far are good enough, at least in this specific perspective that I'm focusing on. What is the crucial property of the entropy? It has to be extensive. Entropy has to be extensive. Now, if I'm making my system larger, okay: $N$ goes to $2N$, the energy goes to $2E$, so everything cancels out. Due to this presence of $N$ outside and the fraction of $E/N$, I know that all of this function is an extensive function. Okay? When I increase the energy by 2 and I increase the size of the system by 2, everything cancels out, and the only thing that I will have, I will have a prefactor of 2 over here. Great, so this function is extensive.
+
+[00:33:01]
+[Lecturer]: That's actually good enough, but I can make it better. You know what, I can make it better.
+[Student]: Stas, how did we get that last transition?
+[Lecturer]: Where, where, where from?
+[Student]: From the last one there to the first...
+[Lecturer]: I canceled the $N$: $N, N$, and then $N$ has to come over here. Okay, the same happens over here.
+
+[00:33:28]
+[Lecturer]: Okay, so I can write it down as $N k_B$ of:
+$-\left(1 - \frac{E}{N\epsilon}\right) \ln\left(1 - \frac{E}{N\epsilon}\right) - \frac{E}{N\epsilon} \ln\left(\frac{E}{N\epsilon}\right)$.
+Okay, you see what I've done? I've collected this term with this term. Okay. Let me rewrite it again as $N k_B$, and here I have:
+$-\left(1 - \frac{E}{N\epsilon}\right) \ln\left(1 - \frac{E}{N\epsilon}\right) - \frac{E}{N\epsilon} \ln\left(\frac{E}{N\epsilon}\right)$.
+So this is my entropy.
+
+[00:35:25]
+[Lecturer]: So why exactly I want to do these some games, and not saying, "Well, Stas, you got this long expression over here, it's fine enough, let's take a derivative"? Because it's actually much easier to take a derivative of this pattern, right? So when I'm looking at this, I say, "Oh, it looks like $x \ln x$, right?" So if I say, "Oh, this is $x$, this is $\ln x$. This is $x$, this is $\ln x$." Right, because the next step is I have to take the derivative $\frac{\partial S}{\partial E}$. Okay. Now, I have to take the derivative of two terms: one, $\frac{d}{dE}\left[\left(1 - \frac{E}{N\epsilon}\right) \ln\left(1 - \frac{E}{N\epsilon}\right)\right]$, and $\frac{d}{dE}\left[\frac{E}{N\epsilon} \ln\left(\frac{E}{N\epsilon}\right)\right]$. Those are the two derivatives that I have to take.
+
+[00:36:42]
+[Lecturer]: Now I remember this very nice formula: $\frac{d}{dx}(x \ln x)$ equals to — what does it equal to? Do you remember? $\ln x + 1$, right? This is what I have: $\ln x + 1$. So here, I can use exactly this form. Every time that you look at some different formulas that you have on the board, try to find patterns. It's much easier to work with patterns. Okay, so I'm taking this derivative over here. You can always take the hardest path, just do it blindly and that's it. But if you work with patterns, it's much easier.
+
+[00:37:46]
+[Lecturer]: Okay, so from this guy, what do we obtain? According to this formula, it is $\ln\left(1 - \frac{E}{N\epsilon}\right) + 1$, but we're not taking a derivative with respect to $1 - \frac{E}{N\epsilon}$. We're taking the derivative with respect to $E$. So we have to multiply all of this by an inner derivative. What is the inner derivative?
+[Student]: $-\frac{1}{N\epsilon}$.
+[Lecturer]: $-\frac{1}{N\epsilon}$. Out of here, what do we get? We get $\ln\left(\frac{E}{N\epsilon}\right) + 1$, multiplied by the inner derivative. What is the inner derivative?
+[Student]: $\frac{1}{N\epsilon}$.
+[Lecturer]: $\frac{1}{N\epsilon}$. Okay.
+
+[00:38:57]
+[Lecturer]: So in total, $\frac{1}{T} = \frac{\partial S}{\partial E} =$ — now what we do: we know what is the derivative of this guy, we know what is the derivative of that guy, okay? We have to multiply everything by $N k_B$. So we have $N k_B$. What we have inside? So we have minus of $\left[\ln\left(1 - \frac{E}{N\epsilon}\right) + 1\right] \left(-\frac{1}{N\epsilon}\right)$. So this came from this term. We have another minus. Okay, we have another minus, and in this other minus we also have $\left[\ln\left(\frac{E}{N\epsilon}\right) + 1\right]$ multiplied by what? By $\frac{1}{N\epsilon}$. And that's it. Okay?
+
+[00:40:27]
+[Lecturer]: What cancels out? Minus, plus, minus; minus, plus. So this guy and that guy, I don't need. Okay. So I have that $\frac{1}{T}$ equals to — what else cancels out? I have $N$ over here, and an $N$ over here. So $\frac{1}{T} = \frac{k_B}{\epsilon}$, taking $\frac{1}{\epsilon}$ out. And here I have minus, minus, so it's a $+\ln$, and here I have $-\ln$. Okay. So I have $\ln\left(\frac{1 - E/(N\epsilon)}{E/(N\epsilon)}\right)$. Very nice expression. Right? Very nice expression. So we're almost done, don't worry about it.
+
+[00:41:49]
+[Lecturer]: So what we have: on the left-hand side we have $\frac{\epsilon}{k_B T} = \ln\left(\frac{1 - E/(N\epsilon)}{E/(N\epsilon)}\right)$. We take an exponent out of this: $e^{\text{this guy}} = e^{\text{that guy}}$. So we obtain $e^{\epsilon / (k_B T)} = \frac{1 - E/(N\epsilon)}{E/(N\epsilon)}$. Let's solve this. So what we obtain: $\frac{E}{N\epsilon} e^{\epsilon / (k_B T)} = 1 - \frac{E}{N\epsilon}$. Okay, so $\frac{E}{N\epsilon}\left(e^{\epsilon / (k_B T)} + 1\right) = 1$.
+[Student]: Plus one.
+[Lecturer]: Sorry?
+[Student]: Plus one.
+[Lecturer]: Plus one. And $\frac{E}{N\epsilon} = \dots$ or like this:
+$E = N\epsilon \frac{e^{-\epsilon / (k_B T)}}{1 + e^{-\epsilon / (k_B T)}}$.
+
+[00:43:45]
+[Lecturer]: This is our expression. That's it. That's the energy. Now, here we turn the wheels a little bit around. So how we started: we started by saying, "Oh, we set the energy, and out of this energy we obtain some sort of a connection to the temperature." Great, so we found this connection, we found this expression. Here I can play with the model a little bit, right? I can say, "Okay, so what I've done is I started with energy and obtained what the temperature is." Let's turn the wheels around, all right? Let's turn the picture upside down, saying, "No! Let's fix the temperature, and we will obtain what's the energy of the system."
+
+[00:44:42]
+[Lecturer]: So this is what it actually gets us to, right? So you do all these things, you say, "Oh, you set energy, it's a constraint, etc., etc., etc." You have a bunch of boards that you work hard, and then you say, "Oh, but actually I want to control temperature!" Because this is a one-to-one connection between the energy and the temperature. So instead of controlling energy, I will control the temperature of the system. I will heat it up, I will cool it down, and out of this expression, I will obtain what exactly the energy of the system is. The only thing that I need to know is the number of particles, the value of the excited state — the value of the energy at the excited state — and the temperature. You shift the temperature to the right, you shift the temperature to the left, cool it down, heat it up, and you have the energy of the system.
+
+[00:45:31]
+[Lecturer]: Now, it's not the exact energy of the system, right? $E$, as I told you already, is the average energy of the system, because in thermodynamics it's the average, because some of the particles will start to jump up and down, up and down. So this is what we're getting. We don't have time, so we will continue tomorrow to see what is the heat capacity, $\frac{dE}{dT}$. Another couple of lines of algebra, but we'll get there. Okay, see you all tomorrow. Thank you.

@@ -1,0 +1,847 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{על-מוליכות}
+\newcommand{\lecturelabel}{הרצאה \textenglish{1}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=QeWHKllYBw0}
+\newcommand{\pdftitletext}{על-מוליכות — הרצאה 1: מבוא, רציפות אדיאבטית ואינטגרל מסלול רב-גופי}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{lecture_preamble.tex}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: COVER + GLANCE
+% ============================================================
+\thispagestyle{empty}
+
+\makelectureheader[פרופ' יונתן רוכמן \;|\; אוניברסיטת בר-אילן \;|\; \textenglish{7.5.2024}]{מבוא לעל-מוליכות, רציפות אדיאבטית ואינטגרל מסלול רב-גופי}
+
+\begin{glancebox}
+\begin{itemize}
+  \item \textbf{גישת התיאוריה האפקטיבית ורציפות אדיאבטית:} פתרון מדויק של המילטוניאן הגביש הרב-גופי בלתי אפשרי; במקום זאת מסווגים פאזות לפי סימטריה וטופולוגיה. נוזל פרמי מחובר אדיאבטית לגז פרמי עם משקל קוואזי-חלקיק סופי $0 < Z < 1$, בעוד שפאזות חדשות נוצרות משבירה לא-אנליטית — כגון פער על-מוליך לא-הפרעתי $\Delta \sim \omega_D e^{-E_F/V_0}$ (סינגולריות עיקרית) או פער מוט $\Delta \sim |V-V_c|^{\nu z}$.
+  \item \textbf{מצבים קוהרנטיים בוזוניים:} מצבים עצמיים של אופרטור ההשמדה $|\phi\rangle = e^{\phi a^\dagger}|0\rangle$ ($a|\phi\rangle = \phi|\phi\rangle$) המהווים בסיס שלם-יתר ($\langle\theta|\phi\rangle = e^{\bar\theta\phi}$) עם פירוק יחידה $\int \frac{d\bar\phi\, d\phi}{\pi}\, e^{-|\phi|^2}|\phi\rangle\langle\phi| = \idop$. לאופרטור מסודר נורמלית $\hat{O}$, ערך התצפית המנורמל הוא פונקציונל $\frac{\langle\psi|\hat{O}|\psi\rangle}{\langle\psi|\psi\rangle} = O[\bar\psi,\psi]$.
+  \item \textbf{אלגברת גרסמן ומצבים קוהרנטיים פרמיוניים:} דרישת האנטי-חילופיות $\{c_i,c_j^\dagger\} = \delta_{ij}$ מחייבת שימוש במשתני גרסמן אנטי-חילופיים ($\eta_i\eta_j = -\eta_j\eta_i$, $\eta_i^2 = 0$) עם אינטגרציית ברזין $\int d\eta_i = 0$ ו-$\int d\eta_i\,\eta_i = 1$. המצב הקוהרנטי הפרמיוני $|\eta\rangle = e^{-\eta c^\dagger}|0\rangle = |0\rangle - \eta|1\rangle$ מקיים אף הוא $\langle\eta_1|\eta_2\rangle = e^{\bar\eta_1\eta_2}$.
+  \item \textbf{אינטגרלים גאוסיים — בוזונים מול פרמיונים:} עבור מטריצה $A$, אינטגרל גאוסי בוזוני (עבור $A$ חיובית לחלוטין) מניב $\int d(\bar\phi,\phi)\, e^{-\bar\phi A \phi} = (\det A)^{-1}$, ואילו אינטגרל גאוסי פרמיוני מניב $\int d(\bar\eta,\eta)\, e^{-\bar\eta A \eta} = \det A$ ללא גורמי $\pi$.
+  \item \textbf{אינטגרל השדה לפונקציית החלוקה הקוונטית:} פירוק העקבה $Z = \mathrm{Tr}\,e^{-\beta(\hat{H}-\mu\hat{N})}$ בבסיס קוהרנטי מוביל ל-$Z = \int d(\bar\psi,\psi)\,e^{-\bar\psi\psi}\langle\xi\psi|e^{-\beta(\hat{H}-\mu\hat{N})}|\psi\rangle$ ($\xi = +1$ לבוזונים, $\xi = -1$ לפרמיונים). פיצול טרוטר ל-$N$ פרוסות זמן מדומה $\delta = \beta/N$ עוקף את אי-הסידור הנורמלי של $\hat{H}^2$ ומוביל לפעולה האוקלידית $S[\bar\psi,\psi] = \int_0^\beta d\tau\,[\bar\psi\partial_\tau\psi + H[\bar\psi,\psi] - \mu N[\bar\psi,\psi]]$.
+\end{itemize}
+\end{glancebox}
+
+% ============================================================
+% PAGE 2: TOC + NOTATION TABLE
+% ============================================================
+\clearpage
+\thispagestyle{plain}
+
+\tableofcontents
+
+\vspace{1.2em}
+\section*{טבלת סימונים ומוסכמות}
+
+לאורך ההרצאה והקורס נעשה שימוש ביחידות טבעיות $\hbar = 1$ ו-$k_B = 1$ (כך שהטמפרטורה ההפוכה היא $\beta = 1/T$).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{R{11.6cm} R{4.2cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+המילטוניאן, אופרטור מספר חלקיקים ופוטנציאל כימי; לעיתים $-\mu\hat{N}$ מוטמע בתוך $\hat{H}$ & $\hat{H},\; \hat{N},\; \mu$ \\
+משקל קוואזי-חלקיק בנוזל פרמי ($0 < Z < 1$), התפלגות תנע ופונקציה ספקטרלית & $Z_{\mathrm{qp}},\; n(k),\; A(k,\omega)$ \\
+פער אנרגטי על-מוליך (או פער מוט), תדירות דביי ועוצמת אינטראקציה מושכת & $\Delta,\; \omega_D,\; V_0$ \\
+אופרטורי השמדה ויצירה בוזוניים ($[a_i, a_j^\dagger] = \delta_{ij}$) ופרמיוניים ($\{c_i, c_j^\dagger\} = \delta_{ij}$) & $a_j, a_j^\dagger;\; c_j, c_j^\dagger$ \\
+מספרי \textenglish{$c$-numbers} מרוכבים למצב קוהרנטי בוזוני; $\bar\phi \equiv \phi^*$ & $\phi, \bar\phi;\; \psi(x), \bar\psi(x)$ \\
+משתני גרסמן אנטי-חילופיים ($\{\eta_i,\eta_j\}=0$, $\eta_i^2=0$) ובת-זוג עצמאית $\bar\eta_i$ & $\eta_i, \bar\eta_i$ \\
+מצב קוהרנטי בוזוני ($e^{\phi a^\dagger}|0\rangle$) ופרמיוני ($e^{-\eta c^\dagger}|0\rangle$), לא מנורמלים & $|\phi\rangle,\; |\eta\rangle,\; |\psi\rangle$ \\
+מידת אינטגרציה בוזונית $\prod_j \frac{d\bar\phi_j\, d\phi_j}{\pi}$ (כאשר $d\bar\phi\,d\phi \equiv d(\mathrm{Re}\,\phi)\,d(\mathrm{Im}\,\phi)$) ופרמיונית $\prod_j d\bar\eta_j\,d\eta_j$ & $d(\bar\phi,\phi),\; d(\bar\eta,\eta)$ \\
+אופרטור היחידה במרחב הילברט (או במרחב פוק) & $\idop$ \\
+פונקציית החלוקה הגראנד-קנונית $\mathrm{Tr}\,e^{-\beta(\hat{H}-\mu\hat{N})}$ וזמן מדומה $\tau \in [0,\beta]$ & $Z,\; \beta = 1/T,\; \tau$ \\
+סימן הסטטיסטיקה הקוונטית: $\xi = +1$ לבוזונים (מחזורי) ו-$\xi = -1$ לפרמיונים (אנטי-מחזורי) & $\xi = \pm 1$ \\
+מידת אינטגרל מסלול ופעולה אוקלידית בזמן מדומה & $\mathcal{D}[\bar\psi,\psi],\; S[\bar\psi,\psi]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% CHAPTER 1: INTRODUCTION, PHILOSOPHY & ADIABATIC CONTINUITY
+% ============================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מבוא לעל-מוליכות, גישה פילוסופית ורציפות אדיאבטית}
+
+\subsection[חשיבות העל-מוליכות, ההיסטוריה ומפת הדרכים של הקורס]{חשיבות העל-מוליכות, ההיסטוריה ומפת הדרכים של הקורס\timestamp{00:01:02}}
+
+תופעת העל-מוליכות היא אחת התגליות המרכזיות והפוריות ביותר בפיזיקה המודרנית. ייחודה טמון בכך שהיא משלבת חשיבות כפולה: מצד אחד, היא ניצבת בחזית הפיזיקה היסודית — בדומה לתגליות קוסמולוגיות כהתפשטות היקום או חורים שחורים — ומצד שני, יש לה השפעה טכנולוגית ומעשית עצומה על חיי היומיום, לרבות מגנטים על-מוליכים (למכשירי \textenglish{MRI} ומאיצי חלקיקים), חיישנים מגנטיים רגישים במיוחד, אפקט ג'וזפסון בזרם ישר וחילופין (\textenglish{AC/DC}), וקיוביטים על-מוליכים למחשוב קוונטי. יתרה מזאת, התחום רחוק מלהתיישן וממשיך להניב תופעות מפתיעות גם כיום, כדוגמת גרפן דו-שכבתי מסובב (\textenglish{twisted bilayer graphene}) ועל-מוליכות מחוץ לשיווי משקל.
+
+העל-מוליכות התגלתה בשנת 1911 בידי הייקה קמרלינג אונס (\textenglish{Kamerlingh Onnes}) כמעט כניסוי גישוש שנועד לבחון מה ניתן למדוד באמצעות טכנולוגיות הקירור הקריוגניות החדשות (הנזלת הליום). למרות מאמצים אדירים, נדרשו כארבעים שנה עד שהתגבש הסבר מיקרוסקופי מוצלח. בסקירה היסטורית ידועה של יורג שמליאן (\textenglish{Jörg Schmalian}) על "התיאוריות הכושלות של העל-מוליכות", מתועד כיצד כמה מן המוחות הגדולים במאה העשרים — ובהם איינשטיין, פיינמן ואחרים — ניסו לפענח את התופעה וכשלו. במבט לאחור, האתגר היה "לא הוגן" במובן מסוים, משום שהכלים המושגיים הנדרשים להבנתו (תיאוריית שדות קוונטית רב-גופית, שבירת סימטריה ספונטנית וזיווג לא-הפרעתי) טרם פותחו באותה עת.
+
+לעל-מוליכות שני פנים משלימים, וכל אחד מהם מרתק כשלעצמו:
+\begin{enumerate}
+  \item \textbf{הפן הפנומנולוגי המאקרוסקופי:} התנגדות חשמלית אפסית, אפקט מייסנר (דחיית שדה מגנטי מתוך העל-מוליך), ריחוף מגנטי, מערבולות שטף קוונטיות (\textenglish{vortices}) ואפקט ג'וזפסון.
+  \item \textbf{הפן המיקרוסקופי:} חידה עמוקה בשתי שכבות — ראשית, כיצד אלקטרונים, שהם פרמיונים הכפופים לעקרון האיסור של פאולי, מסוגלים להתעבות בצורה קולקטיבית בדומה לבוזונים; ושנית, כיצד הם מצליחים ליצור מצב קשור ולהתעבות חרף הדחייה הקולומבית החזקה הפועלת ביניהם.
+\end{enumerate}
+
+מעבר לעניין הפנימי שבה, פתרון חידות העל-מוליכות הוליד רעיונות שהפכו לאבני יסוד בתחומים נרחבים של הפיזיקה התיאורטית:
+\begin{itemize}
+  \item \textbf{מנגנון אנדרסון--היגס:} ההבנה כיצד בוזוני הכיול $W$ ו-$Z$ של הכוח החלש רוכשים מסה במודל הסטנדרטי נולדה בהשראת אפקט מייסנר בעל-מוליך, שבו הפוטונים רוכשים מסה אפקטיבית בתוך העל-מוליך.
+  \item \textbf{תיאוריית גינצבורג--לנדאו (\textenglish{Ginzburg--Landau}):} פותחה במקור לתיאור על-נוזליות ועל-מוליכות, והפכה לכלי היסודי ביותר לחקר מעברי פאזה וסקיילינג בכל תחומי הפיזיקה.
+  \item \textbf{תיאוריית \textenglish{BCS}:} תיאוריה מיקרוסקופית לא-הפרעתית מרהיבה שהדגימה כיצד אינטראקציה חלשה כרצוננו יכולה לשנות מהותית את מצב היסוד של מערכת פרמיונית.
+\end{itemize}
+
+טבלה~\ref{tab:course-roadmap} מרכזת את מפת הדרכים של הקורס, המתחילה בניסוח בוזוני ופנומנולוגי ורק בהמשך עוברת לתיאור המיקרוסקופי הפרמיוני, לצד הספרות המומלצת (\textenglish{Altland \& Simons}, \textenglish{Tinkham}, \textenglish{de Gennes}, ו-\textenglish{Xiao-Gang Wen}).
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{R{10.8cm} R{4.6cm}}
+\toprule
+\textbf{תוכן עיקרי וספרות עזר} & \textbf{חטיבה בקורס} \\
+\midrule
+אינטגרלי מסלול במצבים קוהרנטיים, פונקציית חלוקה, סכומי מצוברה ופונקציות גרין (\textenglish{Altland \& Simons}) & \textenglish{1}. כלים מתמטיים ומבוא \\
+גז בוזונים עם אינטראקציה חלשה, על-נוזליות, שבירת סימטריה ספונטנית (\textenglish{Xiao-Gang Wen}) & \textenglish{2--3}. על-נוזליות ושבירת סימטריה \\
+העל-מוליך כעל-נוזל טעון (מנגנון אנדרסון--היגס), תיאוריית גינצבורג--לנדאו, מערבולות אבריקוסוב ואפקט ג'וזפסון (\textenglish{Tinkham}, \textenglish{de Gennes}) & \textenglish{4--5}. על-מוליכות פנומנולוגית \\
+תיאוריית \textenglish{BCS} (המפגש הראשון עם פרמיונים), מיפוי גורקוב מ-\textenglish{BCS} ל-\textenglish{GL}, ותיאוריית אליאשברג (\textenglish{Tinkham}, \textenglish{Altland \& Simons}) & \textenglish{6--8}. על-מוליכות מיקרוסקופית \\
+החזרת אנדרייב (\textenglish{Andreev reflection}), תיאוריית אבריקוסוב--גורקוב, על-מוליכות טופולוגית, מעבר \textenglish{BKT} ודואליות \textenglish{SF--SC} & \textenglish{9--10}. נושאים מיוחדים (העשרה) \\
+\bottomrule
+\end{tabular}
+\caption{מפת הדרכים של הקורס: מעבר הדרגתי מפורמליזם רב-גופי ועל-נוזליות בוזונית אל תיאוריית העל-מוליכות הפנומנולוגית והמיקרוסקופית.}
+\label{tab:course-roadmap}
+\end{table}
+
+\subsection{הגישה הכללית לפיזיקה של מערכות רב-גופיות}
+
+לכאורה, קל מאוד לכתוב את המילטוניאן המיקרוסקופי המדויק של אלקטרונים (במסה $m$, תנעים $\mathbf{p}_j$, מיקומים $\mathbf{r}_j$) ויוני סריג (במסה $M$, תנעים $\mathbf{P}_j$, מיקומים $\mathbf{R}_j$) בתוך גביש:
+\begin{equation}
+\label{eq:crystal-hamiltonian}
+H = \sum_j \left(\frac{\mathbf{p}_j^2}{2m} + \frac{\mathbf{P}_j^2}{2M}\right)
+  + \frac{1}{2}\sum_{i \neq j}\left[V_{ii}(\mathbf{R}_i - \mathbf{R}_j) + V_{ee}(\mathbf{r}_i - \mathbf{r}_j)\right]
+  + \sum_{i,j} V_{ie}(\mathbf{r}_i - \mathbf{R}_j).
+\end{equation}
+אולם מאותו המילטוניאן יחיד בדיוק עשויים לצמוח מגוון עצום של מצבי צבירה והתנהגויות פיזיקליות שונות בתכלית: ממבודדי מוט (\textenglish{Mott insulators}) ועד סריגי סקירמיונים מתכתיים (\textenglish{skyrmion lattices}), מאפקט הול הקוונטי השברי (\textenglish{FQHE}) ועד מבודדים טופולוגיים, ומזכוכיות ספין (\textenglish{spin glasses}) ועד על-מוליכים. איור~\ref{fig:phase-diagrams} מדגים את עושר דיאגרמות הפאזה המתקבלות בחומרים קוונטיים ממשיים — פנקטידי ברזל $\mathrm{Ba(Fe_{1-x}Co_x)_2As_2}$, המגנט הכיראלי $\mathrm{MnSi}$, והליום-$3$ ($^3\mathrm{He}$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92, font=\small]
+  % --- Panel 1: Ba(Fe_{1-x}Co_x)_2As_2 ---
+  \begin{scope}[xshift=0cm]
+    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (3.85,0) node[right] {$x$};
+    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (0,3.05) node[left] {$T$};
+    \node[navy, font=\bfseries] at (2.0, 3.45) {$\mathrm{Ba(Fe_{1-x}Co_x)_2As_2}$};
+    % SDW boundary
+    \draw[navy, thick] (0, 2.45) .. controls (0.65, 2.15) and (1.15, 1.45) .. (1.45, 0.88);
+    \draw[navy, thick] (1.45, 0.88) -- (1.15, 0);
+    % Nematic boundary
+    \draw[burgundy, thick] (0, 2.55) .. controls (0.85, 2.25) and (1.45, 1.55) .. (1.82, 0.92);
+    % SC dome
+    \fill[ochre!22] (0.95, 0) .. controls (1.35, 1.05) and (2.25, 1.05) .. (3.35, 0) -- cycle;
+    \draw[ochre, very thick] (0.95, 0) .. controls (1.35, 1.05) and (2.25, 1.05) .. (3.35, 0);
+    % Labels
+    \node[navy] at (0.52, 0.95) {\textenglish{SDW}};
+    \node[ochre, font=\bfseries] at (2.05, 0.38) {\textenglish{SC}};
+    \node[burgundy] (nem) at (2.55, 2.45) {\texthebrew{פאזה נמטית}};
+    \draw[shortarrow, burgundy] (nem.west) to[out=195, in=60] (1.38, 1.52);
+  \end{scope}
+
+  % --- Panel 2: MnSi ---
+  \begin{scope}[xshift=5.25cm]
+    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (3.85,0) node[right] {$B$};
+    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (0,3.05) node[left] {$T$};
+    \node[navy, font=\bfseries] at (2.0, 3.45) {$\mathrm{MnSi}$};
+    % Helical region
+    \draw[navy, thick] (0.55, 0) -- (0.55, 2.32);
+    % Conical outer boundary
+    \draw[navy, thick] (0, 2.45) .. controls (0.5, 2.42) and (0.8, 2.35) .. (0.95, 2.22);
+    \draw[navy, thick] (1.75, 2.22) .. controls (2.55, 2.05) and (3.1, 1.15) .. (3.25, 0);
+    % Skyrmion pocket (A-phase)
+    \fill[burgundy!18] (0.95, 2.22) .. controls (1.02, 1.48) and (1.68, 1.48) .. (1.75, 2.22) -- cycle;
+    \draw[burgundy, thick] (0.95, 2.22) .. controls (1.02, 1.48) and (1.68, 1.48) .. (1.75, 2.22);
+    \draw[burgundy, dashed, thick] (0.95, 2.22) -- (1.75, 2.22);
+    % Labels
+    \node[navy, rotate=90, font=\footnotesize] at (0.27, 1.05) {\texthebrew{סלילית}};
+    \node[navy] at (1.85, 0.85) {\texthebrew{קונית}};
+    \node[slate] at (3.25, 2.25) {\texthebrew{פאראמגנט}};
+    \node[burgundy, align=center] (sky) at (2.55, 2.88) {\texthebrew{סריג סקירמיונים}};
+    \draw[shortarrow, burgundy] (sky.west) to[out=195, in=80] (1.35, 1.92);
+  \end{scope}
+
+  % --- Panel 3: He-3 ---
+  \begin{scope}[xshift=10.5cm]
+    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (3.85,0) node[right] {$P$};
+    \draw[-{Stealth[length=5pt]}, thick] (0,0) -- (0,3.05) node[left] {$T$};
+    \node[navy, font=\bfseries] at (2.0, 3.45) {$^3\mathrm{He}$};
+    % Solid boundary
+    \draw[navy, thick] (2.68, 0) -- (2.82, 2.95);
+    % Superfluid curve
+    \fill[navy!10] (0, 0) -- (0, 1.25) .. controls (0.95, 2.05) and (1.95, 2.38) .. (2.78, 2.42) -- (2.68, 0) -- cycle;
+    \draw[navy, thick] (0, 1.25) .. controls (0.95, 2.05) and (1.95, 2.38) .. (2.78, 2.42);
+    % A-B transition line
+    \fill[ochre!22] (1.65, 2.20) .. controls (2.05, 1.95) and (2.42, 1.72) .. (2.75, 1.62) -- (2.78, 2.42) .. controls (2.3, 2.38) and (1.95, 2.31) .. (1.65, 2.20) -- cycle;
+    \draw[burgundy, thick] (1.65, 2.20) .. controls (2.05, 1.95) and (2.42, 1.72) .. (2.75, 1.62);
+    % Labels
+    \node[slate] at (1.15, 2.65) {\texthebrew{נוזל נורמלי}};
+    \node[navy, align=center] at (1.32, 0.92) {\texthebrew{על-נוזל}\\\textenglish{B}};
+    \node[burgundy, font=\bfseries] at (2.36, 2.08) {\textenglish{A}};
+    \node[slate] at (3.42, 1.45) {\texthebrew{מוצק}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{דיאגרמות פאזה סכמטיות המדגימות את עושר התופעות המתהוות מאותו המילטוניאן מיקרוסקופי: (משמאל) על-מוליך מבוסס ברזל $\mathrm{Ba(Fe_{1-x}Co_x)_2As_2}$ עם גל צפיפות ספין (\textenglish{SDW}), פאזה נמטית וכיפת על-מוליכות (\textenglish{SC}, כתום); (במרכז) $\mathrm{MnSi}$ עם כיס של סריג סקירמיונים (אדום) בין הפאזה הסלילית, הקונית והפאראמגנטית; (מימין) $^3\mathrm{He}$ עם פאזות העל-נוזל \textenglish{A} (כתום) ו-\textenglish{B} (כחול בהיר).}
+\label{fig:phase-diagrams}
+\end{figure}
+
+מכיוון שפתרון אנליטי או נומרי מדויק של המילטוניאן~\eqref{eq:crystal-hamiltonian} עבור כ-$10^{23}$ חלקיקים הוא בלתי אפשרי בעליל, נדרשת פשרה אסטרטגית המבוססת על \textbf{תיאור אפקטיבי באנרגיות נמוכות}. גישה זו נשענת על שלושה עקרונות:
+\begin{enumerate}
+  \item \textbf{סיווג הפאזה:} אפיון הפאזה לפי הסימטריות שלה, תכונותיה הטופולוגיות והפנומנולוגיה המאקרוסקופית שלה.
+  \item \textbf{חקר עירורים אלמנטריים (\textenglish{quasiparticles}):} התמקדות בגבול הטמפרטורות והאנרגיות הנמוכות בתוך \emph{המודל הפשוט ביותר} המייצג את הפאזה הרלוונטית.
+  \item \textbf{המשכה אדיאבטית (\textenglish{adiabatic continuity}):} זיהוי הפאזה של כל מערכת מציאותית ומורכבת עם אותו מודל פשוט, כל עוד ניתן לחבר ביניהם באופן אדיאבטי וחלק מבלי לעבור מעבר פאזה.
+\end{enumerate}
+
+\subsection{רציפות אדיאבטית: מגז פרמי לנוזל פרמי}
+
+הדוגמה הקלאסית והחשובה ביותר לעקרון הרציפות האדיאבטית היא \textbf{נוזל פרמי} (\textenglish{Fermi liquid}) — מתכת של אלקטרונים המקיימים ביניהם אינטראקציה דוחה חלשה $V(\mathbf{r}_i - \mathbf{r}_j)$. על אף שהמערכת כוללת אינטראקציות, אומרים שנוזל הפרמי ממשיך אדיאבטית מגז פרמי חופשי, ולכן רוב תכונותיו התרמודינמיות והדינמיות באנרגיות נמוכות דומות איכותית לאלו של גז פרמי.
+
+בגז פרמי חופשי, ההמילטוניאן (ביחידות $\hbar=1$) הוא
+\begin{equation}
+\label{eq:fermi-gas-H}
+H_{\mathrm{FG}} = \sum_j \frac{\mathbf{p}_j^2}{2m} - \mu, \qquad |\Psi_{\mathrm{FG}}\rangle = \prod_{|\mathbf{k}| < k_F} c_{\mathbf{k}}^\dagger |0\rangle,
+\end{equation}
+כאשר ספין האלקטרון מובלע בסימון. העירורים הבסיסיים הם זוגות חלקיק--חור מעל משטח פרמי, התפלגות התנע $n(k) = \langle c_{\mathbf{k}}^\dagger c_{\mathbf{k}} \rangle$ היא פונקציית מדרגה $\Theta(k_F - k)$ בעלת קפיצה בגובה $1$ ב-$k = k_F$, והפונקציה הספקטרלית היא פונקציית דלתא חדה:
+\begin{equation}
+\label{eq:spectral-fg}
+A_{\mathrm{FG}}(k,\omega) = \delta\!\left(\frac{k^2}{2m} - \mu - \omega\right).
+\end{equation}
+
+כאשר מפעילים בהדרגה אינטראקציה דוחה חלשה,
+\begin{equation}
+\label{eq:fermi-liquid-H}
+H_{\mathrm{FL}} = \sum_j \frac{\mathbf{p}_j^2}{2m} - \mu + \frac{1}{2}\sum_{i \neq j} V(\mathbf{r}_i - \mathbf{r}_j),
+\end{equation}
+העירור החד-חלקיקי $c_{\mathbf{k}}^\dagger|\Psi_{\mathrm{FG}}\rangle$ מתפתח באופן חלק ל\textbf{קוואזי-חלקיק} "לבוש" באינטראקציות $|\Psi_{\mathrm{qp}}(\mathbf{k})\rangle$. המדד הכמותי לכך שהקוואזי-חלקיק שומר על זהותו של החלקיק החופשי הוא \textbf{משקל הקוואזי-חלקיק} (\textenglish{quasiparticle residue}):
+\begin{equation}
+\label{eq:qp-residue}
+Z_{\mathrm{qp}} \equiv \left|\langle \Psi_{\mathrm{FG}} | c_{\mathbf{k}} | \Psi_{\mathrm{qp}}(\mathbf{k}) \rangle\right|^2, \qquad 0 < Z_{\mathrm{qp}} < 1.
+\end{equation}
+עקב כך, התפלגות התנע $n(k)$ מתרככת משני צידי $k_F$, אך שומרת על אי-רציפות (קפיצה) סופית בדיוק בגודל $Z_{\mathrm{qp}}$ ב-$k = k_F$. בהתאמה, הפונקציה הספקטרלית בקרבת משטח פרמי מקבלת את הצורה
+\begin{equation}
+\label{eq:spectral-fl}
+A_{\mathrm{FL}}(k,\omega) = Z_{\mathrm{qp}}\,\delta(\omega - \xi_k^*) + A_{\mathrm{incoh}}(k,\omega),
+\end{equation}
+כאשר $\xi_k^* = \varepsilon_k^* - \mu$ היא אנרגיית הקוואזי-חלקיק המרונרמלת (שמתאפסת על משטח פרמי $k = k_F$) ו-$A_{\mathrm{incoh}}(k,\omega)$ הוא רקע רחב ולא קוהרנטי הנושא את יתרת המשקל הספקטרלי $1 - Z_{\mathrm{qp}}$. איור~\ref{fig:fermi-liquid} וטבלה~\ref{tab:fg-vs-fl} מסכמים את ההשוואה בין שני המשטרים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_fermi_liquid.pdf}
+\end{english}
+\caption{השוואה כמותית בין גז פרמי חופשי (כחול) לנוזל פרמי עם אינטראקציה דוחה (אדום, עבור $Z = 0.45$): (א) התפלגות התנע $n(k)$ שומרת על קפיצה סופית בגובה $Z$ ב-$k = k_F$; (ב) הפונקציה הספקטרלית ב-$k = k_F$ משמרת שיא קוהרנטי חד $Z\,\delta(\omega)$ לצד רקע רחב ולא קוהרנטי (כתום).}
+\label{fig:fermi-liquid}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{R{5.4cm} R{5.4cm} R{4.2cm}}
+\toprule
+\textbf{נוזל פרמי (אינטראקציה דוחה חלשה)} & \textbf{גז פרמי חופשי} & \textbf{מאפיין} \\
+\midrule
+קוואזי-חלקיקים וחורים לבושים ($|\Psi_{\mathrm{qp}}(\mathbf{k})\rangle$) & עירורי חלקיק--חור חופשיים ($c_{\mathbf{k}}^\dagger|\Psi_{\mathrm{FG}}\rangle$) & עירורים אלמנטריים \\
+$0 < Z_{\mathrm{qp}} < 1$ (חפיפה סופית) & $Z_{\mathrm{qp}} = 1$ & משקל קוואזי-חלקיק \\
+רציפה בכל $k \neq k_F$ עם קפיצה $Z_{\mathrm{qp}}$ ב-$k_F$ & פונקציית מדרגה $\Theta(k_F - k)$ & התפלגות התנע $n(k)$ \\
+$Z_{\mathrm{qp}}\,\delta(\omega - \xi_k^*) + A_{\mathrm{incoh}}(k,\omega)$ & $\delta\!\left(\frac{k^2}{2m} - \mu - \omega\right)$ & פונקציה ספקטרלית $A(k,\omega)$ \\
+זהות לחלוטין (חיבור חלק) & סימטריית הזזה, סיבוב ו-\textenglish{$U(1)$} & סימטריה ומאפיינים תרמודינמיים \\
+\bottomrule
+\end{tabular}
+\caption{רציפות אדיאבטית בין גז פרמי לנוזל פרמי: כל עוד $Z_{\mathrm{qp}} > 0$ והסימטריות נשמרות, התכונות באנרגיות נמוכות דומות איכותית.}
+\label{tab:fg-vs-fl}
+\end{table}
+
+הניסוח המתמטי הפורמלי של הרציפות האדיאבטית מתבצע באמצעות \textbf{חבורת הרינורמליזציה} (\textenglish{Renormalization Group, RG}), שהיא ביסודה גישה הפרעתית המראה כי אינטראקציות דוחות חלשות במתכת אינן משנות את נקודת השבת של נוזל פרמי (למעט רנורמליזציה של פרמטרים כמסה האפקטיבית $m^*$ ו-$Z_{\mathrm{qp}}$).
+
+\subsection{שבירת הרציפות האדיאבטית ופאזות חדשות}
+
+כיצד מזהים את \textbf{שבירת הרציפות האדיאבטית}? הגישה האדיאבטית קורסת כאשר גודל תרמודינמי או ספקטרלי משתנה באופן \textbf{לא-אנליטי} כפונקציה של פרמטרי האינטראקציה. בכל פעם שמתרחשת שבירה כזו, נולדת פאזה חדשה של חומר ועמה תופעות פיזיקליות חדשות לחלוטין. שלוש דוגמאות מרכזיות ממחישות מנגנונים שונים של שבירה לא-אנליטית (ראו איור~\ref{fig:essential-singularity}):
+\begin{enumerate}
+  \item \textbf{אינטראקציה מושכת ופתיחת פער על-מוליך:} אם מכוונים את האינטראקציה האפקטיבית להיות מושכת ($V_0 > 0$), נפתח במשטח פרמי פער אנרגטי על-מוליך בקנה מידה
+  \begin{equation}
+  \label{eq:bcs-gap-intro}
+  \Delta \sim \omega_D\, e^{-E_F / V_0},
+  \end{equation}
+  כאשר $\omega_D$ היא תדירות דביי ו-$E_F$ היא אנרגיית פרמי. לפונקציה זו \textbf{סינגולריות עיקרית} (\textenglish{essential singularity}) בנקודה $V_0 \to 0^+$, ולכן היא \textbf{לא-הפרעתית לחלוטין}: אי-אפשר לקבל אותה בשום סדר סופי של תורת הפרעות סביב גז פרמי.
+  \item \textbf{אינטראקציה דוחה חזקה ופער מוט:} כאשר הדחייה $V$ חוצה ערך קריטי $V_c$, נפתח פער מוט אלגברי לא-אנליטי,
+  \begin{equation}
+  \label{eq:mott-gap}
+  \Delta \sim |V - V_c|^{\nu z}, \qquad V > V_c,
+  \end{equation}
+  והמתכת הופכת למבודד.
+  \item \textbf{שבירת סימטריה ספונטנית (כגון מגנטיות):} מעל סף קריטי $V_c$ מופיע פרמטר סדר לא-מתאפס (מגנטיזציה $M$) באופן לא-אנליטי,
+  \begin{equation}
+  \label{eq:mag-order}
+  M \sim |V - V_c|^{\beta}, \qquad V > V_c.
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_essential_singularity.pdf}
+\end{english}
+\caption{שני מנגנונים לשבירת רציפות אדיאבטית: (א) פער על-מוליך $\Delta/\omega_D = e^{-E_F/V_0}$ (כחול) בעל סינגולריות עיקרית ב-$V_0 \to 0^+$, כך שטור טיילור שלו סביב $V_0=0$ מתאפס בכל סדר (אדום מקווקו); (ב) שבירה אלגברית מעל אינטראקציה קריטית $V_c$ — פתיחת פער מוט (כחול) או סדר מגנטי (אדום).}
+\label{fig:essential-singularity}
+\end{figure}
+
+\begin{aibox}[breakable=false]{מדוע $\Delta \sim \omega_D e^{-E_F/V_0}$ בלתי נגיש לתורת הפרעות?}
+נסמן $g \equiv V_0 / E_F > 0$ ונבחן את $f(g) = e^{-1/g}$. לכל $n \in \mathbb{N}$, הנגזרת ה-$n$-ית של $f(g)$ היא מהצורה $f^{(n)}(g) = P_n(1/g)\, e^{-1/g}$, כאשר $P_n$ פולינום ממעלה $2n$. בגבול $g \to 0^+$ (אם נסמן $u = 1/g \to \infty$), הדעיכה האקספוננציאלית מנצחת כל חזקה:
+\[
+  \lim_{g \to 0^+} f^{(n)}(g) = \lim_{u \to \infty} P_n(u)\, e^{-u} = 0 \qquad \forall\, n \ge 0.
+\]
+לפיכך, כל מקדמי טור טיילור של $\Delta(V_0)$ סביב $V_0 = 0$ מתאפסים זהותית! תורת הפרעות סדורה בחזקות של $V_0$ לעולם תניב $\Delta = 0$, וזוהי הסיבה שתיאוריית \textenglish{BCS} חייבת להיות תיאוריה לא-הפרעתית.
+\end{aibox}
+
+שלוש דוגמאות מכוננות לפאזות קוונטיות הנולדות משבירת רציפות אדיאבטית הן:
+\begin{itemize}
+  \item \textbf{על-נוזל (\textenglish{Superfluid}):} מאופיין בסדר ארוך-טווח לא-אלכסוני (\textenglish{ODLRO}) ובשבירה ספונטנית של סימטריית כיול גלובלית ($U(1)$).
+  \item \textbf{על-מוליך (\textenglish{Superconductor}):} מנגנון אנדרסון--היגס — צימוד העל-נוזל הטעון לשדה האלקטרומגנטי ("שבירת" סימטריית כיול מקומית).
+  \item \textbf{אפקט הול הקוונטי השברי (\textenglish{FQHE}):} קוואזי-חלקיקים בעלי מטען וסטטיסטיקה שבריים, אנומליות ו\textbf{סדר טופולוגי} שאינו מתואר כלל באמצעות שבירת סימטריה.
+\end{itemize}
+
+% ============================================================
+% CHAPTER 2: FOCK SPACE & BOSONIC COHERENT STATES
+% ============================================================
+\clearpage
+\section{מרחב פוק ומצבים קוהרנטיים בוזוניים}
+
+\subsection[מרחב פוק ומתנדים הרמוניים בקוונטיזציה שנייה]{מרחב פוק ומתנדים הרמוניים בקוונטיזציה שנייה\timestamp{00:11:30}}
+
+כדי לתאר על-נוזליות ועל-מוליכות באופן שיטתי, מפתחים את פורמליזם \textbf{אינטגרל המסלול הרב-גופי} לחישוב פונקציית החלוקה הקוונטית $Z$. נקודת המוצא היא מרחב פוק (\textenglish{Fock space}) של מערכת בוזונים המתוארת בידי קבוצת אופרטורי השמדה ויצירה (אופרטורי סולם) $\{a_j, a_j^\dagger\}$ המקיימים את יחסי החילוף הקנוניים:
+\begin{equation}
+\label{eq:boson-comm}
+[a_i, a_j^\dagger] = \delta_{ij}, \qquad [a_i, a_j] = [a_i^\dagger, a_j^\dagger] = 0.
+\end{equation}
+
+דרך אינטואיטיבית במיוחד להבין את שפת הקוונטיזציה השנייה ("קוונטיזציה שנייה לעניים") היא לדמיין אוסף של \textbf{מתנדים הרמוניים} הממוקמים באתרי סריג $j = \dots, j-1, j, j+1, \dots$ (איור~\ref{fig:fock-oscillators}). כל חלקיק בוזוני באתר $j$ אינו אלא עירור נוסף במתנד ההרמוני ה-$j$. מכיוון שמדובר בבוזונים, ניתן לאכלס כל מתנד בכל מספר שלם לא-שלילי $n_j \in \{0,1,2,\dots\}$ של עירורים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95]
+  % Left ellipsis
+  \node at (-1.1, 0.8) {$\cdots$};
+  % Well j-1 (1 boson)
+  \begin{scope}[xshift=0cm]
+    \draw[navy, thick, domain=-0.85:0.85, samples=40] plot (\x, {1.7*(\x)^2});
+    \draw[slate, thick] (-0.42, 0.35) -- (0.42, 0.35);
+    \fill[burgundy] (0, 0.35) circle (2.6pt);
+    \node[below=4pt] at (0, 0) {$j-1$};
+    \node[above=2pt, burgundy, font=\footnotesize] at (0, 1.3) {$n_{j-1}=1$};
+  \end{scope}
+  % Well j (3 bosons)
+  \begin{scope}[xshift=2.8cm]
+    \draw[navy, thick, domain=-0.85:0.85, samples=40] plot (\x, {1.7*(\x)^2});
+    \draw[slate, thick] (-0.42, 0.35) -- (0.42, 0.35);
+    \fill[burgundy] (-0.20, 0.35) circle (2.6pt);
+    \fill[burgundy] (0.00, 0.35) circle (2.6pt);
+    \fill[burgundy] (0.20, 0.35) circle (2.6pt);
+    \node[below=4pt] at (0, 0) {$j$};
+    \node[above=2pt, burgundy, font=\footnotesize] at (0, 1.3) {$n_j=3$};
+  \end{scope}
+  % Well j+1 (0 bosons)
+  \begin{scope}[xshift=5.6cm]
+    \draw[navy, thick, domain=-0.85:0.85, samples=40] plot (\x, {1.7*(\x)^2});
+    \draw[slate, thick] (-0.42, 0.35) -- (0.42, 0.35);
+    \node[below=4pt] at (0, 0) {$j+1$};
+    \node[above=2pt, slate, font=\footnotesize] at (0, 1.3) {$n_{j+1}=0$};
+  \end{scope}
+  % Right ellipsis
+  \node at (6.7, 0.8) {$\cdots$};
+\end{tikzpicture}
+\end{english}
+\caption{תיאור מרחב פוק של בוזונים על סריג כאוסף מתנדים הרמוניים (אתרים $j-1, j, j+1$): המצב $|\dots, 1, 3, 0, \dots\rangle$ מתאר אכלוס של בוזון אחד באתר $j-1$, שלושה בוזונים באתר $j$ ואפס באתר $j+1$.}
+\label{fig:fock-oscillators}
+\end{figure}
+
+מצב בסיס כללי במרחב פוק (מצב פוק) נבנה באמצעות הפעלת אופרטורי היצירה על מצב הוואקום $|0\rangle$ (המקיים $a_j|0\rangle = 0$ לכל $j$). למשל, המצב המתואר באיור~\ref{fig:fock-oscillators} הוא
+\begin{equation}
+\label{eq:fock-state-example}
+|\dots, 1, 3, 0, \dots\rangle = \dots \frac{a_{j-1}^\dagger}{\sqrt{1!}}\, \frac{(a_j^\dagger)^3}{\sqrt{3!}} \dots |0\rangle,
+\qquad
+|n_1, n_2, \dots\rangle = \prod_j \frac{(a_j^\dagger)^{n_j}}{\sqrt{n_j!}}|0\rangle.
+\end{equation}
+אוסף כל מצבי פוק $\{|\{n_j\}\rangle\}$ מהווה בסיס אורתונורמלי ושלם במרחב הילברט הרב-גופי (מכפלה טנזורית של מרחבי הילברט של המתנדים השונים), כך שכל מצב כללי ניתן לפרישה כ-$|\Psi\rangle = \sum_{\{n_j\}} c_{n_1,n_2,\dots}|n_1,n_2,\dots\rangle$.
+
+\subsection[מצבים קוהרנטיים בוזוניים ותכונותיהם]{מצבים קוהרנטיים בוזוניים ותכונותיהם\timestamp{00:15:34}}
+
+במקום לעבוד ישירות בבסיס פוק הבדיד, נוח בהרבה לבנות את אינטגרל המסלול בבסיס של \textbf{מצבים קוהרנטיים} (\textenglish{coherent states}). נתמקד תחילה במתנד הרמוני בודד עם אופרטורי סולם $a, a^\dagger$ המקיימים $[a, a^\dagger] = 1$.
+
+להלן ההגדרה ותכונות היסוד של המצב הקוהרנטי הבוזוני.
+
+\begin{defbox}[breakable=false]{מצב קוהרנטי בוזוני (אופן בודד)}
+\textbf{מצב קוהרנטי} $|\phi\rangle$ (כאשר $\phi \in \mathbb{C}$ הוא מספר רגיל, \textenglish{$c$-number}) מוגדר כמצב עצמי ימני של אופרטור ההשמדה $a$:
+\begin{equation}
+\label{eq:coherent-def}
+|\phi\rangle \equiv e^{\phi a^\dagger}|0\rangle = \sum_{n=0}^{\infty} \frac{\phi^n}{n!}(a^\dagger)^n |0\rangle, \qquad a|\phi\rangle = \phi|\phi\rangle.
+\end{equation}
+מצמידות הרמיטית מתקבל מצב עצמי שמאלי של $a^\dagger$, ומגזירה ישירה מתקבל ייצוג דיפרנציאלי של $a^\dagger$:
+\begin{equation}
+\label{eq:coherent-props}
+\langle\phi| a^\dagger = \langle\phi|\bar\phi \quad (\bar\phi \equiv \phi^*), \qquad a^\dagger|\phi\rangle = \frac{\partial}{\partial\phi}|\phi\rangle.
+\end{equation}
+\end{defbox}
+
+ייצוגו של $a^\dagger$ כנגזרת $\partial/\partial\phi$ מזכיר את הייצוג של התנע $\hat{p} = -i\partial/\partial x$ בבסיס המיקום, שכן $a$ ו-$a^\dagger$ אינם חילופיים בדומה ל-$\hat{x}$ ו-$\hat{p}$. היעדר הגורם $i$ בנגזרת נובע מכך ש-$[a,a^\dagger] = 1$ (ולא $i$), והוא מתיישב עם העובדה שאופרטורי הסולם $a, a^\dagger$ אינם הרמיטיים.
+
+\begin{aibox}[breakable=false]{הוכחת המשוואה העצמית $a|\phi\rangle = \phi|\phi\rangle$ באינדוקציה}
+נשתמש בזהות החילוף $a(a^\dagger)^n = n(a^\dagger)^{n-1} + (a^\dagger)^n a$, המוכחת באינדוקציה מתוך $a a^\dagger = 1 + a^\dagger a$:
+\begin{itemize}
+  \item \textbf{בסיס ($n=1,2$):} עבור $n=1$ הזהות היא $aa^\dagger = 1 + a^\dagger a$. עבור $n=2$:
+  \[
+    a(a^\dagger)^2 = (1 + a^\dagger a)a^\dagger = a^\dagger + a^\dagger(1 + a^\dagger a) = 2a^\dagger + (a^\dagger)^2 a.
+  \]
+  \item \textbf{צעד האינדוקציה ($n \to n+1$):} בהנחת הזהות עבור $n$,
+  \[
+    a(a^\dagger)^{n+1} = \bigl[n(a^\dagger)^{n-1} + (a^\dagger)^n a\bigr] a^\dagger
+    = n(a^\dagger)^n + (a^\dagger)^n(1 + a^\dagger a) = (n+1)(a^\dagger)^n + (a^\dagger)^{n+1}a.
+  \]
+\end{itemize}
+כעת מפעילים את $a$ על טור הטיילור של $|\phi\rangle$ (האיבר $n=0$ מתאפס כי $a|0\rangle = 0$):
+\[
+  a|\phi\rangle = \sum_{n=0}^{\infty} \frac{\phi^n}{n!}\, a(a^\dagger)^n |0\rangle
+  = \sum_{n=1}^{\infty} \frac{\phi^n}{(n-1)!} (a^\dagger)^{n-1}|0\rangle
+  = \phi \sum_{m=0}^{\infty} \frac{\phi^m}{m!} (a^\dagger)^m |0\rangle = \phi|\phi\rangle.
+\]
+\end{aibox}
+
+\paragraph{חפיפה ושלמות-יתר (\textenglish{Overcompleteness}).}
+נחשב את המכפלה הפנימית בין שני מצבים קוהרנטיים $|\theta\rangle$ ו-$|\phi\rangle$. בפרישת האקספוננט לטור והפעלת כל $a^\dagger$ שמאלה על $\langle\theta|$ לפי משוואה~\eqref{eq:coherent-props} מקבלים:
+\begin{equation}
+\label{eq:coherent-overlap}
+\langle\theta|\phi\rangle = \langle\theta| e^{\phi a^\dagger} |0\rangle = e^{\bar\theta\phi}\langle 0|0\rangle = e^{\bar\theta\phi}.
+\end{equation}
+בפרט, הנורמה בריבוע של מצב קוהרנטי אינה $1$, אלא
+\begin{equation}
+\label{eq:coherent-norm}
+\langle\phi|\phi\rangle = e^{|\phi|^2}.
+\end{equation}
+חשוב לשים לב כי $\langle\theta|\phi\rangle = e^{\bar\theta\phi}$ לעולם אינו מתאפס עבור $\theta \neq \phi$! בניגוד לאופרטור הרמיטי, שמשפט שטורם--ליוביל מבטיח לו בסיס עצמי אורתוגונלי ושלם, האופרטור $a$ אינו הרמיטי, ומצביו העצמיים יוצרים \textbf{בסיס שלם-יתר} (\textenglish{overcomplete basis}) ולא אורתוגונלי. המשמעות המעשית היא שבהטלות ובפירוקי יחידה יש לשאת גורם נרמול אקספוננציאלי מתאים.
+
+\subsection[פירוק היחידה והכללה למערכת מרובת אופנים]{פירוק היחידה והכללה למערכת מרובת אופנים\timestamp{00:22:34}}
+
+בבסיס שלם ואורתונורמלי $\{|n\rangle\}$, אופרטור היחידה נרשם כסכום בעל משקל אחיד $\idop = \sum_n |n\rangle\langle n|$ (שבייצוג המיקום $\psi_n(x) = \langle x|n\rangle$ מתלכד עם זהות השלמות $\sum_n \psi_n(x)\psi_n^*(x') = \delta(x-x')$). מכיוון שהמצבים הקוהרנטיים רציפים ($\phi \in \mathbb{C}$) ושלמים-יתר עם נורמה $e^{|\phi|^2}$, הסכום הופך לאינטגרל דו-ממדי על המישור המרוכב עם משקל דעיכה $e^{-|\phi|^2}$.
+
+להלן נוסחת פירוק היחידה למצב קוהרנטי בודד.
+
+\begin{defbox}[breakable=false]{פירוק היחידה (\textenglish{Resolution of Identity}) בבסיס קוהרנטי בוזוני}
+עבור אופן בוזוני בודד מתקיים
+\begin{equation}
+\label{eq:boson-res-id}
+\int \frac{d\bar\phi\, d\phi}{\pi}\, e^{-|\phi|^2} |\phi\rangle\langle\phi| = \idop,
+\end{equation}
+כאשר מוסכמת האינטגרציה במישור המרוכב $\phi = x + iy$ ($x, y \in \mathbb{R}$) היא $d\bar\phi\, d\phi \equiv dx\, dy$, והגורם $1/\pi$ מאזן את האינטגרל הגאוסי הדו-ממדי $\int_{-\infty}^\infty dx \int_{-\infty}^\infty dy\, e^{-(x^2+y^2)} = \pi$.
+\end{defbox}
+
+ניתן לאמת את~\eqref{eq:boson-res-id} ישירות באמצעות חישוב אלמנטי המטריצה של האופרטור באגף שמאל בבסיס פוק האורתונורמלי $\{|m\rangle\}$. ראשית, מ-$|m\rangle = \frac{(a^\dagger)^m}{\sqrt{m!}}|0\rangle$ ו-$\langle m|n\rangle = \delta_{mn}$ מתקבלת החפיפה בין מצב פוק למצב קוהרנטי:
+\begin{equation}
+\label{eq:fock-coherent-overlap}
+\langle m|\phi\rangle = \sum_{n=0}^{\infty} \frac{\phi^n}{n!}\langle m|(a^\dagger)^n|0\rangle
+= \sum_{n=0}^{\infty} \frac{\phi^n}{\sqrt{n!}}\langle m|n\rangle = \frac{\phi^m}{\sqrt{m!}},
+\qquad
+\langle\phi|n\rangle = \frac{\bar\phi^n}{\sqrt{n!}}.
+\end{equation}
+הצבת~\eqref{eq:fock-coherent-overlap} לתוך אלמנט המטריצה ומעבר לקואורדינטות קוטביות $\phi = r e^{i\alpha}$ ($dx\,dy = r\,dr\,d\alpha$) מניבים:
+\begin{align}
+\langle m|\left(\int \frac{d\bar\phi\, d\phi}{\pi}\, e^{-|\phi|^2} |\phi\rangle\langle\phi|\right)|n\rangle
+&= \frac{1}{\sqrt{m!\,n!}} \int \frac{dx\,dy}{\pi}\, e^{-(x^2+y^2)} (x+iy)^m (x-iy)^n \nonumber \\
+&= \frac{1}{\sqrt{m!\,n!}} \int_0^\infty \frac{r\,dr}{\pi}\, e^{-r^2} r^{m+n} \underbrace{\int_0^{2\pi} d\alpha\, e^{i(m-n)\alpha}}_{2\pi\,\delta_{mn}} \nonumber \\
+&= \frac{\delta_{mn}}{n!} \int_0^\infty du\, u^n e^{-u} = \frac{\delta_{mn}}{n!}\, n! = \delta_{mn},
+\label{eq:res-id-proof}
+\end{align}
+כאשר הוצב $u = r^2$ ($du = 2r\,dr$). מכיוון שאלמנטי המטריצה זהים ל-$\delta_{mn}$ בבסיס שלם, האופרטור הוא אכן אופרטור היחידה $\idop$.
+
+\paragraph{הכללה ל-$N$ אופנים בוזוניים.}
+במערכות רב-גופיות כגון על-מוליכים (שבהם יש כמספר אבוגדרו של זוגות קופר), מגדירים וקטור מצבים קוהרנטיים $\boldsymbol{\phi} = (\phi_1, \phi_2, \dots, \phi_N)$ עם מכפלה פנימית $\bar{\boldsymbol{\phi}}\cdot\boldsymbol{\phi} = \sum_{j=1}^N |\phi_j|^2$. כל הזהויות מתכללות באופן ישיר כמכפלה על פני האופנים:
+\begin{align}
+|\phi\rangle &= e^{\sum_j \phi_j a_j^\dagger}|0\rangle, &
+\langle\phi| &= \langle 0| e^{\sum_j \bar\phi_j a_j}, \label{eq:multi-coherent} \\
+\langle\theta|\phi\rangle &= e^{\sum_j \bar\theta_j \phi_j}, &
+\int d(\bar\phi,\phi)\, e^{-\sum_j |\phi_j|^2} |\phi\rangle\langle\phi| &= \idop,
+\qquad d(\bar\phi,\phi) \equiv \prod_j \frac{d\bar\phi_j\, d\phi_j}{\pi}. \label{eq:multi-res-id}
+\end{align}
+
+\subsection[ערכי תצפית, סידור נורמלי ועקבה של אופרטור]{ערכי תצפית, סידור נורמלי ועקבה של אופרטור\timestamp{00:39:52}}
+
+נבחן עתה מערכת בוזונים ברצף בממד כללי $d$, שבה אופרטור השדה $a^\dagger(x)$ יוצר בוזון במיקום $x \in \mathbb{R}^d$. יתרון מרכזי של קוונטיזציה שנייה הוא הקלות שבה עובדים בצבר הגראנד-קנוני (עם מספר חלקיקים משתנה ופוטנציאל כימי $\mu$). ההמילטוניאן הגראנד-קנוני הכללי עם אינטראקציה דו-גופית $V(x-x')$ נרשם (ביחידות $\hbar=1$):
+\begin{equation}
+\label{eq:boson-H-cont}
+\hat{H} = \int d^d x\; a^\dagger(x)\!\left(-\frac{\nabla^2}{2m} - \mu\right) a(x)
++ \frac{1}{2}\int d^d x \int d^d x'\; a^\dagger(x) a^\dagger(x') V(x - x') a(x') a(x).
+\end{equation}
+נשים לב כי $\hat{H}$ כתוב ב\textbf{סידור נורמלי} (\textenglish{normal ordering}): כל אופרטורי היצירה $a^\dagger$ ממוקמים משמאל לכל אופרטורי ההשמדה $a$. הכללת המצב הקוהרנטי לרצף היא
+\begin{equation}
+\label{eq:cont-coherent}
+|\psi\rangle = e^{\int d^d x\; \psi(x) a^\dagger(x)}|0\rangle,
+\end{equation}
+כאשר $\psi(x)$ היא פונקציית שדה מרוכבת רגילה (לכל נקודה $x$ מותאם ערך עצמי קוהרנטי $\psi(x)$).
+
+מכיוון שהמצבים $|\psi\rangle$ אינם מנורמלים, ערך התצפית של $\hat{H}$ מחייב חלוקה בנורמה $\langle\psi|\psi\rangle = e^{\int d^d x\, |\psi(x)|^2}$. בזכות הסידור הנורמלי, כל $a(x)$ פועל ימינה על $|\psi\rangle$ ומניב $\psi(x)$, וכל $a^\dagger(x)$ פועל שמאלה על $\langle\psi|$ ומניב $\bar\psi(x)$:
+\begin{align}
+\frac{\langle\psi|\hat{H}|\psi\rangle}{\langle\psi|\psi\rangle}
+&= H[\bar\psi,\psi] \nonumber \\
+&= \int d^d x\; \bar\psi(x)\!\left(-\frac{\nabla^2}{2m} - \mu\right)\psi(x)
++ \frac{1}{2}\int d^d x \int d^d x'\; \bar\psi(x)\bar\psi(x') V(x-x') \psi(x')\psi(x).
+\label{eq:H-expectation}
+\end{align}
+
+\begin{rulebox}[breakable=false]{כלל אצבע: אלמנטי מטריצה של אופרטור מסודר נורמלית}
+עבור \textbf{כל} אופרטור מסודר נורמלית $\hat{O}(a^\dagger, a)$, החלפת האופרטורים במספרי \textenglish{$c$-numbers} מניבה מיד:
+\begin{equation}
+\label{eq:normal-ordered-rule}
+\frac{\langle\psi_1|\hat{O}(a^\dagger,a)|\psi_2\rangle}{\langle\psi_1|\psi_2\rangle} = O[\bar\psi_1, \psi_2]
+\quad\Longleftrightarrow\quad
+\langle\psi_1|\hat{O}|\psi_2\rangle = e^{\bar\psi_1 \cdot \psi_2}\, O[\bar\psi_1, \psi_2],
+\end{equation}
+כאשר $\bar\psi_1\cdot\psi_2$ מסמן מכפלה פנימית ($\sum_j \bar\psi_{1,j}\psi_{2,j}$ בבדיד או $\int d^d x\, \bar\psi_1(x)\psi_2(x)$ ברצף). אם האופרטור אינו מסודר נורמלית, יש לסדרו נורמלית תחילה באמצעות יחסי החילוף!
+\end{rulebox}
+
+\paragraph{עקבה של אופרטור בבסיס קוהרנטי.}
+תהי $\{|n\rangle\}$ מערכת שלמה כלשהי (למשל מצבי פוק). העקבה של אופרטור $\hat{O}$ היא $\mathrm{Tr}\,\hat{O} = \sum_n \langle n|\hat{O}|n\rangle$. נכניס את פירוק היחידה~\eqref{eq:multi-res-id} לפני $\hat{O}$ וננצל את העובדה שעבור בוזונים המספרים $\langle n|\psi\rangle$ ו-$\langle\psi|\hat{O}|n\rangle$ הם \textenglish{$c$-numbers} חילופיים:
+\begin{align}
+\mathrm{Tr}\,\hat{O}
+&= \sum_n \int d(\bar\psi,\psi)\, e^{-|\psi|^2} \langle n|\psi\rangle \langle\psi|\hat{O}|n\rangle \nonumber \\
+&= \int d(\bar\psi,\psi)\, e^{-|\psi|^2} \langle\psi|\hat{O}\!\left(\sum_n |n\rangle\langle n|\right)\!|\psi\rangle
+= \int d(\bar\psi,\psi)\, e^{-|\psi|^2} \langle\psi|\hat{O}|\psi\rangle.
+\label{eq:boson-trace}
+\end{align}
+כאן $|\psi|^2 \equiv \bar\psi\cdot\psi$ היא המכפלה הפנימית המתאימה. נשים לב שכאשר $\hat{O}$ עצמו מסודר נורמלית, הצבת $\langle\psi|\hat{O}|\psi\rangle = e^{|\psi|^2} O[\bar\psi,\psi]$ מתוך~\eqref{eq:normal-ordered-rule} מצמצמת את הגורם $e^{-|\psi|^2}$ ומותירה $\mathrm{Tr}\,\hat{O} = \int d(\bar\psi,\psi)\, O[\bar\psi,\psi]$ (אילו היה מדובר באופרטור כללי שאינו מסודר נורמלית, כמו $e^{-\beta\hat{H}}$, שומרים על הצורה הכללית~\eqref{eq:boson-trace} לפני הפירוק בזמן מדומה).
+
+% ============================================================
+% CHAPTER 3: FERMIONS, GRASSMANN ALGEBRA & GAUSSIAN INTEGRALS
+% ============================================================
+\clearpage
+\section{פרמיונים, אלגברת גרסמן ואינטגרלים גאוסיים}
+
+\subsection[סימטריזציה, אנטי-חילופיות והצורך במספרי גרסמן]{סימטריזציה, אנטי-חילופיות והצורך במספרי גרסמן\timestamp{00:56:15}}
+
+כעת עוברים מבוזונים ל\textbf{פרמיונים} — חלקיקי החומר כגון אלקטרונים, המתוארים בידי אופרטורי השמדה ויצירה $c_j, c_j^\dagger$. ההבדל המהותי הוא החלפת יחסי החילוף ב\textbf{יחסי אנטי-חילוף}:
+\begin{equation}
+\label{eq:fermion-anticomm}
+\{c_j, c_i^\dagger\} \equiv c_j c_i^\dagger + c_i^\dagger c_j = \delta_{ij}, \qquad
+\{c_j, c_i\} = 0, \qquad \{c_j^\dagger, c_i^\dagger\} = 0.
+\end{equation}
+מיידית מן היחס האחרון עבור $i = j$ נובע $(c_j^\dagger)^2 = 0$, וכן $c_j^2 = 0$. תוצאה זו היא ביטויו האלגברי של \textbf{עקרון האיסור של פאולי}: כל מצב פרמיוני $j$ יכול להיות מאוכלס רק באפס חלקיקים או בחלקיק אחד ($n_j \in \{0, 1\}$), ומרחב הילברט של אופן בודד הוא דו-ממדי בלבד ($\{|0\rangle, |1\rangle\}$).
+
+המקור הפיזיקלי לסימטריזציה (בבוזונים) ולאנטי-סימטריזציה (בפרמיונים) הוא \textbf{אי-ההבחנה בין חלקיקים זהים}. חלקיקים קוונטיים זהים אינם נושאים תגי שם — אין משמעות לקרוא לחלקיק אחד "יוסי" ולאחר "רחל". אם מחליפים בין מיקומיהם של שני חלקיקים זהים בפונקציית הגל הרב-גופית $\Psi(x_1, x_2, \dots)$, המצב הפיזיקלי חייב להישאר זהה. מאחר שכל הגדלים המדידים במכניקת הקוונטים תלויים במכפלות $\Psi^*\Psi$, מותר לפונקציית הגל לצבור פאזה של $+1$ (בוזונים, סימטרית) או $-1$ (פרמיונים, אנטי-סימטרית). באנטי-סימטריה, כאשר $x_1 = x_2$ מקבלים $\Psi = -\Psi$ ולכן $\Psi = 0$ — שוב עקרון פאולי. שמירת הסימטריה או האנטי-סימטריה בקוונטיזציה ראשונה היא מסורבלת מאוד, ואילו בקוונטיזציה שנייה היא נאכפת אוטומטית על ידי יחסי החילוף והאנטי-חילוף של אופרטורי היצירה.
+
+ננסה כעת להגדיר מצב קוהרנטי פרמיוני $|\eta\rangle$ כמצב עצמי של אופרטור ההשמדה:
+\begin{equation}
+\label{eq:fermion-coherent-req}
+c_j |\eta\rangle = \eta_j |\eta\rangle.
+\end{equation}
+מיד מתגלה שמספרים מרוכבים רגילים (\textenglish{$c$-numbers}) אינם יכולים לשמש כערכים העצמיים $\eta_j$! אכן, מצד אחד $c^2|\eta\rangle = 0$ (כי $c^2 = 0$), ומצד שני $c^2|\eta\rangle = \eta^2|\eta\rangle$, מה שדורש $\eta^2 = 0$. באופן דומה, עבור שני אופנים שונים:
+\begin{equation}
+\label{eq:grassmann-motivation}
+\eta_1 \eta_2 |\eta_1, \eta_2\rangle = c_1 c_2 |\eta_1, \eta_2\rangle = - c_2 c_1 |\eta_1, \eta_2\rangle = -\eta_2 \eta_1 |\eta_1, \eta_2\rangle.
+\end{equation}
+לכן נדרשים אובייקטים מתמטיים חדשים המקיימים אנטי-חילופיות ביניהם:
+\begin{equation}
+\label{eq:grassmann-def}
+\eta_i \eta_j = -\eta_j \eta_i \quad\Longleftrightarrow\quad \{\eta_i, \eta_j\} = 0 \implies \eta_i^2 = 0.
+\end{equation}
+
+\subsection[תכונות אלגברת גרסמן]{תכונות אלגברת גרסמן\timestamp{01:08:55}}
+
+למזלם של הפיזיקאים, המתמטיקאים פיתחו "מספרים" אנטי-חילופיים כאלה עוד לפני לידת מכניקת הקוונטים (במסגרת בחינת האקסיומות של שדה אלגברי והרפיית דרישת החילופיות) — אלו הם \textbf{משתני גרסמן} (\textenglish{Grassmann variables}). אף שהם נשמעים מוזרים ומאיימים במבט ראשון, החשבון האינפיניטסימלי במשתני גרסמן \emph{פשוט בהרבה} מהחשבון הרגיל: בגלל $\eta_i^2 = 0$, כל פונקציה אנליטית נקטעת לפולינום סופי, וכל פונקציה של משתנה יחיד היא ליניארית לחלוטין!
+
+ארבע תכונות היסוד של אלגברת גרסמן מרוכזות להלן.
+
+\begin{defbox}[breakable=false]{כללי היסוד של אלגברת גרסמן}
+עבור אוסף משתני גרסמן $\{\eta_1, \dots, \eta_N\}$ המקיימים $\eta_i\eta_j = -\eta_j\eta_i$ (ולכן $\eta_i^2 = 0$):
+\begin{enumerate}
+  \item \textbf{פונקציות (פיתוח טיילור סופי):} כל פונקציה אנליטית מוגדרת דרך טור טיילור שלה, הנגמר לכל היותר בסדר $N$:
+  \[
+    f(\eta_1,\dots,\eta_N) = \sum_{n=0}^{N} \sum_{j_1,\dots,j_n=1}^{N} \frac{1}{n!} \left.\frac{\partial^{(n)} f}{\partial\eta_{j_1}\cdots\partial\eta_{j_n}}\right|_0 \eta_{j_1}\cdots\eta_{j_n}.
+  \]
+  בפרט, עבור משתנה יחיד: $f(\eta) = f_0 + f_1 \eta$, ו-$e^{a\eta} = 1 + a\eta$.
+  \item \textbf{גזירה שמאלית:} $\dfrac{\partial \eta_j}{\partial \eta_i} = \delta_{ij}$, וכאשר גוזרים מכפלה יש להזיז תחילה את המשתנה $\eta_i$ שמאלה תוך איסוף סימני מינוס על כל מעבר דרך משתנה גרסמן אחר (למשל $\frac{\partial}{\partial\eta_1}(\eta_2\eta_1) = -\eta_2$).
+  \item \textbf{אינטגרציית ברזין (\textenglish{Berezin integration}):} מוגדרת כאופרטור ליניארי המקיים
+  \begin{equation}
+  \label{eq:berezin-int}
+  \int d\eta_i = 0, \qquad \int d\eta_i\, \eta_i = 1 \quad\Longrightarrow\quad \int d\eta\, f(\eta) = \int d\eta\,(f_0 + f_1\eta) = f_1 = \frac{\partial f}{\partial\eta}.
+  \end{equation}
+  כלומר, במשתני גרסמן \textbf{אינטגרציה זהה לגזירה}! בנוסף, הדיפרנציאלים עצמם אנטי-חילופיים: $\{d\eta_i, d\eta_j\} = 0$ ו-$\{d\eta_i, \eta_j\} = 0$.
+  \item \textbf{אנטי-חילופיות עם אופרטורים פרמיוניים:} משתני גרסמן אנטי-חילופיים גם עם אופרטורי ההשמדה והיצירה הפרמיוניים:
+  \begin{equation}
+  \label{eq:grassmann-fermion-anticomm}
+  \{c_j, \eta_i\} = \{c_j^\dagger, \eta_i\} = 0.
+  \end{equation}
+\end{enumerate}
+\end{defbox}
+
+\subsection[אינטגרלים גאוסיים: בוזונים מול פרמיונים]{אינטגרלים גאוסיים: בוזונים מול פרמיונים\timestamp{01:14:30}}
+
+הכלי החישובי המרכזי ביותר באינטגרלי מסלול חופשיים (וקוואדרטיים) הוא \textbf{האינטגרל הגאוסי הרב-ממדי}. נשווה בין הגרסה הבוזונית לגרסה הפרמיונית.
+
+\paragraph{האינטגרל הגאוסי הבוזוני.}
+תהי $A$ מטריצה הרמיטית חיובית לחלוטין בגודל $N \times N$ (או באופן כללי יותר, מטריצה שחלקה ההרמיטי חיובי לחלוטין, לצורך התכנסות). נבקש לחשב:
+\begin{equation}
+\label{eq:boson-gaussian-start}
+I_B(A) \equiv \int d(\bar\phi, \phi)\, e^{-\bar\phi^T A \phi}
+= \int \left(\prod_{j=1}^N \frac{d\bar\phi_j\, d\phi_j}{\pi}\right) \exp\!\left(-\sum_{i,j=1}^N \bar\phi_i A_{ij} \phi_j\right).
+\end{equation}
+מכיוון ש-$A$ הרמיטית, ניתן ללכסן אותה באמצעות מטריצה אוניטרית $W$:
+\[
+  W^\dagger A W = D = \mathrm{diag}(\varepsilon_1, \varepsilon_2, \dots, \varepsilon_N), \qquad \varepsilon_j > 0.
+\]
+מגדירים משתנים חדשים $\psi = W^\dagger \phi$ (ולכן $\bar\psi = \bar\phi W$). הטרנספורמציה אוניטרית ($|\det W| = 1$), ולכן היעקוביאן שווה ל-$1$ והאינטגרל מתפרק למכפלת $N$ אינטגרלים גאוסיים דו-ממדיים בלתי תלויים:
+\begin{equation}
+\label{eq:boson-gaussian-result}
+I_B(A) = \prod_{j=1}^N \int \frac{d\bar\psi_j\, d\psi_j}{\pi}\, e^{-\varepsilon_j |\psi_j|^2}
+= \prod_{j=1}^N \frac{1}{\varepsilon_j} = \frac{1}{\det A}.
+\end{equation}
+נזכור כי $\int \frac{dx\,dy}{\pi}\, e^{-\varepsilon(x^2+y^2)} = \frac{1}{\varepsilon}$, ולכן הגורם $1/\pi$ במידה מצטמצם בדיוק.
+
+\paragraph{האינטגרל הגאוסי הפרמיוני (גרסמן).}
+נבחן תחילה זוג משתני גרסמן $\bar\eta, \eta$ (שני יוצרים בלתי תלויים באלגברת גרסמן) ומספר מרוכב $a \in \mathbb{C}$. כאן לא משתמשים באינטגרציה גאוסית אנליטית, אלא דווקא ב\textbf{פיתוח טיילור}, הנגמר באיבר הראשון משום ש-$\eta^2 = \bar\eta^2 = 0$:
+\begin{equation}
+\label{eq:grassmann-gauss-1d}
+\int d\bar\eta\, d\eta\, e^{-\bar\eta a \eta}
+= \int d\bar\eta\, d\eta\, (1 - a \bar\eta \eta)
+= -a \int d\bar\eta\, d\eta\, \bar\eta \eta
+= +a \int d\bar\eta\,\bar\eta \int d\eta\,\eta = a.
+\end{equation}
+במעבר השלישי החלפנו את סדרם של $d\eta$ ו-$\bar\eta$, מה שצבר סימן מינוס (אנטי-חילופיות) וביטל את המינוס שלפני $a$. שים לב שאין כאן שום גורם $\pi$ — ואין גם דרישת חיוביות על $a$!
+
+עבור מטריצה $A$ כללית בגודל $N \times N$ ומידת אינטגרציה $d(\bar\eta,\eta) \equiv \prod_{j=1}^N d\bar\eta_j\, d\eta_j$, מעבר לבסיס המלכסן $\psi = W^\dagger \eta$, $\bar\psi = \bar\eta W$ (עם יעקוביאן $1$ לטרנספורמציה אוניטרית) מניב את המכפלה:
+\begin{equation}
+\label{eq:fermion-gaussian-result}
+I_F(A) \equiv \int d(\bar\eta,\eta)\, e^{-\sum_{i,l}\bar\eta_i A_{il} \eta_l}
+= \prod_{j=1}^N \int d\bar\psi_j\, d\psi_j\, e^{-\varepsilon_j \bar\psi_j \psi_j}
+= \prod_{j=1}^N \varepsilon_j = \det A.
+\end{equation}
+מעניין לציין הבחנה חשובה: בהקשר של פונקציות גל רב-גופיות, פונקציית גל של פרמיונים חופשיים היא \textbf{דטרמיננטת סלייטר} (כי כל תמורה נושאת סימן $\pm 1$), בעוד שהמקבילה הבוזונית שלה היא \textbf{פרמננטה} (\textenglish{permanent}, שבה כל הסימנים חיוביים). לעומת זאת, באינטגרל הגאוסי, ההבדל בין בוזונים לפרמיונים אינו מעבר מדטרמיננטה לפרמננטה, אלא היפוך החזקה של הדטרמיננטה: $(\det A)^{-1}$ לבוזונים לעומת $(\det A)^{+1}$ לפרמיונים!
+
+\subsection[מצבים קוהרנטיים פרמיוניים וחפיפתם]{מצבים קוהרנטיים פרמיוניים וחפיפתם\timestamp{01:29:45}}
+
+מצוידים באלגברת גרסמן, ניתן לבנות במפורש את המצב הקוהרנטי הפרמיוני עבור אופן בודד $c, c^\dagger$:
+\begin{equation}
+\label{eq:fermion-coherent-def}
+|\eta\rangle \equiv e^{-\eta c^\dagger}|0\rangle = (1 - \eta c^\dagger)|0\rangle = |0\rangle - \eta|1\rangle.
+\end{equation}
+אימות המשוואה העצמית מיידי בעזרת $\{c, \eta\} = 0$ ו-$\eta^2 = 0$:
+\begin{equation}
+\label{eq:fermion-coherent-eigen}
+c|\eta\rangle = c(|0\rangle - \eta|1\rangle) = -c\eta|1\rangle = +\eta c|1\rangle = \eta|0\rangle = \eta(|0\rangle - \eta|1\rangle) = \eta|\eta\rangle.
+\end{equation}
+באופן דומה מגדירים את מצב הברא (המצב העצמי השמאלי של $c^\dagger$ עם ערך עצמי $\bar\eta$):
+\begin{equation}
+\label{eq:fermion-bra-def}
+\langle\eta| \equiv \langle 0| e^{-c\bar\eta} = \langle 0| e^{\bar\eta c} = \langle 0|(1 + \bar\eta c) = \langle 0| + \bar\eta\langle 1| = \langle 0| - \langle 1|\bar\eta, \qquad \langle\eta| c^\dagger = \langle\eta|\bar\eta.
+\end{equation}
+(השוויון האחרון נובע מכך ש-$\langle 1| = \langle 0|c$ נושא זוגיות פרמיונית שלילית ולכן אנטי-חילופי עם $\bar\eta$, כלומר $\bar\eta\langle 1| = -\langle 1|\bar\eta$; בדיקה ישירה: $\langle\eta|c^\dagger = -\langle 1|\bar\eta c^\dagger = +\langle 1|c^\dagger\bar\eta = \langle 0|\bar\eta = \langle\eta|\bar\eta$.)
+
+נחשב כעת במפורש את החפיפה $\langle\eta_1|\eta_2\rangle$ בין שני מצבים קוהרנטיים פרמיוניים:
+\begin{align}
+\langle\eta_1|\eta_2\rangle
+&= \langle 0| e^{-c\bar\eta_1} e^{-\eta_2 c^\dagger}|0\rangle
+= \langle 0|(1 - c\bar\eta_1)(1 - \eta_2 c^\dagger)|0\rangle \nonumber \\
+&= 1 + \langle 0| c\bar\eta_1 \eta_2 c^\dagger |0\rangle
+= 1 + \bar\eta_1 \eta_2 \langle 0| c c^\dagger |0\rangle
+= 1 + \bar\eta_1 \eta_2 = e^{\bar\eta_1 \eta_2}.
+\label{eq:fermion-overlap}
+\end{align}
+במעבר מהשורה הראשונה לשנייה הזזנו את $c$ ימינה פעמיים — מעבר ל-$\bar\eta_1$ ומעבר ל-$\eta_2$ — ולכן צברנו $(-1)^2 = +1$, ולאחר מכן השתמשנו ב-$cc^\dagger = 1 - c^\dagger c$ ובעובדה ש-$c|0\rangle = 0$. התוצאה $e^{\bar\eta_1\eta_2}$ זהה בצורתה לנוסחה הבוזונית~\eqref{eq:coherent-overlap}! כך גם פירוק היחידה הפרמיוני (ללא $1/\pi$):
+\begin{equation}
+\label{eq:fermion-res-id}
+\int d\bar\eta\, d\eta\, e^{-\bar\eta\eta} |\eta\rangle\langle\eta| = \idop.
+\end{equation}
+
+\begin{aibox}[breakable=false]{מהו $\bar\eta$? מדוע אין מדובר בצמוד מרוכב ממשי}
+באלגברת גרסמן (שאינה שדה $\mathbb{C}$ אלא אלגברה חיצונית מעל $\mathbb{C}$), אין מושג מובנה של "חלק ממשי" ו"חלק מדומה" ליוצר $\eta$, ולכן $\bar\eta$ אינו מתקבל מצמידות מרוכבת רגילה של $\eta$. במקום זאת, לכל אופן פרמיוני מקצים \textbf{זוג יוצרי גרסמן בלתי תלויים} $\eta$ ו-$\bar\eta$ המקיימים $\{\eta,\bar\eta\} = 0$, ומוגדרת עליהם פעולת אינוולוציה פורמלית (צמידות הרמיטית של האלגברה) המעבירה $\eta \leftrightarrow \bar\eta$, $c \leftrightarrow c^\dagger$, והופכת את סדר המכפלה: $(\eta c^\dagger)^\dagger = c\bar\eta$. בכך מובטח ש-$\langle\eta| = (|\eta\rangle)^\dagger$ יקיים $\langle\eta|c^\dagger = \langle\eta|\bar\eta$, ובו בזמן האינטגרציה $\int d\bar\eta\, d\eta$ מתבצעת כשני אינטגרלי ברזין עצמאיים לחלוטין.
+\end{aibox}
+
+טבלה~\ref{tab:boson-vs-fermion} מסכמת את ההקבלה המלאה בין הפורמליזם הבוזוני לפורמליזם הפרמיוני.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{R{5.6cm} R{5.4cm} R{4.0cm}}
+\toprule
+\textbf{פרמיונים ($\xi = -1$)} & \textbf{בוזונים ($\xi = +1$)} & \textbf{תכונה} \\
+\midrule
+$\{c_i, c_j^\dagger\} = \delta_{ij},\; \{c_i, c_j\} = 0$ & $[a_i, a_j^\dagger] = \delta_{ij},\; [a_i, a_j] = 0$ & אלגברת אופרטורים \\
+$n_j \in \{0, 1\}$ (עקרון פאולי) & $n_j \in \{0, 1, 2, \dots\}$ & אכלוס למצב \\
+משתני גרסמן אנטי-חילופיים $\eta_j, \bar\eta_j$ & מספרי \textenglish{$c$-numbers} מרוכבים $\phi_j, \bar\phi_j$ & משתני שדה \\
+$|\eta\rangle = e^{-\sum_j \eta_j c_j^\dagger}|0\rangle$ & $|\phi\rangle = e^{\sum_j \phi_j a_j^\dagger}|0\rangle$ & מצב קוהרנטי \\
+$\langle\eta_1|\eta_2\rangle = e^{\sum_j \bar\eta_{1,j}\eta_{2,j}}$ & $\langle\theta|\phi\rangle = e^{\sum_j \bar\theta_j\phi_j}$ & חפיפה בין מצבים \\
+$d(\bar\eta,\eta) = \prod_j d\bar\eta_j\,d\eta_j$ & $d(\bar\phi,\phi) = \prod_j \frac{d\bar\phi_j\,d\phi_j}{\pi}$ & מידת אינטגרציה \\
+$\det A$ (לכל $A$) & $(\det A)^{-1}$ ($A$ חיובית לחלוטין) & אינטגרל גאוסי \\
+אנטי-מחזוריים: $\psi(\beta) = -\psi(0)$ & מחזוריים: $\psi(\beta) = +\psi(0)$ & תנאי שפה בזמן מדומה \\
+\bottomrule
+\end{tabular}
+\caption{השוואה מרוכזת בין הפורמליזם הקוהרנטי לבוזונים ולפרמיונים.}
+\label{tab:boson-vs-fermion}
+\end{table}
+
+% ============================================================
+% CHAPTER 4: FIELD INTEGRAL OF THE QUANTUM PARTITION FUNCTION
+% ============================================================
+\clearpage
+\section{אינטגרל השדה של פונקציית החלוקה הקוונטית}
+
+\subsection[פונקציית החלוקה כעקבה ומעבר לבסיס פוק]{פונקציית החלוקה כעקבה ומעבר לבסיס פוק\timestamp{01:40:20}}
+
+כעת מחברים את כלל הכלים שפותחו כדי לרשום את \textbf{פונקציית החלוקה הגראנד-קנונית} של מערכת רב-גופית (בוזונית או פרמיונית) כאינטגרל שדה. ביחידות טבעיות ($k_B = 1$, $\beta = 1/T$) פונקציית החלוקה מוגדרת כעקבה:
+\begin{equation}
+\label{eq:Z-def}
+Z = \mathrm{Tr}\!\left(e^{-\beta(\hat{H} - \mu\hat{N})}\right) = \sum_n \langle n| e^{-\beta(\hat{H} - \mu\hat{N})} |n\rangle.
+\end{equation}
+מדוע ההגדרה כעקבה מתאימה למכניקה סטטיסטית קוונטית? אילו היינו מלכסנים את $\hat{K} \equiv \hat{H} - \mu\hat{N}$ במצבים עצמיים רב-גופיים $|j\rangle$ בעלי ערכים עצמיים $E_j - \mu N_j$, העקבה הייתה הופכת לסכום בולצמן המוכר $\sum_j e^{-\beta(E_j - \mu N_j)}$. בזכות \textbf{אי-תלות העקבה בבסיס} — עבור כל טרנספורמציה אוניטרית $W$, מציקליות העקבה מתקיים $\mathrm{Tr}(W^\dagger \hat{A} W) = \mathrm{Tr}(\hat{A} W W^\dagger) = \mathrm{Tr}\,\hat{A}$ — איננו צריכים לדעת את המצבים העצמיים של $\hat{H}$; מותר לחשב את העקבה בבסיס פוק $\{|n\rangle\}$ ומשם לעבור לבסיס הקוהרנטי.
+
+\subsection[סימן החילוף הפרמיוני בעקבה (הפרמטר $\xi$)]{סימן החילוף הפרמיוני בעקבה (הפרמטר $\xi$)\timestamp{01:46:10}}
+
+נכניס את פירוק היחידה הקוהרנטי $\idop = \int d(\bar\psi,\psi)\, e^{-\bar\psi\psi} |\psi\rangle\langle\psi|$ (כאשר $\bar\psi,\psi$ מסמנים שדות בוזוניים או פרמיוניים כאחד) אל תוך~\eqref{eq:Z-def}:
+\begin{equation}
+\label{eq:Z-res-id-insert}
+Z = \int d(\bar\psi,\psi)\, e^{-\bar\psi\psi} \sum_n \langle n|\psi\rangle \langle\psi| e^{-\beta(\hat{H}-\mu\hat{N})} |n\rangle.
+\end{equation}
+במקרה הבוזוני ($\xi = +1$), האמפליטודות $\langle n|\psi\rangle$ ו-$\langle\psi|e^{-\beta\hat{K}}|n\rangle$ הן \textenglish{$c$-numbers} חילופיים, ולכן ניתן להחליף מיד את סדרן ולהוציא את הסכום $\sum_n |n\rangle\langle n| = \idop$.
+
+אולם במקרה הפרמיוני ($\xi = -1$), החלפת הסדר בין $\langle n|\psi\rangle$ ל-$\langle\psi|e^{-\beta\hat{K}}|n\rangle$ כרוכה בהעברת משתני גרסמן זה על פני זה! עבור אופן פרמיוני בודד ($n \in \{0,1\}$) ובהיעדר אופרטור בתווך, חישוב ישיר לפי~\eqref{eq:fermion-coherent-def} ו-\eqref{eq:fermion-bra-def} מניב:
+\[
+  \langle 0|\psi\rangle = 1, \quad \langle\psi|0\rangle = 1, \qquad
+  \langle 1|\psi\rangle = \langle 1|(-\psi|1\rangle) = +\psi, \quad \langle\psi|1\rangle = +\bar\psi.
+\]
+(כאן נעזרנו ב-$\langle 1|\psi = -\psi\langle 1|$.) מכאן שבאכלוס $n=1$:
+\[
+  \langle 1|\psi\rangle\langle\psi|1\rangle = \psi\bar\psi = -\bar\psi\psi = \langle -\psi|1\rangle \langle 1|\psi\rangle,
+\]
+ואילו עבור $n=0$ מתקיים $\langle 0|\psi\rangle\langle\psi|0\rangle = 1 = \langle -\psi|0\rangle\langle 0|\psi\rangle$. איחוד שני המקרים באמצעות הפרמטר הבינארי $\xi = \pm 1$ ($\xi = +1$ לבוזונים, $\xi = -1$ לפרמיונים) נותן את נוסחת העקבה האחידה:
+\begin{equation}
+\label{eq:Z-unified-trace}
+Z = \int d(\bar\psi,\psi)\, e^{-\bar\psi\psi} \langle\xi\psi| e^{-\beta(\hat{H} - \mu\hat{N})} |\psi\rangle,
+\qquad
+\xi = \begin{cases} +1, & \hebmath{בוזונים}, \\ -1, & \hebmath{פרמיונים}. \end{cases}
+\end{equation}
+
+\begin{aibox}[breakable=false]{מדוע נוסחת העקבה האחידה תקפה גם בנוכחות אופרטור כללי $e^{-\beta(\hat{H}-\mu\hat{N})}$?}
+ההוכחה למקרה המלא עם אינטראקציות מרובות-אופנים מבוססת על \textbf{שימור זוגיות פרמיונית}: כל המילטוניאן פיזיקלי $\hat{H}$ (וכן $\hat{N}$ ו-$e^{-\beta(\hat{H}-\mu\hat{N})}$) הוא אופרטור בוזוני, הבנוי ממכפלות של מספר \emph{זוגי} של אופרטורים פרמיוניים $c, c^\dagger$, ולכן הוא שומר על זוגיות מספר הפרמיונים $(-1)^{\hat{N}}$.
+\begin{enumerate}
+  \item יהי $|n\rangle$ מצב פוק בעל מספר פרמיונים כולל $N_n$. בפיתוח $|\psi\rangle = e^{-\sum_j \psi_j c_j^\dagger}|0\rangle$, האמפליטודה $\langle n|\psi\rangle$ היא פולינום הומוגני ממעלה $N_n$ במשתני גרסמן $\{\psi_j\}$ — כלומר זוגיות הגרסמן שלה היא $(-1)^{N_n}$.
+  \item מכיוון ש-$\hat{O} = e^{-\beta(\hat{H}-\mu\hat{N})}$ שומר על זוגיות פרמיונית, המצב $\hat{O}|n\rangle$ שייך לאותו סקטור זוגיות $(-1)^{N_n}$, ולכן גם $\langle\psi|\hat{O}|n\rangle$ הוא בעל זוגיות גרסמן $(-1)^{N_n}$ במשתנים $\{\bar\psi_j\}$.
+  \item בעת החלפת סדר שני גורמים שזוגיות הגרסמן של כל אחד מהם היא $(-1)^{N_n}$, מצטבר הסימן $(-1)^{N_n \cdot N_n} = (-1)^{N_n}$:
+  \[
+    \langle n|\psi\rangle \langle\psi|\hat{O}|n\rangle = (-1)^{N_n} \langle\psi|\hat{O}|n\rangle \langle n|\psi\rangle.
+  \]
+  \item לבסוף, החלפת הסימן $\bar\psi \to -\bar\psi$ מכפילה כל איבר ממעלה $N_n$ ב-$\langle\psi|\hat{O}|n\rangle$ בדיוק ב-$(-1)^{N_n}$, כלומר $(-1)^{N_n}\langle\psi|\hat{O}|n\rangle = \langle -\psi|\hat{O}|n\rangle$. סכימה על $\sum_n |n\rangle\langle n| = \idop$ מניבה אפוא במדויק $\langle -\psi|\hat{O}|\psi\rangle$!
+\end{enumerate}
+\end{aibox}
+
+\subsection[רעיון אינטגרל המסלול של פיינמן ופירוק טרוטר]{רעיון אינטגרל המסלול של פיינמן ופירוק טרוטר\timestamp{01:59:45}}
+
+כדי להעריך את אלמנט המטריצה $\langle\xi\psi|e^{-\beta\hat{K}}|\psi\rangle$, מאמצים את רעיון \textbf{אינטגרל המסלול של פיינמן}. בחלקיק בודד בזמן ממשי $t$, אמפליטודת המעבר מ-$x_1$ ל-$x_2$ נרשמת כסכום על כל המסלולים האפשריים $x(t)$:
+\begin{equation}
+\label{eq:feynman-1p}
+\langle x_2| e^{-i\hat{H}t} |x_1\rangle = \int_{\substack{x(t_1)=x_1 \\ x(t_2)=x_2}} \mathcal{D}x\; e^{+i S[x(t)]},
+\end{equation}
+כאשר $\mathcal{D}x$ היא מידת האינטגרציה הפונקציונלית על כל המסלולים ו-$S[x(t)] = \int dt\, L(x,\dot{x})$ היא הפעולה הקלאסית. הרווח העצום הוא מעבר מאלגברת אופרטורים לא-חילופיים לעבודה עם \textbf{פונקציונלים} של פונקציות רגילות; המחיר הוא הצורך לבצע אינטגרציה על כלל תצורות המסלולים.
+
+הדרך הבונה את האינטגרל הזה היא \textbf{פיצול טרוטר} של אופרטור ההתפתחות ל-$N$ צעדים אינפיניטסימליים. בדומה לזמן ממשי $e^{-i\hat{H}t} = (e^{-i\delta\hat{H}})^N$, מפרקים כאן את משקל בולצמן ל-$N$ פרוסות של \textbf{זמן מדומה} ברוחב $\delta = \beta / N$:
+\begin{equation}
+\label{eq:trotter-split}
+e^{-\beta\hat{K}} = \left(e^{-\delta\hat{K}}\right)^N = \underbrace{e^{-\delta\hat{K}}\, e^{-\delta\hat{K}} \cdots e^{-\delta\hat{K}}}_{N\;\hebmath{פעמים}},
+\qquad \hat{K} \equiv \hat{H} - \mu\hat{N}, \qquad \delta = \frac{\beta}{N},
+\end{equation}
+ובסוף התהליך לוקחים את הגבול $N \to \infty$ ($\delta \to 0$). נשים לב כי לקיחת $N \to \infty$ אינה קשורה כלל ל"אפקט זנון הקוונטי": אפקט זנון נובע ממדידות השלכה תכופות, בעוד שאופרטור הצעד $e^{-\delta\hat{K}}$ אינו אופרטור הטלה — אדרבה, כאשר $\delta \to 0$ הוא מתקרב באופן חלק לאופרטור היחידה $\idop$.
+
+איור~\ref{fig:trotter-circle} ממחיש את הגיאומטריה של פיצול הזמן המדומה על פני המעגל התרמי $\tau \in [0,\beta]$, שבו העקבה סוגרת את המסלול בתנאי שפה מחזוריים לבוזונים ($\xi = +1$) ואנטי-מחזוריים לפרמיונים ($\xi = -1$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92]
+  % Thermal circle
+  \draw[navy, very thick] (0,0) circle (1.68cm);
+  % Slice markers around circle
+  \foreach \k/\ang/\lbl in {
+    0/90/{$\psi^{(0)}$},
+    1/40/{$\psi^{(1)}$},
+    2/-5/{$\psi^{(2)}$},
+    3/-50/{$\psi^{(3)}$},
+    5/-135/{$\psi^{(m)}$},
+    7/135/{$\psi^{(N-1)}$}
+  }{
+    \fill[burgundy] (\ang:1.68cm) circle (2.5pt);
+    \node[navy, font=\small] at (\ang:2.18cm) {\lbl};
+  }
+  % Dotted arc for remaining slices
+  \node[slate, font=\large] at (-92:2.05cm) {$\cdots$};
+  % Boundary condition cut & callout above circle right
+  \draw[ochre, very thick] (80:1.52cm) -- (80:1.84cm);
+  \node[ochre, align=center, font=\footnotesize, anchor=west] (bc) at (2.85, 1.48)
+    {\texthebrew{תנאי שפה של העקבה:}\\$\psi^{(N)} = \xi\,\psi^{(0)}$};
+  \draw[shortarrow, ochre] (bc.west) to[out=180, in=35] (78:1.86cm);
+  % Step size delta arc between 0 and 1 (clear of orange tick and label)
+  \draw[shortarrow, burgundy, thick] (76:1.48cm) arc (76:46:1.48cm);
+  \node[burgundy, font=\footnotesize] at (0.34, 0.96) {$\delta = \beta/N$};
+  % Center label
+  \node[slate, align=center, font=\small] at (0,-0.22)
+    {\texthebrew{המעגל התרמי}\\$\tau \in [0,\beta]$};
+  % Right box explaining matrix element (strictly clear of psi^(2))
+  \node[navy, align=center, font=\footnotesize, draw=navy!45, fill=navybg, rounded corners=2pt, inner sep=5pt, anchor=west] at (2.85, -0.45)
+    {\texthebrew{בכל פרוסה $m$:}\\$\langle\psi^{(m)}|e^{-\delta\hat{K}}|\psi^{(m-1)}\rangle$\\$\approx e^{-\delta K[\bar\psi^{(m)},\psi^{(m-1)}] + \bar\psi^{(m)}\psi^{(m-1)}}$};
+\end{tikzpicture}
+\end{english}
+\caption{פיצול טרוטר של פונקציית החלוקה על המעגל התרמי $\tau \in [0,\beta]$ ל-$N$ פרוסות ברוחב $\delta = \beta/N$. הכנסת $N-1$ פירוקי יחידה מצמידה לכל פרוסה מצב קוהרנטי $|\psi^{(m)}\rangle$, והעקבה כופה את תנאי השפה $\psi^{(N)} = \xi\psi^{(0)}$.}
+\label{fig:trotter-circle}
+\end{figure}
+
+\subsection[חישוב אלמנטי המטריצה בזמן מדומה והגבול הרציף]{חישוב אלמנטי המטריצה בזמן מדומה והגבול הרציף\timestamp{02:08:25}}
+
+מציבים את הפירוק~\eqref{eq:trotter-split} בתוך משוואה~\eqref{eq:Z-unified-trace}, ומכניסים בין כל שני גורמי $e^{-\delta\hat{K}}$ סמוכים פירוק יחידה חדש $\idop = \int d(\bar\psi^{(m)},\psi^{(m)})\,e^{-\bar\psi^{(m)}\psi^{(m)}}|\psi^{(m)}\rangle\langle\psi^{(m)}|$ (בסך הכול $N-1$ פירוקי יחידה עבור $m = 1, \dots, N-1$, נוסף על אינטגרל העקבה החיצוני $m = 0$). נמספר את הפרוסות מימין לשמאל כך שהזמן המדומה $\tau_m = m\delta$ גדל עם $m$, ונסמן $\psi^{(N)} \equiv \xi\psi^{(0)}$ ו-$\bar\psi^{(N)} \equiv \xi\bar\psi^{(0)}$:
+\begin{equation}
+\label{eq:Z-sliced}
+Z = \int \left(\prod_{m=0}^{N-1} d(\bar\psi^{(m)},\psi^{(m)})\right)
+e^{-\sum_{m=0}^{N-1} \bar\psi^{(m)}\psi^{(m)}}
+\prod_{m=1}^{N} \langle\psi^{(m)}| e^{-\delta\hat{K}} |\psi^{(m-1)}\rangle.
+\end{equation}
+
+כעת נחשב אלמנט מטריצה בודד $\langle\psi^{(m)}| e^{-\delta\hat{K}} |\psi^{(m-1)}\rangle$ כאשר $\hat{K} = \hat{H} - \mu\hat{N}$ מסודר נורמלית. בפיתוח האקספוננט לסדר ראשון ב-$\delta$:
+\begin{align}
+\langle\psi^{(m)}| e^{-\delta\hat{K}} |\psi^{(m-1)}\rangle
+&= \langle\psi^{(m)}| \bigl(\idop - \delta\hat{K} + O(\delta^2)\bigr) |\psi^{(m-1)}\rangle \nonumber \\
+&= \bigl(1 - \delta K[\bar\psi^{(m)},\psi^{(m-1)}] + O(\delta^2)\bigr) \langle\psi^{(m)}|\psi^{(m-1)}\rangle \nonumber \\
+&= \exp\!\Bigl(-\delta K[\bar\psi^{(m)},\psi^{(m-1)}] + \bar\psi^{(m)}\psi^{(m-1)} + O(\delta^2)\Bigr).
+\label{eq:single-slice}
+\end{align}
+כאן הגורם $\langle\psi^{(m)}|\psi^{(m-1)}\rangle = e^{\bar\psi^{(m)}\psi^{(m-1)}}$ נובע מאי-הנרמול של המצבים הקוהרנטיים (משוואות~\eqref{eq:coherent-overlap} ו-\eqref{eq:fermion-overlap}).
+
+\begin{rulebox}[breakable=false]{מדוע אי-אפשר היה לוותר על פיצול טרוטר?}
+לכאורה יכולנו לשאול: מדוע לא להעריך את $\langle\xi\psi|e^{-\beta\hat{K}}|\psi\rangle$ בבת אחת ללא פיצול ל-$N$ פרוסות? הסיבה המכריעה היא שאף על פי ש-$\hat{K}$ מסודר נורמלית, חזקותיו הגבוהות ($\hat{K}^2, \hat{K}^3, \dots$) \textbf{אינן מסודרות נורמלית}! לכן, אף ש-$\langle\psi_1|\hat{K}|\psi_2\rangle = K[\bar\psi_1,\psi_2]\,e^{\bar\psi_1\psi_2}$ מדויק, עבור הסדר השני מתקיים:
+\[
+  \langle\psi_1|\hat{K}^2|\psi_2\rangle \neq \bigl(K[\bar\psi_1,\psi_2]\bigr)^2\, e^{\bar\psi_1\psi_2}.
+\]
+פיצול הזמן המדומה ל-$N \to \infty$ פרוסות ברוחב $\delta = \beta/N$ דוחק את ההבדל לסדר $O(\delta^2)$ בכל פרוסה, כך שהשגיאה המצטברת על פני $N$ פרוסות היא $N \cdot O(\delta^2) = O(\beta^2/N) \to 0$.
+\end{rulebox}
+
+נציב את~\eqref{eq:single-slice} בחזרה ב-\eqref{eq:Z-sliced}. נשים לב כי $\bar\psi^{(N)}\psi^{(N)} = \xi^2 \bar\psi^{(0)}\psi^{(0)} = \bar\psi^{(0)}\psi^{(0)}$, ולכן ניתן להחליף את האינדקס $m=0$ ב-$m=N$ בסכום המנרמל $-\sum_{m=1}^{N}\bar\psi^{(m)}\psi^{(m)}$. צירוף האקספוננטים נותן את האקשן הבדיד:
+\begin{align}
+Z &= \lim_{N \to \infty} \int_{\psi^{(N)} = \xi\psi^{(0)}} \left(\prod_{m=1}^{N} d(\bar\psi^{(m)},\psi^{(m)})\right) \nonumber \\
+  &\quad\times \exp\!\left\{-\delta \sum_{m=1}^{N} \left[ \bar\psi^{(m)} \frac{\psi^{(m)} - \psi^{(m-1)}}{\delta} + K[\bar\psi^{(m)},\psi^{(m-1)}] \right]\right\}.
+\label{eq:Z-discrete-action}
+\end{align}
+נראה כי האיבר הדינמי $\bar\psi^{(m)}(\psi^{(m)} - \psi^{(m-1)})$ נוצר בדיוק משילוב שני מקורות: האיבר $-\bar\psi^{(m)}\psi^{(m)}$ מגיע מפירוק היחידה, ואילו האיבר $+\bar\psi^{(m)}\psi^{(m-1)}$ מגיע מחפיפת המצבים הקוהרנטיים $\langle\psi^{(m)}|\psi^{(m-1)}\rangle$.
+
+בגבול הרציף $\delta \to 0$, $N \to \infty$ (כאשר $\tau = m\delta \in [0,\beta]$, $\delta\sum_m \to \int_0^\beta d\tau$, ו-$\frac{\psi^{(m)}-\psi^{(m-1)}}{\delta} \to \partial_\tau\psi(\tau)$), מתקבל אינטגרל השדה של פונקציית החלוקה הקוונטית, שיהווה את נקודת המוצא להרצאה הבאה (ניתוח תכונות הפעולה, תדירויות מצוברה, סכומי מצוברה ופונקציות גרין).
+
+\begin{defbox}[breakable=false]{אינטגרל השדה האוקלידי של פונקציית החלוקה (גבול הרצף)}
+פונקציית החלוקה הגראנד-קנונית של מערכת בוזונים ($\xi = +1$) או פרמיונים ($\xi = -1$) ניתנת כאינטגרל מסלול בזמן מדומה $\tau \in [0,\beta]$:
+\begin{equation}
+\label{eq:Z-continuum}
+Z = \int_{\substack{\psi(\beta) = \xi\psi(0) \\ \bar\psi(\beta) = \xi\bar\psi(0)}} \mathcal{D}[\bar\psi,\psi]\; e^{-S[\bar\psi,\psi]},
+\end{equation}
+כאשר הפעולה האוקלידית היא
+\begin{equation}
+\label{eq:euclidean-action}
+S[\bar\psi,\psi] = \int_0^\beta d\tau \Bigl[\bar\psi(\tau)\,\partial_\tau\psi(\tau) + H[\bar\psi(\tau),\psi(\tau)] - \mu N[\bar\psi(\tau),\psi(\tau)]\Bigr].
+\end{equation}
+\end{defbox}
+
+\end{document}

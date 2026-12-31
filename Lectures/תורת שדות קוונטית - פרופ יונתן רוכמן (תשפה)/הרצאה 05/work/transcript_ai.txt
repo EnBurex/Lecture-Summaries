@@ -1,0 +1,768 @@
+[00:00:00]
+[Lecturer]: ...of $\Sigma$. Okay, but first things first, we're not even close to that, so let's start from reminding ourselves what we did last time. So last time we were talking about Feynman diagrams and perturbation theory.
+
+[00:00:35]
+[Lecturer]: So, specifically, we looked at this $\phi^4$ field theory with a real scalar field. Okay? And then we added an interaction term. And we said that Feynman diagrams are a tool to compute things perturbatively around some free model. Okay? So specifically, this is what we would call $\mathcal{L}_0$, this is what we would call $\mathcal{L}_{\mathrm{int}}$,
+
+[00:01:15]
+[Lecturer]: and then, you know, we can look at all sorts of correlation functions, but the simplest one we can imagine is computing this kind of correlation function, which we will denote by $D(q)$, okay? This is the bosonic correlation function, and we discussed the fact that we can write this as a field integral: $\int D\phi \sum_{n=0}^{\infty} \frac{(-1)^n}{n!} S_{\mathrm{int}}^n e^{-S_0}$.
+
+[00:02:05]
+[Lecturer]: And then we can... Okay, then the general philosophy of perturbation theory would be to divide things into powers of $\lambda$, to say that $D(q)$ is something like some power series: $\sum_\ell \lambda^\ell D_\ell(q)$. Okay? And then we assume that this power series gives us some sort of analytic function which we can somehow guess from this sum. This is the philosophy behind perturbation theory. Okay, whether it's convergent or not convergent, that's what we're going to do.
+
+[00:03:05]
+[Lecturer]: So then what I showed you last time was we said, okay, let's consider the powers we can look at. So the lowest power was... Okay, yeah, so the lowest power is $n = 1$, okay? Then we have some sort of expectation value... Oh! Ah, Jesus, you didn't stop me. This is of course wrong, right? Why is this wrong?
+
+[00:03:50]
+[Student]: No $i$.
+[Lecturer]: I? No, no $i$. Well, this is like a thermal average, let's say it's...
+[Student]: [inaudible comment about $\phi$ / normalization]
+[Lecturer]: Okay, that's another thing. No, the point is that this is supposed to be a correlation function. So these fields should appear here somewhere. And also we need to indeed normalize. So it should look like $\frac{1}{Z}$, the functional integral of $\phi$, then we have $\phi_q \phi_{-q}$, and then we have this infinite series.
+
+[00:05:00]
+[Lecturer]: Okay? So then at $n = 1$, just to remind you, for example, we would have something like $\phi_q \phi_{-q}$, and then this guy is something like an integral, say $dk_1 \, dk_2 \, dk_3 \, dk_4$, all of these guys are $(2\pi)^4$, times $\delta(k_1 + k_2 + k_3 + k_4)$, right? We have minus—minus $1$, that's also there—and then we have $\frac{\lambda}{4!}$, and then we have $\phi(k_1) \phi(k_2) \phi(k_3) \phi(k_4)$.
+
+[00:06:05]
+[Lecturer]: Okay, and then we can use Wick's theorem. So basically there are two very distinct ways we can... Oh, right, so Wick's theorem tells us that any $n$-point correlation function, and we showed that last time, you can break into a bunch of two-point correlation functions. Now there are two very distinct diagrams that we can consider. We can make contractions like this and then, I don't know, something like that, okay? Which would look like this and that, right?
+
+[00:06:55]
+[Lecturer]: Or we could equivalently connect, say, this guy to here, this guy to here, and these guys, which would look something like this diagram. Okay? And then... Yeah. So here, for example, we have something like $q$, $q$, and then some internal momentum—we can call it say $k_3$ if you like, because it's one of these guys. And here we just have $q$, and then this guy would be I don't know like $k_1$ and this would be $k_3$, if you want to read the diagram.
+
+[00:08:05]
+[Lecturer]: Ah, there are no arrows, by the way. In a moment we'll have arrows when we get to complex fields. But for real fields, you draw them without any direction; there is no meaning for an incoming or outgoing line. Okay, and then this kind of diagram we can describe it... So what it actually—the way we can interpret this diagram—is that these lines here are kind of incoming and outgoing; they connect to the fields that we want to compute the expectation value of.
+
+[00:08:55]
+[Lecturer]: And these internal momenta, what is known as undetermined momenta, this is a momentum that, you see, this $k_3$ is not something that we can determine based on momentum conservation, and therefore we need to sum over it. So this eventually becomes some integral $\int \frac{d^3 k}{2\pi}$—sorry, $d$, let's call it $d+1$, $\int \frac{d^{d+1} k}{(2\pi)^{d+1}}$—and then we have say $D_0(k)$. Okay? And then there is a $\lambda$ here.
+
+[00:09:50]
+[Lecturer]: Okay. Now you can ask where this $4!$ went, and it went because if you think about it for a moment, there are actually four different ways of distributing... Wait, sorry. Now we can actually count the combinatorical factor. So in principle there should be a $4!$ here. But then we said that there's another parameter which we denoted by $Q$, okay? And $Q$ is all the different combinations in which we can contract these guys. And yeah. So let's see. Yeah, so there might be a factor of $1/2$ here.
+
+[00:11:05]
+[Lecturer]: So in principle we know that this guy, say I choose one of these guys, so it can connect to any of these four. That gives me $4$, and then this guy can connect to any of the three that's left. So that gives me $4 \times 3$, right? But then these two, it doesn't matter if I connect this to this or this to that. Okay? And that's very important. And the way you can view it is you could imagine that you denote this by $1, 2, 3,$ and $4$, okay? This is not the same combinatorical arrangement like say $4, 1, 2, 3$. Okay? It's also not the same combinatorical arrangement like say $1, 3, 2, 4$, okay? These are not the same.
+
+[00:12:00]
+[Lecturer]: But it is the same as $1, 4$, right, $3, 2$. These are the same; there is no difference between them. In fact, the fact that I flattened this diagram to a two-dimensional sheet has no meaning. I can take this thing and rotate it; it's still the same diagram, doesn't matter. Directions have no meaning. And therefore it tells me that I only have $4 \times 3$. So in this case $Q$ is $4 \times 3$, and I'm left with a factor of $2$ here. So actually there's a factor of $1/2$ in this diagram.
+
+[00:12:40]
+[Lecturer]: Okay, and we called this parameter, we said that $\frac{Q}{4!}$ is what we denote by $S$, is in this case $1/2$. Okay, and then we wrote these Feynman rules... We wrote these Feynman rules, and they list something like this: one, each propagator is...
+
+[00:14:20]
+[Lecturer]: By the way, here I didn't write these external Green's functions. I can add them, they're trivial. So in principle there's $D_0^2 \times q$, okay? Two: each vertex like this is equal to $-\lambda$, $2\pi$, $3d$... What is that? Ah, I know, okay.
+
+[00:15:30]
+[Lecturer]: Okay. Three: impose momentum conservation on each vertex. Four: integrate over all undetermined momenta. And then five was figure out the symmetry factor.
+
+[00:16:30]
+[Lecturer]: Okay. So then I stopped last class—we looked at a few examples. So the first example we looked at was this example. So we spent some time on this example, and then we saw that... we saw a few things. We saw, first of all, that when we take down these powers of the interaction, there is this $n!$, and we saw that the $n!$ always cancels between the different ways in which we can arrange the vertices. Like, you see, there are basically three copies of this vertex in this case. We could put, you know, the first one here, the second one here, and the third one there, or the other way around. This we don't need to worry about; it always cancels with the factorial, and this is general for all models. Okay?
+
+[00:17:55]
+[Lecturer]: Then the second thing is that we have this $4!$ guy. So in this case, you know, we have—if we compare things to $(4!)^3$—but we want to understand what is this $Q$, or $S$ if you like, it's the same thing. And that will come by, you know, the best way to do it is to calculate which kind of switches that you make don't make any difference. So, you know, if I denote this by $1, 2, 3,$ and $4$, then you can see that switching between $2$ and $3$ doesn't make any difference. So that's going to reduce one factor of $2$.
+
+[00:18:35]
+[Lecturer]: Okay, now here, if I write $1, 2, 3, 4$, then again switching between $2$ and $3$... let me see... So that's one thing. So I can switch between $2$ and $3$ and it doesn't matter. Then I can call this $5, 6, 7,$ and $8$, and then here you see there is another thing that I can... So first of all, of course, switching between $7$ and $8$, exactly like switching between $2$ and $3$, is the same thing. Yeah, so that's one thing, but another thing is that switching between $2$ and $3$ and also between $5$ and $6$
+
+[00:19:30]
+[Lecturer]: also removes a factor of $2$. So I counted $2, 2, 2,$ and another $2$. So that gives me... what? Did I miss something? It's supposed to be $1/8$. Maybe I mixed it up. $2 \times 2 \times 2$ is $8$. Yeah, that's true, but I didn't... Let's look at it again. Let's denote these guys. So let's call this—here the internal momentum is $q$, this is $p$, and this is $l$. Let me wipe out these guys. Let's work through this carefully.
+
+[00:20:30]
+[Lecturer]: So we said that in the $q$—in this $q$ guy—exactly as before as for this diagram, okay, we get a factor of $1/2$. Now, in principle, here we also have a factor of $1/2$. Ah, I see! Different ways to place contractions in the $p$ vertex... Oh, I see. Okay. So yeah, so what I said before wasn't exactly correct. Here $l$—$l$ is exactly like $q$, because I can just rotate it around. But $p$, I can't just rotate it around, because this, you know, the vertex—this vertex here—kind of depends, you see, how I contract...
+
+[00:21:55]
+[Lecturer]: You know, you can think about it like this: it's like let's say this line and this line and this line and this line are four $\phi$'s. So I can basically take this—so let's say this is $1, 2, 3,$ and $4$—I can just, you know, put it like this, place it like this, place it like this, and every one of these configurations is different, right? Because you see, I can have this... Okay, maybe I'll draw it. So I can basically have $1, 2, 3,$ and $4$, which would be $1, 2, 3, 4$; then I have $3, 1, 2, 4$; then I have $4, 3, 2, 1$; and then the last one would be $1, 4, 3, 2$, right?
+
+[00:22:55]
+[Lecturer]: And each one of these are not equivalent. You know, you can't compensate with any of these rearrangements with twisting this around. Okay? But what you can do... what you can do... $1, 2, 3$... what you should... what you can do is you could simultaneously...
+
+[00:23:55]
+[Lecturer]: Yeah. You know what, maybe the best way to do it is let's actually write these two vertices. So let's—let me do this. Basically, I know I'm very confusing; I want it to be clear. So let's say this is $1, 2, 3,$ and $4$, and then this is like $5, 6, 7, 8$.
+
+[00:24:10]
+[Lecturer]: Then we have something like $\phi_1, \phi_2, \phi_3, \phi_4, \phi_5, \phi_6, \phi_7, \phi_8$. And now we want to find—so we have two external lines. So, you know, I can choose... So I know that the $L$ vertex, this guy, is going to connect within itself somewhere, and this guy is going to connect outwards. So I can choose, you know, this thing and I can choose any of them, so it's going to be $4$, and then I'm going to choose the second one—the second one is going to be $3$. So just its connection outside is $4 \times 3$. Okay? So these guys, they connect outwards. Okay?
+
+[00:24:55]
+[Student]: Symmetry between... Wait.
+[Lecturer]: What?
+[Student]: The first symmetry between the other two? Because you can switch, right?
+[Lecturer]: Yeah. So now, okay. So now the point is I can choose which ones I'm going to connect here, so I can choose either this pair, this pair, this pair, or that pair. So that gives me a factor of $4$, right? Again, I can choose to connect this and that... Sorry, I can connect—I can choose any of the $4$, and then connect it to any of the $3$. So then I get another factor of $4 \times 3$. You understand? So then I chose these two. And now I have this. So I can choose this... So I know I need to connect...
+
+[00:25:50]
+[Lecturer]: Sorry, I took $1$ and $4$. Okay, never mind, let's put this: $4$, there's $2$. So then $4$ connects to $5$, and $3$ connects to $6$. Okay, good. So now this thing, I could have chosen to do it this way, okay? Or I could equivalently—
+[Student]: There's a switch.
+[Lecturer]: Yeah. I could equivalently have done this to that, and this to that. Okay, but because of the shape of the diagram, this has to be a connection between vertices. So $1$ to $4$ is one vertex, and $5$ to $8$ is the second vertex. Okay, so now let's see, so that gives us $\times 2$. Is there any other way I could have done it? $3$ to $6$, yeah, okay.
+
+[00:26:45]
+[Student]: Maybe it's another way. It's like $(4!)^2$, and then you need to divide by $2$, because you don't want to count twice.
+[Lecturer]: It's like $4!$...
+[Student]: Yeah, if you think about two separate bubbles, just bubbles.
+[Lecturer]: Yes, $4!$.
+[Student]: And we have two bubbles.
+[Lecturer]: Yes.
+[Student]: It's $(4!)^2$, but I don't want to count twice, so we need to divide by $2$.
+[Lecturer]: It's not—I'm not sure I understand, because this is very confusing. Yeah. Maybe it's not a good way of explaining it.
+
+[00:27:40]
+[Student]: There is a method I saw on Stack Exchange.
+[Lecturer]: There's what?
+[Student]: A method I saw on Stack Exchange.
+[Lecturer]: Yes.
+[Student]: So basically, the external lines are distinguishable and all, and the internal lines are indistinguishable.
+[Lecturer]: Yes.
+[Student]: So you start by a certain external line, then you count all the ways that you can connect it. So here basically it's $3 \times 4$, because—
+
+[00:28:35]
+[Lecturer]: Yeah. We're talking about just this segment.
+[Student]: Yes. Okay, just...
+[Lecturer]: Okay, so this and this, we already said it's $4 \times 3$.
+
+[00:29:15]
+[Lecturer]: Because yeah, because you can connect any of these $4$, and then any of the remaining $3$. So I took $1$ and $2$. Now I'm left—here I need to connect internally also with the $5$. So I can choose any of them, any of the $4$, and connect it to any of the remaining $3$, so that gives me another factor of $4 \times 3$. Okay? And then I have $2$. Okay? Why do I have $2$? Because this internal vertex I can connect in these two ways. Okay? Now there is just one more symmetry which will reduce this number of $2$. That's the point. Now what is this symmetry?
+
+[00:30:10]
+[Lecturer]: The symmetry is some mutual exchange of... let me tell you, one moment... So it should be exchanging... let me see, $7$ and $8$.
+[Student]: Isn't it the same as the example we did before, when you exchange everything? Because...
+[Lecturer]: So you're saying I can take the whole thing and flip it?
+[Student]: Yes.
+
+[00:31:00]
+[Lecturer]: So that would be $4$ and $3$... Yeah, that's like exchanging $4$ and $3$, but then also exchanging $5$ and $6$.
+[Student]: And also $7$ and $8$.
+[Lecturer]: Also $7$ and $8$. Yes. But where did we count this? Ah, okay. Yeah. Yeah. So, exactly. So maybe that's the best way to think about it, that I can take this whole thing and flip everything together, it goes back to itself. So that gives me another factor of $1/2$, because of that thing. So eventually—now this guy, this guy gives $4 \times 3$ as before.
+
+[00:31:55]
+[Lecturer]: So we have $(4 \times 3) \times (4 \times 3) \times (4 \times 3)$, and you know, we should compare that to $(4!)^3$, and therefore you get $1/8$. That's how the $1/8$ works. Now I apologize that this is highly confusing, but I promise you that this is like—it's only super confusing for the scalar, the real scalar field. But once you go to complex fields—we'll do that in a moment—it becomes much simpler. But let's do a few examples, a few other examples, maybe it will help both of us learn how to do this properly. Okay? Questions about this? Did you want to comment something about Stack Exchange?
+
+[00:32:50]
+[Student]: Yeah, yeah, he has a method here.
+[Lecturer]: Okay.
+[Student]: So the method is: you start with the external lines, your external lines, because they are distinguishable.
+[Lecturer]: Yes.
+[Student]: And you take the first one, you try connecting it to all—you count all the possible connections, which is to the points. Then you take the second one, and again you do the possible connections that gives you the same diagram as you have. And then you have the internal lines, and you also count the connections. And—
+[Lecturer]: That's basically what we did. What we did here was exactly this counting. The only thing that was non-trivial is this factor of $1/2$.
+
+[00:33:45]
+[Student]: I think...
+[Lecturer]: So the $1/2$ comes from the fact that, you see, when I say—when I say... You see, for example, let's start from this guy. When I say that I have here $4 \times 3$, okay? I'm basically selecting any of this, so I selected $8$, and then I connected it to $7$. And I counted it as $4 \times 3$ because I could have chosen $5, 6, 7$, or $8$, okay, and connected it to, you know, any of the remaining $3$. Okay? But then I also counted this thing internally, with all these combinatorial contributions.
+
+[00:34:35]
+[Lecturer]: But within all these combinatorial contributions, I could have actually chosen another configuration where I didn't choose $8$ to connect to $7$, but say $7$ connected to $8$, and then, you know, connect all these appropriately in a way that in the end would be equivalent, which is exactly, you know, switching this, switching this, and switching this. All of them.
+[Student]: I think $7$ connected to $8$ and $8$ connected to $7$ is the same thing, because it doesn't have...
+[Lecturer]: Yeah, that's true, that's true. $7$ and $8$—you're right, $7$ and $8$ is not important. This guy is important. Yeah. So if I switch this and switch this together...
+
+[00:35:25]
+[Student]: Yes, also I think you could switch between the point of $5, 6$ and $8, 7$, and the vertex of $1, 2, 3, 4$.
+[Lecturer]: Wait, what? You can switch between the vertex of $1, 2, 3, 4$ and $5, 6$? No, no, no, no. That's already counted in this thing. So there's a $3!$, which comes from the fact that I could put the $Q$ vertex here—what we call this, $P$ vertex—the $P$ vertex here and the $L$ vertex here, or I could reshuffle them in all possible ways, and that gives me the $3!$. That's not the origin of this. Okay, the origin is this switching. Now, I agree with you, and you can see this also from the diagram, that I can take this and... let me think about it for a moment.
+
+[00:36:15]
+[Lecturer]: Because in principle, we're comparing everything to $4!$, that's the point. So, you know, this $7, 5, 6$, and $8$, we're counting all the, you know—I wrote them before—there are like these four clock states that I can consider, which is like $(5, 6, 8, 7)$, $(7, 5, 6, 8)$, then I have $(8, 7, 5, 6)$, and then the last one is $(6, 8, 7, 5)$. Now let's see, there should be something which is equivalent to switching... All these different combinations that we chose should be compensated...
+
+[00:37:10]
+[Student]: To get the symmetry factor, like you divide it by $(4!)^3$?
+[Lecturer]: Sorry, what am I doing? I'm talking nonsense, forget about this. This is bullshit, this is just four combinations and there are many more. What?
+[Student]: To get the symmetry factor, you divide by $(4!)^3$?
+[Lecturer]: Yes.
+[Student]: Okay.
+[Lecturer]: Yeah. Yeah, yeah, I'm comparing it because the diagram—you see, every order of the diagram comes with a $4!$.
+[Student]: Okay, but then the symmetry factor is $4!$?
+
+[00:38:05]
+[Lecturer]: No, the symmetry factor—this is $Q$.
+[Student]: Okay, yes.
+[Lecturer]: This is—so $S$ is $Q / (4!)^3$, which is $1/8$. So this diagram will come with a $1/8$ factor.
+[Student]: This isn't $Q$, you're missing one of the $4 \times 3$.
+[Lecturer]: Yeah, yeah, yeah.
+[Student]: Okay, fine.
+[Lecturer]: This is from this, yes. Okay. But it's still annoying me that I don't understand where did I double count.
+[Student]: The what?
+[Lecturer]: There—okay, again, what was our logic?
+
+[00:38:55]
+[Lecturer]: Our logic was—let's go over it again. So this $4 \times 3$ is trivial, it's just this thing. Okay?
+[Student]: I think what's annoying me—maybe it's connected—is that you split this diagram and I'm not sure it's allowed.
+[Lecturer]: No, I don't have to split the diagram. I don't have to split the diagram. We don't have to split the diagram. Okay. So, you see, the point is that—you see, these two configurations are not equivalent, okay? So let's imagine that this vertex has $1, 2, 3, 4$ possible combinations. Okay? So I can choose, you know... okay.
+
+[00:39:45]
+[Lecturer]: Let's denote this by $1, 2, 3$, and $4$, and, you know, decide that this line is $A$, this line is $B$, this line is $C$, and this line is $D$. So I can assign like $1$ to $A$, $2$ to $B$, and so on and so forth, but I can choose it any other way. So I can—you know, the first one I choose, I have four different options where I can place it. Then I'm left with three remaining ones; I can put the three anywhere I want. Okay? And then presumably, you know, a good way of thinking about it is that you have something like $\phi_1, \phi_2, \phi_3, \phi_4$, and then two of them need to go out—these are these two lines—and then two of them need to connect.
+
+[00:40:35]
+[Lecturer]: So, you know, you can decide any of the four and take it out, so that gives you $4$ combinations. Then any of the three, that gives you $3$. And then you're left with these two. But the point is that it doesn't matter if I connect $3$ to $4$ or $4$ to $3$, it's the same thing. So that means that here you get only $4 \times 3$. And this is this first $4 \times 3$. Okay? Now we do this guy. Okay? So this guy, what my claim was, that we can basically start from the top, from the $7$ and $8$. Again, as before, I can choose...
+
+[00:41:25]
+[Lecturer]: Okay, you know what, okay, I can choose any of these four and connect them to any of these three. So just this connection gives me $4 \times 3$, right? Then where did we get another $4 \times 3$?
+[Student]: From the $1$ and $2$.
+[Lecturer]: Ah, from the $1$ and $2$, yes. So this $1$ and $2$ also, how they connect outside gives me $4 \times 3$. And then I'm remaining with this, but somehow this thing, despite the fact that naively you have these two contractions, they're basically equivalent. That's the point. Now they should be equivalent the same way, you know, here, that you can connect $3$ to $4$.
+
+[00:42:20]
+[Lecturer]: So it just tells me that connecting $4$ to $6$ and $3$ to $5$ is actually the same as connecting $4$ to $5$ and $3$ to $6$. I think the way to maybe think about it is that you can... Yeah, you can think about—you know, because this switching basically is like saying that this part connects here and this part connects here, or twisting it around.
+[Student]: Like the middle.
+[Lecturer]: The middle, yeah. But if you twist only the middle, you see it does look like two different combinations, but somehow it was also important to switch the top. I don't know. Of course connecting $7$ to $8$ is the same. Okay, I don't know, maybe I'll have to get back to you on a rigorous way on how to get this $1/2$, but...
+
+[00:43:15]
+[Student]: It's the same as how we explained the first example, where you had $2$ and $3$, and when you switch them you get the $1/2$ factor.
+[Lecturer]: Yes, it's exactly the same, but the difference is that here it's obvious also from the contraction.
+[Student]: Yes.
+[Lecturer]: Because contracting $3$ to $4$ is exactly like contracting $4$ to $3$, so it doesn't matter. So it's not like you really have two combinations. So you just get $4 \times 3$. But here it does look like we have two different ways to contract. You see you have this one and this one, and they look different.
+
+[00:44:05]
+[Lecturer]: But somehow they become equivalent if, you know, I can switch—I can switch $3$ and $4$, I think it's like, and switch $5$ and $6$...
+[Student]: But you do get the factor of $\times 2$ from...
+[Lecturer]: Oh, yeah, yeah, I think this is the point. The point is that you can switch these and switch these.
+[Student]: Yes, exactly. And then the entire middle part gets switched. Say, counting twice, so one divided...
+[Lecturer]: Yeah. Yeah, another way of thinking... yeah. Okay. No, the reason you divide by $2$... okay, how do I explain that we divide by $2$?
+[Student]: Because for me the $2$ is more trivial than the $1/2$.
+[Lecturer]: This $2$?
+[Student]: Yes.
+[Lecturer]: Yeah, yeah, the $1/2$, yeah, it's the only part that's not trivial.
+
+[00:44:55]
+[Lecturer]: Okay, let's not spend the whole lecture on this. I'll get back to you and try to find a more rigorous way of deriving this, but let's look at a few more examples.
+[Student]: I think the Stack Exchange answer is like kind of...
+[Lecturer]: Is what?
+[Student]: So you like do this and you get to the right answer.
+[Lecturer]: And what is the answer?
+[Student]: $8$... $1/8$.
+[Lecturer]: Yeah, but again, what is the algorithm that I need to do in order to always get the right answer?
+[Student]: Just like, start with an external point, count all the ways it can connect to an internal point. Yes. And then go to the next one, and like for example here, let's take the left one, okay?
+
+[00:45:45]
+[Student]: The left one can connect to $3 \times 4$ options, because each vertex it can connect to $4$ options, right?
+[Lecturer]: This guy can connect in $4$ different ways times $3$ vertices. Okay.
+[Student]: And then the right one can connect only to $2$ vertices, because it can't connect to the same one that the first—
+[Lecturer]: You already chose. Okay.
+[Student]: Yeah, so you have $2 \times 4$, right?
+[Lecturer]: Okay.
+[Student]: Now to connect the two vertices...
+[Lecturer]: So $4 \times 3 \times 4 \times 2$.
+[Student]: And then you have two vertices that you need to connect, that's the middle—no, like this and this.
+[Lecturer]: No, no, the two vertices that you already connected to.
+[Student]: This?
+[Lecturer]: Yes, so the ways to connect them is $3$, because you can choose $3$ lines from the left one and $3$ lines from the other one, right? So it's $3 \times 3$.
+
+[00:46:40]
+[Lecturer]: $3$ that are left, not choosing this.
+[Student]: Yeah, yeah.
+[Lecturer]: So where did this $4 \times 2$ come from?
+[Student]: Because you already chose the first vertex, the left external line connected to the first vertex.
+[Lecturer]: This one.
+[Student]: Yes. So the second one has just $2$ vertices left, because it can't connect to the first vertex because of the way the diagram looks.
+[Lecturer]: Right. We already considered the exchange of $L, Q$, and $P$. That's $3!$.
+[Student]: No, so in this way you don't count... because then you take the number that you get and you divide it also by $n!$. And $n$ is... Ah, but it gets you the right answer. So okay, so then you have $3 \times 3$ because each of the two vertices that you chose at the beginning have $3$ left lines that you can connect—
+
+[00:47:35]
+[Lecturer]: Let's do this. Let's meet, you know, maybe next week or something, and you teach me, explain to me, maybe in the beginning of next lecture you can give like a 10-minute explanation on how to do this. But on the go it's a bit difficult.
+
+[00:48:05]
+[Lecturer]: Okay, but I'll still show you a few examples. So another example is this example. So this is like a single vertex where we fully contracted it. So this guy, you know, it comes with—so we need to compute, because we have only one vertex, it's $Q$ divided by $4!$. Okay?
+
+[00:48:20]
+[Lecturer]: So we can write like $\phi_1, \phi_2, \phi_3$, and $\phi_4$. And then, you know, I can choose any of the four connected to any of the three, right? So I have $4 \times 3$...
+
+[00:49:00]
+[Lecturer]: Ah.
+[Student]: What is $S$ in this case? Like you have three—$Q$ is $3$ and then $1/8$.
+[Lecturer]: $Q$ is $3$?
+[Student]: Yeah, $Q$ is just $3$. Because you can contract $\phi_1$ to either one, like...
+[Lecturer]: Ah, so you're saying I can choose...
+[Student]: Either one of them, and then once you choose one, all the other choices are chosen because the other couple must be...
+[Lecturer]: So why isn't that $4 \times 3$? I can choose any one...
+[Student]: Yeah.
+[Lecturer]: Ah, you're saying I can choose any one of them, that gives me $4$—$3$? Because the other...
+[Student]: $3$ options.
+[Lecturer]: You're saying I can choose this guy, this guy, this guy, but then it's already chosen because...
+[Student]: Yes. It's not exactly pairing, it's like contractions. Let's say the four that you think of, because you can start from $\phi_1, \phi_2, \phi_3$, or $\phi_4$, but actually it doesn't matter because it gives you the same contraction, and it's not external...
+
+[00:49:50]
+[Lecturer]: Yeah, you're saying naively I would say I can either choose to start here, here, here, or here, and then connect to any of the three. But one of these options is going to be equivalent. Like if I chose $\phi_1$ and connected to $\phi_2$, it's equivalent to choosing $\phi_2$ and connecting to $\phi_1$. So that gives me a factor of $3$, and then this guy is already chosen. So that gives me $3 / 24$, which is $1/8$. Mhm.
+
+[00:50:40]
+[Lecturer]: Okay, and then the last example I have is this one.
+[Student]: You can also see this from the symmetry of the diagram.
+[Lecturer]: This?
+[Student]: Yes.
+[Lecturer]: This $3$? Because you can either flip one side or flip the entire thing. So I can flip this, I can flip this...
+[Student]: No, but flipping this and flipping this would be equivalent. So you either have to flip...
+[Lecturer]: No, I can flip this.
+[Student]: Yes.
+[Lecturer]: Only that. I can flip only this.
+[Student]: Mhm.
+[Lecturer]: And then I can flip the entire diagram. That's what you're saying.
+[Student]: Yeah, but that gives me $(1/2)^3$. So what I'm saying is that I think that flipping the right side and the left side might be...
+
+[00:51:30]
+[Lecturer]: No, no, no, I don't think—I think it's completely fine, because here I have like $1, 2, 3$, and $4$, right? And I chose how to do the contraction.
+[Student]: So it's like $\binom{4}{2}$, and you divide by half, because this... Mhm. But it's very easy after you know the answer.
+[Lecturer]: Yeah, yeah, it's tricky. It's tricky.
+
+[00:52:20]
+[Lecturer]: Okay, and here, what we have is—here we have these, you know, you have something like $1, 2, 3, 4$, and then we have $8, 5, 6, 7$. And then, you see, the point is that we can rearrange these three lines in any way we want, and these three lines in any way we want. So this means that in this case $Q$ is equal to $(3!)^2$, I think. So, and therefore $S$ is equal to $(3!)^2$ divided by $(4!)^2$, which gives...
+
+[00:53:20]
+[Lecturer]: No, wait a second. Oh, sorry, no, no, that's not the right way to think about it. Sorry, sorry, sorry. Each one of these gives me a $4!$—naively gives me $4!$. But then I need to think about the combinations which are equivalent. So it's again, it's pairings. So okay, let me explain it. I think I have a better way of thinking about it.
+
+[00:54:05]
+[Lecturer]: So let's denote this by $1$—sorry, let's denote this by $1, 2$, and $3$, and this by $1, 2$, and $3$. And then each pairing I can denote, you know, like the pairing I drew is like $11, 22, 33$. Okay? But then you can convince yourself that you have six different ways of arranging this, which is, you know, $6!$—sorry, $3!$, right? Because you can do $12, 21, 33$, right? And $13, 22, 31$, and so on and so forth.
+
+[00:54:55]
+[Lecturer]: And all these different pairings are equivalent. Okay? So then you have that $Q$ is $3!$—sorry, no, no, no, it's—so $Q$ is $(4!)^2$ divided by $3!$. Yeah, yeah, I think this is the right way to think about these diagrams. You naively assume that they have, you know, $4!$ times the number of vertices, and then you divide by the number of equivalent...
+[Student]: Wait, why are these pairings equivalent?
+[Lecturer]: These are the ones that aren't.
+[Student]: They're the equivalent ones, why not? Because if you switch one...
+
+[00:55:45]
+[Lecturer]: Let's... Don't remember this being so difficult last year. Maybe I was more prepared. Let's see. So we can write something like $\phi_1, \phi_2, \phi_3, \phi_4$, $\phi_5, \phi_6, \phi_7, \phi_8$.
+[Student]: Let's say we connect $\phi_1$ and $\phi_8$ with the...
+
+[00:56:35]
+[Lecturer]: Okay, so now we have—so we can choose any of these four to go out, yeah, so that gives me $4$.
+[Student]: The same with $8$.
+[Lecturer]: This gives me $4$. So I have $4 \times 4$ from the outer thing. Now I want to connect them internally, so I can choose—okay, I can choose any of these three to connect to any of these three.
+[Student]: Yeah, so you choose one, which is $3$, and then you have two more...
+
+[00:57:25]
+[Lecturer]: Yeah, but here you see it's the same story as before, because you see I can obtain the same... Okay, let me put it this way: any contraction that I can obtain by mutually switching here and here will be counted. So you can ask, in how many different ways can I do that? So let's see. So you're saying, for example, these ones are not equivalent. So, but let's see, so what, you know... yeah, let me try and do it, to connect it to what I had there. Let's call this $1, 2, 3, 4$. And then the first pairing I have there would be $1$—ah! Ah, let's call these guys $0$. These are like $0$, they go outside.
+
+[00:58:10]
+[Lecturer]: And then here I have $1, 2, 3$, $1, 2, 3$. And then what I have, the first pairing is this, this, and this. Okay? And then in the second pairing, I'm switching between $1$ and $2$. Okay? So I'm connecting this to that, and $2$ to $1$, but then also this to that.
+[Student]: Yes.
+[Lecturer]: Ah, but... and then this to that.
+[Student]: $3$ to $3$, yes.
+
+[00:58:55]
+[Student]: I don't think these are the equivalent ones. Those are the ones that aren't equivalent, and if you want to find the equivalent ones, it would be having to switch... for example...
+[Lecturer]: No, I think it's... okay, I think we're wasting too much time on these symmetry factors. I obviously screwed up completely with this. I'll cover it up next time. Okay? I apologize for that. I didn't go over the class properly. I thought it's simpler than that, and I didn't remember how tricky it is. Okay? So we'll fix this next time.
+
+[00:59:45]
+[Lecturer]: Okay, I apologize. But as you can see, maybe the important lesson here is that you learn that symmetry factors are tricky and you need to work them out. Okay.
+
+[01:00:30]
+[Lecturer]: Now, let's write Feynman rules for a complex field.
+[Student]: Can I ask a question?
+[Lecturer]: Yes.
+[Student]: If it was a vectorial field, maybe still a real field, everything will be the same?
+[Lecturer]: So if it's a vectorial field, typically then—a vectorial... if it's a vectorial field, then the Green's function typically connects some index $\mu \nu$.
+[Student]: Okay.
+[Lecturer]: And then, yeah, I think as far as this goes, yes, it's going to be the same. Because, yeah, if it's a real field.
+[Student]: I think it depends on like the interaction, right?
+[Lecturer]: Yeah.
+[Student]: Probably.
+[Lecturer]: It would like—no, no, but if we have like a four-fermion... you could have, for example, a vectorial field $A$, you know, squared, squared, for example. Okay? And then the same thing would hold. Okay?
+
+[01:01:25]
+[Student]: But like in QED, like the vectorial field is coupled to the fermion...
+[Lecturer]: Yeah. So that's the point. The point that I'm trying to get to—and I wasted too much time—is that with fermions all of this disappears. Like there are no problems. Okay? So all these symmetry factors disappear. But, you know, obviously I screwed up, so I need to fix this, and I'll do that—maybe I'll prepare like a note and send you, or next class in the beginning...
+
+[01:02:15]
+[Student]: The symmetry factor doesn't enter because it's not a real field, right? Not because it's vector or scalar?
+[Lecturer]: What did you say?
+[Student]: I'm asking, the symmetry factor vanished because now we're talking about a field which is...
+[Lecturer]: No, just because in the process of expanding the exponent, you just don't get any symmetry factors.
+[Student]: No, this is what I'm asking: why? Is it because we're talking about vectorial—no, because it's...
+[Lecturer]: No, it has nothing to do with vectorial.
+[Student]: Okay, okay.
+[Lecturer]: It's the fact that you have a single boson and it couples to an electron, like a creation operator and a destruction operator. So all of them are inequivalent in the diagram and there's no exchange.
+[Student]: Okay.
+[Lecturer]: Okay?
+
+[01:02:55]
+[Lecturer]: Okay, so here we have again like $G_0(k)$ is—oh, sorry, $D_0$. $D_0$ is the propagator, but now it has a direction. Okay? Because this thing is going to be the correlation between say $\bar{\phi}(k) \phi(k)$. Maybe like that, it doesn't matter. Okay? So now it has a direction. Okay? And then the vertex, it has two coming in, two coming out. Okay? Because I'm assuming that the vertex conserves the number of particles—I don't have to, but this is typically the situation—and this is $\lambda / (2\pi)^{3d}$.
+
+[01:03:45]
+[Lecturer]: And then the other Feynman rules are the same, and the Lagrangian we have is now $\partial_\mu \bar{\phi} \partial_\mu \phi + m^2 \phi^2 + \frac{\lambda}{(2!)^2} \bar{\phi} \bar{\phi} \phi \phi$. And this is our interaction, which we're going to use for perturbation theory; this is the free part. Okay, and here you can see that instead of normalizing with $4!$, I'm using $(2!)^2$ because I can exchange these two or exchange these two, but I can't exchange between the barred and the non-barred ones; they're not the same.
+
+[01:04:40]
+[Lecturer]: And then just quickly—I want to get to some other more interesting stuff, so let me just quickly state—say I had the same diagram as before, okay, like this, but now everything has a direction, like this. Okay? Then you can basically view this as an expectation value, let's say that this is $q$, this is $q$, then you have something like $\bar{\phi}_q \phi_q$. And then you have an integral—so let's call this $p, l$, and $q$—and you have an integral over $p$, you know, $\bar{\phi} \bar{\phi} \phi \phi$, then you have an integral over $l$, $\bar{\phi} \bar{\phi} \phi \phi$, then you have an integral over $q$, $\bar{\phi} \bar{\phi} \phi \phi$.
+
+[01:05:35]
+[Lecturer]: We're computing this expectation value with respect to the zero field. And then, same story: like, we know that the $l$ vertex needs to connect to the creation operator, so I make a connection like this, and the $p$ vertex—oh, wait a second, let's not call this, let's call this $k$. Sorry. $k$ and $k$, because I already have a $q$ internally. So then this guy needs to connect to one of these...
+
+[01:06:30]
+[Lecturer]: And then, okay, then I need to connect between the $p$ and $l$ vertex, one, so something like this, and then one internally. And then both of these guys go here, so this guy goes there, and this guy goes there, and then I have these connections. Okay, so that's equivalent to this kind of contraction.
+
+[01:07:25]
+[Lecturer]: And then the claim is—okay, so the claim is as before: we have $3!$ ways of arranging them...
+
+[01:08:15]
+[Lecturer]: ...but then in each one of the vertices, I can choose each one of the pair to be internally connected or outward connected, so I get $2 \times 2 \times$... I don't know why did this get so screwed up. Okay. So, okay, so here, I'll also have to add this... So also here I don't know how to count the symmetry factor in a way that I can explain it to you on the go, so we'll just skip this.
+
+[01:09:05]
+[Lecturer]: But the idea is that what you can see in this case is that, you know, you can switch these around, and you can also say flip between—like, let's say this is incoming and this is outgoing, then you can't flip between these two combinations. You can flip like that and then flip, okay? Or you could—yeah, so there's only one... so what does that tell us? Let's see. Maybe we can do a simpler diagram first. Let's do it as before, just to see just one. Sorry for being so...
+
+[01:09:55]
+[Lecturer]: So let's say now this is $k$, this is $k$, and this is say $q$. So we have something like $\bar{\phi}_k \phi_k$, then we have $\phi_1, \phi_2, \phi_3, \phi_4$. And this whole thing comes with $1 / (2!)^2$. These guys, I have no choice with them—ah, and these ones are barred, sorry, these ones are barred. So what I can do, I can choose to connect—so basically I can choose between these two, which one will be connected to $k$, so that gives me a factor of $2$. Then this one is already—ah, and then I can choose between these two, which one will be connected to $k$, that gives me a factor of $2$. And then, you know, I have nothing to play with. So that means that I get here $2 \times 2$, which is exactly like $(2!)^2$, which means that in this case $S$ is equal to $1$.
+
+[01:10:50]
+[Lecturer]: Okay, and it turns out that also in this diagram $S$ is equal to $1$. Okay? For the same reason, because in each one of these I can choose twice for the barred and twice for the regular $\phi$'s, which one is internal and which one goes out. Okay?
+
+[01:11:30]
+[Lecturer]: Okay, so now let's go to Yukawa theory, which is what I really wanted to talk about today. I'll send a note explaining what you said, correct it. Okay, so now let's move to Feynman rules of the Yukawa theory.
+
+[01:12:15]
+[Lecturer]: So for Yukawa theory, I'm going to assume some Green's function for the fermions. I'm going to assume some real scalar field with some Green's function for the... and a coupling between them, $\phi \bar{\psi} \psi$. So this I'm going to call this $\mathcal{L}_\psi$, this I'm going to call this $\mathcal{L}_\phi$, and this part I'm going to call it $\mathcal{L}_{\phi\psi}$. Okay?
+
+[01:12:30]
+[Lecturer]: And this kind of theory may arise, for example, if you have electrons and phonons. Okay. So as far as the Feynman rules go, I'm going to denote the boson propagator with a dashed line—doesn't have a direction—$q$, and this guy is going to be $\frac{1}{q^2 + m^2}$, so it tells you everything you need to know. So $q$ I'm going to assume it includes also time or frequency or whatever, okay? So $q^2$ is something like $\omega^2 + c q^2$, okay? If we're doing it in Matsubara space.
+
+[01:13:18]
+[Lecturer]: $G_0(k)$, this is the fermion. The fermion is a complex—it's not a complex, it's Grassmann, but it has a direction, and this guy is going to be $\frac{1}{i\omega + \epsilon(k)}$ [spoken: $i\omega + \epsilon(k)$], and $\epsilon(k)$ can be some generic dispersion relation for the fermions. Okay, I'm not doing Dirac fermions right now, but we could write the same Yukawa theory for Dirac fermions. Here it's just a single band of fermions.
+
+[01:14:00]
+[Lecturer]: And then the last thing is the vertex. So the vertex looks like this: so we have one fermion coming in with $k$, one fermion coming out with $k+q$, and this is $q$. And this thing is equal to $-\lambda$.
+
+[01:14:35]
+[Lecturer]: So let's see some examples. So, example: the boson propagator. So we could write $D(q)$ is equal to an integral now over $\psi$ and $\phi$: $\phi(q)\phi(-q) \sum_{m=0}^{\infty} \frac{(-1)^m}{m!} S_{\phi\psi}^m e^{-S_\psi - S_\phi}$. Okay? And then you can imagine that you have two external lines coming into the diagram, and then you can do the contractions with different powers of $m$.
+
+[01:15:25]
+[Lecturer]: So let's look, for example—so you can convince yourself that the lowest nontrivial factor of $m$ would be $2$. So this thing, I can think about it as a power series, and I have, for example, this diagram, right? Plus diagrams like this... plus what else? Yeah, I can draw many other diagrams, okay?
+
+[01:16:15]
+[Lecturer]: And now, for simplicity, let's look at the lowest order.
+
+[01:16:40]
+[Student]: Why can you assume that, like, an electron is not a Dirac electron, but what is it called, band, like... when can you physically neglect it?
+
+[01:16:55]
+[Lecturer]: No, that depends on the Hamiltonian you're interested in solving. So, you know, if you're talking about the actual, like, elementary particles in the universe, then you need to assume all sorts of things about them.
+
+[01:17:30]
+[Lecturer]: But say you're studying some material, okay? Let's say a square lattice. So a perfect example would be, like, the cuprates. So one of the materials that people were fascinated about starting in the mid-80s, when high-$T_c$ superconductors were discovered, and till this day, is the cuprates, and the effective model that people like is like particles hopping on a square lattice.
+
+[01:18:10]
+[Lecturer]: So naively I can write a Hamiltonian which is something like a sum over, you know, $k$, say, $-2t(\cos k_x a + \cos k_y a)\, c^\dagger_k c_k$, and this is like $a$, the interatomic distance, okay? And say you start from this model—this is like your non-interacting model. And now you can ask yourself all sorts of questions, like you can maybe say, "Okay, I want to understand the electron-phonon problem in this material."
+
+[01:18:55]
+[Lecturer]: So you can try and do everything like microscopically and really calculate the best you can, but you can also write a theory for the phonons, right? So you can add to this, you know, plus a sum over say $q$, and then you can write something like $\hbar\omega_q (a^\dagger_q a_q + \frac{1}{2})$ or something, for the phonons. And then you can try and couple.
+
+[01:19:40]
+[Lecturer]: But this field, by the way—so then you could have something like plus, I don't know, $\lambda \sum_{k,q}$, and then you could write something like $\sqrt{\frac{\hbar}{2M\omega_q}} (a_q + a^\dagger_{-q})$, and then couple this to say $c^\dagger_{k+q} c_k$. What this coupling is telling you is that the position of the ion, which is this thing, is inducing a potential on the electrons. It's basically like a density coupling.
+
+[01:20:30]
+[Lecturer]: Okay? And now you can attack this problem from different directions. One of them would be to cast this Hamiltonian to a field theory and then try and solve things in a field theory, and that's exactly what I'm going to show you now. Now, this is just one example, but it turns out to be quite generic, because many times in condensed matter physics we have a phase transition, okay?
+
+[01:21:15]
+[Lecturer]: And maybe it's a good time to mention this, that you know that there is this concept of quantum and classical correspondence. So we saw, for example, that when you want to perform a thermal average or compute the partition function for a quantum theory, you basically get something that looks like a classical theory, just in one dimension higher, where the additional dimension is this imaginary time, okay?
+
+[01:21:55]
+[Lecturer]: Now, assuming that your factors—like you're doing a path integral, so you're summing over different configurations, and each one gets a weight which is $e^{-S}$. Now, if you assume that your action is always real—and yeah, if it's always real—then when you're summing up all these different contributions, they're like probabilities, and it's essentially like a classical field theory. And that means, so in many, many cases, that tells you that the physics of like phase transitions, stuff you see in materials, despite the fact that the internal degrees of freedom are quantum, is described essentially by classical statistical mechanics.
+
+[01:22:45]
+[Lecturer]: One of the ways to kind of destabilize this picture is to add fermions to the picture. So fermions are tricky. You cannot always write them, you know, with a real action. It depends, you know, on what you have. So, you know, if you take a material and you're looking at its magnetic properties or, you know, whatever order is ordering, and you see that the behavior doesn't fit classical statistical mechanics, you sometimes want to just study models like this: take fermions and bosons and couple them, assuming that, you know, your underlying fermions are coupled to this order parameter which is fluctuating and stuff like that. So you might want to study a model like this, and therefore it's generic, what I wrote.
+
+[01:23:50]
+[Lecturer]: Now, another way of thinking about this is imagine you're doing regular Yukawa, like in the textbook, and you have Dirac fermions, but then imagine that you have a mass for these fermions and that you're expanding close to the band bottom where the mass is dominant. Then you'll get exactly behavior like this, where this $\epsilon(k)$ is going to be $\frac{k^2}{2m}$, right? And it becomes diagonal basically because you can go to the basis of the mass, the $\gamma_0$ basically, right? And then everything is diagonal, and that's basically the Newtonian limit, sorry. So yeah, it can arise from different limits, but it's generic. Okay?
+
+[01:24:55]
+[Student]: Mhm.
+
+[01:24:56]
+[Lecturer]: So now let's look at the lowest order. So the lowest-order diagram is this guy. And let's write it explicitly: so we have $\lambda^2$. We don't have a minus sign because it's second order. Then we have an integral $\mathcal{D}\psi\,\mathcal{D}\phi$, then we have $\phi(q)\phi(-q)$, an integral $\frac{d^{d+1}k}{(2\pi)^{d+1}}$.
+
+[01:25:40]
+[Lecturer]: And then I have—okay, so let me denote this: this is like $q$, $q$, and then I have $k+q$ and $k$. Okay? I'm imposing, according to the Feynman rules, I'm imposing conservation of momentum everywhere, and this works. Okay? So then I have here again $\phi(q)\phi(-q)\, \bar{\psi}_{k+q} \psi_k\, \bar{\psi}_k \psi_{k+q}$.
+
+[01:26:25]
+[Lecturer]: Yeah, and maybe we can even use your scheme to count the number of ways you can connect it. So this guy can connect to two vertices, right?
+
+[01:26:38]
+[Student]: Mhm.
+
+[01:26:39]
+[Lecturer]: That's it. And then this guy has no factor whatsoever, okay? And then this guy—sorry...
+
+[01:26:52]
+[Student]: So for a Yukawa potential it's trivial always.
+
+[01:26:56]
+[Lecturer]: Yes. So you see, I can only connect it in one way, so it's $2$.
+
+[01:27:02]
+[Student]: Yes.
+
+[01:27:03]
+[Lecturer]: And then the $2$ exactly cancels with the $2!$.
+
+[01:27:08]
+[Student]: Yes.
+
+[01:27:09]
+[Lecturer]: So that tells you that basically the symmetry factor here is $1$, okay? And now we just need to think of how to contract, so basically this contracts with that, this contracts with that, and then we need to contract this with that and this with that, okay?
+
+[01:27:35]
+[Lecturer]: Now there's a small story—okay, so these guys—so here I'm going to comment that, you know, like $\langle \phi(q)\phi(-q) \rangle$ is just $D_0(q)$, so we get two factors of that, okay? And then this guy, $\bar{\psi}_{k+q} \psi_k \bar{\psi}_k \psi_{k+q}$, this thing I need to kind of shift things around to make it into Green's functions.
+
+[01:28:10]
+[Lecturer]: So this guy is equal to minus—so, okay, so I can take this guy through and also this guy through. So I move it twice, so I don't get a minus sign. So I have $\psi_k \bar{\psi}_k \bar{\psi}_{k+q} \psi_{k+q}$, okay? But then in order to make this a Green's function, I need to flip it again, so I get $-\,\psi_k \bar{\psi}_k \psi_{k+q} \bar{\psi}_{k+q}$. And this means that I get $-G(k) G(k+q)$.
+
+[01:28:55]
+[Lecturer]: So what do you see here?
+
+[01:28:58]
+[Student]: It will always have a minus sign?
+
+[01:29:00]
+[Lecturer]: Yeah. So you always get a minus sign, but only when you have what is known as a fermion loop. So let me explain that for a moment, and you can test that later.
+
+[01:29:35]
+[Lecturer]: So let me just give you examples. Let's see. So you just saw this one. Then we can have say that one, okay? Or you could have... All of these guys are like fermion loops. What is not a fermion loop? For example, this. This is not a fermion loop, okay? Or... Okay? So these guys will not get this minus sign, these guys [will].
+
+[01:30:20]
+[Student]: If the frequency was Matsubara frequency, instead of integral it's a summation.
+
+[01:30:30]
+[Lecturer]: Well, in the limit of zero temperature it becomes an integral.
+
+[01:30:35]
+[Student]: Okay.
+
+[01:30:36]
+[Lecturer]: We're actually going to use that. I think the eraser is—ah, the eraser is stuck. Poor eraser. It just shows that this board is not safe, and that can squash someone's finger. Okay.
+
+[01:31:15]
+[Lecturer]: So what we found is that this diagram here is equal to—so we have $\lambda^2 \cdot D_0^2(q)$ times something we will call $\Pi(q)$.
+
+[01:31:50]
+[Lecturer]: And this $\Pi(q)$ is $\frac{1}{(2\pi)^{d+1}} \int d^{d+1}k\, G(k) G(k+q)$, which is equal to $-T \sum_\omega \int \frac{d^d k}{(2\pi)^d} \frac{1}{i\omega + \epsilon(k)} \frac{1}{i(\omega + \Omega) + \epsilon(k+q)}$.
+
+[01:32:40]
+[Lecturer]: And now this thing we can rewrite as—wait, where did the minus come from? There is no minus... minus? And then I have $-i\Omega + \epsilon(k) - \epsilon(k+q)$ [in the denominator]. Then I have here $\frac{1}{i(\omega + \Omega) + \epsilon(k+q)} - \frac{1}{i\omega + \epsilon(k)}$.
+
+[01:33:25]
+[Lecturer]: Okay, now these Matsubara sums is something I can do. I can perform these sums because—okay, so here this sum is obvious: it's a sum over fermionic Matsubara frequencies of this, so this just gives me the Fermi-Dirac distribution at $\epsilon(k)$. This guy is shifted by a bosonic Matsubara frequency, capital $\Omega$, but that doesn't change anything, because if I just shift it by a constant, I get the exact same frequencies, and I'm summing over all of them.
+
+[01:33:58]
+[Student]: Mhm.
+
+[01:34:00]
+[Lecturer]: So this one will also give me just the Fermi-Dirac distribution. So I have here a sum over $\frac{d^d k}{(2\pi)^d}$: $\frac{n_F(\epsilon(k+q)) - n_F(\epsilon(k))}{-i\Omega + \epsilon(k) - \epsilon(k+q)}$.
+
+[01:34:25]
+[Student]: Oh, so in the limit of $\Omega \to 0$, that's just the susceptibility.
+
+[01:34:32]
+[Lecturer]: It's the static susceptibility.
+
+[01:34:34]
+[Student]: Yeah, it's just the derivative of the Fermi-Dirac with respect to the energy.
+
+[01:34:39]
+[Lecturer]: Right.
+
+[01:34:40]
+[Student]: You convert it to an energy integral with the density of states.
+
+[01:34:45]
+[Lecturer]: Right. But that's not what we're going to do. We're going to keep the frequency constant, but we are going to take 3D. In 3D, basically this guy becomes $3$, okay? And then I'm going to assume that we have a Fermi surface. So what I'm assuming is—and we're going to assume that it's circular—I assume that $\epsilon(k)$ is approximately $v_F (k - k_F)$, okay?
+
+[01:35:55]
+[Lecturer]: And therefore $\epsilon(k+q)$ is basically $v_F \left( \sqrt{k^2 + q^2 + 2 k \cdot q} - k_F \right)$, okay? Which is approximately—it's approximately $v_F \left( k - k_F + \frac{k \cdot q}{k_F} \right)$, okay?
+
+[01:36:40]
+[Lecturer]: And here I assume that $q$ is much, much smaller than $k_F$. Now why can I assume that? Because typically we're talking about—it depends on what we want to look at, okay? It doesn't have to be this way, but I will focus on this limit, and this limit many times makes sense, because if we're talking about a boson, which is like a collective mode, we're talking about something that changes over many, many lattice sites. And the typical $k_F$ is related to the interparticle distance through density. So $1/k_F$ is the distance between electrons, and if this is a dense system, then we're talking about collective modes that extend over many, many lattice sites, and therefore this limit makes sense.
+
+[01:37:25]
+[Lecturer]: Okay? But I don't have to look at this limit; it's possible. And then in this limit I get $\frac{k_F^{d-1}}{(2\pi)^d}$. So I'm expanding everything around the Fermi surface. So this $d^d k$ basically becomes like a one-dimensional integral in the direction of $\mathbf{k}$ times some angle. So I get an integral, a closed integral $\oint dS_k$, which is like the solid angle integral,
+
+[01:38:15]
+[Lecturer]: an integral from $-\infty$ to $\infty$ $d$, let's call it $\delta k$, which is $k - k_F$. And then I have $\theta(-\delta k - \mathbf{k}\cdot\mathbf{q}/k_F) - \theta(-\delta k)$—I'll explain to you in a moment what I'm doing—and here I have $-i\omega - v_F \mathbf{k}\cdot\mathbf{q}/k_F$.
+
+[01:39:05]
+[Lecturer]: So here I made two assumptions: I took the temperature to zero. So when you take the temperature to zero, these Fermi-Dirac distributions become $\theta$ functions. Okay? And, yeah, that's about it. So now I can say that $\mathbf{k}\cdot\mathbf{q}$ is like $k_F q \cos\theta$, and $\theta$ is the direction between $\mathbf{k}$ and $\mathbf{q}$. Okay? $\mathbf{q}$ is defined externally; $\mathbf{k}$ I'm integrating over.
+
+[01:39:50]
+[Lecturer]: So then, if we look at these delta functions—yeah, if we look at these step functions, sorry—then we have like zero. So this guy is basically $1$ all the way to $0$ and then it's $0$. And this guy... yeah, this guy is $1$ all the way to $\mathbf{k}\cdot\mathbf{q}/k_F$. Yeah. Let me see. No, actually, it's the other way around, though. Maybe I should have written a plus here, I guess. I don't think it matters that much. Yeah.
+
+[01:40:40]
+[Lecturer]: Okay, it doesn't matter. Let's leave it the way it is, I won't confuse you. So this guy goes all the way to here, and then we have $-\mathbf{k}\cdot\mathbf{q}/k_F$. Now—or I can just write $q\cos\theta$.
+
+[01:41:30]
+[Lecturer]: Okay? So only in this region between them I don't get a cancellation between the two. And the size of this region is $q\cos\theta$, and in this case it comes out negative, because this guy is finite in a larger region than this guy.
+
+[01:42:15]
+[Lecturer]: So then this thing becomes $-\frac{k_F^2}{(2\pi)^2} \int_{-1}^{1} d(\cos\theta) \, \frac{q\cos\theta}{-i\omega - v_F q\cos\theta}$. And this is an integral that we can... So, by the way, here I did the integral over $\delta k$, okay, to get that. That's this region here.
+
+[01:43:00]
+[Student]: Why do you put it $\delta k$ and not just $k$? From zero?
+
+[Lecturer]: Ah, it doesn't matter. You can leave it as $k$, and then from zero, and then $\delta k$, which I wrote over there, is like $k - k_F$. Doesn't matter. But, okay.
+
+[01:43:45]
+[Lecturer]: So now we can—you see this integral? I can basically use the fact that $\frac{q\cos\theta}{-i\omega - v_F q\cos\theta}$ is something like $\frac{1}{v_F}\left(-1 + \frac{\omega}{\omega - i v_F q\cos\theta}\right)$. Okay?
+
+[Student]: Okay.
+
+[Lecturer]: So if I plug this in here, there's going to be one integral which is just going to give me $-1/v_F$, okay, times $2$, because this integral gives us $2$.
+
+[01:44:35]
+[Lecturer]: So the first term is basically $N_0$, and the second term is this integral. Now this term gives me a $\log$, right? It gives me a $\log$ because $\cos\theta$ is in the denominator. So it comes out like this: $1 - \frac{i\omega}{v_F q} \log\left(\frac{\omega - i v_F q}{\omega + i v_F q}\right)$.
+
+[01:45:25]
+[Lecturer]: This is known as the charge susceptibility or the polarization function of the fermions, okay? And, yeah, this is this $\Pi$. So now we have everything we need. So in the spirit of this perturbation theory, okay, we said that $D(q)$, what we found is that it's equal to $D_0(q) + \lambda^2 D_0(q)^2 \Pi(q)$. Okay? And I wrote to you what this $\Pi(q)$ is.
+
+[01:46:10]
+[Lecturer]: By the way, I'm sorry for being abusive with the $q$, but the point is that here the $q$ is the four-momentum, and here the $q$ is like the size of the vector $\mathbf{q}$. Okay?
+
+[Student]: Okay.
+
+[01:46:45]
+[Lecturer]: And then I have more terms, right? So I could naively interpret this as a geometric series, okay? So I could naively guess that this thing is equal to $\frac{D_0}{1 - \lambda^2 D_0 \Pi}$, which is also equal to $\frac{1}{D_0^{-1} - \lambda^2 \Pi}$. So we see that basically our Green's function for the boson—like what we see is that $D^{-1} = D_0^{-1} - \lambda^2 \Pi$.
+
+[01:47:25]
+[Lecturer]: This is like this self-energy approach to renormalizing the Green's function. And just to connect this to diagrammatics, right now we summed, you know, this plus that. Doing this entire series is adding this, plus that, plus many—you know, all orders. Okay?
+
+[Student]: Okay.
+
+[Lecturer]: So now let's see, what can we learn from this? What do we learn? What did we obtain? Conclusions.
+
+[01:48:15]
+[Lecturer]: So one thing is we got mass renormalization.
+
+[Student]: Can I have a question?
+
+[Lecturer]: Yes.
+
+[Student]: What is $N_0$? What do you mean by $N_0$?
+
+[Lecturer]: Ah, $N_0$, good question. $N_0$ is the density of states. It's $\frac{k_F^2}{2\pi^2 v_F}$. Thank you. Okay? It's basically the density of states.
+
+[Student]: Why is it—like, what's the parameter? Why $0$?
+
+[01:49:00]
+[Lecturer]: Ah, why $0$? So first of all, this is a common notation. It's supposed to be the density of states at a certain energy shift, and this is relative to the Fermi surface. It can be denoted—so people denote it by $\nu$ sometimes, by $\rho$, or by $N(0)$. These are common ways to denote it. It's just density of states. Okay, so the mass renormalization. What do we see from the mass renormalization? You see that there's a constant term here? So we see that $m^2$ of the boson becomes $\tilde{m}^2$, which is $m^2 - \lambda^2 N(0)$. Okay?
+
+[01:49:45]
+[Lecturer]: So that tells us that whatever the boson mass was, just the fact that it's coupled to fermions means that it's going to be shifted. Okay, so this is a physical effect that you can observe. There's a shift in the frequency of the bosonic mode. And you can see that if the coupling is too strong, you can even have an instability, right? Because if the mass becomes imaginary, it means that the mode is unstable.
+
+[01:50:35]
+[Student]: But then we can't really assume this perturbation theory...
+
+[Lecturer]: That's true. That's true. But it does—it is an important intuition, because it tells you that. So as long, you see, as long as this $\lambda$ is—well, first of all, one thing to be—
+
+[01:51:20]
+[Lecturer]: Okay, Tzvi, let me turn that question back to you. Why? Why can't we use the perturbation theory in that case?
+
+[Student]: Because...
+
+[Lecturer]: I think what you want to say is because $\lambda$ becomes big and we're doing a perturbative approach in $\lambda$.
+
+[Student]: No, because you took all the terms.
+
+[Lecturer]: What?
+
+[Student]: You took all the terms.
+
+[01:52:05]
+[Lecturer]: Well, I didn't take all the terms. That's not true, because there are many diagrams I didn't take.
+
+[Student]: Yes, like...
+
+[Lecturer]: I didn't take diagrams which are known as like vertex corrections, like that. I didn't take diagrams like this into account. Okay? Okay, but that's not the point. So why do you think this approach is not... I will tell you that yes, indeed, in the limit where $\lambda$ is small, that's typically the limit where this approximation works. But I just want to point out that $\lambda$ can still be small if $m$ is small. Okay? So if you're already close to an instability, even in the limit where $\lambda$ is weak, it can push you into an instability.
+
+[01:52:55]
+[Lecturer]: But the perturbation theory breaks for a different reason, which we didn't talk about—we'll talk about it in a moment—because if this is satisfied, then the boson itself becomes soft, and it has an effect on the fermion. We'll get to that in a moment. Okay?
+
+[Student]: Okay.
+
+[Lecturer]: But, okay. Now that's one thing. The second one is dissipation.
+
+[Student]: By the way, how did you get this mass renormalization? Like...
+
+[01:53:40]
+[Lecturer]: Oh, that's trivial, because you see—okay, so I didn't mention this, but what this equation tells us is that the effective Green's function, or its inverse that goes into the action, is renormalized by $\Pi$. Now, the constant term in $q$ is the mass, right, when I take $q$ to zero?
+
+[Student]: Yes.
+
+[Lecturer]: So you see that here I'm going to get $m^2 - \lambda^2$ times the limit of $\Pi$ going to a constant. What is $\Pi$ going to a constant? Density of states.
+
+[Student]: Okay.
+
+[01:54:25]
+[Lecturer]: So here we can use analytic continuation, and the idea would be that $D_0^{-1} - \lambda^2 \Pi$ becomes $-\omega^2 + c q^2 + \tilde{m}^2$—sorry, $-\lambda^2$... Okay, so this guy becomes a real frequency, so we have—oh, let's call this capital $\Omega$.
+
+[01:55:15]
+[Lecturer]: So we have $\frac{\Omega}{v_F q}$ times $\log$ of... so I have $\Omega + v_F q$ divided by $\Omega - v_F q$, right? Or I can divide everything by $v_F q$, so I can write something like $\frac{\Omega / (v_F q) + 1}{\Omega / (v_F q) - 1}$. Okay?
+
+[01:56:00]
+[Student]: The analytic continuation is $q$ goes to $iq$?
+[Lecturer]: No, no. It's $\omega$—it's $i\omega$, or $-i\omega$, goes to $\omega$.
+[Student]: Ah, okay.
+[Lecturer]: Plus a small—
+[Student]: Plus $i\epsilon$, $\epsilon$—
+[Lecturer]: Plus some small $\epsilon$ to push all the poles to the lower half-plane.
+
+[01:56:30]
+[Lecturer]: Now, if you look at this expression here, what you find is that you can clearly see that it's not—like, okay, so we could, for example, solve for when this is equal to zero. Like, a pole would be the collective mode. This would be the boson—this is like the inverse Green's function for the boson, so when this vanishes, it basically gives us the eigenfrequency of this mode. Okay?
+
+[01:57:10]
+[Lecturer]: Now you can see here that when $\omega$ is smaller than $v_F q$, then this logarithm becomes complex. Okay? And that means that we have dissipation. So what it tells you, even without calculating anything, I know that in the plane of $\omega$ and $q$, there is this line, $v_F q$, and everything below it is dissipative. In this regime, the model is dissipative.
+
+[01:57:45]
+[Lecturer]: And the reason it's dissipative is because in that case, the frequency and momentum of the boson is capable of making particle-hole excitations which are close to the Fermi surface. So if you have like a Fermi surface like this—so you're kind of filling all states up to this point—then you have like a small window $\omega$, and you want to make like a particle-hole excitation. Okay, then if $\omega$ is too big, okay, then you see, then you cannot make an excitation at very small $q$, because it's blocked, or there is no excitation. It limits it. This is exactly this line. But when $\omega$ is small, then at any $q$ basically you can find across the Fermi surface points to satisfy this, and this exactly gives you this condition. It takes it into account.
+
+[01:58:35]
+[Lecturer]: Now, if I do not renormalize the mode, okay, then I basically have this $\tilde{m}$. The mode starts here and then propagates into the particle-hole continuum. And the point is that all the modes here are going to be not dissipated, and then once they enter into the particle-hole continuum, they become dissipative. So we can also read from this perturbation theory when the boson that we took is going to become damped.
+
+[01:59:25]
+[Lecturer]: Okay, this is something we call—it's called Landau damping. Okay? It's the effect where a boson is propagating and generating these particle-hole excitations. And it's taken into account exactly in these kind of diagrams, because the boson is moving, and then effectively it's creating these particle-hole pairs which are propagating and then recombining, and the boson returns. And it's propagating and creating these virtual bubbles again and again and again, and that's how it dissipates. Okay?
+
+[02:00:15]
+[Student]: But it does not tell me like how it dissipates. It can dissipate in all kinds of ways.
+[Lecturer]: So we need to understand what we're doing here. What we're doing is we're using perturbation theory to compute the lifetime of this excitation.
+[Student]: Okay.
+[Lecturer]: Okay, so we're taking into account in this case all possible particle-hole excitations. And yes, I'm not telling you to which ones—like I'm not specifying which one. If you like, it's kind of like—
+
+[02:00:55]
+[Lecturer]: Actually, it's not kind of like, it's exactly like doing Fermi's golden rule—
+[Student]: Okay.
+[Lecturer]: —and then summing over many, many final states, which are all these particle-hole excitations. So I'm not telling you, no, I'm not telling you which one. I'm just telling you what is the lifetime for decay. But it's fine, because if you're going to do an experiment, under the conditions of the validity of the calculation we did, you will find that the lifetime is controlled by this. And yeah, I'm not telling you to which one it decayed, because it decayed into many, many different processes.
+
+[02:01:35]
+[Student]: No, but I mean also, how can I discover if the lifetime depends on the momentum or the temperature or—
+[Lecturer]: No, we just calculated it. Oh, temperature I didn't tell you because I did everything at zero temperature. I can do the same calculation at finite temperature, and then I'll get the result at finite temperature. But you have to be careful because the analytic continuation is a bit trickier at finite temperature, but you can do it.
+[Student]: But anyway, the imaginary part of $\Pi$, the correction, is the scattering rate.
+[Lecturer]: Yes, it's the—yeah, it's the scattering rate times kind of a constant. Okay? Yes.
+
+[02:02:20]
+[Student]: $\tilde{m}$ is not like constant in—like, I mean, why does it change for $q$?
+[Lecturer]: Oh, because there is a dispersion. It's not—this is just the point where it meets zero.
+[Student]: $q$?
+[Lecturer]: Right, the dispersion is like the solution... If I neglect this term here—
+[Student]: Yes.
+[Lecturer]: —okay, then the eigenmode—
+
+[02:03:00]
+[Lecturer]: The solution for the eigenmode $\omega(q)$, okay, which satisfied that thing is equal to zero, is $\sqrt{c q^2 + \tilde{m}^2}$. And that's what I drew here. And I'm assuming that $c$ is much, much smaller than $v_F$, which is typically the case, because the bosons, they typically don't propagate in a velocity comparable to $v_F$. They can, by the way, I don't know. Depends on the type of boson you're considering.
+
+[02:03:45]
+[Student]: $v_F$ is bigger than... $c$ is the speed of light, right?
+[Lecturer]: $v_F$?
+[Student]: No, $c$.
+[Lecturer]: No, no, no, no, this is a generic boson. I don't know what is $c$.
+[Student]: Okay.
+[Lecturer]: General. If $c$ is the speed of light, then it's out of the question. When we do elementary particle physics, or like Standard Model, then the boson and fermion are both going to propagate at the same velocity $c$, and then you can have all sorts of symmetries, you have Lorentz invariance and like supersymmetry and stuff like that. But here I'm talking about a generic boson. Okay?
+
+[02:04:20]
+[Student]: So how do you calculate $c$, in general?
+[Lecturer]: How do you calculate $c$? So, you know, given a material, you can calculate the speed of sound, for example. If you're doing mean field, like say for example you're looking for the effective theory for some charge density wave fluctuation, then you can obtain it from like the Green's functions of the fermions. Like you can calculate it. I'm not saying that it's going to be accurate. You can also measure it, I mean. Okay?
+[Student]: Where did we get it from the equations?
+[Lecturer]: No, we didn't. I assumed—this is a model I assumed.
+[Student]: Oh, okay.
+
+[02:05:05]
+[Lecturer]: Okay, I assumed that we have a boson. So I'll remind you, the Feynman rules we had was that this guy is equal to $\frac{1}{\omega^2 + c q^2 + m^2}$ in Matsubara space.
+[Student]: Mhm.
+[Lecturer]: This guy is equal to $\frac{1}{i\omega + \epsilon(k)}$, some generic thing. And then there is a vertex, which is equal to $-\lambda$.
+[Student]: Okay.
+
+[02:05:45]
+[Lecturer]: So, I guess we're out of time, but like the next thing I wanted to do... So next time around, what I'm going to do is I'm going to do the fermion self-energy, then we're going to do Feynman rules for QED, and then I'm going to talk about doing perturbation theory and Feynman rules for a disorder potential. Okay? Then we're going to do linear response theory, and if time will permit, we will choose if we're going to do renormalization theory or something else. Okay?
+[Student]: Okay.
+
+[02:06:25]
+[Lecturer]: Sorry for the mess today, but thanks to Tzvi who saved the day. And I'll also publish a note and correct the note to reflect that methodological way to compute symmetry factors. But we all learn, including me. Okay?
+
+[02:06:55]
+[Student]: (in Hebrew) A question?
+[Lecturer]: (in Hebrew) Yes.
+[Student]: (in Hebrew) Wait, let me look at the—the expression is erased, but wait, like after calculating the sum.
+[Lecturer]: (in Hebrew) Yes.
+[Student]: (in Hebrew) So I have some Fermi-Dirac [function] of $\epsilon(k+q)$ minus Fermi-Dirac [function] of $\epsilon(k)$ divided by the energy difference, and like in the limit where $q$ goes to zero I get the susceptibility.
+[Lecturer]: (in Hebrew) Right, that's exactly what you saw, right? That's the density of states.
+[Student]: (in Hebrew) Right, but I'm asking then why here it doesn't look to me like $q$ goes to zero...

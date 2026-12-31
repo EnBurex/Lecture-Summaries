@@ -1,0 +1,889 @@
+% ==================== CHAPTER 05 (הרצאות 05-06) ====================
+\renewcommand{\lectureurl}{https://www.youtube.com/watch?v=7e-oFm-4sZA}
+\graphicspath{{../הרצאות 05-06/}}
+\renewcommand{\fslash}[1]{\slashed{#1}}
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\providecommand{\urlfive}{}
+\renewcommand{\urlfive}{https://www.youtube.com/watch?v=7e-oFm-4sZA}
+\providecommand{\urlsix}{}
+\renewcommand{\urlsix}{https://www.youtube.com/watch?v=_RcC0n8R6SA}
+\providecommand{\tsfive}{}
+\renewcommand{\tsfive}[1]{\timestampfor{\urlfive}{L5}{#1}}
+\providecommand{\tssix}{}
+\renewcommand{\tssix}[1]{\timestampfor{\urlsix}{L6}{#1}}
+\lecturechapter{פרק~\textenglish{5} (הרצאות~\textenglish{5--6})}{בינה מלאכותית: רשתות נוירונים ו-\textenglish{Backpropagation}}{בינה מלאכותית:\\[0.15em]רשתות נוירונים ו-\textenglish{Backpropagation}}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{למידת פונקציות, בעיית האינדוקציה ומהות ה-\textenglish{AI}:} כל חוק פיזיקלי (כגון $I(V)=V/R$), זיהוי ספרות בכתב יד או קיפול חלבונים הם פונקציות. מסדרת מדידות סופית קיימות אינסוף פונקציות מתאימות (כגון $I=\frac{V}{2}\cos(2\pi V)$ או $I=\frac{V}{2}+\sin(2\pi V)$), ולכן המדע נשען על תער אוקהאם ועל הכללה מבוססת ניסיון. בינה מלאכותית לומדת פונקציה פרמטרית מדוגמאות אימון ונבחנת ביכולת \textbf{ההכללה} על קלטים חדשים.
+  \item \textbf{רשת נוירונים כפונקציה פרמטרית — רשת \textenglish{XOR} ואימון בירידת גרדיאנט:} רשת \textenglish{XOR} ($2\to 2\to 1$) מממשת הרכבה של צירופים ליניאריים וסיגמואיד $\sigma(x)=(1+e^{-x})^{-1}$ בעלת $9$ פרמטרים. אימון הרשת ממזער פונקציית הפסד (\textenglish{Loss}), כגון סכום ריבועים $L=\sum_s(z^{(s)}-y^{(s)})^2$. משום שהמערכת בתת-קביעה ונוף $L$ מלא קיצונים מקומיים, שיטת ניוטון–רפסון נכשלת ועוברים ל\textbf{ירידת גרדיאנט} $p^{(n+1)} = p^{(n)} - \eta\nabla L(p^{(n)})$ בצעדי \textenglish{epoch} (עם קושי של זגזוג בעמקים צרים וארוכים).
+  \item \textbf{מרשתות \textenglish{MNIST} אל פרדוקס ריבוי הפרמטרים ו-\textenglish{Overfitting}:} ברשת בסיסית לזיהוי ספרות (\mbox{$28\times 28 = 784\to 128\to 10$}) יש $101{,}770$ פרמטרים המאומנים יחד על כלל סט האימון. בהתאמה פולינומית קלאסית, עודף פרמטרים מול נקודות (מערכת \textenglish{underdetermined}) מוביל לאינסוף פתרונות ול"תפירת" רעש (\textenglish{overfitting}); בניגוד לאינטואיציה זו (ולאמירת פון נוימן), רשתות מודרניות ענקיות מכלילות היטב.
+  \item \textbf{אבני הבניין של רשת מיון רב-שכבתית:} ברשת מיון לשלושה אזורים במישור ($2\to 3\to 3$, $21$ פרמטרים), המעבר בין שכבות הוא כפל מטריצות והוספת וקטורי הטיה ($A=Wx+b$, $B=Qh+c$) — פעולה ממוקבלת בחומרת \textenglish{GPU}. פונקציה לא-ליניארית כגון $\mathrm{ReLU}(a)=\max(0,a)$ הכרחית למניעת קריסת השכבות למטריצה בודדת; \textenglish{Softmax} ($P_i = e^{B_i}/\sum_l e^{B_l}$, האנלוגית להתפלגות בולצמן) ממירה יציאות להסתברויות, ו-\textenglish{Cross-Entropy} ($L=-\sum_i y_i\ln P_i$) מודדת את השגיאה.
+  \item \textbf{אלגוריתם \textenglish{Backpropagation} ויעילות חישובית:} גזירה מסודרת מהיציאה לאחור מניבה \mbox{$\alpha_i \equiv \frac{\partial L}{\partial B_i} = P_i - y_i$}, \mbox{$\frac{\partial L}{\partial Q_{ij}} = h_i\alpha_j$}, \mbox{$\frac{\partial L}{\partial c_j}=\alpha_j$}, ובשכבה הנסתרת \mbox{$\beta_i \equiv \frac{\partial L}{\partial b_i} = \theta(A_i)\sum_j Q_{ij}\alpha_j$} ו-\mbox{$\frac{\partial L}{\partial w_{ij}} = x_i\beta_j$}. בשיטת $\delta$ הכללית, כל $P$ הנגזרות מחושבות בדיוק מכונה בעלות $\sim 3P$ פעולות לעומת $\sim P^2$ בהפרשים סופיים.
+  \item \textbf{מעבר לרשת הבסיסית:} בראייה ממוחשבת (ובאנלוגיה לרשתית העין) עיבוד מקדים לחידוד קונטרסט וקווי מתאר מייעל זיהוי תמונות; במודלי שפה גדולים (\textenglish{LLMs}), חיזוי המילה הבאה על בסיס חלון הקשר של אלפי מילים מתגבר על מגבלת חוסר הזיכרון של שרשראות מרקוב.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+\pagestyle{fancy}
+
+\section{למידת פונקציות, בעיית ההכללה ומהות הבינה המלאכותית}
+
+בעידן שבו מערכות בינה מלאכותית (\textenglish{AI}) הופכות לחלק בלתי נפרד ממחקר מדעי וחישובי, קיימות שתי סיבות מרכזיות להבנת המנגנון המתמטי שביסודן במסגרת קורס באנליזה נומרית: ראשית, רשתות נוירונים הן כיום כלי חישובי מרכזי לפתרון בעיות מורכבות; שנית, אופן הפעולה הפנימי שלהן נשען ישירות על הכלים היסודיים של אנליזה נומרית — אלגברה ליניארית, כפל מטריצות, מציאת שורשים ואופטימיזציה רב-ממדית (בהמשך ישיר לדיון בהרצאה הקודמת). פרק זה מניח את התשתית המושגית המציגה כל מערכת \textenglish{AI} כשיטה נומרית להכללת פונקציה מתוך אוסף סופי של דוגמאות.
+
+\subsection[זיהוי תבניות, אי-יחידות ההתאמה ובעיית האינדוקציה]{זיהוי תבניות, אי-יחידות ההתאמה ובעיית האינדוקציה\tsfive{00:02:14}}
+
+עבודתו היסודית של הפיזיקאי היא זיהוי תבניות בטבע וניסוחן המתמטי בצורת \textbf{פונקציה} — חוקי קפלר, חוקי ניוטון, כוח הכבידה $F = G m_1 m_2 / r^2$ או חוק אוהם $I(V) = V/R$. בכל ניסוי נאספת סדרה \textbf{סופית} של מדידות בדידות, כגון מדידת הזרם $I$ עבור ערכי מתח $V = 1, 2, 3$ המניבה את התוצאות
+\begin{equation}
+\label{eq:ohm_points}
+I(1) = \tfrac{1}{2}, \qquad I(2) = 1, \qquad I(3) = \tfrac{3}{2}.
+\end{equation}
+משלוש מדידות אלה טבעי להציע את החוק הליניארי $I(V) = V/2$ (כלומר חוק אוהם עם התנגדות $R=2$). אולם מבחינה מתמטית ופילוסופית טהורה, לא ניתן \textbf{להסיק} באופן חד-משמעי את הפונקציה מתוך מספר סופי של נקודות: קיימות \textbf{אינסוף} פונקציות העוברות בדיוק דרך שלוש הנקודות הללו. לדוגמה, הן הפונקציה הכפלית
+\begin{equation}
+\label{eq:ohm_cos}
+I(V) = \frac{V}{2}\cos(2\pi V)
+\end{equation}
+והן הפונקציה החיבורית
+\begin{equation}
+\label{eq:ohm_sin}
+I(V) = \frac{V}{2} + \sin(2\pi V)
+\end{equation}
+מספקות במדויק $I(1)=\frac{1}{2}$, $I(2)=1$ ו-$I(3)=\frac{3}{2}$ (כי לכל שלם $V\in\mathbb{Z}$ מתקיים $\cos(2\pi V)=1$ ו-$\sin(2\pi V)=0$), אף שבין הנקודות הן מתנדנדות בחריפות, כמתואר באיור~\ref{fig:inductive_nonuniqueness} (סעיף \textenglish{(a)}). מדידות נוספות בנקודות ביניים כגון $V=1.5$ ו-$V=2.5$ פוסלות את התדירות $2\pi$, אך מייד ניתן להציע תדירות גבוהה יותר — $\frac{V}{2}\cos(4\pi V)$ או $\frac{V}{2}+\sin(4\pi V)$ — ולכל קבוצה סופית של מדידות קיימת משפחה אינסופית של "חוקים מקולקלים" המתלכדים עמה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_inductive_nonuniqueness.pdf}
+\end{english}
+\caption{\textbf{אי-יחידות ההתאמה ורגרסיה ליניארית:} (a)~שלוש מדידות ראשוניות ב-$V=1,2,3$ (עיגולים כחולים) מתיישבות בדיוק עם חוק אוהם $I=V/2$ (קו כחול מרוסק), אך גם עם $I=V/2+\sin(2\pi V)$ (אדום) ועם $I=(V/2)\cos(2\pi V)$ (כתום); מדידת ביקורת ב-$V=1.5$ (מעוין אדום) פוסלת אותן, אך לא פונקציות בתדירות $4\pi V$. (b)~מדידות מעבדה רועשות והתאמת ישר דרך הראשית באמצעות מזעור סכום ריבועי השאריות האנכיות (אפור מנוקד), המבדיל בין שיפוע אופטימלי (כחול) לשיפועים שגויים (אדום וכתום).}
+\label{fig:inductive_nonuniqueness}
+\end{figure}
+
+השאלה מה מתיר לבצע אינטרפולציה ואקסטרפולציה מנתונים סופיים היא \textbf{בעיית האינדוקציה\index{IDX0100}} שניסח דיוויד יום: כדי להצדיק מדוע חוק טבע שפעל עד היום יפעל גם מחר נדרש "על-חוק", ואת העל-חוק אי אפשר לגזור משום חוק אחר בלי רגרסיה אינסופית. בדומה לכך, עקרון \textbf{תער אוקהאם} ("הפתרון הפשוט ביותר הוא כנראה הנכון") הוא עקרון עבודה שאינו נגזר מחוק פיזיקלי — ואצל קאנט אפשרות הלמידה מן הניסיון נידונה כהנחה סינתטית אפריורית (היגד על העולם שקודם לניסיון עצמו). בפועל, עבודת המדען היא \textbf{ניחוש מושכל} של פונקציה פשוטה מתוך מדידות בדידות, ולאחר מכן \textbf{בחינתה האמפירית} על מקרים חדשים שטרם נמדדו.
+
+\subsection[פונקציות סמויות: זיהוי תבניות, שפה וקיפול חלבונים]{פונקציות סמויות: זיהוי תבניות, שפה וקיפול חלבונים\tsfive{00:09:40}}
+
+התפיסה של בעיות מדעיות כחיפוש אחר פונקציה חורגת בהרבה ממערכות פיזיקליות פשוטות וכוללת שני סוגים חשובים של בעיות עתירות-ממדים:
+
+\begin{enumerate}
+  \item \textbf{פונקציות ביולוגיות-קוגניטיביות שאנו מבצעים אך איננו יודעים לנסח:}
+  \begin{itemize}
+    \item \emph{זיהוי ספרות בכתב יד:} ברשתית העין (המהווה מבחינה התפתחותית שלוחה של המוח) קיימת רשת (\textenglish{mesh}) דו-ממדית של תאים רגישים לאור — מעין פיקסלים שכל אחד מהם נדלק ($1$) או כבוי ($0$). אף שכל אדם כותב את הספרה $1$ או $2$ בצורה שונה למדי, המוח ממפה וקטור בינארי ארוך של פיקסלים אל אחת מ-$10$ ספרות $\{0,1,\dots,9\}$. עצם יכולתנו לתקשר באמצעות מספרים מעידה שלבני אדם יש אותה פונקציה בקירוב, והאתגר ההנדסי (למשל במכונות לקריאת מיקוד) הוא לממשה באופן אוטומטי.
+    \item \emph{זיהוי פנים ודיבור בשפה טבעית:} בני אדם מזהים פנים מוכרות בהרף עין, אך מתקשים ביותר לנסח כללים מפורשים לצייר קלסתרון ("האוזניים ארוכות מעט" אינו מתכנס לתיאור פנים). בדומה, ילד בן ארבע מדבר שפה תקינה ומזהה מייד משפט לא דקדוקי, בעוד שכללי הדקדוק המפורשים נראים זרים למנגנון הפנימי שבו הוא משתמש.
+  \end{itemize}
+  \item \textbf{פונקציות פיזיקליות טהורות — קיפול חלבונים\index{IDX0101} (\textenglish{Protein Folding}):} חלבון הוא שרשרת של כ-$20$ סוגי חומצות אמינו המפעילות זו על זו כוחות חשמליים וכימיים. קיימת פונקציה פיזיקלית מוגדרת היטב הממפה את רצף חומצות האמינו אל המבנה המרחבי התלת-ממדי שאליו השרשרת מתקפלת. דוגמה זו חשובה במיוחד משום שאינה ארטיפקט של מוח אנושי אלא פיזיקה טהורה של חלקיקים טעונים, ומציאת הפונקציה היא אתגר מרכזי בכימיה, בביולוגיה וברפואה (לפיתוח תרופות).
+\end{enumerate}
+
+ראוי לציין כי אף שהעולם הפיזיקלי הוא רציף, התפיסה האנושית עצמה כופה \textbf{דיסקרטיזציה} הן במרחב ($\Delta x$, בשל צפיפות הפיקסלים הסופית ברשתית) והן בזמן ($\Delta t \sim 10^{-3}\,\mathrm{s}$, קצב העדכון של נוירונים ביולוגיים — לעומת קצבי שעון של מעבדים אלקטרוניים המוגבלים בסדר גודל על ידי מהירות האור וגודל הרכיב). לכן ייצוג קלט רציף כווקטור בדיד של פיקסלים אינו פשרה מלאכותית בלבד אלא מקביל למבנה החישה הטבעי.
+
+\subsection[בינה מלאכותית כהכללה מתוך דוגמאות: מבחן ההכללה וגבולות הפיענוח]{בינה מלאכותית כהכללה מתוך דוגמאות: מבחן ההכללה וגבולות הפיענוח\tsfive{00:19:20}}
+
+על רקע אי-יחידות ההתאמה והקושי לנסח פונקציות מורכבות באופן מפורש, ניתן להגדיר בינה מלאכותית כשיטה אלגוריתמית לחיקוי פונקציה כללית מתוך דוגמאות בדידות.
+
+\begin{defbox}[breakable=false]{עקרון הפעולה של בינה מלאכותית ומבחן ההכללה}
+מערכת \textenglish{AI} מגדירה משפחה גמישה של פונקציות התלויות במספר רב של פרמטרים. בשלב ה\textbf{אימון} (\textenglish{training}) מתאימים את הפרמטרים לאוסף דוגמאות מתויגות (\textenglish{training set}), ואילו \textbf{מבחן ההצלחה האמיתי} הוא \textbf{ההכללה\index{IDX0102}} (\textenglish{generalization}) על \textbf{סט בדיקה} (\textenglish{test set}) של דוגמאות שהרשת לא ראתה מעולם.
+\end{defbox}
+
+בקיפול חלבונים, למשל, ניתן למדוד ניסיונית מבנים תלת-ממדיים באמצעות קריסטלוגרפיה — אך חלבונים רבים אינם מתגבשים. אימון על חלק מהחלבונים שמבנם ידוע והצלחה בסט בדיקה שלא הוצג באימון מבססים את האמון בחיזוי הרשת גם עבור חלבונים בלתי-מתגבשים. לצד עוצמת ההכללה קיימות שתי מגבלות יסודיות:
+\begin{itemize}
+  \item \textbf{קלטים מחוץ לתחום האימון (\textenglish{Out-of-Distribution}):} רשת שאומנה למיין ספרות $\{0,\dots,9\}$ תסווג גם משולש או מגן דוד לאחת הספרות (אלא אם כן מחלקות נוספות ייכללו מראש בשכבת היציאה ובאימון).
+  \item \textbf{בעיית הפיענוח (\textenglish{Interpretability}):} גם לאחר למידת פונקציה מדויקת, כיום לא ניתן באופן כללי לחלץ מהרשת כללים מילוליים או פיזיקליים פשוטים המסבירים את אופן החלטתה; זהו תחום מחקר פעיל.
+\end{itemize}
+
+% ==============================================================================
+% CHAPTER 2: PROTOTYPE NEURAL NETWORK - XOR AND GRADIENT DESCENT
+% ==============================================================================
+\clearpage
+\section{אב-טיפוס של רשת נוירונים — רשת \textenglish{XOR} ואימון בירידת גרדיאנט}
+
+כדי לעבור מעקרונות כלליים לחישוב מפורש שאפשר לעקוב אחריו שלב אחר שלב, ננתח תחילה דוגמת "צעצוע" בעלת חשיבות היסטורית: \textbf{רשת \textenglish{XOR}}. רשת זו היא אב-טיפוס של כלל רשתות הנוירונים — רשתות ענק מודרניות הן הכללה ישירה של אותו עיקרון, בתוספת טכניקות הנדסיות לשיפור היעילות וההתכנסות.
+
+\subsection[ארכיטקטורת רשת \textenglish{XOR}: הרשת כפונקציה פרמטרית]{ארכיטקטורת רשת \textenglish{XOR}: הרשת כפונקציה פרמטרית\tsfive{00:22:20}}
+
+הפעולה הלוגית \textenglish{XOR\index{IDX0105}} (\textenglish{Exclusive OR}) מקבלת זוג ערכים בינאריים $(x_1, x_2) \in \{0,1\}^2$ ומחזירה $1$ אם ורק אם בדיוק אחד מהם שווה ל-$1$ (טבלה~\ref{tab:xor_truth}).
+
+\begin{table}[htbp]
+\centering
+\caption{טבלת האמת של הפעולה הלוגית \textenglish{XOR} (ארבע נקודות האימון של רשת הצעצוע).}
+\label{tab:xor_truth}
+\begin{tabular}{C{2.4cm} C{2.2cm} C{2.2cm}}
+\toprule
+\textbf{יעד $y=\mathrm{XOR}$} & \textbf{קלט $x_2$} & \textbf{קלט $x_1$} \\
+\midrule
+$0$ & $0$ & $0$ \\
+$1$ & $1$ & $0$ \\
+$1$ & $0$ & $1$ \\
+$0$ & $1$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+נבנה רשת בעלת שני נוירוני קלט ($x_1, x_2$), שכבה נסתרת אחת בת שני נוירונים ($h_1, h_2$), ונוירון פלט יחיד ($z$), כמתואר באיור~\ref{fig:xor_arch}. כל נוירון בשכבה הנסתרת מחשב צירוף ליניארי של הכניסות בתוספת קבוע הסטה (\textenglish{bias}), ועליו מופעלת פונקציה לא-ליניארית:
+\begin{align}
+\label{eq:xor_A_B}
+A &= w_{11} x_1 + w_{21} x_2 + b_1, & h_1 &= \sigma(A), \\
+\label{eq:xor_B_h2}
+B &= w_{12} x_1 + w_{22} x_2 + b_2, & h_2 &= \sigma(B), \\
+\label{eq:xor_D_z}
+D &= v_1 h_1 + v_2 h_2 + c, & z &= \sigma(D).
+\end{align}
+כאן $w_{ij}$ הוא ה\textbf{משקל} (\textenglish{weight}) מנוירון הכניסה $i$ לנוירון הנסתר $j$, $v_1, v_2$ הם משקלות היציאה, ו-$b_1, b_2, c$ הם איברי ה-\textenglish{bias} (תרומה קבועה המבטיחה למשל שגם עבור $(x_1,x_2)=(0,0)$ הקלט לנוירון אינו מאולץ לאפס, אלא שווה ל-$b_1, b_2$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  >=Stealth,
+  neuron/.style={circle, draw=navy, thick, minimum size=8.5mm, inner sep=0pt, font=\small, fill=navybg},
+  inneuron/.style={circle, draw=slate, thick, minimum size=8.5mm, inner sep=0pt, font=\small, fill=white},
+  outneuron/.style={circle, draw=burgundy, thick, minimum size=8.5mm, inner sep=0pt, font=\small, fill=burgundybg},
+  edge/.style={->, draw=slate, line width=0.75pt}
+]
+  % Input nodes
+  \node[inneuron] (x1) at (0, 1.15) {$x_1$};
+  \node[inneuron] (x2) at (0, -1.15) {$x_2$};
+
+  % Hidden nodes
+  \node[neuron] (h1) at (3.6, 1.15) {$h_1$};
+  \node[neuron] (h2) at (3.6, -1.15) {$h_2$};
+
+  % Output node
+  \node[outneuron] (z) at (7.2, 0) {$z$};
+
+  % Edges input -> hidden
+  \draw[edge] (x1) -- (h1) node[midway, above, font=\footnotesize, text=navy] {$w_{11}$};
+  \draw[edge] (x1) -- (h2) node[pos=0.30, above right=-2pt, font=\footnotesize, text=navy] {$w_{12}$};
+  \draw[edge] (x2) -- (h1) node[pos=0.30, below right=-2pt, font=\footnotesize, text=navy] {$w_{21}$};
+  \draw[edge] (x2) -- (h2) node[midway, below, font=\footnotesize, text=navy] {$w_{22}$};
+
+  % Edges hidden -> output
+  \draw[edge] (h1) -- (z) node[midway, above right=-1pt, font=\footnotesize, text=burgundy] {$v_1$};
+  \draw[edge] (h2) -- (z) node[midway, below right=-1pt, font=\footnotesize, text=burgundy] {$v_2$};
+
+  % Annotations above/below nodes
+  \node[above=4pt of h1, font=\footnotesize, text=slate] {$A \to h_1=\sigma(A)$};
+  \node[below=4pt of h2, font=\footnotesize, text=slate] {$B \to h_2=\sigma(B)$};
+  \node[above=5pt of z, font=\footnotesize, text=burgundy] {$D \to z=\sigma(D)$};
+  \node[above=17pt of h1, font=\footnotesize, text=ochre] {$b_1,\,b_2$};
+  \node[above=18pt of z, font=\footnotesize, text=ochre] {$c$};
+
+  % Layer labels
+  \node[font=\footnotesize, text=slate] at (0, -2.42) {\texthebrew{שכבת קלט}};
+  \node[font=\footnotesize, text=navy] at (3.6, -2.42) {\texthebrew{שכבה נסתרת}};
+  \node[font=\footnotesize, text=burgundy] at (7.2, -2.42) {\texthebrew{שכבת פלט}};
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{ארכיטקטורת רשת \textenglish{XOR}:} שני נוירוני קלט $(x_1, x_2)$, שכבה נסתרת אחת $(h_1, h_2)$ עם פונקציית הפעלה סיגמואידית, ונוירון פלט יחיד $z$. סך הכול לרשת $9$ פרמטרים חופשיים: ארבעה משקלות $w_{ij}$, שני משקלות יציאה $v_1, v_2$, ושלוש הטיות $b_1, b_2, c$.}
+\label{fig:xor_arch}
+\end{figure}
+
+לצורך ההדגמה נבחרת פונקציית האקטיבציה הלא-ליניארית \textbf{סיגמואיד\index{IDX0109}} (\textenglish{sigmoid}):
+\begin{equation}
+\label{eq:sigmoid_def}
+\sigma(a) = \frac{1}{1 + e^{-a}}.
+\end{equation}
+אין בסיגמואיד כל הכרח תיאורטי (ניתן לבחור גם $\tanh(a)$ או פונקציות אחרות כגון \textenglish{ReLU}), אך יתרונה בכך שהיא מבצעת מעבר חלק מ-$0$ (בגבול $a\to -\infty$) אל $1$ (בגבול $a\to +\infty$), ובכך מונעת הצטברות של ערכים מספריים עצומים ברשת.
+
+התובנה המרכזית היא ש\textbf{הרשת אינה אלא פונקציה אנליטית מפורשת} של הקלטים $(x_1, x_2)$ התלויה ב-$9$ פרמטרים:
+\begin{equation}
+\label{eq:xor_param_func}
+z = z\bigl(x_1, x_2 \,\big|\, w_{11}, w_{12}, w_{21}, w_{22}, v_1, v_2, b_1, b_2, c\bigr).
+\end{equation}
+לדוגמה, בהצבת הקלט $(x_1, x_2) = (0,0)$ מקבלים $A=b_1$, $B=b_2$, \mbox{$h_1 = (1+e^{-b_1})^{-1} = e^{b_1}/(1+e^{b_1})$} ו-\mbox{$h_2 = (1+e^{-b_2})^{-1}$}, ולכן ערך הפלט בנקודה זו הוא הביטוי הסגור
+\begin{equation}
+\label{eq:xor_z00}
+z(0,0) = \frac{1}{1 + \exp\!\left[-\left(\dfrac{v_1}{1+e^{-b_1}} + \dfrac{v_2}{1+e^{-b_2}} + c\right)\right]}.
+\end{equation}
+הפונקציה $z(x_1,x_2)$ מוגדרת ורציפה לכל זוג מספרים ממשיים $(x_1,x_2)\in\mathbb{R}^2$, ולא רק בנקודות הבינאריות. כמו כן, משום שטווח הסיגמואיד הוא הקטע הפתוח $(0,1)$, הפלט אינו מגיע תיאורטית ל-$0$ או ל-$1$ בדיוק אלא שואף להתקרב אליהם ככל האפשר.
+
+\subsection[פונקציית ההפסד (\textenglish{Loss}) מרגרסיה ליניארית לאימון רשתות]{פונקציית ההפסד (\textenglish{Loss}) מרגרסיה ליניארית לאימון רשתות\tsfive{00:35:00}}
+
+אימון הרשת פירושו בחירת תשעת הפרמטרים כך שערכי הפונקציה יתאימו ככל האפשר לערכי היעד המוסכמים מראש. כדי לנסח זאת כמותית, נחזור לדוגמת חוק אוהם במעבדה אמיתית: בשל רעשי מדידה, הנקודות $(V_i, I_{\mathrm{exp}}(V_i))$ מפוזרות סביב קו ישר דרך הראשית $I_{\mathrm{theory}}(V) = V/R$, כמתואר באיור~\ref{fig:inductive_nonuniqueness} (סעיף \textenglish{(b)}). כדי לבחור את ההתנגדות $R$ הטובה ביותר, אי אפשר לסכום את ההפרשים הישירים (שכן סטיות חיוביות ושליליות יבטלו זו את זו); לכן מגדירים את \textbf{פונקציית ההפסד\index{IDX0112}} (\textenglish{Loss function}) בשיטת \textbf{סכום הריבועים} (\textenglish{least squares}, רגרסיה ליניארית):
+\begin{equation}
+\label{eq:linear_reg_loss}
+L(R) = \sum_{i} \left( I_{\mathrm{exp}}(V_i) - \frac{V_i}{R} \right)^2.
+\end{equation}
+אין הכרח לבחור דווקא בריבוע (אפשר היה לבחור בערך מוחלט או בחזקה רביעית), אך סכום הריבועים חלק לגזירה ומקובל כסטנדרט.
+
+באותו אופן בדיוק מגדירים את פונקציית ההפסד של רשת ה-\textenglish{XOR} על ארבע נקודות טבלת האמת:
+\begin{equation}
+\label{eq:xor_loss}
+L = \bigl[z(0,0) - 0\bigr]^2 + \bigl[z(0,1) - 1\bigr]^2 + \bigl[z(1,0) - 1\bigr]^2 + \bigl[z(1,1) - 0\bigr]^2 = \sum_{s} \bigl(z^{(s)} - y^{(s)}\bigr)^2.
+\end{equation}
+מכיוון ש-$L \ge 0$ תמיד, מטרת האימון היא למצוא נקודה במרחב הפרמטרים בעל $9$ הממדים שבה $L$ קטן ככל האפשר — ואידיאלית שואף ל-$0$.
+
+\subsection[מדוע ניוטון–רפסון נכשל ואימון בשיטת ירידת הגרדיאנט]{מדוע ניוטון–רפסון נכשל ואימון בשיטת ירידת הגרדיאנט\tsfive{00:41:00}}
+
+לכאורה ניתן לראות במשוואה $L=0$ (או במערכת $z(x^{(s)}) = y^{(s)}$) בעיית \textbf{מציאת שורשים} במרחב $9$-ממדי, ולנסות להפעיל עליה את שיטת ניוטון–רפסון (\textenglish{Newton--Raphson}) מן ההרצאה הקודמת. אולם ניסיון כזה נכשל ממספר סיבות מהותיות:
+\begin{enumerate}
+  \item \textbf{תת-קביעה (\textenglish{underdetermined}):} למערכת $z(x^{(s)}) = y^{(s)}$ יש רק $4$ משוואות מול $9$ נעלמים (וכמשוואה יחידה $L=0$ הפונקציה אי-שלילית ואינה מחליפה סימן, אלא משיקה לאפס במקרה האידיאלי).
+  \item \textbf{נוף פונקציה מחוספס (\textenglish{rugged landscape}):} גם אם מקבעים חלק מהפרמטרים כדי להשוות את מספר המשוואות למספר הנעלמים, לפונקציה הרכבית יש ריבוי של נקודות מקסימום, מינימום מקומי ואוכפים הגורמים לשיטת ניוטון–רפסון להתבדר או להיכשל.
+\end{enumerate}
+
+לפיכך ממירים את הבעיה ל\textbf{אופטימיזציה} של $L$ באמצעות \textbf{ירידת גרדיאנט\index{IDX0099}} (\textenglish{Gradient Descent}). מאתחלים את וקטור הפרמטרים בנקודה אקראית כלשהי במרחב הפרמטרים,
+\begin{equation}
+\label{eq:p0_vec}
+p^{(0)} = \bigl(w_{11}^{(0)}, w_{12}^{(0)}, w_{21}^{(0)}, w_{22}^{(0)}, v_1^{(0)}, v_2^{(0)}, b_1^{(0)}, b_2^{(0)}, c^{(0)}\bigr),
+\end{equation}
+מחשבים את כל תשע הנגזרות החלקיות $\frac{\partial L}{\partial w_{11}}, \frac{\partial L}{\partial w_{12}}, \dots, \frac{\partial L}{\partial c}$ בנקודה הנוכחית $p^{(n)}$, ומעדכנים כל פרמטר בכיוון ההפוך לגרדיאנט:
+\begin{equation}
+\label{eq:gd_update}
+w_{11}^{(n+1)} = w_{11}^{(n)} - \eta \left.\frac{\partial L}{\partial w_{11}}\right|_{p^{(n)}},
+\end{equation}
+ובאופן זהה עבור כל תשעת הפרמטרים. הפרמטר החיובי $\eta$ נקרא \textbf{קצב הלמידה} (\textenglish{learning rate}, ובקוד נפוץ הסימון \textenglish{lr}), וכל סבב מלא של עדכון כלל הפרמטרים נקרא \textbf{\textenglish{epoch}}.
+
+\begin{rulebox}[breakable=false]{שלושת שלבי אימון רשת נוירונים ומלכודת העמק הצר}
+\begin{enumerate}
+  \item \textbf{בניית הרשת:} הגדרת פונקציה פרמטרית מורכבת משכבות של צירופים ליניאריים ואקטיבציות לא-ליניאריות.
+  \item \textbf{הגדרת פונקציית \textenglish{Loss}:} מדד כמותי אי-שלילי המבטא עד כמה פלט הרשת סוטה מהיעד הרצוי.
+  \item \textbf{אופטימיזציה:} מזעור ה-\textenglish{Loss} על מרחב הפרמטרים באמצעות ירידת גרדיאנט לאורך \textenglish{epochs}.
+\end{enumerate}
+בחירת $\eta$ גדול מדי גורמת לדילוג מעבר למינימום ואף לעלייה ב-$L$; מנגד, ב\textbf{עמק צר וארוך} במרחב רב-ממדי הגרדיאנט מצביע בעיקר אל דפנות העמק התלולות, הצעדים מזגזגים מצד לצד, וההתקדמות לאורך ציר העמק איטית ביותר (באימון ישיר של רשת \textenglish{XOR} עם $\eta=0.1$ נדרשים כ-$50{,}000$ \textenglish{epochs} להקטנת $L$ לערך זניח).
+\end{rulebox}
+
+באיור~\ref{fig:xor_and_valley} מוצגים הן משטח הפלט הרציף $z(x_1,x_2)$ שהתקבל מאימון ממשי של רשת \textenglish{XOR} בירידת גרדיאנט (עד $L \approx 2.6\times 10^{-4}$), והן תופעת הזגזוג של ירידת גרדיאנט בעמק אליפטי צר.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_xor_and_valley.pdf}
+\end{english}
+\caption{\textbf{אימון רשת \textenglish{XOR} והגאומטריה של ירידת גרדיאנט:} (a)~משטח הפלט הרציף $z(x_1,x_2)$ של רשת $2\to 2\to 1$ סיגמואידית שאומנה עד $L\approx 2.6\times 10^{-4}$; קו הגובה $z=0.5$ (כחול מרוסק) מפריד בין הפינות $(0,0),(1,1)$ (כחול, יעד $0$) לבין $(1,0),(0,1)$ (אדום, יעד $1$). (b)~מסלול ירידת גרדיאנט (אדום) על קווי הגובה של עמק צר וארוך (כחול): הגרדיאנט החד בדפנות גורם לזגזוג ולהתכנסות איטית אל המינימום (כוכב כתום).}
+\label{fig:xor_and_valley}
+\end{figure}
+
+רשת ה-\textenglish{XOR} מדגימה את כל שלושת המרכיבים בשקיפות מלאה, אך היא אינה מבצעת הכללה מעשית (היא רק משחזרת ארבע נקודות נתונות). כדי לראות רשת המבצעת הכללה ממשית, עוברים לרשתות זיהוי ספרות ולמיון רב-ממדי.
+
+% ==============================================================================
+% CHAPTER 3: MNIST, OVERFITTING AND OVERPARAMETERIZATION
+% ==============================================================================
+\clearpage
+\section{מרשתות גדולות (\textenglish{MNIST}) אל פרדוקס ריבוי הפרמטרים ו-\textenglish{Overfitting}}
+
+מעבר מדוגמת צעצוע בעלת $9$ פרמטרים למשימות זיהוי תבניות אמיתיות חושף שתי תופעות יסודיות: הגידול האדיר במספר הפרמטרים והפעולות הנומריות, והמתח המתמטי בין התאמת יתר (\textenglish{overfitting}) לבין הצלחתן של רשתות עתירות-פרמטרים.
+
+\subsection[זיהוי ספרות בכתב יד: מאגר \textenglish{MNIST} וחישוב מספר הפרמטרים]{זיהוי ספרות בכתב יד: מאגר \textenglish{MNIST} וחישוב מספר הפרמטרים\tsfive{00:51:45}}
+
+מאגר הנתונים הקלאסי \textbf{\textenglish{MNIST\index{IDX0106}}} מכיל $60{,}000$ ספרות בכתב יד לאימון (כ-$6{,}000$ דוגמאות מכל ספרה $0,\dots,9$) ועוד $10{,}000$ ספרות שמורות לבדיקה. כל ספרה מיוצגת על סריג ברזולוציה של $28\times 28$ פיקסלים, הנפרש לווקטור קלט אחד באורך
+\begin{equation}
+\label{eq:mnist_input}
+28 \times 28 = 784.
+\end{equation}
+נבנה רשת מלאת-קישור (\textenglish{fully connected}) במבנה זהה לזה של רשת ה-\textenglish{XOR}:
+\begin{itemize}
+  \item \textbf{שכבת כניסה:} $784$ נוירונים (אחד לכל פיקסל).
+  \item \textbf{שכבה נסתרת (\textenglish{hidden layer}):} בדרך כלל בין $128$ ל-$512$ נוירונים, שכל אחד מהם מחובר לכל $784$ הכניסות.
+  \item \textbf{שכבת יציאה:} $10$ נוירונים — אחד לכל ספרה $0,1,\dots,9$ — כך שעבור תמונה של הספרה $3$, הנוירון המתאים ל-$3$ אמור לקבל ערך גבוה והיתר ערכים נמוכים.
+\end{itemize}
+עבור שכבה נסתרת בת $128$ נוירונים, מספר הפרמטרים הכולל (משקלות והטיות) הוא
+\begin{equation}
+\label{eq:mnist_params}
+P = \underbrace{784 \cdot 128 + 128}_{\hebmath{שכבה ראשונה}} + \underbrace{128 \cdot 10 + 10}_{\hebmath{שכבת יציאה}} = 100{,}352 + 128 + 1{,}280 + 10 = 101{,}770.
+\end{equation}
+
+עיקרון קריטי באימון הוא \textbf{אימון משותף על כלל הדוגמאות}: אין מאמנים את הרשת תחילה על הספרה $3$ ואז בנפרד על הספרה $4$, משום שעדכון המשקלות עבור הספרה השנייה היה הורס את ההתאמה שהושגה עבור הראשונה. במקום זאת, מציגים לרשת את כל ספרות האימון (או קבוצות מהן), מחשבים את פונקציית ה-\textenglish{Loss} הכוללת כסכום על כל הדוגמאות, וממזערים אותה בבת אחת. לאחר האימון מתגלה תופעת ההכללה: הפונקציה בת $101{,}770$ הפרמטרים מצליחה לזהות נכונה גם ספרות חדשות לחלוטין מתוך סט הבדיקה (פרט למקרי קיצון בלתי קריאים שגם אדם מתקשה לזהותם).
+
+מבחינה נומרית, בניגוד לבעיות קלאסיות בקורס שבהן מחשבי $64$ ביט מודרניים מייתרים לעיתים שיקולי חיסכון בזיכרון ובפעולות, אימון רשתות נוירונים בעלות מאות אלפי עד מאות מיליארדי פרמטרים לאורך רבבות \textenglish{epochs} \textbf{מותח את היכולות הנומריות עד הקצה}. לכן חישוב יעיל של הנגזרות (אלגוריתם \textenglish{Backpropagation}, פרק~\ref{sec:backprop}) הוא תנאי הכרחי להיתכנות הטכנולוגיה.
+
+\subsection[מפרספטרונים לרשתות עמוקות: \textenglish{Overfitting} ומערכות בתת-קביעה]{מפרספטרונים לרשתות עמוקות: \textenglish{Overfitting} ומערכות בתת-קביעה\tsfive{01:19:37}}
+
+היסטורית, ראשית התחום בשנות ה-$40$ וה-$50$ הייתה ב\textbf{פרספטרונים\index{IDX0107}} (\textenglish{perceptrons}): שכבה אחת של כניסות המחוברות ישירות לנוירון יציאה אחד עם משקלות ופעולה לא-ליניארית. במשך עשרות שנים (עד שנות ה-$80$ ואף מאוחר יותר) שלטה התפיסה שאין להוסיף שכבות ופרמטרים רבים, משתי סיבות: מגבלות חומרה (מעבדים איטיים ומעט זיכרון), וחשש מרכזי מפני \textbf{התאמת יתר\index{IDX0115}} (\textenglish{overfitting}).
+
+כדי להבין את המנגנון המתמטי של \textenglish{overfitting}, נתבונן בהתאמת פולינום לשלוש נקודות נתונות $(x_1,y_1)$, $(x_2,y_2)$ ו-$(x_3,y_3)$ במישור:
+\begin{itemize}
+  \item \textbf{קו ישר ($y = a_0 + a_1 x$, שני פרמטרים):} בדרך כלל לא קיים ישר העובר דרך שלוש נקודות כלליות (מערכת בקביעת יתר, \textenglish{overdetermined} — התאמת חסר, \textenglish{underfitting}).
+  \item \textbf{פרבולה ($y = a_0 + a_1 x + a_2 x^2$, שלושה פרמטרים):} הצבת שלוש הנקודות נותנת מערכת ליניארית ריבועית $3\times 3$ בנעלמים $(a_0,a_1,a_2)$ — \textbf{מערכת ונדרמונד\index{IDX0122}} (\textenglish{Vandermonde}):
+  \begin{equation}
+  \label{eq:vandermonde_3}
+  \begin{pmatrix}
+  1 & x_1 & x_1^2 \\
+  1 & x_2 & x_2^2 \\
+  1 & x_3 & x_3^2
+  \end{pmatrix}
+  \begin{pmatrix} a_0 \\ a_1 \\ a_2 \end{pmatrix}
+  =
+  \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix}.
+  \end{equation}
+  כל עוד $x_1,x_2,x_3$ שונים זה מזה, המטריצה הפיכה וקיים פתרון יחיד מדויק (איור~\ref{fig:overfitting_poly}, סעיף \textenglish{(a)}).
+  \item \textbf{פולינום ממעלה שלישית ($y = a_0 + a_1 x + a_2 x^2 + a_3 x^3$, ארבעה פרמטרים):} כאן יש יותר נעלמים ממשוואות, ולכן המערכת היא \textbf{בתת-קביעה} (\textenglish{underdetermined}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_overfitting_poly.pdf}
+\end{english}
+\caption{\textbf{תת-קביעה והתאמת יתר בהתאמה פולינומית:} (a)~עבור $3$ נקודות נתונות, קו ישר (אפור) אינו עובר דרכן, הפרבולה (כחול) יחידה, ולפולינום ממעלה $3$ יש אינסוף פתרונות (שני עקומים מרוסקים באדום ובכתום). (b)~בנוכחות רעש מדידה סביב מגמה ליניארית (מנוקד אפור), מודל ליניארי פשוט (כחול) משחזר את המגמה בעוד שפולינום ממעלה $6$ (אדום מרוסק) "תופר" את הרעש ומתנדנד בחריפות בין הנקודות.}
+\label{fig:overfitting_poly}
+\end{figure}
+
+למערכת בתת-קביעה שתי בעיות חמורות בהתאמת מודלים: ראשית, לא ניתן לקבוע את המקדמים באופן יחיד מן הנתונים (קיימים אינסוף פתרונות); שנית, כאשר הנתונים כוללים רעש מדידה, פולינום עתיר-מקדמים "תופר" במדויק את כל הנקודות כך שהפתרון נקבע על ידי \textbf{הרעש} ולא על ידי החוק הבסיסי, כמודגם באיור~\ref{fig:overfitting_poly} (סעיף \textenglish{(b)}). אינטואיציה זו התגבשה באמרתו המפורסמת של ג'ון פון נוימן: \emph{"תן לי ארבעה פרמטרים ואתאים פיל; עם חמישה הוא גם ינענע בחדק"}.
+
+\begin{aibox}[breakable=false]{פרדוקס ריבוי הפרמטרים (\textenglish{Overparameterization}) בלמידה עמוקה}
+באופן קלאסי, כלל האצבע הסטטיסטי אוסר להתאים מודל שמספר פרמטריו גדול בהרבה ממספר דוגמאות האימון. ואולם, רשתות עמוקות מודרניות — מ-$101{,}770$ פרמטרים על $60{,}000$ תמונות ב-\textenglish{MNIST} ועד טריליוני פרמטרים במודלי שפה — מפרות כלל זה בעוצמה ואף על פי כן מכלילות היטב לנתונים חדשים. במחקר התיאורטי המודרני מוסברת תופעה זו בין היתר באמצעות \textbf{רגולריזציה מרומזת\index{IDX0116}} (\textenglish{implicit regularization}) של ירידת הגרדיאנט וגאומטריית הפתרונות השטוחים (\textenglish{double descent}), אך תיאוריה מלאה וסגורה לכך עודנה נושא מחקר פתוח.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 4: BUILDING BLOCKS OF A CLASSIFICATION NETWORK
+% ==============================================================================
+\clearpage
+\section{אבני הבניין של רשת מיון: מטריצות, \textenglish{ReLU}, \textenglish{Softmax} ו-\textenglish{Cross-Entropy}}
+
+כדי להדגים בפירוט מלא כיצד פועלת רשת מיון (\textenglish{classification}) אמיתית — הן במעבר קדימה והן בחישוב הנגזרות לאחור — עוברים מדוגמת \textenglish{XOR} לדוגמת מיון דו-ממדית קטנה מספיק לכתיבה מפורשת ומדויקת, אך זהה עקרונית במבנה שלה לרשת \textenglish{MNIST} ולרשתות מודרניות.
+
+\subsection[בעיית מיון לשלושה אזורים וניסוח מטריציוני של הרשת]{בעיית מיון לשלושה אזורים וניסוח מטריציוני של הרשת\tssix{00:01:35}}
+
+נתבונן במישור $(x_1, x_2)$ המחולק על ידי שני ישרים מקבילים לשלושה אזורים: מתחת לישר התחתון (אזור~$1$), בין שני הישרים (אזור~$2$), ומעל הישר העליון (אזור~$3$). הרשת מקבלת קואורדינטות של נקודה $(x_1, x_2)$ ונדרשת לקבוע לאיזה משלושת האזורים היא שייכת. בדומה ל-\textenglish{MNIST}, מאמנים את הרשת על מאות נקודות שתווית האזור שלהן ידועה, ולאחר האימון בוחנים את יכולתה לסווג נכונה נקודות חדשות.
+
+הרשת כוללת $2$ נוירוני כניסה $(x_1, x_2)$, שכבה נסתרת אחת בת $3$ נוירונים, ושכבת יציאה בת $3$ נוירונים, כמתואר באיור~\ref{fig:cls3_arch}. בייצוג וקטור היעד (\textenglish{one-hot encoding}), שלוש המחלקות מיוצגות על ידי וקטורי היחידה הסטנדרטיים:
+\begin{equation}
+\label{eq:onehot_targets}
+\vec{y} \in \left\{
+\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix},\;
+\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix},\;
+\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
+\right\}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  >=Stealth,
+  innode/.style={circle, draw=slate, thick, minimum size=8mm, inner sep=0pt, font=\small, fill=white},
+  hidnode/.style={circle, draw=navy, thick, minimum size=8mm, inner sep=0pt, font=\small, fill=navybg},
+  outnode/.style={circle, draw=burgundy, thick, minimum size=8mm, inner sep=0pt, font=\small, fill=burgundybg},
+  edge/.style={->, draw=slate!80, line width=0.65pt}
+]
+  % Input layer
+  \node[innode] (x1) at (0, 0.9) {$x_1$};
+  \node[innode] (x2) at (0, -0.9) {$x_2$};
+
+  % Hidden layer
+  \node[hidnode] (h1) at (3.2, 1.5) {$h_1$};
+  \node[hidnode] (h2) at (3.2, 0.0) {$h_2$};
+  \node[hidnode] (h3) at (3.2, -1.5) {$h_3$};
+
+  % Output logits
+  \node[outnode] (B1) at (6.6, 1.5) {$B_1$};
+  \node[outnode] (B2) at (6.6, 0.0) {$B_2$};
+  \node[outnode] (B3) at (6.6, -1.5) {$B_3$};
+
+  % Softmax probabilities
+  \node[font=\small, text=navy] (P1) at (8.9, 1.5) {$P_1$};
+  \node[font=\small, text=navy] (P2) at (8.9, 0.0) {$P_2$};
+  \node[font=\small, text=navy] (P3) at (8.9, -1.5) {$P_3$};
+
+  % Loss node
+  \node[font=\normalsize\bfseries, text=burgundy] (L) at (10.5, 0.0) {$L$};
+
+  % Fully connected input -> hidden
+  \foreach \i in {1,2} {
+    \foreach \j in {1,2,3} {
+      \draw[edge] (x\i) -- (h\j);
+    }
+  }
+  % Fully connected hidden -> output
+  \foreach \i in {1,2,3} {
+    \foreach \j in {1,2,3} {
+      \draw[edge] (h\i) -- (B\j);
+    }
+  }
+  % Softmax arrows
+  \foreach \j in {1,2,3} {
+    \draw[->, thick, draw=navy] (B\j) -- (P\j);
+    \draw[->, thick, draw=burgundy] (P\j) -- (L);
+  }
+
+  % Annotations
+  \node[above=5pt of h1, font=\footnotesize, text=navy] {$A_i \xrightarrow{\mathrm{ReLU}} h_i$};
+  \node[above=5pt of B1, font=\footnotesize, text=burgundy] {$\alpha_j = \partial L/\partial B_j$};
+  \node[font=\footnotesize, text=slate] at (1.6, -2.25) {$W,\; b$};
+  \node[font=\footnotesize, text=slate] at (4.9, -2.25) {$Q,\; c$};
+  \node[font=\footnotesize, text=navy] at (7.8, -2.25) {$\mathrm{softmax}$};
+  \node[font=\footnotesize, text=burgundy] at (10.5, -2.25) {\texthebrew{הפסד}};
+
+  % Backward pass indicator arrow
+  \draw[<-, thick, draw=burgundy, dashed] (2.6, -2.75) -- (9.6, -2.75)
+    node[midway, below=1pt, font=\footnotesize, text=burgundy]
+    {\texthebrew{מעבר אחורה:}\; $\vec{\beta} = M\vec{\alpha} \;\longleftarrow\; \vec{\alpha} = \vec{P}-\vec{y}$};
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{ארכיטקטורת רשת המיון לשלושה אזורים ($2\to 3\to 3$):} המעבר קדימה כולל כפל מטריצות $W$ והטיית $b$, אקטיבציית \textenglish{ReLU}, כפל במטריצה $Q$ והטיית $c$, נרמול \textenglish{Softmax} להסתברויות $(P_1,P_2,P_3)$ והערכת הפסד \textenglish{Cross-Entropy} $L$. החץ האדום המרוסק למטה ממחיש את כיוון פעפוע הנגזרות לאחור ($\vec{\alpha} \to \vec{\beta}$).}
+\label{fig:cls3_arch}
+\end{figure}
+
+כל שכבה מלאת-קישור ניתנת לכתיבה קומפקטית כ\textbf{כפל מטריצה בווקטור\index{IDX0108} בתוספת וקטור הטיה}. על פי מוסכמת האינדקסים של הקורס ($w_{ij}$ מ-$x_i$ לנוירון $j$, ו-$Q_{ij}$ מ-$h_i$ ליציאה $j$), המעבר קדימה מוגדר על ידי
+\begin{align}
+\label{eq:cls3_A}
+\begin{pmatrix} A_1 \\ A_2 \\ A_3 \end{pmatrix}
+&=
+\begin{pmatrix}
+w_{11} & w_{21} \\
+w_{12} & w_{22} \\
+w_{13} & w_{23}
+\end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
++
+\begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix},
+\qquad
+\begin{pmatrix} h_1 \\ h_2 \\ h_3 \end{pmatrix}
+=
+\mathrm{ReLU}\!\begin{pmatrix} A_1 \\ A_2 \\ A_3 \end{pmatrix}, \\
+\label{eq:cls3_B}
+\begin{pmatrix} B_1 \\ B_2 \\ B_3 \end{pmatrix}
+&=
+\begin{pmatrix}
+Q_{11} & Q_{21} & Q_{31} \\
+Q_{12} & Q_{22} & Q_{32} \\
+Q_{13} & Q_{23} & Q_{33}
+\end{pmatrix}
+\begin{pmatrix} h_1 \\ h_2 \\ h_3 \end{pmatrix}
++
+\begin{pmatrix} c_1 \\ c_2 \\ c_3 \end{pmatrix},
+\end{align}
+או בכתיב רכיבים מפורש:
+\begin{equation}
+\label{eq:cls3_components}
+A_j = \sum_{i=1}^{2} w_{ij} x_i + b_j, \qquad h_i = \mathrm{ReLU}(A_i), \qquad B_j = \sum_{i=1}^{3} Q_{ij} h_i + c_j.
+\end{equation}
+מספר הפרמטרים הכולל ברשת הוא $6$ איברים ב-$W$, $3$ איברים ב-$b$, $9$ איברים ב-$Q$ ו-$3$ איברים ב-$c$ — יחד \textbf{$21$ פרמטרים}, המגדירים שלוש פונקציות פלט של שני משתני כניסה $(x_1, x_2)$.
+
+\paragraph{הקשר בין כפל מטריצות למעבדים גרפיים (\textenglish{GPU}):} העומס החישובי המכריע ברשתות נוירונים הוא כפל חוזר של מטריצות (לרוב מלבניות, כאשר ממדי השכבות שונים) בווקטורים והוספת וקטורים. מעבדים גרפיים (\textenglish{GPU}, שפותחו במקור בעיקר על ידי \textenglish{Nvidia} למשחקי מחשב) תוכננו לבצע במקביל מספר עצום של כפלי מטריצות סיבוב וטרנספורמציה של עצמים בסצנה תלת-ממדית; התברר שחומרה זו מתאימה בדיוק למבנה האלגברי של רשתות עמוקות, ועליה נשענת מהפכת הלמידה העמוקה.
+
+\begin{aibox}[breakable=false]{מדוע הפעולה הלא-ליניארית הכרחית מבחינה מתמטית?}
+אילו היינו משמיטים את הפעולה הלא-ליניארית ומגדירים $h_i = A_i$, אזי בהצבת משוואה~\eqref{eq:cls3_A} לתוך~\eqref{eq:cls3_B} היינו מקבלים:
+\[
+\vec{B} = \mathbf{Q}^{\!T}(\mathbf{W}^{\!T}\vec{x} + \vec{b}) + \vec{c} = \underbrace{(\mathbf{Q}^{\!T}\mathbf{W}^{\!T})}_{\mathbf{M}_{\mathrm{eff}}\;\in\;\mathbb{R}^{3\times 2}}\vec{x} + \underbrace{(\mathbf{Q}^{\!T}\vec{b} + \vec{c})}_{\vec{d}_{\mathrm{eff}}\;\in\;\mathbb{R}^3}.
+\]
+הרכבה של העתקות אפיניות היא שוב העתקה אפינית אחת! כל השכבות הנסתרות — יהיו רבות ורחבות ככל שיהיו — היו קורסות למטריצה יחידה שמספר הפרמטרים האפקטיביים שלה הוא לכל היותר $(\hebmath{כניסות})\times(\hebmath{יציאות}) + (\hebmath{יציאות})$. הפעולה הלא-ליניארית שוברת ליניאריות זו ומאפשרת לשכבות הנסתרות ליצור גבולות החלטה מורכבים ומספר אפקטיבי גדול של פרמטרים.
+\end{aibox}
+
+\subsection[פונקציית האקטיבציה \textenglish{ReLU} בהשוואה לסיגמואיד ו-\textenglish{$\tanh$}]{פונקציית האקטיבציה \textenglish{ReLU} בהשוואה לסיגמואיד ו-\textenglish{$\tanh$}\tssix{00:15:20}}
+
+ברשתות מודרניות רבות מחליפים את הסיגמואיד $\sigma(a)$ ואת $\tanh(a)$ בפונקציית האקטיבציה \textbf{\textenglish{ReLU\index{IDX0110}}} (\textenglish{Rectified Linear Unit}), המוגדרת איבר-איבר על ידי
+\begin{equation}
+\label{eq:relu_def}
+\mathrm{ReLU}(a) = \max(0,a) =
+\begin{cases}
+0, & a < 0, \\
+a, & a > 0.
+\end{cases}
+\end{equation}
+מימושה של \textenglish{ReLU} פשוט ומהיר במיוחד (איפוס כל הערכים השליליים והשארת החיוביים ללא שינוי, ללא חישוב אקספוננטים), והיא מספקת בפועל התכנסות נוחה יותר מסיגמואיד (שכן עבור $a>0$ שיפועה קבוע ושווה ל-$1$, ואינו דועך לאפס כמו בסיגמואיד). נגזרתה בכל נקודה $a \neq 0$ היא \textbf{פונקציית המדרגה} $\theta(a)$:
+\begin{equation}
+\label{eq:relu_deriv}
+\frac{d\,\mathrm{ReLU}(a)}{da} = \theta(a) =
+\begin{cases}
+0, & a < 0, \\
+1, & a > 0.
+\end{cases}
+\end{equation}
+השוואה גרפית של $\sigma(a)$, $\tanh(a)$ ו-$\mathrm{ReLU}(a)$ מוצגת באיור~\ref{fig:activations_softmax} (סעיף \textenglish{(a)}).
+
+\subsection[המרת יציאות להסתברויות: \textenglish{Softmax} ואנלוגיית התפלגות בולצמן]{המרת יציאות להסתברויות: \textenglish{Softmax} ואנלוגיית התפלגות בולצמן\tssix{00:18:50}}
+
+מאחר ש-\textenglish{ReLU} אינה חסומה והמטריצה $Q$ כללית, שלושת מספרי היציאה הגולמיים $(B_1, B_2, B_3)$ יכולים לקבל כל ערך ממשי (חיובי או שלילי) ואינם מסתכמים ל-$1$. כדי לפרשם כ\textbf{התפלגות הסתברות} על שלוש המחלקות, מפעילים את טרנספורמציית \textbf{\textenglish{Softmax\index{IDX0111}}}:
+\begin{equation}
+\label{eq:softmax_def}
+P_i = \mathrm{softmax}(B)_i = \frac{e^{B_i}}{\sum_{l=1}^{3} e^{B_l}} = \frac{e^{B_i}}{Z}, \qquad Z \equiv \sum_{l=1}^{3} e^{B_l}.
+\end{equation}
+מתכונות האקספוננט נובע מייד כי $P_i > 0$ לכל $i$ וכי סכום ההסתברויות מנורמל ל-$1$: $\sum_{i=1}^{3} P_i = 1$ (זהו נרמול הסתברותי של סכום הרכיבים, ולא נרמול של הנורמה האוקלידית $\sqrt{\sum P_i^2}$).
+
+מנקודת מבט פיזיקלית, משוואה~\eqref{eq:softmax_def} היא בדיוק \textbf{התפלגות בולצמן\index{IDX0044}} משיווי משקל תרמודינמי, $p_i = e^{-E_i/(k_B T)} / Z$, כאשר החלפת הסימן ($+B_i$ במקום $-E_i$) שקולה להיפוך כיוון האנרגיה (כך שערך $B_i$ גדול יותר מתאים למצב מועדף יותר), ו-$k_B T = 1$. כאשר מכלילים ל\textbf{טמפרטורה} $T > 0$,
+\begin{equation}
+\label{eq:softmax_temp}
+P_i(T) = \frac{e^{B_i / T}}{\sum_{l=1}^{3} e^{B_l / T}},
+\end{equation}
+מתבהרת משמעות השם "מקסימום רך" (\textenglish{Soft-max}): זוהי קירוב גזיר ורציף לפונקציית ה-$\operatorname{argmax}$. בגבול טמפרטורה נמוכה ($T \to 0^+$) ההסתברות מתרכזת במלואה במחלקה בעלת ה-$B_i$ הגדול ביותר ($P_{i_{\max}}\to 1$), בעוד שבגבול טמפרטורה גבוהה ($T \to \infty$) ההתפלגות משתטחת להתפלגות אחידה ($P_i \to 1/3$). מידת החידוד תלויה אפוא ביחס $\Delta B / T$: לדוגמה, עבור הערכים $(B_1,B_2,B_3)=(0.3, 0.5, 0.1)$ שבהם ההפרשים קטנים ביחס ל-$T=1$, מתקבל ב-$T=1$ הווקטור $P \approx (0.329, 0.402, 0.269)$ (מתון מנרמול ליניארי $0.5/0.9\approx 0.556$), אך הקטנת הטמפרטורה ל-$T=0.2$ מעלה את $P_2$ ל-$0.665$ וב-$T=0.05$ כבר ל-$0.982$, כמתואר באיור~\ref{fig:activations_softmax} (סעיף \textenglish{(b)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.81\textwidth]{figures/fig_activations_softmax.pdf}
+\end{english}
+\caption{\textbf{פונקציות אקטיבציה והתנהגות \textenglish{Softmax} עם הטמפרטורה:} (a)~השוואה בין $\sigma(a)$ (כחול), $\tanh(a)$ (כתום מרוסק) ו-$\mathrm{ReLU}(a)$ (אדום). (b)~הסתברויות \textenglish{Softmax} עבור $(B_1,B_2,B_3)=(0.3,0.5,0.1)$ כפונקציה של הטמפרטורה $T$ בסקאלה לוגריתמית: ככל ש-$T$ קטנה, ההתפלגות מתחדדת אל המחלקה המובילה $P_2\to 1$ (אדום), וככל ש-$T$ גדלה היא מתכנסת להתפלגות אחידה $1/3$ (אפור מנוקד); הקו האנכי מסמן את הבחירה התקנית $T=1$.}
+\label{fig:activations_softmax}
+\end{figure}
+
+\subsection[פונקציית ההפסד \textenglish{Cross-Entropy} וקשרה לאנטרופיה]{פונקציית ההפסד \textenglish{Cross-Entropy} וקשרה לאנטרופיה\tssix{00:26:45}}
+
+למדידת הפער בין ההסתברויות שחזתה הרשת $\vec{P}=(P_1,P_2,P_3)$ לבין וקטור האמת $\vec{y}=(y_1,y_2,y_3)$ ניתן היה להשתמש שוב בהפסד ריבועי $\sum_i (P_i - y_i)^2$. אולם בבעיות מיון עם \textenglish{Softmax} הבחירה המקובלת והיעילה יותר היא פונקציית ההפסד \textbf{\textenglish{Cross-Entropy\index{IDX0113}}}:
+\begin{equation}
+\label{eq:cross_entropy}
+L = -\sum_{i=1}^{3} y_i \ln P_i.
+\end{equation}
+מכיוון ש-$\vec{y}$ הוא וקטור \textenglish{one-hot} שבו $y_k=1$ עבור המחלקה הנכונה $k$ ו-$y_i=0$ לכל $i\neq k$, מכל הסכום שורד איבר אחד בלבד:
+\begin{equation}
+\label{eq:cross_entropy_single}
+y_i \ln P_i =
+\begin{cases}
+\ln P_k, & i = k, \\
+0, & i \neq k
+\end{cases}
+\qquad \Longrightarrow \qquad
+L = -\ln P_k.
+\end{equation}
+כאשר הרשת מושלמת ($P_k = 1$) מתקבל $L = -\ln 1 = 0$; ואילו לכל $0 < P_k < 1$ מתקיים $\ln P_k < 0$ ולכן $L = -\ln P_k > 0$ תמיד, כשהעונש מתבדר ($L \to +\infty$) ככל ש-$P_k \to 0^+$.
+
+\begin{aibox}[breakable=false,top=2pt,bottom=2pt]{הקשר לאנטרופיית גיבס ולמרחק \textenglish{Kullback--Leibler}}
+מבחינה תורת-אינפורמטיבית, דיברגנציית \textenglish{Kullback\index{IDX0114}--Leibler} בין התפלגות היעד האמיתית $y$ להתפלגות המודל $P$ היא
+\[
+D_{\mathrm{KL}}(y \,\|\, P) = \sum_i y_i \ln\frac{y_i}{P_i} = \underbrace{\sum_i y_i \ln y_i}_{-S(y)} - \sum_i y_i \ln P_i.
+\]
+עבור התפלגות \textenglish{one-hot} מתקיים $S(y)=0$ (במוסכמה $0\ln 0 = 0$), ולכן מזעור \textenglish{Cross-Entropy} שקול למזעור $D_{\mathrm{KL}}(y \,\|\, P)$. בנוסף, כפי שיוכח בפרק הבא, השילוב \textenglish{Softmax} + \textenglish{Cross-Entropy} מצמצם את הגורמים האקספוננציאליים ומניב גרדיאנט ליניארי פשוט $\partial L/\partial B_i = P_i - y_i$, ללא דעיכת גרדיאנט האופיינית להפסד ריבועי.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 5: BACKPROPAGATION ALGORITHM
+% ==============================================================================
+\clearpage
+\section{אלגוריתם \textenglish{Backpropagation}: גזירה מלאה, שיטת $\delta$ ומחיר חישובי}
+\label{sec:backprop}
+
+כדי להפעיל ירידת גרדיאנט יש לחשב בכל צעד את הנגזרת של $L$ לפי \textbf{כל} פרמטרי הרשת. משום שהרשת היא הרכבה עמוקה של פונקציות, גזירה מפורשת ונפרדת לכל פרמטר היא מסורבלת ויקרה חישובית. אלגוריתם \textbf{\textenglish{Backpropagation}} (פעפוע לאחור) פותר בעיה זו באמצעות יישום שיטתי של \textbf{כלל השרשרת\index{IDX0120}} מן היציאה לאחור אל הקלט, שכבה אחר שכבה, תוך \textbf{שימוש חוזר} בכל תוצאת ביניים שכבר חושבה.
+
+\subsection[גזירת שכבת היציאה: \textenglish{Softmax} ו-\textenglish{Cross-Entropy} ($\vec{\alpha}=\vec{P}-\vec{y}$)]{גזירת שכבת היציאה: \textenglish{Softmax} ו-\textenglish{Cross-Entropy} ($\vec{\alpha}=\vec{P}-\vec{y}$)\tssix{00:36:05}}
+
+נחשב את כל $21$ הנגזרות ברשת המיון לשלושה אזורים (איור~\ref{fig:cls3_arch}) עבור נקודת אימון אחת $(x_1, x_2)$ בעלת יעד $\vec{y}$. תחילה נגזור את ההפסד $L = -\sum_i y_i \ln P_i$ לפי הסתברויות הפלט $P_i$:
+\begin{equation}
+\label{eq:dL_dP}
+\frac{\partial L}{\partial P_i} =
+\begin{cases}
+-\dfrac{1}{P_i}, & y_i = 1, \\[6pt]
+0, & y_i = 0.
+\end{cases}
+\end{equation}
+כעת נגזור את הסתברות ה-\textenglish{Softmax} $P_1 = e^{B_1} / (e^{B_1}+e^{B_2}+e^{B_3})$ לפי הקלטים $B_1$ ו-$B_2$. לפי כלל המנה (גזירת המונה פחות גזירת המכנה):
+\begin{align}
+\label{eq:dP1_dB1}
+\frac{\partial P_1}{\partial B_1}
+&= \frac{e^{B_1}}{e^{B_1}+e^{B_2}+e^{B_3}} - \frac{e^{B_1} e^{B_1}}{(e^{B_1}+e^{B_2}+e^{B_3})^2} = P_1 - P_1^2 = P_1(1 - P_1), \\
+\label{eq:dP1_dB2}
+\frac{\partial P_1}{\partial B_2}
+&= -\frac{e^{B_1} e^{B_2}}{(e^{B_1}+e^{B_2}+e^{B_3})^2} = -P_1 P_2.
+\end{align}
+באופן כללי לכל $i, j \in \{1,2,3\}$ מתקיים $\frac{\partial P_j}{\partial B_i} = P_j(\delta_{ij} - P_i)$.
+
+נרכיב כעת את כלל השרשרת למציאת $\frac{\partial L}{\partial B_i}$. נניח לשם המחשה שהמחלקה הנכונה היא $k=1$, כלומר $y_1=1$ ($L = -\ln P_1$):
+\begin{align}
+\label{eq:dL_dB_ex1}
+\frac{\partial L}{\partial B_1} &= \frac{\partial L}{\partial P_1}\frac{\partial P_1}{\partial B_1} = -\frac{1}{P_1}\bigl(P_1 - P_1^2\bigr) = P_1 - 1, \\
+\label{eq:dL_dB_ex2}
+\frac{\partial L}{\partial B_2} &= \frac{\partial L}{\partial P_1}\frac{\partial P_1}{\partial B_2} = -\frac{1}{P_1}\bigl(-P_1 P_2\bigr) = P_2,
+\end{align}
+ובאופן זהה $\frac{\partial L}{\partial B_3} = P_3$. ההתבטלות המדויקת של $1/P_1$ מול $P_1$ מתקיימת לכל מחלקה נכונה $k$, ולכן לכל וקטור יעד \textenglish{one-hot} $\vec{y}$ מתקבלת הנוסחה האחידה והאלגנטית:
+\begin{equation}
+\label{eq:alpha_def}
+\alpha_i \equiv \frac{\partial L}{\partial B_i} = P_i - y_i,
+\qquad
+\vec{\alpha} = \begin{pmatrix} P_1 \\ P_2 \\ P_3 \end{pmatrix} - \vec{y} = \frac{1}{e^{B_1}+e^{B_2}+e^{B_3}}\begin{pmatrix} e^{B_1} \\ e^{B_2} \\ e^{B_3} \end{pmatrix} - \vec{y}.
+\end{equation}
+תוצאה זו נוחה במיוחד לחישוב: נוטלים את וקטור ההסתברויות שיצא מ-\textenglish{Softmax} ומחסרים ממנו את וקטור האמת הידוע $\vec{y}$.
+
+\subsection[גרדיאנטים של שכבת היציאה ($Q, c$) באמצעות מכפלה חיצונית]{גרדיאנטים של שכבת היציאה ($Q, c$) באמצעות מכפלה חיצונית\tssix{00:49:10}}
+
+מרגע שווקטור $\vec{\alpha}$ בידינו, נגזור לפי משקלות שכבת היציאה $Q_{ij}$. נתבונן למשל במשקל $Q_{11}$, המקשר בין $h_1$ ל-$B_1$. לפי כלל השרשרת:
+\begin{equation}
+\label{eq:dL_dQ11}
+\frac{\partial L}{\partial Q_{11}}
+= \frac{\partial L}{\partial B_1}\frac{\partial B_1}{\partial Q_{11}}
++ \underbrace{\frac{\partial L}{\partial B_2}\frac{\partial B_2}{\partial Q_{11}}}_{=\,0}
++ \underbrace{\frac{\partial L}{\partial B_3}\frac{\partial B_3}{\partial Q_{11}}}_{=\,0}
+= \alpha_1 h_1,
+\end{equation}
+שכן $Q_{11}$ מופיע אך ורק בביטוי $B_1 = Q_{11}h_1 + Q_{21}h_2 + Q_{31}h_3 + c_1$, ונגזרתו $\partial B_1/\partial Q_{11} = h_1$. באותו אופן, למשקל $Q_{23}$ המחבר את $h_2$ ל-$B_3$ מתקבל $\frac{\partial L}{\partial Q_{23}} = h_2 \alpha_3$, ובאופן כללי לכל $i,j \in \{1,2,3\}$:
+\begin{equation}
+\label{eq:dL_dQij}
+\frac{\partial L}{\partial Q_{ij}} = h_i \alpha_j.
+\end{equation}
+כל תשע הנגזרות של $L$ לפי איברי $Q$ נאספות בבת אחת כ\textbf{מכפלה חיצונית\index{IDX0117}} (\textenglish{outer product}) $\vec{h} \otimes \vec{\alpha}$:
+\begin{equation}
+\label{eq:outer_h_alpha}
+\begin{pmatrix} h_1 \\ h_2 \\ h_3 \end{pmatrix} \otimes \begin{pmatrix} \alpha_1 \\ \alpha_2 \\ \alpha_3 \end{pmatrix}
+=
+\begin{pmatrix}
+h_1\alpha_1 & h_1\alpha_2 & h_1\alpha_3 \\
+h_2\alpha_1 & h_2\alpha_2 & h_2\alpha_3 \\
+h_3\alpha_1 & h_3\alpha_2 & h_3\alpha_3
+\end{pmatrix}
+=
+\begin{pmatrix}
+\partial L / \partial Q_{11} & \partial L / \partial Q_{12} & \partial L / \partial Q_{13} \\
+\partial L / \partial Q_{21} & \partial L / \partial Q_{22} & \partial L / \partial Q_{23} \\
+\partial L / \partial Q_{31} & \partial L / \partial Q_{32} & \partial L / \partial Q_{33}
+\end{pmatrix}.
+\end{equation}
+באופן מיידי עוד יותר, עבור הטיות היציאה $c_j$, מאחר ש-$c_j$ מופיע רק ב-$B_j$ במקדם $1$ ($\partial B_j/\partial c_j = 1$), מתקבל
+\begin{equation}
+\label{eq:dL_dc}
+\frac{\partial L}{\partial c_j} = \alpha_j \qquad \Longrightarrow \qquad \frac{\partial L}{\partial \vec{c}} = \vec{\alpha}.
+\end{equation}
+בכך חושבו $9 + 3 = 12$ מתוך $21$ הנגזרות של הרשת.
+
+\subsection[מעבר אחורה אל השכבה הנסתרת ($b, w$) ועדכון הפרמטרים]{מעבר אחורה אל השכבה הנסתרת ($b, w$) ועדכון הפרמטרים\tssix{01:00:15}}
+
+כעת נצעד שלב אחד אחורה אל השכבה הנסתרת\index{IDX0118} כדי לחשב את הנגזרות לפי $b_i$ ולפי $w_{ij}$. נתבונן בהטיה $b_1$: היא משפיעה אך ורק על $A_1$ (עם $\partial A_1/\partial b_1 = 1$), אך $A_1$ משפיע דרך $h_1 = \mathrm{ReLU}(A_1)$ על \textbf{כל שלוש היציאות} $B_1, B_2, B_3$. לכן חובה לסכום בכלל השרשרת על כל שלושת המסלולים:
+\begin{align}
+\label{eq:dL_db1}
+\frac{\partial L}{\partial b_1}
+&= \sum_{j=1}^{3} \frac{\partial L}{\partial B_j}\frac{\partial B_j}{\partial h_1}\frac{\partial h_1}{\partial A_1}\frac{\partial A_1}{\partial b_1}
+= \theta(A_1)\bigl(Q_{11}\alpha_1 + Q_{12}\alpha_2 + Q_{13}\alpha_3\bigr),
+\end{align}
+שכן $\frac{\partial h_1}{\partial A_1} = \theta(A_1)$ (משוואה~\eqref{eq:relu_deriv}) ו-$\frac{\partial B_j}{\partial h_1} = Q_{1j}$. באופן כללי לכל $i\in\{1,2,3\}$ מתקבל $\frac{\partial L}{\partial b_i} = \theta(A_i)\sum_{j=1}^{3} Q_{ij}\alpha_j$. בהגדרת מטריצת המעבר האחורי $M_{ij} \equiv \theta(A_i) Q_{ij}$, כל שלוש הנגזרות לפי $\vec{b}$ מתקבלות בכפל מטריצה אחד בווקטור $\vec{\alpha}$:
+\begin{equation}
+\label{eq:beta_matrix}
+\vec{\beta} \equiv \begin{pmatrix} \partial L / \partial b_1 \\ \partial L / \partial b_2 \\ \partial L / \partial b_3 \end{pmatrix}
+=
+\underbrace{
+\begin{pmatrix}
+\theta(A_1)Q_{11} & \theta(A_1)Q_{12} & \theta(A_1)Q_{13} \\
+\theta(A_2)Q_{21} & \theta(A_2)Q_{22} & \theta(A_2)Q_{23} \\
+\theta(A_3)Q_{31} & \theta(A_3)Q_{32} & \theta(A_3)Q_{33}
+\end{pmatrix}
+}_{M}
+\begin{pmatrix} \alpha_1 \\ \alpha_2 \\ \alpha_3 \end{pmatrix}.
+\end{equation}
+לבסוף, כל משקל כניסה $w_{ij}$ מופיע רק ב-$A_j$ במקדם $x_i$ (כלומר $\frac{\partial A_j}{\partial w_{ij}} = x_i$ לעומת $\frac{\partial A_j}{\partial b_j} = 1$). מכאן שכל עבודת הפעפוע לאחור שכבר בוצעה עבור $\beta_j = \frac{\partial L}{\partial A_j} = \frac{\partial L}{\partial b_j}$ מנוצלת מייד לחישוב ששת משקלות הכניסה:
+\begin{equation}
+\label{eq:dL_dw}
+\frac{\partial L}{\partial w_{ij}} = x_i \beta_j
+\qquad \Longrightarrow \qquad
+\begin{pmatrix}
+\partial L / \partial w_{11} & \partial L / \partial w_{21} \\
+\partial L / \partial w_{12} & \partial L / \partial w_{22} \\
+\partial L / \partial w_{13} & \partial L / \partial w_{23}
+\end{pmatrix}
+=
+\begin{pmatrix}
+x_1\beta_1 & x_2\beta_1 \\
+x_1\beta_2 & x_2\beta_2 \\
+x_1\beta_3 & x_2\beta_3
+\end{pmatrix}
+= M \begin{pmatrix}
+x_1\alpha_1 & x_2\alpha_1 \\
+x_1\alpha_2 & x_2\alpha_2 \\
+x_1\alpha_3 & x_2\alpha_3
+\end{pmatrix}.
+\end{equation}
+כך התקבלו כל $21$ הנגזרות החלקיות: $3$ לפי $c$, $9$ לפי $Q$, $3$ לפי $b$, ו-$6$ לפי $w$.
+
+\paragraph{שלב העדכון והאימון על סט נקודות:} עם כל $21$ הנגזרות ביד, מעדכנים כל פרמטר בצעד ירידת גרדיאנט עם קצב למידה $\eta$ (למשל $\eta = 0.1$):
+\begin{equation}
+\label{eq:cls3_update}
+b_1(t+1) = b_1(t) - \eta \frac{\partial L}{\partial b_1}, \qquad
+Q_{23}(t+1) = Q_{23}(t) - \eta \frac{\partial L}{\partial Q_{23}}, \qquad \dots
+\end{equation}
+באימון ממשי על $N$ נקודות אימון (למשל $N=300$ נקודות אקראיות במישור), מזינים בכל \textenglish{epoch} את כל הנקודות, מחשבים לכל נקודה את הגרדיאנטים, מסכמים (או ממצעים) על כלל הנקודות, ומבצעים עדכון פרמטרים אחד. באיור~\ref{fig:3region_training} מוצגת תוצאת אימון ממשי של רשת זו על $300$ נקודות לאורך $3{,}000$ \textenglish{epochs} עם $\eta=0.1$: פונקציית ההפסד יורדת בחדות בהתחלה ולאחר מכן דועכת בהדרגה לקרבת אפס ($L \approx 0.063$, דיוק מיון של $99.3\%$), והרשת לומדת במדויק את שני גבולות ההחלטה המקבילים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.76\textwidth]{figures/fig_3region_training.pdf}
+\end{english}
+\caption{\textbf{אימון ממשי של רשת המיון ($2\to 3\to 3$, $21$ פרמטרים) ב-\textenglish{Backpropagation}:} (a)~$300$ נקודות אימון אקראיות משלושה אזורים (משולשים כחולים, עיגולים כתומים, ריבועים אדומים), שני הישרים המקבילים האמיתיים (קווים מרוסקים), ואזורי ההחלטה הרקעיים שלמדה הרשת (דיוק $99.3\%$). (b)~דעיכת הפסד ה-\textenglish{Cross-Entropy} הממוצע לאורך $3{,}000$ \textenglish{epochs} ($\eta=0.1$); התרשים הפנימי מציג את אותה עקומה בסקאלת \textenglish{epochs} לוגריתמית.}
+\label{fig:3region_training}
+\end{figure}
+
+\subsection[הכללה: שיטת $\delta$ ברשת \textenglish{XOR}, צורה מטריציונית ומחיר חישובי]{הכללה: שיטת $\delta$ ברשת \textenglish{XOR}, צורה מטריציונית ומחיר חישובי}
+
+הווקטורים $\vec{\alpha}$ ו-$\vec{\beta}$ שפיתחנו לעיל הם מקרה פרטי של פורמליזם\index{IDX0119} אחיד וכללי לכל רשת נוירונים — \textbf{שיטת $\delta$}. כדי לראות את האחדות בין שתי הרשתות שנלמדו, ניישם את שיטת $\delta$ גם על רשת ה-\textenglish{XOR} הסיגמואידית (משוואות~\eqref{eq:xor_A_B}--\eqref{eq:xor_D_z} ו-\eqref{eq:xor_loss}).
+
+\paragraph{נגזרת הסיגמואיד:} לסיגמואיד תכונה אלגברית חסכונית המאפשרת להביע את הנגזרת ישירות מתוך הערך שכבר חושב במעבר קדימה:
+\begin{equation}
+\label{eq:sigmoid_deriv}
+\sigma'(a) = \frac{e^{-a}}{(1+e^{-a})^2} = \frac{1}{1+e^{-a}}\left(1 - \frac{1}{1+e^{-a}}\right) = \sigma(a)\bigl(1 - \sigma(a)\bigr).
+\end{equation}
+לפיכך $\partial h_1/\partial A = h_1(1-h_1)$, $\partial h_2/\partial B = h_2(1-h_2)$ ו-$\partial z/\partial D = z(1-z)$.
+
+\paragraph{הגדרת $\delta$ לכל נוירון:} עבור נקודת אימון אחת $s=(x_1, x_2)$ בעלת הפסד $L_s = (z^{(s)}-y^{(s)})^2$, מגדירים לכל נוירון את הנגזרת של $L_s$ לפי הקלט הליניארי הנכנס אליו (לפני הפעלת $\sigma$):
+\begin{equation}
+\label{eq:xor_deltas_def}
+\delta_{\mathrm{out}}^{(s)} \equiv \frac{\partial L_s}{\partial D}, \qquad
+\delta_1^{(s)} \equiv \frac{\partial L_s}{\partial A}, \qquad
+\delta_2^{(s)} \equiv \frac{\partial L_s}{\partial B}.
+\end{equation}
+לאחר \textbf{מעבר קדימה} שבו שומרים את $A, B, h_1, h_2, D, z$ לכל ארבע הנקודות, מחשבים לאחור:
+\begin{enumerate}
+  \item \textbf{שכבת היציאה:}
+  \begin{equation}
+  \label{eq:xor_delta_out}
+  \delta_{\mathrm{out}}^{(s)} = \frac{\partial L_s}{\partial z}\frac{\partial z}{\partial D} = 2\bigl(z^{(s)} - y^{(s)}\bigr)\,z^{(s)}\bigl(1 - z^{(s)}\bigr),
+  \end{equation}
+  ומכאן $\frac{\partial L}{\partial v_1} = \sum_s \delta_{\mathrm{out}}^{(s)} h_1^{(s)}$, $\frac{\partial L}{\partial v_2} = \sum_s \delta_{\mathrm{out}}^{(s)} h_2^{(s)}$ ו-$\frac{\partial L}{\partial c} = \sum_s \delta_{\mathrm{out}}^{(s)}$.
+  \item \textbf{מעבר אחורה לשכבה הנסתרת:} מאחר ש-$A$ משפיע על $L_s$ רק דרך $h_1 \to D$,
+  \begin{equation}
+  \label{eq:xor_delta_hid}
+  \delta_1^{(s)} = \delta_{\mathrm{out}}^{(s)}\, v_1\, h_1^{(s)}\bigl(1 - h_1^{(s)}\bigr), \qquad
+  \delta_2^{(s)} = \delta_{\mathrm{out}}^{(s)}\, v_2\, h_2^{(s)}\bigl(1 - h_2^{(s)}\bigr),
+  \end{equation}
+  ומכאן $\frac{\partial L}{\partial w_{ij}} = \sum_s \delta_j^{(s)} x_i^{(s)}$ ו-$\frac{\partial L}{\partial b_j} = \sum_s \delta_j^{(s)}$.
+\end{enumerate}
+טבלה~\ref{tab:xor_grads} מרכזת את כל תשע הנגזרות של רשת ה-\textenglish{XOR} שהתקבלו במעבר אחד קדימה ומעבר אחד אחורה.
+
+\begin{table}[htb!]
+\centering
+\caption{תשע הנגזרות החלקיות של פונקציית ההפסד ברשת \textenglish{XOR} באמצעות שיטת $\delta$ (הסכום הוא על ארבע נקודות הקלט $s$).}
+\label{tab:xor_grads}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{C{4.6cm} C{4.6cm} C{4.6cm}}
+\toprule
+\textbf{נגזרת לפי הטיה} & \textbf{נגזרת לפי משקל שני} & \textbf{נגזרת לפי משקל ראשון} \\
+\midrule
+$\dfrac{\partial L}{\partial b_1} = \sum_s \delta_1$ & $\dfrac{\partial L}{\partial w_{21}} = \sum_s \delta_1 x_2$ & $\dfrac{\partial L}{\partial w_{11}} = \sum_s \delta_1 x_1$ \\[10pt]
+$\dfrac{\partial L}{\partial b_2} = \sum_s \delta_2$ & $\dfrac{\partial L}{\partial w_{22}} = \sum_s \delta_2 x_2$ & $\dfrac{\partial L}{\partial w_{12}} = \sum_s \delta_2 x_1$ \\[10pt]
+$\dfrac{\partial L}{\partial c} = \sum_s \delta_{\mathrm{out}}$ & $\dfrac{\partial L}{\partial v_2} = \sum_s \delta_{\mathrm{out}} h_2$ & $\dfrac{\partial L}{\partial v_1} = \sum_s \delta_{\mathrm{out}} h_1$ \\[4pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{aibox}[breakable=false]{בדיקת עקביות: גזירה ישירה של $\partial L / \partial w_{11}$ ברשת \textenglish{XOR}}
+המשקל $w_{11}$ מוכפל ב-$x_1$, ולכן רק שתי נקודות שבהן $x_1=1$ תורמות לנגזרת: $(1,1)$ עם $y=0$ ו-$(1,0)$ עם $y=1$, כך ש-$\frac{\partial L}{\partial w_{11}} = \delta_1^{(11)} + \delta_1^{(10)}$. בהצבת $\sigma'(u)=e^{-u}/(1+e^{-u})^2$ ו-$z_{11}=(1+e^{-D_{11}})^{-1}$ מתקבל במפורש:
+\begin{align*}
+\delta_1^{(11)} &= 2 z_{11}\cdot \frac{e^{-D_{11}}}{(1+e^{-D_{11}})^2}\cdot v_1 \cdot \frac{e^{-A_{11}}}{(1+e^{-A_{11}})^2}
+= 2 v_1 \frac{e^{-A_{11}}}{(1+e^{-A_{11}})^2}\,\frac{e^{-D_{11}}}{(1+e^{-D_{11}})^3} \equiv F_1, \\
+\delta_1^{(10)} &= 2 v_1 \frac{e^{-A_{10}}}{(1+e^{-A_{10}})^2}\,\frac{e^{-D_{10}}}{(1+e^{-D_{10}})^2}\left(\frac{1}{1+e^{-D_{10}}}-1\right) \equiv F_2.
+\end{align*}
+זהו בדיוק התוצר של כלל השרשרת הישיר $\frac{\partial L}{\partial z}\frac{\partial z}{\partial D}\frac{\partial D}{\partial h_1}\frac{\partial h_1}{\partial A}\frac{\partial A}{\partial w_{11}}$ בשתי הנקודות. היתרון של שיטת $\delta$ הוא שהחלק המשותף ($\delta_{\mathrm{out}}$ ו-$\delta_1$) מחושב פעם אחת בלבד ומשרת את כל הפרמטרים באותה שכבה.
+\end{aibox}
+
+\begin{defbox}[breakable=false]{הכלל הכללי והצורה המטריציונית של \textenglish{Backpropagation}}
+השוואה בין רשת המיון (שם $\vec{\alpha}$ הוא $\delta$ של שכבת היציאה ו-$\vec{\beta}$ הוא $\delta$ של השכבה הנסתרת) לרשת \textenglish{XOR} חושפת שני כללים אוניברסליים לכל שכבה $l$:
+\begin{enumerate}
+  \item \textbf{נגזרת לפי משקל:} (ערך הנוירון שממנו המשקל יוצא) $\times$ ($\delta$ של הנוירון שאליו המשקל נכנס). עבור הטיה (\textenglish{bias}), ערך הנוירון היוצא הוא $1$.
+  \item \textbf{פעפוע $\delta$ לאחור:} $\delta$ של נוירון שווה לנגזרת פונקציית האקטיבציה שלו ($\sigma'$ או $\theta$), כפול סכום (משקל יוצא $\times$ $\delta$ של הנוירון הבא) על כל החיבורים היוצאים ממנו.
+\end{enumerate}
+בכתיב מטריציוני תקני לרשת בת שכבות רבות שבהן $a^{(l)} = W^{(l)} h^{(l-1)} + b^{(l)}$ ו-$h^{(l)} = \phi(a^{(l)})$ (כאשר $\odot$ מציין כפל איבר-איבר, הדמארד):
+\begin{equation}
+\label{eq:general_backprop_matrix}
+\delta^{(l)} = \phi'\!\bigl(a^{(l)}\bigr) \odot \Bigl(W^{(l+1)}\Bigr)^{\!T}\delta^{(l+1)}, \qquad
+\frac{\partial L}{\partial W^{(l)}} = \delta^{(l)}\Bigl(h^{(l-1)}\Bigr)^{\!T}, \qquad
+\frac{\partial L}{\partial b^{(l)}} = \delta^{(l)}.
+\end{equation}
+המעבר אחורה הוא אפוא סדרה של כפלי מטריצה בווקטור בכיוון ההפוך עם המטריצות המשוחלפות.
+\end{defbox}
+
+\paragraph{המחיר החישובי: מדוע \textenglish{Backpropagation} עדיף על הפרשים סופיים?}
+נסמן ב-$P$ את מספר הפרמטרים הכולל ברשת. הערכה אחת של $L$ (מעבר קדימה) עולה כ-$P$ פעולות כפל-חיבור, כי כל משקל משתתף בפעולת כפל אחת.
+\begin{itemize}
+  \item \textbf{גזירה נומרית בהפרשים סופיים:} הערכת $\frac{\partial L}{\partial \theta_k} \approx \frac{L(\theta + \varepsilon e_k) - L(\theta)}{\varepsilon}$ דורשת מעבר קדימה נפרד לכל אחד מ-$P$ הפרמטרים — כלומר $P+1$ מעברים קדימה, שהם \textbf{$\sim P^2$ פעולות} לכל צעד אימון. יתרה מכך, כפי שהוכח בהרצאות על שגיאות נומריות, בהפרשים סופיים הצעד האופטימלי מוגבל ל-$\varepsilon \sim \sqrt{\epsilon_m} \sim 10^{-8}$ ומתקבלות רק כ-$8$ ספרות דיוק.
+  \item \textbf{\textenglish{Backpropagation}:} מעבר קדימה אחד ומעבר אחורה אחד עולים כשניים–שלושה מעברים קדימה בלבד — כלומר \textbf{$\sim 3P$ פעולות} — ומספקים את \textbf{הנגזרת האנליטית המדויקת} עד כדי שגיאות עיגול של נקודה צפה. שיטה זו (גזירה אוטומטית בכיוון הפוך, \textenglish{reverse-mode automatic differentiation}) היא המנוע הפנימי של ספריות מודרניות כגון \textenglish{PyTorch} ו-\textenglish{JAX}.
+\end{itemize}
+טבלה~\ref{tab:backprop_cost} ממחישה את פער סדרי הגודל הדרמטי בין שתי השיטות (לנקודת אימון אחת ולצעד אחד של ירידת גרדיאנט).
+
+\begin{table}[htbp]
+\centering
+\caption{השוואת מספר הפעולות לחישוב הגרדיאנט המלא בנקודת אימון אחת: הפרשים סופיים ($\sim P^2$) לעומת \textenglish{Backpropagation} ($\sim 3P$).}
+\label{tab:backprop_cost}
+\begin{tabular}{C{3.6cm} C{3.8cm} C{2.8cm} R{4.0cm}}
+\toprule
+\textbf{\textenglish{Backprop} ($\sim 3P$)} & \textbf{הפרשים סופיים ($\sim P^2$)} & \textbf{מספר פרמטרים $P$} & \textbf{רשת} \\
+\midrule
+$27$ & $81$ & $9$ & רשת \textenglish{XOR} \\
+$\sim 3\cdot 10^5$ & $\sim 10^{10}$ & $\sim 10^5$ & זיהוי ספרות (\textenglish{MNIST}) \\
+$\sim 3\cdot 10^{11}$ & $\sim 10^{22}$ & $\sim 10^{11}$ & מודל שפה גדול (\textenglish{LLM}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 6: BEYOND THE BASIC NETWORK - VISION PREPROCESSING AND LLMS
+% ==============================================================================
+\clearpage
+\section{מעבר לרשת הבסיסית: עיבוד מקדים בראייה ומודלי שפה גדולים}
+
+העיקרון הבסיסי שנבנה בפרקים הקודמים — רשת כפונקציה פרמטרית, הגדרת \textenglish{Loss}, ומזעורו בעזרת אלגוריתם \textenglish{Backpropagation} וירידת גרדיאנט — משותף למערכות בינה מלאכותית מגוונות ביותר. עם זאת, ביישומים ממשיים נוספים עליו עיבודים וארכיטקטורות מותאמות-תחום המשפרים דרמטית את יעילות הלמידה ואת יכולת ההכללה.
+
+\subsection[עיבוד מקדים בתמונות: הרשתית, חידוד קונטרסט וגילוי שפות]{עיבוד מקדים בתמונות: הרשתית, חידוד קונטרסט וגילוי שפות\tssix{01:19:10}}
+
+בעיבוד תמונה ביולוגי, חלק נכבד מהעיבוד אינו מבוצע בקליפת המוח אלא כבר בתוך \textbf{רשתית\index{IDX0103} העין}. אחד המנגנונים המרכזיים ברשתית הוא דיכוי צדי של אזורים אחידים: כאשר שני פיקסלים סמוכים נמצאים באותו מצב (שניהם מוארים או שניהם חשוכים), הרשתית מחלישה את האות הנשלח מהם אל המוח. לעומת זאת, בגבול שבין אזור מואר לאזור חשוך האות נשאר חזק.
+
+תוצאת פעולה זו היא \textbf{חידוד קונטרסט וגילוי קווי מתאר}: מערכת הראייה מתמקדת בשפות שבהן עצם מסתיים ומתחיל רקע חדש, על חשבון הפנים האחיד (\textenglish{bulk}) של העצם. משום כך קריקטורה מינימליסטית המורכבת מכמה קווי מתאר בלבד מאפשרת לזהות דמות מוכרת בקלות (איור~\ref{fig:beyond_basic}, סעיף \textenglish{(a)}). בהשראה ישירה לכך, במערכות זיהוי תמונה מודרניות מקובל לבצע \textbf{עיבוד מקדים} (או שכבות סינון מרחביות ייעודיות כגון קונבולוציה) המדגישות קונטרסט ושפות לפני השכבות מלאות-הקישור, דבר המייעל משמעותית את הזיהוי ומקטין את מספר הפרמטרים הנדרש.
+
+\subsection[מודלי שפה גדולים (\textenglish{LLMs}) לעומת שרשראות מרקוב]{מודלי שפה גדולים (\textenglish{LLMs}) לעומת שרשראות מרקוב\tssix{01:22:05}}
+
+מודלי שפה\index{IDX0104} גדולים (\textenglish{LLMs}, כגון \textenglish{ChatGPT}) פועלים על אותו עיקרון פונקציונלי בדיוק, אך במרחב של מילים (או תת-מילים) במקום פיקסלים: המודל לומד פונקציה המקבלת את רצף המילים האחרונות בטקסט — \textbf{חלון הקשר} (\textenglish{context window}) של אלפי מילים — ומנחשת התפלגות הסתברות עבור \textbf{המילה הבאה}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=navy, rounded corners=2pt, fill=navybg, inner sep=4.5pt, font=\footnotesize},
+  obox/.style={draw=ochre, rounded corners=2pt, fill=ochrebg, inner sep=4.5pt, font=\footnotesize},
+  bbox/.style={draw=burgundy, rounded corners=2pt, fill=burgundybg, inner sep=4.5pt, font=\footnotesize},
+]
+  % --- Panel (a): Retinal edge contrast sharpening ---
+  \node[font=\small\bfseries, text=navy] at (2.8, 2.35) {\texthebrew{(a) חידוד קונטרסט ברשתית}};
+  % Uniform bright block vs dark block with step edge
+  \fill[slate!18] (0.2, 0.7) rectangle (2.6, 1.9);
+  \fill[navy!75] (2.6, 0.7) rectangle (5.0, 1.9);
+  \draw[slate, thick] (0.2, 0.7) rectangle (5.0, 1.9);
+  \node[font=\scriptsize, text=navy] at (1.4, 1.3) {\texthebrew{אזור בהיר אחיד}};
+  \node[font=\scriptsize, text=white] at (3.8, 1.3) {\texthebrew{אזור כהה אחיד}};
+
+  % Edge-filtered response curve below
+  \draw[->, slate] (0.2, -0.35) -- (5.2, -0.35) node[right, font=\scriptsize] {$x$};
+  \draw[->, slate] (0.2, -0.5) -- (0.2, 0.45);
+  \draw[burgundy, very thick]
+    (0.25, -0.35) -- (2.15, -0.35)
+    .. controls (2.40, -0.35) and (2.45, 0.35) .. (2.60, 0.35)
+    .. controls (2.75, 0.35) and (2.80, -0.35) .. (3.05, -0.35)
+    -- (4.95, -0.35);
+  \node[font=\scriptsize, text=burgundy] at (3.85, 0.18) {\texthebrew{אות חזק בשפה}};
+  \node[font=\scriptsize, text=slate] at (1.25, -0.10) {\texthebrew{דיכוי פנים}};
+
+  % --- Panel (b): Markov chain vs Long-context LLM ---
+  \node[font=\small\bfseries, text=navy] at (10.5, 2.35) {\texthebrew{(b) שרשרת מרקוב לעומת חלון הקשר}};
+
+  % Markov chain row
+  \node[font=\scriptsize\bfseries, text=slate] at (7.1, 1.45) {\texthebrew{מרקוב:}};
+  \node[box] (m1) at (8.7, 1.45) {$w_{t-2}$};
+  \node[box] (m2) at (10.5, 1.45) {$w_{t-1}$};
+  \node[bbox] (m3) at (12.4, 1.45) {$w_{t}$?};
+  \draw[->, slate, dashed] (m1) -- (m2);
+  \draw[->, burgundy, thick] (m2) -- (m3);
+  \node[font=\scriptsize, text=burgundy] at (10.6, 0.88) {\texthebrew{זיכרון מילה אחת בלבד}};
+
+  % LLM context window row
+  \node[font=\scriptsize\bfseries, text=navy] at (7.1, -0.05) {LLM:};
+  \node[obox, minimum width=3.9cm, minimum height=0.65cm] (ctx) at (10.1, -0.05) {$w_{t-K},\,\dots,\,w_{t-2},\,w_{t-1}$};
+  \node[bbox] (nxt) at (13.3, -0.05) {$w_{t}$?};
+  \draw[->, navy, thick] (ctx) -- (nxt);
+  \node[font=\scriptsize, text=navy] at (10.5, -0.62) {\texthebrew{שמירה על תלויות רחוקות ("אם\dots{} אז\dots{}")}};
+\end{tikzpicture}
+\end{english}
+\caption{\textbf{שתי הרחבות מרכזיות של הרשת הבסיסית:} (a)~עיבוד מקדים בתמונות (ובאנלוגיה לרשתית העין) מדכא אזורים אחידים ומגביר מעברי שפה וקונטרסט. (b)~שרשרת מרקוב חוזה את המילה הבאה על סמך המילה האחרונה בלבד, בעוד שמודל שפה מודרני (\textenglish{LLM}) משתמש בחלון הקשר של אלפי מילים לשמירה על מבנה תחבירי ארוך טווח.}
+\label{fig:beyond_basic}
+\end{figure}
+
+שתי תובנות מרכזיות מסבירות את קפיצת המדרגה של מודלי השפה המודרניים:
+\begin{enumerate}
+  \item \textbf{תלות במאגרי ענק של טקסט:} גם אילו האלגוריתם והרעיונות המתמטיים היו ידועים לפני שלושים שנה, לא ניתן היה לאמן מודל שפה ברמה הנוכחית בהיעדר הכמויות העצומות של טקסט דיגיטלי שנצברו באינטרנט (קוד, שאלות ותשובות, ספרות ורשתות חברתיות) ובהיעדר מעבדי \textenglish{GPU} לאימון עליהם.
+  \item \textbf{מעבר משרשרת מרקוב\index{IDX0049} לחלון הקשר ארוך:} הגישה ההסתברותית שקדמה למודלי השפה הייתה \textbf{שרשרת מרקוב} (\textenglish{Markov chain}), המגרילה את המילה הבאה לפי ההסתברות המותנית בהינתן המילה האחרונה (או מילים ספורות) בלבד. מנגנון כזה אינו מסוגל לשמר מבנה תחבירי ארוך טווח — למשל במשפט \emph{"אם לא הייתי ניגש למועד א' והייתי לומד טוב יותר למועד ב', \textbf{אז} הייתי עובר"}, המילה "אם" בראש המשפט מחייבת השלמה מתאימה ("אז") במרחק רב ממנה. חלון הקשר בן אלפי מילים מאפשר לרשת לתפוס תלויות לשוניות רחוקות (איור~\ref{fig:beyond_basic}, סעיף \textenglish{(b)}), וגבולות חלון זה מסבירים מדוע בשיחות ארוכות במיוחד מודל שפה עלול "לאבד את חוט המחשבה" של תחילת השיחה.
+\end{enumerate}
+
+לסיכום שתי ההרצאות, טבלה~\ref{tab:models_summary} מרכזת את ארבע הרשתות והמודלים שנדונו — מהרשת הזעירה ביותר ועד מודלי שפה — ומבליטה כיצד כולם חולקים אותה תבנית מתמטית בסיסית.
+
+\begin{table}[htbp]
+\centering
+\caption{סיכום השוואתי של ארבע הרשתות והמודלים שנלמדו לאורך הרצאות~5--6.}
+\label{tab:models_summary}
+\begin{tabular}{R{4.0cm} R{3.3cm} C{2.3cm} R{3.0cm} R{2.4cm}}
+\toprule
+\textbf{אקטיבציה ו-\textenglish{Loss}} & \textbf{קלט $\to$ פלט} & \textbf{פרמטרים $P$} & \textbf{מטרה ויכולת הכללה} & \textbf{דגם / רשת} \\
+\midrule
+סיגמואיד $\sigma$, \newline סכום ריבועים & $2\to 2\to 1$ \newline (בינארי) & $9$ & אב-טיפוס להדגמה; ללא הכללה מעשית & \textbf{רשת \textenglish{XOR}} \\[6pt]
+\textenglish{ReLU + Softmax} \newline \textenglish{Cross-Entropy} & $2\to 3\to 3$ \newline ($(x_1,x_2)\to 3$ אזורים) & $21$ & מיון גאומטרי במישור; גזירה מלאה ביד & \textbf{רשת מיון $3$ אזורים} \\[6pt]
+\textenglish{ReLU + Softmax} \newline \textenglish{Cross-Entropy} & $784\to 128\to 10$ \newline ($28\times 28$ פיקסלים) & $101{,}770$ & הכללה ל-$10{,}000$ ספרות בכתב יד לא נראות & \textbf{זיהוי ספרות (\textenglish{MNIST})} \\[6pt]
+ארכיטקטורות עמוקות \newline \textenglish{Softmax + Cross-Entropy} & חלון אלפי מילים $\to$ \newline הסתברות למילה הבאה & $\sim 10^{11}\text{--}10^{12}$ & הכללה לשונית רחבה והקשר ארוך טווח & \textbf{מודל שפה (\textenglish{LLM})} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rulebox}[breakable=false]{תמצית תפיסתית: מן האלגברה הליניארית אל הבינה המלאכותית}
+אף שפנים הרשת נראה מסועף, הפעולה המתמטית אחידה ושקופה: \textbf{מעבר קדימה} הוא שרשרת כפלי מטריצות ופונקציות לא-ליניאריות המגדירה פונקציה פרמטרית עתירת-ממדים; \textbf{מעבר אחורה (\textenglish{Backpropagation})} מפעפע את השגיאה מן היציאה לאחור בעזרת אותן מטריצות משוחלפות בעלות ליניארית $\sim 3P$; ו\textbf{ירידת גרדיאנט} מעדכנת את הפרמטרים עד למזעור ההפסד ולהכללה על נתונים חדשים.
+\end{rulebox}
+
+
+\clearpage

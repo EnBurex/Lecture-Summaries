@@ -1,0 +1,121 @@
+% ==============================================================================
+% Reusable Math & Typography Macros for Hebrew Academic Lecture Notes (XeLaTeX)
+% Location: <workspace>/tex/lecture_macros.tex
+% ==============================================================================
+
+% 1. Double-struck identity operator (𝟙) using native Latin Modern Math U+1D7D9
+%    Works out-of-the-box on TeX Live without dsfont/bbold and scales in all math styles.
+%    Declared robust so it is safe inside captions, section titles, and tcolorbox headers.
+\newfontfamily\lmmathfont{Latin Modern Math}
+\DeclareRobustCommand{\idop}{\mathord{\mathchoice%
+  {\hbox{\normalfont\lmmathfont\char"1D7D9}}%
+  {\hbox{\normalfont\lmmathfont\char"1D7D9}}%
+  {\hbox{\normalfont\scriptsize\lmmathfont\char"1D7D9}}%
+  {\hbox{\normalfont\tiny\lmmathfont\char"1D7D9}}}}
+
+% 2. Multi-word Hebrew text inside math mode (e.g., cases, \underbrace) without RTL reversal.
+%    Note: Place an explicit math space (\;) OUTSIDE \hebmath{...} before adjacent math tokens.
+\DeclareRobustCommand{\hebmath}[1]{\text{\beginR #1\endR}}
+
+% 3. Raised Hermitian-conjugate \dagger with negative depth + uniform subscript baseline
+%    - Equalizes \fontdimen16 = \fontdimen17 (sub1 = sub2) across math sizes so subscripts
+%      with or without superscripts (^\dagger, ^*, ^2, etc.) share the exact same baseline.
+%    - Clamps the top bounding height of \vec in \scriptstyle/\scriptscriptstyle to \vec{p}
+%      so tall accented ascenders (e.g. \vec{k} in a^\dagger_{\vec{k}-\vec{q}} a_{\vec{k}} a_{\vec{p}})
+%      do not trigger TeX's Rule 18b/18e downward drop relative to \vec{p}, \vec{q}, \alpha, \beta.
+\NewCommandCopy{\origdagger}{\dagger}
+\DeclareRobustCommand{\dagger}{{\mathchoice%
+  {\raisebox{0.50ex}[\dimexpr\height+0.50ex\relax][-0.50ex]{$\displaystyle\origdagger$}}%
+  {\raisebox{0.50ex}[\dimexpr\height+0.50ex\relax][-0.50ex]{$\textstyle\origdagger$}}%
+  {\raisebox{0.48ex}[\dimexpr\height+0.48ex\relax][-0.48ex]{$\scriptstyle\origdagger$}}%
+  {\raisebox{0.35ex}[\dimexpr\height+0.35ex\relax][-0.35ex]{$\scriptscriptstyle\origdagger$}}}}
+
+\NewCommandCopy{\origvec}{\vec}
+\DeclareRobustCommand{\vec}[1]{{\mathchoice%
+  {\origvec{#1}}%
+  {\origvec{#1}}%
+  {\smash[t]{\origvec{#1}}\vphantom{\scriptstyle\origvec{p}}}%
+  {\smash[t]{\origvec{#1}}\vphantom{\scriptscriptstyle\origvec{p}}}}}
+
+\makeatletter
+\g@addto@macro\check@mathfonts{%
+  \fontdimen16\textfont2=0.68\fontdimen5\textfont2
+  \fontdimen17\textfont2=0.68\fontdimen5\textfont2
+  \fontdimen16\scriptfont2=0.68\fontdimen5\scriptfont2
+  \fontdimen17\scriptfont2=0.68\fontdimen5\scriptfont2
+}
+\makeatother
+
+% 4. Clickable light-gray YouTube timestamp for \subsection / \section headings.
+%    - Uses fontspec Color=98A2AC directly on the glyph font so XeTeX bidi NEVER leaks
+%      PDF color-stack specials onto headings or subsequent body prose.
+%    - Automatically parses HH:MM:SS (or MM:SS) into total seconds inside LaTeX.
+%    - Safely detects empty \lectureurl even when defined via \newcommand{\lectureurl}{}
+%      (fixes \ifx\lectureurl\empty \long mismatch).
+%    - Automatically selects '&t=<sec>s' (watch?v=...) or '?t=<sec>s' (youtu.be/...).
+%    Usage: \subsection[TOC Title]{Visible Title\timestamp{00:14:38}}
+\newfontfamily\tsfont[Color=98A2AC]{Latin Modern Roman}
+\providecommand{\lectureurl}{}
+\makeatletter
+\newcommand{\ts@tosec}[1]{\ts@parse#1:\@nil}
+\def\ts@parse#1:#2:#3\@nil{%
+  \if\relax\detokenize{#3}\relax
+    \expandafter\@firstoftwo
+  \else
+    \expandafter\@secondoftwo
+  \fi
+  {\the\numexpr #1*60+#2\relax}%
+  {\ts@parse@hms{#1}{#2}#3\@nil}%
+}
+\def\ts@parse@hms#1#2#3:\@nil{%
+  \the\numexpr #1*3600+#2*60+#3\relax
+}
+\newcommand{\ts@href@sec}[2]{%
+  \expandafter\in@\expandafter?\expandafter{\lectureurl}%
+  \ifin@
+    \href{\lectureurl&t=#1s}{\mbox{\beginL\tsfont [#2]\endL}}%
+  \else
+    \href{\lectureurl?t=#1s}{\mbox{\beginL\tsfont [#2]\endL}}%
+  \fi
+}
+\newcommand{\ts@href}[1]{%
+  \edef\ts@sec{\ts@tosec{#1}}%
+  \expandafter\ts@href@sec\expandafter{\ts@sec}{#1}%
+}
+\newcommand{\timestamp}[1]{%
+  \texorpdfstring{%
+    \hfill{\normalfont\footnotesize\tsfont%
+      \if\relax\detokenize\expandafter{\lectureurl}\relax
+        \mbox{\beginL[#1]\endL}%
+      \else
+        {\hypersetup{urlcolor=tsgray}\ts@href{#1}}%
+      \fi
+    }%
+  }{}%
+}
+
+% Multi-lecture clickable timestamp helper for combined-lecture notes:
+%   Usage: \timestampfor{https://www.youtube.com/watch?v=...}{L5}{00:22:20}
+%   Renders light-gray flush-left [L5 | 00:22:20] linked to the specified video URL.
+\newcommand{\ts@href@for@sec}[4]{%
+  \expandafter\in@\expandafter?\expandafter{#1}%
+  \ifin@
+    \href{#1&t=#3s}{\mbox{\beginL[#2 | #4]\endL}}%
+  \else
+    \href{#1?t=#3s}{\mbox{\beginL[#2 | #4]\endL}}%
+  \fi
+}
+\newcommand{\timestampfor}[3]{%
+  \texorpdfstring{%
+    \hfill{\normalfont\footnotesize\tsfont%
+      \if\relax\detokenize\expandafter{#1}\relax
+        \mbox{\beginL[#2 | #3]\endL}%
+      \else
+        {\hypersetup{urlcolor=tsgray}%
+         \edef\ts@sec{\ts@tosec{#3}}%
+         \expandafter\ts@href@for@sec\expandafter{#1}{#2}{\ts@sec}{#3}}%
+      \fi
+    }%
+  }{}%
+}
+\makeatother

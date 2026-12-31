@@ -1,0 +1,958 @@
+% ==================== LECTURE 05 ====================
+\renewcommand{\lectureurl}{https://www.youtube.com/watch?v=1oyRicEBWZE}
+\graphicspath{{../הרצאה 05/}}
+\renewcommand{\fslash}[1]{\slashed{#1}}
+\tikzset{
+  fermion/.style={
+    thick, draw=navy,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.54 with {\arrow{Stealth[length=5pt,width=4pt]}}}
+  },
+  fermionrev/.style={
+    thick, draw=navy,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.54 with {\arrowreversed{Stealth[length=5pt,width=4pt]}}}
+  },
+  cscalar/.style={
+    thick, draw=navy,
+    postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4.8pt,width=3.8pt]}}}
+  },
+  boson/.style={thick, densely dashed, draw=burgundy},
+  rscalar/.style={thick, draw=navy},
+  vtx/.style={circle, fill=black, inner sep=1.5pt},
+  extpt/.style={circle, fill=burgundy, inner sep=1.5pt}
+}
+\lecturechapter{גורמי סימטריה, שדות מרוכבים, תורת יוקאווה וריסון לנדאו}{גורמי סימטריה, שדות מרוכבים, תורת יוקאווה וריסון לנדאו}
+
+\begin{glancebox}
+  \begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{חישוב שיטתי של גורמי סימטריה בתורת $\phi^4$ הממשית:} בכל סדר $n$ בתורת הפרעות מתקבל גורם הסימטריה $S = \frac{Q}{n!(4!)^n} = \frac{1}{|\mathrm{Aut}|}$. מנייה הדרגתית של התכווצויות מן הרגליים החיצוניות פנימה (תוך שימת לב להכפלת ספירה בהחלפה הדדית של ענפים זהים) מניבה במדויק $S = \tfrac{1}{2}$ (ראשן), $S = \tfrac{1}{8}$ (בועת שמינייה), $S = \tfrac{1}{6}$ (שקיעת שמש), $S = \tfrac{1}{8}$ (ראשן כפול-קומות), ו-$S = \tfrac{1}{8}$ (דיאגרמת ארבע רגליים עם שני ראשנים).
+    \item \textbf{שדה סקלרי מרוכב ותורת יוקאווה:} במעבר לשדה מרוכב $\mathcal{L}_I = \frac{\lambda}{(2!)^2}\bar{\phi}\bar{\phi}\phi\phi$ הפרופגטור מקבל כיווניות (חץ), הנרמול משתנה ל-$(2!)^2$, ורוב גורמי הסימטריה מתבטלים ($S=1$ לראשן ולראשן הכפול). ב\textbf{תורת יוקאווה} $\mathcal{L} = \bar{\psi}G_0^{-1}\psi + \tfrac{1}{2}\phi D_0^{-1}\phi + \lambda\phi\bar{\psi}\psi$ (המתארת למשל צימוד אלקטרון--פונון או תנודות פרמטר סדר במתכת) כל שלוש הרגליים בצומת שונות, ולכן גורמי הסימטריה נעלמים בדיאגרמות הבסיסיות.
+    \item \textbf{כלל הסימן של לולאה פרמיונית ובועת הקיטוב:} סידור מחדש של שדות גרסמן לאורך כל \textbf{לולאה פרמיונית סגורה} תורם פקטור $(-1)$ (ובסך הכל $(-1)^F$ עבור $F$ לולאות סגורות). בסדר $O(\lambda^2)$ מתקבל תיקון בועת הקיטוב (פונקציית לינדהרד):
+    \[
+      \Pi(i\Omega_m,\vec{q}) = -T\sum_{\omega_n}\int\frac{d^dk}{(2\pi)^d}\,G_0(k)\,G_0(k+q)
+      = \int\frac{d^dk}{(2\pi)^d}\,\frac{n_F(\varepsilon_{\vec{k}})-n_F(\varepsilon_{\vec{k}+\vec{q}})}{\varepsilon_{\vec{k}+\vec{q}}-\varepsilon_{\vec{k}}-i\Omega_m}\,.
+    \]
+    \item \textbf{בועת לינדהרד בתלת-ממד בגבול $T\to 0$ ו-$q \ll k_F$:} לינאריזציה סביב משטח פרמי כדורי עם צפיפות מצבים $N(0) = \frac{k_F^2}{2\pi^2 v_F}$ מניבה את הביטוי האנליטי המדויק
+    \[
+      \Pi(i\Omega_m,\vec{q}) = N(0)\left[1 - \frac{i\Omega_m}{2v_F q}\ln\!\left(\frac{i\Omega_m+v_F q}{i\Omega_m-v_F q}\right)\right]
+      = N(0)\left[1 - \frac{\Omega_m}{v_F q}\arctan\!\left(\frac{v_F q}{\Omega_m}\right)\right],
+    \]
+    המבחין בחדות בין הגבול הסטטי $\Pi(0,q\to 0)=N(0)$ לבין הגבול הדינמי $\Pi(i\Omega_m\neq 0, q\to 0)=0$.
+    \item \textbf{קירוב \textenglish{RPA}, רינורמליזציית מסה וריסון לנדאו:} סיכום הטור הגאומטרי של שרשרת הבועות נותן $D_{\mathrm{RPA}}^{-1} = D_0^{-1} - \lambda^2\Pi$, הגורר ריכוך מסה $\tilde{m}^2 = m^2 - \lambda^2 N(0)$ (ואף אי-יציבות כאשר $\lambda^2 N(0) > m^2$). בהמשכה אנליטית $i\Omega_m \to \omega + i0^+$ מקבל הלוגריתם חלק מדומה $\operatorname{Im}\Pi^R(\omega,\vec{q}) = N(0)\frac{\pi}{2}\frac{\omega}{v_F q}\,\Theta(v_F q - |\omega|)$, כך שכל מוד קיבוצי הנכנס אל מתחת לישר $\omega = v_F q$ (רצף חלקיק--חור) דועך ב\textbf{ריסון לנדאו} בזמן חיים סופי בהתאם לכלל הזהב של פרמי.
+  \end{itemize}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה ממשיך את פיתוח תורת ההפרעות הדיאגרמטית מהרצאה \textenglish{4}, מנסח אלגוריתם מדויק לחישוב גורמי סימטריה, מרחיב את כללי פיינמן לשדות מרוכבים ולתורת יוקאווה, ומנתח את האנרגיה העצמית של הבוזון, קירוב \textenglish{RPA} וריסון לנדאו.}
+\end{center}
+
+\clearpage
+\pagestyle{fancy}
+
+\section{תורת הפרעות, כללי פיינמן וחישוב שיטתי של גורמי סימטריה בתורת $\phi^4$}
+\label{sec:symmetry_factors}
+
+\subsection[חזרה: פיתוח פרטיורבטיבי, משפט וויק וכללי פיינמן לשדה סקלרי ממשי]{חזרה: פיתוח פרטיורבטיבי, משפט וויק וכללי פיינמן לשדה סקלרי ממשי\timestamp{00:00:00}{0}}
+
+בהמשך לפיתוח תורת ההפרעות הדיאגרמטית מהרצאה~\textenglish{4}, נזכיר בקצרה את המבנה הפורמלי של תורת השדה הסקלרי הממשי האוקלידית $\phi^4$, המוגדרת על ידי הלגרנז'יאן
+\begin{equation}
+  \mathcal{L} = \underbrace{\frac{1}{2}\Bigl[(\partial_\mu \phi)^2 + m^2 \phi^2\Bigr]}_{\mathcal{L}_0}
+  + \underbrace{\frac{\lambda}{4!}\,\phi^4}_{\mathcal{L}_I}\,.
+  \label{eq:real_phi4_lagrangian}
+\end{equation}
+מטרת תורת ההפרעות היא לחשב פונקציות קורלציה סביב המודל החופשי $\mathcal{L}_0$. בפרט, פונקציית הקורלציה הדו-נקודתית של הבוזון במרחב התנע האוקלידי ($D = d+1$) היא
+\begin{equation}
+  D(q) \equiv \langle \phi_q \phi_{-q} \rangle
+  = \frac{1}{Z}\int \mathcal{D}[\phi]\,\phi_q \phi_{-q} \sum_{n=0}^{\infty} \frac{(-1)^n}{n!}\, S_I^n[\phi]\, e^{-S_0[\phi]}
+  = \sum_{\ell=0}^{\infty} \lambda^\ell D_\ell(q)\,,
+  \label{eq:boson_pert_series}
+\end{equation}
+כאשר הגישה הפרטיורבטיבית מניחה כי ניתן לשחזר את ההתנהגות האנליטית של $D(q)$ מתוך טור החזקות בקבוע הצימוד $\lambda$ (גם כאשר הטור עצמו הוא אסימפטוטי בלבד).
+
+בסדר הראשון ($n=1$), איבר האינטראקציה במרחב התנע תורם ערך תצפית של שישה שדות בתורה החופשית:
+\begin{equation}
+  \left\langle \phi_q \phi_{-q} \left(-\frac{\lambda}{4!}\right)
+  \int \frac{d^D k_1\, d^D k_2\, d^D k_3\, d^D k_4}{(2\pi)^{3D}}\,
+  \delta^{(D)}(k_1+k_2+k_3+k_4)\,\phi_{k_1}\phi_{k_2}\phi_{k_3}\phi_{k_4} \right\rangle_0\,.
+  \label{eq:n1_wick_expansion}
+\end{equation}
+לפי \textbf{משפט וויק}, ערך התצפית מתפרק לסכום כל $5!! = 15$ הזיווגים של ששת השדות לפרופגטורים חופשיים $D_0$. זיווגים אלה מתחלקים לשתי מחלקות טופולוגיות:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{דיאגרמות לא-קשירות (בועות ואקום):} $\phi_q$ מתכווץ ישירות עם $\phi_{-q}$, וארבעת השדות הפנימיים מתכווצים ביניהם ($3$ זיווגים). כפי שהוכח בהרצאה~\textenglish{4}, כל הדיאגרמות הלא-קשירות מתבטלות במדויק מול הנרמול $1/Z$ בכל סדר, ולכן נותרות רק דיאגרמות קשירות.
+  \item \textbf{דיאגרמת הראשן (קשירה):} $\phi_q$ ו-$\phi_{-q}$ מתכווצים עם שניים מתוך ארבעת שדות הצומת, והשניים הנותרים נסגרים ללולאה פנימית עם תנע בלתי-נקבע $k$ שיש לבצע עליו אינטגרציה. עבור שדה \textbf{ממשי} אין לקווים חצים, משום שאין הבחנה בין קו נכנס ליוצא ($\phi_q^* = \phi_{-q}$).
+\end{itemize}
+
+\begin{defbox}{כללי פיינמן במרחב התנע לתורת $\phi^4$ הממשית}
+לשם חישוב תיקון מסדר $n$ לפונקציית הקורלציה $D(q)$ מציירים את כל הדיאגרמות הקשירות בעלות שתי רגליים חיצוניות ו-$n$ צמתים בעלי $4$ רגליים, ומיישמים חמישה כללים:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{פרופגטור:} לכל קו בלתי-מכוון בעל תנע $k$ מיוחס הגורם $D_0(k) = \frac{1}{k^2 + m^2}$ (במוסכמת מידת אינטגרציה $\frac{d^D k}{(2\pi)^D}$; לחלופין, במוסכמת $\int d^D k$ הפרופגטור נושא $(2\pi)^D$ והצומת נושא $(2\pi)^{-3D}$).
+  \item \textbf{צומת:} לכל צומת ארבע-רגלי מיוחס הגורם $-\lambda$ (הנרמולים $\frac{1}{n!}$ ו-$\frac{1}{(4!)^n}$ מטופלים דרך גורם הסימטריה).
+  \item \textbf{שימור תנע:} בכל צומת כופים שימור ארבע-תנע $\sum_{i=1}^4 k_i = 0$.
+  \item \textbf{אינטגרציה על תנעים פנימיים:} על כל תנע לולאה בלתי-נקבע $k$ מבצעים אינטגרציה $\int \frac{d^D k}{(2\pi)^D}$.
+  \item \textbf{גורם סימטריה:} כופלים את תרומת הדיאגרמה בגורם הסימטריה $S = \frac{Q}{n!(4!)^n} \le 1$.
+\end{enumerate}
+\end{defbox}
+
+\subsection[מתכון שיטתי לחישוב גורמי סימטריה: חיבור הדרגתי וחבורת האוטומורפיזמים]{מתכון שיטתי לחישוב גורמי סימטריה: חיבור הדרגתי וחבורת האוטומורפיזמים\timestamp{00:16:30}{990}}
+
+בסדר $n$ של תורת ההפרעות בתורת $\phi^4$ הממשית, מקדם האינטראקציה כולל מראש את המכנה
+\begin{equation}
+  \text{\beginR מכנה הטיילור והצמתים:\endR}\qquad \frac{1}{n!\,(4!)^n}\,.
+  \label{eq:sym_denom}
+\end{equation}
+כאשר $Q$ הוא המספר המדויק של התכווצויות וויק נבדלות המייצרות את הדיאגרמה הנתונה (עבור נקודות קצה חיצוניות ממוספרות ומובחנות), גורם הסימטריה מוגדר כיחס
+\begin{equation}
+  S \equiv \frac{Q}{n!\,(4!)^n}\,.
+  \label{eq:sym_factor_def}
+\end{equation}
+באופן גנרי, הצבת $n$ צמתים זהים בתפקידיהם בדיאגרמה מניבה $n!$ תמורות המבטלות את $\frac{1}{n!}$, וסידור $4$ הרגליים של כל צומת מניב $4!$ המבטל את $\frac{1}{4!}$. אולם כאשר לדיאגרמה קיימות \textbf{סימטריות פנימיות\index{IDX0094}} (אוטומורפיזמים המשאירים את הרגליים החיצוניות קבועות), חלק מן התמורות הללו מייצרות את \emph{אותה התכווצות וויק ממש}, ולכן $Q$ קטן מ-$n!(4!)^n$ בפקטור השווה לסדר חבורת האוטומורפיזמים $|\mathrm{Aut}|$:
+\begin{equation}
+  S = \frac{1}{|\mathrm{Aut}|}\,.
+  \label{eq:sym_automorphism}
+\end{equation}
+
+כדי למנוע שגיאות של ספירה כפולה או החמצת סימטריות נסתרות (בעיקר בדיאגרמות מרובות-צמתים של שדה ממשי), קיימת שיטה קונסטרוקטיבית חד-משמעית לבניית $Q$ ישירות מתוך המכנה $\frac{1}{n!(4!)^n}$:
+
+\begin{rulebox}{אלגוריתם החיבור ההדרגתי לחישוב גורם הסימטריה $S$}
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{פריסת אלמנטים:} מניחים את כל הנקודות החיצוניות (מובחנות ומקובעות) ואת $n$ הצמתים (בלתי-מחוברים, בעלי $4$ זרועות כל אחד), ורושמים את המכנה $\frac{1}{n!(4!)^n}$.
+  \item \textbf{חיבור שורה-אחר-שורה:} בוחרים קו אחד בכל צעד --- תחילה את הקווים היוצאים מן הנקודות החיצוניות, ולאחר מכן את הקווים הפנימיים --- וסופרים בכמה דרכים בלתי-שקולות ניתן לחבר קו זה לצמתים ולזרועות הפנויים כך שתתקבל הטופולוגיה הרצויה.
+  \item \textbf{לולאות עצמיות וקווים מקבילים:} בעת סגירת לולאה עצמית על שתי זרועות פנויות של אותו צומת, חיבור זרוע $a$ ל-$b$ זהה לחיבור $b$ ל-$a$ (לכן עבור זוג בודד נותר פקטור $1$, ועבור ארבע זרועות פנויות יש $3$ זיווגים). עבור $k$ קווים מקבילים בין שני צמתים שכבר נבחרו, יש $k!$ זיווגים בלתי-שקולים בין $k$ הזרועות הפנויות בכל צומת.
+  \item \textbf{זהירות מספירה כפולה של ענפים סימטריים:} אם בשלב ביניים בוחרים שתי זרועות פנויות של צומת אחד כדי לחברן לשני תתי-גרפים פנימיים זהים לחלוטין (שניתן להחליף ביניהם הדדית, \textenglish{mutual branch flip}), יש להימנע מספירה כפולה (פקטור $\frac{1}{2}$ אם שני הענפים ממוספרים באופן שרירותי).
+  \item \textbf{חישוב $S$:} כופלים את כל הפקטורים מכל הצעדים לקבלת $Q$, ומחלקים במכנה $n!(4!)^n$. מומלץ תמיד לבצע בדיקת עקביות מול $S = 1/|\mathrm{Aut}|$.
+\end{enumerate}
+\end{rulebox}
+
+\subsection[דוגמאות מרכזיות לגורמי סימטריה בתורת $\phi^4$ הממשית]{דוגמאות מרכזיות לגורמי סימטריה בתורת $\phi^4$ הממשית\timestamp{00:48:05}{2885}}
+
+נדגים את האלגוריתם על חמש דיאגרמות מרכזיות בתורת $\phi^4$ הממשית (המוצגות באיור~\ref{fig:phi4_symmetry_diagrams} ומסוכמות בטבלה~\ref{tab:phi4_sym_summary}):
+
+\paragraph{(I) דיאגרמת הראשן ($n=1$, שתי רגליים חיצוניות).}
+המכנה הוא $1!\,4! = 24$. מניחים שתי נקודות חיצוניות וצומת אחד בעל $4$ זרועות:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \emph{צעד 1:} מחברים את הרגל החיצונית השמאלית לאחת מ-$4$ זרועות הצומת --- פקטור $4$.
+  \item \emph{צעד 2:} מחברים את הרגל החיצונית הימנית לאחת מ-$3$ הזרועות הנותרות --- פקטור $3$ (לחלופין, סוגרים לולאה עצמית מתוך $3$ הזרועות ב-$\binom{3}{2}=3$ דרכים, ומחברים את הרגל הימנית לזרוע האחרונה בדרך $1$).
+  \item \emph{צעד 3:} סוגרים את $2$ הזרועות הנותרות ללולאה עצמית --- פקטור $1$ (היפוך שני קצות הלולאה נותן את אותה התכווצות וויק בדיוק).
+\end{itemize}
+מתקבל $Q = 4 \times 3 \times 1 = 12$, ולכן
+\begin{equation}
+  S_{\mathrm{tadpole}} = \frac{4 \times 3 \times 1}{4!} = \frac{1}{2}\,.
+  \label{eq:S_tadpole}
+\end{equation}
+מנקודת מבט של אוטומורפיזמים, קיימת פעולת סימטריה אחת בלבד: היפוך הלולאה העצמית ($|\mathrm{Aut}| = 2$).
+
+\paragraph{(II) בועת ואקום בצורת שמינייה ($n=1$, ללא רגליים חיצוניות).}
+כאן יש צומת יחיד $\phi_1\phi_2\phi_3\phi_4$ ומכנה $4! = 24$. בוחרים את השדה $\phi_1$: יש לו $3$ אפשרויות להתכווץ ($\phi_2, \phi_3$ או $\phi_4$), ומרגע שנבחר בן-זוגו, שני השדות הנותרים מתכווצים ביניהם באופן יחיד. לפיכך $Q = 3$, ומתקבל
+\begin{equation}
+  S_{\mathrm{fig8}} = \frac{3}{4!} = \frac{1}{8}\,.
+  \label{eq:S_fig8}
+\end{equation}
+באמצעות אוטומורפיזמים: ניתן להפוך את הלולאה השמאלית ($\times 2$), להפוך את הלולאה הימנית ($\times 2$), ולהחליף את שתי הלולאות זו בזו ($\times 2$), כלומר $|\mathrm{Aut}| = 2^3 = 8$.
+
+\paragraph{(III) דיאגרמת שקיעת השמש / רינורמליזציית המהירות ($n=2$, שתי רגליים חיצוניות).}
+המכנה הוא $2!(4!)^2 = 1152$. שני צמתים מחוברים ביניהם בשלושה קווים פנימיים מקבילים:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \emph{צעד 1:} מחברים את הרגל החיצונית השמאלית לאחד מ-$2$ הצמתים ולאחת מ-$4$ זרועותיו --- פקטור $2 \times 4$.
+  \item \emph{צעד 2:} מחברים את הרגל החיצונית הימנית לצומת הנותר ולאחת מ-$4$ זרועותיו --- פקטור $1 \times 4$.
+  \item \emph{צעד 3:} נותרות $3$ זרועות פנויות על כל צומת, אותן יש לזווג זו לזו. קיימות $3! = 6$ תמורות בלתי-שקולות לזיווגן ($11,22,33$; $12,21,33$; $13,22,31$; $11,23,32$; $12,23,31$; $13,21,32$).
+\end{itemize}
+לפיכך $Q = (2 \times 4) \times 4 \times 3! = 192$, ומתקבל
+\begin{equation}
+  S_{\mathrm{sunset}} = \frac{2 \times 4^2 \times 3!}{2!\,(4!)^2} = \frac{1}{3!} = \frac{1}{6}\,,
+  \label{eq:S_sunset}
+\end{equation}
+המתאים במדויק ל-$3! = 6$ התמורות בין שלושת הקווים הפנימיים המקבילים ($|\mathrm{Aut}| = 6$).
+
+\paragraph{(IV) דיאגרמת שלושת הצמתים עם ראשן כפול-קומות ($n=3$, שתי רגליים חיצוניות).}
+הדיאגרמה מורכבת מראשן בודד $q$ (צומת $V_q$) המשורשר לראשן דו-קומתי $p, l$ (צומת תחתון $V_p$ וצומת עליון $V_l$). המכנה הוא $3!(4!)^3 = 82{,}944$. נבנה אותה צעד-אחר-צעד:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \emph{צעד 1 (רגל שמאלית אל $V_q$):} בוחרים צומת אחד מ-$3$ וזרוע אחת מ-$4$ --- פקטור $3 \times 4$.
+  \item \emph{צעד 2 (קו השדרה בין $V_q$ ל-$V_p$):} בוחרים אחת מ-$3$ הזרועות הנותרות ב-$V_q$, צומת אחד מ-$2$ הנותרים כ-$V_p$, וזרוע אחת מ-$4$ ב-$V_p$ --- פקטור $3 \times 2 \times 4$.
+  \item \emph{צעד 3 (לולאת $q$ על $V_q$):} שתי הזרועות הנותרות ב-$V_q$ נסגרות באופן יחיד --- פקטור $1$.
+  \item \emph{צעד 4 (רגל ימנית אל $V_p$):} בוחרים אחת מ-$3$ הזרועות הנותרות ב-$V_p$ --- פקטור $3$.
+  \item \emph{צעד 5 (שני קווי $p$ בין $V_p$ ל-$V_l$):} ל-$V_p$ נותרו $2$ זרועות פנויות ול-$V_l$ יש $4$ זרועות. הזרוע הראשונה של $V_p$ מתחברת לאחת מ-$4$ זרועות $V_l$, והשנייה לאחת מ-$3$ הנותרות --- פקטור $4 \times 3$.
+  \item \emph{צעד 6 (לולאת $l$ על $V_l$):} שתי הזרועות האחרונות ב-$V_l$ נסגרות באופן יחיד --- פקטור $1$.
+\end{itemize}
+מכפלת הפקטורים היא $Q = (3\cdot 4)(3\cdot 2\cdot 4)(1)(3)(4\cdot 3)(1) = 10{,}368$, ולכן
+\begin{equation}
+  S_{\mathrm{stacked}} = \frac{10{,}368}{3!\,(4!)^3} = \frac{1}{8}\,.
+  \label{eq:S_stacked}
+\end{equation}
+מנקודת המבט של אוטומורפיזמים, המקור של $\frac{1}{8}$ ברור מיד: היפוך לולאת $q$ ($\times 2$), היפוך לולאת $l$ ($\times 2$), והחלפת שני הקווים המקבילים של לולאת $p$ ($\times 2$), כלומר $|\mathrm{Aut}| = 2 \times 2 \times 2 = 8$. ערך הדיאגרמה (ללא הפרופגטורים החיצוניים) הוא
+\begin{equation}
+  \mathcal{M}_{\mathrm{stacked}} = \frac{(-\lambda)^3}{8}
+  \int \frac{d^D q}{(2\pi)^D}\frac{1}{q^2+m^2}
+  \int \frac{d^D p}{(2\pi)^D}\frac{1}{(p^2+m^2)^2}
+  \int \frac{d^D l}{(2\pi)^D}\frac{1}{l^2+m^2}\,.
+  \label{eq:stacked_integral}
+\end{equation}
+
+\paragraph{(V) דיאגרמת ארבעת הצמתים בעלת ארבע רגליים חיצוניות ושני ראשנים ($n=4$).}
+הדיאגרמה כוללת ארבעה צמתים: צומת שמאלי $V_L$ (המחובר לשתי רגליים חיצוניות), צומת ימני $V_R$ (המחובר לשתי רגליים חיצוניות), וביניהם שני מסלולים מקבילים --- ענף עליון עם צומת ראשן $V_T$ וענף תחתון עם צומת ראשן $V_B$. המכנה הוא $4!(4!)^4 = (4!)^5 = 7{,}962{,}624$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \emph{חיבורי $V_L$ ו-$V_R$ לרגליים החיצוניות:} רגל 1 ל-$V_L$: $(4\times 4)$, רגל 2 ל-$V_L$: $(3)$, רגל 3 ל-$V_R$: $(3\times 4)$, רגל 4 ל-$V_R$: $(3)$.
+  \item \emph{חיבור $V_L$ לשני צמתי הראשן $\{V_T,V_B\}$:} נבחין כי שני צמתי הביניים ושתי הזרועות הפנויות של $V_L$ סימטריים. ניקח זרוע קבועה אחת מבין שתי הזרועות הפנויות של $V_L$ ונחבר אותה לאחד מ-$2$ צמתי הביניים ולאחת מ-$4$ זרועותיו ($2\times 4$); הצומת שנבחר ייקרא $V_T$. הזרוע השנייה של $V_L$ חייבת להתחבר לצומת הנותר $V_B$ באחת מ-$4$ זרועותיו ($4$). (אם היינו סופרים בנוסף פקטור $2$ לבחירת זרוע ב-$V_L$, היינו נדרשים לחלק ב-$2$ בגין החלפה הדדית בין הענף העליון לתחתון.)
+  \item \emph{חיבור $\{V_T,V_B\}$ ל-$V_R$ וסגירת הלולאות:} אחת מ-$2$ הזרועות הפנויות של $V_R$ יכולה להתחבר ל-$V_T$ או ל-$V_B$ ($2$), ולאחת מ-$3$ זרועותיו ($3$); הזרוע האחרונה של $V_R$ מתחברת לאחת מ-$3$ הזרועות הפנויות בצומת האחר ($3$). לבסוף שתי הלולאות העצמיות על $V_T$ ו-$V_B$ נסגרות באופן יחיד ($1\times 1$).
+\end{itemize}
+מתקבל $Q = (4\cdot 4\cdot 3)(3\cdot 4\cdot 3)(2\cdot 4)(4)(2\cdot 3\cdot 3) = 995{,}328$, ולכן
+\begin{equation}
+  S_{\mathrm{4pt}} = \frac{995{,}328}{(4!)^5} = \frac{1}{8}\,.
+  \label{eq:S_4pt}
+\end{equation}
+בדיקת האוטומורפיזמים מאשרת זאת מיד: היפוך הלולאה העליונה ($\times 2$), היפוך הלולאה התחתונה ($\times 2$), והחלפה הדדית של הענף העליון (כולל $V_T$) עם הענף התחתון (כולל $V_B$) ($\times 2$), ובסך הכל $|\mathrm{Aut}| = 2^3 = 8$.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small}]
+  % (I) Tadpole
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0,1.25) {(I) Tadpole};
+    \draw[rscalar] (-1.2,0) -- (1.2,0);
+    \draw[rscalar] (0,0) .. controls (-0.65,0.95) and (0.65,0.95) .. (0,0);
+    \node[vtx] at (0,0) {};
+    \node[extpt] at (-1.2,0) {};
+    \node[extpt] at (1.2,0) {};
+    \node[below=6pt, font=\footnotesize] at (0,-0.05) {$S = \tfrac{1}{2}$};
+  \end{scope}
+
+  % (II) Figure-eight vacuum
+  \begin{scope}[shift={(3.8,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0,1.25) {(II) Vacuum Fig-8};
+    \draw[rscalar] (0,0.35) .. controls (-1.15,1.05) and (-1.15,-0.35) .. (0,0.35);
+    \draw[rscalar] (0,0.35) .. controls (1.15,1.05) and (1.15,-0.35) .. (0,0.35);
+    \node[vtx] at (0,0.35) {};
+    \node[below=6pt, font=\footnotesize] at (0,-0.05) {$S = \tfrac{1}{8}$};
+  \end{scope}
+
+  % (III) Sunset
+  \begin{scope}[shift={(7.9,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0,1.25) {(III) Sunset};
+    \draw[rscalar] (-1.45,0.35) -- (1.45,0.35);
+    \draw[rscalar] (-0.65,0.35) to[out=70,in=110] (0.65,0.35);
+    \draw[rscalar] (-0.65,0.35) to[out=-70,in=-110] (0.65,0.35);
+    \node[vtx] at (-0.65,0.35) {};
+    \node[vtx] at (0.65,0.35) {};
+    \node[extpt] at (-1.45,0.35) {};
+    \node[extpt] at (1.45,0.35) {};
+    \node[below=6pt, font=\footnotesize] at (0,-0.05) {$S = \tfrac{1}{6}$};
+  \end{scope}
+
+  % (IV) 3-vertex stacked tadpole
+  \begin{scope}[shift={(1.25,-3.65)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0,1.72) {(IV) Stacked Tadpoles ($n=3$)};
+    \draw[rscalar] (-1.85,0) -- (1.85,0);
+    % q-loop
+    \draw[rscalar] (-0.75,0) .. controls (-1.3,0.85) and (-0.2,0.85) .. (-0.75,0);
+    \node[font=\scriptsize, text=burgundy] at (-0.75,0.85) {$q$};
+    % p-loop
+    \draw[rscalar] (0.65,0) to[out=135,in=-135] (0.65,0.78);
+    \draw[rscalar] (0.65,0) to[out=45,in=-45] (0.65,0.78);
+    \node[font=\scriptsize, text=navy] at (1.08,0.39) {$p$};
+    % l-loop
+    \draw[rscalar] (0.65,0.78) .. controls (0.12,1.55) and (1.18,1.55) .. (0.65,0.78);
+    \node[font=\scriptsize, text=ochre] at (0.65,1.52) {$l$};
+    \node[vtx] at (-0.75,0) {};
+    \node[vtx] at (0.65,0) {};
+    \node[vtx] at (0.65,0.78) {};
+    \node[extpt] at (-1.85,0) {};
+    \node[extpt] at (1.85,0) {};
+    \node[font=\scriptsize, below] at (-1.30,0) {$k$};
+    \node[font=\scriptsize, below] at (-0.05,0) {$k$};
+    \node[font=\scriptsize, below] at (1.28,0) {$k$};
+    \node[below=10pt, font=\footnotesize] at (0,-0.15) {$S = \tfrac{1}{8}$};
+  \end{scope}
+
+  % (V) 4-vertex 4-external-leg diagram
+  \begin{scope}[shift={(7.75,-3.30)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0,1.38) {(V) 4-Point Dressed Bubble ($n=4$)};
+    % external legs
+    \draw[rscalar] (-1.65,0.65) -- (-1.05,0.10);
+    \draw[rscalar] (-1.65,-0.45) -- (-1.05,0.10);
+    \draw[rscalar] (1.65,0.65) -- (1.05,0.10);
+    \draw[rscalar] (1.65,-0.45) -- (1.05,0.10);
+    % top and bottom arcs
+    \draw[rscalar] (-1.05,0.10) to[out=40,in=180] (0,0.62) to[out=0,in=140] (1.05,0.10);
+    \draw[rscalar] (-1.05,0.10) to[out=-40,in=180] (0,-0.42) to[out=0,in=-140] (1.05,0.10);
+    % top and bottom tadpoles
+    \draw[rscalar] (0,0.62) .. controls (-0.48,1.28) and (0.48,1.28) .. (0,0.62);
+    \draw[rscalar] (0,-0.42) .. controls (-0.48,-1.08) and (0.48,-1.08) .. (0,-0.42);
+    % branch flip indicator
+    \draw[<->, ochre, thick, densely dotted] (-0.58,0.42) to[bend right=25] (-0.58,-0.22);
+    \node[vtx] at (-1.05,0.10) {};
+    \node[vtx] at (1.05,0.10) {};
+    \node[vtx] at (0,0.62) {};
+    \node[vtx] at (0,-0.42) {};
+    \node[extpt] at (-1.65,0.65) {};
+    \node[extpt] at (-1.65,-0.45) {};
+    \node[extpt] at (1.65,0.65) {};
+    \node[extpt] at (1.65,-0.45) {};
+    \node[font=\scriptsize, left] at (-1.05,0.10) {$V_L$};
+    \node[font=\scriptsize, right] at (1.05,0.10) {$V_R$};
+    \node[below=2pt, font=\footnotesize] at (0,-1.02) {$S = \tfrac{1}{8}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{חמש דיאגרמות מרכזיות בתורת $\phi^4$ הממשית וגורמי הסימטריה שלהן. הנקודות האדומות מייצגות רגליים חיצוניות מובחנות והנקודות השחורות מייצגות צמתי אינטראקציה $\lambda\phi^4/4!$. בדיאגרמה \textenglish{(V)} החץ המנוקד מציין את סימטריית ההחלפה ההדדית בין הענף העליון לתחתון.}
+\label{fig:phi4_symmetry_diagrams}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{4.8cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.1cm} >{\raggedright\arraybackslash}p{3.1cm} @{}}
+\toprule
+\textbf{$S$} & \textbf{אוטומורפיזמים ($|\mathrm{Aut}|$)} & \textbf{$Q$} & \textbf{מכנה} & \textbf{$n$} & \textbf{דיאגרמה} \\
+\midrule
+$\tfrac{1}{2}$ & היפוך לולאה עצמית ($2$) & $12$ & $4!$ & $1$ & ראשן \textenglish{(I)} \\
+$\tfrac{1}{8}$ & היפוך $2$ לולאות + החלפתן ($2^3$) & $3$ & $4!$ & $1$ & שמיניית ואקום \textenglish{(II)} \\
+$\tfrac{1}{6}$ & תמורות $3$ קווים מקבילים ($3!$) & $192$ & $2!(4!)^2$ & $2$ & שקיעת שמש \textenglish{(III)} \\
+$\tfrac{1}{8}$ & $2$ לולאות עצמיות + $2$ מקבילים ($2^3$) & $10{,}368$ & $3!(4!)^3$ & $3$ & ראשן כפול-קומות \textenglish{(IV)} \\
+$\tfrac{1}{8}$ & $2$ לולאות + החלפת ענפים ($2^3$) & $995{,}328$ & $4!(4!)^4$ & $4$ & ארבע רגליים \textenglish{(V)} \\
+\bottomrule
+\end{tabular}
+\caption{סיכום הקומבינטוריקה וגורמי הסימטריה עבור חמש הדיאגרמות בתורת $\phi^4$ הממשית (איור~\ref{fig:phi4_symmetry_diagrams}).}
+\label{tab:phi4_sym_summary}
+\end{table}
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{שדה סקלרי מרוכב ותורת יוקאווה (צימוד פרמיונים לבוזונים)}
+\label{sec:complex_and_yukawa}
+
+\subsection[כללי פיינמן לשדה סקלרי מרוכב והיעלמות גורמי הסימטריה]{כללי פיינמן לשדה סקלרי מרוכב והיעלמות גורמי הסימטריה\timestamp{01:00:30}{3630}}
+
+המורכבות הקומבינטורית של גורמי הסימטריה בתורת $\phi^4$ הממשית נובעת בעיקרה מכך שארבעת השדות בכל צומת זהים לחלוטין ובלתי-מכוונים. כעת נעבור לתורת שדה סקלרי \textbf{מרוכב\index{IDX0095}} משמר-מספר-חלקיקים (סימטריית $U(1)$), שהלגרנז'יאן האוקלידי שלה הוא
+\begin{equation}
+  \mathcal{L} = \partial_\mu \bar{\phi}\,\partial^\mu \phi + m^2 \bar{\phi}\phi + \frac{\lambda}{(2!)^2}\,\bar{\phi}\bar{\phi}\phi\phi\,.
+  \label{eq:complex_phi4_lagrangian}
+\end{equation}
+נשים לב לשני שינויים מהותיים ביחס לשדה הממשי:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{נרמול הצומת:} באיבר האינטראקציה ניתן להחליף את שני השדות $\bar{\phi}$ ביניהם ($2!$) ואת שני השדות $\phi$ ביניהם ($2!$), אך לא ניתן להחליף $\bar{\phi}$ ב-$\phi$. לכן המכנה הטבעי של הצומת הוא $(2!)^2 = 4$ במקום $4! = 24$.
+  \item \textbf{כיווניות הפרופגטור\index{IDX0096} (חצים):} מאחר שההתכווצויות הלא-מתאפסות היחידות בתורה החופשית הן בין $\phi$ ל-$\bar{\phi}$,
+  \begin{equation}
+    D_0(k) = \langle \phi_k \bar{\phi}_k \rangle_0 = \frac{1}{k^2 + m^2}\,,
+    \label{eq:complex_propagator}
+  \end{equation}
+  לכל פרופגטור מוצמד \textbf{חץ} (למשל מהשדה היוצר $\bar{\phi}$ אל השדה ההורס $\phi$). כתוצאה מכך, בכל צומת יש בדיוק שני חצים נכנסים ושני חצים יוצאים (שימור מטען / מספר חלקיקים). שאר כללי פיינמן (צומת $-\lambda$, שימור תנע ואינטגרציה על תנעי לולאה) נותרים ללא שינוי.
+\end{enumerate}
+
+נבדוק כיצד הכיווניות משנה את גורמי הסימטריה בדיאגרמות הדומות לאלו של פרק~\ref{sec:symmetry_factors}:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{דיאגרמת הראשן המכוונת ($n=1$):} המכנה הוא $(2!)^2 = 4$. עבור $\langle \bar{\phi}_k \phi_k \, \bar{\phi}_1 \bar{\phi}_2 \phi_3 \phi_4 \rangle_0$, לשדה החיצוני $\bar{\phi}_k$ יש $2$ בחירות להתכווץ עם $\phi_3$ או $\phi_4$, ולשדה $\phi_k$ יש $2$ בחירות להתכווץ עם $\bar{\phi}_1$ או $\bar{\phi}_2$. זוג השדות הנותר ($\bar{\phi}$ אחד ו-$\phi$ אחד) נסגר ללולאה מכוונת באופן יחיד. לפיכך $Q = 2 \times 2 = 4$, ומתקבל
+  \begin{equation}
+    S_{\mathrm{tadpole}}^{(\mathbb{C})} = \frac{2 \times 2}{(2!)^2} = 1\,.
+    \label{eq:S_complex_tadpole}
+  \end{equation}
+  כלומר, החץ שובר את סימטריית ההיפוך של הלולאה העצמית ומעלים את פקטור $\tfrac{1}{2}$.
+  \item \textbf{דיאגרמת שלושת הצמתים המכוונת ($n=3$):} נבחן את הגרסה המכוונת של דיאגרמה \textenglish{(IV)} מאיור~\ref{fig:phi4_symmetry_diagrams} (ראו איור~\ref{fig:complex_and_yukawa_rules}, חלק שמאלי). קו השדרה מעביר חץ נכנס ויוצא דרך $V_q$ ודרך $V_p$. לכן בשני הקווים המחברים את $V_p$ ל-$V_l$, חץ אחד חייב לעלות מ-$V_p$ ל-$V_l$ והחץ האחר חייב לרדת מ-$V_l$ ל-$V_p$ --- שני קווים אלה \textbf{מובחנים} בכיוונם ואינם ניתנים להחלפה! בכל אחד משלושת הצמתים קיימות $2 \times 2 = (2!)^2$ דרכים לשבץ את שני החצים הנכנסים ואת שני היוצאים, בנוסף ל-$3!$ תמורות הצמתים:
+  \begin{equation}
+    S_{\mathrm{stacked}}^{(\mathbb{C})} = \frac{3! \times (2!)^2 \times (2!)^2 \times (2!)^2}{3!\,\bigl[(2!)^2\bigr]^3} = 1\,.
+    \label{eq:S_complex_stacked}
+  \end{equation}
+\end{itemize}
+
+\begin{aibox}{הערה: מתי בכל זאת נותר גורם סימטריה בשדה מרוכב?}
+שבירת סימטריית ההיפוך על ידי חצים מבטלת אוטומורפיזמים של לולאות עצמיות ושל זוגות קווים מקבילים \emph{אנטי-מקבילים} (הפוכי-כיוון). עם זאת, כאשר בדיאגרמה קיימים $k$ קווים מקבילים \textbf{באותו כיוון} המחברים אותם שני צמתים, עדיין ניתן להחליף ביניהם! כך למשל, בדיאגרמת שקיעת השמש לשדה סקלרי מרוכב ($n=2$), שימור החצים כופה ששני קווים פנימיים יזרמו בכיוון אחד (ימינה) וקו שלישי יזרום בכיוון ההפוך (שמאלה), ולכן נותר גורם סימטריה $S = \frac{1}{2!} = \frac{1}{2}$ (במקום $\frac{1}{3!} = \frac{1}{6}$ בשדה הממשי). לעומת זאת, בצומת תלת-רגלי מסוג יוקאווה ($\phi\bar{\psi}\psi$) שבו כל שלוש הרגליים שונות, לא ניתן ליצור צמד קווים מקבילים זהים בין זוג צמתים, וגורמי הסימטריה נעלמים בדיאגרמות הבסיסיות.
+\end{aibox}
+
+\subsection[תורת יוקאווה: כללי פיינמן ומוטיבציה פיזיקלית בחומר מעובה]{תורת יוקאווה: כללי פיינמן ומוטיבציה פיזיקלית בחומר מעובה\timestamp{01:11:30}{4290}}
+
+כעת נעבור למודל המרכזי של חלקה השני של ההרצאה: \textbf{תורת יוקאווה\index{IDX0097}}, המתארת שדה פרמיוני $\psi,\bar{\psi}$ המצומד לשדה בוזוני סקלרי ממשי $\phi$:
+\begin{equation}
+  \mathcal{L} = \underbrace{\bar{\psi}\, G_0^{-1} \psi}_{\mathcal{L}_\psi}
+  + \underbrace{\frac{1}{2}\,\phi\, D_0^{-1} \phi}_{\mathcal{L}_\phi}
+  + \underbrace{\lambda\,\phi\,\bar{\psi}\psi}_{\mathcal{L}_{\phi\psi}}\,.
+  \label{eq:yukawa_lagrangian}
+\end{equation}
+שדות הפרמיונים הם משתני גרסמן אנטי-חילופיים, ואילו $\phi$ הוא שדה ממשי רגיל. במוסכמת מרחב תדירויות מצוברה והתנע, הפרופגטור הפרמיוני מתאר פס יחיד של פרמיונים עם יחס נפיצה $\varepsilon_{\vec{k}}$ (יחסית לפוטנציאל הכימי $\mu$), והפרופגטור הבוזוני מתאר מוד קיבוצי כללי בעל מהירות התפשטות $c$ ומסה $m$.
+
+\begin{defbox}{כללי פיינמן במרחב מצוברה--תנע לתורת יוקאווה}
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{פרופגטור בוזוני (קו מקווקו בלתי-מכוון):} לכל קו בוזוני בעל ארבע-תנע $q = (\Omega_m, \vec{q})$ מיוחס
+  \[
+    D_0(q) = \frac{1}{\Omega_m^2 + c^2 \vec{q}^2 + m^2}\,, \qquad \Omega_m = \frac{2\pi m}{\beta}\,.
+  \]
+  \item \textbf{פרופגטור פרמיוני (קו רציף מכוון):} לכל קו פרמיוני בעל ארבע-תנע $k = (\omega_n, \vec{k})$ מיוחס
+  \[
+    G_0(k) = \frac{1}{-i\omega_n + \varepsilon_{\vec{k}}}\,, \qquad \omega_n = \frac{(2n+1)\pi}{\beta}\,.
+  \]
+  \item \textbf{צומת אינטראקציה:} כל צומת שבו פרמיון נכנס בתנע $k$, בוזון נכנס בתנע $q$ ופרמיון יוצא בתנע $k+q$ נושא פקטור $-\lambda$.
+  \item \textbf{שימור ארבע-תנע:} שימור תנע ותדירות מצוברה בכל צומת.
+  \item \textbf{אינטגרציה וסיכום על לולאות:} על כל ארבע-תנע פנימי בלתי-נקבע מבצעים $T\sum_{\omega_n}\int\frac{d^d k}{(2\pi)^d}$ (ובגבול $T\to 0$: $\int\frac{d^{d+1}k}{(2\pi)^{d+1}}$).
+  \item \textbf{סימן הדיאגרמה (חוק הלולאות הפרמיוניות):} כל \textbf{לולאה פרמיונית סגורה\index{IDX0098}} תורמת פקטור $(-1)$, כך שדיאגרמה בעלת $F$ לולאות פרמיוניות סגורות מוכפלת ב-$(-1)^F$.
+\end{enumerate}
+\end{defbox}
+
+\paragraph{מקורות פיזיקליים של תורת יוקאווה בחומר מעובה ובפיזיקת חלקיקים.}
+למרות שמה המגיע מפיזיקת החלקיקים, הלגרנז'יאן~\eqref{eq:yukawa_lagrangian} עם פרמיוני פס לא-יחסותיים הוא אוניברסלי במערכות רב-חלקיקיות משלוש סיבות מרכזיות:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{צימוד אלקטרון--פונון\index{IDX0099} בסריג:} דוגמה מובהקת היא מערכת אלקטרונים על סריג ריבועי (כגון מודל הקופרטים במוליכי-על בטמפרטורה גבוהה) עם מקדם קפיצה $t$ וקבוע סריג $a$, המצומדים לתנודות סריג (פונונים):
+  \begin{align}
+    \hat{H} &= \sum_{\vec{k}} \bigl[-2t(\cos k_x a + \cos k_y a)\bigr]\, c^\dagger_{\vec{k}} c_{\vec{k}}
+    + \sum_{\vec{q}} \hbar\omega_{\vec{q}}\!\left(a^\dagger_{\vec{q}} a_{\vec{q}} + \tfrac{1}{2}\right) \nonumber\\
+    &\quad + \lambda \sum_{\vec{k},\vec{q}} \sqrt{\frac{\hbar}{2M\omega_{\vec{q}}}}\,\bigl(a_{\vec{q}} + a^\dagger_{-\vec{q}}\bigr)\, c^\dagger_{\vec{k}+\vec{q}} c_{\vec{k}}\,.
+    \label{eq:electron_phonon_H}
+  \end{align}
+  האופרטור ההרמיטי $\hat{\phi}_{\vec{q}} \propto a_{\vec{q}} + a^\dagger_{-\vec{q}}$ מייצג את העתקת היונים בסריג, המשנה את הפוטנציאל הפועל על צפיפות האלקטרונים $c^\dagger_{\vec{k}+\vec{q}} c_{\vec{k}}$ ומתורגם ישירות לצימוד יוקאווה $\lambda\phi\bar{\psi}\psi$.
+  \item \textbf{מעברי פאזה קוונטיים ושבירת ההתאמה הקוונטית--קלאסית:} בפורמליזם אינטגרל המסלול בזמן מדומה, פונקציית חלוקה של תורת שדות בוזונית בעלת פעולה אוקלידית \emph{ממשית} ($e^{-S} > 0$) שקולה למכניקה סטטיסטית קלאסית ב-$D = d+1$ ממדים (כאשר הזמן המדומה משמש כממד מרחבי נוסף). לפיכך, מעברי פאזה בחומרים רבים ניתנים לתיאור על ידי פיזיקה סטטיסטית קלאסית אף שהדרגות המיקרוסקופיות הן קוונטיות. הוספת \textbf{פרמיונים} המצומדים לשדה פרמטר הסדר $\phi$ (כגון תנודות מגנטיות או גלי צפיפות מטען) שוברת תמונה קלאסית זו --- פעולת הפרמיונים אינה ניתנת באופן כללי לכתיבה כמשקל הסתברות קלאסי חיובי, ויוצרת דינמיקה קוונטית חדשה (כגון ריסון לנדאו).
+  \item \textbf{הגבול הלא-יחסותי של יוקאווה--דיראק:} גם כאשר מתחילים מפרמיוני דיראק יחסותיים בעלי מסה $M_f$, התרחבות סביב תחתית הפס שבו איבר המסה $\gamma^0 M_f$ דומיננטי מביאה ללכסון המטריצות וליחס נפיצה פרבולי $\varepsilon_{\vec{k}} \simeq \frac{\vec{k}^2}{2M_f}$, המשתלב בדיוק במסגרת~\eqref{eq:yukawa_lagrangian}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small}]
+  % Left: Complex phi^4 directed 3-vertex diagram
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0,1.88) {Complex $\phi^4$: Stacked Diagram ($S = 1$)};
+    \draw[cscalar] (-2.1,0) -- (-0.85,0);
+    \draw[cscalar] (-0.85,0) -- (0.65,0);
+    \draw[cscalar] (0.65,0) -- (2.1,0);
+    % q-loop (directed)
+    \draw[cscalar] (-0.85,0) .. controls (-1.45,0.9) and (-0.25,0.9) .. (-0.85,0);
+    \node[font=\scriptsize, text=navy] at (-0.85,0.92) {$q$};
+    % p-loop: one up, one down!
+    \draw[cscalar] (0.65,0) to[out=45,in=-45] (0.65,0.82);
+    \draw[cscalar] (0.65,0.82) to[out=-135,in=135] (0.65,0);
+    \node[font=\scriptsize, text=navy] at (1.12,0.41) {$p$};
+    % l-loop
+    \draw[cscalar] (0.65,0.82) .. controls (0.05,1.62) and (1.25,1.62) .. (0.65,0.82);
+    \node[font=\scriptsize, text=navy] at (0.65,1.70) {$l$};
+    \node[vtx] at (-0.85,0) {};
+    \node[vtx] at (0.65,0) {};
+    \node[vtx] at (0.65,0.82) {};
+    \node[below=6pt, font=\scriptsize, text=slate] at (0,-0.1) {Arrows distinguish opposite legs of loop $p$};
+  \end{scope}
+
+  % Divider
+  \draw[slate!40, thick] (3.35,-0.45) -- (3.35,2.10);
+
+  % Right: Yukawa Feynman Rules
+  \begin{scope}[shift={(6.75,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0.4,1.88) {Yukawa Feynman Rules};
+    % Boson line
+    \draw[boson] (-2.4,1.25) -- (-0.6,1.25);
+    \node[above=2pt, font=\scriptsize, text=burgundy] at (-1.5,1.25) {$q$};
+    \node[anchor=west, font=\footnotesize] at (-0.4,1.25) {$= D_0(q) = \dfrac{1}{\Omega_m^2 + c^2\vec{q}^2 + m^2}$};
+
+    % Fermion line
+    \draw[fermion] (-2.4,0.42) -- (-0.6,0.42);
+    \node[above=2pt, font=\scriptsize, text=navy] at (-1.5,0.42) {$k$};
+    \node[anchor=west, font=\footnotesize] at (-0.4,0.42) {$= G_0(k) = \dfrac{1}{-i\omega_n + \varepsilon_{\vec{k}}}$};
+
+    % Vertex
+    \draw[boson] (-2.3,-0.48) -- (-1.35,-0.48);
+    \node[above=1pt, font=\scriptsize, text=burgundy] at (-1.85,-0.48) {$q$};
+    \draw[fermion] (-0.7,-0.92) -- (-1.35,-0.48);
+    \draw[fermion] (-1.35,-0.48) -- (-0.7,-0.04);
+    \node[vtx] at (-1.35,-0.48) {};
+    \node[right=1pt, font=\scriptsize, text=navy] at (-0.7,-0.90) {$k$};
+    \node[right=1pt, font=\scriptsize, text=navy] at (-0.7,-0.05) {$k+q$};
+    \node[anchor=west, font=\footnotesize] at (-0.1,-0.48) {$= -\lambda$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{שמאל: הגרסה המכוונת של דיאגרמת שלושת הצמתים בשדה סקלרי מרוכב ($S=1$), שבה חצים מנוגדים מבדילים בין שני קווי לולאת $p$. ימין: אלמנטי הדיאגרמות וכללי פיינמן בתורת יוקאווה.}
+\label{fig:complex_and_yukawa_rules}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.3cm} @{}}
+\toprule
+\textbf{תורת יוקאווה} & \textbf{שדה סקלרי מרוכב $\phi^4$} & \textbf{שדה סקלרי ממשי $\phi^4$} & \textbf{תכונה} \\
+\midrule
+פרמיון גרסמני $\psi,\bar{\psi}$ + בוזון ממשי $\phi$ & שדה בוזוני מרוכב $\phi,\bar{\phi}$ & שדה בוזוני ממשי $\phi$ & סוג השדות \\
+קו רציף מכוון ($G_0$) + קו מקווקו בלתי-מכוון ($D_0$) & קו רציף מכוון ($D_0$) & קו רציף ללא חץ ($D_0$) & פרופגטורים \\
+$\lambda\,\phi\bar{\psi}\psi$ (צומת תלת-רגלי, ללא מכנה) & $\frac{\lambda}{(2!)^2}\bar{\phi}\bar{\phi}\phi\phi$ (שניים פנימה, שניים החוצה) & $\frac{\lambda}{4!}\phi^4$ (ארבע רגליים זהות) & אינטראקציה \\
+נעלמים בדיאגרמות הבסיסיות ($S=1$) & מופחתים מאוד ($S=1$ לראשנים; $S=\tfrac{1}{2}$ לשקיעת שמש) & לא-טריוויאליים ($S=\tfrac{1}{2},\tfrac{1}{6},\tfrac{1}{8},\dots$) & גורמי סימטריה \\
+פקטור $(-1)^F$ עבור $F$ לולאות פרמיוניות סגורות & חיובי (בוזונים חילופיים) & חיובי (בוזונים חילופיים) & סימן גרסמני \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין המבנה הדיאגרמטי של תורת $\phi^4$ הממשית, תורת $\phi^4$ המרוכבת ותורת יוקאווה.}
+\label{tab:theories_comparison}
+\end{table}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{תיקון האנרגיה העצמית לבוזון ובועת הקיטוב הפרמיונית}
+\label{sec:polarization_bubble}
+
+\subsection[הרחבת פרופגטור הבוזון וכלל הסימן של לולאה פרמיונית]{הרחבת פרופגטור הבוזון וכלל הסימן של לולאה פרמיונית\timestamp{01:24:56}{5096}}
+
+נחשב כעת את התיקון הפרטיורבטיבי לפרופגטור הבוזוני בתורת יוקאווה~\eqref{eq:yukawa_lagrangian}:
+\begin{equation}
+  D(q) = \frac{1}{Z}\int \mathcal{D}[\bar{\psi},\psi,\phi]\,\phi_q \phi_{-q}
+  \sum_{m=0}^{\infty} \frac{(-1)^m}{m!}\, S_{\phi\psi}^m\, e^{-S_\psi - S_\phi}\,.
+  \label{eq:yukawa_boson_expansion}
+\end{equation}
+בסדר $m=1$ מופיע מספר אי-זוגי של שדות בוזוניים ($\phi_q \phi_{-q} \phi$), ולכן תרומתו מתאפסת בתורה החופשית (ללא שדה ממוצע). הסדר הלא-טריוויאלי הנמוך ביותר הוא $m=2$, המתאר יצירת זוג חלקיק--חור פרמיוני וירטואלי המתאיין חזרה לבוזון (בועת קיטוב אחת, ראו איור~\ref{fig:yukawa_loops}).
+
+באלגוריתם החיבור ההדרגתי, לרגל החיצונית $\phi_q$ יש $2$ צמתים אפשריים להתחבר אליהם, לרגל החיצונית $\phi_{-q}$ נותר צומת יחיד, והפרמיונים נסגרים באופן יחיד בהתאם לכיוון החצים; פקטור ה-$2$ מבטל במדויק את $\frac{1}{2!}$ מטור טיילור, כך שגורם הסימטריה הוא $S = 1$. כתיבת הביטוי המפורש נותנת
+\begin{equation}
+  D^{(2)}(q) = \lambda^2 \int \frac{d^D k}{(2\pi)^D}\,
+  \bigl\langle \phi_q \phi_{-q} \phi_{-q} \phi_q \bigr\rangle_{0,\mathrm{conn}}\,
+  \bigl\langle \bar{\psi}_{k+q} \psi_k \bar{\psi}_k \psi_{k+q} \bigr\rangle_0\,.
+  \label{eq:D2_raw}
+\end{equation}
+התכווצות הבוזונים תורמת שני פרופגטורים חיצוניים $D_0^2(q)$. עבור שדות הגרסמן האנטי-חילופיים יש לסדר כל זוג בצורה $\langle \psi_p \bar{\psi}_p \rangle_0 = G_0(p)$:
+\begin{align}
+  \bar{\psi}_{k+q}\,\psi_k\,\bar{\psi}_k\,\psi_{k+q}
+  &= -\,\psi_k\,\bar{\psi}_{k+q}\,\bar{\psi}_k\,\psi_{k+q}
+   = +\,\psi_k\,\bar{\psi}_k\,\bar{\psi}_{k+q}\,\psi_{k+q} \nonumber\\
+  &= -\,\bigl(\psi_k \bar{\psi}_k\bigr)\bigl(\psi_{k+q}\bar{\psi}_{k+q}\bigr)\,.
+  \label{eq:grassmann_loop_sign}
+\end{align}
+ולכן ערך התצפית הפרמיוני מקבל \textbf{סימן מינוס\index{IDX0101}}:
+\begin{equation}
+  \bigl\langle \bar{\psi}_{k+q}\,\psi_k\,\bar{\psi}_k\,\psi_{k+q} \bigr\rangle_0
+  = -\,G_0(k)\,G_0(k+q)\,.
+  \label{eq:fermion_bubble_sign}
+\end{equation}
+
+\begin{aibox}{הוכחה כללית: מדוע כל לולאה פרמיונית סגורה תורמת $(-1)$?}
+נתבונן בכל \textbf{לולאה פרמיונית סגורה} באורך $L \ge 1$ צמתים, ללא תלות במספר הקווים הבוזוניים החיצוניים או הפנימיים המתחברים אליה (לרבות תיקוני צומת או קשתות בוזוניות החוצות את הבועה). המכפלה של זוגות השדות הפרמיוניים לאורך הלולאה היא
+\[
+  \bigl(\bar{\psi}_1 \psi_2\bigr)\bigl(\bar{\psi}_2 \psi_3\bigr)\cdots\bigl(\bar{\psi}_{L-1}\psi_L\bigr)\bigl(\bar{\psi}_L \psi_1\bigr)\,.
+\]
+כדי לצמד כל $\psi_j$ לשמאל $\bar{\psi}_j$ המתאים לו (כך שיתקבל $\prod_{j=1}^L \langle\psi_j \bar{\psi}_j\rangle_0$), נדרש להעביר את השדה השמאלי ביותר $\bar{\psi}_1$ אל הקצה הימני ביותר, מעבר ל-$2L - 1$ שדות גרסמן. מאחר ש-$2L-1$ הוא תמיד \textbf{אי-זוגי}, מתקבלת הזהות המדויקת
+\[
+  \bigl(\bar{\psi}_1 \psi_2\bigr)\bigl(\bar{\psi}_2 \psi_3\bigr)\cdots\bigl(\bar{\psi}_L \psi_1\bigr)
+  = (-1)^{2L-1}\,\bigl(\psi_2\bar{\psi}_2\bigr)\cdots\bigl(\psi_L\bar{\psi}_L\bigr)\bigl(\psi_1\bar{\psi}_1\bigr)
+  = -\prod_{j=1}^L \bigl(\psi_j\bar{\psi}_j\bigr)\,.
+\]
+מסקנה: כל לולאה פרמיונית סגורה תורמת פקטור $(-1)$ (ובסך הכל $(-1)^F$ עבור $F$ לולאות סגורות), גם אם עוברים בתוכה קווים בוזוניים פנימיים (כגון תיקון צומת או תיקון אנרגיה עצמית\index{IDX0100} פרמיונית על שפת הבועה). לעומת זאת, \textbf{קו פרמיוני פתוח} המתחיל ברגל חיצונית ומסתיים ברגל חיצונית (כגון האנרגיה העצמית של האלקטרון) אינו דורש העברה מעגלית של $\bar{\psi}_1$ ולכן אינו מניב סימן מינוס של לולאה.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.90, every node/.style={font=\small}]
+  % Top row: Boson propagator expansion
+  \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.6,1.65) {(a) Perturbative expansion of $D(q)$:};
+  \node[anchor=east] at (0.82,0.55) {$D(q)\;=$};
+  % Bare
+  \draw[boson] (1.08,0.55) -- (2.22,0.55);
+  \node[above=1pt, font=\scriptsize, text=burgundy] at (1.65,0.55) {$q$};
+  \node at (2.50,0.55) {$+$};
+  % 1-loop bubble
+  \draw[boson] (2.85,0.55) -- (3.60,0.55);
+  \draw[fermion] (3.60,0.55) to[out=75,in=105] (4.85,0.55);
+  \draw[fermion] (4.85,0.55) to[out=-105,in=-75] (3.60,0.55);
+  \draw[boson] (4.85,0.55) -- (5.60,0.55);
+  \node[vtx] at (3.60,0.55) {};
+  \node[vtx] at (4.85,0.55) {};
+  \node[above=2pt, font=\scriptsize, text=navy] at (4.22,0.98) {$k+q$};
+  \node[below=2pt, font=\scriptsize, text=navy] at (4.22,0.12) {$k$};
+  \node at (5.95,0.55) {$+$};
+  % Vertex-corrected bubble (still 1 closed fermion loop!)
+  \draw[boson] (6.30,0.55) -- (7.00,0.55);
+  \draw[fermion] (7.00,0.55) to[out=75,in=180] (7.62,1.02);
+  \draw[fermion] (7.62,1.02) to[out=0,in=105] (8.25,0.55);
+  \draw[fermion] (8.25,0.55) to[out=-105,in=0] (7.62,0.08);
+  \draw[fermion] (7.62,0.08) to[out=180,in=-75] (7.00,0.55);
+  \draw[boson] (7.62,1.02) -- (7.62,0.08);
+  \draw[boson] (8.25,0.55) -- (8.95,0.55);
+  \node[vtx] at (7.00,0.55) {};
+  \node[vtx] at (8.25,0.55) {};
+  \node[vtx] at (7.62,1.02) {};
+  \node[vtx] at (7.62,0.08) {};
+  \node at (9.30,0.55) {$+$};
+  % Self-energy dressed bubble
+  \draw[boson] (9.65,0.55) -- (10.35,0.55);
+  \draw[fermion] (10.35,0.55) to[out=75,in=105] (11.60,0.55);
+  \draw[fermion] (11.60,0.55) to[out=-105,in=-75] (10.35,0.55);
+  \draw[boson] (10.65,0.92) to[out=75,in=105] (11.30,0.92);
+  \draw[boson] (11.60,0.55) -- (12.30,0.55);
+  \node[vtx] at (10.35,0.55) {};
+  \node[vtx] at (11.60,0.55) {};
+  \node[vtx] at (10.65,0.92) {};
+  \node[vtx] at (11.30,0.92) {};
+  \node[anchor=west] at (12.40,0.55) {$+\;\cdots$};
+
+  % Bottom row: Closed fermion loops vs Open fermion lines
+  \draw[slate!35] (-0.6,-0.55) -- (13.2,-0.55);
+  \node[anchor=west, font=\footnotesize\bfseries, text=navy] at (-0.6,-0.92) {(b) Closed fermion loops (factor $-1$ each):};
+  % Bubble
+  \draw[boson] (-0.4,-2.05) -- (0.25,-2.05);
+  \draw[fermion] (0.25,-2.05) to[out=75,in=105] (1.35,-2.05);
+  \draw[fermion] (1.35,-2.05) to[out=-105,in=-75] (0.25,-2.05);
+  \draw[boson] (1.35,-2.05) -- (2.0,-2.05);
+  % 4-leg box loop
+  \draw[fermion] (3.1,-1.65) -- (3.9,-1.65);
+  \draw[fermion] (3.9,-1.65) -- (3.9,-2.45);
+  \draw[fermion] (3.9,-2.45) -- (3.1,-2.45);
+  \draw[fermion] (3.1,-2.45) -- (3.1,-1.65);
+  \draw[boson] (2.68,-1.38) -- (3.1,-1.65);
+  \draw[boson] (4.32,-1.38) -- (3.9,-1.65);
+  \draw[boson] (4.32,-2.72) -- (3.9,-2.45);
+  \draw[boson] (2.68,-2.72) -- (3.1,-2.45);
+  % Dressed loop (also -1)
+  \draw[boson] (5.0,-2.05) -- (5.55,-2.05);
+  \draw[fermion] (5.55,-2.05) to[out=75,in=105] (6.65,-2.05);
+  \draw[fermion] (6.65,-2.05) to[out=-105,in=-75] (5.55,-2.05);
+  \draw[boson] (6.10,-1.64) -- (6.10,-2.46);
+  \draw[boson] (6.65,-2.05) -- (7.20,-2.05);
+
+  \draw[slate!40, thick] (7.65,-0.75) -- (7.65,-2.82);
+  \node[anchor=west, font=\footnotesize\bfseries, text=burgundy] at (8.0,-0.92) {(c) Open fermion lines (no loop sign):};
+  % Fermion self-energy (open line)
+  \draw[fermion] (8.1,-2.12) -- (8.8,-2.12);
+  \draw[fermion] (8.8,-2.12) -- (10.0,-2.12);
+  \draw[fermion] (10.0,-2.12) -- (10.7,-2.12);
+  \draw[boson] (8.8,-2.12) to[out=75,in=105] (10.0,-2.12);
+  \node[vtx] at (8.8,-2.12) {};
+  \node[vtx] at (10.0,-2.12) {};
+  % Two open lines exchanging a boson
+  \draw[fermion] (11.35,-1.65) -- (12.15,-1.65);
+  \draw[fermion] (12.15,-1.65) -- (12.95,-1.65);
+  \draw[fermion] (11.35,-2.52) -- (12.15,-2.52);
+  \draw[fermion] (12.15,-2.52) -- (12.95,-2.52);
+  \draw[boson] (12.15,-1.65) -- (12.15,-2.52);
+  \node[vtx] at (12.15,-1.65) {};
+  \node[vtx] at (12.15,-2.52) {};
+\end{tikzpicture}
+\end{english}
+\caption{\textenglish{(a)} פיתוח פרטיורבטיבי של הפרופגטור הבוזוני $D(q)$ בתורת יוקאווה: פרופגטור חופשי, בועת קיטוב חד-לולאתית ותיקוני סדרים גבוהים (תיקון צומת ואנרגיה עצמית פרמיונית). \textenglish{(b)} דוגמאות לדיאגרמות המכילות לולאה פרמיונית סגורה אחת (כל אחת נושאת סימן $-1$). \textenglish{(c)} דוגמאות לדיאגרמות עם קווים פרמיוניים פתוחים בלבד (ללא סימן לולאה).}
+\label{fig:yukawa_loops}
+\end{figure}
+
+\subsection[סיכום מצוברה עבור בועת הקיטוב $\Pi(i\Omega_m,\vec{q})$]{סיכום מצוברה עבור בועת הקיטוב $\Pi(i\Omega_m,\vec{q})$\timestamp{01:31:15}{5475}}
+
+נכתוב את תרומת הסדר השני לפרופגטור הבוזון בצורה
+\begin{equation}
+  D^{(2)}(i\Omega_m, \vec{q}) = \lambda^2 \bigl[D_0(i\Omega_m, \vec{q})\bigr]^2\,\Pi(i\Omega_m, \vec{q})\,,
+  \label{eq:D2_with_Pi}
+\end{equation}
+כאשר \textbf{בועת הקיטוב הפרמיונית\index{IDX0102}} (המכונה גם \emph{בועה פרמיונית} או \emph{רגישות המטען} --- \textenglish{charge susceptibility / Lindhard function}) מוגדרת תוך הכללת סימן המינוס של הלולאה הפרמיונית:
+\begin{equation}
+  \Pi(i\Omega_m, \vec{q}) \equiv -T\sum_{\omega_n}\int \frac{d^d k}{(2\pi)^d}\,
+  G_0(i\omega_n, \vec{k})\, G_0(i\omega_n + i\Omega_m, \vec{k}+\vec{q})\,.
+  \label{eq:Pi_def}
+\end{equation}
+נציב $G_0(i\omega_n,\vec{k}) = \frac{1}{-i\omega_n + \varepsilon_{\vec{k}}}$ (נשים לב ש-$(-1)(-1) = +1$, ולכן בחירת המוסכמה $G_0 = \frac{1}{i\omega_n - \varepsilon_{\vec{k}}}$ נותנת ביטוי זהה) ונפרק לשברים חלקיים:
+\begin{align}
+  \Pi(i\Omega_m, \vec{q})
+  &= -T\sum_{\omega_n}\int \frac{d^d k}{(2\pi)^d}\,
+     \frac{1}{(-i\omega_n + \varepsilon_{\vec{k}})\bigl(-i(\omega_n + \Omega_m) + \varepsilon_{\vec{k}+\vec{q}}\bigr)} \nonumber\\
+  &= -T\sum_{\omega_n}\int \frac{d^d k}{(2\pi)^d}\,
+     \frac{1}{-i\Omega_m + \varepsilon_{\vec{k}+\vec{q}} - \varepsilon_{\vec{k}}}
+     \left(\frac{1}{-i\omega_n + \varepsilon_{\vec{k}}} - \frac{1}{-i(\omega_n + \Omega_m) + \varepsilon_{\vec{k}+\vec{q}}}\right).
+  \label{eq:Pi_partial_fractions}
+\end{align}
+לביצוע סכום מצוברה נשתמש בזהות הפרמיונית התקנית (שהוכחה באמצעות אינטגרל מסלול במישור המרוכב בהרצאה~\textenglish{4}):
+\begin{equation}
+  T\sum_{\omega_n} \frac{e^{i\omega_n 0^+}}{-i\omega_n + \varepsilon} = -n_F(\varepsilon)\,, \qquad
+  n_F(\varepsilon) = \frac{1}{e^{\beta\varepsilon}+1}\,.
+  \label{eq:matsubara_fermion_sum}
+\end{equation}
+באיבר השני שבסוגריים מופיעה התדירות המוסטת $\omega_n + \Omega_m$. כיוון ש-$\omega_n = \frac{(2n+1)\pi}{\beta}$ היא תדירות \emph{פרמיונית} ואילו $\Omega_m = \frac{2\pi m}{\beta}$ היא תדירות \emph{בוזונית}, הסכום $\omega_n + \Omega_m = \frac{(2(n+m)+1)\pi}{\beta}$ עובר על אותה קבוצת תדירויות פרמיוניות בדיוק! לפיכך גם האיבר השני מניב $-n_F(\varepsilon_{\vec{k}+\vec{q}})$, ומתקבלת \textbf{נוסחת לינדהרד\index{IDX0103} הכללית}:
+\begin{defbox}{בועת הקיטוב הפרמיונית (נוסחת לינדהרד) בטמפרטורה סופית}
+\begin{equation}
+  \Pi(i\Omega_m, \vec{q}) = \int \frac{d^d k}{(2\pi)^d}\,
+  \frac{n_F(\varepsilon_{\vec{k}}) - n_F(\varepsilon_{\vec{k}+\vec{q}})}{\varepsilon_{\vec{k}+\vec{q}} - \varepsilon_{\vec{k}} - i\Omega_m}\,.
+  \label{eq:lindhard_general}
+\end{equation}
+\end{defbox}
+
+נשים לב לבדיקת השפיות המיידית בגבול הסטטי ($\Omega_m = 0$) וארוך-הגל ($\vec{q}\to 0$): פיתוח טיילור $n_F(\varepsilon_{\vec{k}+\vec{q}}) \approx n_F(\varepsilon_{\vec{k}}) + \frac{\partial n_F}{\partial\varepsilon}(\varepsilon_{\vec{k}+\vec{q}}-\varepsilon_{\vec{k}})$ מבטל את הפרש האנרגיות במונה ובמכנה ומניב את הרגישות הסטטית החיובית:
+\begin{equation}
+  \lim_{\vec{q}\to 0} \Pi(0, \vec{q})
+  = \int \frac{d^d k}{(2\pi)^d}\left(-\frac{\partial n_F(\varepsilon_{\vec{k}})}{\partial\varepsilon_{\vec{k}}}\right)
+  \xrightarrow{\;T\to 0\;} \int \frac{d^d k}{(2\pi)^d}\,\delta(\varepsilon_{\vec{k}}) = N(0) > 0\,,
+  \label{eq:static_limit_dos}
+\end{equation}
+כלומר צפיפות המצבים על משטח פרמי (למצב ספין יחיד).
+
+\subsection[חישוב $\Pi(i\Omega_m,\vec{q})$ בתלת-ממד בגבול $T\to 0$ ו-$q \ll k_F$]{חישוב $\Pi(i\Omega_m,\vec{q})$ בתלת-ממד בגבול $T\to 0$ ו-$q \ll k_F$\timestamp{01:34:45}{5685}}
+
+כדי לקבל תוצאה אנליטית סגורה גם לתדירויות שונות מאפס, נתמקד במערכת תלת-ממדית ($d=3$) בעלת משטח פרמי כדורי, תחת שתי הנחות פיזיקליות:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{גבול הטמפרטורה האפסית ($T\to 0$):} התפלגות פרמי--דיראק הופכת לפונקציית מדרגה $n_F(\varepsilon) = \Theta(-\varepsilon)$.
+  \item \textbf{גבול אורכי גל ארוכים ($q \ll k_F$):} עבור מודים בוזוניים קיבוציים המשתנים באיטיות על פני אתרי סריג רבים (בעוד $k_F^{-1}$ הוא המרחק האופייני בין אלקטרונים במתכת צפופה), התנע המועבר קטן בהרבה מתנע פרמי.
+\end{enumerate}
+בסביבת משטח פרמי כדורי נבצע לינאריזציה של יחס הנפיצה באמצעות $\delta k \equiv k - k_F$:
+\begin{align}
+  \varepsilon_{\vec{k}} &\approx v_F (k - k_F) = v_F\,\delta k\,, \\
+  \varepsilon_{\vec{k}+\vec{q}} &\approx v_F\!\left(\sqrt{k^2 + q^2 + 2\vec{k}\cdot\vec{q}} - k_F\right)
+  \approx v_F\!\left(\delta k + \frac{\vec{k}\cdot\vec{q}}{k_F}\right) = v_F(\delta k + q\cos\theta)\,,
+  \label{eq:fermi_surface_linearization}
+\end{align}
+כאשר $\theta$ היא הזווית בין תנע האינטגרציה $\vec{k}$ לבין הווקטור החיצוני הקבוע $\vec{q}$.
+
+מאחר שהתורמים היחידים להפרש פונקציות המדרגה נמצאים בקליפה דקה בעובי $O(q) \ll k_F$ סביב משטח פרמי, ניתן להוציא $k^{d-1} \approx k_F^{d-1}$ אל מחוץ לאינטגרל הרדיאלי ולהרחיב את גבולות $\delta k$ ל-$(-\infty,\infty)$:
+\begin{equation}
+  \Pi(i\Omega_m,\vec{q}) \approx \frac{k_F^{d-1}}{(2\pi)^d} \oint d\Omega_{\hat{k}}
+  \int_{-\infty}^{\infty} d(\delta k)\,
+  \frac{\Theta(-\delta k) - \Theta(-\delta k - q\cos\theta)}{v_F q\cos\theta - i\Omega_m}\,.
+  \label{eq:Pi_radial_angular}
+\end{equation}
+האינטגרל על $\delta k$ מיידי (ראו איור~\ref{fig:step_window}): עבור $q\cos\theta > 0$, הפונקציה $\Theta(-\delta k)$ שווה $1$ עבור $\delta k < 0$ ואילו $\Theta(-\delta k - q\cos\theta)$ שווה $1$ רק עבור $\delta k < -q\cos\theta$; ההפרש ביניהן הוא $+1$ בקטע $[-q\cos\theta,\, 0]$ שאורכו $q\cos\theta$. באופן זהה, עבור $q\cos\theta < 0$, ההפרש הוא $-1$ בקטע $[0,\, |q\cos\theta|]$, והאינטגרל שוב שווה ל-$+q\cos\theta$:
+\begin{equation}
+  \int_{-\infty}^{\infty} d(\delta k)\,\bigl[\Theta(-\delta k) - \Theta(-\delta k - q\cos\theta)\bigr] = q\cos\theta\,.
+  \label{eq:radial_step_integral}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small}]
+  % Left: Shifted step functions
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0.15,1.80) {(a) Radial step window ($q\cos\theta > 0$)};
+    \draw[->, slate, thick] (-2.6,0) -- (2.15,0) node[right, font=\scriptsize, text=black] {$\delta k = k - k_F$};
+    \draw[->, slate, thick] (0,-0.2) -- (0,1.55);
+    % Shaded window
+    \fill[ochre!22] (-1.35,0) rectangle (0,1.15);
+    % Theta(-dk)
+    \draw[navy, very thick] (-2.5,1.15) -- (0,1.15) -- (0,0) -- (1.95,0);
+    % Theta(-dk - q cos theta)
+    \draw[burgundy, very thick, densely dashed] (-2.5,1.06) -- (-1.35,1.06) -- (-1.35,0) -- (1.95,0);
+    \draw[slate] (-1.35,0.08) -- (-1.35,-0.08) node[below, font=\scriptsize, text=black] {$-q\cos\theta$};
+    \node[below, font=\scriptsize] at (0.14,-0.06) {$0$};
+    \node[above, font=\scriptsize, text=navy] at (-1.95,1.18) {$\Theta(-\delta k)$};
+    \node[font=\scriptsize, text=ochre!90!black, align=center] at (-0.67,0.57) {width\\$q\cos\theta$};
+    \node[above right, font=\scriptsize, text=burgundy] at (0.10,1.18) {$\Theta(-\delta k - q\cos\theta)$};
+  \end{scope}
+
+  % Divider
+  \draw[slate!35, thick] (4.35,-0.55) -- (4.35,2.05);
+
+  % Right: Fermi sphere & shifted sphere
+  \begin{scope}[shift={(8.2,0.55)}]
+    \node[anchor=south, font=\footnotesize\bfseries, text=navy] at (0,1.25) {(b) Shifted Fermi sphere ($q \ll k_F$)};
+    \fill[navy!12] (0,0) circle (1.05);
+    \draw[navy, thick] (0,0) circle (1.05);
+    \draw[burgundy, thick, densely dashed] (0.28,0) circle (1.05);
+    % q vector
+    \draw[->, ochre, very thick] (0,0) -- (0.58,0) node[below=1pt, font=\scriptsize, text=ochre!90!black] {$\vec{q}$};
+    % k vector at angle theta
+    \draw[->, navy, thick] (0,0) -- (0.76,0.72) node[above right=-2pt, font=\scriptsize, text=navy] {$\vec{k}$};
+    \draw[slate] (0.32,0) arc (0:43:0.32);
+    \node[font=\scriptsize, text=slate] at (0.46,0.16) {$\theta$};
+    \node[font=\scriptsize, text=slate] at (-1.35,-0.88) {$k_F$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{\textenglish{(a)} חלון האינטגרציה הרדיאלי ב-$\delta k = k - k_F$ הנובע מהפרש פונקציות המדרגה $\Theta(-\delta k) - \Theta(-\delta k - q\cos\theta)$, שרוחבו $q\cos\theta$. \textenglish{(b)} תיאור גאומטרי של שכבת העירור חלקיק--חור בין כדור פרמי לבין כדור פרמי המוסט ב-$\vec{q}$ עבור $q \ll k_F$.}
+\label{fig:step_window}
+\end{figure}
+
+בתלת-ממד ($d=3$), אלמנט הזווית המרחבית הוא $d\Omega_{\hat{k}} = d\varphi\,d(\cos\theta)$, ואינטגרציה על $\varphi \in [0,2\pi]$ מניבה פקטור $2\pi$. נציב $u \equiv \cos\theta \in [-1,1]$ ונזהה את צפיפות המצבים\index{IDX0104} על משטח פרמי (למצב ספין יחיד):
+\begin{equation}
+  N(0) = \frac{4\pi k_F^2}{(2\pi)^3 v_F} = \frac{k_F^2}{2\pi^2 v_F}\,.
+  \label{eq:dos_3d}
+\end{equation}
+באמצעות $N(0)$ מקבל האינטגרל הזוויתי את הצורה הפשוטה
+\begin{align}
+  \Pi(i\Omega_m,\vec{q})
+  &= \frac{k_F^2}{(2\pi)^2} \int_{-1}^{1} du\,\frac{q u}{v_F q u - i\Omega_m}
+   = \frac{N(0)}{2} \int_{-1}^{1} du\,\frac{v_F q u}{v_F q u - i\Omega_m} \nonumber\\
+  &= \frac{N(0)}{2} \int_{-1}^{1} du\,\left(1 + \frac{i\Omega_m}{v_F q u - i\Omega_m}\right)
+   = N(0) + \frac{N(0)}{2}\,\frac{i\Omega_m}{v_F q} \int_{-1}^{1} \frac{du}{u - \frac{i\Omega_m}{v_F q}}\,.
+  \label{eq:Pi_3d_u_integral}
+\end{align}
+ביצוע האינטגרל הלוגריתמי נותן $\int_{-1}^{1}\frac{du}{u - iy} = \ln\!\left(\frac{1-iy}{-1-iy}\right) = -\ln\!\left(\frac{iy+1}{iy-1}\right)$, ולכן מתקבל הביטוי הסגור של \textbf{בועת הקיטוב התלת-ממדית בגבול $q \ll k_F$}:
+
+\begin{defbox}{פונקציית הקיטוב הפרמיונית בתלת-ממד ($T\to 0,\; q \ll k_F$)}
+\begin{equation}
+  \Pi(i\Omega_m,\vec{q})
+  = N(0)\left[1 - \frac{i\Omega_m}{2 v_F q}\ln\!\left(\frac{i\Omega_m + v_F q}{i\Omega_m - v_F q}\right)\right]
+  = N(0)\left[1 - \frac{\Omega_m}{v_F q}\arctan\!\left(\frac{v_F q}{\Omega_m}\right)\right],
+  \label{eq:Pi_3d_exact}
+\end{equation}
+כאשר $N(0) = \frac{k_F^2}{2\pi^2 v_F}$. על ציר מצוברה ($\Omega_m \in \mathbb{R}$) הפונקציה ממשית, זוגית ב-$\Omega_m$ ומקיימת \mbox{$0 < \Pi(i\Omega_m,\vec{q}) \le N(0)$}.
+\end{defbox}
+
+\begin{aibox}{אי-חילופיות הגבולות $\Omega_m \to 0$ ו-$q \to 0$ ושימור מספר החלקיקים}
+תוצאה~\eqref{eq:Pi_3d_exact} ממחישה תכונה יסודית של פונקציית לינדהרד: הגבולות $\Omega_m \to 0$ ו-$q \to 0$ \textbf{אינם מתחלפים}, משום ש-$\Pi$ תלויה ביחס $y = \frac{|\Omega_m|}{v_F q}$:
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item \textbf{הגבול הסטטי ($y = \frac{|\Omega_m|}{v_F q} \to 0$):} עבור $|\Omega_m| \ll v_F q$ נשתמש ב-$\arctan(1/y) = \frac{\pi}{2} - y + O(y^3)$ ונקבל
+  \[
+    \Pi(i\Omega_m,\vec{q}) = N(0)\left(1 - \frac{\pi}{2}\,\frac{|\Omega_m|}{v_F q} + O\!\left(\frac{\Omega_m^2}{v_F^2 q^2}\right)\right).
+  \]
+  בפרט, $\lim_{q\to 0}\Pi(0,\vec{q}) = N(0)$ (הרגישות הסטטית האחראית לריכוך המסה ולמיסוך תומאס--פרמי), והאיבר הליניארי $-\frac{\pi}{2}\frac{|\Omega_m|}{v_F q}$ הוא ביטויו בזמן מדומה של \textbf{ריסון לנדאו}.
+  \item \textbf{הגבול הדינמי ($y = \frac{|\Omega_m|}{v_F q} \to \infty$):} עבור $q \to 0$ בתדירות קבועה $\Omega_m \neq 0$, פיתוח $\arctan(1/y) = \frac{1}{y} - \frac{1}{3y^3} + \dots$ מביא לביטול מדויק של האיבר הקבוע $1$:
+  \[
+    \Pi(i\Omega_m, \vec{q}) \simeq N(0)\,\frac{v_F^2 q^2}{3\Omega_m^2} \xrightarrow{\;q\to 0\;} 0\,.
+  \]
+  התאפסות זו הכרחית פיזיקלית: היא מבטאת \textbf{שימור מספר החלקיקים} ($\hat{N} = \hat{\rho}_{\vec{q}=0}$ מתחלף עם ההמילטוניאן, ולכן אינו יכול להשתנות בתדירות $\Omega_m \neq 0$). לולא פקטור $\frac{1}{2}$ שלפני הלוגריתם ב-\eqref{eq:Pi_3d_exact}, הגבול הדינמי לא היה מתאפס.
+\end{itemize}
+\end{aibox}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{סיכום מחדש בקירוב \textenglish{RPA}, רינורמליזציית מסה וריסון לנדאו}
+\label{sec:rpa_and_landau_damping}
+
+\subsection[סיכום טור הבועות (\textenglish{RPA}) ורינורמליזציית המסה של הבוזון]{סיכום טור הבועות (\textenglish{RPA}) ורינורמליזציית המסה של הבוזון\timestamp{01:45:25}{6325}}
+
+לאחר שחושבה בועת הקיטוב החד-לולאתית, הפיתוח של הפרופגטור הבוזוני עד סדר שני הוא
+\begin{equation}
+  D(i\Omega_m,\vec{q}) = D_0(i\Omega_m,\vec{q}) + \lambda^2 \bigl[D_0(i\Omega_m,\vec{q})\bigr]^2 \Pi(i\Omega_m,\vec{q}) + \dots\,.
+  \label{eq:D_first_two}
+\end{equation}
+במקום לקטוע את הפיתוח בסדר סופי, נסכם את \textbf{טור הבועות האינסופי} --- שרשראות שבהן הבוזון יוצר שוב ושוב בועות פרמיוניות עוקבות, המתואר באיור~\ref{fig:rpa_chain}. זהו \textbf{קירוב הפאזה האקראית (\textenglish{RPA\index{IDX0105} --- Random Phase Approximation})}, שהוא למעשה משוואת דייסון עם אנרגיה עצמית חד-לולאתית $\Sigma_B(q) = -\lambda^2 \Pi(q)$:
+
+\begin{defbox}{פרופגטור הבוזון המסוכם מחדש בקירוב \textenglish{RPA}}
+\begin{equation}
+  D_{\mathrm{RPA}}(i\Omega_m,\vec{q})
+  = \sum_{n=0}^{\infty} D_0\bigl(\lambda^2 \Pi D_0\bigr)^n
+  = \frac{D_0}{1 - \lambda^2 \Pi D_0}
+  = \frac{1}{D_0^{-1}(i\Omega_m,\vec{q}) - \lambda^2 \Pi(i\Omega_m,\vec{q})}\,.
+  \label{eq:D_RPA}
+\end{equation}
+\end{defbox}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.86, every node/.style={font=\small}]
+  \node[anchor=east] at (1.28,0) {$D_{\mathrm{RPA}}(q)\;=$};
+  % bare
+  \draw[boson] (1.58,0) -- (2.62,0);
+  \node at (2.94,0) {$+$};
+  % 1 bubble
+  \draw[boson] (3.26,0) -- (3.90,0);
+  \draw[fermion] (3.90,0) to[out=75,in=105] (4.90,0);
+  \draw[fermion] (4.90,0) to[out=-105,in=-75] (3.90,0);
+  \draw[boson] (4.90,0) -- (5.54,0);
+  \node[vtx] at (3.90,0) {}; \node[vtx] at (4.90,0) {};
+  \node at (5.86,0) {$+$};
+  % 2 bubbles
+  \draw[boson] (6.18,0) -- (6.72,0);
+  \draw[fermion] (6.72,0) to[out=75,in=105] (7.57,0);
+  \draw[fermion] (7.57,0) to[out=-105,in=-75] (6.72,0);
+  \draw[boson] (7.57,0) -- (8.12,0);
+  \draw[fermion] (8.12,0) to[out=75,in=105] (8.97,0);
+  \draw[fermion] (8.97,0) to[out=-105,in=-75] (8.12,0);
+  \draw[boson] (8.97,0) -- (9.52,0);
+  \node[vtx] at (6.72,0) {}; \node[vtx] at (7.57,0) {};
+  \node[vtx] at (8.12,0) {}; \node[vtx] at (8.97,0) {};
+  \node at (9.84,0) {$+$};
+  % 3 bubbles
+  \draw[boson] (10.16,0) -- (10.61,0);
+  \draw[fermion] (10.61,0) to[out=75,in=105] (11.31,0);
+  \draw[fermion] (11.31,0) to[out=-105,in=-75] (10.61,0);
+  \draw[boson] (11.31,0) -- (11.76,0);
+  \draw[fermion] (11.76,0) to[out=75,in=105] (12.46,0);
+  \draw[fermion] (12.46,0) to[out=-105,in=-75] (11.76,0);
+  \draw[boson] (12.46,0) -- (12.91,0);
+  \node[vtx] at (10.61,0) {}; \node[vtx] at (11.31,0) {};
+  \node[vtx] at (11.76,0) {}; \node[vtx] at (12.46,0) {};
+  \node[anchor=west] at (12.98,0) {$\cdots$};
+\end{tikzpicture}
+\end{english}
+\caption{סיכום שרשרת הבועות האינסופית בקירוב \textenglish{RPA} (טור גאומטרי עבור $D_{\mathrm{RPA}}$). קירוב זה מזניח דיאגרמות המכילות תיקוני צומת או תיקוני אנרגיה עצמית פרמיונית פנימיים (כמו הדיאגרמות הימניות באיור~\ref{fig:yukawa_loops}, סעיף \textenglish{(a)}).}
+\label{fig:rpa_chain}
+\end{figure}
+
+הפרופגטור ההפוך המסוכם מחדש $D_{\mathrm{RPA}}^{-1} = D_0^{-1} - \lambda^2 \Pi$ חושף שתי השלכות פיזיקליות דרמטיות של צימוד הבוזון לים פרמי:
+
+\paragraph{השלכה ראשונה: רינורמליזציית\index{IDX0106} מסה ואי-יציבות.}
+נבחן את האיבר הקבוע (בלתי-תלוי בתנע ובתדירות) בהופכי הפרופגטור הבוזוני, המתקבל מן החלק הסטטי של בועת הקיטוב $\Pi(0,\vec{q}\to 0) = N(0)$. הצבת~\eqref{eq:Pi_3d_exact} בתוך~\eqref{eq:D_RPA} מסיטה את מסת הבוזון החשופה $m$ למסה מרונרמלת ("לבושה") $\tilde{m}$:
+\begin{equation}
+  m^2 \longrightarrow \tilde{m}^2 = m^2 - \lambda^2 N(0)\,, \qquad
+  \tilde{m} = \sqrt{m^2 - \lambda^2 N(0)}\,.
+  \label{eq:mass_renormalization}
+\end{equation}
+עצם נוכחות הפרמיונים מקטינה תמיד את $m^2$ (\textbf{ריכוך מוד} --- \textenglish{mode softening}), ומסיטה כלפי מטה את תדירות העירור העצמי של הבוזון. יתר על כן, כאשר הצימוד או צפיפות המצבים גדולים דיים כך שמתקיים
+\begin{equation}
+  \lambda^2 N(0) > m^2 \quad\Longrightarrow\quad \tilde{m}^2 < 0\,,
+  \label{eq:instability_criterion}
+\end{equation}
+המסה $\tilde{m}$ הופכת למדומה והמערכת נכנסת ל\textbf{אי-יציבות} (מעבר פאזה אל מצב סדור שבו השדה הבוזוני מקבל ערך תצפית שונה מאפס, בדומה לקריטריון סטונר בפרומגנטיות או לאי-יציבות פייארלס בפונונים).
+
+\begin{rulebox}{תחום התקפות של קירוב \textenglish{RPA} ליד אי-יציבות}
+קירוב \textenglish{RPA} אינו מסכם את \emph{כל} הדיאגרמות (הוא משמיט תיקוני צומת ותיקוני אנרגיה עצמית לפרמיונים), והוא מבוקר בדרך כלל בגבול צימוד חלש $\lambda$. עם זאת, גם כאשר $\lambda$ קטן מאוד, אם המערכת מצויה מלכתחילה בקרבת נקודה קריטית ($m^2$ קטן), האיבר $-\lambda^2 N(0)$ מסוגל לדחוף את $\tilde{m}^2$ לערכים שליליים ולחולל אי-יציבות. בקרבת הנקודה הקריטית ($\tilde{m} \to 0$) תורת ההפרעות בכל זאת קורסת מסיבה עמוקה יותר: הבוזון הופך ל"רך" (חסר-מסה), ותנודותיו החזקות חוזרות ומשנות באופן לא-פרטיורבטיבי את האנרגיה העצמית של הפרמיונים עצמם.
+\end{rulebox}
+
+\subsection[המשכה אנליטית לתדירות ממשית, רצף חלקיק--חור וריסון לנדאו]{המשכה אנליטית לתדירות ממשית, רצף חלקיק--חור וריסון לנדאו\timestamp{01:54:25}{6865}}
+
+\paragraph{השלכה שנייה: המשכה אנליטית ודיסיפציה (ריסון לנדאו\index{IDX0107}).}
+כדי לחלץ את ספקטרום העירורים האמיתי ואת זמני החיים של המודים הקיבוציים, מבצעים \textbf{המשכה אנליטית} מתדירות מצוברה המדומה אל התדירות הממשית המושהית (חצי-המישור העליון, כדי שכל הקטבים ישכנו בחצי-המישור התחתון בהתאם לסיבתיות):
+\begin{equation}
+  i\Omega_m \longrightarrow \omega + i0^+\,.
+  \label{eq:analytic_continuation}
+\end{equation}
+נשים לב כי וקטור התנע $\vec{q}$ נותר ממשי ואינו עובר המשכה אנליטית. נגדיר את יחס המהירות חסר-הממדים
+\begin{equation}
+  x \equiv \frac{\omega}{v_F q}\,.
+  \label{eq:x_ratio_def}
+\end{equation}
+הצבת~\eqref{eq:analytic_continuation} בתוך בועת הקיטוב~\eqref{eq:Pi_3d_exact} מניבה את פונקציית הקיטוב המושהית $\Pi^R(\omega,\vec{q})$:
+\begin{equation}
+  \Pi^R(\omega,\vec{q}) = N(0)\left[1 - \frac{x}{2}\ln\!\left(\frac{x + 1 + i0^+}{x - 1 + i0^+}\right)\right].
+  \label{eq:Pi_retarded_log}
+\end{equation}
+בחירת הענף הראשי של הלוגריתם (חתך ענף לאורך הציר הממשי השלילי) מבחינה בחדות בין שני תחומים פיזיקליים (ראו איור~\ref{fig:lindhard_function}):
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item \textbf{מחוץ לרצף חלקיק--חור\index{IDX0108} ($|x| > 1$, או $|\omega| > v_F q$):} ארגומנט הלוגריתם $\frac{x+1}{x-1}$ ממשי וחיובי, לכן החלק המדומה מתאפס ($\operatorname{Im}\Pi^R = 0$) ואין דיסיפציה כלל.
+  \item \textbf{בתוך רצף חלקיק--חור ($|x| < 1$, כלומר $|\omega| < v_F q$):} המונה $x+1+i0^+ > 0$ (פאזה $0$) ואילו המכנה $x-1+i0^+$ בעל חלק ממשי שלילי וחלק מדומה חיובי אינפיניטסימלי (פאזה $+\pi$). לפיכך $\ln\!\left(\frac{x+1+i0^+}{x-1+i0^+}\right) = \ln\!\left|\frac{1+x}{1-x}\right| - i\pi$, ומתקבל
+  \begin{equation}
+    \Pi^R(\omega,\vec{q}) = N(0)\left[1 - \frac{x}{2}\ln\!\left|\frac{1+x}{1-x}\right|
+    + i\frac{\pi}{2}\,x\,\Theta(1 - |x|)\right].
+    \label{eq:Pi_retarded_re_im}
+  \end{equation}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_lindhard_function.pdf}
+\end{english}
+\caption{חישוב נומרי מדויק של בועת הקיטוב התלת-ממדית (פונקציית לינדהרד) בגבול $T\to 0$ ו-$q\ll k_F$. \textenglish{(a)} על ציר תדירויות מצוברה המדומות $\Pi(i\Omega_m,q)/N(0)$: מעבר חלק מהגבול הסטטי $\Pi(0,q)=N(0)$ עם שיפוע לנדאו $-\frac{\pi}{2}\frac{|\Omega_m|}{v_F q}$ אל הדעיכה הדינמית $\frac{1}{3}(v_F q/\Omega_m)^2 \to 0$. \textenglish{(b)} לאחר המשכה אנליטית לתדירות ממשית ($i\Omega_m \to \omega + i0^+$): החלק הממשי (כחול) מתבדר לוגריתמית ב-$x=1$, ואילו החלק המדומה (בורדו) ליניארי $\frac{\pi}{2}x$ בתוך רצף חלקיק--חור ($x<1$) ומתאפס זהותית מחוצה לו ($x>1$).}
+\label{fig:lindhard_function}
+\end{figure}
+
+\paragraph{משוואת הקטבים ודיאגרמת הפאזה במישור $(\omega,q)$.}
+לאחר ההמשכה האנליטית $\Omega_m^2 = -(i\Omega_m)^2 \to -(\omega + i0^+)^2$, המודים העצמיים הקיבוציים של הבוזון נקבעים מאיפוס ההופכי של הפרופגטור המושהה, $\bigl[D_{\mathrm{RPA}}^R(\omega,\vec{q})\bigr]^{-1} = 0$:
+\begin{equation}
+  -\omega^2 + c^2 q^2 + \tilde{m}^2 + \lambda^2 N(0)\,\frac{x}{2}\ln\!\left(\frac{x+1+i0^+}{x-1+i0^+}\right) = 0\,.
+  \label{eq:collective_pole_eq}
+\end{equation}
+ללא התיקון הדינמי (הלוגריתמי), יחס הנפיצה של המוד הבוזוני המרונרמל הוא
+\begin{equation}
+  \Omega_{\vec{q}} = \sqrt{c^2 q^2 + \tilde{m}^2}\,.
+  \label{eq:renormalized_boson_dispersion}
+\end{equation}
+במערכות חומר מעובה, $c$ היא מהירות ההתפשטות האפקטיבית של המוד הקיבוצי (למשל מהירות הקול עבור פונונים או קשיחות המוד בתורת שדה ממוצע, ולא מהירות האור שבפיזיקת חלקיקים יחסותית), ולרוב מתקיים $c \ll v_F$. לכן, כפי שממחיש איור~\ref{fig:landau_damping_phase} (סעיף \textenglish{(a)}):
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item בתנעים קטנים $q < q_c \equiv \frac{\tilde{m}}{\sqrt{v_F^2 - c^2}}$, עקומת הנפיצה $\Omega_{\vec{q}}$ נמצאת \textbf{מעל} הישר $\omega = v_F q$ ($x > 1$). באזור זה לא ניתן לשמר בו-זמנית אנרגיה ותנע ביצירת זוג חלקיק--חור בודד ליד משטח פרמי ($\Delta\varepsilon = \varepsilon_{\vec{k}+\vec{q}} - \varepsilon_{\vec{k}} \le v_F q < \omega$). לפיכך $\operatorname{Im}\Pi^R = 0$, והמוד הקיבוצי \textbf{אינו דועך} (שיא ספקטרלי חד כפונקציית דלתא באיור~\ref{fig:landau_damping_phase}, סעיף \textenglish{(b)}).
+  \item ברגע שהעקומה חוצה את הישר $\omega = v_F q$ בנקודה $q = q_c$ ונכנסת אל \textbf{רצף חלקיק--חור} ($\omega < v_F q$, כלומר $x < 1$), קיימים זוגות מצבים משני צדי משטח פרמי המקיימים $\varepsilon_{\vec{k}+\vec{q}} - \varepsilon_{\vec{k}} = \omega$. הבוזון דועך אל תוך רצף העירורים הפרמיוניים, תופעה המכונה \textbf{ריסון לנדאו (\textenglish{Landau damping})}.
+\end{itemize}
+
+\begin{aibox}{סיבתיות, מיקום הקוטב בחצי-המישור התחתון וכלל הזהב של פרמי}
+בתוך רצף חלקיק--חור ($0 < x < 1$), משוואת הקטבים~\eqref{eq:collective_pole_eq} מקבלת את הצורה
+\[
+  -\omega^2 + c^2 q^2 + \tilde{m}^2 + \lambda^2 N(0)\,\frac{x}{2}\ln\!\left|\frac{1+x}{1-x}\right|
+  - i\,\underbrace{\frac{\pi \lambda^2 N(0)}{2 v_F q}}_{\gamma(q) > 0}\,\omega = 0\,.
+\]
+למשוואה ריבועית מהצורה $-\omega^2 - i\gamma\omega + \omega_0^2 = 0$ פתרונות ב-$\omega = \pm\sqrt{\omega_0^2 - (\gamma/2)^2} - i\frac{\gamma}{2}$, כלומר הקטבים מוסטים אל \textbf{חצי-המישור התחתון} ($\operatorname{Im}\omega = -\gamma/2 < 0$), כך שאמפליטודת התנודה דועכת מעריכית בזמן חיובי כ-$e^{-i\omega t} \sim e^{-\gamma t/2}$ בהתאמה מלאה לסיבתיות.
+
+מבחינה מיקרוסקופית, הדיאגרמה של בועת הקיטוב מתארת את הבוזון הנע כשהוא יוצר שוב ושוב זוגות חלקיק--חור וירטואליים המתאיינים חזרה; החלק המדומה $\operatorname{Im}\Pi^R(\omega,\vec{q})$ זהה לחישוב \textbf{כלל הזהב של פרמי} המסוכם על כל מצבי הסיום האפשריים של זוג חלקיק--חור:
+\[
+  \operatorname{Im}\Pi^R(\omega,\vec{q}) = \pi \int \frac{d^d k}{(2\pi)^d}\,\bigl[n_F(\varepsilon_{\vec{k}}) - n_F(\varepsilon_{\vec{k}+\vec{q}})\bigr]\,\delta(\omega - \varepsilon_{\vec{k}+\vec{q}} + \varepsilon_{\vec{k}})\,.
+\]
+חישוב זה אינו מציין לאיזה מצב סיום מיקרוסקופי יחיד דעך הבוזון, אלא נותן ישירות את \textbf{קצב הפיזור והדעיכה} (והופכי זמן החיים $\tau_B^{-1} \propto \lambda^2 \operatorname{Im}\Pi^R$), המתבטא בהתרחבות השיא הספקטרלי (איור~\ref{fig:landau_damping_phase}, סעיף \textenglish{(b)}). בטמפרטורה סופית $T > 0$ מתקבלים תהליכי דעיכה נוספים כתוצאה מהימרחות התפלגות פרמי--דיראק סביב משטח פרמי.
+\end{aibox}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_landau_damping_phase.pdf}
+\end{english}
+\caption{\textenglish{(a)} מישור התדירות--תנע $(\omega,q)$ של בוזון המצומד לים פרמי ($c/v_F = 0.42,\; \lambda^2 N(0)/m^2 = 0.24$): ריכוך המסה $m \to \tilde{m}$ (חץ אנכי), המוד הקיבוצי הבלתי-מרוסן מעל ישר רצף חלקיק--חור $\omega = v_F q$ (כחול רציף), וכניסתו בנקודה $(q_c, v_F q_c)$ אל האזור הדיסיפטיבי של ריסון לנדאו (בורדו מקווקו). \textenglish{(b)} הפונקציה הספקטרלית המנורמלת $\operatorname{Im} D_{\mathrm{RPA}}^R(\omega,q)$ בשני חתכי תנע: עבור $q_1 < q_c$ (כחול) מופיע שיא קווזי-חלקיקי חד מעל $v_F q_1$, ואילו עבור $q_2 > q_c$ (בורדו) השיא שוכן מתחת ל-$v_F q_2$ ומתרחב באופן דרמטי עקב ריסון לנדאו.}
+\label{fig:landau_damping_phase}
+\end{figure}
+
+
+\clearpage

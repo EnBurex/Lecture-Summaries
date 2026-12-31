@@ -1,0 +1,711 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{7--9}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=cQYHo-__9Cw}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 7–9: יסודות המכניקה הסטטיסטית והצבר המיקרו-קאנוני}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlseven}{https://www.youtube.com/watch?v=cQYHo-__9Cw}
+\newcommand{\urleight}{https://www.youtube.com/watch?v=UfJoonqDpD0}
+\newcommand{\urlnine}{https://www.youtube.com/watch?v=5MTij1nRwEc}
+\newcommand{\tsseven}[1]{\timestampfor{\urlseven}{L7}{#1}}
+\newcommand{\tseight}[1]{\timestampfor{\urleight}{L8}{#1}}
+\newcommand{\tsnine}[1]{\timestampfor{\urlnine}{L9}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{יסודות המכניקה הסטטיסטית, ההיפותזה הארגודית והצבר המיקרו-קאנוני}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{מן המיקרוסקופיה אל הסטטיסטיקה וההיפותזה הארגודית:} חוקי התנועה היסודיים ($\vec{F} = m\vec{a}$ או $i\hbar\frac{\partial}{\partial t}|\psi\rangle = \hat{H}|\psi\rangle$) אינם פתירים עבור $N \sim 10^{23}$ חלקיקים. מדידות חוזרות של גודל מדיד (כגון אנרגיה) מניבות ממוצע זמן $\overline{E} = \frac{1}{M}\sum_{i=1}^{M} E^{(i)} = \sum_{k} \frac{N_k}{M} E_k$; \textbf{ההיפותזה הארגודית} מניחה כי בגבול $M \to \infty$ השכיחות היחסית שואפת להסתברות הסטטיסטית ($\frac{N_k}{M} \to P_k$), כך שמתקיים $\overline{E} = \langle E \rangle = \sum_k P_k E_k$.
+  \item \textbf{הצבר המיקרו-קאנוני ואנטרופיית בולצמן:} צבר סטטיסטי הוא מערכת הנחות על המצבים המיקרוסקופיים והסתברויותיהם. ב\textbf{צבר המיקרו-קאנוני} (מערכת מבודדת באנרגיה קבועה $E$) מניחים התפלגות הסתברות אחידה ($P_k = 1/\Omega$) על פני כל $\Omega(E)$ המצבים הנגישים. מתוך מקסימליות האנטרופיה תחת הסרת אילוצים ודרישת ה\textbf{אקסטנסיביות} (כאשר $\Omega$ כפלית עבור תת-מערכות בלתי תלויות) מתקבל הגשר אל התרמודינמיקה: \textbf{נוסחת בולצמן} $S(E) = k_B \ln \Omega(E)$, ובעקבותיה $\frac{1}{T} = \frac{\partial S}{\partial E}$.
+  \item \textbf{מודל שתי הרמות — ספירה קומבינטורית ואנטרופיה:} עבור $N$ חלקיקים ברי-הבחנה ונטולי אינטראקציה שספקטרום האנרגיה של כל אחד מהם הוא $\{0, \epsilon\}$, האנרגיה הכוללת $E$ קובעת כי בדיוק $E/\epsilon$ חלקיקים מעוררים, ומספר המצבים הוא $\Omega(E) = \binom{N}{E/\epsilon}$. שימוש ב\textbf{קירוב סטירלינג} ($\ln(n!) \approx n\ln n - n$ בגבול התרמודינמי) מניב אנטרופיה אקסטנסיבית מפורשת: $S(E,N) = -N k_B \bigl[\bigl(1 - \frac{E}{N\epsilon}\bigr)\ln\bigl(1 - \frac{E}{N\epsilon}\bigr) + \frac{E}{N\epsilon}\ln\bigl(\frac{E}{N\epsilon}\bigr)\bigr]$.
+  \item \textbf{קשר האנרגיה--טמפרטורה והיפוך תפקידי המשתנים:} גזירת האנטרופיה לפי $E$ באמצעות התבנית $\frac{d}{dx}(x\ln x) = \ln x + 1$ נותנת $\frac{1}{T} = \frac{k_B}{\epsilon}\ln\Bigl(\frac{1 - E/(N\epsilon)}{E/(N\epsilon)}\Bigr)$. פתרון מפורש עבור האנרגיה הממוצעת כפונקציה של הטמפרטורה מניב $E(T) = N\epsilon \frac{e^{-\epsilon/(k_B T)}}{1 + e^{-\epsilon/(k_B T)}} = \frac{N\epsilon}{e^{\epsilon/(k_B T)} + 1}$, המתאפיין בהפעלה מעריכית בטמפרטורות נמוכות וברוויה ל-$E \to \frac{1}{2}N\epsilon$ בגבול $T \to \infty$.
+  \item \textbf{קיבול החום ואנומליית שוטקי (\textenglish{Schottky Anomaly}):} גזירת האנרגיה לפי $T$ נותנת $C(T) = \frac{N\epsilon^2}{k_B T^2}\frac{e^{\epsilon/(k_B T)}}{(e^{\epsilon/(k_B T)}+1)^2}$. קיבול החום דועך לאפס הן בגבול $T \to 0$ (כ-$\frac{1}{T^2}e^{-\epsilon/(k_B T)}$) והן בגבול $T \to \infty$ (כ-$\frac{1}{T^2}$ עקב רוויית הספקטרום החסום), ולכן מציג שיא יחיד ב-$k_B T^*/\epsilon \approx 0.417$. במערכות רב-רמתיות בעלות פערי אנרגיה מופרדים היטב ($\Delta_1 \ll \Delta_2$) מופיעים שיאי שוטקי נפרדים המאפשרים ספקטרוסקופיה תרמית, אך מורכבות הקומבינטוריקה מדגימה את מגבלת הצבר המיקרו-קאנוני ומניעה את המעבר לצבר הקאנוני.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת מוסכמות וסימונים:} סיכום זה פותח את חטיבת המכניקה הסטטיסטית בהמשך לחטיבת התרמודינמיקה הקלאסית (הרצאות~1--7א), ומכסה את החלק הסטטיסטי של הרצאה~7 (מן הדקה~\textenglish{00:41:30} עד סופה), את הרצאה~8 במלואה, ואת חלקה הראשון של הרצאה~9 עד לסיום הדיון בצבר המיקרו-קאנוני (עד הדקה~\textenglish{00:22:43}). הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~7 (\textenglish{L7}), בהרצאה~8 (\textenglish{L8}) או בהרצאה~9 (\textenglish{L9}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.2pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+מספרים קוונטיים המתארים מצב מיקרוסקופי במכניקת הקוונטים & $n_1,\; n_2,\; \dots$ \\
+קואורדינטה, מהירות, מסה וקבוע קפיץ של מתנד הרמוני במרחב הפאזה & $x,\; \dot{x},\; m,\; k$ \\
+אנרגיה הנמדדת במדידה מספר $i$ (מתוך $M$ מדידות) ואנרגיית מצב $k$ & $E^{(i)},\; E_k$ \\
+ממוצע זמן ניסיוני של האנרגיה ותוחלת (ממוצע צבר) של אנרגיה או מדיד $O$ & $\overline{E},\; \langle E \rangle,\; \langle O \rangle$ \\
+מספר הפעמים שבהן נמדד מצב $k$ וההסתברות הסטטיסטית לאכלוסו & $N_k,\; P_k$ (או $P(E_k)$) \\
+מספר המצבים המיקרוסקופיים הנגישים למערכת באנרגיה קבועה $E$ & $\Omega(E)$ \\
+אנטרופיית בולצמן ($S = k_B \ln \Omega$), קבוע בולצמן וטמפרטורה מוחלטת & $S,\; k_B,\; T$ \\
+מספר החלקיקים הכולל במערכת ורמת האנרגיה המעוררת במודל שתי הרמות & $N,\; \epsilon$ \\
+מספר החלקיקים ברמה המעוררת ($E/\epsilon$) ושבר החלקיקים המעוררים ($E/(N\epsilon)$) & $n_\epsilon,\; x = \frac{E}{N\epsilon}$ \\
+קיבול החום של המערכת ($\partial E / \partial T$), טמפרטורת שיא שוטקי ושיא קיבול החום & $C(T),\; T^*,\; C_{\max}$ \\
+רמות אנרגיה ופערי אנרגיה במערכת רב-רמתית (כגון מוליכים למחצה) & $\epsilon_1,\; \epsilon_2,\; \Delta_1,\; \Delta_2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: FOUNDATIONS OF STATISTICAL MECHANICS & ERGODIC HYPOTHESIS
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{יסודות המכניקה הסטטיסטית, ממוצעים וההיפותזה הארגודית}
+
+חטיבת התרמודינמיקה הקלאסית התבססה על גישה אקסיומטית ומאקרוסקופית: קיימים פוטנציאלים תרמודינמיים (כגון האנרגיה הפנימית $E$, האנרגיה החופשית של הלמהולץ $F$ או הפוטנציאל הגרנד-קאנוני) השואפים למינימום בשיווי משקל, ומרגע שידוע אחד מהם, ניתן להפיק כל גודל פיזיקלי מדיד — כגון לחץ, אנטרופיה או פוטנציאל כימי — על-ידי גזירה לפי המשתנה הצמוד לו. אולם תופעות מרתקות בטבע, ובראשן מעברי פאזה וקפיצות לא-רציפות בתכונות החומר, מעלות שאלה עמוקה יותר: כיצד מתעוררת התנהגות מאקרוסקופית קולקטיבית מתוך החוקים המיקרוסקופיים השולטים באטומים ובמולקולות הבודדים? פרק זה מניח את היסודות המושגיים של \textbf{המכניקה הסטטיסטית}, מן התיאור המיקרוסקופי במרחב המצבים ועד להנחה המחברת בין מדידה ניסיונית בזמן לבין חישוב תאורטי על צבר מצבים — \textbf{ההיפותזה הארגודית}.
+
+\subsection[מתרמודינמיקה מאקרוסקופית לתיאור מיקרוסקופי]{מתרמודינמיקה מאקרוסקופית לתיאור מיקרוסקופי\tsseven{00:41:30}}
+
+ברמה המיקרוסקופית, חוקי הפיזיקה היסודיים ידועים היטב ותקפים בכל מערכת: בתחום הקלאסי מתוארת הדינמיקה באמצעות \textbf{משוואות ניוטון}, ובתחום הקוונטי באמצעות \textbf{משוואת שרדינגר} התלויה בזמן:
+\begin{equation}
+\label{eq:microscopic_laws}
+\vec{F} = m\vec{a} \qquad \hebmath{או} \qquad i\hbar \frac{\partial}{\partial t}|\psi\rangle = \hat{H}|\psi\rangle.
+\end{equation}
+ברמה עקרונית, משוואות~\eqref{eq:microscopic_laws} קובעות את מצבו של כל אטום, מולקולה או אלקטרון במערכת. אולם במערכת מאקרוסקופית מספר החלקיקים הוא מסדר גודל של מספר אבוגדרו, $N \sim 10^{23}$. פתרון ישיר ומדויק של משוואות שרדינגר — ואף של משוואות ניוטון הפשוטות יותר — עבור $10^{23}$ חלקיקים המצומדים זה לזה הוא בלתי אפשרי לחלוטין, הן אנליטית והן נומרית.
+
+לפיכך, המכניקה הסטטיסטית נוקטת אסטרטגיה הפוכה (מלמטה למעלה, \textenglish{bottom-up}) מזו של התרמודינמיקה האקסיומטית: במקום להניח תכונות כלליות של פוטנציאלים מאקרוסקופיים, מנסחים \textbf{מודל מיקרוסקופי פשוט} של החלקיקים והאנרגיות שלהם, משלבים אותו בהנחות הסתברותיות כלליות, ומסיקים מתוכו את החוקים המאקרוסקופיים. התבונה העמוקה שבגישה זו נשענת על אנלוגיה ישירה ל\textbf{משפט הגבול המרכזי} בתורת ההסתברות: כשם שסכום של משתנים מקריים רבים מתכנס להתפלגות גאוסית אוניברסלית ללא תלות בפרטי ההתפלגות המקורית, כך במערכות בנות $10^{23}$ חלקיקים (אלקטרונים, פונונים או אטומים) הכללים הסטטיסטיים גוברים על מרבית הפרטים המיקרוסקופיים הסבוכים, והאינטראקציות הפרטניות משנות לרוב רק פרמטרים אפקטיביים בעוד המבנה הכללי נשמר.
+
+\subsection[מצבים מיקרוסקופיים, מרחב פאזה ומסלולי מדידה]{מצבים מיקרוסקופיים, מרחב פאזה ומסלולי מדידה\tsseven{00:45:25}}
+
+אף שלא ניתן לפתור את~\eqref{eq:microscopic_laws} במדויק, ניתן להשתמש במבנה האיכותי שלהן כדי להגדיר את מושג ה\textbf{מצב המיקרוסקופי (\textenglish{microstate})} של המערכת הן בייצוג הקוונטי והן בייצוג הקלאסי (איור~\ref{fig:state_space_trajectory}):
+
+\begin{itemize}
+  \item \textbf{הייצוג הקוונטי:} מצבה של מערכת קוונטית מתואר על-ידי קבוצה בדידה של מספרים קוונטיים $(n_1, n_2, \dots)$, שמספרם גדל ככל שמספר דרגות החופש במערכת גדל. במערכת קוונטית שנדגמת באופן מחזורי מדי מרווח זמן $\Delta t$, כל מדידה מקריסה את פונקציית הגל למצב עצמי מוגדר אחד. כך מתקבל במרחב המספרים הקוונטיים \textbf{מסלול מדידה (\textenglish{measurement trajectory})} הקופץ ממצב בדיד אחד למשנהו בזמן.
+  \item \textbf{הייצוג הקלאסי ומרחב הפאזה:} במכניקה הקלאסית המשתנים רציפים, אך ניתן לתאר את המערכת ב\textbf{מרחב הפאזה} — למשל במישור $(x, \dot{x})$ עבור חלקיק חד-ממדי. בדוגמת המתנד ההרמוני בעל פוטנציאל $U_p(x) = \frac{1}{2}kx^2$ ואנרגיה כוללת
+  \begin{equation}
+  \label{eq:harmonic_oscillator}
+  E = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}kx^2,
+  \end{equation}
+  שימור האנרגיה מגביל את התנועה הדטרמיניסטית של מערכת מבודדת לאליפסות סגורות של אנרגיה קבועה במישור $(x, \dot{x})$ (שהיחס בין ציריהן נקבע על-ידי $m$ ו-$k$). כדי להגדיר מצבים בדידים גם בייצוג הקלאסי, מחלקים את מרחב הפאזה לתאים קטנים (\textenglish{coarse-graining}) כך שהמסלול חוצה תא אחר תא. יתרה מזו, במערכת מקרוסקופית שבה קיימים \textbf{תנודות תרמיות (\textenglish{thermal fluctuations})} וצימוד לסביבת $10^{23}$ החלקיקים, "בעיטות" אקראיות מסיטות את המערכת מעת לעת מאליפסת אנרגיה אחת לאחרת, כך שגם במערכת קלאסית נוצר מסלול קפיצות אקראי בין מצבים.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.92, transform shape]
+  % --- Panel (a): Discrete quantum state space (n1, n2) ---
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (1.6, 3.35) {$\mathrm{(a)}$ \texthebrew{מרחב מצבים קוונטי}};
+    % Grid of discrete states
+    \foreach \x in {0.4, 1.0, 1.6, 2.2, 2.8} {
+      \draw[slate!45, thin] (\x, 0.2) -- (\x, 2.6);
+    }
+    \foreach \y in {0.2, 0.8, 1.4, 2.0, 2.6} {
+      \draw[slate!45, thin] (0.4, \y) -- (2.8, \y);
+    }
+    % Axes
+    \draw[->, thick, black] (0.2, 0.2) -- (3.15, 0.2) node[right] {$n_1$};
+    \draw[->, thick, black] (0.4, 0.0) -- (0.4, 2.9) node[above] {$n_2$};
+    % Measurement trajectory hopping between cells
+    \draw[->, burgundy, very thick] (0.7, 0.5) -- (1.3, 0.5) -- (1.3, 1.1) -- (1.9, 1.1) -- (1.9, 1.7) -- (1.3, 1.7) -- (1.3, 2.3) -- (2.5, 2.3);
+    \foreach \px/\py in {0.7/0.5, 1.3/0.5, 1.3/1.1, 1.9/1.1, 1.9/1.7, 1.3/1.7, 1.3/2.3} {
+      \fill[navy] (\px, \py) circle (1.8pt);
+    }
+    \node[slate, font=\footnotesize] at (1.65, -0.58) {\texthebrew{מסלול מדידה בין תאים בדידים}};
+  \end{scope}
+
+  % --- Panel (b): Classical phase space (x, xdot) ---
+  \begin{scope}[shift={(5.85,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (0.0, 3.35) {$\mathrm{(b)}$ \texthebrew{מרחב פאזה קלאסי}};
+    % Axes centered at (0, 1.45)
+    \draw[->, thick, black] (-1.65, 1.45) -- (1.65, 1.45) node[right] {$x$};
+    \draw[->, thick, black] (0.0, 0.15) -- (0.0, 2.85) node[above] {$\dot{x}$};
+    % Concentric constant-energy ellipses
+    \draw[slate!65, thin] (0, 1.45) ellipse (0.55 and 0.36);
+    \draw[navy, thick] (0, 1.45) ellipse (1.00 and 0.66);
+    \draw[ochre, thick, dashed] (0, 1.45) ellipse (1.38 and 0.92);
+    % Coarse-grained cells along an arc of the middle ellipse
+    \foreach \ang in {145, 128, 111, 94, 77} {
+      \pgfmathsetmacro{\ax}{1.00*cos(\ang)}
+      \pgfmathsetmacro{\ay}{1.45 + 0.66*sin(\ang)}
+      \draw[burgundy, fill=burgundybg, thin] (\ax-0.11, \ay-0.10) rectangle (\ax+0.11, \ay+0.10);
+    }
+    % Stochastic thermal kick jumping between ellipses
+    \draw[->, ochre, very thick, shortarrow] (0.76, 1.88) -- (1.08, 2.04);
+    \node[ochre, font=\scriptsize, anchor=west] at (1.08, 2.15) {\texthebrew{תנודה}};
+    \node[slate, font=\footnotesize] at (0.0, -0.58) {\texthebrew{חלוקה לתאים ומסלולי אנרגיה}};
+  \end{scope}
+
+  % --- Panel (c): Energy measurement trajectory E(t) ---
+  \begin{scope}[shift={(9.6,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (1.75, 3.35) {$\mathrm{(c)}$ \texthebrew{מסלול מדידת אנרגיה $E(t)$}};
+    \draw[->, thick, black] (0.0, 0.25) -- (3.65, 0.25) node[right] {$t$};
+    \draw[->, thick, black] (0.0, 0.15) -- (0.0, 2.85) node[above] {$E$};
+    % Energy levels ticks
+    \foreach \y/\lbl in {0.80/$E_0$, 1.45/$E_1$, 2.25/$E_2$} {
+      \draw[slate!40, dotted] (0.0, \y) -- (3.45, \y);
+      \draw[black] (-0.07, \y) -- (0.07, \y);
+      \node[left, font=\footnotesize] at (-0.08, \y) {\lbl};
+    }
+    % Time ticks
+    \foreach \x/\lbl in {0.55/$t_1$, 1.35/$t_2$, 2.15/$t_3$, 2.95/$t_4$} {
+      \draw[black] (\x, 0.18) -- (\x, 0.32);
+      \node[below, font=\footnotesize] at (\x, 0.15) {\lbl};
+    }
+    % Piecewise-smooth hopping trajectory
+    \draw[burgundy, very thick]
+      (0.05, 1.45) -- (0.85, 1.45)
+      .. controls (1.00, 1.45) and (1.00, 2.25) .. (1.15, 2.25) -- (1.65, 2.25)
+      .. controls (1.80, 2.25) and (1.80, 1.45) .. (1.95, 1.45) -- (2.50, 1.45)
+      .. controls (2.65, 1.45) and (2.65, 0.80) .. (2.80, 0.80) -- (3.40, 0.80);
+    \foreach \px/\py in {0.55/1.45, 1.35/2.25, 2.15/1.45, 2.95/0.80} {
+      \fill[navy] (\px, \py) circle (2.0pt);
+    }
+    \node[slate, font=\footnotesize] at (1.75, -0.58) {\texthebrew{תוצאות בדידות $E^{(i)}$ בזמנים $t_i$}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{המעבר מן המיקרוסקופיה אל תיאור סטטיסטי של מדידות. (סעיף~\textenglish{(a)}) במערכת קוונטית, מדידות חוזרות מייצרות מסלול קפיצות בדיד במרחב המספרים הקוונטיים $(n_1, n_2)$. (סעיף~\textenglish{(b)}) במערכת קלאסית (מתנד הרמוני), שימור האנרגיה מגביל את התנועה לאליפסות קבועות-אנרגיה במישור הפאזה $(x, \dot{x})$, חלוקה לתאים מגדירה מצבים בדידים, ותנודות תרמיות (כתום) מסיטות את המערכת בין מסלולים. (סעיף~\textenglish{(c)}) מדידת האנרגיה בזמנים $t_1, t_2, \dots$ מניבה סדרת תוצאות אקראית $E^{(i)} \in \{E_0, E_1, E_2, \dots\}$.}
+\label{fig:state_space_trajectory}
+\end{figure}
+
+בשני הייצוגים גם יחד, התוצאה התצפיתית זהה: כאשר מודדים את אנרגיית המערכת בזמנים $t_1, t_2, t_3, t_4, \dots$, מתקבלת סדרת ערכים קופצת (למשל $E_1, E_2, E_1, E_0, \dots$, כבאיור~\ref{fig:state_space_trajectory}, סעיף~\textenglish{(c)}). מנקודת מבט ניסיונית, האנרגיה מתנהגת כ\textbf{משתנה מקרי (\textenglish{random variable})}.
+
+\subsection[ממוצע זמן, ממוצע צבר וההיפותזה הארגודית]{ממוצע זמן, ממוצע צבר וההיפותזה הארגודית\tsseven{00:52:49}}
+
+במקום לרדוף אחר כל קפיצה רגעית, תיאור מאקרוסקופי מבקש מספר יחיד המאפיין את המערכת: ה\textbf{ממוצע בזמן (\textenglish{time average})}. אם מבצעים $M$ מדידות עוקבות של האנרגיה ומקבלים את הערכים $E^{(1)}, E^{(2)}, \dots, E^{(M)}$ (כאשר $E^{(i)}$ היא האנרגיה שנמדדה בניסיון מספר $i$), אזי ממוצע הזמן הוא:
+\begin{equation}
+\label{eq:time_average}
+\overline{E} = \frac{1}{M}\sum_{i=1}^{M} E^{(i)}.
+\end{equation}
+ככל שמספר המדידות $M$ (או משך המדידה הכולל) גדל, כך מתייצב הממוצע הניסיוני $\overline{E}$. אולם נוסחה~\eqref{eq:time_average} מתארת רק כיצד \emph{למדוד} את האנרגיה, ולא כיצד \emph{לחשב} ולנבא אותה תאורטית.
+
+כדי לגשר מן המדידה אל התאוריה, נסדר מחדש את הסכום~\eqref{eq:time_average} לפי ערכי האנרגיה \emph{האפשריים} של המערכת, $\{E_0, E_1, E_2, \dots\}$. נסמן ב-$N_k$ את מספר הפעמים שבהן התקבלה התוצאה $E_k$ במהלך $M$ המדידות (כך ש-$\sum_k N_k = M$). קיבוץ כל המדידות הזהות מניב:
+\begin{equation}
+\label{eq:time_to_ensemble}
+\overline{E} = \frac{1}{M}\sum_{i=1}^{M} E^{(i)} = \frac{1}{M}\sum_{k=0}^{\infty} N_k E_k = \sum_{k=0}^{\infty} \frac{N_k}{M}\,E_k.
+\end{equation}
+שימו לב להבדל החשוב בין שני סוגי האינדקסים: $E^{(i)}$ היא תוצאת המדידה ה-$i$-ית בזמן, ואילו $E_k$ היא האנרגיה של המצב המיקרוסקופי ה-$k$-י האפשרי במערכת. בגבול שבו מספר המדידות (ומשך הזמן) שואף לאינסוף ($M \to \infty$), אם השכיחות היחסית $\frac{N_k}{M}$ מתכנסת אל ההסתברות הסטטיסטית $P_k$ למצוא את המערכת במצב $k$, מתקבל ה\textbf{ממוצע על הצבר (\textenglish{ensemble average})}:
+\begin{equation}
+\label{eq:ensemble_average}
+\frac{N_k}{M} \xrightarrow{\;M \to \infty\;} P_k
+\qquad \Longrightarrow \qquad
+\overline{E} = \sum_{k=0}^{\infty} P_k E_k \equiv \langle E \rangle.
+\end{equation}
+ובאופן כללי, עבור כל גודל פיזיקלי מדיד (\textenglish{observable}) $O$ שמקבל את הערך $O_i$ במצב המיקרוסקופי $i$ בעל הסתברות $P(O_i)$, תוחלת הצבר היא:
+\begin{equation}
+\label{eq:general_observable}
+\langle O \rangle = \sum_i P(O_i)\,O_i.
+\end{equation}
+
+מעבר הגבול~\eqref{eq:ensemble_average} אינו זהות מתמטית טריוויאלית המתקיימת אוטומטית בכל מערכת פיזיקלית; הוא מהווה הנחה פיזיקלית יסודית:
+
+\begin{defbox}[breakable=false]{ההיפותזה הארגודית (\textenglish{Ergodic Hypothesis})}
+מערכת מקיימת את \textbf{ההיפותזה הארגודית} אם בגבול זמני מדידה ארוכים ($M \to \infty$), חלק הזמן שבו המערכת שוהה בכל מצב מיקרוסקופי $k$ מתכנס להסתברותו הסטטיסטית בצבר, $\lim_{M\to\infty} N_k / M = P_k$, כך שממוצע הזמן הניסיוני שווה לממוצע הצבר התאורטי:
+\[
+\overline{E} = \langle E \rangle, \qquad \hebmath{ובאופן כללי}\; \overline{O} = \langle O \rangle.
+\]
+\end{defbox}
+
+\paragraph{מתי נשברת ההיפותזה הארגודית?}
+ההיפותזה הארגודית מניחה כי בזמן המדידה הסופי העומד לרשות הניסיונאי, המערכת מספיקה לדגום את כל המצבים הנגישים בהתאם להסתברויותיהם $P_k$. אולם הנחה זו עלולה להיכשל בשני אופנים מרכזיים:
+\begin{enumerate}
+  \item \textbf{מגבלת זמן מדידה סופי:} במערכות איטיות (כגון זכוכיות או חומרים בעלי מחסומי אנרגיה גבוהים), זמן המדידה במעבדה קצר בהרבה מזמן המעבר בין אזורים שונים של מרחב המצבים, ולכן $\frac{N_k}{M}$ אינו מתכנס ל-$P_k$.
+  \item \textbf{שבירה מהותית במעברי פאזה:} דווקא בסמוך ל\textbf{מעברי פאזה} (שבירת סימטריה ספונטנית וקפיצות לא-רציפות בין פאזות), מרחב המצבים מתפצל לאגנים מנותקים זה מזה, והמערכת נלכדת בפאזה אחת ואינה מבקרת בשאר המצבים — גם במשך זמן מדידה ארוך כרצוננו.
+\end{enumerate}
+למרות מגבלות אלו, ההיפותזה הארגודית היא הגשר המאפשר לנבא תוצאות מדידה מאקרוסקופיות מתוך חישוב תוחלות סטטיסטיות, ותעמוד בבסיס הפורמליזם של הצברים הסטטיסטיים שפותח בהמשך.
+
+% ==============================================================================
+% CHAPTER 2: MICROCANONICAL ENSEMBLE & BOLTZMANN ENTROPY
+% ==============================================================================
+\clearpage
+\section{הצבר המיקרו-קאנוני ואנטרופיית בולצמן}
+
+הביטוי~\eqref{eq:ensemble_average} ממקד את הבעיה של המכניקה הסטטיסטית בשאלה אחת: כיצד לקבוע את ספקטרום האנרגיות $\{E_k\}$ ואת התפלגות ההסתברויות $\{P_k\}$ מבלי לפתור את המשוואות המיקרוסקופיות עבור $10^{23}$ חלקיקים? הפתרון הוא בניית \textbf{צברים סטטיסטיים (\textenglish{ensembles})} — כלומר מערכות של הנחות סטטיסטיות פשוטות על $P_k$ ו-$E_k$ המתאימות לתנאי שפה פיזיקליים שונים (מערכת מבודדת, מערכת במגע עם אמבט חום, או מערכת פתוחה לחילופי חלקיקים). פרק זה מציג את הצבר הבסיסי ביותר — \textbf{הצבר המיקרו-קאנוני} — גוזר את \textbf{נוסחת בולצמן} לאנטרופיה, ומנסח את האלגוריתם המבצעי לפתרון מודלים במסגרתו.
+
+\subsection[הנחות הצבר המיקרו-קאנוני]{הנחות הצבר המיקרו-קאנוני\tsseven{01:05:30}}
+
+כשם שבתורת ההסתברות מתחילים מן ההתפלגות הפשוטה ביותר — ההתפלגות האחידה — ומשתמשים בה כאבן בניין להתפלגויות מורכבות יותר, כך במכניקה הסטטיסטית מתחילים ב\textbf{צבר המיקרו-קאנוני (\textenglish{microcanonical ensemble})}, המתאר מערכת מבודדת בעלת אנרגיה קבועה ומספר חלקיקים קבוע. צבר זה מוגדר באמצעות שתי הנחות יסודיות על המצבים הנגישים:
+\begin{enumerate}
+  \item \textbf{אחידות ההסתברות (\textenglish{equal a priori probabilities}):} כל המצבים המיקרוסקופיים הנגישים למערכת שווי-הסתברות, כלומר ההתפלגות $P_k$ אחידה לחלוטין:
+  \begin{equation}
+  \label{eq:microcanonical_prob}
+  P_k = \frac{1}{\Omega},
+  \end{equation}
+  כאשר $\Omega$ הוא מספר המצבים המיקרוסקופיים הנגישים למערכת.
+  \item \textbf{אנרגיה אחידה (קבועה):} לכל המצבים המיקרוסקופיים המשתתפים בצבר יש אותה אנרגיה כוללת $E$ (או שהם שוכנים בקליפת אנרגיה צרה סביב $E$).
+\end{enumerate}
+
+שתי ההנחות הללו לבדן עדיין אינן מספיקות כדי להפיק גדלים תרמודינמיים כגון טמפרטורה, לחץ או קיבול חום. בתרמודינמיקה, כל הגזירות נשענות על ידיעת פוטנציאל תרמודינמי (כגון $E(S,V,N)$ או $S(E,V,N)$). לכן נדרש חוליה מקשרת מפורשת בין התיאור המיקרוסקופי של המצבים לבין התרמודינמיקה המאקרוסקופית.
+
+\subsection[אנטרופיית בולצמן: אילוצים פנימיים ואקסטנסיביות]{אנטרופיית בולצמן: אילוצים פנימיים ואקסטנסיביות\tsseven{01:08:25}}
+
+מבין כל הגדלים בתרמודינמיקה, הגודל העמום ביותר מבחינה מיקרוסקופית הוא ה\textbf{אנטרופיה} $S$: בתרמודינמיקה הקלאסית ידענו רק שהיא פונקציה קעורה ועולה של האנרגיה המקסימלית בשיווי משקל, ואקסטנסיבית בגודל המערכת. שתי תכונות אלו מכתיבות באופן טבעי את הגדרתה המיקרוסקופית בצבר המיקרו-קאנוני (איור~\ref{fig:boltzmann_entropy}):
+
+\begin{enumerate}
+  \item \textbf{מקסימליות תחת הסרת אילוצים פנימיים:} נתבונן בגז של חלקיקים בתיבה סגורה באנרגיה קבועה $E$ בשיווי משקל. אם נכניס \textbf{אילוץ פנימי} — למשל מחיצה המגבילה חלק מן החלקיקים לתת-תא קטן בתוך התיבה (איור~\ref{fig:boltzmann_entropy}, סעיף~\textenglish{(a)}) — האנטרופיה $S$ חייבת לקטון (שכן הסרת המחיצה היא תהליך ספונטני בלתי הפיך המגדיל את $S$). מהו הגודל המיקרוסקופי שפוחת אף הוא עם הוספת האילוץ? \textbf{מספר המצבים המיקרוסקופיים הנגישים $\Omega(E)$}, משום שהחלקיקים המוגבלים מנועים מלגשת לכל התצורות שמעבר למחיצה. מכאן ש-$S$ חייבת להיות פונקציה עולה של $\Omega$.
+  \item \textbf{אקסטנסיביות האנטרופיה מול כפליות מספר המצבים:} האם ניתן להניח בפשטות $S \propto \Omega$? לא! שכן האנטרופיה היא גודל \textbf{אקסטנסיבי} (חיבורי עבור שתי מערכות בלתי תלויות: $S_{1+2} = S_1 + S_2$), ואילו מספר המצבים $\Omega$ הוא גודל \textbf{כפלי} (אקספוננציאלי בגודל המערכת). לדוגמה (איור~\ref{fig:boltzmann_entropy}, סעיף~\textenglish{(b)}), לקוביית משחק אחת יש $\Omega_1 = 6$ מצבים; להכפלת המערכת לשתי קוביות בלתי תלויות יש $\Omega_{1+2} = 6 \times 6 = 36 = \Omega_1 \cdot \Omega_2$ מצבים — ולא $2 \times 6 = 12$. עבור $N$ קוביות, $\Omega = 6^N$ גדל מעריכית עם $N$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- Panel (a): Internal constraint lowers both S and Omega ---
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (3.20, 2.55) {$\mathrm{(a)}$ \texthebrew{הסרת אילוץ פנימי מגדילה את $S$ ואת $\Omega$}};
+    % Constrained box (left)
+    \draw[thick, navy, fill=navybg!45] (0.0, 0.45) rectangle (2.35, 2.20);
+    % Internal wall / partition in top-left corner
+    \draw[very thick, burgundy] (0.0, 1.32) -- (0.90, 1.32) -- (0.90, 2.20);
+    \node[burgundy, font=\scriptsize, anchor=north west] at (0.04, 1.30) {\texthebrew{מחיצה}};
+    % Trapped particle in corner + other particles
+    \fill[burgundy] (0.45, 1.78) circle (2.5pt);
+    \foreach \px/\py in {1.30/1.85, 1.85/1.65, 2.05/1.12, 1.45/0.92, 0.72/0.75, 1.92/0.68} {
+      \fill[navy] (\px, \py) circle (2.3pt);
+    }
+    \node[slate, font=\footnotesize] at (1.18, 0.08) {\texthebrew{עם אילוץ: $\Omega_{\mathrm{c}}$ קטן}};
+
+    % Transition arrow with clean two-line label
+    \draw[->, very thick, ochre] (2.68, 1.32) -- (3.72, 1.32);
+    \node[ochre, font=\scriptsize, align=center, above] at (3.20, 1.38) {\texthebrew{הסרת}\\\texthebrew{אילוץ}};
+
+    % Unconstrained box (right)
+    \draw[thick, navy, fill=navybg!45] (4.05, 0.45) rectangle (6.40, 2.20);
+    \draw[slate!55, dashed] (4.05, 1.32) -- (4.95, 1.32) -- (4.95, 2.20);
+    \fill[burgundy] (5.35, 1.42) circle (2.5pt);
+    \foreach \px/\py in {4.45/1.80, 5.95/1.80, 6.08/0.92, 5.00/0.78, 4.40/0.82, 5.68/0.72} {
+      \fill[navy] (\px, \py) circle (2.3pt);
+    }
+    \node[navy, font=\footnotesize] at (5.22, 0.08) {\texthebrew{ללא אילוץ: $\Omega > \Omega_{\mathrm{c}}$}};
+  \end{scope}
+
+  % --- Panel (b): Multiplicativity of Omega vs. Additivity of S ---
+  \begin{scope}[shift={(8.3,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (1.75, 2.55) {$\mathrm{(b)}$ \texthebrew{כפליות $\Omega$ מול אקסטנסיביות $S$}};
+    % Die 1
+    \draw[thick, navy, rounded corners=3pt, fill=navybg] (0.35, 1.32) rectangle (1.25, 2.22);
+    \foreach \dx/\dy in {0.58/1.99, 1.02/1.99, 0.58/1.77, 1.02/1.77, 0.58/1.55, 1.02/1.55} {
+      \fill[navy] (\dx, \dy) circle (1.6pt);
+    }
+    \node[navy, font=\footnotesize] at (0.80, 1.04) {$\Omega_1 = 6$};
+
+    \node[font=\normalsize\bfseries, ochre] at (1.75, 1.77) {$\times$};
+
+    % Die 2
+    \draw[thick, burgundy, rounded corners=3pt, fill=burgundybg] (2.25, 1.32) rectangle (3.15, 2.22);
+    \foreach \dx/\dy in {2.48/1.99, 2.92/1.99, 2.48/1.77, 2.92/1.77, 2.48/1.55, 2.92/1.55} {
+      \fill[burgundy] (\dx, \dy) circle (1.6pt);
+    }
+    \node[burgundy, font=\footnotesize] at (2.70, 1.04) {$\Omega_2 = 6$};
+
+    % Compact two-line result summary
+    \node[draw=ochre, fill=ochrebg, rounded corners=2pt, inner sep=4pt, font=\footnotesize, align=center] at (1.75, 0.28)
+      {$\Omega_{1+2} = \Omega_1 \cdot \Omega_2 = 36$\\$\ln\Omega_{1+2} = \ln\Omega_1 + \ln\Omega_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{השיקולים הפיזיקליים המובילים לנוסחת בולצמן $S = k_B \ln\Omega$. (סעיף~\textenglish{(a)}) הוספת מחיצה פנימית מגבילה את תנועת החלקיקים ומקטינה הן את האנטרופיה $S$ והן את מספר המצבים הנגישים $\Omega$; הסרתה מגדילה את שניהם. (סעיף~\textenglish{(b)}) מספר המצבים של מערכות בלתי תלויות הוא כפלי ($\Omega_{1+2} = \Omega_1 \Omega_2 = 36$ בשתי קוביות), ולכן הפעלת הלוגריתם היא ההתמרה ההופכת אותו לגודל חיבורי ואקסטנסיבי.}
+\label{fig:boltzmann_entropy}
+\end{figure}
+
+הפונקציה המונוטונית ההופכת תכונה כפלית ($\Omega_{1+2} = \Omega_1 \Omega_2$) לתכונה חיבורית ואקסטנסיבית היא ה\textbf{לוגריתם הטבעי}: $\ln(\Omega_1 \Omega_2) = \ln\Omega_1 + \ln\Omega_2$. מאחר שמספר המצבים $\Omega$ (ועל כן גם $\ln\Omega$) הוא גודל חסר יחידות, נכפול אותו ב\textbf{קבוע בולצמן} $k_B$ כדי לקבל את יחידות האנטרופיה התרמודינמית ($\mathrm{J/K}$):
+
+\begin{defbox}[breakable=false]{אנטרופיית בולצמן בצבר המיקרו-קאנוני (\textenglish{Boltzmann Entropy})}
+עבור מערכת מבודדת באנרגיה קבועה $E$ המתוארת בצבר המיקרו-קאנוני (שבו כל $\Omega(E)$ המצבים הנגישים שווי-הסתברות), האנטרופיה מוגדרת על-ידי:
+\begin{equation}
+\label{eq:boltzmann_entropy}
+S(E) = k_B \ln \Omega(E).
+\end{equation}
+צורה זו תקפה ישירות עבור הצבר המיקרו-קאנוני; בצברים אחרים (שבהם $P_k$ אינה אחידה) האנטרופיה מקבלת הכללה מתאימה (אנטרופיית גיבס--שאנון).
+\end{defbox}
+
+\subsection[האלגוריתם המבצעי לפתרון בעיות בצבר המיקרו-קאנוני]{האלגוריתם המבצעי לפתרון בעיות בצבר המיקרו-קאנוני\tseight{00:02:35}}
+
+מרגע שמוגדרת אנטרופיית בולצמן~\eqref{eq:boltzmann_entropy}, נסגר המעגל בין המיקרוסקופיה לתרמודינמיקה. מאחר שמספר המצבים $\Omega$ תלוי באנרגיה הכוללת $E$ שקבענו למערכת, מתקבלת הפונקציה היסודית $S(E)$, ומתוך הקשר התרמודינמי היסודי $dE = T\,dS - P\,dV + \mu\,dN$ נובע מיד קשר הטמפרטורה:
+\begin{equation}
+\label{eq:temp_from_entropy}
+\frac{1}{T} = \left(\frac{\partial S}{\partial E}\right)_{V,N}.
+\end{equation}
+היפוך משוואה~\eqref{eq:temp_from_entropy} מספק את האנרגיה כפונקציה של הטמפרטורה, $E(T)$, וממנה ניתן להפיק גדלים מדידים כגון קיבול החום $C = \partial E / \partial T$. שיטת העבודה האחידה לכל מודל בצבר המיקרו-קאנוני מתרכזת באלגוריתם תמציתי בן חמישה שלבים:
+
+\begin{rulebox}[breakable=false]{האלגוריתם לפתרון מודל בצבר המיקרו-קאנוני}
+\begin{enumerate}
+  \item \textbf{הגדרת המודל המיקרוסקופי:} קביעת מספר החלקיקים $N$, ספקטרום האנרגיות של כל חלקיק, והנחות האינטראקציה.
+  \item \textbf{קיבוע האנרגיה הכוללת:} קביעת אילוץ אנרגיה קבועה $E$ למערכת כולה.
+  \item \textbf{חישוב מספר המצבים $\Omega(E)$:} ספירת כל התצורות המיקרוסקופיות המקיימות את אילוץ האנרגיה $E$ \emph{(זהו השלב המהותי והקשה ביותר)}.
+  \item \textbf{חישוב האנטרופיה:} הצבה בנוסחת בולצמן $S(E) = k_B \ln\Omega(E)$ ופישוט אלגברי (לרוב באמצעות קירוב סטירלינג).
+  \item \textbf{הפקת משוואת מצב תרמודינמית:} גזירה $\frac{1}{T} = \frac{\partial S}{\partial E}$ והיפוך הקשר לקבלת $E(T)$ ושאר פונקציות התגובה.
+\end{enumerate}
+\end{rulebox}
+
+שלבים~4 ו-5 הם טכניים ואלגבריים בעיקרם; לב ליבה של הבעיה הפיזיקלית בצבר המיקרו-קאנוני הוא שלב~3 — תרגום הפיזיקה של המודל לבעיה קומבינטורית או גאומטרית של ספירת $\Omega(E)$. בפרקים הבאים ניישם אלגוריתם זה במלואו על המודל המינימלי החשוב ביותר: \textbf{מודל שתי הרמות}.
+
+% ==============================================================================
+% CHAPTER 3: TWO-STATE MODEL IN THE MICROCANONICAL ENSEMBLE
+% ==============================================================================
+\clearpage
+\section{מודל שתי הרמות בצבר המיקרו-קאנוני: אנטרופיה ואנרגיה}
+
+כדי להיווכח כיצד מפיק הצבר המיקרו-קאנוני תחזיות פיזיקליות מוחשיות ומפתיעות מתוך הנחות מינימליות, נפתור במלואו את \textbf{מודל שתי הרמות (\textenglish{two-state model})}. למרות פשטותו, מודל זה מתאר נאמנה תופעות ממשיות רבות — החל מספינים פרמגנטיים בשדה מגנטי וכלה במערכת אלקטרונים בעלת פער פסים במוליכים למחצה — ומדגים את כל שלבי המעבר מקומבינטוריקה מיקרוסקופית אל משוואת מצב תרמודינמית $E(T)$.
+
+\subsection[הגדרת המודל וספירה קומבינטורית של המצבים]{הגדרת המודל וספירה קומבינטורית של המצבים\tseight{00:07:15}}
+
+נתבונן במערכת של $N$ חלקיקים \textbf{נטולי אינטראקציה} זה עם זה (היעדר אינטראקציות מבטיח כי האנרגיה הכוללת של המערכת היא פשוט סכום האנרגיות של החלקיקים הבודדים). לכל חלקיק בודד קיים ספקטרום אנרגיה בדיד בעל \textbf{שתי רמות בלבד}:
+\begin{itemize}
+  \item \textbf{מצב יסוד (\textenglish{ground state})} באנרגיה $0$;
+  \item \textbf{מצב מעורר (\textenglish{excited state})} באנרגיה $\epsilon > 0$.
+\end{itemize}
+מטרתנו היא לחשב את האנרגיה הממוצעת $E(T)$ ובעקבותיה את קיבול החום $C = \frac{\partial E}{\partial T}$ (גודל הנמדד ישירות במעבדה) על-ידי הפעלת האלגוריתם המיקרו-קאנוני.
+
+\paragraph{דוגמה ממחישה ($N = 3,\; E = \epsilon$):}
+לפני הטיפול במקרה הכללי, נבחן מערכת קטנה בת $N = 3$ חלקיקים ברי-הבחנה (המסומנים בצבעים כחול, אדום ושחור באיור~\ref{fig:two_state_combinatorics}), ונקבע את האנרגיה הכוללת להיות $E = \epsilon$. משום שהחלקיקים אינם מקיימים אינטראקציה, אילוץ האנרגיה $E = \epsilon$ מתקיים אם ורק אם \textbf{חלקיק אחד בדיוק} מצוי במצב המעורר $\epsilon$ ושני האחרים מצויים במצב היסוד $0$ (כך שסכום האנרגיות הוא $0 + 0 + \epsilon = \epsilon$). ישנן בדיוק שלוש תצורות מיקרוסקופיות שונות של המערכת כולה המקיימות אילוץ זה — בכל אחת מהן חלקיק אחר מאכלס את הרמה העליונה — ולכן $\Omega(\epsilon) = 3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- Panel (a): Single-particle spectrum ---
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (0.9, 2.65) {$\mathrm{(a)}$ \texthebrew{ספקטרום חלקיק בודד}};
+    \draw[->, thick, black] (0.9, 0.25) -- (0.9, 2.15) node[above] {$E_1$};
+    \draw[very thick, navy] (0.25, 0.55) -- (1.55, 0.55);
+    \draw[very thick, burgundy] (0.25, 1.65) -- (1.55, 1.65);
+    \node[left, navy, font=\small] at (0.20, 0.55) {$0$};
+    \node[left, burgundy, font=\small] at (0.20, 1.65) {$\epsilon$};
+    \node[right, slate, font=\scriptsize] at (1.60, 0.55) {\texthebrew{מצב יסוד}};
+    \node[right, slate, font=\scriptsize] at (1.60, 1.65) {\texthebrew{מצב מעורר}};
+  \end{scope}
+
+  % --- Panel (b): Three microstates for N=3, E=eps ---
+  \begin{scope}[shift={(4.4,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (3.6, 2.65) {$\mathrm{(b)}$ \texthebrew{שלושת המצבים המיקרוסקופיים עבור $N = 3,\; E = \epsilon$ ($\Omega = 3$)}};
+    % State 1: blue up, red+black down
+    \begin{scope}[shift={(0.0, 0)}]
+      \draw[->, thick, slate] (0.0, 0.25) -- (0.0, 2.05);
+      \draw[thick, navy] (-0.1, 0.55) -- (1.7, 0.55);
+      \draw[thick, burgundy] (-0.1, 1.65) -- (1.7, 1.65);
+      \node[left, font=\scriptsize] at (-0.12, 0.55) {$0$};
+      \node[left, font=\scriptsize] at (-0.12, 1.65) {$\epsilon$};
+      \fill[navy] (0.85, 1.65) circle (4.2pt);
+      \fill[burgundy] (0.55, 0.55) circle (4.2pt);
+      \fill[black!80] (1.15, 0.55) circle (4.2pt);
+      \node[slate, font=\footnotesize] at (0.85, 0.05) {\texthebrew{מצב 1}};
+    \end{scope}
+    % State 2: black up, blue+red down
+    \begin{scope}[shift={(2.75, 0)}]
+      \draw[->, thick, slate] (0.0, 0.25) -- (0.0, 2.05);
+      \draw[thick, navy] (-0.1, 0.55) -- (1.7, 0.55);
+      \draw[thick, burgundy] (-0.1, 1.65) -- (1.7, 1.65);
+      \fill[black!80] (0.85, 1.65) circle (4.2pt);
+      \fill[navy] (0.55, 0.55) circle (4.2pt);
+      \fill[burgundy] (1.15, 0.55) circle (4.2pt);
+      \node[slate, font=\footnotesize] at (0.85, 0.05) {\texthebrew{מצב 2}};
+    \end{scope}
+    % State 3: red up, blue+black down
+    \begin{scope}[shift={(5.5, 0)}]
+      \draw[->, thick, slate] (0.0, 0.25) -- (0.0, 2.05);
+      \draw[thick, navy] (-0.1, 0.55) -- (1.7, 0.55);
+      \draw[thick, burgundy] (-0.1, 1.65) -- (1.7, 1.65);
+      \fill[burgundy] (0.85, 1.65) circle (4.2pt);
+      \fill[navy] (0.55, 0.55) circle (4.2pt);
+      \fill[black!80] (1.15, 0.55) circle (4.2pt);
+      \node[slate, font=\footnotesize] at (0.85, 0.05) {\texthebrew{מצב 3}};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מודל שתי הרמות והספירה הקומבינטורית של מצבים מיקרוסקופיים. (סעיף~\textenglish{(a)}) ספקטרום האנרגיה של חלקיק בודד, המכיל מצב יסוד ($0$) ומצב מעורר ($\epsilon$). (סעיף~\textenglish{(b)}) עבור $N = 3$ חלקיקים ברי-הבחנה (כחול, אדום ושחור) באנרגיה כוללת $E = \epsilon$, יש בדיוק חלקיק מעורר אחד ו-$\Omega(\epsilon) = \binom{3}{1} = 3$ מצבים מיקרוסקופיים שונים.}
+\label{fig:two_state_combinatorics}
+\end{figure}
+
+\paragraph{המקרה הכללי ($N$ חלקיקים באנרגיה $E$):}
+אם האנרגיה הכוללת של המערכת היא $E$, וכל חלקיק מעורר תורם בדיוק $\epsilon$ (בעוד כל חלקיק במצב היסוד תורם $0$), אזי מספר החלקיקים המצויים במצב המעורר הוא בהכרח
+\begin{equation}
+\label{eq:excited_count}
+n_\epsilon = \frac{E}{\epsilon},
+\end{equation}
+ומספר החלקיקים המצויים במצב היסוד הוא $N - n_\epsilon = N - \frac{E}{\epsilon}$. הבעיה הפיזיקלית מתורגמת אפוא לבעיית קומבינטוריקה פשוטה: בכמה דרכים ניתן לבחור מתוך $N$ חלקיקים (ללא חשיבות לסדר וללא החזרה) בדיוק $E/\epsilon$ חלקיקים שיאכלסו את המצב המעורר? מספר המצבים המיקרוסקופיים הנגישים הוא המקדם הבינומי:
+\begin{equation}
+\label{eq:omega_two_state}
+\Omega(E) = \binom{N}{E/\epsilon} = \frac{N!}{\left(\dfrac{E}{\epsilon}\right)!\left(N - \dfrac{E}{\epsilon}\right)!}.
+\end{equation}
+
+\begin{aibox}[breakable=false]{הנחות סמויות בספירה הקומבינטורית של $\Omega(E)$}
+נוסחה~\eqref{eq:omega_two_state} נשענת על שתי הנחות מובלעות שחשוב לציין במפורש:
+\begin{enumerate}
+  \item \textbf{הבחנה בין חלקיקים (\textenglish{distinguishability}):} החלקיקים מובחנים זה מזה (למשל אתרי סריג מקומיים או ספינים קבועים במקומם), ולכן החלפת חלקיק מעורר בחלקיק במצב היסוד מייצרת מצב מיקרוסקופי חדש. אילו היו החלקיקים זהים ובלתי ניתנים להבחנה ללא דרגות חופש נוספות, מספר המצבים היה שונה מהותית.
+  \item \textbf{קוונטיזציית האנרגיה ותחומה:} הביטוי $\binom{N}{E/\epsilon}$ מוגדר עבור $n_\epsilon = E/\epsilon \in \{0, 1, \dots, N\}$, כלומר $0 \le E \le N\epsilon$. בגבול התרמודינמי $N \gg 1$ המרווח היחסי $\Delta(E/N\epsilon) = 1/N$ קטן מאוד, ולכן מותר להתייחס אל $E$ כמשתנה רציף ולגזור את $S(E)$ לפי $E$.
+\end{enumerate}
+\end{aibox}
+
+\subsection[אנטרופיית המערכת וקירוב סטירלינג]{אנטרופיית המערכת וקירוב סטירלינג\tseight{00:20:07}}
+
+נעבור לשלב~4 של האלגוריתם — חישוב האנטרופיה $S(E) = k_B \ln \Omega(E)$. הצבת~\eqref{eq:omega_two_state} ושימוש בכללי הלוגריתמים נותנים:
+\begin{equation}
+\label{eq:S_exact_factorials}
+S(E) = k_B \ln\!\left(\frac{N!}{\left(\frac{E}{\epsilon}\right)!\left(N - \frac{E}{\epsilon}\right)!}\right)
+= k_B \left[\ln(N!) - \ln\!\left(\left(\frac{E}{\epsilon}\right)!\right) - \ln\!\left(\left(N - \frac{E}{\epsilon}\right)!\right)\right].
+\end{equation}
+כדי שנוכל לגזור את $S(E)$ לפי $E$ בשלב הבא (מבלי להסתבך בגזירת סכום של $E/\epsilon$ לוגריתמים או פונקציות גמא ודי-גמא), נשתמש ב\textbf{קירוב סטירלינג (\textenglish{Stirling's approximation})}:
+\begin{equation}
+\label{eq:stirling}
+n! \approx \sqrt{2\pi n}\left(\frac{n}{e}\right)^n
+\quad \Longrightarrow \quad
+\ln(n!) \approx n\ln n - n + \frac{1}{2}\ln(2\pi n) \approx n\ln n - n.
+\end{equation}
+
+\begin{aibox}[breakable=false]{דיוק קירוב סטירלינג: הנוסחה המלאה מול הנוסחה המקוצרת}
+כדאי להבחין בין דיוקה של נוסחת סטירלינג המלאה לבין הנוסחה המקוצרת המשמשת במכניקה סטטיסטית:
+\begin{itemize}
+  \item \textbf{נוסחת סטירלינג המלאה} $n! \approx \sqrt{2\pi n}(n/e)^n$ מדויקת להפליא כבר בערכי $n$ קטנים מאוד: עבור $n = 3$ היא נותנת $5.836$ לעומת $3! = 6$ (שגיאה יחסית של $2.7\%$ בלבד), ועבור $n = 10$ השגיאה יורדת מתחת ל-$0.83\%$.
+  \item \textbf{הנוסחה המקוצרת} $\ln(n!) \approx n\ln n - n$ מזניחה את האיבר התת-מוביל $\frac{1}{2}\ln(2\pi n)$. בערכים קטנים ($n=3$) השגיאה היחסית על $\ln(3!)$ גבוהה ($83.5\%$), אך היא צונחת מתחת ל-$1\%$ כבר ב-$n = 100$ ונעלמת לחלוטין בגבול התרמודינמי $N \sim 10^{23}$, שבו $\frac{\ln(2\pi N)}{N \ln N} \to 0$. לכן בגבול $N \gg 1$ השמטת $\sqrt{2\pi n}$ אינה משנה את האנטרופיה האקסטנסיבית ואת הנגזרת $\partial S/\partial E$.
+\end{itemize}
+\end{aibox}
+
+נציב את הקירוב $\ln(n!) \approx n\ln n - n$ בכל אחד משלושת המחוברים של~\eqref{eq:S_exact_factorials}:
+\begin{align}
+\label{eq:S_stirling_expanded}
+S(E) &\approx k_B \Bigg[
+\bigl(N\ln N - N\bigr)
+- \left(\frac{E}{\epsilon}\ln\frac{E}{\epsilon} - \frac{E}{\epsilon}\right)
+- \left(\left(N - \frac{E}{\epsilon}\right)\ln\!\left(N - \frac{E}{\epsilon}\right) - \left(N - \frac{E}{\epsilon}\right)\right)
+\Bigg].
+\end{align}
+האיברים הליניאריים מצטמצמים זה עם זה לחלוטין:
+\[
+-N + \frac{E}{\epsilon} + N - \frac{E}{\epsilon} = 0,
+\]
+ונותרנו עם הביטוי הנקי:
+\begin{equation}
+\label{eq:S_after_cancel}
+S(E) = k_B \left[N\ln N - \frac{E}{\epsilon}\ln\!\left(\frac{E}{\epsilon}\right) - \left(N - \frac{E}{\epsilon}\right)\ln\!\left(N - \frac{E}{\epsilon}\right)\right].
+\end{equation}
+
+כעת נארגן מחדש את האיברים ב-\eqref{eq:S_after_cancel} כך שיתגלו בבירור הן ה\textbf{אקסטנסיביות} של האנטרופיה והן תבנית פשוטה לגזירה. נקבץ את האיברים המוכפלים ב-$N$ יחד, ואת האיברים המוכפלים ב-$E/\epsilon$ יחד:
+\begin{align}
+\label{eq:S_regroup}
+S(E) &= k_B \left[N\ln\!\left(\frac{N}{N - E/\epsilon}\right) - \frac{E}{\epsilon}\ln\!\left(\frac{E/\epsilon}{N - E/\epsilon}\right)\right] \nonumber\\
+&= N k_B \left[\ln\!\left(\frac{1}{1 - \frac{E}{N\epsilon}}\right) - \frac{E}{N\epsilon}\ln\!\left(\frac{\frac{E}{N\epsilon}}{1 - \frac{E}{N\epsilon}}\right)\right].
+\end{align}
+צורה~\eqref{eq:S_regroup} מספקת מיד \textbf{בדיקת תקינות קריטית}: אם מכפילים את גודל המערכת בפקטור $2$ ($N \to 2N$ ו-$E \to 2E$), המנה $\frac{E}{N\epsilon}$ אינה משתנה, ולכן הביטוי שבתוך הסוגריים המרובעים קבוע בעוד המקדם $N$ בחוץ מוכפל ב-$2$ — כלומר $S(2E, 2N) = 2S(E, N)$. האנטרופיה אכן \textbf{אקסטנסיבית} כנדרש.
+
+לבסוף, נפרק את הלוגריתם השני ב-\eqref{eq:S_regroup}, $\ln\!\left(\frac{x}{1-x}\right) = \ln x - \ln(1-x)$ (עבור $x \equiv \frac{E}{N\epsilon}$), ונאסוף את איברי $\ln(1-x)$:
+\[
+-\ln(1 - x) - x\bigl[\ln x - \ln(1-x)\bigr] = -(1-x)\ln(1-x) - x\ln x.
+\]
+מכאן מתקבלת צורתה הקנונית והסימטרית של אנטרופיית מודל שתי הרמות:
+\begin{equation}
+\label{eq:S_two_state_final}
+S(E, N) = -N k_B \left[\left(1 - \frac{E}{N\epsilon}\right)\ln\!\left(1 - \frac{E}{N\epsilon}\right) + \frac{E}{N\epsilon}\ln\!\left(\frac{E}{N\epsilon}\right)\right].
+\end{equation}
+ראוי לשים לב כי הגודל בסוגריים הוא בדיוק \textbf{האנטרופיה הבינארית של שאנון} עבור שבר החלקיקים המעוררים $x = E/(N\epsilon)$ ושבר חלקיקי היסוד $1 - x$.
+
+\subsection[גזירת הטמפרטורה והיפוך הקשר לאנרגיה $E(T)$]{גזירת הטמפרטורה והיפוך הקשר לאנרגיה $E(T)$\tseight{00:35:25}}
+
+היתרון הגדול של הצורה הסימטרית~\eqref{eq:S_two_state_final} הוא ששני המחוברים בה בעלי תבנית זהה $u\ln u$, שנגזרתה פשוטה במיוחד:
+\begin{equation}
+\label{eq:xlnx_deriv}
+\frac{d}{du}(u\ln u) = \ln u + 1.
+\end{equation}
+נפעיל את כלל השרשרת על שני המחוברים לפי המשתנה $E$:
+\begin{align}
+\frac{\partial}{\partial E}\left[\left(1 - \frac{E}{N\epsilon}\right)\ln\!\left(1 - \frac{E}{N\epsilon}\right)\right]
+&= \left[\ln\!\left(1 - \frac{E}{N\epsilon}\right) + 1\right]\!\left(-\frac{1}{N\epsilon}\right), \\
+\frac{\partial}{\partial E}\left[\frac{E}{N\epsilon}\ln\!\left(\frac{E}{N\epsilon}\right)\right]
+&= \left[\ln\!\left(\frac{E}{N\epsilon}\right) + 1\right]\!\left(\frac{1}{N\epsilon}\right).
+\end{align}
+נציב את שתי הנגזרות בקשר התרמודינמי~\eqref{eq:temp_from_entropy}:
+\begin{align}
+\label{eq:inv_T_derivation}
+\frac{1}{T} = \frac{\partial S}{\partial E}
+&= N k_B \left\{
+-\left[\ln\!\left(1 - \frac{E}{N\epsilon}\right) + 1\right]\!\left(-\frac{1}{N\epsilon}\right)
+- \left[\ln\!\left(\frac{E}{N\epsilon}\right) + 1\right]\!\left(\frac{1}{N\epsilon}\right)
+\right\} \nonumber\\
+&= \frac{k_B}{\epsilon}\left[\ln\!\left(1 - \frac{E}{N\epsilon}\right) + 1 - \ln\!\left(\frac{E}{N\epsilon}\right) - 1\right] \nonumber\\
+&= \frac{k_B}{\epsilon}\ln\!\left(\frac{1 - \dfrac{E}{N\epsilon}}{\dfrac{E}{N\epsilon}}\right).
+\end{align}
+שימו לב ששני איברי הקבוע $+1$ ו-$-1$ מצטמצמים, וגם הגורם $N$ מצטמצם — כך שהטמפרטורה $T$ תלויה אך ורק ביחס האינטנסיבי $\frac{E}{N\epsilon}$ (כלומר $T$ אכן אינטנסיבית).
+
+כעת נהפוך את הקשר~\eqref{eq:inv_T_derivation} כדי לבודד את $E$ כפונקציה של $T$. נכפול ב-$\epsilon / k_B$ ונעלה באקספוננט את שני האגפים:
+\begin{align}
+\frac{\epsilon}{k_B T} &= \ln\!\left(\frac{1 - E/(N\epsilon)}{E/(N\epsilon)}\right)
+\quad \Longrightarrow \quad
+e^{\epsilon/(k_B T)} = \frac{1 - E/(N\epsilon)}{E/(N\epsilon)}, \nonumber\\
+\frac{E}{N\epsilon}\,e^{\epsilon/(k_B T)} &= 1 - \frac{E}{N\epsilon}
+\quad \Longrightarrow \quad
+\frac{E}{N\epsilon}\left(e^{\epsilon/(k_B T)} + 1\right) = 1.
+\end{align}
+נבודד את $E$ ונכפול מונה ומכנה ב-$e^{-\epsilon/(k_B T)}$ (או נשאיר בצורה השקולה):
+
+\begin{defbox}[breakable=false]{משוואת האנרגיה של מודל שתי הרמות}
+עבור מערכת של $N$ חלקיקים נטולי אינטראקציה בעלי שתי רמות אנרגיה $\{0, \epsilon\}$, האנרגיה הממוצעת כפונקציה של הטמפרטורה $T$ נתונה בשתי הצורות השקולות:
+\begin{equation}
+\label{eq:two_state_energy}
+E(T) = N\epsilon\,\frac{e^{-\epsilon/(k_B T)}}{1 + e^{-\epsilon/(k_B T)}} = \frac{N\epsilon}{e^{\epsilon/(k_B T)} + 1}.
+\end{equation}
+\end{defbox}
+
+בשלב זה מתרחש \textbf{היפוך מושגי חשוב}: בראשית הגזירה קיבענו את האנרגיה $E$ כאילוץ מיקרו-קאנוני והפקנו ממנה את $T(E)$; אולם משום שמשוואה~\eqref{eq:inv_T_derivation} מגדירה קשר חד-חד-ערכי בין $E$ ל-$T$ (בתחום $0 < E < N\epsilon/2$), ניתן להפוך את התפקידים — לשלוט במעבדה בטמפרטורה $T$ (לחמם או לקרר את המערכת), ולהשתמש ב-\eqref{eq:two_state_energy} כדי לחזות את האנרגיה \emph{הממוצעת} $E(T)$ שלה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_two_state_entropy_energy.pdf}
+\end{english}
+\caption{התנהגות האנטרופיה והאנרגיה במודל שתי הרמות. (סעיף~\textenglish{(a)}) האנטרופיה המנורמלת $S/(Nk_B)$ ממשוואה~\eqref{eq:S_two_state_final} כפונקציה של $E/(N\epsilon)$: היא סימטרית סביב השיא $S_{\max} = N k_B \ln 2$ המתקבל ב-$E/(N\epsilon) = 1/2$, ומפרידה בין תחום הטמפרטורות החיוביות ($T > 0$, כחול) לתחום היפוך האוכלוסיות ($T < 0$, כתום). (סעיף~\textenglish{(b)}) האנרגיה הממוצעת $E/(N\epsilon)$ ממשוואה~\eqref{eq:two_state_energy} כפונקציה של $k_B T/\epsilon$, העולה מ-$0$ תוך הפעלה מעריכית ומתכנסת אסימפטוטית לרוויה $E \to N\epsilon/2$ (קו מקווקו אפור) בגבול $T \to \infty$.}
+\label{fig:two_state_entropy_energy}
+\end{figure}
+
+\begin{aibox}[breakable=false]{גבול הרוויה ב-$T \to \infty$ וטמפרטורות שליליות ($T < 0$)}
+משוואות~\eqref{eq:S_two_state_final} ו-\eqref{eq:two_state_energy} חושפות תכונה פיזיקלית עמוקה של כל מערכת שספקטרום האנרגיה שלה \textbf{חסום מלעיל} (איור~\ref{fig:two_state_entropy_energy}):
+\begin{itemize}
+  \item \textbf{גבול הטמפרטורות הגבוהות ($T \to +\infty$):} כאשר $k_B T \gg \epsilon$, מתקיים $\frac{\epsilon}{k_B T} \to 0$ ולכן $e^{\epsilon/(k_B T)} \to 1$. מתוך~\eqref{eq:two_state_energy} מתקבלת רוויה ל\textbf{מחצית} האנרגיה המקסימלית בלבד:
+  \[
+  \lim_{T \to +\infty} E(T) = \frac{N\epsilon}{1 + 1} = \frac{1}{2}N\epsilon.
+  \]
+  פיזיקלית, בחימום אינסופי הערבול התרמי מאכלס את שתי הרמות בהסתברות שווה ($N/2$ חלקיקים ברמה $0$ ו-$N/2$ ברמה $\epsilon$), וזהו בדיוק המצב שבו האנטרופיה מגיעה למקסימום הגלובלי שלה, $S_{\max} = N k_B \ln 2$, ושיפועה מתאפס ($\frac{1}{T} = \frac{\partial S}{\partial E} = 0$).
+  \item \textbf{היפוך אוכלוסיות וטמפרטורה שלילית:} בתחום $\frac{1}{2}N\epsilon < E < N\epsilon$ (שבו רוב החלקיקים נמצאים ברמה המעוררת — \textenglish{population inversion}, למשל בלייזרים או במערכות ספינים מבודדות), הוספת אנרגיה \emph{מקטינה} את מספר התצורות האפשריות ולכן $\frac{\partial S}{\partial E} < 0$, כלומר $T < 0$. מצבים אלו חמים יותר מכל טמפרטורה חיובית (הזרימה הספונטנית של חום היא תמיד מ-$T < 0$ אל $T > 0$), ואינם מושגים בחימום תרמי רגיל.
+\end{itemize}
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 4: HEAT CAPACITY, SCHOTTKY ANOMALY & LIMITS OF MICROCANONICAL ENSEMBLE
+% ==============================================================================
+\clearpage
+\section{קיבול החום, אנומליית שוטקי וגבולות הצבר המיקרו-קאנוני}
+
+כדי להשוות את המודל המיקרוסקופי ישירות למדידה במעבדה, נחשב עתה את \textbf{קיבול החום (\textenglish{heat capacity})} של מערכת שתי הרמות כפונקציה של הטמפרטורה. ניתוח שני הגבולות האסימפטוטיים ($T \to 0$ ו-$T \to \infty$) יחשוף התנהגות לא-מונוטונית מובהקת — \textbf{אנומליית שוטקי} — ויבהיר הן את חשיבותה בספקטרוסקופיה של חומרים בעלי פער אנרגיה (כגון מוליכים למחצה) והן את הגבול המעשי של שיטת הספירה המיקרו-קאנונית.
+
+\subsection[גזירת קיבול החום של מערכת שתי רמות]{גזירת קיבול החום של מערכת שתי רמות\tsnine{00:01:50}}
+
+קיבול החום מודד בכמה משתנה אנרגיית המערכת בתגובה לשינוי קטן בטמפרטורה:
+\begin{equation}
+\label{eq:heat_capacity_def}
+C(T) = \frac{\partial E}{\partial T}.
+\end{equation}
+במודל שתי הרמות נטול האינטראקציות, הנפח אינו מופיע כלל בהמילטוניאן ומספר החלקיקים $N$ קבוע, ולכן אין הבחנה בין קיבול חום בנפח קבוע לבין קיבול חום בלחץ קבוע. נוח להשתמש בצורה השנייה של~\eqref{eq:two_state_energy}, $E(T) = \frac{N\epsilon}{e^{\epsilon/(k_B T)} + 1}$ (המתקבלת מהכפלת המונה והמכנה של $\frac{N\epsilon\,e^{-\epsilon/(k_B T)}}{e^{-\epsilon/(k_B T)} + 1}$ ב-$e^{\epsilon/(k_B T)}$), ולהפעיל את כלל השרשרת לפי המשתנה חסר-הממדים $x \equiv \frac{\epsilon}{k_B T}$:
+\begin{align}
+\label{eq:C_derivation}
+C(T) &= \frac{\partial}{\partial T}\!\left(\frac{N\epsilon}{e^{\epsilon/(k_B T)} + 1}\right)
+= \frac{\partial}{\partial x}\!\left(\frac{N\epsilon}{e^{x} + 1}\right)\cdot \frac{\partial x}{\partial T} \nonumber\\
+&= \left[\frac{-N\epsilon\,e^{x}}{\bigl(e^{x} + 1\bigr)^2}\right]\cdot\left(-\frac{\epsilon}{k_B T^2}\right) \nonumber\\
+&= \frac{N\epsilon^2}{k_B T^2}\,\frac{e^{\epsilon/(k_B T)}}{\bigl(e^{\epsilon/(k_B T)} + 1\bigr)^2}.
+\end{align}
+באמצעות הכפלת המונה והמכנה ב-$e^{-\epsilon/(k_B T)}$ ניתן לרשום את~\eqref{eq:C_derivation} גם בצורה ההיפרבולית הקומפקטית:
+
+\begin{defbox}[breakable=false]{קיבול החום של מודל שתי הרמות}
+קיבול החום של מערכת בת $N$ חלקיקים נטולי אינטראקציה בעלי פער אנרגיה $\epsilon$ נתון על-ידי:
+\begin{equation}
+\label{eq:C_two_state_final}
+C(T) = \frac{N\epsilon^2}{k_B T^2}\,\frac{e^{\epsilon/(k_B T)}}{\bigl(e^{\epsilon/(k_B T)} + 1\bigr)^2}
+= N k_B \left(\frac{\epsilon}{2 k_B T}\right)^2 \operatorname{sech}^2\!\left(\frac{\epsilon}{2 k_B T}\right).
+\end{equation}
+קיבול החום חיובי לכל $T > 0$ (בהתאם לקריטריון היציבות התרמודינמי $C > 0$) ואקסטנסיבי ב-$N$.
+\end{defbox}
+
+\subsection[ניתוח אסימפטוטי ואנומליית שוטקי]{ניתוח אסימפטוטי ואנומליית שוטקי\tsnine{00:06:15}}
+
+כדי להבין את הפיזיקה של~\eqref{eq:C_two_state_final} ללא צורך בשרטוט נומרי תחילה, נבחן כמקובל בפיזיקה את שני \textbf{הגבולות האסימפטוטיים} של הפונקציה:
+
+\begin{enumerate}
+  \item \textbf{גבול הטמפרטורות הנמוכות ($k_B T \ll \epsilon$, כלומר $T \to 0$):}
+  בגבול זה $\frac{\epsilon}{k_B T} \to \infty$, ולכן האקספוננט $e^{\epsilon/(k_B T)}$ מתבדר במהירות והקבוע $+1$ במכנה זניח לחלוטין לעומתו. לפיכך:
+  \begin{equation}
+  \label{eq:C_low_T}
+  C(T) \underset{T \to 0}{\sim} \frac{N\epsilon^2}{k_B T^2}\,\frac{e^{\epsilon/(k_B T)}}{\bigl(e^{\epsilon/(k_B T)}\bigr)^2}
+  = \frac{N\epsilon^2}{k_B T^2}\,e^{-\epsilon/(k_B T)} \xrightarrow{\;T \to 0\;} 0.
+  \end{equation}
+  אמנם המקדם האלגברי $1/T^2$ מתבדר כאשר $T \to 0$, אולם הדעיכה המעריכית $e^{-\epsilon/(k_B T)}$ חזקה מכל חזקה של $1/T$, ולכן $C(T)$ שואף לאפס באופן שטוח ומעריכי (\textenglish{exponential suppression}). המשמעות הפיזיקלית ברורה: בטמפרטורות נמוכות בהרבה מפער האנרגיה ($k_B T \ll \epsilon$), כמעט לכל החלקיקים אין אנרגיה תרמית מספקת לדילוג אל הרמה המעוררת $\epsilon$, ולכן המערכת כמעט שאינה קולטת חום (דרגת החופש "קפואה"). עם העלייה בטמפרטורה, $C(T)$ חיובי ומתחיל לעלות.
+
+  \item \textbf{גבול הטמפרטורות הגבוהות ($k_B T \gg \epsilon$, כלומר $T \to \infty$):}
+  בגבול זה $\frac{\epsilon}{k_B T} \to 0$, ולכן $e^{\epsilon/(k_B T)} \to 1$ והמכנה שואף ל-$(1 + 1)^2 = 4$. מכאן מתקבלת דעיכה אלגברית לאפס:
+  \begin{equation}
+  \label{eq:C_high_T}
+  C(T) \underset{T \to \infty}{\sim} \frac{N\epsilon^2}{4 k_B T^2} \xrightarrow{\;T \to \infty\;} 0.
+  \end{equation}
+\end{enumerate}
+
+שילוב שני הגבולות מוביל למסקנה בלתי נמנעת: הפונקציה $C(T)$ חיובית לכל $T > 0$, מתאפסת ב-$T \to 0$ וב-$T \to \infty$, ולכן חייבת להגיע ל\textbf{מקסימום} בטמפרטורת ביניים $k_B T^* \sim \epsilon$ (בדיקה אנליטית מראה כי המקסימום יחיד). שיא אופייני זה מכונה \textbf{אנומליית שוטקי (\textenglish{Schottky anomaly})}, על שם הפיזיקאי ולטר שוטקי (איור~\ref{fig:schottky_anomaly}, סעיף~\textenglish{(a)}).
+
+\paragraph{מדוע מכונה התופעה "אנומליה"?}
+הציפייה האינטואיטיבית הרגילה היא שכאשר מחממים מערכת, קיבול החום יעלה או יתייצב על ערך קבוע (כמו בגז אידיאלי קלאסי), ולא \emph{ירד} בחזרה לאפס. הירידה של $C(T)$ בטמפרטורות גבוהות נובעת ישירות מ\textbf{רוויית הספקטרום החסום}: מספר החלקיקים $N$ קבוע, ולכל חלקיק קיימות רק שתי רמות אנרגיה $\{0, \epsilon\}$. כאשר $k_B T \gg \epsilon$, האוכלוסייה בשתי הרמות מתאזנת והאנרגיה הממוצעת מתקרבת לגבול הרוויה הקבוע $E \to \frac{1}{2}N\epsilon$ (איור~\ref{fig:two_state_entropy_energy}, סעיף~\textenglish{(b)}). משום שהמערכת אינה מסוגלת עוד לקלוט אנרגיה תרמית נוספת (החום "אינו נספג" באנרגיה פנימית), הנגזרת $C = \frac{\partial E}{\partial T}$ חייבת לדעוך לאפס.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_schottky_anomaly.pdf}
+\end{english}
+\caption{אנומליית שוטקי והרחבתה למערכת רב-רמתית. (סעיף~\textenglish{(a)}) קיבול החום המנורמל $C/(Nk_B)$ של מודל שתי הרמות (כחול) לצד האסימפטוטיקה בטמפרטורות נמוכות (אדום מקווקו, $x^2 e^{-x}$ עבור $x = \epsilon/(k_B T)$) ובטמפרטורות גבוהות (כתום מנוקד, $x^2/4$); השיא הייחודי מתקבל ב-$k_B T^*/\epsilon \approx 0.417$ עם $C_{\max}/(Nk_B) \approx 0.439$. (סעיף~\textenglish{(b)}) קיבול החום של מערכת בת שלוש רמות ($0, \epsilon_1, \epsilon_2 = 15\epsilon_1$, כחול) לעומת מודל שתי הרמות (אפור מקווקו) על ציר טמפרטורה לוגריתמי: הפרדה גדולה בין רמות האנרגיה מולידה שני שיאי שוטקי נפרדים המעידים על קיום שני הפערים $\Delta_1$ ו-$\Delta_2$.}
+\label{fig:schottky_anomaly}
+\end{figure}
+
+\begin{aibox}[breakable=false]{מיקום מדויק של שיא שוטקי ומדידת פער האנרגיה}
+כדי למצוא את טמפרטורת השיא $T^*$, נסמן $x = \frac{\epsilon}{k_B T}$ ונגזור את $f(x) = \left(\frac{x}{2}\right)^2 \operatorname{sech}^2\!\left(\frac{x}{2}\right)$ לפי $x$:
+\[
+f'(x) = \frac{x}{2}\operatorname{sech}^2\!\left(\frac{x}{2}\right)\left[1 - \frac{x}{2}\tanh\!\left(\frac{x}{2}\right)\right] = 0
+\quad \Longrightarrow \quad
+\frac{x^*}{2}\tanh\!\left(\frac{x^*}{2}\right) = 1.
+\]
+למשוואה טרנסצנדנטית זו יש פתרון חיובי יחיד (המאשר כי השיא יחיד):
+\[
+x^* = \frac{\epsilon}{k_B T^*} \approx 2.3994
+\quad \Longrightarrow \quad
+\frac{k_B T^*}{\epsilon} \approx 0.4168,
+\qquad
+\frac{C_{\max}}{N k_B} \approx 0.4392.
+\]
+מכאן שמדידת הטמפרטורה $T^*$ שבה מופיע שיא קיבול החום מאפשרת לחלץ ישירות את פער האנרגיה המיקרוסקופי $\Delta = \epsilon \approx 2.40\,k_B T^*$.
+\end{aibox}
+
+\subsection[ספקטרום רב-רמות, ספקטרוסקופיה תרמית וגבולות הצבר המיקרו-קאנוני]{ספקטרום רב-רמות, ספקטרוסקופיה תרמית וגבולות הצבר המיקרו-קאנוני\tsnine{00:14:52}}
+
+מה מתרחש במערכת פיזיקלית ממשית כאשר מעל הרמה המעוררת הראשונה $\epsilon_1$ קיימת רמת אנרגיה נוספת $\epsilon_2 \gg \epsilon_1$ המופרדת ממנה ב\textbf{פער אנרגיה} גדול (תמונה אופיינית לפסי האנרגיה של מוליכים למחצה)?
+
+בטמפרטורות שבהן $k_B T \sim \epsilon_1 \ll \epsilon_2$, האנרגיה התרמית אינה מספיקה לעורר חלקיקים אל $\epsilon_2$, ולכן המערכת מתנהגת למעשה כמערכת שתי רמות בלבד: קיבול החום עולה, עובר את שיא שוטקי הראשון (שמיקומו חושף את הפער הראשון $\Delta_1 = \epsilon_1$) ומתחיל לדעוך כלפי אפס. ואולם אם ממשיכים לחמם את המערכת עד שמגיעים לתחום $k_B T \sim \epsilon_2$, החלקיקים צוברים די אנרגיה כדי לקפוץ אל הרמה השלישית $\epsilon_2$; קיבול החום שב ועולה ויוצר \textbf{שיא שוטקי שני} (איור~\ref{fig:schottky_anomaly}, סעיף~\textenglish{(b)}), ולאחריו דועך שוב לאפס אם אין רמות גבוהות יותר. במילים אחרות, \textbf{מדידת שיאי קיבול החום כפונקציה של הטמפרטורה משמשת כלי לספקטרוסקופיה תרמית}: כל אימת שקיימת הפרדה משמעותית בין רמות אנרגיה בספקטרום המיקרוסקופי (לעומת ספקטרום צפוף או רציף), תופיע אנומליית שוטקי החושפת את גודל הפערים $\Delta_1, \Delta_2, \dots$.
+
+טבלה~\ref{tab:two_state_regimes} מסכמת את תחומי ההתנהגות של מודל שתי הרמות.
+
+\begin{table}[htbp]
+\centering
+\caption{סיכום תחומי ההתנהגות הפיזיקלית של מודל שתי הרמות ($0, \epsilon$) בצבר המיקרו-קאנוני.}
+\label{tab:two_state_regimes}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{4.5cm} R{4.4cm} R{3.1cm} R{2.9cm}}
+\toprule
+\textbf{פרשנות פיזיקלית} & \textbf{קיבול החום $C(T)$} & \textbf{האנרגיה $E(T)$} & \textbf{תחום טמפרטורות} \\
+\midrule
+המערכת "קפואה" במצב היסוד; חסם מעריכי מפני עירור מעבר לפער $\epsilon$ & $\sim \dfrac{N\epsilon^2}{k_B T^2} e^{-\epsilon/(k_B T)} \to 0$ & $\sim N\epsilon\,e^{-\epsilon/(k_B T)} \to 0$ & \textbf{נמוכות} \newline ($k_B T \ll \epsilon$) \\
+אנומליית שוטקי — רגישות מרבית של האכלוס לשינויי טמפרטורה; קביעת הפער $\epsilon$ & שיא יחיד $C_{\max} \approx 0.439\,N k_B$ \newline בטמפרטורה $k_B T^* \approx 0.417\,\epsilon$ & עלייה תלולה \newline ($\approx 0.083\,N\epsilon$ בשיא) & \textbf{ביניים} \newline ($k_B T \sim \epsilon$) \\
+רוויית הספקטרום החסום (אכלוס שווה $N/2$ בכל רמה); המערכת אינה סופגת חום נוסף & $\sim \dfrac{N\epsilon^2}{4 k_B T^2} \to 0$ & $\to \dfrac{1}{2}N\epsilon$ (קבוע) & \textbf{גבוהות} \newline ($k_B T \gg \epsilon$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{גבולות הצבר המיקרו-קאנוני והמעבר לצבר הקאנוני:}
+שאלה טבעית במערכת שלוש הרמות ($0, \epsilon_1, \epsilon_2$) — למשל מהו הגובה היחסי של שני השיאים — מדגימה את המגבלה הפרקטית המרכזית של הצבר המיקרו-קאנוני. במודל שתי הרמות, קיבוע האנרגיה הכוללת $E$ הכתיב באופן חד-משמעי את מספר החלקיקים המעוררים ($n_\epsilon = E/\epsilon$), ולכן הספירה הצטמצמה למקדם בינומי יחיד~\eqref{eq:omega_two_state}. לעומת זאת, כבר בהוספת רמת אנרגיה שלישית אחת בלבד ($0, \epsilon_1, \epsilon_2$), האילוץ $n_1 \epsilon_1 + n_2 \epsilon_2 = E$ אינו קובע באופן יחיד את מספרי האכלוס $(n_0, n_1, n_2)$, ויש לסכם מקדמים מולטינומיים על פני כל צירופי האכלוס המקיימים את אילוץ האנרגיה. בעיה קומבינטורית זו הופכת למסורבלת מאוד ככל שמספר הרמות גדל.
+
+לפיכך, חשיבותו העיקרית של הצבר המיקרו-קאנוני אינה בפתרון ישיר של מערכות מורכבות, אלא בהיותו הבסיס המושגי לבניית צברים יעילים ומציאותיים יותר — בראש ובראשונה \textbf{הצבר הקאנוני} (מערכת במגע עם אמבט חום בטמפרטורה קבועה $T$), שבו אילוץ האנרגיה הקשיח מוחלף בשקלול בולצמני ובפונקציית החלוקה, המאפשרים לפתור בקלות גם מערכות רב-רמתיות.
+
+\end{document}

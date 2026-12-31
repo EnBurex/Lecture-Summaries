@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{תורת שדות קוונטית}
+\newcommand{\lecturelabel}{הרצאה \textenglish{11}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=r627PoMgF6E}
+\newcommand{\pdftitletext}{תורת שדות קוונטית — הרצאה 11: נקודת השבת של וילסון-פישר, פיתוח 4-epsilon ומבוא ל-RG בפרמיונים}
+\newcommand{\pdfauthortext}{פרופ' יונתן רוכמן}
+\input{../../../tex/lecture_preamble.tex}
+
+\usetikzlibrary{decorations.markings}
+
+\begin{document}
+
+% ==================== PAGE 1: COVER + GLANCE ====================
+\thispagestyle{empty}
+
+\begin{center}
+  \vspace*{0.10cm}
+  {\rule{\textwidth}{1.6pt}}\\[0.48em]
+  {\Large תורת שדות קוונטית}\\[0.30em]
+  {\LARGE\bfseries הרצאה 11: נקודת השבת של וילסון--פישר, פיתוח $d = 4 - \varepsilon$\\[0.14em] ומבוא ל-\textenglish{RG} עבור פרמיונים אינטראקטיביים}\\[0.48em]
+  {\normalsize פרופ' יונתן רוכמן $\;\cdot\;$ אוניברסיטת בר-אילן $\;\cdot\;$ 26.6.2025}\\[0.38em]
+  {\rule{\textwidth}{0.8pt}}
+\end{center}
+
+\vspace{0.06cm}
+
+\begin{glancebox}
+  {\setlength{\abovedisplayskip}{3.5pt}\setlength{\belowdisplayskip}{3.5pt}
+  \begin{itemize}\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}
+    \item \textbf{סקאלינג, אורך הקורלציה וגבולות נקודת השבת הגאוסית:} עצירת זרימת ה-\textenglish{RG} הגאוסית $r(l) = r(0)e^{2l} = r(0)B^2$ כאשר המסה הזורמת מגיעה לקטיעה $r(l^*) \sim \Lambda^2 = 1/a^2$ מחלצת ישירות את אורך הקורלציה $\xi = a B \sim a\,(\Lambda^2/r_0)^{1/2}$ ואת מעריך השדה הממוצע $\nu = 1/2$. בתורת $\phi^4$ מעל $d=4$ הנקודה הגאוסית יציבה לאורך ספרטריקס קריטי, ואילו עבור $d<4$ היא אי-יציבה בכל כיוון והצימוד $u$ מתבדר לפני ש-$r$ נעצר --- עדות לקריסת תורת השדה הממוצע.
+    \item \textbf{פיתוח $d = 4 - \varepsilon$ ונקודת השבת של וילסון--פישר:} התייחסות לממד $d = 4 - \varepsilon$ כמשתנה רציף ($\varepsilon \ll 1$) מניבה משוואות זרימה מבוקרות בסדר $O(\varepsilon^2)$ ונקודת שבת אינטראקטיבית חדשה:
+    \[
+      u_{\mathrm{WF}} = \frac{\varepsilon}{3\tilde{b}}\,, \qquad
+      r_{\mathrm{WF}} = -\frac{\tilde{a}\,\varepsilon}{6\tilde{b}} = -\frac{\Lambda^2}{6}\varepsilon\,, \qquad
+      \lambda_r = 2 - \frac{\varepsilon}{3}\,, \qquad
+      \lambda_u = -\varepsilon\,.
+    \]
+    הערך העצמי השלילי $\lambda_u = -\varepsilon < 0$ משחזר כיוון יציב וספרטריקס קריטי ב-$d<4$, ומסביר את אוניברסליות מעבר הפאזה הרציף (כגון נקודת הקריטיות נוזל--גז במחלקת איזינג התלת-ממדית).
+    \item \textbf{מעריכים קריטיים מעבר לשדה ממוצע:} מהערך העצמי הרלוונטי $\lambda_r$ ומהרנורמליזציה של פונקציית הגל $Z_\phi$ (המתחילה מדיאגרמת השקיעה בשתי לולאות) מתקבלים מעריכי וילסון--פישר:
+    \[
+      \nu = \frac{1}{\lambda_r} \approx \frac{1}{2} + \frac{\varepsilon}{12}\,, \qquad
+      \eta = \left.\frac{d\ln Z_\phi}{dl}\right|_{u_{\mathrm{WF}}} = \frac{\varepsilon^2}{54}\,, \qquad
+      \gamma = 1 + \frac{\varepsilon}{6}\,, \qquad
+      \beta = \frac{1}{2} - \frac{\varepsilon}{6}\,.
+    \]
+    \item \textbf{סכימה מחדש (\textenglish{Resummation}) והתאמה לניסוי:} בעוד אקסטרפולציה נאיבית $\varepsilon \to 1$ נותנת $\nu \approx 7/12 \approx 0.583$, שיטות סכימה מחדש של טורים אסימפטוטיים (קירובי פאדה וסכימת בורל) בסדרים גבוהים ב-$\varepsilon$ משחזרות את ערכי הניסוי התלת-ממדיים ($\nu \approx 0.630$, $\gamma \approx 1.238$, $\beta \approx 0.325$).
+    \item \textbf{מבוא ל-\textenglish{RG} של פרמיונים אינטראקטיביים (גישת שנקר):} עקב \textbf{משפט לטינג'ר} (המבטיח שנפח משטח פרמי נקבע בלעדית על-ידי צפיפות החלקיקים), מתיחה נאיבית $\vec{k}'=b\vec{k}$ משנה את צפיפות המערכת ונכשלת. הפתרון הוא הגדרת קטיעה דקה $\Lambda \ll k_F$ סביב משטח פרמי ($k = |\vec{p}| - k_F \in [-\Lambda,\Lambda]$) וניסוח פעולה אפקטיבית ב-$d=2$ עם פונקציית מדרגה $\Theta(\Lambda - |k_4|)$ המאלצת את כל ארבעת התנעים להישאר בקליפה.
+  \end{itemize}}
+\end{glancebox}
+
+\vfill
+\begin{center}
+  {\footnotesize מסמך זה משלים את ניתוח חבורת הרנורמליזציה של תורת $\phi^4$ דרך נקודת השבת של וילסון--פישר והמעריכים הקריטיים, ופותח את ניתוח חבורת הרנורמליזציה לפרמיונים אינטראקטיביים סביב משטח פרמי.}
+\end{center}
+
+% ==================== PAGE 2: TOC + NOTATION TABLE ====================
+\clearpage
+\thispagestyle{plain}
+
+{\setlength{\parskip}{0pt}%
+\setlength{\cftbeforesecskip}{1.5pt}%
+\setlength{\cftbeforesubsecskip}{0pt}%
+\small\tableofcontents}
+
+\vspace{0.20cm}
+
+\section*{טבלת סימונים ומוסכמות}
+
+\vspace{-0.15cm}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{11.5cm} >{\centering\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{משמעות פיזיקלית / מתמטית} & \textbf{סימון} \\
+\midrule
+צעד גיסוי אינפיניטסימלי $b = e^{dl} > 1$, ופקטור הסקאלינג המצטבר לאחר $N$ צעדים $B = b^N = e^l$ (יחס סקאלת האורך האפקטיבית לסקאלה המיקרוסקופית $a \sim \Lambda^{-1}$). & $b,\; B = e^l,\; l,\; a$ \\
+קטיעת התנע האולטרה-סגולה $\Lambda$, פרמטר המסה $r$ (הממד של $\Lambda^2$), וצימוד האינטראקציה הקוורטית $u$ בתורת $\phi^4$. & $\Lambda,\; r,\; u$ \\
+אורך הקורלציה $\xi$, פונקציית הקורלציה $G(\vec{x}) = \langle\phi(\vec{x})\phi(0)\rangle$, והממד האנומלי $\eta$ ($\phi(\vec{x}) = b^{-(d-2+\eta)/2}\phi'(\vec{x}')$, $\phi_{\vec{k}} = b^{(d+2-\eta)/2}\phi'_{\vec{k}'}$). & $\xi,\; G(\vec{x}),\; \eta$ \\
+פרמטר ההרחבה הממדית $\varepsilon = 4 - d$, שטח ספירת היחידה $S_{d-1} = \frac{2\pi^{d/2}}{\Gamma(d/2)}$, והקבועים הגאומטריים $\tilde{a} = \frac{3 S_{d-1}}{(2\pi)^d}\Lambda^{d-2}$ ו-$\tilde{b} = \frac{\tilde{a}}{\Lambda^2} = \frac{3 S_{d-1}}{(2\pi)^d}\Lambda^{d-4}$. & $\varepsilon,\; S_{d-1},\; \tilde{a},\; \tilde{b}$ \\
+נקודת השבת של וילסון--פישר $(r_{\mathrm{WF}}, u_{\mathrm{WF}})$, סטיות לינאריות $\delta r = r - r_{\mathrm{WF}}$ ו-$\delta u = u - u_{\mathrm{WF}}$, וערכים עצמיים של זרימת ה-\textenglish{RG} המלונארית $\lambda_r, \lambda_u$. & $r_{\mathrm{WF}},\, u_{\mathrm{WF}},\; \lambda_r,\, \lambda_u$ \\
+מעריכים קריטיים: אורך הקורלציה ($\nu$), הממד האנומלי ($\eta$), הסוספטיביליות ($\gamma$), ופרמטר הסדר ($\beta$). & $\nu,\; \eta,\; \gamma,\; \beta$ \\
+האנרגיה העצמית $\Pi(\vec{k})$ ומקדם רנורמליזציית השדה $Z_\phi = 1 + \delta Z_\phi$ הקובע את $\eta = \frac{d\ln Z_\phi}{dl}\big|_{u_{\mathrm{WF}}}$. & $\Pi(\vec{k}),\; Z_\phi,\; \delta Z_\phi$ \\
+אנרגיית פרמי $\varepsilon_F$, תנע פרמי $k_F$, מהירות פרמי $v_F$, ותנע יחסי למשטח פרמי $k = |\vec{p}| - k_F \in [-\Lambda,\Lambda]$ בפירוק $\vec{p}_j = (k_F + k_j)\hat{n}(\theta_j)$. & $\varepsilon_F,\; k_F,\; v_F,\; k,\; \theta$ \\
+שדות גרסמן פרמיוניים $\bar{\psi}_\sigma(\omega,k,\theta),\, \psi_\sigma(\omega,k,\theta)$, תדירות מטסוברה $\omega$, פונקציית גרין הפוכה $G_0^{-1} = i\omega - v_F k$, ואילוץ הקליפה $\Theta(\Lambda - |k_4|)$. & $\bar{\psi}_\sigma,\, \psi_\sigma,\; \omega,\; \Theta(\Lambda - |k_4|)$ \\
+אינטראקציית נוזל פרמי הפנומנולוגית של לנדאו $f(\vec{k},\vec{k}')$ ותנודות צפיפות הקוואזי-חלקיקים $\delta n_{\vec{k}} = c^\dagger_{\vec{k}}c_{\vec{k}} - \langle c^\dagger_{\vec{k}}c_{\vec{k}}\rangle$. & $f(\vec{k},\vec{k}'),\; \delta n_{\vec{k}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==================== CHAPTER 1 ====================
+\clearpage
+\pagestyle{fancy}
+\section{סקאלינג, אורך הקורלציה וגבולות נקודת השבת הגאוסית}
+
+בהמשך לפיתוח חבורת הרנורמליזציה (\textenglish{RG}) מהרצאה~10, נבחן תחילה כיצד זרימת הפרמטרים במרחב התנע מאפשרת לחלץ ישירות גדלים פיזיקליים מדידים כגון אורך הקורלציה $\xi$ והמעריך הקריטי $\nu$, ולאחר מכן ננתח מדוע נקודת השבת הגאוסית של תורת $\phi^4$ נכשלת לחלוטין מתחת לממד הקריטי העליון $d_{\mathrm{uc}} = 4$.
+
+\subsection[חזרה על \textenglish{RG} וילסוני וחילוץ אורך הקורלציה בתורה הגאוסית]{חזרה על \textenglish{RG} וילסוני וחילוץ אורך הקורלציה בתורה הגאוסית\timestamp{00:05:30}{330}}
+
+בגישת ה-\textenglish{RG} במרחב הממשי, גיסוי (\textenglish{coarse graining}) חוזר של תאי הסריג מגדיל את סקאלת האורך האופיינית $\Delta x \to \Delta x' = b\,\Delta x$ (עם $b > 1$), כפי שהודגם במודל איזינג בשדה רוחבי (\textenglish{TFIM}) עבור $h \ll J$ שבו $\frac{dh}{dl} = h\!\left(\frac{h}{J}-1\right)$ ו-$\frac{dJ}{dl} = 0$, המצביעות על קיום מעבר פאזה ב-$h/J = 1$. במרחב התנע, הגיסוי מתורגם לקטיעה אולטרה-סגולה (\textenglish{UV}) טבעית $\Lambda \sim 1/a$ (כאשר $a$ הוא המרחק המיקרוסקופי בין אתרים בסריג), ולחלוקת השדה לאופנים איטיים ומהירים:
+\begin{equation}
+  \phi_{\vec{k}} = \begin{cases}
+    \phi^s_{\vec{k}}, & |\vec{k}| < \Lambda/b\,, \\
+    \phi^f_{\vec{k}}, & \Lambda/b < |\vec{k}| < \Lambda\,.
+  \end{cases}
+  \label{eq:slow-fast-recap}
+\end{equation}
+כל צעד של \textenglish{RG} וילסוני מורכב מאינטגרציה על קליפת התנע המהירה ולאחריה מתיחה $\vec{k}' = b\vec{k}$ המשחזרת את הקטיעה המקורית $\Lambda$, כך שהפעולה ממפה את עצמה לצורה מבנית זהה $S[J] \to S'[J']$ ורק קבועי הצימוד משתנים.
+
+עבור התורה הגאוסית החופשית
+\begin{equation}
+  S_0 = \frac{1}{2}\int_{|\vec{k}|<\Lambda} \frac{d^d k}{(2\pi)^d}\,\phi_{\vec{k}}\,(k^2 + r)\,\phi_{-\vec{k}} = S_0^s + S_0^f\,,
+  \label{eq:S0-recap}
+\end{equation}
+האופנים המהירים והאיטיים מופרדים לחלוטין, ולכן אינטגרציה על $\phi^f$ תורמת קבוע בלבד. לאחר הצבת $\vec{k}' = b\vec{k}$ מתקבל
+\begin{equation}
+  S_0^s = \frac{1}{2}\int_{|\vec{k}'|<\Lambda} \frac{d^d k'}{(2\pi)^d}\, b^{-d}\,\phi_{\vec{k}'/b}\!\left(\frac{k'^2}{b^2} + r\right)\phi_{-\vec{k}'/b}\,.
+  \label{eq:S0-stretched}
+\end{equation}
+בחירת האיבר הקינטי $k^2$ כנקודת שבת אינווריאנטית קובעת את טרנספורמציית הסקאלינג של השדות, $\phi_{\vec{k}} = b^{\Delta_k}\phi'_{\vec{k}'}$, באמצעות התנאי $b^{2\Delta_k} b^{-(d+2)} = 1$, כלומר $\Delta_k = \frac{d+2}{2}$ בנקודת השבת הגאוסית. בנקודת שבת אינטראקטיבית כללית מופיע תיקון לאיבר הקינטי המוגדר על-ידי \textbf{הממד האנומלי} $\eta$:
+\begin{equation}
+  \phi_{\vec{k}} = b^{\frac{d+2-\eta}{2}}\,\phi'_{\vec{k}'}\,, \qquad
+  \phi(\vec{x}) = b^{-\frac{d-2+\eta}{2}}\,\phi'(\vec{x}')\,, \qquad
+  G(\vec{x}) = \langle\phi(\vec{x})\phi(0)\rangle = b^{-(d-2+\eta)}\,G'(\vec{x}')\,,
+  \label{eq:field-scaling-general}
+\end{equation}
+כאשר בנקודת השבת הגאוסית מתקיים $\eta = 0$ ופונקציית הקורלציה הקריטית ($r=0$) דועכת אלגברית ללא סקאלת אורך אופיינית, $G(\vec{x}) = \int \frac{d^d k}{(2\pi)^d}\frac{e^{i\vec{k}\cdot\vec{x}}}{k^2} \propto |\vec{x}|^{-(d-2)}$.
+
+הצבת סקאלינג השדה ב-\eqref{eq:S0-stretched} מניבה $r' = b^{-d} b^{d+2} r = b^2 r$. בבחירת צעד אינפיניטסימלי $b = e^{dl}$ מתקבלת משוואת הזרימה הגאוסית ופתרונה:
+\begin{equation}
+  \frac{dr}{dl} = 2r \quad \Longrightarrow \quad r(l) = r(0)\,e^{2l} = r(0)\,B^2\,,
+  \label{eq:gaussian-r-flow}
+\end{equation}
+כאשר לאחר $N$ צעדי גיסוי אינפיניטסימליים הגדרנו את פקטור הסקאלינג המצטבר
+\begin{equation}
+  B \equiv b^N = e^{N\,dl} = e^l\,,
+  \label{eq:cumulative-B}
+\end{equation}
+המייצג את היחס בין סקאלת האורך האפקטיבית החדשה לבין הסקאלה המיקרוסקופית $a \sim \Lambda^{-1}$.
+
+\begin{defbox}{חילוץ אורך הקורלציה $\xi$ והמעריך $\nu$ מתנאי העצירה של ה-\textenglish{RG}}
+כל עוד פרמטר המסה הזורם $r(l)$ קטן מאוד ביחס לקטיעה ($r(l) \ll \Lambda^2$), ניתן להתייחס אליו כהפרעה זניחה סביב נקודת השבת הקריטית, והמערכת מפגינה התנהגות חסרת-סקאלה ופרקטלית עם קורלציות אלגבריות. הזרימה נעצרת בסקאלה $l^*$ (או $B^* = e^{l^*}$) שבה המסה מגיעה לסדר הגודל של הקטיעה (או במונחי צימוד חסר-ממדים $\tilde{r} = r/\Lambda^2$, כאשר $\tilde{r}(l^*) \sim 1$):
+\[
+  r(l^*) = r(0)\,(B^*)^2 \sim \Lambda^2 = \frac{1}{a^2} \quad \Longrightarrow \quad
+  \frac{\xi}{a} = B^* \sim \left(\frac{\Lambda^2}{r(0)}\right)^{1/2} \quad \Longrightarrow \quad
+  \xi \sim \left(\frac{1}{r(0)}\right)^{1/2}\,.
+\]
+מכיוון שאורך הקורלציה מתבדר סמוך למעבר הפאזה כ-$\xi \propto |r(0)|^{-\nu}$, נקודת השבת הגאוסית חוזה את מעריך השדה הממוצע (גינזבורג--לנדאו):
+\[
+  \nu = \frac{1}{2}\,, \qquad \eta = 0\,, \qquad \beta = \frac{1}{2}\,.
+\]
+\end{defbox}
+
+ניתן להבין את תנאי העצירה $r(l^*) \sim \Lambda^2$ משתי זוויות שקולות:
+\begin{itemize}
+  \item \textbf{זווית התמרת פורייה:} בפונקציית גרין $G(\vec{k}) = (k^2 + r)^{-1}$, אם $r \ll \Lambda^2$ אזי ברוב תחום התנעים מתקיים $k^2 \gg r$ ולכן הקורלציה דועכת אלגברית במרחקים קצרים ($|\vec{x}| \ll \xi$). רק במרחקים גדולים מסדר $\xi \sim r^{-1/2}$ התרומה של $r$ הופכת דומיננטית והדעיכה נהיית אקספוננציאלית, $G(\vec{x}) \sim e^{-|\vec{x}|/\xi}$.
+  \item \textbf{זווית מתיחת הדיספרסיה:} ביחס הדיספרסיה $E(\vec{k}) = k^2 + r$ הקטום ב-$[-\Lambda,\Lambda]$, אינטגרציה על הקליפה $\Lambda/b < |\vec{k}| < \Lambda$ ומתיחת התחום שנותר חזרה ל-$[-\Lambda,\Lambda]$ מרימות בכל צעד את הפער ב-$k=0$ (גובה המינימום $r$) יחסית לרוחב הפס $\Lambda^2$. כאשר הפער מגיע לגובה הקטיעה $\Lambda^2$, המערכת נעשית מסיבית במובהק והתיאור הקריטי חדל מלהתקיים.
+\end{itemize}
+
+\begin{rulebox}{עקרון הממדים בתנאי עצירת ה-\textenglish{RG}}
+משוואת הזרימה $\frac{dr}{dl} = 2r$ היא הומוגנית ואינווריאנטית תחת הכפלת $r$ בקבוע, אך תנאי העצירה "מסדר~1" תקף אך ורק לאחר הפיכת הצימודים ל\textbf{חסרי-ממדים} (במקרה זה $\tilde{r} = r/\Lambda^2$). עבור $r$ בעל ממדי $\Lambda^2$, נקודת העצירה הפיזיקלית היא $r(l^*) \sim \Lambda^2 = 1/a^2$, מה שמבטיח תאימות ממדית מלאה $\xi = a\,B^* \propto r(0)^{-1/2}$.
+\end{rulebox}
+
+\subsection[משוואות הזרימה בלולאה אחת של תורת $\phi^4$ ויציבות הנקודה הגאוסית]{משוואות הזרימה בלולאה אחת של תורת $\phi^4$ ויציבות הנקודה הגאוסית\timestamp{00:38:00}{2280}}
+
+כעת נוסיף את איבר האינטראקציה הקוורטי
+\begin{equation}
+  S_4 = \frac{u}{4}\int d^d x\,\phi^4(\vec{x}) = \frac{u}{4}\int \left(\prod_{j=1}^{4}\frac{d^d k_j}{(2\pi)^d}\right)\phi_{\vec{k}_1}\phi_{\vec{k}_2}\phi_{\vec{k}_3}\phi_{\vec{k}_4}\,(2\pi)^d\delta^{(d)}\!\left(\sum_{j=1}^4 \vec{k}_j\right),
+  \label{eq:S4-recap}
+\end{equation}
+המתפרק ל-$S_4 = S_4^{ss} + S_4^{sf} + S_4^{ff}$. ברמת עץ, תחת מתיחת התנע $\vec{k}'_j = b\vec{k}_j$ וסקאלינג השדה הגאוסי $\phi_{\vec{k}} = b^{(d+2)/2}\phi'_{\vec{k}'}$, ארבעת מדדי האינטגרציה תורמים $b^{-4d}$, ארבעת השדות תורמים $b^{2(d+2)}$, ופונקציית הדלתא תורמת $b^d$, כך שסך הכל הצימוד הקוורטי משתנה כ-$u' = b^{-4d + 2d + 4 + d} u = b^{4-d} u$.
+
+אינטגרציה על האופנים המהירים באמצעות הרחבת קומולנטים סביב הפעולה הגאוסית המהירה $\langle\cdots\rangle_{0,f}$ מניבה את הפעולה האפקטיבית לפני המתיחה:
+\begin{equation}
+  S'_s = S_0^s + S_4^{ss} - \ln\left\langle e^{-S_4^{sf}}\right\rangle_{0,f} = S_0^s + S_4^{ss} - C\,,
+  \label{eq:cumulant-recap}
+\end{equation}
+כאשר פונקציונל הקומולנטים הוא
+\begin{equation}
+  C = -\left\langle S_4^{sf}\right\rangle_{0,f} + \frac{1}{2}\Big(\big\langle (S_4^{sf})^2\big\rangle_{0,f} - \big\langle S_4^{sf}\big\rangle_{0,f}^2\Big) + \cdots\,.
+  \label{eq:cumulant-C}
+\end{equation}
+האיבר $-\langle S_4^{sf}\rangle_{0,f}^2$ בקומולנט השני מבטל במדויק את כל ההתכווצויות הבלתי-מחוברות (מכפלת שתי דיאגרמות ראשן בלתי-תלויות), כך שרק \textbf{דיאגרמות מחוברות} תורמות לפעולה האפקטיבית. בפרט, סימן המינוס ב-\eqref{eq:cumulant-recap} קובע שהקומולנט הראשון (דיאגרמת הראשן) תורם ב\textbf{פלוס} ל-$r$, ואילו הקומולנט השני (דיאגרמת הבועה המחוברת) תורם ב\textbf{מינוס} ל-$u$. על קליפת תנע דקה $\Lambda(1-dl) < |\vec{q}| < \Lambda$ מתקבלות משוואות ה-\textenglish{RG} בלולאה אחת:
+{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\begin{align}
+  \frac{dr}{dl} &= 2r + \frac{3 S_{d-1}}{(2\pi)^d}\frac{\Lambda^d}{\Lambda^2 + r}\,u\,, \label{eq:rg-r-1loop} \\
+  \frac{du}{dl} &= (4-d)u - \frac{9 S_{d-1}}{(2\pi)^d}\frac{\Lambda^d}{(\Lambda^2 + r)^2}\,u^2\,, \label{eq:rg-u-1loop}
+\end{align}
+כאשר $S_{d-1} = \frac{2\pi^{d/2}}{\Gamma(d/2)}$ הוא שטח ספירת היחידה בממד $d$. נקודת השבת הגאוסית $(r, u) = (0, 0)$ נותרת נקודת שבת של המערכת~\eqref{eq:rg-r-1loop}--\eqref{eq:rg-u-1loop}. לינאריזציה סביב $(0,0)$ עם $\alpha \equiv \frac{3S_{d-1}}{(2\pi)^d}\Lambda^{d-2} > 0$ מניבה מטריצה משולשית עליונה וערכים ווקטורים עצמיים:
+\begin{equation}
+  \frac{d}{dl}\begin{pmatrix} r \\ u \end{pmatrix} =
+  \begin{pmatrix} 2 & \alpha \\ 0 & 4 - d \end{pmatrix}
+  \begin{pmatrix} r \\ u \end{pmatrix}
+  \quad\Longrightarrow\quad
+  \lambda_1 = 2,\; \hat{e}_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\,;\qquad
+  \lambda_2 = 4 - d,\; \hat{e}_2 = \begin{pmatrix} -\alpha \\ d - 2 \end{pmatrix}\,.
+  \label{eq:gaussian-jacobian}
+\end{equation}
+}
+הפתרון הכללי בקרבת הנקודה הגאוסית הוא $\vec{z}(l) = c_1 e^{\lambda_1 l}\hat{e}_1 + c_2 e^{\lambda_2 l}\hat{e}_2$, והתנהגותו משתנה דרמטית משני עברי הממד הקריטי העליון $d_{\mathrm{uc}} = 4$, כמודגם באיור~\ref{fig:gaussian-flow}:
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.80\textwidth]{figures/fig_gaussian_flow.pdf}
+  \end{english}
+  \caption{דיאגרמות הזרימה המלונארית של תורת $\phi^4$ סביב נקודת השבת הגאוסית $(u,r)=(0,0)$ (בכחול ובאדום). (סעיף \textenglish{(a)}) עבור $d>4$ (כאן $d=5$): $\lambda_2 = 4-d < 0$, ולכן מתקיים ספרטריקס קריטי יציב לאורך $\hat{e}_2$ (קו אדום) המפריד בין הפאזה הבלתי-מסודרת ($r\to+\infty$) לפאזה המסודרת ($r\to-\infty$). (סעיף \textenglish{(b)}) עבור $d<4$ (כאן $d=3$): שני הערכים העצמיים חיוביים ($\lambda_1, \lambda_2 > 0$), הנקודה הגאוסית אי-יציבה בכל כיוון, והצימוד $u$ מתבדר למשטר צימוד חזק (קו מקווקו כתום עבור $\hat{e}_2$).}
+  \label{fig:gaussian-flow}
+\end{figure}
+
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{עבור $d > 4$ (איור~\ref{fig:gaussian-flow} (סעיף \textenglish{(a)})):} $\lambda_1 = 2 > 0$ ו-$\lambda_2 = 4-d < 0$. נקודת השבת הגאוסית היא נקודת אוכף בעלת \textbf{ספרטריקס קריטי} לאורך $\hat{e}_2$ שזורם \emph{אל} הנקודה הגאוסית. בקשר לתורת גינזבורג--לנדאו $F(\phi) = \frac{r}{2}\phi^2 + \frac{u}{4}\phi^4$, כל נקודת התחלה מעל הספרטריקס זורמת ל-$r \to +\infty$ (פאזה \textbf{בלתי-מסודרת}, $\langle\phi\rangle = 0$), וכל נקודת התחלה מתחתיו זורמת ל-$r \to -\infty$ (פאזה \textbf{מסודרת} עם שבירת סימטריה ספונטנית, $\phi_{\min} = \pm\sqrt{-r/u}$). הפרמטר $r$ משמש "פרמטר כוונון" (\textenglish{tuning parameter}) המוציא את המערכת מהספרטריקס, והתכונות האוניברסליות נשלטות לחלוטין על-ידי הנקודה הגאוסית (מעריכי שדה ממוצע מדויקים).
+  \item \textbf{עבור $d < 4$ (איור~\ref{fig:gaussian-flow} (סעיף \textenglish{(b)})):} עבור הממדים הפיזיקליים $d = 1, 2, 3$ מתקיים $\lambda_1 = 2 > 0$ וגם $\lambda_2 = 4-d > 0$. הנקודה הגאוסית אי-יציבה בכל כיוון, ואין סביבה שום ספרטריקס זורם-פנימה. אם מתחילים סמוך מאוד למעבר הפאזה, הצימוד $u$ מתבדר למשטר צימוד חזק \emph{לפני} ש-$r$ מגיע לסקאלת הקטיעה $\Lambda^2$. מכיוון שהזרימה נקטעת על-ידי התבדרות האינטראקציה $u$ ולא על-ידי המסה $r$, לא ניתן לקשר את סקאלת העצירה לאורך קורלציה מסיבי, והנקודה הגאוסית אינה יכולה לתאר את התכונות הקריטיות האוניברסליות.
+\end{itemize}
+
+בממד $d=2$ ידוע מפתרון אונסאגר המדויק של מודל איזינג כי מעבר הפאזה נותר רציף ובעל מעריכים קריטיים אוניברסליים (השונים משדה ממוצע). בממד התלת-ממדי $d=3$ --- הממד הרלוונטי ביותר למערכות ניסיוניות כגון מעבר הפאזה נוזל--גז --- אין פתרון אנליטי מדויק, והניתוח סביב הנקודה הגאוסית קורס. את המבוי הסתום הזה פתרו וילסון ופישר באמצעות המשכה רציפה של הממד.
+
+% ==================== CHAPTER 2 ====================
+\clearpage
+\section{פיתוח $d = 4 - \varepsilon$ ונקודת השבת של וילסון--פישר}
+
+בפריצת דרך מושגית, הציעו קנת' וילסון ומייקל פישר להתייחס לממד המרחב $d$ לא כאל מספר שלם בדיד אלא כאל \textbf{משתנה רציף}, ולהרחיב את משוואות ה-\textenglish{RG} בסביבת הממד הקריטי העליון $d = 4$. בדרך זו, הנקודה האינטראקטיבית הלא-טריוויאלית שבורחת לצימוד חזק ב-$d=3$ מתקרבת בצורה מבוקרת לראשית וניתנת לניתוח הפרעתי מדויק.
+
+\subsection[המשכה רציפה של הממד ופיתוח משוואות ה-\textenglish{RG} בסדר $O(\varepsilon^2)$]{המשכה רציפה של הממד ופיתוח משוואות ה-\textenglish{RG} בסדר $O(\varepsilon^2)$\timestamp{01:26:30}{5190}}
+
+נגדיר את פרמטר ההרחבה הקטן $\varepsilon \equiv 4 - d$ כך ש-$0 < \varepsilon \ll 1$. נניח עקבית (ונאמת מיד) שבקרבת נקודת השבת החדשה מתקיים סקאלינג מבוקר של הפרמטרים:
+\begin{equation}
+  u \sim O(\varepsilon)\,, \qquad \frac{r}{\Lambda^2} \sim O(\varepsilon)\,.
+  \label{eq:eps-power-counting}
+\end{equation}
+במשוואת הזרימה של $u$~\eqref{eq:rg-u-1loop}, שני האיברים הם מסדר $O(\varepsilon^2)$ (כי $\varepsilon u \sim \varepsilon^2$ וגם $u^2 \sim \varepsilon^2$). לפיכך, כדי לשמור על עקביות הפרעתית מלאה עד סדר $O(\varepsilon^2)$, עלינו לפתח גם את המכנה במשוואה~\eqref{eq:rg-r-1loop} עד לסדר $O(u r) \sim O(\varepsilon^2)$ באמצעות $\frac{1}{\Lambda^2 + r} = \frac{1}{\Lambda^2}\!\left(1 - \frac{r}{\Lambda^2} + O(r^2/\Lambda^4)\right)$, ואילו במכנה של~\eqref{eq:rg-u-1loop} די להציב $(\Lambda^2 + r)^2 \approx \Lambda^4$ שכן תיקון $O(u^2 r)$ הוא כבר מסדר $O(\varepsilon^3)$.
+
+נגדיר את הקבועים הגאומטריים החיוביים (מוערכים בממד $d=4$ בסדר המוביל):
+\begin{equation}
+  \tilde{a} \equiv \frac{3 S_{d-1}}{(2\pi)^d}\,\Lambda^{d-2} \underset{d=4}{=} \frac{3\Lambda^2}{8\pi^2}\,,
+  \qquad
+  \tilde{b} \equiv \frac{\tilde{a}}{\Lambda^2} = \frac{3 S_{d-1}}{(2\pi)^d}\,\Lambda^{d-4} \underset{d=4}{=} \frac{3}{8\pi^2}\,,
+  \label{eq:ab-tilde-defs}
+\end{equation}
+כאשר השתמשנו ב-$S_3 = \frac{2\pi^2}{\Gamma(2)} = 2\pi^2$ וב-$(2\pi)^4 = 16\pi^4$, כך ש-$\frac{S_3}{(2\pi)^4} = \frac{1}{8\pi^2}$. נשים לב ש-$\tilde{b}$ הוא מספר טהור חסר-ממדים (ב-$d=4$), ו-$\tilde{a} = \tilde{b}\Lambda^2$ הוא בעל ממדי $\Lambda^2$. במונחי $\tilde{a}$ ו-$\tilde{b}$, משוואות ה-\textenglish{RG} המפותחות עד $O(\varepsilon^2)$ מקבלות את הצורה הפשוטה:
+\begin{align}
+  \frac{dr}{dl} &\approx 2r + \tilde{a}\,u - \tilde{b}\,u r\,, \label{eq:wf-rg-r} \\
+  \frac{du}{dl} &\approx \varepsilon u - 3\tilde{b}\,u^2\,. \label{eq:wf-rg-u}
+\end{align}
+
+\begin{aibox}{מדוע תלות ה-$\varepsilon$ של המקדם הגאומטרי $\frac{S_{d-1}\Lambda^d}{(2\pi)^d}$ זניחה בסדר המוביל?}
+בעזרת פיתוח פונקציית גמא סביב $d = 4 - \varepsilon$,
+\[
+  \Gamma(2 - \varepsilon/2) = 1 + \frac{\varepsilon}{2}(\gamma_E - 1) + O(\varepsilon^2)
+  \qquad (\gamma_E \approx 0.5772)\,,
+\]
+מתקבל פיתוח מדויק של המקדם הגאומטרי:
+\[
+  \frac{S_{d-1}}{(2\pi)^d}\,\Lambda^d = \frac{2\pi^{d/2}}{\Gamma(d/2)}\frac{\Lambda^d}{(2\pi)^d}
+  = \frac{\Lambda^4}{8\pi^2} + \frac{\Lambda^4}{16\pi^2}\!\left(1 - \gamma_E + \ln\frac{4\pi}{\Lambda^2}\right)\varepsilon + O(\varepsilon^2)\,.
+\]
+במשוואה~\eqref{eq:wf-rg-u}, מכיוון ש-$u = O(\varepsilon)$, תיקון $O(\varepsilon)$ במקדם $\tilde{b}(d)$ כופל את $u^2$ ותורם רק בסדר $O(\varepsilon^3)$. במשוואה~\eqref{eq:wf-rg-r}, תיקון $O(\varepsilon)$ ב-$\tilde{a}(d)$ מזיז את מיקומה הלא-אוניברסלי של נקודת השבת $r_{\mathrm{WF}}$ בסדר $O(\varepsilon^2)$ בלבד, אך אינו משנה את המכפלה $\tilde{b} u_{\mathrm{WF}} = \varepsilon/3$ ולכן אינו משפיע כלל על הערכים העצמיים האוניברסליים $\lambda_r, \lambda_u$ בסדר $O(\varepsilon)$.
+\end{aibox}
+
+השוואת אגפי ימין של~\eqref{eq:wf-rg-r}--\eqref{eq:wf-rg-u} לאפס מגלה, בנוסף לנקודת השבת הגאוסית $(0,0)$, הופעה של נקודת שבת אינטראקטיבית חדשה --- \textbf{נקודת השבת של וילסון--פישר}:
+
+\begin{defbox}{נקודת השבת של וילסון--פישר (\textenglish{Wilson--Fisher Fixed Point})}
+מהמשוואה $\varepsilon u - 3\tilde{b}u^2 = 0$ (עבור $u \neq 0$) ומהצבה ב-$2r + \tilde{a}u - \tilde{b}ur = 0$ בסדר מוביל ב-$\varepsilon$ מתקבלים הקואורדינטות של נקודת השבת האינטראקטיבית:
+\begin{equation}
+  u_{\mathrm{WF}} = \frac{\varepsilon}{3\tilde{b}} = \frac{8\pi^2}{9}\varepsilon + O(\varepsilon^2)\,,
+  \qquad
+  r_{\mathrm{WF}} = -\frac{\tilde{a}\,u_{\mathrm{WF}}}{2} + O(\varepsilon^2) = -\frac{\tilde{a}\,\varepsilon}{6\tilde{b}} = -\frac{\Lambda^2}{6}\varepsilon\,.
+  \label{eq:wf-fixed-point}
+\end{equation}
+שתי הקואורדינטות אכן מסדר $O(\varepsilon)$ (כלומר $u_{\mathrm{WF}} \ll 1$ ו-$|r_{\mathrm{WF}}| \ll \Lambda^2$), דבר המאשש באופן עקבי-עצמית את תקפות פיתוח הלולאה האחת ואת הנחת $r \ll \Lambda^2$.
+\end{defbox}
+
+נשים לב כי $r_{\mathrm{WF}} < 0$: אף שמעבר הפאזה בתורת שדה ממוצע מתרחש ב-$r=0$, התנודות התרמיות/קוונטיות (דיאגרמת הראשן החיובית ב-\eqref{eq:rg-r-1loop}) "מסיטות" את המסה הקריטית החשופה לערך שלילי, כך שיש לקרר את המערכת מתחת ל-$r=0$ כדי להגיע לקריטיות ולהתגבר על התנודות.
+
+\subsection[דיאגרמת הפאזות נוזל--גז, תנודות פרקטליות ותחום תקפות ה-\textenglish{RG}]{דיאגרמת הפאזות נוזל--גז, תנודות פרקטליות ותחום תקפות ה-\textenglish{RG}\timestamp{01:36:40}{5800}}
+
+מדוע ההנחה $r \ll \Lambda^2$ אינה הגבלה מלאכותית, ומה המשמעות הפיזיקלית של נקודת השבת האינטראקטיבית בתלת-ממד? דוגמה קלאסית וניסיונית במעלה ראשונה היא \textbf{מעבר הפאזה נוזל--גז} במישור הלחץ--טמפרטורה $(T, P)$, כמתואר באיור~\ref{fig:liquid-gas}.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=1.02, >=Stealth]
+      % Axes
+      \draw[->, thick, slate] (0,0) -- (10.2,0) node[right, black] {$T$};
+      \draw[->, thick, slate] (0,0) -- (0,5.5) node[above, black] {$P$};
+
+      % Coexistence curve (first-order transition line)
+      \draw[very thick, burgundy] (1.3,0.75) .. controls (2.9,1.25) and (4.2,2.15) .. (5.1,3.25);
+
+      % Critical point
+      \fill[burgundy] (5.1,3.25) circle (3.2pt);
+      \node[burgundy, font=\small\bfseries, anchor=south] at (5.1,3.55) {Critical point $(T_c, P_c)$};
+
+      % Phase labels
+      \node[navy, font=\small\bfseries] at (1.45,5.12) {Liquid};
+      \node[ochre, font=\small\bfseries] at (7.55,0.22) {Gas};
+      \node[slate, font=\small\bfseries] at (8.75,5.15) {Supercritical};
+
+      % Reference points on phase diagram
+      \fill[navy] (2.55,3.30) circle (2.3pt);
+      \fill[burgundy!80!black] (3.55,1.82) circle (2.3pt);
+      \fill[ochre] (5.45,1.15) circle (2.3pt);
+      \fill[slate] (6.45,4.15) circle (2.3pt);
+
+      % 1) Liquid tilted double well (left minimum lower)
+      \begin{scope}[shift={(1.45,4.22)}, scale=0.44]
+        \draw[thick, navy] plot[smooth, domain=-1.38:1.38, samples=60] (\x, {0.55*((\x)^4 - 2.2*((\x)^2)) + 0.38*\x + 0.9});
+        \node[below, navy, font=\scriptsize] at (0,-0.52) {$F(\phi)$ (Liquid)};
+      \end{scope}
+      \draw[->, thin, navy, dashed] (1.92,3.70) -- (2.44,3.37);
+
+      % 2) On coexistence line: symmetric double well (equal minima -> Ising Z2 symmetry)
+      \begin{scope}[shift={(1.65,2.25)}, scale=0.45]
+        \draw[thick, burgundy!80!black] plot[smooth, domain=-1.38:1.38, samples=60] (\x, {0.55*((\x)^4 - 2.2*((\x)^2)) + 0.9});
+        \node[below, burgundy!80!black, font=\scriptsize] at (0,-0.32) {Symmetric $\mathbb{Z}_2$};
+      \end{scope}
+      \draw[->, thin, burgundy!80!black, dashed] (2.42,2.10) -- (3.40,1.85);
+
+      % 3) Gas tilted double well (right minimum lower)
+      \begin{scope}[shift={(7.55,1.25)}, scale=0.45]
+        \draw[thick, ochre] plot[smooth, domain=-1.38:1.38, samples=60] (\x, {0.55*((\x)^4 - 2.2*((\x)^2)) - 0.38*\x + 0.9});
+        \node[below, ochre, font=\scriptsize] at (0,-0.55) {$F(\phi)$ (Gas)};
+      \end{scope}
+      \draw[->, thin, ochre, dashed] (6.72,1.22) -- (5.60,1.16);
+
+      % 4) At critical point: flat quartic well (r = 0, u > 0)
+      \begin{scope}[shift={(7.75,2.95)}, scale=0.45]
+        \draw[thick, burgundy] plot[smooth, domain=-1.26:1.26, samples=60] (\x, {0.48*((\x)^4) + 0.15});
+        \node[below, burgundy, font=\scriptsize] at (0,-0.02) {Flat quartic ($T_c$)};
+      \end{scope}
+      \draw[->, thin, burgundy, dashed] (6.95,3.15) -- (5.26,3.25);
+
+      % 5) Supercritical: single deep quadratic well (r > 0)
+      \begin{scope}[shift={(8.75,4.25)}, scale=0.45]
+        \draw[thick, slate] plot[smooth, domain=-1.15:1.15, samples=60] (\x, {0.95*((\x)^2) + 0.15});
+        \node[below, slate, font=\scriptsize] at (0,-0.02) {Single minimum};
+      \end{scope}
+      \draw[->, thin, slate, dashed] (8.05,4.20) -- (6.62,4.16);
+
+      % Coexistence label
+      \node[burgundy, font=\scriptsize, rotate=32] at (3.25,1.08) {Coexistence curve};
+    \end{tikzpicture}
+  \end{english}
+  \caption{דיאגרמת הפאזות נוזל--גז במישור $(T, P)$ והתפתחות פוטנציאל האנרגיה החופשית $F(\phi)$ של גינזבורג--לנדאו (כאשר פרמטר הסדר $\phi \propto \rho - \rho_c$). בצד הנוזל (כחול) המינימום השמאלי נמוך יותר; בצד הגז (כתום) המינימום הימני נמוך יותר; לאורך קו הדו-קיום (אדום) שני המינימומים שווים בעומקם ומקיימים סימטריית איזינג ($\mathbb{Z}_2$); בנקודה הקריטית $(T_c, P_c)$ הבארות מתמזגות למינימום קוורטי שטוח, ומעבר לה (אפור) קיים מינימום יחיד.}
+  \label{fig:liquid-gas}
+\end{figure}
+
+כל קו של מעבר פאזה מסדר ראשון (דו-קיום נוזל--גז) המסתיים בנקודה קריטית שייך גנרית למחלקת האוניברסליות של מודל איזינג (תורת $\phi^4$ סקלרית ממשית):
+\begin{itemize}
+  \item \textbf{עמוק לאורך קו הדו-קיום ($|r| \sim \Lambda^2$):} שתי הבארות של $F(\phi)$ עמוקות וחדות. אם המערכת נמצאת בפאזת הגז, טיפות הנוזל הנוצרות עקב תנודות תרמיות הן זעירות (מסדר הסקאלה המיקרוסקופית $a$). במשטר זה התנודות קטנות סביב המינימום, תורת השדה הממוצע של גינזבורג--לנדאו ($\langle\phi\rangle = \pm\sqrt{-r/u}$, $\nu = 1/2$) מדויקת, ואין כל צורך ב-\textenglish{RG}.
+  \item \textbf{סמוך לנקודה הקריטית ($|r| \ll \Lambda^2$):} שתי הבארות נעשות רדודות, וטיפות הנוזל בתוך הגז (ובועות הגז בתוך הטיפות) גדלות ומקבלות \textbf{מבנה פרקטלי} חסר-סקאלה עד לאורך הקורלציה $\xi$. בכל סקאלת הסתכלות קטנה מ-$\xi$ אי-אפשר להכריע אם המערכת היא נוזל או גז, ורק מעבר ל-$\xi$ הפאזה הגלובלית מתגלה. תיאור התכונות האוניברסליות במשטר הקריטי הזה דורש את ההנחה $|r| \ll \Lambda^2$ ואת ניתוח זרימת ה-\textenglish{RG} סביב נקודת השבת של וילסון--פישר.
+\end{itemize}
+
+\subsection[לינאריזציה סביב נקודת וילסון-פישר ושחזור הספרטריקס]{לינאריזציה סביב נקודת וילסון--פישר ושחזור הספרטריקס\timestamp{01:48:00}{6480}}
+
+כדי לקבוע את אופי הזרימה בסביבת נקודת השבת של וילסון--פישר~\eqref{eq:wf-fixed-point}, נגדיר סטיות קטנות $\delta r \equiv r - r_{\mathrm{WF}}$ ו-$\delta u \equiv u - u_{\mathrm{WF}}$, ונלנאר את המערכת~\eqref{eq:wf-rg-r}--\eqref{eq:wf-rg-u}:
+\begin{equation}
+  \frac{d}{dl}\begin{pmatrix} \delta r \\ \delta u \end{pmatrix} =
+  \begin{pmatrix}
+    2 - \tilde{b}\,u_{\mathrm{WF}} & \tilde{a} - \tilde{b}\,r_{\mathrm{WF}} \\
+    0 & \varepsilon - 6\tilde{b}\,u_{\mathrm{WF}}
+  \end{pmatrix}
+  \begin{pmatrix} \delta r \\ \delta u \end{pmatrix}\,.
+  \label{eq:wf-jacobian}
+\end{equation}
+בהצבת $\tilde{b}\,u_{\mathrm{WF}} = \varepsilon/3$ מ-\eqref{eq:wf-fixed-point} מתקבלת מטריצה משולשית עליונה בעלת שני ערכים עצמיים נקיים לחלוטין מהקטיעה $\Lambda$ ומהקבועים הלא-אוניברסליים $\tilde{a}, \tilde{b}$:
+\begin{equation}
+  \lambda_r = 2 - \tilde{b}\,u_{\mathrm{WF}} = 2 - \frac{\varepsilon}{3} > 0\,,
+  \qquad
+  \lambda_u = \varepsilon - 6\tilde{b}\,u_{\mathrm{WF}} = -\varepsilon < 0\,.
+  \label{eq:wf-eigenvalues}
+\end{equation}
+
+תוצאה זו משנה את תמונת הפאזות מן היסוד: בעוד נקודת השבת הגאוסית אי-יציבה בכל כיוון ב-$d<4$, נקודת השבת של וילסון--פישר היא \textbf{נקודת אוכף} בעלת כיוון יציב אחד ($\lambda_u = -\varepsilon < 0$) וכיוון אי-יציב אחד ($\lambda_r = 2 - \varepsilon/3 > 0$, מקביל לציר $r$ בלבד שכן הווקטור העצמי המתאים הוא $(1,0)^T$). בדרך זו משוחזר \textbf{ספרטריקס קריטי} המחבר את הנקודה הגאוסית אל נקודת השבת של וילסון--פישר וממשיך ממנה לצימודים גדולים יותר (איור~\ref{fig:wf-flow} (סעיף \textenglish{(a)})).
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_wf_flow.pdf}
+  \end{english}
+  \caption{(סעיף \textenglish{(a)}) תמונת הזרימה המחושבת של משוואות וילסון--פישר~\eqref{eq:wf-rg-r}--\eqref{eq:wf-rg-u} עבור $d = 4 - \varepsilon$ (לשם המחשה $\varepsilon = 0.6$). נקודת השבת הגאוסית בראשית (כחול) אי-יציבה בכל כיוון, ואילו נקודת וילסון--פישר $(u_{\mathrm{WF}}, r_{\mathrm{WF}}/\Lambda^2)$ (אדום) היא נקודת אוכף שסביבה משוחזר ספרטריקס קריטי יציב (קו אדום) המפריד בין הפאזה הבלתי-מסודרת לפאזה המסודרת לאורך הכיוון האנכי האי-יציב (קו מקווקו כתום). (סעיף \textenglish{(b)}) מעריך אורך הקורלציה $\nu(\varepsilon)$ כפונקציה של $\varepsilon = 4 - d$: שדה ממוצע (אפור מקווקו), פיתוח לינארי בלולאה אחת $\frac{1}{2}+\frac{\varepsilon}{12}$ (כחול), היפוך ישיר $(2-\varepsilon/3)^{-1}$ (כתום), וערך הניסוי והסכימה-מחדש בתלת-ממד $\nu_{\mathrm{exp}} \approx 0.630$ (כוכב אדום ב-$\varepsilon=1$).}
+  \label{fig:wf-flow}
+\end{figure}
+
+כל מערכת פיזיקלית המכווננת קרוב לספרטריקס --- בלי תלות בפרטי הצימוד המיקרוסקופי ההתחלתי $u(0)$ --- נמשכת אל עבר נקודת השבת של וילסון--פישר ונשלטת על-ידי הערכים העצמיים שלה. טבלה~\ref{tab:gaussian-vs-wf} מסכמת את ההשוואה בין שני המשטרים.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{3.8cm}}
+\toprule
+\textbf{ממד $d = 4 - \varepsilon < 4$ (וילסון--פישר)} & \textbf{ממד $d > 4$ (גאוסית)} & \textbf{תכונה} \\
+\midrule
+נקודת וילסון--פישר $(r_{\mathrm{WF}}, u_{\mathrm{WF}}) \neq (0,0)$ & נקודת השבת הגאוסית $(0,0)$ & נקודת השבת הקריטית \\
+$\lambda_r = 2 - \frac{\varepsilon}{3} > 0$,\; $\lambda_u = -\varepsilon < 0$ & $\lambda_1 = 2 > 0$,\; $\lambda_2 = 4 - d < 0$ & ערכים עצמיים \\
+אוכף יציב על הספרטריקס (הגאוסית אי-יציבה) & אוכף יציב על הספרטריקס & יציבות וספרטריקס \\
+חרגים משדה ממוצע ($\nu = \frac{1}{2} + \frac{\varepsilon}{12} + \cdots$) & מדויקים כשדה ממוצע ($\nu = \frac{1}{2}$, $\eta = 0$) & מעריכים קריטיים \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין נקודת השבת השולטת במעבר הפאזה מעל ומתחת לממד הקריטי העליון $d_{\mathrm{uc}} = 4$.}
+\label{tab:gaussian-vs-wf}
+\end{table}
+
+% ==================== CHAPTER 3 ====================
+\clearpage
+\section{מעריכים קריטיים מעבר לשדה ממוצע ושיטות סכימה מחדש}
+
+לינאריזציית משוואות ה-\textenglish{RG} סביב נקודת וילסון--פישר מאפשרת לחשב באופן שיטתי את כל המעריכים הקריטיים של תורת $\phi^4$ מעבר לתורת השדה הממוצע, ולהשוותם לניסויים בתלת-ממד.
+
+\subsection[מעריך אורך הקורלציה $\nu$ והשוואה לממד $d=3$]{מעריך אורך הקורלציה $\nu$ והשוואה לממד $d=3$\timestamp{01:51:30}{6690}}
+
+מכיוון שהכיוון האי-יציב בנקודת וילסון--פישר הוא $\hat{e}_r = (1,0)^T$, סטייה התחלתית $\delta r(0)$ מהספרטריקס מתפתחת לאורך זרימת ה-\textenglish{RG} לפי
+\begin{equation}
+  \frac{d(\delta r)}{dl} = \lambda_r\,\delta r \quad \Longrightarrow \quad
+  \delta r(l) = \delta r(0)\,e^{\lambda_r l} = \delta r(0)\,B^{\lambda_r}\,.
+  \label{eq:delta-r-wf-flow}
+\end{equation}
+בדומה לניתוח הגאוסי בפרק~1, עוצרים את זרימת ה-\textenglish{RG} כאשר הסטייה חסרת-הממדים מגיעה לסדר~1 (כלומר $|\delta r(l^*)| \sim \Lambda^2$), ומקבלים
+\begin{equation}
+  \frac{|\delta r(0)|}{\Lambda^2}\,(B^*)^{\lambda_r} \sim 1 \quad \Longrightarrow \quad
+  \frac{\xi}{a} = B^* \sim \left(\frac{\Lambda^2}{|\delta r(0)|}\right)^{1/\lambda_r} \quad \Longrightarrow \quad
+  \nu = \frac{1}{\lambda_r}\,.
+  \label{eq:nu-from-lambda}
+\end{equation}
+הצבת $\lambda_r = 2 - \frac{\varepsilon}{3}$ מ-\eqref{eq:wf-eigenvalues} ופיתוח לסדר ראשון ב-$\varepsilon$ מניבים את מעריך אורך הקורלציה של וילסון--פישר:
+\begin{equation}
+  \nu = \frac{1}{2 - \varepsilon/3} \approx \frac{1}{2} + \frac{\varepsilon}{12} + O(\varepsilon^2)\,.
+  \label{eq:nu-eps}
+\end{equation}
+
+בהצבה נאיבית של $\varepsilon = 1$ כדי להגיע לממד התלת-ממדי $d = 3$, הביטוי~\eqref{eq:nu-eps} נותן
+\begin{equation}
+  \nu\big|_{d=3,\; O(\varepsilon)} = \frac{1}{2} + \frac{1}{12} = \frac{7}{12} \approx 0.583\,.
+  \label{eq:nu-3d-naive}
+\end{equation}
+לשם השוואה, הערך הנמדד בניסויי מעבר נוזל--גז ומתקבל בסימולציות נומריות ובסכימה מחדש הוא $\nu_{\mathrm{exp}} \approx 0.630$ (ראו איור~\ref{fig:wf-flow} (סעיף \textenglish{(b)})). כבר בסדר ראשון ב-$\varepsilon$, הפיתוח לוכד למעלה ממחצית הסטייה מערך השדה הממוצע ($\nu_{\mathrm{MFT}} = 0.5$) ובכיוון הנכון.
+
+\subsection[הממד האנומלי $\eta$ ושאר המעריכים הקריטיים ($\gamma, \beta$)]{הממד האנומלי $\eta$ ושאר המעריכים הקריטיים ($\gamma, \beta$)\timestamp{01:55:25}{6925}}
+
+בנקודת הקריטיות עצמה ($r = r_c$), פונקציית הקורלציה דועכת במרחקים גדולים כ-$G(\vec{x}) = \langle\phi(\vec{x})\phi(0)\rangle \sim |\vec{x}|^{-(d-2+\eta)}$, מה שמתאים לסקאלינג השדה $\phi(\vec{x}) = b^{-\frac{d-2+\eta}{2}}\phi'(\vec{x}')$ כפי שנרשם ב-\eqref{eq:field-scaling-general}. כדי לחשב את הממד האנומלי $\eta$, יש לבחון תיקונים התלויים בתנע החיצוני $k^2$ ב\textbf{אנרגיה העצמית} $\Pi(\vec{k})$, המופיעה בפונקציית גרין ההפוכה $G^{-1}(\vec{k}) = k^2 + r - \Pi(\vec{k})$:
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \begin{tikzpicture}[scale=1.05, >=Stealth]
+      \node[black] at (-0.65,0) {$\Pi(\vec{k}) \;=$};
+
+      % 1-loop tadpole diagram
+      \begin{scope}[shift={(1.55,0)}]
+        \draw[thick, navy] (-1.05,0) -- (1.05,0);
+        \draw[thick, burgundy] (0,0.55) circle (0.55);
+        \fill[navy] (0,0) circle (2.6pt);
+        \node[below, slate, font=\footnotesize] at (-0.75,-0.08) {$\vec{k}$};
+        \node[below, slate, font=\footnotesize] at (0.75,-0.08) {$\vec{k}$};
+        \node[below, slate, font=\scriptsize] at (0,-0.45) {1-loop (no $k$-dep.)};
+      \end{scope}
+
+      \node[black] at (3.25,0) {$+$};
+
+      % 2-loop sunset diagram
+      \begin{scope}[shift={(5.35,0)}]
+        \draw[thick, navy] (-1.45,0) -- (-0.65,0);
+        \draw[thick, navy] (0.65,0) -- (1.45,0);
+        \draw[thick, burgundy] (-0.65,0) -- (0.65,0);
+        \draw[thick, burgundy] (-0.65,0) to[out=70,in=110] (0.65,0);
+        \draw[thick, burgundy] (-0.65,0) to[out=-70,in=-110] (0.65,0);
+        \fill[navy] (-0.65,0) circle (2.6pt);
+        \fill[navy] (0.65,0) circle (2.6pt);
+        \node[below, slate, font=\footnotesize] at (-1.15,-0.08) {$\vec{k}$};
+        \node[below, slate, font=\footnotesize] at (1.15,-0.08) {$\vec{k}$};
+        \node[below, slate, font=\scriptsize] at (0,-0.62) {2-loop sunset ($O(u^2) \sim O(\varepsilon^2)$)};
+      \end{scope}
+
+      \node[black] at (7.45,0) {$+\;\cdots$};
+    \end{tikzpicture}
+  \end{english}
+  \caption{הרחבה דיאגרמטית של האנרגיה העצמית $\Pi(\vec{k})$ בתורת $\phi^4$ (קווים חיצוניים איטיים בכחול ולולאות פנימיות מהירות באדום). דיאגרמת הראשן בלולאה אחת בלתי-תלויה בתנע החיצוני $\vec{k}$ ותורמת להזזת המסה $r$ בלבד ($\eta^{(1)}=0$). התלות הראשונה ב-$k^2$ המניבה רנורמליזציית שדה $\delta Z_\phi \neq 0$ מגיעה מדיאגרמת ה"שקיעה" (\textenglish{sunset}) בשתי לולאות, מסדר $O(u_{\mathrm{WF}}^2) = O(\varepsilon^2)$.}
+  \label{fig:self-energy}
+\end{figure}
+
+מאיור~\ref{fig:self-energy} עולה מיידית כי בלולאה אחת דיאגרמת הראשן אינה תלויה ב-$\vec{k}$, ולכן אין כל תיקון לאיבר הקינטי בסדר $O(\varepsilon)$ (כלומר $\eta = 0 + O(\varepsilon^2)$). לעומת זאת, החל משתי לולאות (דיאגרמת ה"שקיעה"), אינטגרציה על האופנים המהירים משנה את מקדם האיבר הקינטי בצורה תלוית-סקאלה:
+\begin{equation}
+  \int \frac{d^d k}{(2\pi)^d}\,\frac{1}{2}\,k^2 |\phi_{\vec{k}}|^2
+  \;\longrightarrow\;
+  \int \frac{d^d k'}{(2\pi)^d}\,\frac{1}{2}\,(k')^2\,(1 + \delta Z_\phi)\,|\phi'_{\vec{k}'}|^2\,,
+  \qquad
+  \delta Z_\phi = -\left.\frac{\partial \Pi(\vec{k})}{\partial (k^2)}\right|_{k=0}\,.
+  \label{eq:Z-phi-def}
+\end{equation}
+כדי להחזיר את מקדם $(k')^2$ ל-1 תחת סקאלינג השדה~\eqref{eq:field-scaling-general}, דרוש $b^{-\eta}(1 + \delta Z_\phi) = 1$, או בצורה דיפרנציאלית ($b = e^{dl}$, $Z_\phi \to Z_\phi + \delta Z_\phi$):
+\begin{equation}
+  \eta = \left.\frac{d\ln Z_\phi}{dl}\right|_{u = u_{\mathrm{WF}}}
+  = -\left.\frac{\partial}{\partial(k^2)}\,\frac{d\Pi(\vec{k})}{dl}\right|_{k=0,\,u=u_{\mathrm{WF}}}\,.
+  \label{eq:eta-rg-formula}
+\end{equation}
+חישוב דיאגרמת שתי הלולאות (הפרופורציונלית ל-$u_{\mathrm{WF}}^2 \propto \varepsilon^2$) בממד $d = 4 - \varepsilon$ מניב את הממד האנומלי:
+\begin{equation}
+  \eta = \frac{\varepsilon^2}{54} + O(\varepsilon^3)\,.
+  \label{eq:eta-eps2}
+\end{equation}
+באופן דומה, משילוב $\nu$ ו-$\eta$ (או מחישוב ישיר של הנגזרות של האנרגיה החופשית) מתקבלים מעריך הסוספטיביליות $\gamma$ ($\chi \propto |r - r_c|^{-\gamma}$) ומעריך פרמטר הסדר $\beta$ ($\langle\phi\rangle \propto |r - r_c|^{\beta}$):
+\begin{equation}
+  \gamma = 1 + \frac{\varepsilon}{6} + O(\varepsilon^2)\,,
+  \qquad
+  \beta = \frac{1}{2} - \frac{\varepsilon}{6} + O(\varepsilon^2)\,.
+  \label{eq:gamma-beta-eps}
+\end{equation}
+
+\begin{aibox}{גזירת $\gamma$ ו-$\beta$ מיחסי הסקאלינג של פישר ומהיפר-סקאלינג}
+בתורת שדות סקאלה-אינווריאנטית, שני מעריכים בלתי-תלויים ($\nu$ ו-$\eta$) קובעים את כל יתר המעריכים הקריטיים באמצעות זהויות סקאלינג מדויקות:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{יחס פישר --- $\gamma = \nu(2-\eta)$:} הסוספטיביליות היא $\chi = \int d^d x\,G(\vec{x}) \sim \int_0^\xi \frac{r^{d-1}\,dr}{r^{d-2+\eta}} \sim \xi^{2-\eta} \propto |r - r_c|^{-\nu(2-\eta)}$. בהצבת $\nu = \frac{1}{2}+\frac{\varepsilon}{12}$ ו-$\eta = O(\varepsilon^2)$ מתקבל
+  \[
+    \gamma = \left(\frac{1}{2} + \frac{\varepsilon}{12}\right)\big(2 - O(\varepsilon^2)\big) = 1 + \frac{\varepsilon}{6} + O(\varepsilon^2)\,.
+  \]
+  \item \textbf{יחס ההיפר-סקאלינג --- $\beta = \frac{\nu}{2}(d - 2 + \eta)$:} מסקאלינג השדה~\eqref{eq:field-scaling-general} במרחק $\xi$ נובע $\langle\phi\rangle \sim \xi^{-(d-2+\eta)/2} \propto |r-r_c|^{\nu(d-2+\eta)/2}$. בהצבת $d = 4 - \varepsilon$ מתקבל
+  \[
+    \beta = \frac{1}{2}\left(\frac{1}{2} + \frac{\varepsilon}{12}\right)\big(2 - \varepsilon + O(\varepsilon^2)\big) = \frac{1}{4}\!\left(2 - \varepsilon + \frac{\varepsilon}{3}\right) + O(\varepsilon^2) = \frac{1}{2} - \frac{\varepsilon}{6} + O(\varepsilon^2)\,.
+  \]
+\end{enumerate}
+שני היחסים משחזרים במדויק את~\eqref{eq:gamma-beta-eps}.
+\end{aibox}
+
+טבלה~\ref{tab:critical-exponents} משווה את ערכי המעריכים הקריטיים בין תורת השדה הממוצע (גינזבורג--לנדאו, המזניחה תנודות באמצעות מזעור $\frac{\delta f}{\delta\phi} = 0 \implies \phi_{\min} = \sqrt{-r/u}$), פיתוח וילסון--פישר בסדר מוביל ב-$\varepsilon = 1$, והערכים המתקבלים מסכימה מחדש מתקדמת של טור ה-$\varepsilon$ בהתאמה מצוינת לניסויי מעבר הפאזה נוזל--גז.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{>{\centering\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{3.1cm} >{\centering\arraybackslash}p{3.4cm} >{\centering\arraybackslash}p{2.3cm} >{\raggedleft\arraybackslash}p{2.9cm}}
+\toprule
+\textbf{סכימה מחדש / ניסוי ($d=3$)} & \textbf{וילסון--פישר ($\varepsilon = 1$)} & \textbf{פיתוח $d = 4 - \varepsilon$} & \textbf{שדה ממוצע (\textenglish{MFT})} & \textbf{מעריך קריטי} \\
+\midrule
+$0.63(2)$ & $\frac{7}{12} \approx 0.583$ & $\frac{1}{2} + \frac{\varepsilon}{12}$ & $0.500$ & אורך קורלציה ($\nu$) \\
+$0.036(2)$ & $\frac{1}{54} \approx 0.019$ & $\frac{\varepsilon^2}{54}$ & $0$ & ממד אנומלי ($\eta$) \\
+$1.238(3)$ & $\frac{7}{6} \approx 1.167$ & $1 + \frac{\varepsilon}{6}$ & $1.000$ & סוספטיביליות ($\gamma$) \\
+$0.325(2)$ & $\frac{1}{3} \approx 0.333$ & $\frac{1}{2} - \frac{\varepsilon}{6}$ & $0.500$ & פרמטר סדר ($\beta$) \\
+\bottomrule
+\end{tabular}
+\caption{השוואת המעריכים הקריטיים של תורת $\phi^4$ הסקלרית (מחלקת האוניברסליות של איזינג ומעבר נוזל--גז): תורת השדה הממוצע, פיתוח וילסון--פישר בסדר מוביל (המוערך ב-$\varepsilon=1$), ותוצאות הסכימה מחדש של טור ה-$\varepsilon$ המותאמות למדידות ניסיוניות ב-$d=3$.}
+\label{tab:critical-exponents}
+\end{table}
+
+\begin{rulebox}{שלושת הישגי היסוד של פיתוח וילסון--פישר}
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{חישוב מעריכים קריטיים מעבר לשדה ממוצע:} הפיתוח מאפשר להביא בחשבון תנודות חזקות באופן מבוקר, ובשילוב סכימה מחדש של סדרים גבוהים ב-$\varepsilon$ מספק דיוק יוצא דופן בהתאמה לניסוי התלת-ממדי.
+  \item \textbf{הדגמה ניצחת של אוניברסליות:} התוצאה מוכיחה כי מערכות מיקרוסקופיות שונות לחלוטין (מגנטים איזינגיים, מעבר נוזל--גז, גזים אטומיים קרים) זורמות לאותה נקודת שבת ומצייתות לאותם מעריכים אוניברסליים גם כששדה ממוצע קורס.
+  \item \textbf{שיטת חישוב כללית:} רעיון ההרחבה הממדית ב-$\varepsilon$ הפך לאחד הכלים המרכזיים לחישוב גדלים מדידים וקורלציות בתורות שדה אינטראקטיביות.
+\end{enumerate}
+\end{rulebox}
+
+\subsection[סכימה מחדש (\textenglish{Resummation}) של טורים אסימפטוטיים: קירובי פאדה ובורל]{סכימה מחדש (\textenglish{Resummation}) של טורים אסימפטוטיים: קירובי פאדה ובורל\timestamp{02:00:50}{7250}}
+
+כדי להבין כיצד ניתן להציב $\varepsilon = 1$ (ערך שאינו קטן) בטור חזקות ולהגיע לדיוק של שלוש ספרות אחרי הנקודה מול הניסוי, נבחן את עקרון ה\textbf{סכימה מחדש} (\textenglish{resummation}). נניח שגדלים פיזיקליים (כגון פונקציית גרין אינטראקטיבית $G(\lambda)$ או מעריך קריטי $\nu(\varepsilon)$) מפותחים כטור הפרעתי:
+\begin{equation}
+  G(\lambda) = \sum_{n=0}^{\infty} \lambda^n G_n\,,
+  \qquad
+  \nu(\varepsilon) = \nu(0) + \varepsilon\,\nu'(0) + \frac{\varepsilon^2}{2}\,\nu''(0) + \cdots\,.
+  \label{eq:perturbative-series}
+\end{equation}
+ברוב תורות השדה האינטראקטיביות (ובכלל זה פיתוח ה-$\varepsilon$), טורים אלו הם \textbf{טורים אסימפטוטיים מתבדרים} (בעלי רדיוס התכנסות אפס), כך שהוספת איברים נוספים מעבר לסדר מסוים אינה משפרת את הקירוב אלא מגדילה את השגיאה.
+
+עם זאת, קצב ההתבדרות של מקדמי הטור מקודד מידע על המבנה האנליטי של הפונקציה המלאה. במקום לחבר את הטור כפשוטו, מניחים אנליטיות ומחפשים המשכה אנליטית באמצעות פונקציות מועמדות:
+\begin{itemize}
+  \item \textbf{סכימה גאומטרית פשוטה:} אם המקדמים מתנהגים בקירוב כ-$G_n \sim (-1)^n G_0^{n+1}$, הצורה הפשוטה ביותר המשחזרת את האיברים הראשונים היא $G(\lambda) \approx \frac{G_0}{1 + \lambda G_0}$, המוגדרת היטב גם מעבר לרדיוס ההתכנסות.
+  \item \textbf{קירובי פאדה (\textenglish{Pad\'e approximants}):} הכללה לפונקציה רציונלית,
+  \begin{equation}
+    G(\lambda) \approx \frac{P_M(\lambda)}{Q_N(\lambda)} = \frac{a_0 + a_1\lambda + \cdots + a_M\lambda^M}{1 + b_1\lambda + \cdots + b_N\lambda^N}\,,
+    \label{eq:pade}
+  \end{equation}
+  שמקדמיה נקבעים כך שפיתוח טיילור שלה יתלכד עם הטור ההפרעתי עד סדר $M+N$.
+  \item \textbf{סכימת בורל (\textenglish{Borel resummation}):} שיטה מתקדמת המחלקת כל מקדם בפקטור $n!$ ליצירת טור מתכנס (התמרת בורל) ולאחר מכן משחזרת את הפונקציה באינטגרל לפלס. שילוב חישובים רב-לולאתיים (עד 5--6 לולאות ב-$\varepsilon$) עם קירובי פאדה--בורל הוא שמאפשר את ההסכמה המדויקת בטבלה~\ref{tab:critical-exponents}.
+\end{itemize}
+
+% ==================== CHAPTER 4 ====================
+\clearpage
+\section{מבוא ל-\textenglish{RG} עבור פרמיונים אינטראקטיביים (גישת שנקר)}
+
+עד כה הפעלנו את חבורת הרנורמליזציה הווילסונית על שדות בוזוניים (תורת $\phi^4$), שבהם האנרגיה הנמוכה ביותר מרוכזת ב\textbf{נקודה אחת} במרחב התנע ($\vec{k} = 0$). כאשר עוברים למערכות של פרמיונים אינטראקטיביים (מתכות ונוזלי פרמי), גאומטריית המצבים הנמוכים משתנה באופן יסודי ודורשת ניסוח מחודש של הליך ה-\textenglish{RG}.
+
+\subsection[משפט לטינג'ר והקושי ביישום \textenglish{RG} וילסוני רגיל על משטח פרמי]{משפט לטינג'ר והקושי ביישום \textenglish{RG} וילסוני רגיל על משטח פרמי\timestamp{02:05:45}{7545}}
+
+עבור גז פרמיונים בעל יחס דיספרסיה פרבולי $\varepsilon_{\vec{p}} = \frac{p^2}{2m}$ (או כללי יותר), עקרון האיסור של פאולי מאכלס את כל המצבים עד לאנרגיית פרמי $\varepsilon_F$, ויוצר \textbf{ים פרמי} המוקף על-ידי \textbf{משטח פרמי} מממד $d-1$ (מעגל ברדיוס $k_F$ ב-$d=2$, או ספירה ב-$d=3$). בגז חופשי, הנפח הכלוא בתוך משטח פרמי קובע ישירות את צפיפות החלקיקים $n$.
+
+\begin{defbox}{משפט לטינג'ר (\textenglish{Luttinger's Theorem})}
+כל עוד המערכת הפרמיונית האינטראקטיבית נותרת בפאזת נוזל פרמי (כלומר ללא שבירת סימטריה ספונטנית וללא קריסת משטח פרמי), הנפח במרחב התנע הכלוא בתוך משטח פרמי המדויק (המוגדר על-ידי הקטבים של פונקציית גרין המלאה באנרגיה אפס) \textbf{אינו משתנה כלל בנוכחות אינטראקציות}, ונותר קבוע ונקבע בלעדית על-ידי צפיפות החלקיקים $n$:
+\begin{equation}
+  n = g_s \int_{\mathcal{V}_{\mathrm{FS}}} \frac{d^d p}{(2\pi)^d}\,,
+  \label{eq:luttinger-theorem}
+\end{equation}
+כאשר $g_s$ הוא ניוון הספין ו-$\mathcal{V}_{\mathrm{FS}}$ הוא נפח ים פרמי.
+\end{defbox}
+
+\begin{aibox}{פונקציונל לטינג'ר--וארד והבחנה מנוזל לטינג'ר חד-ממדי}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{עקרון ההוכחה של משפט לטינג'ר:} לטינג'ר ווארד ניסחו פונקציונל אנרגיה חופשית $\Omega[G]$ של פונקציית גרין האינטראקטיבית המלאה $G$, אשר נגזרתו לפי הפוטנציאל הכימי נותנת את מספר החלקיקים, $N = -\frac{\partial\Omega}{\partial\mu}$. כיוון ש-$\mu$ נכנס לתורה רק דרך פונקציית גרין החופשית $G_0^{-1}$, וריאציית הפונקציונל האינטראקטיבי מתאפסת ומשאירה את הקשר~\eqref{eq:luttinger-theorem} בלתי-רגיש לאינטראקציות.
+  \item \textbf{הבחנה מושגית:} משפט לטינג'ר (התקף לנוזלי פרמי ב-$d \ge 2$) הוא תוצאה שונה לחלוטין מתורת \textbf{נוזל טומונגה--לטינג'ר} החד-ממדית ($d=1$), שבה אין קוואזי-חלקיקים פרמיוניים והעירורים האלמנטריים הם אופני צפיפות בוזוניים.
+\end{itemize}
+\end{aibox}
+
+ממשפט לטינג'ר נובע מיד מדוע הליך ה-\textenglish{RG} הווילסוני הרגיל נכשל עבור פרמיונים: אילו היינו מבצעים אינטגרציה על תנעים גבוהים $\Lambda/b < |\vec{p}| < \Lambda$ ומותחים את מרחב התנע מן הראשית לפי $\vec{p}' = b\vec{p}$ ($b > 1$), היינו \textbf{מנפחים את רדיוס משטח פרמי} ל-$k'_F = b k_F$ (ראו המעגל האפור המקווקו באיור~\ref{fig:shankar-shell} (סעיף \textenglish{(b)})). טרנספורמציה כזו הייתה ממפה את המערכת לצפיפות חלקיקים שונה לחלוטין ואינה משמרת את מבנה התורה סביב מצב היסוד.
+
+\subsection[קטיעה יחסית למשטח פרמי, גבול $\Lambda \ll k_F$ והקשר לנוזל פרמי]{קטיעה יחסית למשטח פרמי, גבול $\Lambda \ll k_F$ והקשר לנוזל פרמי\timestamp{02:12:15}{7935}}
+
+הפתרון לבעיה זו פותח על-ידי \textenglish{R.\ Shankar (Rev.\ Mod.\ Phys.\ 66, 129, 1994)}: באנרגיות נמוכות, כל המצבים העמוקים בתוך ים פרמי "קפואים" עקב עקרון פאולי, והעירורים הפיזיקליים הפעילים היחידים הם זוגות חלקיק--חור בקרבת משטח פרמי. לפיכך, במקום לקטוע את התנע ביחס לראשית $\vec{p} = 0$, מגדירים את \textbf{קטיעת התנע $\Lambda$ ביחס למשטח פרמי עצמו}:
+\begin{equation}
+  k_F - \Lambda < |\vec{p}| < k_F + \Lambda\,,
+  \qquad
+  k \equiv |\vec{p}| - k_F \in [-\Lambda, \Lambda]\,,
+  \qquad
+  \Lambda \ll k_F\,.
+  \label{eq:shankar-shell}
+\end{equation}
+בדרך זו מתקבלת קליפת תנע דקה בעובי $2\Lambda$ המקיפה את משטח פרמי (איור~\ref{fig:shankar-shell}), ובגבול $\Lambda \ll k_F$ ניתן ללנאר את יחס הדיספרסיה סביב אנרגיית פרמי:
+\begin{equation}
+  \varepsilon(\vec{p}) - \varepsilon_F \approx v_F\,(|\vec{p}| - k_F) = v_F\,k\,,
+  \label{eq:linearized-fermi}
+\end{equation}
+כך שחלון האנרגיות הפעילות הוא $[\varepsilon_F - v_F\Lambda,\; \varepsilon_F + v_F\Lambda]$. תחת גיסוי, מצמצמים את עובי הקליפה $\Lambda \to \Lambda/b$ ומותחים אך ורק את הרכיב הרדיאלי $k' = b k$, בעוד \textbf{רדיוס משטח פרמי $k_F$ נותר קבוע לחלוטין}.
+
+\begin{figure}[H]
+  \centering
+  \begin{english}
+    \includegraphics[width=0.98\textwidth]{figures/fig_shankar_shell.pdf}
+  \end{english}
+  \caption{בניית קליפת התנע של שנקר סביב משטח פרמי. (סעיף \textenglish{(a)}) יחס הדיספרסיה הפרבולי $\varepsilon(p) = p^2/(2m)$ (כחול), ים פרמי המאוכלס מתחת ל-$\varepsilon_F$ (אדום), והלינאריזציה $\varepsilon_F + v_F k$ (קו כתום מקווקו) בחלון האנרגיה הדק $\varepsilon_F \pm v_F\Lambda$ (רצועה כתומה). (סעיף \textenglish{(b)}) מרחב התנע הדו-ממדי: קליפת התנע הדקה בעובי $2\Lambda \ll k_F$ (טבעת כתומה) סביב משטח פרמי $|\vec{p}| = k_F$ (אדום), ופירוק התנע $\vec{p} = (k_F + k)\hat{n}(\theta)$ (חץ כחול). המעגל האפור המקווקו מדגים מדוע מתיחה וילסונית רגילה $\vec{p}' = b\vec{p}$ הייתה מנפחת את $k_F$ ל-$b k_F$ ומשנה את צפיפות החלקיקים בניגוד למשפט לטינג'ר.}
+  \label{fig:shankar-shell}
+\end{figure}
+
+\paragraph{פילוסופיית הגבול $\Lambda \ll k_F$ והקשר לנוזל פרמי של לנדאו:}
+מדוע מתחילים את ה-\textenglish{RG} דווקא בגבול $\Lambda \ll k_F$ ולא בקטיעה מיקרוסקופית מסדר $\Lambda \sim k_F$?
+\begin{itemize}
+  \item \textbf{הבדל מקטיעת דביי ($\omega_D$):} בקטיעת דביי עבור פונונים, הקטיעה מגלמת את רוחב הפס המיקרוסקופי של גבול אזור ברילואן. כאן, לעומת זאת, הבחירה $\Lambda \ll k_F$ אינה קטיעה סריגית אלא בחירת נקודת פתיחה אפקטיבית: אם מתחילים מ-$\Lambda \sim k_F$, הזרימה יוצרת אינטראקציות מורכבות ותלויות-תנע שאין דרך שיטתית להזניחן. לעומת זאת, ברגע שמגיעים לגבול $\Lambda \ll k_F$, שדה האופרטורים מתארגן מחדש למבנה אוניברסלי מבוקר. במתכת טיפוסית $\varepsilon_F \sim 10\,\mathrm{eV}$ ו-$k_F^{-1}$ הוא בסדר גודל תת-ננומטרי, כך שעדיין נותרים סדרי גודל רבים לזרימה מ-$\Lambda \ll k_F$ עד לסקאלות מקרוסקופיות (מיקרונים ומילימטרים).
+  \item \textbf{הקשר לנוזל פרמי של לנדאו:} תהליך הרנורמליזציה מן הסקאלה המיקרוסקופית עד ל-$\Lambda \ll k_F$ "מלביש" כל חלקיק בענן מיסוך של עירורי חלקיק--חור התלוי בכיוון התנע. ברוח זו ניסח לנדאו באופן פנומנולוגי את האנרגיה האפקטיבית של נוזל פרמי:
+  \begin{equation}
+    H_{\mathrm{FL}} = \sum_{\vec{k}} (\varepsilon_{\vec{k}} - \mu)\,\delta n_{\vec{k}} + \frac{1}{2}\sum_{\vec{k},\vec{k}'} f(\vec{k},\vec{k}')\,\delta n_{\vec{k}}\,\delta n_{\vec{k}'}\,,
+    \qquad
+    \delta n_{\vec{k}} = c^\dagger_{\vec{k}} c_{\vec{k}} - \langle c^\dagger_{\vec{k}} c_{\vec{k}}\rangle\,.
+    \label{eq:landau-fl}
+  \end{equation}
+  בניגוד לפוטנציאל דו-גופי חשוף התלוי בהעברת התנע $\vec{q}$ בלבד, אינטראקציית הפיזור הקדמי $f(\vec{k},\vec{k}')$ היא בעלת העברת תנע אפס ($\vec{q}=0$) אך תלויה בנפרד בכיווני $\vec{k}$ ו-$\vec{k}'$ עקב ענני הקוואזי-חלקיקים המולבשים. מטרת ה-\textenglish{RG} של שנקר היא לגזור תמונה אוניברסלית זו (ואת אי-היציבויות האפשריות שלה, כגון מוליכות-על) מכל נקודת פתיחה בקליפה $\Lambda \ll k_F$.
+  \item \textbf{תפקיד ממד המרחב:} אף שהתנע הרדיאלי $k$ סביב משטח פרמי נראה "חד-ממדי", ב-$d \ge 2$ הגאומטריה של משטח פרמי מטילה אילוצי מרחב-פאזה חזקים המייצבים את נקודת השבת של נוזל פרמי. ב-$d=1$, לעומת זאת, משטח פרמי מצטמצם לשתי נקודות בלבד ($\pm k_F$), אילוצי מרחב הפאזה נעלמים, ונקודת השבת של נוזל פרמי אינה יציבה.
+\end{itemize}
+
+טבלה~\ref{tab:boson-vs-fermion-rg} מסכמת את ההבדלים המבניים בין ה-\textenglish{RG} הווילסוני של תורת $\phi^4$ לבין גישת שנקר לפרמיונים.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{5.6cm} >{\raggedleft\arraybackslash}p{5.5cm} >{\raggedleft\arraybackslash}p{3.7cm}}
+\toprule
+\textbf{\textenglish{RG} של שנקר לפרמיונים ($d \ge 2$)} & \textbf{\textenglish{RG} וילסוני לבוזונים ($\phi^4$)} & \textbf{מאפיין} \\
+\midrule
+משטח פרמי מממד $d-1$ ($|\vec{p}| = k_F$) & נקודה יחידה בראשית ($\vec{k} = 0$) & יריעת המצבים הנמוכים \\
+קליפה דקה $k_F - \Lambda < |\vec{p}| < k_F + \Lambda$ ($\Lambda \ll k_F$) & כדור מלא $|\vec{k}| < \Lambda$ סביב הראשית & הגדרת הקטיעה \\
+מתיחה רדיאלית בלבד: $k' = b k$ (בעוד $k_F$ קבוע) & מתיחה איזוטרופית מן הראשית: $\vec{k}' = b\vec{k}$ & טרנספורמציית המתיחה \\
+שימור נפח ים פרמי (משפט לטינג'ר) & אין שימור צפיפות קבועה & אילוץ מרכזי \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין הליך ה-\textenglish{RG} הווילסוני בתורת $\phi^4$ לבין גישת שנקר לפרמיונים אינטראקטיביים.}
+\label{tab:boson-vs-fermion-rg}
+\end{table}
+
+\subsection[ניסוח הפעולה הפרמיונית האפקטיבית ב-$d=2$ ואילוץ הקליפה]{ניסוח הפעולה הפרמיונית האפקטיבית ב-$d=2$ ואילוץ הקליפה $\Theta(\Lambda - |k_4|)$\timestamp{02:28:30}{8910}}
+
+נתמקד מעתה במערכת פרמיונית דו-ממדית ($d = 2$) בעלת משטח פרמי מעגלי ברדיוס $k_F$ (ההתנהגות ב-$d=3$ דומה מהותית). כל תנע בקליפת פרמי נרשם בקואורדינטות קוטביות כ-
+\begin{equation}
+  \vec{p}_j = (k_F + k_j)\,\hat{n}(\theta_j)\,,
+  \qquad
+  k_j \in [-\Lambda, \Lambda]\,,
+  \qquad
+  \theta_j \in [0, 2\pi)\,,
+  \label{eq:polar-fermi-momentum}
+\end{equation}
+כאשר $\hat{n}(\theta_j) = (\cos\theta_j, \sin\theta_j)$ הוא וקטור היחידה בכיוון הזווית $\theta_j$. מכיוון ש-$\Lambda \ll k_F$, אלמנט הנפח הקוטבי $p\,dp\,d\theta = (k_F + k)\,dk\,d\theta$ מתקרב היטב ל-$k_F\,dk\,d\theta$.
+
+הפעולה הגאוסית החופשית (נקודת השבת החופשית) במרחב תדירויות מטסוברה $\omega$ והתנע היחסי $(k,\theta)$ היא
+\begin{equation}
+  S_0 = \int_{-\infty}^{\infty} \frac{d\omega}{2\pi} \int_{-\Lambda}^{\Lambda} \frac{dk}{2\pi} \int_{0}^{2\pi} \frac{k_F\,d\theta}{2\pi} \sum_{\sigma} \bar{\psi}_\sigma(\omega, k, \theta)\,\underbrace{\big(i\omega - v_F k\big)}_{G_0^{-1}(\omega,k)}\,\psi_\sigma(\omega, k, \theta)\,,
+  \label{eq:shankar-S0}
+\end{equation}
+כאשר $\bar{\psi}_\sigma, \psi_\sigma$ הם שדות גרסמן פרמיוניים בעלי ספין $\sigma$, והביטוי בסוגריים הוא פונקציית גרין החופשית ההפוכה $G_0^{-1}(\omega,k) = i\omega - v_F k$ (שכן פונקציית הקורלציה $\langle\psi\bar{\psi}\rangle_0 = G_0$ מתקבלת מהיפוך התבנית הריבועית בפעולה, כפי שעולה מפורמליזם אינטגרלי המסלול).
+
+איבר האינטראקציה הכללי ביותר בין ארבעה פרמיונים (פיזור דו-גופי $1 + 2 \to 3 + 4$) נרשם כך:
+\begin{equation}
+  S_I = \frac{1}{(2!)^2} \int_{k,\omega,\theta} \bar{\psi}(4)\,\bar{\psi}(3)\,\psi(2)\,\psi(1)\, u(4, 3, 2, 1)\,,
+  \label{eq:shankar-SI}
+\end{equation}
+בסימון המקוצר $\psi(j) \equiv \psi(\omega_j, k_j, \theta_j)$ (ועם גורם הסימטריה הנוח $\frac{1}{(2!)^2}$). לאחר ביצוע האינטגרציה על פונקציות הדלתא של שימור האנרגיה והתנע, התדירות והתנע של החלקיק הרביעי נקבעים לחלוטין על-ידי שלושת הראשונים:
+\begin{equation}
+  \omega_4 = \omega_1 + \omega_2 - \omega_3\,,
+  \qquad
+  \vec{p}_4 = \vec{p}_1 + \vec{p}_2 - \vec{p}_3\,,
+  \label{eq:fermion-conservation}
+\end{equation}
+כך שמדד האינטגרציה ב-\eqref{eq:shankar-SI} הוא
+\begin{equation}
+  \int_{k,\omega,\theta} \;\equiv\; \left(\prod_{j=1}^{3} \int_{0}^{2\pi} \frac{d\theta_j}{2\pi} \int_{-\Lambda}^{\Lambda} \frac{dk_j}{2\pi} \int_{-\infty}^{\infty} \frac{d\omega_j}{2\pi}\right) \Theta\big(\Lambda - |k_4|\big)\,,
+  \label{eq:shankar-measure}
+\end{equation}
+כאשר $k_4 = |\vec{p}_4| - k_F = \big|(k_F + k_1)\hat{n}(\theta_1) + (k_F + k_2)\hat{n}(\theta_2) - (k_F + k_3)\hat{n}(\theta_3)\big| - k_F$.
+
+\begin{rulebox}{תפקיד פונקציית המדרגה $\Theta(\Lambda - |k_4|)$}
+אף ש-$k_1, k_2, k_3$ מוגבלים כולם לקליפה הדקה $[-\Lambda,\Lambda]$, סכום הווקטורים $\vec{p}_1 + \vec{p}_2 - \vec{p}_3$ עלול בנקל לחרוג הרחק מחוץ לקליפת פרמי (עד לגודל $3k_F$, כלומר $|k_4| \gg \Lambda$). פונקציית המדרגה $\Theta(\Lambda - |k_4|)$ כופה את הדרישה שגם החלקיק הרביעי יישאר בתוך קליפת התנע המותרת. אילוץ גאומטרי זה ממיין את כל הפיזורים המותרים בגבול $\Lambda/k_F \to 0$ לשלושה ערוצים בלבד (פיזור ישיר, פיזור חילוף וערוץ \textenglish{BCS}), שניתוח ה-\textenglish{RG} שלהם יידון בהרצאה הבאה.
+\end{rulebox}
+
+\end{document}

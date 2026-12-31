@@ -1,0 +1,601 @@
+% ==================== CHAPTER 08 (הרצאות 11-12) ====================
+\renewcommand{\lectureurl}{https://www.youtube.com/watch?v=XUgmGImpWLI}
+\graphicspath{{../הרצאות 11-12/}}
+\renewcommand{\fslash}[1]{\slashed{#1}}
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\providecommand{\urleleven}{}
+\renewcommand{\urleleven}{https://www.youtube.com/watch?v=LGvL8QhHpRQ}
+\providecommand{\urltwelve}{}
+\renewcommand{\urltwelve}{https://www.youtube.com/watch?v=XUgmGImpWLI}
+\providecommand{\tseleven}{}
+\renewcommand{\tseleven}[1]{\timestampfor{\urleleven}{L11}{#1}}
+\providecommand{\tstwelve}{}
+\renewcommand{\tstwelve}[1]{\timestampfor{\urltwelve}{L12}{#1}}
+\lecturechapter{פרק~\textenglish{8} (הרצאות~\textenglish{11--12})}{משוואות דיפרנציאליות סטוכסטיות (\textenglish{SDE}): וינר, איטו וסטרטונוביץ'}{משוואות דיפרנציאליות סטוכסטיות (\textenglish{SDE}):\\[0.15em]תהליך וינר, איטו מול סטרטונוביץ', קריטריון קלי ולמת איטו}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{הילוך אקראי, מומנטים גאוסיים ושינוי קנה מידה:} להילוך אקראי בדיד $x(t+\Delta t)=x(t)+\eta_t\Delta t$ עם $\overline{\eta_i}=0$ ושונות סופית $\overline{\eta_i\eta_j}=\sigma^2\delta_{ij}$, ההעתק המצטבר $\Delta X(T)=\sum_{i=1}^{T/\Delta t}\eta_i\Delta t$ מתכנס להתפלגות גאוסית שמומנטיה $\overline{\Delta X^p}=(p-1)!!\,(\overline{\Delta X^2})^{p/2}$ עבור $p$ זוגי (ואפס לאי-זוגי), עם $\overline{\Delta X^2}=\Delta t\,T\,\sigma^2$. שמירה על אותה התפלגות בעת הקטנת הצעד $\Delta t \to \Delta t/\alpha$ מחייבת הגדלת משרעת הרעש $\sigma \to \sqrt{\alpha}\,\sigma$.
+  \item \textbf{תהליך וינר, משוואת לנז'בן ושורש צעד הזמן:} בגבול הזמן הרציף $\Delta t \to 0$ מתקבל רעש לבן $\overline{\eta(t)\eta(t')}=\delta(t-t')$ ותהליך וינר $W(t)$ שצירי מסלוליו רציפים אך אינם גזירים בשום נקודה. במשוואת לנז'בן $\dot{x}=\sigma\eta(t)$ (בכתיב מתמטי: $dx=\sigma\,dW$), האינטגרציה הנומרית מתקדמת בפסיעות $\sqrt{\Delta t}$ ולא $\Delta t$: \mbox{$x(t+\Delta t)=x(t)+\sigma\sqrt{\Delta t}\,\mathcal{N}(0,1)$}, והתפלגות $x(T)$ אינה תלויה בבחירת $\Delta t$.
+  \item \textbf{כשל אינטגרציית רימן והפיצול בין איטו לסטרטונוביץ':} בדומה לפרדוקס $\pi=4$ (מדרגות שמתכנסות למעגל תוך שימור היקף $8$), חוסר הגזירות של תהליך וינר מונע התכנסות יחידה של סכומי רימן. ברעש כפלי $\dot{x}=\sigma\eta(t)x$, הערכת $x$ בתחילת הצעד (\textbf{איטו}: $x_{k+1}=x_k(1+\delta_{k+1})$) ובאמצעו (\textbf{סטרטונוביץ'}: $x_{k+1}=x_k\frac{1+\delta_{k+1}/2}{1-\delta_{k+1}/2}$) מתכנסות לתוצאות פיזיקליות שונות גם בגבול $\Delta t\to 0$; הבחירה ביניהן נקבעת מתוך הדינמיקה המיקרוסקופית.
+  \item \textbf{קריטריון קלי ותוחלת מול הון אופייני:} בתהליכים כפליים, מקסום התוחלת האריתמטית עלול להוביל להתרוששות כמעט ודאית בשל מאורעות קיצון נדירים אקספוננציאלית. האסטרטגיה האופטימלית לטווח ארוך (קריטריון קלי) ממקסמת את קצב הצמיחה הלוגריתמי $g(z)=p\ln(1+z)+q\ln(1-z)$ ומניבה שבר השקעה $z^*=p-q$. ההבחנה בין הילוך מאוזן במרחב $x$ (איטו) לבין הילוך מאוזן במרחב $\ln x$ (סטרטונוביץ') משקפת את אותו פער בין ממוצע אריתמטי להון אופייני.
+  \item \textbf{אוילר--מרויאמה, למת איטו ותנועה בראונית גאומטרית:} למד"ס הכללית $\dot{x}=g(x,t)+f(x,t)\eta(t)$, סכמת אוילר--מרויאמה (במובן איטו) היא $x(t+\Delta t)=x(t)+g\Delta t+\sqrt{\Delta t}\,f\,\mathcal{N}(0,1)$. תחת החלפת משתנים $y(x)$ חלה \textbf{למת איטו}: $\dot{y}=(gy'+\frac{1}{2}f^2 y'')+fy'\eta(t)$. בתנועה בראונית גאומטרית $\dot{x}=\lambda x+\mu x\eta(t)$ (מודל בלק--שולס), הצבת $y=\ln x$ מניבה פתרון אנליטי מדויק $x(T)=x_0\exp[(\lambda-\frac{1}{2}\mu^2)T+\mu\sqrt{T}\,\mathcal{N}(0,1)]$.
+\end{itemize}
+\end{glancebox}
+
+\clearpage
+\pagestyle{fancy}
+
+\section{הילוך אקראי, מומנטים גאוסיים ומשפט הגבול המרכזי}
+
+לאחר הדיון במשוואות דיפרנציאליות רגילות (\textenglish{ODE}) ובמשוואות דיפרנציאליות חלקיות (\textenglish{PDE}), המשפחה השלישית והמרכזית של משוואות דינמיות בפיזיקה חישובית היא \textbf{משוואות דיפרנציאליות סטוכסטיות (\textenglish{SDE})} — משוואות שבהן קצב השינוי של המערכת כולל איבר אקראי המוגרל מחדש בכל רגע. נקודת המוצא הטבעית להבנת המבנה המתמטי והנומרי של משוואות אלה היא \textbf{ההילוך האקראי (\textenglish{Random Walk})} והתיאור המיקרוסקופי של \textbf{התנועה הבראונית\index{IDX0173}}.
+
+\subsection[הילוך אקראי ותנועה בראונית כמשוואה סטוכסטית בדידה]{הילוך אקראי ותנועה בראונית כמשוואה סטוכסטית בדידה\tseleven{01:03:20}}
+
+מקורה הפיזיקלי של התנועה הבראונית בתצפיתו של רוברט בראון בתנועה הבלתי-סדורה של גרגירים מיקרוסקופיים בטיפת מים (תופעה שמתקיימת גם בדגימות עתיקות הכלואות בענבר ואינה ביולוגית). המנגנון המיקרוסקופי הוא התנגשויות אקראיות ובלתי פוסקות של מולקולות הנוזל בחלקיק: במשך פרק זמן קצר אופייני $\Delta t$ — \textbf{זמן המהלך החופשי הממוצע (\textenglish{mean free time})}, שערכו בנוזלים הוא מסדר $10^{-14}$ עד $10^{-12}\;\mathrm{s}$ — נע החלקיק במהירות אקראית קבועה, ולאחר מכן סופג התנגשות נוספת המשנה את מהירותו באופן אקראי.
+
+בממד אחד ניתן לנסח פרוצדורה זו כמשוואה דיפרנציאלית סטוכסטית בדידה עבור מיקום החלקיק $x(t)$ (המתחיל ב-$x(0)=0$):
+\begin{equation}
+  \dot{x} = \eta_t, \qquad x(t + \Delta t) = x(t) + \eta_t\,\Delta t.
+  \label{eq:rw_step}
+\end{equation}
+בכל מרווח זמן $\Delta t$ מוגרלת המהירות האקראית $\eta_t$ מחדש ובלתי תלויה בהגרלות הקודמות, מתוך התפלגות הסתברות כלשהי $P(\eta)$ (לאו דווקא הטלת מטבע $\eta\in\{-1,+1\}$). כדי שהדינמיקה תהיה חסרת סחיפה ותציית לסטטיסטיקה גאוסית בגבול הזמנים הארוכים, מניחים שלוש הנחות יסוד על המשתנים האקראיים $\{\eta_i\}$:
+\begin{align}
+  \overline{\eta_i} &= 0, \label{eq:eta_mean} \\
+  \overline{\eta_i \eta_j} &= \mathrm{Var}(\eta)\,\delta_{ij} \equiv \sigma^2\,\delta_{ij}, \label{eq:eta_corr} \\
+  \mathrm{Var}(\eta) &< \infty. \label{eq:eta_finvar}
+\end{align}
+התנאי~\eqref{eq:eta_mean} מבטיח סימטריה בין ימין לשמאל והיעדר סחיפה (\textenglish{drift}) מכוונת; אילו היה $\overline{\eta}\neq 0$, הייתה מתלבשת על ההילוך האקראי תנועה שיטתית במהירות קבועה $\overline{\eta}$. התנאי~\eqref{eq:eta_corr} מבטא חוסר קורלציה בין התנגשויות שונות (כאשר עבור תוחלת אפס מתקיים $\mathrm{Var}(\eta) = \overline{\eta^2} - (\overline{\eta})^2 = \overline{\eta^2} = \sigma^2$). אם קיימת קורלציה בין מכות סמוכות, יש להגדיל את סקאלת הזמן האפקטיבית $\Delta t$ עד להיעלמות הקורלציה.
+
+התנאי השלישי~\eqref{eq:eta_finvar} — קיום \textbf{שונות סופית\index{IDX0028}} — הוא תנאי הכרחי למשפט הגבול המרכזי ואינו מתקיים בכל התפלגות נורמליזבילית. דוגמה נגדית מרכזית היא \textbf{התפלגות קושי (\textenglish{Cauchy distribution})}:
+\begin{equation}
+  P(\eta)\,d\eta = \frac{1}{\pi}\,\frac{d\eta}{1 + \eta^2}, \qquad \eta \in (-\infty,\infty).
+  \label{eq:cauchy}
+\end{equation}
+התפלגות זו מנורמלת היטב ($\int_{-\infty}^{\infty}P(\eta)\,d\eta = 1$) וסימטרית סביב אפס, אך זנבותיה דועכים באיטיות אלגברית כ-$1/(\pi\eta^2)$, ולכן המומנט השני שלה מתבדר:
+\begin{equation}
+  \overline{\eta^2} = \frac{1}{\pi}\int_{-\infty}^{\infty}\frac{\eta^2}{1+\eta^2}\,d\eta = \infty,
+  \label{eq:cauchy_div}
+\end{equation}
+מאחר שהאינטגרנד שואף ל-$1$ עבור $|\eta|\to\infty$. בהיעדר שונות סופית, סכום של משתני קושי רבים אינו מתכנס להתפלגות גאוסית אלא נותר מפולג כהתפלגות קושי (איור~\ref{fig:clt_cauchy_scaling}, סעיף~\textenglish{(a)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_clt_cauchy_scaling.pdf}
+\end{english}
+\caption{\textbf{(a)} השוואה בין צפיפות ההסתברות הגאוסית התקנית (כחול) לבין התפלגות קושי (אדום מקווקו): הזנבות הכבדים של קושי (מודגשים בכתום) גורמים להתבדרות השונות $\overline{\eta^2}=\infty$ ולשבירת משפט הגבול המרכזי. \textbf{(b)} צפיפות ההעתק המצטבר $\Delta X(T)$ בזמן קבוע $T=10$: הקטנת $\Delta t \to \Delta t/2$ ללא שינוי $\sigma$ מצרה את ההתפלגות (אדום מקווקו), ואילו הגדלת המשרעת $\sigma \to \sqrt{2}\sigma$ (עיגולים כתומים) משחזרת בדיוק את ההתפלגות המקורית (כחול).}
+\label{fig:clt_cauchy_scaling}
+\end{figure}
+
+\subsection[חישוב המומנטים והתכנסות להתפלגות גאוסית (משפט הגבול המרכזי)]{חישוב המומנטים והתכנסות להתפלגות גאוסית (משפט הגבול המרכזי)\tseleven{01:10:40}}
+
+נתבונן בפרק זמן מקרוסקופי ארוך $T \gg \Delta t$, המחולק ל-$N = T/\Delta t$ מקטעים שווים באורך $\Delta t$. ההעתק המצטבר $\Delta X(T) \equiv X(T) - X(0)$ (כאשר $X(0)=0$) הוא סכום ההעתקים האלמנטריים:
+\begin{equation}
+  \Delta X(T) = \sum_{i=1}^{N} \eta_i\,\Delta t = \Delta t \sum_{i=1}^{T/\Delta t} \eta_i.
+  \label{eq:x_sum}
+\end{equation}
+מליניאריות התוחלת ומ-\eqref{eq:eta_mean} מתקבל מיד כי המומנט הראשון מתאפס:
+\begin{equation}
+  \overline{\Delta X(T)} = \Delta t \sum_{i=1}^{N} \overline{\eta_i} = 0.
+  \label{eq:x_mean}
+\end{equation}
+לחישוב המומנט השני (השווה לשונות, שכן $\overline{\Delta X}=0$), מעלים את הסכום~\eqref{eq:x_sum} בריבוע באמצעות שני אינדקסי סכימה עצמאיים $i,j$:
+\begin{equation}
+  \mathrm{Var}(\Delta X) = \overline{\Delta X^2(T)}
+  = \overline{\left(\sum_{i=1}^{N}\eta_i\Delta t\right)\left(\sum_{j=1}^{N}\eta_j\Delta t\right)}
+  = (\Delta t)^2 \sum_{i=1}^{N}\sum_{j=1}^{N} \overline{\eta_i \eta_j}.
+  \label{eq:x2_double}
+\end{equation}
+מכיוון שהמהירויות בזמנים שונים $i \neq j$ הן בלתי תלויות סטטיסטית, צפיפות ההסתברות המשותפת מתפרקת למכפלה $P(\eta_i,\eta_j)=P(\eta_i)P(\eta_j)$, ולכן $\overline{\eta_i\eta_j}=\overline{\eta_i}\,\overline{\eta_j}=0$ לכל $i\neq j$. האיברים היחידים התורמים לסכום הם איברי האלכסון $i=j$, כלומר הצבת~\eqref{eq:eta_corr} הורגת סכימה אחת ומניבה:
+\begin{equation}
+  \overline{\Delta X^2(T)} = (\Delta t)^2 \sum_{i=1}^{N}\sum_{j=1}^{N} \sigma^2\,\delta_{ij}
+  = (\Delta t)^2 N \sigma^2 = \Delta t\,T\,\sigma^2.
+  \label{eq:x2_result}
+\end{equation}
+זוהי תכונת היסוד של תנועה דיפוזיבית: השונות גדלה ליניארית בזמן $T$, ולכן סטיית התקן האופיינית גדלה כשורש הזמן ($\sqrt{\overline{\Delta X^2}} \propto \sqrt{T}$).
+
+ניתן להכליל את שיטת האינדקסים לכל מומנט מסדר $p$. עבור $p=3$:
+\begin{equation}
+  \overline{\Delta X^3(T)} = (\Delta t)^3 \sum_{i,j,k=1}^{N} \overline{\eta_i \eta_j \eta_k} = 0.
+  \label{eq:x3_zero}
+\end{equation}
+הסיבה היא ששלוש האפשרויות לחפיפת אינדקסים מתאפסות כולן: אינדקסים שונים לגמרי מניבים $\overline{\eta_i}\,\overline{\eta_j}\,\overline{\eta_k}=0$; זוג שווה ואינדקס שלישי שונה מניבים $\overline{\eta_i^2}\,\overline{\eta_k}=0$; ושלושה אינדקסים זהים מניבים $\overline{\eta_i^3}=0$ עבור התפלגות סימטרית (וגם עבור התפלגות לא סימטרית בעלת מומנט שלישי סופי, תרומת האלכסון בטלה אסימפטוטית כ-$1/\sqrt{N}$). באופן זהה מתאפסים כל המומנטים האי-זוגיים.
+
+עבור המומנט הרביעי $p=4$,
+\begin{equation}
+  \overline{\Delta X^4(T)} = (\Delta t)^4 \sum_{i,j,k,l=1}^{N} \overline{\eta_i \eta_j \eta_k \eta_l},
+  \label{eq:x4_sum}
+\end{equation}
+כל איבר שבו אחד האינדקסים מופיע פעם יחידה מתאפס. האיברים השולטים (מסדר $N^2$) מתקבלים כאשר ארבעת האינדקסים מתחלקים לשני זוגות שווים ושונים זה מזה. קיימים בדיוק \textbf{שלושה זיווגים\index{IDX0029}} כאלה:
+\begin{equation*}
+  (i=j,\; k=l), \qquad (i=k,\; j=l), \qquad (i=l,\; j=k).
+\end{equation*}
+כל זיווג תורם $N(N-1)\,\overline{\eta_i^2}\,\overline{\eta_k^2} = N(N-1)\sigma^4$, בעוד שמספר הקומבינציות שבהן כל ארבעת האינדקסים שווים ($i=j=k=l$) הוא רק $N$. לפיכך, בגבול $N \gg 1$:
+\begin{equation}
+  \overline{\Delta X^4(T)} = (\Delta t)^4 \Bigl[3N(N-1)\sigma^4 + N\,\overline{\eta^4}\Bigr]
+  \xrightarrow{N\to\infty} 3\bigl((\Delta t)^2 N \sigma^2\bigr)^2 = 3\bigl(\overline{\Delta X^2(T)}\bigr)^2.
+  \label{eq:x4_result}
+\end{equation}
+באופן כללי, לכל $p$ זוגי קיימות $(p-1)!! = 1\cdot 3\cdot 5\cdots(p-1)$ דרכים לזווג $p$ אינדקסים לזוגות (משפט ויק / איסרליס), בעוד שכל הצירופים בעלי חפיפות מסדר גבוה מ-2 נדחקים בלפחות חזקה אחת של $1/N$.
+
+\begin{defbox}[breakable=false]{מומנטי ההעתק והתכנסות להתפלגות גאוסית (משפט הגבול המרכזי)}
+בגבול מספר צעדים גדול $N = T/\Delta t \to \infty$ ותחת התנאים $\overline{\eta}=0$ ו-$\mathrm{Var}(\eta)=\sigma^2 < \infty$, כל מומנטי ההעתק המצטבר $\Delta X(T)$ מקיימים:
+\begin{equation}
+  \overline{\Delta X^p(T)} =
+  \begin{cases}
+    0, & \hebmath{$p$ אי-זוגי,} \\[4pt]
+    (p-1)!!\,\bigl(\overline{\Delta X^2(T)}\bigr)^{p/2}, & \hebmath{$p$ זוגי.}
+  \end{cases}
+  \label{eq:clt_moments}
+\end{equation}
+נוסחת מומנטים זו מאפיינת באופן יחיד התפלגות גאוסית (נורמלית) ממורכזת:
+\begin{equation}
+  \Delta X(T) \sim \mathcal{N}\!\left(0,\; \Delta t\,T\,\sigma^2\right),
+  \label{eq:clt_gauss}
+\end{equation}
+כאשר התפלגות גאוסית נקבעת במלואה על ידי שני המומנטים הראשונים בלבד (התוחלת והשונות).
+\end{defbox}
+
+\begin{aibox}[breakable=false]{השלמת חישוב: מדוע איברי האלכסון $i=j=k=l$ זניחים בגבול $N\to\infty$?}
+נרמול המומנט הרביעי המדויק~\eqref{eq:x4_result} ב-$(\overline{\Delta X^2})^2 = (\Delta t)^4 N^2 \sigma^4$ מניב את היחס חסר הממדים (קורטוזיס):
+\begin{equation*}
+  \frac{\overline{\Delta X^4(T)}}{\bigl(\overline{\Delta X^2(T)}\bigr)^2}
+  = 3\left(1 - \frac{1}{N}\right) + \frac{1}{N}\,\frac{\overline{\eta^4}}{\sigma^4}.
+\end{equation*}
+כל עוד המומנט הרביעי של הצעד הבודד סופי ($\overline{\eta^4}/\sigma^4 < \infty$), האיבר החריג דועך כ-$O(1/N) = O(\Delta t / T) \to 0$. שים לב שיחס זה נותר קבוע ובלתי תלוי ב-$\sigma$ גם כאשר משנים את קנה המידה של $\eta$ בהתאם ל-$\Delta t$, משום ש-$\overline{\eta^4}/\sigma^4$ חסר ממדים ובלתי תלוי בסקאלת המהירות.
+\end{aibox}
+
+\subsection[תלות בסקאלת הזמן $\Delta t$ ושינוי קנה המידה של הרעש]{תלות בסקאלת הזמן $\Delta t$ ושינוי קנה המידה של הרעש\tseleven{01:19:33}}
+
+נשאלת כעת שאלה מכרעת עבור מעבר לגבול הרציף ועבור אינטגרציה נומרית: מה קורה להתפלגות ההעתק $\Delta X(T)$ בפרק זמן מקרוסקופי קבוע $T$ אם מקטינים את צעד הזמן מ-$\Delta t$ ל-$\Delta t/2$, מבלי לשנות את ההתפלגות של $\eta$?
+
+באנליזה דטרמיניסטית (\textenglish{ODE}), חציית צעד הזמן אמורה לשמר את הפתרון (ואף לשפר את דיוקו). בהילוך האקראי~\eqref{eq:rw_step}, לעומת זאת, מספר הצעדים מוכפל ($N \to 2N = 2T/\Delta t$) בעוד שהפקטור $(\Delta t)^2$ בנוסחה~\eqref{eq:x2_result} קטן בפקטור $4$:
+\begin{equation}
+  \overline{\Delta X^2(T)}\Big|_{\Delta t/2}
+  = \left(\frac{\Delta t}{2}\right)^2 (2N)\,\sigma^2
+  = \frac{1}{2}\,\Delta t\,T\,\sigma^2.
+  \label{eq:dt_half}
+\end{equation}
+מבחינה פיזיקלית, ככל שהמהירות האקראית מוגרלת מחדש בתדירות גבוהה יותר, הכיוונים האקראיים הבלתי-קורלטיביים מקזזים זה את זה מהר יותר, ולכן החלקיק מתרחק פחות מהראשית וצפיפות ההסתברות הגאוסית נעשית צרה יותר (איור~\ref{fig:clt_cauchy_scaling}, סעיף~\textenglish{(b)}).
+
+כדי שתיאור התנועה בזמנים מקרוסקופיים $T$ יהיה \textbf{בלתי תלוי} בחלוקת הזמן המיקרוסקופית $\Delta t$, יש לפצות על קיזוז המכות המהיר בהגדלת עוצמת הרעש בכל מקטע. מהשוואת~\eqref{eq:x2_result} ו-\eqref{eq:dt_half} עולה כלל שינוי קנה המידה\index{IDX0166} היחיד המשמר את השונות $\overline{\Delta X^2(T)}$:
+\begin{equation}
+  \Delta t \longrightarrow \frac{\Delta t}{2} \quad\Longrightarrow\quad \sigma \longrightarrow \sqrt{2}\,\sigma
+  \qquad \left(\hebmath{ובאופן כללי:}\;\; \Delta t \longrightarrow \frac{\Delta t}{\alpha} \;\Longrightarrow\; \sigma \longrightarrow \sqrt{\alpha}\,\sigma\right).
+  \label{eq:sigma_scaling}
+\end{equation}
+כלומר, שמירה על דיפוזיה מקרוסקופית קבועה מחייבת שהגודל $\sigma^2 \Delta t$ יישאר אינווריאנטי, או באופן שקול שעוצמת הרעש הבדיד תגדל כ-$\sigma \propto (\Delta t)^{-1/2}$ ככל ש-$\Delta t \to 0$.
+
+\begin{rulebox}[breakable=false]{שני עקרונות המפתח לקראת המעבר לגבול הרציף}
+מן הניתוח הבדיד של ההילוך האקראי עולים שני כללי יסוד המלווים את כל תורת המד"ס:
+\begin{enumerate}
+  \item \textbf{גאוסיזציה ומומנטים:} לכל התפלגות רעש בעלת תוחלת אפס ושונות סופית, ההעתק המצטבר לאורך זמן גדול $T$ הוא גאוסי עם שונות $\overline{\Delta X^2}=\Delta t\,T\,\sigma^2$ ומומנטים זוגיים $(p-1)!!(\overline{\Delta X^2})^{p/2}$.
+  \item \textbf{קנה מידה דיפוזיבי של הרעש:} שמירה על אותו תהליך מקרוסקופי בעת הקטנת צעד הזמן $\Delta t \to \Delta t/\alpha$ מחייבת הרחבה של התפלגות הרעש בפקטור $\sigma \to \sqrt{\alpha}\,\sigma$ (כלומר $\sigma \propto 1/\sqrt{\Delta t}$).
+\end{enumerate}
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 2: WIENER PROCESS, LANGEVIN EQUATION & FAILURE OF RIEMANN INTEGRATION
+% ==============================================================================
+\clearpage
+\section{תהליך וינר, משוואת לנז'בן וכשל אינטגרציית רימן}
+
+סקאלות הזמן המיקרוסקופיות של התנגשויות מולקולריות ($\sim 10^{-14}\;\mathrm{s}$) אינן נגישות לתצפית מקרוסקופית ואינן ניתנות לסימולציה ישירה בצעד זמן כה זעיר. הגישה המתמטית והפיזיקלית שהציע נורברט וינר (\textenglish{Wiener}) משחררת את התיאור מן התלות בסקאלה המיקרוסקופית על ידי נטילת הגבול $\Delta t \to 0$ תוך שימור כלל השינוי~\eqref{eq:sigma_scaling}, אך למהלך זה מחיר עמוק: מסלולים שאינם גזירים בשום נקודה.
+
+\subsection[גבול הזמן הרציף: רעש לבן ותהליך וינר]{גבול הזמן הרציף: רעש לבן ותהליך וינר\tstwelve{00:14:22}}
+
+כאשר לוקחים את הגבול $\Delta t \to 0$ תוך דרישה שהתנודות המקרוסקופיות יישארו סופיות, השונות הרגעית של המהירות האקראית חייבת לשאוף לאינסוף כ-$1/\Delta t$. בגבול זה הופכת דלתא של קרונקר המחולקת ב-$\Delta t$, כלומר $\delta_{t,t'}/\Delta t$, לפונקציית הדלתא של דיראק $\delta(t-t')$. מכאן מתקבלת ההגדרה של \textbf{רעש לבן\index{IDX0175} גאוסי בזמן רציף (\textenglish{Gaussian White Noise})} $\eta(t)$:
+\begin{equation}
+  \overline{\eta(t)} = 0, \qquad \overline{\eta(t)\,\eta(t')} = \delta(t - t').
+  \label{eq:white_noise}
+\end{equation}
+הקורלציה האינסופית ב-$t=t'$ משקפת את העובדה שמכות סמוכות אינן קורלטיביות על פני שום פרק זמן סופי, וכי עוצמת הרעש הרגעית מתבדרת כ-$1/\sqrt{\Delta t}$. התהליך המצטבר המתקבל מאינטגרציה על רעש לבן הוא \textbf{תהליך וינר\index{IDX0177} (\textenglish{Wiener Process})} $W(t)$ (המתחיל ב-$W(0)=0$), שכל תוספת שלו על פני מרווח זמן $T$ מתפלגת גאוסית עם שונות השווה לאורך המרווח:
+\begin{equation}
+  W(t + T) - W(t) \sim \mathcal{N}(0, T) = \sqrt{T}\,\mathcal{N}(0,1).
+  \label{eq:wiener_inc}
+\end{equation}
+
+יתרונו הגדול של תהליך וינר בסימולציה נומרית טמון באינווריאנטיות המדויקת שלו לסקאלת הזמן: אין צורך לחלק את הזמן לפסיעות של $10^{-14}\;\mathrm{s}$. עבור תהליך בעל עוצמת רעש $\sigma$, ניתן לבחור כל צעד זמן נומרי $\Delta t$ כרצון המשתמש ולקדם את המיקום בכל צעד באמצעות משתנה אקראי גאוסי תקני (כגון \textenglish{\texttt{randn}}):
+\begin{equation}
+  x(t + \Delta t) = x(t) + \sigma\sqrt{\Delta t}\,\mathcal{N}(0,1).
+  \label{eq:wiener_num}
+\end{equation}
+מכיוון שהשונות של מכפלה בקבוע היא $\mathrm{Var}(a Z) = a^2\mathrm{Var}(Z)$, שונותו של כל צעד בודד היא $\mathrm{Var}(\Delta x) = \sigma^2 \Delta t$, ולאחר $N = T/\Delta t$ צעדים בלתי תלויים מצטברת השונות בדיוק ל-$\mathrm{Var}(x(T)-x(0)) = N\sigma^2\Delta t = \sigma^2 T$ — \textbf{ללא כל תלות ב-$\Delta t$}. לדוגמה, עבור $\sigma=1$, צעד יחיד באורך $\Delta t=10$ מניב העתק גאוסי בעל סטיית תקן $\sqrt{10}\approx 3.16$ (שונות $10$); חלוקתו לשני צעדים בלתי תלויים באורך $\Delta t=5$ מניבה שני צעדים בעלי סטיית תקן $\sqrt{5}$ כל אחד, שסכום שונויותיהם הוא $5+5=10$, כלומר אותה התפלגות סופית בדיוק.
+
+ברמה של מסלול בודד, ככל שמקטינים את $\Delta t$ מתגלים במסלול יותר ויותר שפיצים ושינויי כיוון מהירים, כמודגם באיור~\ref{fig:wiener_paths} (סעיף~\textenglish{(a)}). בגבול $\Delta t \to 0$, מסלולו של תהליך וינר הוא \textbf{רציף בכל נקודה אך אינו גזיר בשום נקודה} (מאחר שיחס השינוי האופייני $\Delta X/\Delta t \sim \sigma/\sqrt{\Delta t} \to \infty$), בעוד שמבחינה סטטיסטית השונות $\overline{X^2(t)} = \sigma^2 t$ זהה לכל רזולוציית זמן (איור~\ref{fig:wiener_paths}, סעיף~\textenglish{(b)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_wiener_paths.pdf}
+\end{english}
+\caption{\textbf{(a)} אותה מימושיות של תהליך וינר ($\sigma=1$) דגומה בשלוש רזולוציות זמן: הקטנת $\Delta t$ (כתום $\to$ אדום $\to$ כחול) חושפת שפיצים ותנודות בכל סקאלה, עד לקבלת עקומה רציפה שאינה גזירה בשום נקודה. \textbf{(b)} שונות האנסמבל $\overline{X^2(t)}$ מתוך $6{,}000$ מסלולים עבור כל שלושת ערכי $\Delta t$: כולם מתלכדים עם הקו התיאורטי $\sigma^2 t$ (אפור מקווקו), המדגים אינווריאנטיות סטטיסטית מלאה לצעד הזמן.}
+\label{fig:wiener_paths}
+\end{figure}
+
+\subsection[משוואת לנז'בן מול כתיב דיפרנציאלי ושורש צעד הזמן $\sqrt{\Delta t}$]{משוואת לנז'בן מול כתיב דיפרנציאלי ושורש צעד הזמן $\sqrt{\Delta t}$\tstwelve{00:23:25}}
+
+בספרות הפיזיקלית נהוג לכתוב את חוק ההתקדמות~\eqref{eq:wiener_num} בצורת משוואה דיפרנציאלית הקרויה \textbf{משוואת לנז'בן\index{IDX0178} (\textenglish{Langevin Equation})}, ואילו בספרות המתמטית נמנעים מרישום הנגזרת $\dot{x}$ (שאינה קיימת ממשית) ומעדיפים \textbf{כתיב דיפרנציאלי סטוכסטי}:
+\begin{equation}
+  \dot{x} = \sigma\,\eta(t) \qquad \Longleftrightarrow \qquad dx = \sigma\,dW.
+  \label{eq:langevin_wiener}
+\end{equation}
+שני הרישומים מציינים בדיוק את אותו תהליך ומתורגמים לאותו מתכון נומרי~\eqref{eq:wiener_num}. אולם יש להקפיד על ההבדל היסודי בין אינטגרציה של משוואה דטרמיניסטית לאינטגרציה של משוואה סטוכסטית, כמפורט בטבלה~\ref{tab:ode_vs_sde}: בעוד שב-\textenglish{ODE} כופלים את הנגזרת ב-$\Delta t$, את האיבר הסטוכסטי כופלים תמיד ב-$\sqrt{\Delta t}$, משום שבתהליך וינר משולבים יחד הכפלת המהירות ב-$\Delta t$ והתבדרות משרעת הרעש כ-$1/\sqrt{\Delta t}$.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{6.1cm} R{5.5cm} R{3.6cm}}
+\toprule
+\textbf{משוואה סטוכסטית (\textenglish{SDE})} & \textbf{משוואה רגילה (\textenglish{ODE})} & \textbf{מאפיין} \\
+\midrule
+$\dot{x} = \sigma\eta(t)$ או $dx = \sigma\,dW$ & $\dot{x} = g(t)$ או $dx = g(t)\,dt$ & \textbf{צורת המשוואה} \\
+$x(t+\Delta t) = x(t) + \sigma\sqrt{\Delta t}\,\mathcal{N}(0,1)$ & $x(t+\Delta t) = x(t) + g(t)\,\Delta t$ & \textbf{כלל צעד אוילר} \\
+$\Delta x \sim O(\sqrt{\Delta t})$, לכן $(\Delta x)^2 \sim O(\Delta t)$ & $\Delta x \sim O(\Delta t)$, לכן $(\Delta x)^2 \sim O((\Delta t)^2)$ & \textbf{סדר הגודל של הצעד} \\
+רציף בכל מקום, לא גזיר בשום נקודה & חלק (גזיר ככל שהמקדם חלק) & \textbf{חלקות המסלול} \\
+\bottomrule
+\end{tabular}
+\caption{השוואה מבנית בין משוואה דיפרנציאלית רגילה (דטרמיניסטית) למשוואה דיפרנציאלית סטוכסטית.}
+\label{tab:ode_vs_sde}
+\end{table}
+
+\begin{rulebox}[breakable=false]{כלל אצבע יסודי באינטגרציה של מד"ס}
+הסקאלה $\sqrt{\Delta t}$ היא ההבדל המהותי ביותר בין \textenglish{ODE} ל-\textenglish{SDE}: מכיוון ש-$(\Delta W)^2 \sim \Delta t$, איברים ריבועיים בתוספת האקראית הם מסדר ראשון בזמן ואינם זניחים בגבול $\Delta t \to 0$. עובדה זו היא המקור הן לפיצול איטו--סטרטונוביץ' (פרק~\ref{sec:ito_strat}) והן לאיבר הנגזרת השנייה בלמת איטו (פרק~\ref{sec:general_sde}).
+\end{rulebox}
+
+\subsection[פרדוקס $\pi = 4$ וכשל אינטגרציית רימן לפונקציות לא גזירות]{פרדוקס $\pi = 4$ וכשל אינטגרציית רימן לפונקציות לא גזירות\tstwelve{00:28:48}}
+
+כדי להבין מדוע חוסר הגזירות של תהליך וינר יוצר מהפכה של ממש ברגע שהרעש תלוי במשתנה $x$, נתבונן ב\textbf{פרדוקס\index{IDX0179} הגאומטרי של $\pi=4$} (איור~\ref{fig:pi_paradox}). ניקח מעגל ברדיוס $R=1$ שהיקפו $2\pi$, ונחסום אותו בתוך ריבוע שצלעו $2$ והיקפו $8$. בשלב הראשון "מקפלים" כל אחת מארבע פינות הריבוע פנימה עד למגע במעגל: בכל פינה מוחלפים שני קטעים חיצוניים (אופקי ואנכי) בשני קטעים פנימיים באותו אורך בדיוק, כך שהיקף המסלול המדורג נותר $8$. חוזרים על קיפול הפינות שוב ושוב עד אינסוף.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Stage 0: Square around unit circle
+  \begin{scope}[xshift=0cm]
+    \draw[navy, thick] (0,0) circle (1.0);
+    \draw[burgundy, thick] (-1,-1) rectangle (1,1);
+    \draw[navy, ->, shortarrow] (0,0) -- (28:1.0);
+    \node[font=\scriptsize, navy, above left] at (28:0.58) {$R=1$};
+    \node[font=\footnotesize, align=center] at (0,-1.48) {\texthebrew{שלב 0: ריבוע חוסם}\\\texthebrew{היקף} $= 8$};
+  \end{scope}
+
+  % Arrow 0 -> 1
+  \draw[slate, thick, ->] (1.45,0) -- (2.45,0);
+
+  % Stage 1: First corner fold (1 step per quadrant)
+  \begin{scope}[xshift=3.9cm]
+    \draw[navy, thick] (0,0) circle (1.0);
+    \pgfmathsetmacro{\a}{cos(45)}
+    \draw[burgundy, thick]
+      (1,0) -- (1,\a) -- (\a,\a) -- (\a,1) -- (0,1)
+      -- (-\a,1) -- (-\a,\a) -- (-1,\a) -- (-1,0)
+      -- (-1,-\a) -- (-\a,-\a) -- (-\a,-1) -- (0,-1)
+      -- (\a,-1) -- (\a,-\a) -- (1,-\a) -- cycle;
+    \draw[slate, dashed, thin] (\a,1) -- (1,1) -- (1,\a);
+    \node[font=\footnotesize, align=center] at (0,-1.48) {\texthebrew{שלב 1: קיפול פינות}\\\texthebrew{היקף} $= 8$};
+  \end{scope}
+
+  % Arrow 1 -> 2
+  \draw[slate, thick, ->] (5.35,0) -- (6.35,0);
+
+  % Stage 2: Finer staircase (4 steps per quadrant)
+  \begin{scope}[xshift=7.8cm]
+    \draw[navy, thick] (0,0) circle (1.0);
+    % Quadrant 1 staircase hugging circle from outside
+    \foreach \rot in {0,90,180,270}{
+      \begin{scope}[rotate=\rot]
+        \draw[burgundy, thick]
+          (1.000,0.000) -- (1.000,0.383) -- (0.924,0.383)
+          -- (0.924,0.707) -- (0.707,0.707)
+          -- (0.707,0.924) -- (0.383,0.924)
+          -- (0.383,1.000) -- (0.000,1.000);
+      \end{scope}
+    }
+    \node[font=\footnotesize, align=center] at (0,-1.48) {\texthebrew{שלב $n\to\infty$: מדרגות צפופות}\\\texthebrew{היקף} $= 8 \neq 2\pi$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{פרדוקס $\pi=4$: קירוב מעגל יחידה (כחול, היקף $2\pi$) באמצעות מסלול מדרגות (אדום, היקף $8$). אף שהמסלול מתכנס במידה שווה למעגל, אינסוף הפינות (חוסר גזירות) מונעות מן ההיקף להתכנס לאורך הקשת החלקה.}
+\label{fig:pi_paradox}
+\end{figure}
+
+אף שהמרחק המקסימלי בין הקו המדורג למעגל שואף לאפס, היקף המדרגות נותר $8$ בכל שלב ולכן אינו מתכנס ל-$2\pi$ (אחרת היה מתקבל $2\pi = 8$, כלומר $\pi=4$). השורש המתמטי של הכשל הוא שאורך עקומה מוגדר באמצעות אינטגרל התלוי בנגזרות העקומה, ואינטגרל רימן התקני
+\begin{equation}
+  \int_a^b f(t)\,dt = \lim_{\Delta t \to 0} \sum_{i=1}^{(b-a)/\Delta t} f(a + i\Delta t)\,\Delta t
+  \label{eq:riemann_sum}
+\end{equation}
+נסמך על חלקות מקומית: קיים $\Delta t$ קטן דיו שעליו הפונקציה משתנה מעט, כך שאין חשיבות אם דוגמים את $f$ בקצה השמאלי, באמצע או בקצה הימני של כל מקטע — השגיאה המקומית נעלמת בגבול $\Delta t \to 0$. בעקומת המדרגות הגבולית (בדומה למסלול תהליך וינר), השפיצים מתקיימים בכל סקאלה והפונקציה אינה גזירה בשום נקודה. משום שפתרון משוואה דיפרנציאלית שקול לביצוע אינטגרציה, כאשר מבצעים אינטגרציה מול תהליך וינר לא-גזיר, \textbf{אינטגרציית רימן נכשלת}: בחירת נקודת ההערכה בתוך המקטע $\Delta t$ אינה נעלמת בגבול $\Delta t \to 0$ אלא משנה את תוצאת האינטגרל עצמה.
+
+% ==============================================================================
+% CHAPTER 3: MULTIPLICATIVE NOISE, ITO VS. STRATONOVICH & KELLY CRITERION
+% ==============================================================================
+\clearpage
+\section{רעש כפלי: אינטגרציית איטו מול סטרטונוביץ' וקריטריון קלי}
+\label{sec:ito_strat}
+
+במשוואת הרעש החיבורי הפשוט $\dot{x} = \sigma\eta(t)$, משרעת הרעש קבועה ואינה תלויה ב-$x$, ולכן אין עמימות בנקודת ההערכה. המצב משתנה מן היסוד ברגע שמופיע \textbf{רעש כפלי\index{IDX0176} (\textenglish{multiplicative noise})}, שבו גודל התנודה האקראית פרופורציוני למצב המערכת עצמו — כמו בגידול אוכלוסייה, בתשואות בשוק ההון או בשדות מתנודדים.
+
+\subsection[משוואת הרעש הכפלי: הגדרות איטו וסטרטונוביץ' והסכמות הנומריות]{משוואת הרעש הכפלי: הגדרות איטו וסטרטונוביץ' והסכמות הנומריות\tstwelve{00:36:15}}
+
+נתבונן במשוואת המופת של רעש כפלי טהור:
+\begin{equation}
+  \dot{x} = \sigma\,\eta(t)\,x.
+  \label{eq:mult_sde}
+\end{equation}
+כאשר מחלקים את הקטע $[0,T]$ למקטעים באורך $\Delta t$, ומגרילים לכל מקטע $k=1,\dots,N$ את תוספת הוינר הבדידה (ללא הכפלה ב-$x$):
+\begin{equation}
+  \delta_k \equiv \sigma\sqrt{\Delta t}\,\mathcal{N}_k(0,1), \qquad \overline{\delta_k}=0, \qquad \overline{\delta_k\delta_m}=\sigma^2\Delta t\,\delta_{km},
+  \label{eq:delta_k}
+\end{equation}
+מתעוררת שאלה מהותית: באיזו נקודה בתוך המקטע $[t, t+\Delta t]$ יש להעריך את הגורם $x$ המכפיל את הרעש $\delta_k$? שתי הבחירות הקנוניות בספרות הן:
+
+\begin{enumerate}
+  \item \textbf{אינטגרציית איטו\index{IDX0182} (\textenglish{Itô}, ומוקדם יותר דובלין \textenglish{Doeblin}) — הערכה בתחילת המקטע (סכמה מפורשת):}
+  \begin{equation}
+    x(t+\Delta t) = x(t) + \sqrt{\Delta t}\,\mathcal{N}\!\left(0,\; \sigma^2 x^2(t)\right)
+    \quad\Longleftrightarrow\quad
+    x_{k} = x_{k-1} + \delta_k\,x_{k-1} = x_{k-1}(1 + \delta_k).
+    \label{eq:ito_mult}
+  \end{equation}
+  מכאן מתקבל פתרון מפורש ישיר לאחר $N$ צעדים:
+  \begin{equation}
+    x_N^{(\mathrm{It\hat{o}})} = x_0 \prod_{k=1}^{N} (1 + \delta_k).
+    \label{eq:ito_prod}
+  \end{equation}
+
+  \item \textbf{אינטגרציית סטרטונוביץ\index{IDX0184}' (\textenglish{Stratonovich}) — הערכה בנקודת האמצע (\textenglish{midpoint}, סכמה אימפליסיטית):}
+  \begin{equation}
+    x_k = x_{k-1} + \delta_k\,\frac{x_{k-1} + x_k}{2}.
+    \label{eq:strat_implicit}
+  \end{equation}
+  למשוואה הליניארית~\eqref{eq:strat_implicit} קיים פתרון אלגברי מיידי עבור $x_k$: העברת איברים נותנת $x_k(1-\delta_k/2) = x_{k-1}(1+\delta_k/2)$, ומכאן:
+  \begin{equation}
+    x_k = x_{k-1}\,\frac{1 + \delta_k/2}{1 - \delta_k/2}
+    \qquad\Longrightarrow\qquad
+    x_N^{(\mathrm{Strat})} = x_0 \prod_{k=1}^{N}\frac{1 + \delta_k/2}{1 - \delta_k/2}.
+    \label{eq:strat_prod}
+  \end{equation}
+  במשוואות כלליות יותר שבהן ההיפוך האימפליסיטי אינו ליניארי, ניתן לממש סטרטונוביץ' באמצעות סכמת חוזה--מתקן כגון \textbf{שיטת הון (\textenglish{Heun\index{IDX0185}})} (חישוב צעד ביניים מפורש לפי איטו והצבתו בנקודת האמצע).
+\end{enumerate}
+
+הנקודה המכרעת היא שבעוד שב-\textenglish{ODE} הפער בין הערכה בתחילת המקטע להערכה בנקודת האמצע נעלם בגבול $\Delta t \to 0$, \textbf{במד"ס~\eqref{eq:mult_sde} סכמות איטו וסטרטונוביץ' אינן מתכנסות לאותו פתרון לעולם}, לא משנה כמה קטן נבחר את $\Delta t$. אלו שני תהליכים פיזיקליים שונים לחלוטין.
+
+\begin{aibox}[breakable=false]{הוכחה אלגברית לפער הקבוע בין איטו לסטרטונוביץ' בגבול $\Delta t \to 0$}
+ניטול לוגריתם טבעי של המכפלות~\eqref{eq:ito_prod} ו-\eqref{eq:strat_prod} ונפתח לטור טיילור עד סדר $O(\delta_k^2) = O(\Delta t)$ (מאחר ש-\mbox{$\delta_k \sim \sqrt{\Delta t}$}):
+\begin{align*}
+  \ln\frac{x_N^{(\mathrm{It\hat{o}})}}{x_0}
+  &= \sum_{k=1}^{N} \ln(1 + \delta_k)
+  = \sum_{k=1}^{N}\left(\delta_k - \frac{1}{2}\delta_k^2 + O(\delta_k^3)\right)
+  \xrightarrow{\Delta t\to 0} \sigma W(T) - \frac{1}{2}\sigma^2 T, \\[4pt]
+  \ln\frac{x_N^{(\mathrm{Strat})}}{x_0}
+  &= \sum_{k=1}^{N}\left[\ln\!\left(1+\frac{\delta_k}{2}\right) - \ln\!\left(1-\frac{\delta_k}{2}\right)\right]
+  = \sum_{k=1}^{N}\left(\delta_k + O(\delta_k^3)\right)
+  \xrightarrow{\Delta t\to 0} \sigma W(T).
+\end{align*}
+במעבר לגבול נעשה שימוש בכך ש-$\sum_{k=1}^N \delta_k^2 \to N\overline{\delta_k^2} = (T/\Delta t)(\sigma^2\Delta t) = \sigma^2 T$ בהתכנסות בהסתברות, בעוד שהאיברים ממעלה שלישית $\sum \delta_k^3 \sim N(\Delta t)^{3/2} \sim \sqrt{\Delta t} \to 0$. מכאן נובע הפער הנצחי בין שני התהליכים:
+\begin{equation}
+  x^{(\mathrm{It\hat{o}})}(T) = x_0\,\exp\!\left(\sigma W(T) - \frac{1}{2}\sigma^2 T\right),
+  \qquad
+  x^{(\mathrm{Strat})}(T) = x_0\,\exp\!\bigl(\sigma W(T)\bigr).
+  \label{eq:ito_vs_strat_exact}
+\end{equation}
+\end{aibox}
+
+\subsection[פיזיקת הזמנים הקצרים, חידת הקזינו וקריטריון קלי]{פיזיקת הזמנים הקצרים, חידת הקזינו וקריטריון קלי\tstwelve{00:49:10}}
+
+מאחר ששתי הסכמות מגדירות דינמיקות שונות גם בגבול הרציף, אין תשובה מתמטית אוניברסלית לשאלה "באיזו שיטה להשתמש". ההכרעה היא \textbf{פיזיקלית}: בהתאם לעקרון לייבניץ \textenglish{\emph{Natura non facit saltum}} ("הטבע אינו עושה קפיצות"), תהליך אמיתי בטבע לעולם אינו רעש לבן בעל זמן קורלציה אפסי; יש לו מנגנון מיקרוסקופי בסקאלת זמן קצרה אך סופית. יש לנתח את המיקרוסקופיה של התהליך האלמנטרי ולהסיק ממנה איזה גבול רציף (איטו או סטרטונוביץ') מייצג אותו נאמנה.
+
+כדי לחדד את המשמעות הפיזיקלית של דינמיקה כפלית ואת הפער העמוק שבין \textbf{תוחלת אריתמטית\index{IDX0186}} לבין \textbf{התנהגות אופיינית (לוגריתמית)}, נתבונן במודל השקעה בדיד בעל תוחלת רווח חיובית: עומד לרשותנו הון התחלתי $X_0 = \$100$, וניתנים $N=20$ סיבובים עוקבים על משחק שבו השקעת סכום $Z \in [0, X]$ מניבה בסיכוי $p=0.6$ החזר של $2Z$ (רווח נטו $+Z$), ובסיכוי $q=1-p=0.4$ הפסד של כל ההימור (החזר $0$, הפסד נטו $-Z$). נבחן שלוש אסטרטגיות:
+
+\begin{itemize}
+  \item \textbf{הימור קבוע קטן ($Z = X_0/20 = \$5$ בכל סיבוב):} בכל סיבוב התוחלת עולה ב-$(0.6 - 0.4)\times 5 = +\$1$, כך שאחרי $20$ סיבובים מתקבלת תוחלת צנועה של $\overline{X_{20}} = \$120$ (עם סטיית תקן $\approx \$21.9$). האסטרטגיה בטוחה אך מנצלת רק צמיחה ליניארית ולא את פוטנציאל הריבית דריבית.
+  \item \textbf{הימור מלא (\textenglish{All-in}, $Z = X$ בכל סיבוב):} משום שכל סיבוב מכפיל את התוחלת ב-$2p = 1.2$, אסטרטגיה זו \textbf{ממקסמת את התוחלת האריתמטית}:
+  \begin{equation}
+    \overline{X_{20}} = X_0\,(1.2)^{20} \approx \$3{,}834.
+    \label{eq:allin_ev}
+  \end{equation}
+  אולם תוחלת ענקית זו נשלטת לחלוטין על ידי מאורע נדיר אקספוננציאלית: רק בסיכוי $0.6^{20} \approx 3.66\times 10^{-5}$ זוכים בכל $20$ הסיבובים וגורפים $100\times 2^{20} \approx \$1.05\times 10^8$, בעוד שבסיכוי $1 - 0.6^{20} \approx 99.996\%$ מפסידים את כל ההון (תופעה הקרובה לפרדוקס סנט פטרבורג).
+  \item \textbf{קריטריון קלי (\textenglish{Kelly Criterion}) — מקסום קצב הצמיחה הלוגריתמי:} נסמן ב-$z \equiv Z/X \in [0,1]$ את \textbf{שבר ההון} המושקע בכל סיבוב. לאחר סיבוב אחד עובר ההון $X$ ל-$X(1+z)$ בסיכוי $p$ ול-$X(1-z)$ בסיכוי $q$. במרחב הלוגריתמי, $\ln X$ מבצע הילוך אקראי חיבורי עם תוספת ממוצעת לסיבוב:
+  \begin{equation}
+    g(z) \equiv \overline{\Delta \ln X} = p\ln(1 + z) + q\ln(1 - z).
+    \label{eq:kelly_g}
+  \end{equation}
+  גזירת $g(z)$ לפי $z$ והשוואה לאפס מניבות את השבר האופטימלי $z^*$:
+  \begin{equation}
+    g'(z^*) = \frac{p}{1+z^*} - \frac{q}{1-z^*} = 0
+    \quad\Longrightarrow\quad
+    p(1-z^*) = q(1+z^*)
+    \quad\Longrightarrow\quad
+    z^* = p - q.
+    \label{eq:kelly_opt}
+  \end{equation}
+\end{itemize}
+
+\begin{defbox}[breakable=false]{קריטריון קלי (\textenglish{Kelly Criterion}) להשקעה כפלית}
+במשחק כפלי חוזר עם הסתברות זכייה $p$ (החזר $2Z$) והסתברות הפסד $q=1-p$, שבר ההון האופטימלי להשקעה בכל סיבוב הוא:
+\begin{equation}
+  z^* = \max(p - q,\; 0).
+  \label{eq:kelly_box}
+\end{equation}
+עבור $p=0.6,\;q=0.4$ יש להשקיע $z^* = 20\%$ מן ההון הנוכחי בכל סיבוב; עבור $p \le q$ אין לשחק כלל ($z^*=0$). קריטריון קלי\index{IDX0187} ממקסם את שיעור הצמיחה האקספוננציאלי הטיפוסי, וגובר אסימפטוטית ($N\to\infty$) על כל אסטרטגיה קבועת-שבר אחרת בהסתברות $1$.
+\end{defbox}
+
+איור~\ref{fig:kelly_criterion} ממחיש תוצאה קריטית זו עבור $p=0.6$: קצב הצמיחה הלוגריתמי $g(z)$ מגיע למקסימום ב-$z^*=0.2$ (שם $g(0.2)\approx 0.0201$, כך שההון האופייני לאחר $20$ סיבובים הוא $100\,e^{20g(0.2)}\approx \$149.6$), אך מעבר לסף $z_0 \approx 0.389$ הופך $g(z)$ לשלילי — הימור יתר גורם להון האופייני לדעוך אקספוננציאלית לאפס אף שהתוחלת האריתמטית $\overline{X_{20}} = X_0(1+0.2z)^{20}$ ממשיכה לטפס בחדות. מודל זה מתאר בקירוב גם השקעה בשוק המניות: בשל הצמיחה הריאלית של חברות במשק, התוחלת בטווח הארוך חיובית, אולם מינוף יתר (\textenglish{overbetting}) חושף את המשקיע להתרוששות כמעט ודאית.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_kelly_criterion.pdf}
+\end{english}
+\caption{\textbf{(a)} קצב הצמיחה הלוגריתמי הממוצע לסיבוב $g(z)=0.6\ln(1+z)+0.4\ln(1-z)$ כפונקציה משבר ההון המושקע $z$: המקסימום מתקבל באופטימום קלי $z^*=p-q=0.2$, ומעבר לסף ההתרוששות $z_0 \approx 0.389$ (נקודה אדומה) ההון האופייני מתכווץ אקספוננציאלית ($g(z)<0$). \textbf{(b)} השוואה בסולם לוגריתמי לאחר $N=20$ סיבובים ($X_0=100$) בין התוחלת האריתמטית (אדום מקווקו, עולה מונוטונית) לבין ההון האופייני $X_0 e^{20g(z)}$ (כחול, מגיע לשיא ב-$z^*=0.2$ וצונח לאפס בהימור יתר).}
+\label{fig:kelly_criterion}
+\end{figure}
+
+\subsection[הילוך אקראי במרחב $x$ מול מרחב $\ln x$ ומשמעות ההטיה בין איטו לסטרטונוביץ']{הילוך אקראי במרחב $x$ מול מרחב $\ln x$ ומשמעות ההטיה בין איטו לסטרטונוביץ'\tstwelve{01:09:05}}
+
+הפער בין תוחלת אריתמטית לצמיחה לוגריתמית חושף במדויק את המשמעות המיקרוסקופית של ההבדל בין איטו לסטרטונוביץ'. נשווה שני הילוכים אקראיים כפליים "מאוזנים" המתחילים ב-$x=1$:
+
+\begin{itemize}
+  \item \textbf{הילוך מאוזן\index{IDX0030} במרחב $x$ (האנלוג של איטו):} בסיכוי $\frac{1}{2}$ עוברים $1 \to \frac{3}{2}$, ובסיכוי $\frac{1}{2}$ עוברים $1 \to \frac{1}{2}$. הממוצע במרחב $x$ נשמר במדויק: $\overline{X_1} = \frac{1}{2}(\frac{3}{2} + \frac{1}{2}) = 1$. אולם במרחב הלוגריתמי מתקבלת סחיפה \textbf{שלילית}:
+  \begin{equation}
+    \overline{\ln X_1} = \frac{1}{2}\ln\frac{3}{2} + \frac{1}{2}\ln\frac{1}{2} = \frac{1}{2}\ln\frac{3}{4} < 0.
+    \label{eq:rw_ito_analog}
+  \end{equation}
+  לפיכך, אף שהתוחלת קבועה ($\overline{x(t)} = x_0$), מסלול טיפוסי דועך אקספוננציאלית לאפס — בדיוק כמו הפתרון~\eqref{eq:ito_vs_strat_exact} של איטו!
+
+  \item \textbf{הילוך מאוזן במרחב $\ln x$ (האנלוג של סטרטונוביץ'):} בסיכוי $\frac{1}{2}$ עוברים $1 \to 2$, ובסיכוי $\frac{1}{2}$ עוברים $1 \to \frac{1}{2}$. במרחב הלוגריתמי הקפיצות הן $\pm\ln 2$, ולכן התוחלת הלוגריתמית מתאפסת ($\overline{\ln X_1} = 0$) וההון האופייני (החציון) נותר $1$. לעומת זאת, התוחלת האריתמטית \textbf{גדלה}:
+  \begin{equation}
+    \overline{X_1} = \frac{1}{2}\cdot 2 + \frac{1}{2}\cdot\frac{1}{2} = \frac{5}{4} > 1.
+    \label{eq:rw_strat_analog}
+  \end{equation}
+  לפיכך התוחלת גדלה אקספוננציאלית בזמן ($\overline{x(t)} = x_0 e^{+\frac{1}{2}\sigma^2 t}$), בעוד שהחציון נותר קבוע — בדיוק כמו הפתרון~\eqref{eq:ito_vs_strat_exact} של סטרטונוביץ'!
+\end{itemize}
+
+לגדילה זו של התוחלת האריתמטית בהילוך הלוגריתמי המאוזן יש גם השלכה סטטיסטית מפתיעה (הטיית הישרדות בשווקים): אם מדמים שוק מניות כהטלת מטבע שנתית הוגנת המכפילה הון ב-$2$ או ב-$\frac{1}{2}$, ההסתברות להצליח $20$ שנה ברצף היא $2^{-20} \approx 10^{-6}$, אך ההצלחה מכפילה את ההון בפקטור $2^{20} \approx 10^6$ (הופכת $\$1{,}000$ למיליארד דולר). מתוך מיליוני משקיעים, קיומו של "גאון השקעות" בעל רצף הצלחות ארוך הוא תוצאה בלתי נמנעת של זנב ההתפלגות הלוג-נורמלית גם בהיעדר יתרון מיומנות כלשהו.
+
+טבלה~\ref{tab:ito_vs_strat} מסכמת את ההבדלים המבניים והפיזיקליים בין שתי הפרשנויות עבור משוואת הרעש הכפלי $\dot{x}=\sigma\eta(t)x$.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{5.8cm} R{5.8cm} R{3.6cm}}
+\toprule
+\textbf{סטרטונוביץ' (\textenglish{Stratonovich})} & \textbf{איטו (\textenglish{Itô})} & \textbf{מאפיין} \\
+\midrule
+אמצע המקטע: $\frac{1}{2}[x(t)+x(t+\Delta t)]$ & תחילת המקטע: $x(t)$ & \textbf{נקודת הערכת המקדם} \\
+אימפליסיטית: $x_k = x_{k-1}\frac{1+\delta_k/2}{1-\delta_k/2}$ & מפורשת: $x_k = x_{k-1}(1+\delta_k)$ & \textbf{כלל העדכון הנומרי} \\
+$\overline{x(t)} = x_0\,e^{+\frac{1}{2}\sigma^2 t}$ (גדלה) & $\overline{x(t)} = x_0$ (נשמרת) & \textbf{התוחלת האריתמטית} \\
+$x_{\mathrm{med}}(t) = x_0$ (קבוע) & $x_{\mathrm{med}}(t) = x_0\,e^{-\frac{1}{2}\sigma^2 t}$ (דועך) & \textbf{המסלול האופייני (חציון)} \\
+מאוזן במרחב $\ln x$ ($1 \to \{2, \frac{1}{2}\}$) & מאוזן במרחב $x$ ($1 \to \{\frac{3}{2}, \frac{1}{2}\}$) & \textbf{אנלוג הילוך אקראי} \\
+כלל השרשרת הרגיל של חדו"א & למת איטו (איבר נגזרת שנייה) & \textbf{חוק החלפת משתנים} \\
+\bottomrule
+\end{tabular}
+\caption{השוואה בין אינטגרציית איטו לסטרטונוביץ' עבור משוואת הרעש הכפלי $\dot{x} = \sigma\eta(t)x$.}
+\label{tab:ito_vs_strat}
+\end{table}
+
+\begin{rulebox}[breakable=false]{חובת הנימוק המיקרוסקופי במידול מד"ס}
+אין לבחור בין איטו לסטרטונוביץ' מטעמי נוחות חישובית או מוסכמה עיוורת. כל מודל המשתמש ברעש כפלי חייב להצדיק את הפרשנות הסטוכסטית מתוך התהליך המיקרוסקופי: צעדים בדידים שבהם התוספת תלויה רק במצב הקיים לפני ההגרלה (כגון קצב ריבית או תמותה בדידה) מובילים לאיטו, ואילו גבול של רעש פיזיקלי חלק בעל זמן קורלציה קצר אך סופי (משפט וונג--זאקאי) מוביל לסטרטונוביץ'.
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 4: GENERAL SDE, EULER-MARUYAMA, ITO'S LEMMA & GEOMETRIC BROWNIAN MOTION
+% ==============================================================================
+\clearpage
+\section{המד"ס הכללית, אלגוריתם אוילר--מרויאמה, למת איטו ותנועה בראונית גאומטרית}
+\label{sec:general_sde}
+
+לאחר שניתחנו רעש חיבורי ורעש כפלי טהור, נפנה לניסוח הכללי של משוואה דיפרנציאלית סטוכסטית המערבת סחיפה דטרמיניסטית ורעש תלוי-מצב גם יחד, נציג את אלגוריתם האינטגרציה הנומרי הבסיסי שלה, ונלמד כיצד לבצע החלפת משתנים בחשבון איטו.
+
+\subsection[המשוואה הדיפרנציאלית הסטוכסטית הכללית ואלגוריתם אוילר--מרויאמה]{המשוואה הדיפרנציאלית הסטוכסטית הכללית ואלגוריתם אוילר--מרויאמה\tstwelve{01:14:30}}
+
+הצורה הכללית של משוואה דיפרנציאלית סטוכסטית חד-ממדית (כאשר עוצמת הרעש $\sigma$ נבלעת בתוך הפונקציה הכללית $f(x,t)$) נרשמת בכתיב לנז'בן ובכתיב דיפרנציאלי מתמטי כך:
+\begin{equation}
+  \dot{x} = g(x,t) + f(x,t)\,\eta(t)
+  \qquad \Longleftrightarrow \qquad
+  dx = g(x,t)\,dt + f(x,t)\,dW.
+  \label{eq:general_sde}
+\end{equation}
+האיבר $g(x,t)$ הוא החלק הדטרמיניסטי (\textbf{מקדם הסחיפה / \textenglish{drift}}), שבלעדי $f$ מצטמצמת המשוואה ל-\textenglish{ODE} רגילה, ואילו $f(x,t)$ הוא \textbf{מקדם הדיפוזיה / משרעת הרעש} (שיכולה להיות תלויה הן במצב $x$ והן בזמן $t$).
+
+השיטה הנומרית היסודית לאינטגרציה של המשוואה הכללית~\eqref{eq:general_sde} במובן איטו היא \textbf{אלגוריתם אוילר--מרויאמה\index{IDX0174}\index{IDX0135} (\textenglish{Euler--Maruyama})}:
+\begin{equation}
+  x(t + \Delta t) = x(t) + g\bigl(x(t), t\bigr)\,\Delta t + \sqrt{\Delta t}\,f\bigl(x(t), t\bigr)\,\mathcal{N}(0,1).
+  \label{eq:euler_maruyama}
+\end{equation}
+שני מאפיינים מרכזיים בולטים בכלל העדכון~\eqref{eq:euler_maruyama}:
+\begin{enumerate}
+  \item \textbf{הפרדת סקאלות הזמן:} החלק הדטרמיניסטי $g$ מוכפל ב-$\Delta t$ (שיטת אוילר הקדמית הרגילה), בעוד שהחלק הסטוכסטי $f$ מוכפל ב-$\sqrt{\Delta t}\,\mathcal{N}(0,1)$.
+  \item \textbf{חתימת איטו:} הערכת הפונקציה $f\bigl(x(t),t\bigr)$ דווקא בתחילת הצעד $x(t)$ (ולא באמצעו) היא שקובעת שהסכמה מתכנסת לפתרון איטו של המשוואה~\eqref{eq:general_sde}.
+\end{enumerate}
+
+\subsection[למת איטו (החלפת משתנים בחשבון סטוכסטי)]{למת איטו (החלפת משתנים בחשבון סטוכסטי)\tstwelve{01:18:50}}
+
+במקרים רבים — במיוחד כשמופיע רעש כפלי — ניתן לפשט את המד"ס~\eqref{eq:general_sde} באופן דרמטי באמצעות החלפת משתנה\index{IDX0183} $y = y(x)$. באנליזה רגילה (ובאינטגרציית סטרטונוביץ') חל כלל השרשרת\index{IDX0121} המוכר $\dot{y} = y'(x)\dot{x}$. אולם בחשבון איטו כלל השרשרת הרגיל נשבר ומופיע איבר סחיפה נוסף התלוי בנגזרת השנייה $y''(x)$:
+
+\begin{defbox}[breakable=false]{למת איטו (\textenglish{Itô's Lemma})}
+תהי $x(t)$ פתרון של המד"ס במובן איטו $\dot{x} = g(x,t) + f(x,t)\eta(t)$ (כלומר $dx = g\,dt + f\,dW$), ויהי $y = y(x)$ משתנה חדש גזיר פעמיים שנגזרותיו $y' = dy/dx$ ו-$y'' = d^2y/dx^2$. אזי המשוואה הסטוכסטית עבור $y(t)$ (במובן איטו) היא:
+\begin{equation}
+  \dot{y} = \left(g\,y' + \frac{1}{2}\,f^2\,y''\right) + f\,y'\,\eta(t),
+  \label{eq:ito_lemma_langevin}
+\end{equation}
+ובכתיב דיפרנציאלי (ובהכללה ל-$y(x,t)$ התלויה גם מפורשות בזמן $t$, מצטרף האיבר $\partial_t y\,dt$):
+\begin{equation}
+  dy = \left(g\,y' + \frac{1}{2}\,f^2\,y''\right)dt + f\,y'\,dW.
+  \label{eq:ito_lemma_diff}
+\end{equation}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{גזירת למת איטו מפיתוח טיילור עד סדר $O(\Delta t)$}
+נפתח את ההפרש $\Delta y = y(x + \Delta x) - y(x)$ לטור טיילור\index{IDX0076} עד סדר שני ב-$\Delta x$:
+\begin{equation*}
+  \Delta y = y'\,\Delta x + \frac{1}{2}\,y''\,(\Delta x)^2 + O\!\left((\Delta x)^3\right).
+\end{equation*}
+נציב את צעד אוילר--מרויאמה $\Delta x = g\,\Delta t + f\,\Delta W$, שבו $\Delta W = \sqrt{\Delta t}\,\mathcal{N}(0,1)$:
+\begin{equation*}
+  (\Delta x)^2 = g^2(\Delta t)^2 + 2gf\,\Delta t\,\Delta W + f^2(\Delta W)^2.
+\end{equation*}
+בגבול $\Delta t \to 0$, האיברים $(\Delta t)^2$ ו-$\Delta t\,\Delta W \sim (\Delta t)^{3/2}$ זניחים ביחס ל-$\Delta t$, ואילו $(\Delta W)^2 = \Delta t\,[\mathcal{N}(0,1)]^2$ הוא מסדר $O(\Delta t)$ עם תוחלת $\overline{(\Delta W)^2} = \Delta t$ ושונות זניחה מצטברת (בסכימה על $N=T/\Delta t$ צעדים מתקיים $\sum(\Delta W_k)^2 \to T$). הצבת $(\Delta W)^2 \to dt$ מניבה מיד את האיבר הנוסף $\frac{1}{2}f^2 y''\,dt$ במשוואה~\eqref{eq:ito_lemma_diff}. זהו בדיוק "חוק הכפל של איטו": $(dW)^2 = dt$, $dt\,dW = 0$, $(dt)^2 = 0$.
+\end{aibox}
+
+\subsection[תנועה בראונית גאומטרית, פתרון אנליטי מדויק ומודל בלק--שולס]{תנועה בראונית גאומטרית, פתרון אנליטי מדויק ומודל בלק--שולס\tstwelve{01:20:30}}
+
+כיישום מרכזי של למת איטו, נתבונן ב\textbf{תנועה בראונית גאומטרית\index{IDX0180} (\textenglish{Geometric Brownian Motion})} — משוואה כפלית הכוללת הן קצב גידול דטרמיניסטי $\lambda$ והן תנודתיות יחסית $\mu$:
+\begin{equation}
+  \dot{x} = \lambda x + \mu x\,\eta(t)
+  \qquad \Longleftrightarrow \qquad
+  dx = \lambda x\,dt + \mu x\,dW.
+  \label{eq:gbm_sde}
+\end{equation}
+כאן מזהים $g(x) = \lambda x$ ו-$f(x) = \mu x$. כדי לסלק את התלות ב-$x$ מתוך מקדם הרעש, נבחר בהחלפת המשתנים הלוגריתמית:
+\begin{equation}
+  y = \ln x \quad\Longrightarrow\quad y' = \frac{1}{x}, \qquad y'' = -\frac{1}{x^2}.
+  \label{eq:log_transform}
+\end{equation}
+נציב בלמת איטו~\eqref{eq:ito_lemma_langevin}:
+\begin{align*}
+  g\,y' &= (\lambda x)\cdot\frac{1}{x} = \lambda, \\
+  \frac{1}{2}f^2\,y'' &= \frac{1}{2}(\mu^2 x^2)\cdot\left(-\frac{1}{x^2}\right) = -\frac{1}{2}\mu^2, \\
+  f\,y' &= (\mu x)\cdot\frac{1}{x} = \mu.
+\end{align*}
+לפיכך המד"ס עבור $y = \ln x$ מפושטת למשוואת רעש \textbf{חיבורי} עם סחיפה קבועה שאינה תלויה עוד ב-$x$:
+\begin{equation}
+  \dot{y} = \left(\lambda - \frac{1}{2}\mu^2\right) + \mu\,\eta(t).
+  \label{eq:gbm_log}
+\end{equation}
+היתרון החישובי והאנליטי אדיר: במקום לבצע אלפי צעדי אוילר--מרויאמה קטנים עם שגיאת דיסקרטיזציה, ניתן לאנטגרל את~\eqref{eq:gbm_log} במדויק בבת אחת לכל זמן מאקרוסקופי $T$:
+\begin{equation}
+  y(T) = y_0 + \left(\lambda - \frac{1}{2}\mu^2\right)T + \mu\sqrt{T}\,\mathcal{N}(0,1),
+  \label{eq:gbm_y_sol}
+\end{equation}
+ובהעלאה לאקספוננט מתקבל הפתרון האנליטי המדויק (התפלגות לוג-נורמלית) עבור $x(T)$:
+\begin{equation}
+  x(T) = x_0\,\exp\!\left[\left(\lambda - \frac{1}{2}\mu^2\right)T + \mu\sqrt{T}\,\mathcal{N}(0,1)\right].
+  \label{eq:gbm_x_sol}
+\end{equation}
+
+האיבר $-\frac{1}{2}\mu^2$ במשוואה~\eqref{eq:gbm_x_sol} חושף שוב את הפער הדרמטי בין תוחלת האנסמבל לבין המסלול האופייני (החציון):
+\begin{itemize}
+  \item התוחלת האריתמטית של~\eqref{eq:gbm_x_sol} היא $\overline{x(T)} = x_0 e^{\lambda T}$, שכן עבור $Z\sim\mathcal{N}(0,1)$ מתקיים $\overline{e^{aZ}} = e^{a^2/2}$, המקזז בדיוק את האיבר $-\frac{1}{2}\mu^2 T$.
+  \item לעומת זאת, קצב הגידול הלוגריתמי האופייני הוא $\lambda - \frac{1}{2}\mu^2$, כך שהחציון הוא $x_{\mathrm{med}}(T) = x_0 e^{(\lambda - \frac{1}{2}\mu^2)T}$. עבור רעש כפלי טהור ($\lambda=0$), ואף בתחום הפרדוקסלי $0 < \lambda < \frac{1}{2}\mu^2$, \textbf{התוחלת האריתמטית גדלה אקספוננציאלית בעוד שכמעט כל מסלול בודד דועך לאפס}, כמודגם באיור~\ref{fig:ito_stratonovich_gbm} (סעיף~\textenglish{(b)}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_ito_stratonovich_gbm.pdf}
+\end{english}
+\caption{\textbf{(a)} סימולציה נומרית של $\dot{x}=\sigma x\eta(t)$ ($\sigma=1$, $\Delta t=0.005$, $8{,}000$ מסלולים) לפי איטו (כחול) וסטרטונוביץ' (אדום): סמני הסימולציה מתלכדים עם הקווים האנליטיים ומדגימים את הפער הנצחי בין $\overline{x}_{\mathrm{Strat}}=e^{+\sigma^2 t/2}$, $x_{\mathrm{med,Strat}}=\overline{x}_{\mathrm{Ito}}=1$, ו-$x_{\mathrm{med,Ito}}=e^{-\sigma^2 t/2}$. \textbf{(b)} תנועה בראונית גאומטרית במובן איטו בתחום $0<\lambda<\frac{1}{2}\mu^2$ ($\lambda=0.3$, $\mu=1$): המסלולים הבודדים (אפור) והחציון (כחול) דועכים לאפס, בעוד שהתוחלת האריתמטית $e^{\lambda t}$ (אדום מקווקו) צומחת אקספוננציאלית.}
+\label{fig:ito_stratonovich_gbm}
+\end{figure}
+
+למשוואה~\eqref{eq:gbm_sde} ולפתרונה~\eqref{eq:gbm_x_sol} נודעה חשיבות היסטורית רבה במימון מתמטי בתמחור \textbf{אופציות (\textenglish{options})} בשוק ההון. אופציית רכש (\textenglish{call option}) מקנה לקונה את הזכות (אך לא החובה) לרכוש מניה במועד עתידי במחיר קבוע מראש (מחיר מימוש); תמורת הבטחה זו משלם הקונה פרמיה, והשאלה המרכזית היא מהו מחירה ההוגן של האופציה. מודל \textbf{בלק--שולס\index{IDX0181}--מרטון (\textenglish{Black--Scholes--Merton, 1973})} מדמה את מחיר המניה באמצעות תנועה בראונית גאומטרית~\eqref{eq:gbm_sde}, שבה $\lambda$ מייצג את קצב התשואה הממוצע (או שיעור הריבית) ו-$\mu$ את התנודתיות (\textenglish{volatility}) הנובעת משינויי מסחר מהירים (סקאלת זמן אופיינית של שניות בודדות).
+
+עם זאת, יישום מודלים סטוכסטיים בכלכלה כפוף לשתי מגבלות יסוד המבדילות אותו מפיזיקה של מערכות דוממות: ראשית, הנחת התפלגות גאוסית (ללא זנבות כבדים בסגנון קושי) עלולה לקרוס במשברי שוק קיצוניים — כפי שהמחישה קריסת קרן הגידור \textenglish{LTCM} (\textenglish{Long-Term Capital Management}) בסוף שנות ה-90; ושנית, בניגוד לאלקטרון שאינו משנה את התנהגותו בשל המודל המתמטי שכותבים עליו, בשווקים פיננסיים קיימת \textbf{רפלקסיביות}: עצם האימוץ הנרחב של נוסחת תמחור משנה את התנהגות הסוחרים ואת הדינמיקה של השוק עצמו.
+
+
+\clearpage
