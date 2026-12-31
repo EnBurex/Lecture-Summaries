@@ -1,0 +1,457 @@
+[00:00:00]
+[Lecturer]: So let's see where we stand. So we treated the Bose gas, and specifically, we calculated the average number of particles. It's the only thing that we can measure probably in this Bose gas. Again, particles are bosons. We treat the grand canonical perspective, and from the grand canonical ensemble, we do a specific trick. So we calculate everything, and eventually we switch between the number of particles and the chemical potential. Now why do we do that? Otherwise we cannot proceed mathematically, but there is a one-to-one connection between $\mu$ and $N$. Therefore we can switch between them at the final stages.
+
+[00:01:12]
+[Lecturer]: For $N$, we obtained the following interesting result, where it is: so $N$ was $g_0$ — $g_0$ is our degeneracy — $V$, $\lambda_T$ to the power $3$, and the polylogarithmic function of the fugacity. Okay. What is $\lambda_T$? $\lambda_T$, I will write it to you over here, is square root of $2\pi\hbar^2 / (m k_B T)$. And $f_\alpha(z)$ of the fugacity is the summation $i$ goes from $1$ to $\infty$, fugacity to the power $i$, $1/i^\alpha$. Fugacity is $z = e^{\beta\mu}$.
+
+[00:02:22]
+[Lecturer]: So this is what we obtained, and there was a problem. Why there was a problem? I remind you: the problem was with this function, with this polylogarithmic function. So if we plotted this $f_{3/2}(z)$ of the fugacity as a function of fugacity, it diverges — or basically, not converges to anything — for fugacity larger than $1$, which means $\mu = 0$ exactly. So this is $1$. But it does not diverge at $1$; it reaches a specific point. Okay. This point is $2.3$ something.
+
+[00:03:17]
+[Lecturer]: Now that was a problem. Why it was a problem? Because look at this correspondence. I remind you, the problem is: this is finite, okay, this is finite, it's bounded. $N$ is unbounded, $V$ we can control, temperature is in control. So the major, major problem is that $N / (V g_0 \lambda_T^3) = f_{3/2}(z)$. Now this is bounded; this is unbounded. Right-hand side cannot be larger than $2.3$. Left-hand side we can make as large as we like. We can push a lot of particles into the system, etc., etc., etc. So this is the problematic point. At some point, something bad happens to this system, okay, and whatever we have developed is ruined. And we found a solution to this paradox. And the solution to this paradox was the following:
+
+[00:05:00]
+[Lecturer]: We had the average number of particles, or the occupation number of particles, for each energetic level in our system, and we summed them up, right? Because they are discrete, in order to compute the total number of particles inside the system, we went and for each $\epsilon$ we counted what is the average number of particles per state. The states are independent, so we counted them all. We couldn't count — why we couldn't count? Because we don't know how to sum up discrete sums — so we transferred everything to an integral. And this integral, this was our average number of particles.
+
+[00:06:00]
+[Lecturer]: And the problem, eventually what we found — what was the problem? The problem was that when the temperature is low enough, okay, therefore this bound occurs, what happens at $\epsilon$, at the lowest, at the ground state, is that the number of particles that are sitting over here is starting to grow. Grows and grows and grows and grows and grows and grows. It actually grows indefinitely, right? So if you remember, we had an approximation for this unbounded growth. It was this: $N_0$ was approximately $k_B T / (\epsilon_{111} - \mu)$. Okay. And $N_1$, which is what? The average number of particles at the excited state, was — where it is... I don't remember of course — so it was $k_B T / ((\epsilon_{111} - \mu) + (\epsilon_{211} - \epsilon_{111}))$. Okay.
+
+[00:07:33]
+[Lecturer]: So we look just on those two numbers. Now $\mu$ can approach $\epsilon_{111}$ as close as possible, okay? Nothing prevents $\mu$ to be lower than $\epsilon_{111}$, but as close as possible. On the other hand, $N_1$ is always bounded. Why? Because well, this number can go to zero, right? This can go to zero. But the other number, this one, cannot go to zero. There is always a lower bound on this difference over here. So basically $N_1$ is bounded. $N_0$ is unbounded.
+
+[00:08:38]
+[Lecturer]: So what happens if we have a large number of particles inside our system and we lower the temperature, we lower the temperature, we lower the temperature? At some point, the majority of the particles — or I won't say a majority — at some point a macroscopic portion of the particles will sit at $N_0$ over here, okay? And then there could be some other particles that sit at $N_1$ and at $\epsilon_{211}$, etc., etc., etc. Okay. But there is a macroscopic portion of the particles that are sitting at a microscopic state.
+
+[00:09:20]
+[Lecturer]: Now when you integrate, the contribution of each $\epsilon$ is completely negligible. Meaning that — what we learned in our first year — that you can cut a single point, right? If you take and you cut a single point out of your integral, saying, "Well, I'm integrating up to here and from here on," the contribution of a single point, of a single $\epsilon$, is always negligible. Right? That's our assumption.
+
+[00:10:02]
+[Lecturer]: Now what happens here? It's the opposite. The contribution of a specific $\epsilon$ is not negligible, okay, so it has to be considered. The following question, yes, you can say, "Well, Stas, great, so this is only one state, the lower, the ground state. What happens at the next excited state?" This argument comes in: this is unbounded, and it shields all the other states from over-occupying, okay? So if there is a place, like a huge black hole, where you can pour more and more and more particles and they are going to stay over there, it's the ground state. What happens to all the other excited states? They're protected. They have a bound. So you cannot push there too many particles. This is not the case for the ground state.
+
+[00:11:00]
+[Lecturer]: So you have to take into account this very special property of the ground state to accumulate huge number of particles over there — unbounded number of particles. That won't happen to any of the other states, right? Simply won't. So in all our calculations, we haven't included this additional state, okay? And the solution is actually quite simple. What's the solution? The solution is: this is correct, all of this is correct, but above a specific temperature. Meaning there is a temperature $T > T_c$, when this is fine and everything is great, right?
+
+[00:11:55]
+[Lecturer]: Now, but there is also a temperature $T < T_c$, when the average number of particles — it's what? It is whatever we computed over here, so let's call it $N_{\text{ex}}$ ($N$ excited). You compute all the contributions for all the excited states, plus $N_0$. And you have to take into account $N_0$ specifically. You cannot throw it away, you cannot say it's negligible, you cannot say "I'm computing an integral and everything is continuous so the contribution of a single point is completely negligible." It is not true. Physically not true, okay?
+
+[00:12:55]
+[Lecturer]: So the only correction — the only correction — is what? The only correction is: add $N_0$ over here. What is $N_0$? Well, we know this. We know that it is $1 / (e^{\beta(\epsilon_0 - \mu)} - 1)$. Now $\epsilon_0 = 0$, right? We can always set our ground state to be the lowest state. So we obtain that $N_0 = 1 / (e^{-\beta\mu} - 1) = 1 / (z^{-1} - 1) = z / (1 - z)$. Question, yes.
+
+[00:13:55]
+[Student]: Why can't I, in higher temperatures than $T$ critical, add as many particles as I want to?
+[Lecturer]: You can, but they will spread out everywhere. Right? So the problem is as follows: you have a critical temperature. So your connection is this thing: $g_0 V / \lambda_T^3 \cdot f_{3/2}(z)$ — sorry, bad marker. The question is not why, it's what is the critical temperature. So you have $g_0 V / \lambda_T^3 \cdot f_{3/2}(z)$, right? And I'm saying that it equals to $N$.
+
+[00:14:40]
+[Lecturer]: It's not the average number of particles because what we do, we have the switcheroo: we say we do not control $\mu$, we control $N$. So set this guy to a constant. You choose it. And out of here, you can compute what is the critical $T$.
+[Student]: For each temperature I have a different critical—
+[Lecturer]: Exactly.
+[Student]: —for each number of particles I have a different—
+[Lecturer]: For each number of particles you're going to have a different critical temperature. It's not a phase transition per se, because phase transitions — to return to phase transitions — phase transitions occur due to interactions. Here it's the mathematical meaning of what you have. Okay?
+
+[00:15:30]
+[Lecturer]: So let's compute the $T_c$, okay? Can we compute the $T_c$? Okay, so what is the $T_c$ going to be here? So we say the following: at $T_c$, we know $z \to 1$. Why we want $z$ to go to $1$? Because we want to bound the right-hand side by this number $2.312\ldots$, okay? So at $T_c$, this goes to $1$. So we have $g_0 V / \lambda_{T_c}^3 \cdot 2.31\ldots$. On the left-hand side you have your number of particles, which is $N$.
+
+[00:16:35]
+[Lecturer]: So we obtain that $\lambda_{T_c} = (g_0 V \cdot 2.31 / N)^{1/3}$. Now $\lambda_{T_c}$, it is this guy, right? So we know that $(2\pi\hbar^2 / (m k_B T_c))^{1/2}$. Out of here, we obtain that $T_c = (N / (g_0 V \cdot 2.31))^{2/3} \cdot 2\pi\hbar^2 / (m k_B)$. Well, it's an ugly expression, but it's still true.
+
+[00:18:05]
+[Lecturer]: In this perspective it's going to depend on $N$. The problem is, what is your chemical potential? For any given $N$, you have a correspondence between the chemical potential and the average number of particles. It depends on your temperature, okay? Now, the thing is that because of the restriction on the right-hand side, for any temperature, if you push there enough particles, something is going to break. And this breaking occurs at the ground state, first of all. And the moment it's broken at the ground state, that's it. Now it depends, as you see, on the number of particles.
+
+[00:18:55]
+[Student]: So in the last lecture you said a specific element, I don't remember which, that the critical temperature is $3$ Kelvin. What do you mean?
+[Lecturer]: It depends on how many particles you pushed inside. We had a specific density of particles, okay? You need a specific density of particles. I also said, "Well, what is the density of particles in a liter?" Okay. So to perspective: it's different from the phase transitions that you encountered before, but the idea is something critical happens over here. Now the criticality previously happened because many particles are somehow connected to each other, they've done something to each other, etc., etc., etc.
+
+[00:19:45]
+[Lecturer]: Here, the phase transition is different. The perspective is: all the particles, they do not interact. But they all want to sit — they prefer to sit — at the lowest possible energy, right? And you cannot simply say, "Well, I'll integrate this out." You can't, okay? Therefore, you have to go to these two descriptions. Above the critical $T_c$, this is the number of particles, the average number of particles that you have inside your system. Below, you by hand have to put this additional $N_0$. Mathematically why you have to put it? Because you're looking on the $N_0$ not as a continuum contribution, but as a delta function contribution, okay? And when you integrate this delta function, you have this $N_0$ over here. Now what is $N_0$? Well, it's fugacity divided by $1$ minus fugacity, $z / (1 - z)$. That's it.
+
+[00:20:50]
+[Lecturer]: Now, everything else works just fine. Now what are the properties of this so-called phase transition, the Bose-Einstein condensation? Because what happens over here at $T_c$: at $T = T_c$, Bose-Einstein condensation occurs. It is, you cannot simply say that whatever happens in my system is due to accumulation of many events, right? Because what we have done before, in order to compute the average $N$, or the grand canonical potential, we have summed over all possible energetic states, right? And each energetic state contributed something, but it was part of the continuous spectrum.
+
+[00:21:55]
+[Lecturer]: Here, accumulation of many events matters. Here it's, well yes, it's many events, but there is also one singular event that contributes. And the contribution of this one singular event is not negligible. This is the whole difference. Previously, pick any energy, kick it out of the system — the result is going to be still the same, okay? Here, yes, you can do it for any energy, but not for the ground state. You cannot kick out the ground state out of the system. You can do it over here, and you cannot do it here. Why? Because the contribution is not negligible. So a lot of events — it's the power of the many that matters. Here it's the power of the one, okay? That's the main difference.
+
+[00:22:55]
+[Lecturer]: Now, that's great that we have $N$ and $N$, but the more meaningful concept, or the function that we can use in order to compute everything else, is not $N$ — it's something else. What is this something else? The grand canonical potential, $\Psi$. And I can ask the question: what is the grand canonical potential? Because if I know the grand canonical potential — how we obtained this? By taking some specific derivative of $N$. If I want to compute the average energy, if I want to compute the pressure, if I want to compute something else, so how do I operate? I take the thermodynamical potential — in this case the grand canonical potential — and I take a specific derivative that's related to this quantity that I want to compute. Or either I go to computing all the probabilities, etc., etc., etc.
+
+[00:23:55]
+[Lecturer]: So what is $\Psi$? How I compute $\Psi$? Do you remember?
+[Student]: The partition function.
+[Lecturer]: The partition function. But if I know $N$ — so $N$ is known.
+[Student]: You can do an integral.
+[Lecturer]: I can do an integral, right? Because what is $N$? It's $-\partial\Psi/\partial\mu$. So I know that $\Psi = -\int N\,d\mu$.
+
+[00:24:10]
+[Lecturer]: $\partial \psi / \partial \mu$. So I know that $\psi$ is minus an integral of $N\, d\mu$ plus some constant. And we usually don't really care about constants because, like in energy, all the thermodynamical potentials are defined up to a specific constant. So let's forget about this for a second. It's a constant, so what.
+
+[00:24:40]
+[Lecturer]: Okay, so I have to take an integral out of this guy. Okay, so let's do an integral out of this. So minus an integral of $\frac{g_0 V}{\lambda_T^3} f_{3/2}$...
+[Student]: $\lambda_T$ to the power of 3.
+[Lecturer]: Three, you're absolutely right. ...of the fugacity $d\mu$. Now, it's not fugacity because we're integrating with $\mu$, so it is $e^{\beta \mu}$. Okay.
+
+[00:25:25]
+[Lecturer]: So what do we have over here? So we have minus, let's take everything out, so we have $\frac{g_0 V}{\lambda_T^3}$ and have an integral. Now instead of the polylogarithmic function, we will write it down as a representation of this sum. So it is a summation, $i$ goes from $1$ to $\infty$, of $\frac{(e^{\beta\mu})^i}{i^{3/2}} d\mu$.
+
+[00:26:05]
+[Lecturer]: We use the usual trick of physicists: we switch the order of integration and summation, and we usually hope that it works. So it is $-\frac{g_0 V}{\lambda_T^3}$, and here we have a summation $i$ goes from $1$ to $\infty$ of $\frac{1}{i^{3/2}}$, an integral of $e^{\beta \mu i}\, d\mu$.
+
+[00:26:55]
+[Lecturer]: Okay. So the next step: what is the integral of $e^{\beta \mu i}\, d\mu$? It is $\frac{1}{\beta i} e^{\beta \mu i}$. Right? So I plug it inside. So $\psi = -\frac{g_0 V}{\lambda_T^3} \sum_{i=1}^\infty \frac{1}{i^{3/2}} \cdot \frac{1}{\beta i} e^{\beta \mu i}$. That's it.
+
+[00:27:55]
+[Lecturer]: So we take $\beta$ out, so $-\frac{g_0 V}{\lambda_T^3} k_B T \sum_{i=1}^\infty \frac{e^{\beta \mu i}}{i^{3/2 + 1}}$.
+[Student]: Five halves.
+[Lecturer]: Plus one, so it's five halves. Five halves. Okay. We can say that this is $-\frac{g_0 V}{\lambda_T^3} k_B T$, and here is the polylogarithmic function of the fifth-half order, $f_{5/2}(z)$, of the fugacity. Right.
+
+[00:28:40]
+[Lecturer]: Very nice result. But when it holds?
+[Student]: Only above $T_c$.
+[Lecturer]: So $T > T_c$. And what happens when $T < T_c$?
+[Student]: You have to add $N_0$.
+[Lecturer]: I have to add the $N_0$. Right. So when...
+
+[00:29:20]
+[Lecturer]: So we can say that for $T < T_c$, $\psi = \psi_{\text{ex}} + \psi_0$. What is $\psi_{\text{ex}}$? $\psi_{\text{ex}} = -\frac{g_0 V}{\lambda_T^3} k_B T f_{5/2}$ of what?
+[Student]: Not the fugacity, I think... $1$.
+[Lecturer]: Of $1$! Why $1$? Because we crossed to the situation where we had to use the contribution of the singular ground state. Okay?
+
+[00:30:05]
+[Lecturer]: Now, when it happens, it happens when the fugacity is almost $1$. Okay, so I don't go here and say $1$ minus something, I don't use this approximation, I'm just saying that it's $1$. The fugacity is $1$ in this limit. Okay? Great.
+
+[00:30:25]
+[Lecturer]: And the next one, we have to add the integral of $d\mu$ of what? Of $\frac{e^{\beta\mu}}{1 - e^{\beta\mu}}$. Okay, so let's compute this integral over here. How we compute it? So let's say that $1 - e^{\beta\mu} = x$. Okay, so what we know? We know that $d(1 - e^{\beta\mu}) = dx$, so $dx = -\beta e^{\beta\mu}\, d\mu$. Okay?
+
+[00:31:35]
+[Lecturer]: So what we have is that $\psi = -\frac{g_0 V}{\lambda_T^3} k_B T f_{5/2}(1) + k_B T$ and here I have an integral, right, an integral of what?
+[Student]: $1/x$.
+[Lecturer]: $\frac{1}{x}\, dx$. Right? Which is $-\frac{g_0 V}{\lambda_T^3} k_B T f_{5/2}(1) + k_B T \log$, $\log$ of what? $\log(x)$. And $x$ is $1 - e^{\beta\mu}$. Okay.
+
+[00:32:40]
+[Lecturer]: This is the grand canonical potential. Now from now on, if we wish to compute anything, we take the specific derivative below $T_c$ or above $T_c$, and anything that we like is obtained out of those derivatives. Okay?
+
+[00:33:05]
+[Lecturer]: Now, actually it's somehow easier to work with the number of particles and not take all those derivatives again and again and again, um, but let's see. So the first question that I want to ask you is as follows: what is the, or how the average number of particles behaves with the temperature below the critical temperature, or anywhere? So what is $\langle N_0 \rangle / \langle N \rangle$ as a function of temperature?
+
+[00:34:00]
+[Lecturer]: Now, it's important to add this guy because otherwise nothing will work. We need to work in the limit of many particles. Otherwise you don't see any transition, you don't see anything, um, because well, if you look on three particles, it's okay that there are going to be two particles sitting in the ground state, doesn't matter. So, yes.
+
+[00:34:23]
+[Student]: Um, Stas, um, shouldn't there be in our calculation of the grand canonical potential the energy factor in the...
+[Lecturer]: Plus a specific constant.
+[Student]: No, like in the integral of the fugacity minus one...
+[Lecturer]: It's only for the ground state. What is the energy of the ground state?
+[Student]: It could be zero, it could not be zero.
+[Lecturer]: It is zero, in our case.
+[Student]: Oh, okay.
+[Lecturer]: Okay? It is a spectrum of what? Of kinetic energies, and I can also set the ground state as zero. Fine?
+
+[00:35:02]
+[Student]: And also, if the chemical potential is equal to zero, then shouldn't the natural logarithm diverge?
+[Lecturer]: Aha, interesting question! So why can I say that it's $1$ over here, yes, but I cannot say that it is $1$ over here? Right?
+
+[00:35:30]
+[Lecturer]: I'll point out the question. I calculated something and I had this $f_{5/2}$, and said, "Well, here fugacity sits, right? Here fugacity sits. This fugacity, I am saying it's $1$." But at the same time, okay, I'm using all this fugacity, fugacity, fugacity, and I am not consistent: I'm not putting $1$ over here. Okay. What's happening over here?
+
+[00:36:05]
+[Lecturer]: Now the answer is: well, it's not exactly $1$, it's always a little, little, little, little less than $1$. It's very close to $1$, okay? It's close to $1$. Now, when I look on $f_{5/2}$ as a function of the fugacity, it behaves in the following fashion: it grows, reaches a specific point, which is not $2.6$, $2.3$, it's actually $1.6$, okay? In this vicinity of $1$.
+
+[00:36:50]
+[Lecturer]: So if I'm a little bit less than $1$—let's ask the following question—if my fugacity is very close to $1$, but it's not $1$, okay? It's over here, it's $1 - \delta$, okay? Then it is not $f_{5/2}(1)$, it is $f_{5/2}(1)$ minus a small number, which is somewhere over here. Right? But it's still extremely close to this $1.6$. So when I'm approaching this limit where the fugacity is $1$, but I'm still below, I'm approaching the limit of $1.6$. So I neglected something extremely, extremely, extremely small, okay, in this case. Okay? So I didn't neglect nothing, but it's small, not large, something very small.
+
+[00:37:50]
+[Lecturer]: Now, if I'm looking on the $\log(1 - e^{\beta\mu})$, can I just simply say it's $1$?
+[Student]: No.
+[Lecturer]: Because I'm going to neglect or introduce something that is extremely large. This is why it's forgivable, okay, and possible to neglect the corrections in these functions because they are extremely small, but it's impossible to simply say, "Oh, it's $1$ and that's it" for the $N_0$, because exactly where it's $1$, it diverges. All right?
+
+[00:38:30]
+[Lecturer]: So it is a consistent approach. You can say, "Stas, you said this is $1$ over here and it's not $1$ over here," remember this. But I'm absolutely right because I can neglect the other stuff, and I cannot neglect if I introduce infinity. Okay? I cannot introduce divergency, but I can throw out some very, very, very small numbers.
+
+[00:39:00]
+[Lecturer]: Any other questions? Let's go back to our original idea, because a lot of stuff is actually based on this guy, okay? And it's not just for any $N$, we want to work in the limit when $\langle N \rangle \to \infty$, which is called the thermodynamic limit. Okay? I'm looking on a system where there is a macroscopic number of particles: not $7$, not $10$, not $100$, but $10^{20}$. Right? Real physical system.
+
+[00:39:35]
+[Lecturer]: Okay, so what happens in this system? Remember, we want to compute the average number of particles, and it's related to your point over here. All right, so the only thing that I want to do is to take $\partial \psi / \partial \mu$, take the minus sign, and I obtain the average number of particles, above the critical $T_c$, below the critical $T_c$, doesn't matter—this always holds, okay? This always holds. This always holds, doesn't matter.
+
+[00:40:15]
+[Lecturer]: So I can compute everything. The problem—and it's related to your question—is that I neglected something, right? I neglected some small stuff over here. Here I have not introduced divergency. It's still fine, because well, the only thing that I neglected is something which is very, very small, and when I take the derivative of this something very, very small, it's not going to contribute anything.
+
+[00:40:40]
+[Lecturer]: The other problem, the crucial problem: well, in order to answer this, I somehow need to tell you how this $\mu$, okay, is behaving below the critical temperature and above the critical temperature. Okay? This is something that I have to tell you. Otherwise, I cannot answer this question, because the $T$ is modified, or going to be modified, in this equation. When $T$ is modified, the chemical potential is also modified, because I fix the total number of particles to be constant, right, a specific number, so $\mu$ is going to be modified as well.
+
+[00:41:20]
+[Lecturer]: So usually I modify $\beta$, something stays constant, $N$ stays constant, $\mu$ has to be modified. How $\mu$ depends on the temperature? I don't know. I should solve something. But you remember—and it's also already occurred to the problem of Fermi liquid—it's a very difficult equation to solve if I want to find the correspondence between $N$, $T$, and $\mu$. It's usually, usually difficult. Even for this very, very easy case of three energetic levels, we couldn't solve the equation, right? Only in some specific approximation, etc., etc.
+
+[00:42:05]
+[Lecturer]: So the problem is how $\mu$ depends on $T$. I know that $\mu$ goes to zero when $T$ is small. So what? How exactly it goes to zero? So in order then to answer this, I want to use a little bit different approach. Because I know that when I'm looking on the polylogarithmic functions in the limit when the fugacity is $1$, their contributions are negligible. So if I'm working in this region, okay, I can neglect something, but this something is actually really, really, really small.
+
+[00:42:55]
+[Lecturer]: So therefore, I can say the following thing. I know that for the average $N$, for $T > T_c$, okay, I know that it equals to $\frac{g_0 V}{\lambda_T^3} f_{3/2}(z)$ of the fugacity. This I know. Okay. So what is $N_0 / N$ in the limit of $T > T_c$? So what is the contribution in the normal phase? What is the contribution of a single level if I have many different particles?
+[Student]: Zero.
+[Lecturer]: Zero! So this should go to zero, okay? It's absolutely negligible.
+
+[00:44:00]
+[Lecturer]: Now let's go to the other limit. What is happening for $T \le T_c$? Less or equal to $T_c$. So you know what? We take the boundary, exactly at $T_c$. What happens exactly at $T_c$? The average number of particles equals to $\frac{g_0 V}{\lambda_{T_c}^3}$, right, because I'm working at $T = T_c$, of $f_{3/2}$ of what?
+[Student]: One.
+[Lecturer]: One! Exactly one. I can say, "Well, why it's not exactly one, etc., etc.," I'm saying you're near this point. You neglected something, so it's a huge number plus something small. Forget about this something small. Just $f_{3/2}(1)$, it's $2.31$. Maybe it's $2.310000002$. You don't care. Okay.
+
+[00:45:10]
+[Lecturer]: Next step. What happens for $T < T_c$? Now, I know I can compute exactly the average number of particles not at the lowest level, but at the excited levels. So $\langle N_{\text{ex}} \rangle$. What is this? It is $\frac{g_0 V}{\lambda_T^3} f_{3/2}$ of what? What is the fugacity in this approximation, in this approximation, below the critical temperature? What I plug inside over here? Just $1$, right? Because I know that fugacity is really, really, really close to $1$. It is really, really close to $1$. Okay? For what I care, this number is $2.31$, or $32$, plus something small. I don't really care what is this something small; small contribution I completely forget about it.
+
+[00:46:40]
+[Lecturer]: Okay. So we know—this is what we expect at the high temperatures; this is what we expect for the average number of particles at the critical temperature; this is the excited part, this is the excited part at the low temperatures. Now, okay, so this is excited, but what is $N$? What is the average number of particles at low temperature?
+
+[00:47:15]
+[Lecturer]: It is the same average number as it was for the critical temperature, right? Because what's the idea? We bring a lot of particles into the box. We don't let them escape. So we know what's the average number of particles. Approximately, it's the same for high temperatures, it's the same for the critical temperature, and it's going to be the same for the low temperatures, because this is what we control: we control particles, we do not control chemical potential. So $N$ is $\frac{g_0 V}{\lambda_{T_c}^3} f_{3/2}(1)$. This is what we have.
+
+[00:48:00]
+[Lecturer]: Okay, I remind you the question: $N_0 / N$, the total number of particles, as a function of temperature. So this is the expectation at the high enough temperatures. What happens at the low temperatures?
+[Student]: Wait, didn't we calculate that that's the value of $N_{\text{ex}}$? Is that not neglecting $N_0$?
+[Lecturer]: Where? Where?
+
+[Student]: On the transition from $N_{\text{ex}}$...
+[Lecturer]: Here? Here?
+[Student]: Below, the blue side.
+[Lecturer]: Of course!
+[Student]: ...$N_{\text{ex}}$ is equal to that value. And isn't that value plus the $N_0$?
+[Lecturer]: Yeah. Yes, yes. Because whatever you have calculated was this with the fugacity. Okay? And the reasoning that we afterwards pursued is that, oh, the only additional contribution that we neglected, it's $N_0$. So this is $N_{\text{ex}}$, okay?
+
+[00:49:00]
+[Lecturer]: Now, what is... what is $N_0$? Can I say that it's just $N - N_{\text{ex}}$?
+[Student]: Sure.
+[Lecturer]: It's always true, okay? It's always true. So if I divide it by $N$, and divided this guy by $N$, okay, what I am obtaining? That it equals to $1 - \frac{N_{\text{ex}}}{N}$.
+
+[00:49:40]
+[Lecturer]: Okay, equals to $1 - N_{\text{ex}}$ is $\frac{g_0 V}{\lambda_T^3} f_{3/2}(1)$ divided by $\frac{g_0 V}{\lambda_{T_c}^3} f_{3/2}(1)$. And we're getting that it equals to $1 - \left(\frac{\lambda_{T_c}}{\lambda_T}\right)^3$.
+
+[00:50:20]
+[Lecturer]: Do you want me—do you want to remind me what is $\lambda_T$?
+[Student]: Something, something divided by...
+[Lecturer]: Something, something... [laughter]
+[Student]: Basically proportional to $1/T^{1/2}$.
+[Lecturer]: Yes. So, but let's be more concrete. It's a $\sqrt{\frac{2\pi \hbar^2}{m k_B T}}$, right?
+[Student]: But we don't care about the...
+[Lecturer]: You don't care! Yeah, I absolutely agree with you. I absolutely agree with you. So, but let me be a little bit deductible. So it's $1 - \left(\frac{\sqrt{2\pi \hbar^2 / m k_B T_c}}{\sqrt{2\pi \hbar^2 / m k_B T}}\right)^3$.
+
+[00:51:10]
+[Lecturer]: Okay, all of this to the power 3. And finally, we obtain that for $T < T_c$, $\frac{\langle N_0 \rangle}{\langle N \rangle} = 1 - \left(\frac{T}{T_c}\right)^{3/2}$. Okay. And this is a neat result. So what we obtain is as follows. This is $\langle N_0 \rangle / N$. This is temperature. This is $T_c$. And we have: this is 1, and this is 0.
+
+[00:52:15]
+[Lecturer]: Now, the expectation, the naive expectation, is that it should always be zero. Why it should always be zero? Because one single energetic level is always negligible in the continuum limit. And it's indeed a continuum limit if we have a lot of particles over there. It's indeed a continuum limit. But still, somehow, due to this property of the fugacity that shoots up towards this ground state, the ground state takes over, right? So one single energetic level has non-negligible contribution. Now, when I'm saying non-negligible, think of this average $N$ as $10^{23}$, something like in the Avogadro number. It's huge! Huge, huge number of particles sitting all together in the same level. Okay? But you have to cross this critical temperature.
+
+[00:53:20]
+[Lecturer]: So it's a little bit reminds us of what happens to the phase transitions, right? Phase transitions, we had a specific critical temperature, there was one phase, the particles usually were not interacting, it was gas, and suddenly—hop—it turned into liquid where everybody are correlated. Or—oops—and it turned into a solid, right? So something like this happens over here, but it's very different. There are absolutely no interactions between the particles. But still, this Bose-Einstein condensation—and this is what Bose-Einstein condensation is—appears. Bose-Einstein condensation.
+
+[00:54:10]
+[Lecturer]: Okay. Now, what else can we compute? What happens, for example, to the energy, right? What happens to the energy? How the energy behaves? Because you can say, "Stas, it's very nice that you come here, describe us this Bose-Einstein condensation as a very physical effect which describes to you what happens to the number of particles, but in reality," right, "when I measure something in my lab, I cannot measure the number of particles."
+
+[00:55:00]
+[Lecturer]: It's not measurable, right? So specifically, it's not that the number of particles is not measurable; I cannot measure the exact number of particles that are sitting at a specific energetic state—energetic level. It's not possible, right? Because I don't know who is who. I don't know where this particle sits, what is the energetic level of this guy and this guy and that guy, okay? So this is the true physics of what happens in the lab, right? And in the lab, what we usually operate with in the macroscopic systems, we operate with energies, heat capacities, stuff like that. A little bit boring, right? Because particles, what happens on the single-particle level: fascinating. What happens to the macroscopic quantity like heat capacity is extremely boring. But still, this is what we need to compute, okay?
+
+[00:55:55]
+[Lecturer]: So we want to go into the limit of define $U$ as a function of temperature, and then let's call it $E$, and then $\frac{\partial E}{\partial T}$, which is $C_V$, okay? And this is already measurable quantities. So I'm calling this Bose-Einstein condensation; how it was observed? Okay. Um, let's see. So first of all, I know $\Psi$. $\Psi$ is whatever, known. What is the connection between the energy—as we know that it is $\frac{\partial \Psi}{\partial \text{something}}$.
+
+[00:56:50]
+[Lecturer]: So either it's written in the formulas sheet, or you have to develop it. So what is this something? So usually I don't remember, uh, but there is always a very simple trick of how to compute it, right? How you compute this something?
+[Student]: From $F$?
+[Lecturer]: Sorry?
+[Student]: From $F$.
+[Lecturer]: Uh, from the probabilities, yes. So for example, you want to compute $\langle \epsilon \rangle$, the average energy at a specific level $\epsilon$. Okay, so what is the contribution, energetic contribution, of a given energetic level $\epsilon$? What is this? This is just average, right? So the average is $\sum_{n=0}^{\infty}$ of what? Of $n \epsilon$ multiplied by $f(n)$.
+
+[00:57:55]
+[Lecturer]: Okay. I'm taking a specific energetic level and I'm saying, "Well, this is the expectation value." What is the expectation value? It's going to depend on how many particles are sitting inside this level, right? So if it's zero, the energetic contribution is zero. If there is one particle, the contribution—the energetic contribution is $\epsilon$. If there are two particles, $2\epsilon$. And since it's average, I have to multiply it by the appropriate probabilities, where $f(n)$, I remind you, is $\frac{1}{\mathcal{Z}(\epsilon)} e^{-\beta(n\epsilon - n\mu)}$. So let's take it out: $e^{-\beta n(\epsilon - \mu)}$.
+
+[00:58:55]
+[Lecturer]: Okay, so what do we do? Yes?
+[Student]: [Inaudible] $E - \mu N$?
+[Lecturer]: $E - \mu N$?
+[Student]: Yes.
+[Lecturer]: Why? Uh, let's see, let's see. Okay. Let's see, in a second you will see. Okay. So there are different ways and different formulas, okay, but everything will be related to this basic quantity. So either you remember that a specific derivative of the grand canonical potential leads to this or that—like for example, what is the average number of particles? It's $-\frac{\partial \Psi}{\partial \mu}$. But how we obtain that? Either you remember the transition to the grand canonical potential from $E$, or, okay, or do this.
+
+[00:59:55]
+[Lecturer]: Okay, so what happens over here? So we have $\langle \epsilon \rangle = \sum_{n=0}^{\infty} n\epsilon \frac{1}{\mathcal{Z}(\epsilon)} e^{-\beta n(\epsilon - \mu)}$. Okay. So I can say that this is a summation, $n$ goes from 0 to infinity, of $n\epsilon$, $1/\mathcal{Z}(\epsilon)$ over here. Here we have $e^{-\beta n\epsilon}$ multiplied by $e^{+\beta \mu n}$...
+[Student]: Minus and minus.
+[Lecturer]: Plus, plus, plus.
+
+[01:00:50]
+[Lecturer]: Okay. Now, this guy I can treat it as a derivative, right? So I have $\frac{1}{\mathcal{Z}(\epsilon)} \sum_{n=0}^{\infty} \left(-\frac{\partial}{\partial \beta} e^{-\beta n\epsilon}\right)$—I'm sorry—and all of this multiplied by $e^{\beta \mu n}$. Correct? Okay. Now I'm saying: keep $\mu\beta$ constant. So if I'm keeping $\beta\mu$ constant, this guy is $-\frac{1}{\mathcal{Z}(\epsilon)} \frac{\partial}{\partial \beta} \sum_{n=0}^{\infty} e^{-\beta n\epsilon} e^{\beta \mu n}$. I can do that if I'm always considering that $\beta\mu$ is constant. I'm taking a derivative with $\beta$, but $\beta\mu$ is constant.
+[Student]: Why can you do that?
+[Lecturer]: Why not?
+[Student]: Because $\beta$ and $\mu$ are properties of the...
+
+[01:02:15]
+[Lecturer]: It's a mathematical problem now. Can I go from this line to that line under this assumption?
+[Student]: Yeah, but you... instead of solving every single problem...
+[Lecturer]: I'm having two hats. One is my physicist hat, and the other hat is the mathematician hat. Now I'm right now wearing my mathematician hat, and I'm asking you the following question: can I do this trick?
+[Student]: That does not make...
+[Lecturer]: I don't need to.
+[Student]: Or you can solve it from up there...
+[Lecturer]: I want to solve it like this! [laughter] Can I do that?
+[Student]: Sure, of course.
+[Lecturer]: Yes?
+[Student]: I allow it.
+[Lecturer]: Okay, okay, great. We have an assurance that it's...
+
+[01:03:05]
+[Lecturer]: Okay, so it is $-\frac{1}{\mathcal{Z}(\epsilon)} \frac{\partial}{\partial \beta}$ of what? What is this?
+[Student]: Geometric sum.
+[Lecturer]: No. What is this?
+[Student]: $\frac{1}{1 - e^{-\beta\mu}}$...
+[Lecturer]: No, no, it's $\mathcal{Z}(\epsilon)$!
+[Student]: Ah.
+[Lecturer]: Right? It's $\mathcal{Z}(\epsilon)$. It is $\mathcal{Z}(\epsilon)$?
+[Student]: So now it's $\ln$.
+[Lecturer]: Ah, so it is—keep $\mu\beta$ constant, keep $\mu\beta$ constant, keep $\mu\beta$ constant—$-\frac{\partial}{\partial \beta} \ln \mathcal{Z}(\epsilon)$. Okay? $-\ln \mathcal{Z}(\epsilon)$, I'm sorry, and here $-\frac{\partial}{\partial \beta}$. Right?
+[Student]: Yeah.
+[Lecturer]: Okay. So if it's $-\frac{\partial}{\partial \beta} \ln \mathcal{Z}(\epsilon)$.
+
+[01:04:05]
+[Lecturer]: Okay, so $\langle \epsilon \rangle = -\frac{\partial}{\partial \beta} \ln \mathcal{Z}(\epsilon)$. Now sum everything up. Can I do that? Why not? I'm still in my mathematician hat. Okay, so this is the guy that we wanted to compute: $E$. Here we can switch the derivative with respect to $\beta$ and the summation. So it's $-\frac{\partial}{\partial \beta} \sum_{\epsilon} \ln \mathcal{Z}(\epsilon)$, right? Okay. So what is a summation of $\ln \mathcal{Z}(\epsilon)$? What is this?
+[Student]: Log of the product of $\mathcal{Z}(\epsilon)$'s.
+[Lecturer]: Uh, so here I log... yes, of course. But I want to do something different. I want to do something else. I want to say the following thing: that if I take this, I divide it by $\beta$, and I put a minus over here, what is this quantity?
+[Student]: Grand canonical potential.
+[Lecturer]: The entire system. Right?
+
+[01:05:35]
+[Lecturer]: It's always—this is how we found it. This is how we found the grand canonical potential out of this sum, and then instead of summing everything up, we went to the integration, okay? So what we have is that $E = -\frac{\partial}{\partial \beta}(-\beta \Psi)$, or the final, final, final, final answer is that—remember $\frac{\partial \Psi}{\partial \text{something}}$? Oh, here is something. Oh, it's not exactly $\frac{\partial \Psi}{\partial \beta}$: $E = \frac{\partial}{\partial \beta}(\beta \Psi)$, keep $\mu\beta$ constant when you take all the derivatives.
+[Student]: $\mu$ times $\beta$ is a constant, but $\beta$ itself doesn't have to be a constant?
+[Lecturer]: Mathematician hat! I'm taking the derivatives. During my derivation—when there are derivatives—every time I see $\beta$ multiplied by $\mu$, I'm saying, "Oh, it's a constant." Okay? I finish up my derivatives, I take off my mathematician hat, and say, "Oh, I have the expression of $E$."
+
+[01:06:50]
+[Student]: And would it also work for $\beta\mu$ is not constant?
+[Lecturer]: No, it won't.
+[Student]: Most problems probably don't...
+[Lecturer]: No, no, no, no, no! Mathematician hat! When you take the derivative—only during this process—how I take the derivative, during this derivation, because look, it's a trick to go from here to here. It's a trick.
+[Student]: Sure, but you want to describe problems, and most problems won't have this property, you're saying?
+[Lecturer]: All the problems are going to have exactly this property. All the problems! Because during the problem, you take the mathematician hat, you say, "Now I'm doing this trick," and then you take it off and it's fine.
+[Student]: So is there some like approximation that means $\beta\mu$ is a constant?
+[Lecturer]: No, you don't need this! It's not an approximation!
+[Student]: Is there like a physical meaning?
+[Lecturer]: No.
+[Student]: Okay.
+[Lecturer]: No. It's a mathematical trick in order to sum things up.
+
+[01:07:50]
+[Lecturer]: The thing is, the thing is—and this is a mathematical property—if a sum, if a sum is converging, it doesn't matter how you found this limit of convergence, okay? If the sum is converging, it doesn't matter how you summed it, okay?
+[Student]: You just said it won't work if $\beta\mu$ is not...
+[Lecturer]: No, no, this trick won't work. I found a trick to sum this—to find, to describe to you what the sum is. Since the sum is converging—and this is a physical assumption, because you can say, "Stas, it's not converging," then it won't work—okay, but if a sum is converging, it doesn't matter how I found the limit, okay? If it's diverging, oh, this is a whole new world. Not for this lecture. Because, yeah, not for this lecture. Uh, Frobenius summation, Euler summation—nice thing.
+
+[01:08:50]
+[Lecturer]: All right, so this is what we have, right? This is the energy. I don't have a lot of time, but what I have to do now, what I have to do now, is to say, "Oh, great!" because I know, I know what $\Psi$ is, right? So what is $\Psi$?
+[Student]: You have the before $T_c$ and after...
+[Lecturer]: Great. Let's see. So we have two limits, okay? So $\Psi$, uh, is what it was? I forgot. I forgot $\Psi$, what it was, our $\Psi$. I remember the $N$. Okay, so it was... could it be? I don't have an $i$... $2/3$? So I have $\frac{g_0 V}{\lambda_T^3} k_B T$. Yeah, sounds okay. $f_{5/2}$ of the fugacity.
+
+[01:10:05]
+[Lecturer]: Remember, what is the fugacity? What is the fugacity?
+[Student]: $e^{\beta\mu}$.
+[Lecturer]: $e^{\beta\mu}$. So fugacity is constant. Yep. There is no other $\beta\mu$ inside this expression.
+[Student]: But there was the constant with respect to $\mu$, could be not constant with respect to $\beta$.
+[Lecturer]: Ah, it's interesting. Let's neglect it for a second. I'll describe to you later why it's not important. Okay. Now, what we have over here is let's take this. So $E = \frac{\partial}{\partial \beta}$ of what? Of $\beta \Psi$. So it is $\frac{1}{k_B T} \left(-\frac{g_0 V}{\lambda_T^3} k_B T f_{5/2}(z)\right)$. Now when I keep this, I say fugacity is constant. Fugacity is constant. Keep $z$ constant, okay?
+
+[01:11:25]
+[Lecturer]: Okay, so $k_B T$ and $k_B T$, they cancel out. And finally, what I obtain is that $E = \frac{3}{2} k_B T \frac{g_0 V}{\lambda_T^3} f_{5/2}(z)$. You take the derivative of $\lambda_T$, and uh, that's what appears out of this. You want to make it explicit? The only thing that you have to take derivative of is this $\lambda_T$ over here, right? So remember, what is $\frac{\partial}{\partial \beta}$? It is $\frac{\partial}{\partial T}$ multiplied by...
+[Student]: $1/$ what? $k_B$?
+[Lecturer]: Uh, $\frac{\partial T}{\partial \beta}$...
+
+[01:12:30]
+[Lecturer]: Why? One over what? Ah! $\frac{dT}{d\beta}$, right? You use this formula and this is what you obtain.
+
+[01:12:45]
+[Lecturer]: Okay? So basically the only thing that you have to derive—take a derivative of—is this $\lambda_T^3$.
+
+[01:13:00]
+[Lecturer]: Okay, so... uh, where is my... Okay. So let's try and see what we managed to do so far. We want to describe this in the following class.
+
+[01:13:30]
+[Lecturer]: So I have $E$, which is $\frac{3}{2} k_B T \frac{g_0 V}{\lambda_T^3} f_{5/2}(z)$ of the fugacity. I know that $\langle N_{\text{ex}} \rangle$, $N$ excited average, it is $\frac{g_0 V}{\lambda_T^3} f_{3/2}(z)$ of the fugacity.
+
+[01:14:00]
+[Lecturer]: Okay? Now, I can plug everything—this $N_{\text{ex}}$—inside this guy over here. Because you see, if I take this and I multiply it and divide it—so I multiply it by what? By $f_{3/2}(\xi)$ divided by $f_{3/2}(\xi)$, right?—I obtain that:
+$$E = \frac{3}{2} k_B T \langle N_{\text{ex}} \rangle \frac{f_{5/2}(\xi)}{f_{3/2}(\xi)}.$$
+
+[01:14:50]
+[Lecturer]: Which is reasonable, right? Why it's reasonable? Well, the only particles that I care of—the only particles that I care of—are particles that are sitting in the excited states. Because particles that are sitting at the ground state, their energy is zero. They're not contributing. So the only thing that is contributing is the number of particles that sits over here.
+
+[01:15:25]
+[Lecturer]: Now, here is the trick. Why it's a trick? Because think of it... um, if I haven't had this part over here, right? This prefactor with the ugly polylogarithmic functions. Okay? What I have? I have a gas of particles. Okay? The particles are not interacting. Absolutely non-interacting. They're spreaded up inside these energetic levels. So what? There is only kinetic energy. So it's a gas of non-interacting particles.
+[Student]: Ideal gas.
+[Lecturer]: Ideal gas. Non-interacting ideal gas. What should be the energy of the non-interacting ideal gas? $\frac{3}{2} k_B T$—why $\frac{3}{2}$? Because we, you know, in three-dimensional, okay—$k_B T$, multiplied by the number of particles. Excited, not excited, who cares, right? There is a prefactor. This comes from the quantum statistics. And also the excited also comes from the exact form of the quantum statistics. Right?
+
+[01:16:40]
+[Lecturer]: Uh, we can compute this. We can compute this in the two different limits. And an interesting fact occurs. Um, so first of all, I won't show it because I don't have time, but I will just tell you that when $T \gg T_c$, what we expect at high temperatures? Sorry?
+[Student]: Classical limit.
+[Lecturer]: Classical limit. So in the high temperature, when you take those guys and you do it properly, $\frac{f_{5/2}}{f_{3/2}}$, this and this goes to $1$.
+
+[01:17:28]
+[Lecturer]: This is the classical limit. It's exactly happens over here. Okay? So for large temperatures, $E = \frac{3}{2} k_B T \langle N_{\text{ex}} \rangle$—it equals to exactly the average number of particles. So we obtain our classical limit as expected.
+
+[01:17:50]
+[Lecturer]: Now, what happens to the other limit? When $T < T_c$. You can work also exactly at $T_c$, because well, we know what this guy is and we can compute this numerically. But what happens for $T < T_c$? What we assume—assume, at least in this, in those functions—that the fugacity is exactly $1$, right? So for $T < T_c$:
+$$E = \frac{3}{2} k_B T \langle N_{\text{ex}} \rangle \frac{f_{5/2}(1)}{f_{3/2}(1)}.$$
+So it's a constant number.
+
+[01:18:45]
+[Lecturer]: Okay. But what is $N_{\text{ex}}$? Oh! So $N_{\text{ex}}$, what we know? We know that:
+$$\frac{N - N_{\text{ex}}}{N}$$
+we have shown this for $T < T_c$, it equals to $1 - \left(\frac{T}{T_c}\right)^{3/2}$.
+
+[01:19:30]
+[Lecturer]: Okay, so we have $1 - \frac{N_{\text{ex}}}{\langle N \rangle} = 1 - \left(\frac{T}{T_c}\right)^{3/2}$. So $\langle N_{\text{ex}} \rangle = N \left(\frac{T}{T_c}\right)^{3/2}$.
+
+[01:20:00]
+[Lecturer]: Okay, let's plug it inside. And we obtain that:
+$$E = \frac{3}{2} k_B T N \left(\frac{T}{T_c}\right)^{3/2} \frac{f_{5/2}(1)}{f_{3/2}(1)}.$$
+This is the classical stuff, everything is fine, but we have this addition due to quantum properties. And this addition is $\left(\frac{T}{T_c}\right)^{3/2} \frac{f_{5/2}(1)}{f_{3/2}(1)}$. Classical limit, quantum complication.
+
+[01:20:50]
+[Lecturer]: So if we plot this—plot this... plot this, so we plot the energy as a function of temperature—we obtain that it rises up like this, and then—this happens exactly at $T_c$—then it goes to something like this. This line over here is $\frac{3}{2} N k_B T$. Okay? So there's something, something happens over here.
+
+[01:21:50]
+[Student]: This is like $T \ll T_c$?
+[Lecturer]: No, no, no, no, no. Because you can make this approximation at any temperature for $T < T_c$. Okay? There are additional small something over here, but you don't care.
+
+[01:22:10]
+[Lecturer]: Okay, so this is $E$. I have almost no time now, because, well, we still do not measure energy, right? Okay, so there was something interesting that happens to the average number of particles, something interesting happens to the energy. What people actually measured and how all this business started, okay? What they measured—what they measured—is the heat capacity.
+
+[01:22:40]
+[Lecturer]: So what is the heat capacity?
+[Student]: Derivative by $T$ of the energy.
+[Lecturer]: Of this guy! Yeah? So...
+[Student]: But you can assume that $N$ is quite constant in the...
+[Lecturer]: No, no! Because it's $N_{\text{ex}}$, and $N_{\text{ex}}$ is not quite constant. It's $N_{\text{ex}}$. Okay? It's not.
+
+[01:23:10]
+[Lecturer]: So what is $C_V$? And when you take the derivative with $T$, you have this ugly part, right? This is ugly, because it depends on the fugacity, and fugacity for temperatures that are larger than $T_c$, it's not $1$. It's $e^{\beta\mu}$. Okay, so I can write it down as:
+$$\frac{d}{dT} E = \frac{d}{dT} \left[ \frac{3}{2} k_B T \langle N_{\text{ex}} \rangle \frac{f_{5/2}(e^{\mu/k_B T})}{f_{3/2}(e^{\mu/k_B T})} \right].$$
+Okay? Now you don't have any magic tricks over here. You have to take the derivative and see what happens over here, etc., etc.
+
+[01:24:10]
+[Lecturer]: Uh, okay. I will write down to you what happens eventually, okay? What happens eventually, because $N_{\text{ex}}$ is $\frac{g_0 V}{\lambda_T^3} f_{3/2}(e^{\mu/k_B T})$. Okay, so you have to take something which is ugly of this polylogarithmic function, but after you do everything—after you do all of this—you obtain two limits. It's ugly derivative, and takes a lot of time.
+
+[01:25:00]
+[Lecturer]: So $C_V$: for $T < T_c$,
+$$C_V = 1.9 N k_B \left(\frac{T}{T_c}\right)^{3/2}.$$
+Okay? For $T \gg T_c$, we can make some small approximation. So what the expectation—what is the expectation in the classical limit?
+[Student]: $\frac{3}{2} k_B$.
+[Lecturer]: Why?
+[Student]: Because it approaches an ideal gas.
+[Lecturer]: What's the name of the theorem?
+[Student]: Equipartition.
+[Lecturer]: Equipartition theorem should work. Okay? High temperatures, equipartition theorem should work. We have independent particles, independent degrees of freedom, they have only kinetic energy, so it's always—and if you take the derivative of this nasty thing, this is what you obtain, that $C_V = \frac{3}{2} N k_B$ without $T$.
+
+[01:26:00]
+[Lecturer]: Okay? So, and the transition—and this is how this started—this is $C_V$, this is $T$. And it looks like this. $T_c$. It goes up, and then it goes down. Somehow it reminds people of the Greek letter $\lambda$. So this is why it's called $\lambda$-transition.
+
+[01:26:40]
+[Lecturer]: So the interesting part is that the heat capacity in the vicinity of this $T_c$ goes down, right? $\frac{3}{2} N k_B$.
+
+[01:27:00]
+[Lecturer]: Uh, this was what measured. This is where we obtain it from, but the physical—physical reason for all of this is the occupation of the ground state level. So $\frac{N_0}{N}$ as a function of temperature has this fantastic form. And here the true physics lies, because I can say, well, it's just a curve with something peculiar over here. It is another curve, well, $\lambda$ curve, okay, with a צ'ופצ'יק over here, right? A cusp.
+
+[01:27:45]
+[Lecturer]: But the physics comes from here: for high temperatures, it's zero—negligible contribution of a single energetic level. For low temperatures, it's not negligible. It's counterintuitive, but this is the physics. There are situations, there are phases, okay, where the contribution of the one oversums the contribution of the many, okay? That's what's important.
+
+[01:28:15]
+[Lecturer]: Okay, that's it, and next lecture we start modern phase transitions and Ising model. See you all next week.
+
+[01:28:25]
+[Student]: או השבוע, מחר? אבל לא אמרתי אם... לא יודע, או שבוע הבא.
+[Lecturer]: כן.

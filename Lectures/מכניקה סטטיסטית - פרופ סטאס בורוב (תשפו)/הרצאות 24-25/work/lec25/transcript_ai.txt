@@ -1,0 +1,638 @@
+[00:00:00]
+[Lecturer]: So, um, where we stand? We stand in this class. This is the last lecture for the semester, and what we are going to do is to quantify a little bit the modern — already not so modern, say like for the last fifty, sixty years — modern perspective of phase transitions, and specifically I'm going to talk about the Ising model. Ising model.
+
+[00:00:35]
+[Lecturer]: Now, rule of thumb: when you have something that is named after someone, usually this is not the someone who invented this thing. So the Ising model was actually invented by somebody called Lenz, for years. Ising was his student. He solved the problem erroneously, so the solution of the Ising model as provided by Ising is completely wrong. Uh, but the story is actually interesting because uh Ising turned to be an engineer eventually, uh not exactly an engineer. Uh, he was uh taken by the Nazis to the Holocaust camps, uh and when he get, got out of it, the Ising model was, became extremely important and extremely famous. Uh, but he haven't contributed since then anything, uh at least to physics.
+
+[00:01:28]
+[Lecturer]: But the perspective of Ising model — well, actually more accurately by Lenz — on the, how phase transitions occur is exactly how we understand the phase transitions nowadays. Now I remind you the problem: we have system with particles — particles can be atoms, molecules, whatever — um, and the basic understanding that the magnetic moments or the magnetic spins of each of those particles are oriented completely randomly, right?
+
+[00:02:13]
+[Lecturer]: And this is actually what happens uh for high enough temperatures, for any system, right. If you heat it up, you will see that the magnetic moment goes to zero, magnetization is always broken. But what is observed in reality: take such a system, and you plot the total magnetic moment — which is, what is the total magnetic moment? Is a summation of $\mu S_i$, $i$ goes from $1$ to $N$, uh, right? Uh, this is the total magnetic moment — and you plot, for example, the $z$-value of this uh, of this magnetic moment, or just the absolute value of this magnetic moment, it absolutely does not, doesn't matter.
+
+[00:03:01]
+[Lecturer]: What happens is that for high enough temperatures — for high enough temperatures, large $T$ — the magnetic moment is zero. You reach a critical point $T_c$, $T$ Curie, and after this you'll get either positive or either negative magnetic moment. So we're getting either here, or here. So, and what we call it? We call it a spontaneous symmetry breaking, right? Uh, why spontaneous? Because the only thing that we modified is the temperature. You can create magnetic moment by applying external field, and then there is a preference for all those particles, all those magnetic moments, to lie in the direction of this magnetic field, right? So this can happen. But what we see is that we do not apply any external magnetic field, $h = 0$, still there is spontaneous magnetic moment. So somehow at least a macroscopic part of those particles prefer to point exactly at the same direction, right?
+
+[00:04:18]
+[Lecturer]: All right, so in statistical physics, as you already probably noticed, it's not that we try to take into account everything, okay? So we can say, "Oh, there is such and such interactions and the particles have a specific lattice, etc., etc., etc." You cannot take anything into account. Why? Because the system is too complicated. Again, there are huge number of particles, there, the interactions are very complicated between those particles. You try to catch the notion of what's going on inside by throwing away a lot of stuff and keeping only something that is important.
+
+[00:04:59]
+[Lecturer]: So the idea of — in the Ising model — is as follows. So if you look on a specific spin, okay, if you look on the specific spin, um, then the following happens. So there is an interaction of this spin — let's assume that this is $S_i$ — so there is an interaction of this spin with an external field. So the energy $E$ for this specific spin $S_i$ is simply $-S_i$ multiplied by $h$, and here we have some $\mu_0$ over here, okay? What is $h$? $h$ our external field, uh $S_i$ is the spin that I'm looking of this uh specific molecule or atom, and $\mu_0$ is some magneton Bohr, okay? Great. So this is a self-energy due to external field. If there is no external field, there is no contribution to the energy. Great. Sorry.
+
+[00:06:10]
+[Lecturer]: Next thing is the spin-spin interaction, okay? So different particles interact with each other, okay? Um, and we can say that it is the interaction of $S_i$ with some other spin $S_j$, right? But of course, but of course, you have to count all — and there is some constant that defines the interactions, usually depends on $i$ and it depends on $j$, all right? And it's also have a minus sign. Now, it's not enough to just to take a specific interaction of a given particle $i$ with a given particle $j$; you have to count all the particles of $j$ that you have inside your system, okay?
+
+[00:07:05]
+[Lecturer]: And the idea of Ising is as simple as that. So you look on the energy of a given spin: it's the interaction with the external field and the interactions with all the different other particles that you have inside the system, right? Now, of course, this $J_{ij}$ should somehow depend on the distance. So it's reasonable that two particles that sit nearby, they will somehow interact. But if the particles are really, really, really far away from each other, they won't feel — for example, due to screening that always sits, uh occurs in such type of systems — so they won't interact at all.
+
+[00:07:50]
+[Lecturer]: Usually, usually, you write this down as interaction of a particle at position $\mathbf{r}$ with particle at position $\mathbf{r}'$, okay? And $J$ will be dependent on the distance $|\mathbf{r} - \mathbf{r}'|$, the absolute value. Let me write it down a little bit farther. So this interaction should be, the coupling should be distance dependent. So $|\mathbf{r} - \mathbf{r}'|$ absolute value. Okay. So this is the idea: there is the energy of a given particle, the interactions with everybody else is produced due to spin-spin coupling, and you have to sum all the possible interactions. And, well, this $J$, $J$ of uh $\mathbf{r}$, should somehow converge to zero. Okay? Because it's, well, usually they do not feel each other for faraway distances. Great. Yes.
+
+[00:09:03]
+[Student]: What is the screening?
+
+[00:09:05]
+[Lecturer]: So screening, for example, you have uh two particles, okay? Um, let's say about electric screening. So the two particles — if you have just two particles, according to the Coulomb law, they will always feel each other because the force goes as $q_1 q_2$ divided by the distance squared, okay? So you can say they always feeling each other, you can say well maybe this is extremely small, but the interaction, Coulomb interaction, always hold, okay?
+
+[00:09:42]
+[Lecturer]: But in a system, in a system where there also other particles, other charges, the interaction of Coulomb law is actually not this, but multiplied by some $e^{-r/\lambda}$. Okay? So the interaction decays not as a power law, but exponentially fast. This is the screening part, okay? Why? Because there are many particles and they somehow affect each other, and when you count all of this, you will see an effective interaction between two particles in a system where there are many other particles that looks like that. Exponential decay much faster than power laws, so for $r$ larger than $\lambda$, you actually don't see anything. But if I wouldn't have this screening part, I will always have something, okay?
+
+[00:10:34]
+[Student]: Okay.
+
+[00:10:36]
+[Lecturer]: So, so we assume that it decays fast enough, okay? We assume it decays fast enough. Now, so, so what is going to be the total energy in such a system? Okay? So the energy is what? So you have to count all the different energies of all the different particles, right? So it's $E(\mathbf{S}_{\mathbf{r}})$, a summation over all possible $\mathbf{r}$'s, right? Okay. Never mind.
+
+[00:11:09]
+[Lecturer]: But you have to be a little bit careful with that. So how you have to be careful? So, so first of all, you have this $-\mu_0 \sum_{\mathbf{r}} S_{\mathbf{r}} h$. So this is the contribution due to interactions with the external field. Interaction with the field. Interaction with external field.
+
+[00:11:52]
+[Lecturer]: And here you have minus, and I will plug $\frac{1}{2}$, and a summation over all $\mathbf{r}$'s, summation over all $\mathbf{r}'$'s — and the $\frac{1}{2}$ here just not to count everybody twice, right? Here it is the interaction part, depends on the $|\mathbf{r} - \mathbf{r}'|$, okay? And here I have $S_{\mathbf{r}} \cdot S_{\mathbf{r}'}$. This is the spin-spin interaction.
+
+[00:12:38]
+[Lecturer]: And unlike the interactions with the external field that goes away when $h = 0$, this guy always present, okay? Because there are always particles, each of those particles have some — or atoms — each of those atoms have a specific, or molecules, have a specific spin. They're always present over there, so they have to interact with each other somehow, okay? Okay, so this is the general idea of the Ising model, or let's call it as energy — energy for the Ising model.
+
+[00:13:22]
+[Lecturer]: Okay. So we assuming that the number of molecules inside the system is constant, okay? And we also assume that all those atoms are not moving away, okay? So you can assume simply that the atoms or the particles, the particles sit on a lattice, so positions do not change as a function of time.
+
+[00:14:10]
+[Lecturer]: Okay, so everything is static. The only thing that it's not static is the orientation of the spin. The spin can interact with each other, different interactions or different energies create dynamics, so the spins can sometimes point upwards, sometimes to the left, sometimes to the right, sometimes in that direction, sometimes in this direction. But the number of spins is something that is not modified as a function of time. Yes.
+
+[00:14:40]
+[Student]: Uh, is there a dot product between...?
+
+[00:14:43]
+[Lecturer]: Yes, so when I have two vectors, it's of course a dot product over here and a dot product over there. Energy have to be scalar, all right? Okay.
+
+[00:14:58]
+[Lecturer]: Now, what always interests us? The interest is always in some thermodynamic quantity, and this thermodynamic quantity can be always derived from the free energy, and free energy always can be defined — always defined, was actually defined — by the partition function. Okay, so the quantity that we want to compute is $Z$, which is summation over all states, right? Summation over all states of $e^{-\beta E}$ of the system.
+
+[00:15:46]
+[Lecturer]: Now sometimes, sometimes it is written in slightly different form due to uh the quantum notation. So I can say that $e^{-\beta \hat{H}}$ is an operator, right? Now, when I write it down like this, $\langle n | e^{-\beta \hat{H}} | n \rangle$, it's the value of the operator, Hamiltonian, in a specific state $n$. So when I count over all states, I'll just say that it is uh $Z$, it's a summation over $n$, all possible $n$'s that I have inside my system, over this guy, right? So I can write it in a quantum notation.
+
+[00:16:38]
+[Lecturer]: So instead of writing it like this, right, what is this? It's just the trace of the operator. This is $\mathrm{Tr}(e^{-\beta \hat{H}})$. So sometimes instead of saying, "Oh, I'm performing a summation over all states $e^{-\beta E}$, and $E$ have a specific values," I'm just writing it like this. It's exactly the same. But actually we don't care about quantum notation or quantum physics over here, because everything is some sort of a classical. The only quantum point over here is usually that $S_i$'s or $S_{\mathbf{r}}$'s have a discrete values, all right?
+
+[00:17:28]
+[Lecturer]: Okay. Now this is the main object that we need to compute. We are operating with a constant number of particles, right? So which ensemble? And we have a specific temperature. So which ensemble we are?
+
+[00:17:47]
+[Student]: Canonical.
+
+[00:17:48]
+[Lecturer]: Canonical ensemble. So we are dealing with canonical ensemble for this system. We know what the energy is, right? So the only thing is how we compute all those sums over here. The only trick that we know — the only trick that we know — is factorization. We don't know any other tricks. I can tell you that nobody else actually know any other tricks. There's no other trick; there is just this factorization.
+
+[00:18:18]
+[Lecturer]: So eventually we need somehow to factorize. So when I'm telling you nobody else knows any other tricks, it's not exactly true, because we know that somehow maybe in the representation of the spins it can be not factorizable, but if we will stand on our head and we'll extend our left arm up and our right hand down, somehow those particles we can create out of them quasiparticles, and then we can factorize everything. So this is what we've done so far, all the way. Sometimes it was for the particles, sometimes it was for energetic states, but this is the only trick: you want to factorize, all right? So if it's not factorizable, you do it something — create new particles, create new states — and there is going to be factorizable.
+
+[00:19:10]
+[Lecturer]: Now why it's not factorizable? Okay, so remember, for factorization, this is our $E$. When I'm saying all the different states, $S_{\mathbf{r}}$, okay, $S_{\mathbf{r}}$, can point in different directions. Can be discrete number of directions and can be continuous number of directions. Let's assume that $S_{\mathbf{r}}$ can point only upwards or downwards, okay? So we take $S_{\mathbf{r}}$, we have $+1$ and we have $-1$, okay? As simple as that. Okay, so we have a lattice; on top of this lattice there are spins. Each spin can point either upwards or either downwards, okay? Nothing else.
+
+[00:19:58]
+[Lecturer]: Why it's so difficult to compute this summation over all possible states when we have this specific energy? Okay. The problem is this self-interaction [interaction term]. So you remember, in order to factorize, two conditions have to apply: the energy have to be sum of different entities. Well, yes, it's a sum of different entities. There is a summation over here, there is another summation over here, so our energy is just a summation over different entities. Those different entities, right, have to be independent. Okay.
+
+[00:20:43]
+[Lecturer]: Here I point — I sum over different $S_{\mathbf{r}}$'s. Well, $S_1$ is independent of $S_2$, is independent of $S_3$. I look on each different spin and say, "You can point either upwards or downwards." Spin number two can point either upwards or downwards, and I cover all the spins and they are independent. Great. The problem is that the sum is not independent because of those guys, right? Right? Those guys make the sum dependent. It's not just a sum — if I had a summation of $S$, uh, over $\mathbf{r}$, $S_{\mathbf{r}}$ multiplied by $h$, yeah, it's a sum over independent entities.
+
+[00:21:30]
+[Lecturer]: But the moment I have here $S_1$ multiplied by $S_2$, for example, okay, it's not independent. The energetic state, each energetic state depends on the values of two different entities. So either I create — I create something that effectively will be independent, or I don't really know what I have to do, okay? So this interaction term, that is the main problem, because it won't allow me to factorize, right? So the moment that I have a sum — I know, we have done it before — I know that a summation in the exponent leads to multiplications of the different states in the partition function. Here there is no such thing as independent summation, then therefore it's over, right?
+
+[00:22:25]
+[Lecturer]: So what can we do? The first thing that we can do is just to describe to you that indeed when I have no interactions — when I have absolutely no interactions — I can actually solve the problem. Okay, so the first approximation is just to throw away the interaction term, okay? So the first approximation that we will do is to assume that $J(\mathbf{r} - \mathbf{r}') = 0$. So: first, assume that $J(\mathbf{r} - \mathbf{r}') = 0$.
+
+[00:23:23]
+[Lecturer]: Okay. Then $Z$ is a summation over all states $e^{-\beta}$ multiplied by the energy. What is the energy? $-\mu_0$ multiplied by summation over all $\mathbf{r}$, $S_{\mathbf{r}}$ multiplied by $h$. Okay. This is a sum of independent entities, right? So I can say that it is $Z_1$ multiplied by $Z_2$, multiplied by $Z_3$, multiplied by $Z_4$, multiplied by $Z_N$. $N$ is the total number of particles that I have inside my system.
+
+[00:24:10]
+[Lecturer]:
+Why can do that? Because the different values of the energetic state, there is no multiplication between $S_1$ and $S_2$ and $S_3$ and $S_4$ and $S_5$, okay?
+
+[Student]:
+Could you repeat what $J$ means?
+
+[Lecturer]:
+$J$ is the interaction—spin-spin interaction. So it's the interaction between different—two different spins. Okay?
+
+[00:25:00]
+[Lecturer]:
+So, this also sometimes called a free Ising. Free Ising, or interaction-free Ising model. All right. So what is $Z_i$? $Z_i$, I have to count over all states, but now not of all the different spins in my system—all states of $S_{r_i}$. And $S_{r_i}$ can have $+1$ or $-1$. It's good: $\hat{z}$ and $-\hat{z}$, right? We need a direction.
+
+[00:26:00]
+[Lecturer]:
+So all states of $S_{r_i}$ of what? Of $e^{-\beta}$, and we take out of this only the contribution of the state—no, not state, of the spin $r_i$. $e^{-\beta (-\mu_0 S_{r_i} \cdot \mathbf{h})}$. Now, since $S_{r_i}$ have only two directions, right? $+\hat{z}$ and $-\hat{z}$, and we'll also assume, it's here, that $\mathbf{h} = h \hat{z}$, in the $z$ direction, okay? So what we have?
+
+[00:26:55]
+[Lecturer]:
+All states is just summing over two values of $S_{r_i}$. So it is $e^{\beta \mu_0 h \cdot 1} + e^{-\beta \mu_0 h \cdot 1}$. That's it. Now, I can write it down as what? As $2 \cosh(\beta \mu_0 h)$. So this is $Z_i$.
+
+[00:27:40]
+[Lecturer]:
+Notice that the total $Z$ in the interaction-free Ising model is $Z_1 Z_2 Z_3 Z_4$, so it's independent of $i$. Meaning for all $i$, $Z_i = 2 \cosh(\beta \mu_0 h)$. Great, so we threw away the interactions. Therefore, we know that $Z = Z_1^N$, and $Z_1$ we know what it is, so $Z = [2 \cosh(\beta \mu_0 h)]^N$. Okay.
+
+[00:28:40]
+[Lecturer]:
+Yes.
+
+[Student]:
+Um, how can we know that the spin has only two discrete values here?
+
+[Lecturer]:
+I'm assuming that. Can I assume that?
+
+[Student]:
+Yeah.
+
+[Lecturer]:
+Yeah. If I have four different values, would it matter?
+
+[Student]:
+No.
+
+[Lecturer]:
+It's not going to be cosine, it's going to be some other function. But in a second you'll see that it actually doesn't matter.
+
+[00:29:10]
+[Student]:
+But how do we know it has discrete values? I mean—
+
+[Lecturer]:
+Oh! You do know that spin has discrete values, right?
+
+[Student]:
+Only when we observe it.
+
+[Lecturer]:
+Well, in total, it has discrete values. What do you mean when you observe it? Eventually the spin has this value and this value and that value and that value. You don't know what the value is, but it defines different states.
+
+[Student]:
+Yes, but this is under a—I mean, it can be in the $x$-axis.
+
+[Lecturer]:
+So let's assume it can be only in the $z$ direction.
+
+[Student]:
+Oh, okay.
+
+[Lecturer]:
+Right? So the question is, do I need to actually include everything, everything, everything, everything, everything? Okay? And the answer is no, because I will show to you that even when I do not include everything, everything, everything, everything, it still has a valuable result.
+
+[00:30:05]
+[Lecturer]:
+And even if I will include everything, everything, everything, everything, but I won't include the interactions, the result is going to be exactly the same.
+
+[Student]:
+So how do you want to calculate the average energy?
+
+[Lecturer]:
+You don't need to—well, you don't want to calculate the average energy, right? Because what do you want to calculate?
+
+[Student]:
+$F$.
+
+[Lecturer]:
+Mm, $F$ is good, yes. So you can calculate $F$, which is $-\frac{1}{\beta} \log Z$. But what is the observable where you see something? It's $M$, right? What is $M$?
+
+[Student]:
+The magnetization.
+
+[Lecturer]:
+The magnetization. So it's a summation $i$ goes from $1$ to $N$ over what? $i$ goes from $1$ to $N$ over $S_{r_i}$. Okay?
+
+[00:31:00]
+[Lecturer]:
+And of course it fluctuates because $S_{r_i}$ are fluctuating, so we'll say, well, let's take the average. This is the observable that people show to you. When I'm saying there is a phase transition, I'm plotting the magnetization as a function of temperature, and there is a transition. Okay?
+
+[00:31:35]
+[Lecturer]:
+How do I compute the average $M$ from whatever I have right now? So actually I don't need this $Z$ in order to compute average $M$.
+
+[Student]:
+Because the spins for each particle are independent.
+
+[Lecturer]:
+Yeah, but always they are independent.
+
+[Student]:
+Interactions.
+
+[Lecturer]:
+Yeah. So we call it $\langle M \rangle$. So the average of the sum is—
+
+[Student]:
+The sum of the averages.
+
+[Lecturer]:
+The sum of the average—the most important thing that you have to know, always. It's summation $i$ goes from $1$ to $N$ of $\langle S_{r_i} \rangle$. Okay?
+
+[00:32:10]
+[Lecturer]:
+Now, how I compute $\langle S_{r_i} \rangle$? $\langle S_{r_i} \rangle$ is what? The average value of $S_{r_i}$. So it can have only two directions: either $+1\,\hat{z}$ or $-1\,\hat{z}$. So it is plus—and you have $\mu_0$ multiplied by $\hat{z}$, okay?
+
+[Student]:
+Why $\mu_0$?
+
+[Lecturer]:
+Sorry?
+
+[Student]:
+Why $\mu_0$?
+
+[Lecturer]:
+So the average—the spin, what I have here—oh, because you have a magnetic moment $\mu_0$. So I have $\mu_0$ over here and I don't have $\mu_0$ over there, right? So it is $\hat{z}$ multiplied by a probability of $+1$, and it's $-\hat{z}$ multiplied by probability of $f(-1)$.
+
+[00:33:10]
+[Lecturer]:
+So what is the probability of $f(1)$? I know that $Z_1$ is produced out of this Boltzmann factor and that Boltzmann factor. So it is $\hat{z}$ multiplied by $\frac{e^{\beta \mu_0 h}}{2 \cosh(\beta \mu_0 h)}$, and here I have $-\hat{z}$ multiplied by $\frac{e^{-\beta \mu_0 h}}{2 \cosh(\beta \mu_0 h)}$.
+
+[00:34:00]
+[Lecturer]:
+And I obtain that the average $\langle S_i \rangle$ equals to what? To—
+
+[Student]:
+טנגנס היפרבולי.
+
+[Lecturer]:
+So one half hyperbolic tangent of—no, no one half. Yeah, $\tanh(\beta \mu_0 h)$. So the average magnetic moment, it's $\mu_0$—all the different $S_{r_i}$'s are exactly the same, so we can add it over here. That is $N$ multiplied by $\mu_0 \langle S_{r_1} \rangle$, right? So it's $\mu_0 N \tanh(\beta \mu_0 h)$.
+
+[00:35:05]
+[Lecturer]:
+This is the result of the magnetic moment for the interaction-free Ising model. Let's plot it. Now—
+
+[Student]:
+Stas, can you get it out of the Helmholtz free energy?
+
+[Lecturer]:
+Yeah, sure. But it's much easier to do it that way. You already seen this computation before; you can also get it out of here by taking the appropriate derivative. But you don't need to; when you have a summation, it's always easier to work on each particle independently, because they are independent.
+
+[00:35:45]
+[Lecturer]:
+Okay, so we plot the magnetization as a function of the temperature, and the most valuable part is that $h = 0$. So when $h = 0$, what is the value of hyperbolic tangent?
+
+[Student]:
+Zero.
+
+[Lecturer]:
+Zero. Okay? So $\tanh(0) = 0$. So we have such behavior: it's just $0, 0, 0, 0, 0, 0$, and $0$. It's always zero. So absolutely no phase transition.
+
+[00:36:35]
+[Lecturer]:
+Should we expect this? Yeah, of course. We know that phase transitions occur due to some sort of interaction. And if we kick out all the interactions in the system, there should be absolutely no phase transitions. Each particle behaves on its own, okay, doing whatever it's doing, without caring about its neighbors and next-nearest neighbors and next-next-nearest neighbors. It doesn't care, right? So why should it depend on the temperature? It doesn't.
+
+[00:37:05]
+[Lecturer]:
+Okay, so we have absolutely no average magnetic moment, and this is why the interaction-free Ising model is boring. Extremely boring. Um, but it's not exactly that boring, because it gives us an idea about how to solve this problem, even approximately, when there are interactions. Okay?
+
+[00:37:30]
+[Lecturer]:
+So no phase transitions for the interaction-free. We have to include the interactions somehow. We don't know how to factorize it—nobody really knows how to factorize it, at least for three dimensions. So we're going to a different approach, which is called the mean-field theory. And what is this mean-field theory?
+
+[00:38:05]
+[Lecturer]:
+So: "Including interactions: Mean-field theory approach." The idea is as follows. So you have your system, the particles are somehow sitting on a specific lattice. You already know that.
+
+[00:38:40]
+[Lecturer]:
+For each lattice point, there can be a spin. In our case, it can be either up or down, but it absolutely does not matter. There are different spins. Now you look on this spin, and you say the following: let's look on this spin. So this spin—there is interactions, there is absolutely no external field, let's assume that there is no external field—this spin sees some specific, you know, area around it, and it feels it due to the interactions.
+
+[00:39:40]
+[Lecturer]:
+And we can say that, well, somehow this field produces an effective average spin; we call it $m$. Now you can say, well, why should it produce an average spin $m$, okay, of this specific spin? Because when you look on what we obtained—and just I will point out to you that we obtained that the average spin $\langle S_i \rangle$ was $\hat{z} \tanh(\beta \mu_0 h)$, right? So it's only because we set $h$ to zero that the average moment was zero, but this is the result that we obtained.
+
+[00:40:30]
+[Lecturer]:
+Now let's assume that there are different spins around it. Okay? How they exactly oriented, I don't really know. Let's assume that they oriented somehow that they produce an effective spin $m$. It can point upwards, it can point downwards, I don't really know, but there is an average spin due to the field—effective field—of all its neighbors, right, that produces this effective spin $m$. So what I'm saying is that due to interactions, the average spin is going to be $m$.
+
+[00:41:10]
+[Lecturer]:
+Now, this spin is not so special. If we look on this guy, it sees, due to symmetry, almost the same surrounding. So the same surrounding effectively will produce the same average $m$. And if you look on some other spin over here, it sees also the same surrounding on average, and the same surrounding on average will produce an average spin $m$. Why? Because they create an effective field; the effective field, according to this guy, produces an effective spin—average effective spin.
+
+[00:41:50]
+[Lecturer]:
+And this effective spin—this is the assumption on this mean field, because it's mean—that all this effective spin, call it field, it's exactly the same, has the same average value everywhere inside our system. Is it absolutely true? Let's see in a second, okay? But the idea is that there is some $m$; I don't really know what this $m$ is, but it's the same for all the different spins inside the system. Okay?
+
+[00:42:20]
+[Lecturer]:
+So we take this $m$ into account, and we work with it. I don't know what this $m$ is; I just assume that there is some $m$ inside the system. So what will happen if I'm assuming that there is an average spin $m$ in the system? This assumption leads to the following: the only problematic term that I have inside the system is $S_r \cdot S_{r'}$, right?
+
+[00:43:05]
+[Lecturer]:
+This is something that I neglected—that was inside the system before, due to interactions. I threw away the interactions; now I want to include it, and I want to use this assumption that there is some sort of an effective field $m$ that is present inside the system. Okay. So what happens now? I can write this down as the following: so $S_r = m + (S_r - m)$.
+
+[00:43:40]
+[Student]:
+What is $S_r$?
+
+[Lecturer]:
+$S_r$? It's like this, and like this, and like this. Fine? You were worried about the—
+
+[Student]:
+No, it's equal to, ah...
+
+[Lecturer]:
+The same, right? So it cancels. So I haven't done here anything. I just added $m$ and I subtracted $m$. Okay. I can do the same as $S_{r'}$, which is going to be $m + (S_{r'} - m)$, right? The same, absolutely no assumptions; this result is exact.
+
+[00:44:20]
+[Lecturer]:
+Now let's multiply those two guys:
+$$S_r \cdot S_{r'} = [m + (S_r - m)] \cdot [m + (S_{r'} - m)].$$
+Now I multiply those things. So I have $m \cdot m$, I have $+ m \cdot (S_{r'} - m)$, I have $+ (S_r - m) \cdot m$, and I have $(S_r - m) \cdot (S_{r'} - m)$.
+
+[00:45:25]
+[Lecturer]:
+And here is the assumption, which is crucial. On average, each spin has this $m$. What exactly is this $m$? I don't really know, okay? But there are of course fluctuations: $S_r - m$ are the fluctuations of each spin around its average. I'm assuming—and this is an assumption—that the fluctuations are small. Therefore, I can neglect this part, okay? Let's neglect it.
+
+[00:46:00]
+[Lecturer]:
+Why? Why not? Right? Sometimes it's the physicist's approach: I have some small terms, I can kick them out. Will it work? Well, we'll see later. Okay? Because I am assuming that the fluctuations around the mean value are small. I haven't proven it to you, I won't prove it to you, I will just assume it.
+
+[00:46:25]
+[Student]:
+Shouldn't there be a $-m^2$?
+
+[Lecturer]:
+Sorry? Just $m^2$? So let's think about it as the following: this is $m^2$, this is the correction—the first-order corrections—this is the second-order corrections. I'm getting rid of the second-order corrections, okay? I'm keeping only the first order. I'm not proving to you that it's allowed, and it's actually not allowed sometimes, but it still works pretty well.
+
+[00:47:05]
+[Lecturer]:
+Okay. So what happens now? If I got rid of this, so I have $m^2$. Here I have $+ m S_r$—I have $-m^2$ out of this guy. I have $+ S_r m$—and this was $S_{r'}$, so $+ m S_{r'} + S_r m$—and I have $-m^2$. Okay? Those are the fluctuations, and I got rid of them somehow. Okay, so overall, what I have: I have $-m^2 + m S_{r'} + S_r m$.
+
+[00:48:00]
+[Lecturer]:
+Okay. So this is my assumption of what the multiplication of $S_r$ and $S_{r'}$ is. The prime—here is where I wrote it. Now I stick it inside the value of $Z$: $Z = \sum_{\text{all states}} e^{-\beta E}$.
+
+[00:48:20]
+[Lecturer]: And the energy now, energy is $-\mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \cdot \mathbf{h}$, okay? Plus $\frac{1}{2} \sum_{\mathbf{r}} \sum_{\mathbf{r}'} J$ — let's write it down here — it's not plus, it's minus $\frac{1}{2} \sum_{\mathbf{r}} \sum_{\mathbf{r}'} J(\mathbf{r} - \mathbf{r}') \mathbf{S}_{\mathbf{r}} \cdot \mathbf{S}_{\mathbf{r}'}$. This is the total energy, and it depends on the different states of all the different $\mathbf{S}_{\mathbf{r}}$ and $\mathbf{S}_{\mathbf{r}'}$.
+
+[00:49:18]
+[Lecturer]: Now, instead of using the full expression, I'm using this expression over here. So my energy — now remember, the whole goal is somehow to reach a sum of independent something that can be factorized. Okay. So it equals to: the first term, well, is the same. So let's look just on the second term. So I have $\frac{1}{2} \sum_{\mathbf{r}} \sum_{\mathbf{r}'} J(\mathbf{r} - \mathbf{r}')$, and here I have — this guy over here: $-m^2 + m \mathbf{S}_{\mathbf{r}'} + \mathbf{S}_{\mathbf{r}} m$, that part.
+
+[00:50:25]
+[Lecturer]: I'll separate this into three double sums. So I have $\frac{1}{2} \sum_{\mathbf{r}} \sum_{\mathbf{r}'} J(\mathbf{r} - \mathbf{r}') (-m^2)$. I have $\frac{1}{2} \sum_{\mathbf{r}} \sum_{\mathbf{r}'} J(\mathbf{r} - \mathbf{r}') m \mathbf{S}_{\mathbf{r}}$ —
+
+[00:50:59]
+[Student]: $\mathbf{S}_{\mathbf{r}'}$.
+
+[00:51:00]
+[Lecturer]: Prime, thank you. — of $J(\mathbf{r} - \mathbf{r}') \mathbf{S}_{\mathbf{r}} m$.
+
+[00:51:30]
+[Lecturer]: What is this guy? I can take it out. So I have $-\frac{m^2}{2} \sum_{\mathbf{r}} \sum_{\mathbf{r}'} J(\mathbf{r} - \mathbf{r}')$. And here, the not-so-natural term: I'm saying this is a constant. The summation over $\mathbf{r}'$ of $\mathbf{r} - \mathbf{r}'$, it's some specific constant, which is, well, how this guy decays over distances. And I'm saying that this is independent of $\mathbf{r}$, and it's just $\tilde{J}$. So this guy is just $\tilde{J}$. If my system is large enough, and for example I don't care about specific $\mathbf{r}$'s, this summation will always produce me a specific constant which is independent of $\mathbf{r}$.
+
+[00:52:25]
+[Lecturer]: So I have $-\frac{m^2}{2} \sum_{\mathbf{r}} \tilde{J}$. What is this summation? It's just the number of particles that I have inside my system. So it is $-\frac{m^2}{2}$ — or you know what, let's leave it like this. The idea again is that I can sum over all the different interactions without $\mathbf{S}_{\mathbf{r}}, \mathbf{S}_{\mathbf{r}'}$, and it produces me a constant which is independent of $\mathbf{r}$.
+
+[00:53:10]
+[Lecturer]: Okay, what happens over here? So, I can take $m$ out, okay, and I can switch the order of the summation. So I have $\frac{m}{2} \sum_{\mathbf{r}'} \mathbf{S}_{\mathbf{r}'}$, and I have here $\sum_{\mathbf{r}} J(\mathbf{r} - \mathbf{r}')$. Now, due to the fact that $J$ depends on the absolute value $|\mathbf{r} - \mathbf{r}'|$, it doesn't matter if I sum over $\mathbf{r}'$ or I sum over $\mathbf{r}$. This is again $\tilde{J}$. So this is $\frac{m}{2} \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}'} \tilde{J}$ —
+
+[00:54:20]
+[Student]: $\mathbf{r}'$.
+
+[00:54:21]
+[Lecturer]: $\mathbf{r}'$, thank you. Oh, this $\mathbf{r}'$, this $\mathbf{r}'$, thank you. Okay. What about the last term? It's exactly the same as this, right? So it is $\frac{m}{2} \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \sum_{\mathbf{r}'} J(|\mathbf{r} - \mathbf{r}'|)$, so it equals to $\frac{m}{2} \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \tilde{J}$.
+
+[00:55:00]
+[Lecturer]: Now the last term — not the most important, but the last term — is to say, well, this guy, when I sum over all the different $\mathbf{r}$'s, I sum over all the different positions of all the different particles. It's a lattice, remember, it's a lattice. So it is just $-\frac{m^2}{2} \tilde{J} N$.
+
+[00:55:27]
+[Lecturer]: Out of all those guys — out of all those guys, what do I have? I have just $m$, so I sum them up, so I have $m$. Doesn't matter if I sum over $\mathbf{r}'$ or I sum over $\mathbf{r}$? No. Absolutely no, because they cover all the different particles. So it is just $m \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \tilde{J}$.
+
+[00:56:02]
+[Lecturer]: Okay. So notice something interesting. The energy now, the total energy — total energy is: $E = -\mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \cdot \mathbf{h}$, okay? And I have minus this guy. But minus this guy is this guy, and now I know it is $+\frac{m^2}{2} \tilde{J} N - m \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \tilde{J}$.
+
+[00:57:14]
+[Lecturer]: Are we happy? We almost are happy. Why are we happy? Well, this is a constant. That's fine. But this is just summation over different $\mathbf{S}_{\mathbf{r}}$'s. This is just a summation over different $\mathbf{S}_{\mathbf{r}}$'s, right? So what can I say next? I can say the following.
+
+[00:57:40]
+[Student]: You can just collapse the right term to $m^2 \tilde{J} N$.
+
+[00:57:45]
+[Lecturer]: This?
+
+[00:57:46]
+[Student]: Yes.
+
+[00:57:47]
+[Lecturer]: I can collapse it where?
+
+[00:57:49]
+[Student]: To $m^2 \tilde{J} N$.
+
+[00:57:51]
+[Lecturer]: No.
+
+[00:57:52]
+[Student]: Yes, because $\sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}$ is $N$ —
+
+[00:57:55]
+[Lecturer]: No, it's not! No, it's not.
+
+[00:57:57]
+[Student]: Why not?
+
+[00:57:58]
+[Lecturer]: $\mathbf{S}_{\mathbf{r}}$ can be different values.
+
+[00:58:00]
+[Student]: But $m$ is the average of spin, the average spin.
+
+[00:58:03]
+[Lecturer]: But $\mathbf{S}_{\mathbf{r}}$ is not.
+
+[00:58:04]
+[Student]: But the sum of $\mathbf{S}_{\mathbf{r}}$ is the number of particles —
+
+[00:58:07]
+[Lecturer]: No, it's not. That's the average, and this is — it's not an average. If I'll average it, it'll become $m$, but it's not average.
+
+[00:58:15]
+[Student]: $N$ times the average.
+
+[00:58:17]
+[Lecturer]: No. So $\left\langle \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \right\rangle = N m$. The average is important. I don't have an average over here, right?
+
+[00:58:39]
+[Lecturer]: Okay. So let's write it down in the following fashion. We have $\frac{m^2}{2} \tilde{J} N$. I can collapse those two terms over here, okay? And how I can collapse them: I write it in the following way. So it is $-(\mu_0 \mathbf{h} + \tilde{J} \mathbf{m})$ — minus? Plus, sorry, plus $\tilde{J} \mathbf{m}$. And notice, what is this $m$? $m$ appeared due to the multiplication of $m$ and $\mathbf{S}_{\mathbf{r}}$. So I can write it down as $\mathbf{m}$ vector. And all of this dot $\sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}$.
+
+[00:59:50]
+[Lecturer]: So this is a constant term, and this is a sum over different $\mathbf{S}_{\mathbf{r}}$'s. So if $m = 0$, I have only the external field $\mu_0 \mathbf{h}$. Okay? But if $m \neq 0$, I have an additional field.
+
+[01:00:11]
+[Lecturer]: So let us write it down again: $E = \frac{m^2}{2} \tilde{J} N - (\mu_0 \mathbf{h} + \tilde{J} \mathbf{m}) \cdot \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}$, which is a scalar dot product here. So if I won't have this term — and then this is a constant, nobody really cares about the constant, right? So it's a constant — and I have this term over here, okay? So without the $m$, what is this? It's the interactions-free Ising model.
+
+[01:01:06]
+[Lecturer]: So the only thing that this mean-field approach has done, it has created an effective field. I can call it "effective field." I don't know what this $m$ is. I have absolutely no idea what this $m$ is, but this is an effective field. So what the mean-field approach eventually tells us: okay, so you have something, you have interactions, but when you forget about the fluctuations around the average value, you take only the first order, not the second order, the energy becomes just a summation over independent values of the different spins, multiplied not by the real external field, but by the effective field where you have also $J$ and $m$. Okay.
+
+[01:02:05]
+[Lecturer]: We know how to solve the free Ising model, right? This is effective field plus interactions-free Ising model. So I know how to solve it, right? So let us write down the partition function again.
+
+[01:02:50]
+[Lecturer]: $Z = \sum_{\text{all states}} e^{-\beta E}$. Okay? So it is a summation over all states. And so what do you have inside? We have $e^{-\beta \left( \frac{m^2}{2} \tilde{J} N - (\mu_0 \mathbf{h} + \tilde{J} \mathbf{m}) \cdot \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \right)}$.
+
+[01:03:46]
+[Lecturer]: Okay. This guy is a constant, so I can take it out. So I have $e^{-\beta \frac{m^2}{2} \tilde{J} N}$. I can take it out of all the summations; it's independent of the different states of the system. And here I have a summation over all states, $e^{\beta (\mu_0 \mathbf{h} + \tilde{J} \mathbf{m}) \cdot \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}}$. This is a free Ising model, and we solved it already: interactions-free Ising model.
+
+[01:04:58]
+[Lecturer]: So what's the partition function? $Z$ equals to: this part stays the same, $e^{-\beta \frac{m^2}{2} \tilde{J} N}$. This guy, we already know it: it's $\left[ 2 \cosh\big(\beta (\mu_0 h + \tilde{J} m)\big) \right]^N$. Now previously it was just $\mu_0 h$, right? But now we have an effective stuff. So it is $\mu_0 h + \tilde{J} m$, $\beta$, and that's it, right? To the power of $N$. This power is important.
+
+[01:05:47]
+[Lecturer]: We succeeded! We still have twenty-something minutes left. Hooray! So we have succeeded. We made an approximation. We don't know how exact this approximation is, but at least we have a result. What's the problem now with this result?
+
+[01:06:08]
+[Student]: We still need to calculate $m$.
+
+[01:06:10]
+[Lecturer]: We don't know what $m$ is. So this guy over here, over here: what is $m$? Okay, so we can calculate out of this the magnetic moments, et cetera, et cetera, et cetera, right? But we don't know what $m$ is. Remember, the magnetic moment now, the average magnetic moment, was what? $\mu_0 N \tanh\big(\beta (\mu_0 h + \tilde{J} m)\big)$. Of whatever stands inside.
+
+[01:06:55]
+[Lecturer]: And again, we don't know what this $m$ is. The problem with this approach: you plug inside a quantity that you don't know what it is, you use it as if $m$ is something, right? And then you get a result. What is $m$? That's the real question. Because for example, if $m = 0$, if $m$ is exactly zero, you'll get nothing, right? If $m$ is exactly zero, you get the interactions-free. But when $m$ is not zero, maybe something will happen. Okay.
+
+[01:07:40]
+[Lecturer]: So how to find $m$? Any ideas how to find $m$?
+
+[01:07:42]
+[Student]: You divide large $M$ by $N$, and then you solve the implicit equation.
+
+[01:07:46]
+[Lecturer]: You don't know what this is, you don't know what this is, so you'll have an equation with two unknowns. How do you solve it?
+
+[01:07:55]
+[Student]: No, we know that large average $M$ divided by $N$ is equal to $m$.
+
+[01:08:01]
+[Lecturer]: Oh, that — okay. Yeah, you can do that. You can do that. But there is a much more interesting approach, okay? And this approach is due to Landau.
+
+[01:08:20]
+[Lecturer]: So the idea of Landau is as follows. This is the beginning of something called Landau approach — Landau theory. The idea of Landau is just: well, yeah, yeah, yeah, this is $m N$, because if the average value of the spin is $m$, the total magnetization is just $m N$ — and somehow you can solve this equation. But Landau described something different. Landau said: let's continue. Let's continue a little bit further with this.
+
+[01:09:14]
+[Lecturer]: How do we continue? Well, let's write the free energy. $F = -\frac{1}{\beta} \ln Z$, right? So it equals to, if you take a log of this guy: $-\frac{1}{\beta} \ln \left( e^{-\beta \frac{m^2}{2} \tilde{J} N} \left[ 2 \cosh\big(\beta (\mu_0 h + \tilde{J} m)\big) \right]^N \right)$. Let's work with this guy.
+
+[01:10:15]
+[Lecturer]: So what do you obtain? You obtain that $F$ equals to: a log of this part is just — we have $-\frac{1}{\beta}$, and here we have $-\beta \frac{m^2}{2} \tilde{J} N + N \ln \left[ 2 \cosh\big(\beta (\mu_0 h + \tilde{J} m)\big) \right]$ —
+
+[01:11:13]
+[Student]: $\tilde{J} m$.
+
+[01:11:14]
+[Lecturer]: $\tilde{J} m$, thank you.
+
+[01:11:22]
+[Lecturer]: Now you have $N$ and $N$ over here, so you have $F/N$, let's call it small $f$. It's like a free energy per particle. It equals to: $\beta, \beta$ cancels out, so you have $\frac{m^2}{2} \tilde{J}$, and here you have $-\frac{1}{\beta} \ln \left[ 2 \cosh\big(\beta (\mu_0 h + \tilde{J} m)\big) \right]$.
+
+[01:11:58]
+[Student]: Without $N$ outside now?
+
+[01:11:59]
+[Lecturer]: $N$ is canceled. Okay, so we haven't reached anything; we still have $m$. Maybe the previous idea of solving this guy is better. But Landau had a fantastic idea. The idea of Landau is as follows: so what $m$ to choose? What is $m$? So we either can solve this equation, but then, well, maybe it won't work for anything else. There should be a more general physical principle how to choose $m$. And the idea of Landau is as follows: so this is $f$ for any $m$, right? I know that the system eventually will choose a specific $m$ on its own, right?
+
+[01:12:30]
+[Lecturer]: Somehow the system can sample different $m$'s, and eventually it will choose an $m$ on its own. What is the $m$ that it's going to choose?
+[Student]: Minimal.
+[Lecturer]: Minimal value. Minimal value, okay? The system should choose $m$ such that the free energy is minimal.
+
+[01:13:02]
+[Lecturer]: "The physical system chooses $m$ such that the free energy is minimal." You remember we started all this class about all this variational principle — this is the variational principle at its best, right? You have different realizations of the system with different $m$'s. How to choose a specific realization? You choose the minimal value. This is a principle of classical statistical physics, classical thermodynamics — and quantum is a little bit different, right — but you choose one $m$ for which this guy has to be minimal, right?
+
+[01:14:00]
+[Lecturer]: So what should you do? You should take the derivative of this guy and see. This is the first time that this principle — Landau — that was applied to statistical physics, and all this variational principle developed later on. And this was a crucial turning point on how we observe thermodynamics, how we observe statistical physics, etc., etc., etc. Because eventually, in field theory of statistical physics, eventually you only need to write down something that looks like the free energy and find its minima. That always works. It works in classical analytical mechanics, it works for the transition from quantum mechanics to classical mechanics, and it works for statistical physics. You have to write down a variational principle and work it out. That's it.
+
+[01:15:02]
+[Lecturer]: Okay, so let's work a little bit over here. So we take $\frac{dF}{dm}$ and we assign it to be zero, exactly zero. So what happens? We have to take $\frac{d}{dm}$ of this not-so-nice guy: $\frac{m^2}{2}\tilde{J} - \frac{1}{\beta} \ln\big(2\cosh(\tilde{J} m \beta)\big)$.
+[Student]: $m^2$.
+[Lecturer]: $m^2$, thank you. $\ln$ of $2\cosh$ — and now let's work with $h = 0$, because it's easier. Otherwise I have all those terms over here, okay? And this is the important part, right, when $h = 0$.
+
+[01:16:00]
+[Lecturer]: So $\cosh(\tilde{J} m \beta)$, and we close the parentheses, right? So what do we have? We have $m \tilde{J} - \frac{1}{\beta}$ — so it's a $\ln$ of something, so it is $\frac{1}{2\cosh(\tilde{J} m \beta)}$. Now we have to take the inner derivative. What is the inner derivative of $2\cosh$?
+[Student]: $2\sinh$.
+[Lecturer]: $2\sinh(\tilde{J} m \beta)$, and all of this multiplied by what? By $\tilde{J} \beta$. And all of this equals to zero, okay?
+
+[01:17:01]
+[Lecturer]: So what we obtain? We obtain that $m = \tanh(\tilde{J} m \beta)$. You could say, "Stas, you can obtain this from this magnetization equation." Yes, I can, but this principle is much, much wider, right?
+
+[01:17:30]
+[Lecturer]: Okay, so here we have a single equation for $m$. How do you solve it? You can't, right? You cannot really solve this. But you can plot the different solutions. So you take a plot and you plot on this as a function of $m$. First you plot $m$. It's very easy; it's just a straight line, yes?
+[Student]: You don't prefer to do a transformation so the constants appear on the left side?
+[Lecturer]: No, it's fine like that. What constants? Those?
+[Student]: Yes.
+[Lecturer]: No, no, I like it here. I like it, really. I can actually do the following... if you like it. No, no, I like it like this. Absolutely.
+
+[01:18:35]
+[Lecturer]: Okay, so this is $m$. This is a straight line, so it's a graphical solution. Now, what happens to the hyperbolic tangent? We know that it's zero at zero. So when $m = 0$, the hyperbolic tangent equals exactly zero. Now, for large $m$, positive or negative, there are two types of behaviors. One type of behavior is that it goes like this, right? And then there is only one solution: $m = 0$, right?
+
+[01:19:24]
+[Lecturer]: But there is another type of solution. Another type of solution will be: plot as a function of $m$, this $m$ over here, okay, and it looks like this, okay. And another type of solution would be: so you have $-m^*$, $+m^*$, and $m = 0$. Okay? So $m = 0$, $m = m^*$, and $m = -m^*$.
+
+[01:20:38]
+[Lecturer]: When does this solution happen, and when does this case happen? The only thing that matters is the derivative of the hyperbolic tangent at zero, right? So what is the derivative of the hyperbolic tangent at zero, as a function of $m$? If the derivative is smaller than $1$, right? If the derivative of the hyperbolic tangent here is smaller than $1$, you have only one crossing point, $m = 0$. If the derivative of the hyperbolic tangent is larger than $1$, you will have two additional crossing points, okay? You will have two additional crossing points, and therefore you have three different solutions.
+
+[01:21:27]
+[Lecturer]: Okay. What is the derivative of $\tanh$ at zero? $\left.\frac{d}{dm} \tanh(\tilde{J} m \beta)\right|_{m=0}$. So you take the derivative, you set $m = 0$, and you obtain what? $\tilde{J} \beta$. Okay. So what we obtained: this happens when $\tilde{J} \beta < 1$. This happens when $\tilde{J} \beta > 1$.
+
+[01:22:20]
+[Lecturer]: All right. So you have two different solutions. You can say, "Stas, but what is minima and what is maxima? What actually happens?" You have to go and check. And here, $m = 0$: $F$ is minimal. You go over here, you'll get: oh, $F$ is maximal, and here $F$ is minimal, and here $F$ is minimal.
+
+[01:23:05]
+[Lecturer]: If you plot now $F$ as a function of $m$, you get the following behavior: when $\tilde{J} \beta < 1$, you get something that looks like a parabola, okay? When you plot $F(m)$ as a function of $m$ for $\tilde{J} \beta > 1$, you're getting something that looks like this. So this is $m = 0$, this is $m^*$, and this is $-m^*$.
+
+[01:24:26]
+[Lecturer]: So what happens? When $\tilde{J} \beta < 1$, the system always chooses this point, and this is $m = 0$. $m = 0$ means that the average spin is zero and there is no magnetization. But when $\tilde{J} \beta > 1$, well, this is not a stable point — this is maximal — the system will choose either $m^*$ or $-m^*$.
+
+[01:25:05]
+[Lecturer]: So what will happen as a function of the temperature? Because you see the transition from this behavior to this behavior happens when? When $\tilde{J} \beta = 1$ exactly, or $\tilde{J} \cdot \frac{1}{k_B T} = 1$, or $\frac{\tilde{J}}{k_B} = T$. Exactly at this $T$ — and I can call it the critical $T$, $T_c$ — I have a transition from the average magnetization, magnetic spin is zero. I cross to this point: so here $T < T_c$, here $T > T_c$.
+
+[01:25:58]
+[Lecturer]: When I am at the region when the temperature is smaller than $T_c$, I have two additional solutions, and there is a net magnetization. Which one will I choose, $m^*$ or $-m^*$? I don't know. It will depend probably on the history; it will probably depend on the initial conditions.
+
+[01:26:20]
+[Lecturer]: So let us plot the average magnetization from this Landau principle. The average magnetization, we know it is $N$ multiplied by the small number $m$ that we have, as a function of temperature. For high enough temperatures, the free energy looks like this, so the system always chooses $m = 0$; there are no other solutions. So the average magnetization is exactly zero.
+
+[01:27:10]
+[Lecturer]: We reach this specific point when $\tilde{J} \beta = 1$ exactly; something peculiar happens over there, okay? But as we cross this point, the system can choose two solutions: either $m^*$ or $-m^*$, okay? So what will happen? It will go either up if it chooses $m^*$, or either down, okay? Exactly at this point — how exactly it will choose $-m^*$ or $+m^*$, as I told you, it depends on the initial conditions.
+
+[01:27:50]
+[Lecturer]: So what exactly do we have over here? We have a transition from zero magnetization to non-zero magnetization, global. This is a spontaneous symmetry breaking. And why does it occur? It occurs due to the energy of the system, okay? So I can say, "There are interactions, and interactions are doing something, etc., etc." — but it's still not clear what the interactions are doing. No, no, there are still the same interactions, I just lowered the temperature, right?
+
+[01:28:24]
+[Lecturer]: But when you plot the free energy, you see that the free energy is either something like this, or either something like that, okay? And here there is absolutely no other choice for the system but to take the minimal value, and it's always $m = 0$. And for low enough temperatures, the free energy, the energy of the system, has a double minimum. And at $m = 0$ it's maximal, so this principle tells us: oh, choose $-m^*$ or $m^*$. How exactly are the interactions working? I don't really know. The only thing that I know is that effectively the energy is either like this or either like that. Yes?
+
+[01:29:08]
+[Student]: But why can't the system choose $m = 0$?
+[Lecturer]: A: is it stable?
+[Student]: No.
+[Lecturer]: Exactly. That's it, that's the point. It's not stable. So even if I put my system in this specific position, small thermal fluctuations will always drive it either to the left or to the right. It's not a stable point. Moreover, we know that the system has to choose a minimal value. Yes?
+
+[01:29:41]
+[Student]: But if we return to what we started with, we started with dividing to small regions.
+[Lecturer]: Yes.
+[Student]: Now every small region can select an $m$ on its own, like it's flipping a coin.
+[Lecturer]: Okay.
+[Student]: $m^*$ or $-m^*$.
+[Lecturer]: Okay.
+[Student]: So on average...
+[Lecturer]: No, no, no, no, no. $m^*$ is the same $m^*$. What we assumed: $m$ is the same $m$ for any given spin, okay? This is what we assumed.
+
+[01:30:20]
+[Lecturer]: Now, this thing over here — the Landau theory, it's always called afterwards the Ginzburg-Landau theory — and how you plot those effective free energies, and what you can get out of them, is the starting point already for the advanced course in statistical mechanics. Anyone who is interested, welcome next year because I'm going to teach it over there. The class is over. Thank you all. תודה רבה!
+[Student]: תודה רבה!
+
+[01:31:08]
+[Student]: סטאס, לא עשינו שכנים קרובים במודל אייזינג?
+[Lecturer]: כן, תודה רבה. לא, לא, אתה לא תצליח לעשות את זה.
+[Student]: לא, כי בתרגול עשינו שכנים קרובים.
+[Lecturer]: איך אתה מחשב את $\tilde{J}$? $\sum_{r'} J(r - r')$. אני פשוט אמרתי לך שזה $\tilde{J}$, אוקיי? עכשיו איך אני מסכם? אתה אומר: ה-$J$ הדבר הזה הוא $1$, נניח, רק לשכנים הקרובים ו-$0$ לכל השאר. זה כל מה שיש לשכנים קרובים. בשיטה של שדה ממוצע. אם זה לא שדה ממוצע, זה וואחד פתרון.
+
+[01:32:00]
+[Lecturer]: כלומר, האיש הראשון שפתר את זה לדו-ממד — לחד-ממד אין שום מעבר פאזה — אבל האיש הראשון שפתר את זה לדו-ממד, קראו לו Lars Onsager, הוא קיבל פרס נובל עבור משהו אחר. וזה פתרון שנמשך 40 שנה.
+[Student]: ולתלת-ממד אין פתרון?
+[Lecturer]: ולתלת-ממד אין פתרון. קשה. אבל לדו-ממד זה מאוד מאוד קשה. יש פתרון אנליטי מדויק רק במקרה של $h = 0$. ול-$h \neq 0$ גם לדו-ממד אין פתרון מדויק. שכנים קרובים או לא שכנים קרובים.
+
+[01:32:36]
+[Lecturer]: אבל רעיונית אנחנו בדיוק מבינים מה קורה, זו תיאוריה שנקראת renormalization group — שפיתחו בתחילת שנות ה-80. אבל מדויק-מדויק, אייזינג אתה לא יודע לפתור אלא במקרים מאוד מסוימים.
+[Student]: מה אני עושה עם זה?
+[Lecturer]: אתה מבין עכשיו למה יש לך מעבר פאזה. ויש לך מעבר פאזה.
+[Student]: כן, אבל אני לא יודע לחשב כלום.
+[Lecturer]: מה אתה לא יודע לחשב? הנה חישבת!
+[Student]: אני לא יודע לחשב את $\tilde{J}$.
+[Lecturer]: בטח שאתה יודע. תיתן לי את $J$, תסכם על כולם ותקבל $\tilde{J}$.
+[Student]: למה $\tilde{J}$ הוא קבוע ולא תלוי ב-$r$?
+[Lecturer]: או, במערכת מספיק גדולה הוא לא תלוי ב-$r$. מערכת מאוד קטנה — הוא יהיה תלוי ב-$r$.

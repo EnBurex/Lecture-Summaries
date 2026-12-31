@@ -1,0 +1,529 @@
+[00:00:00]
+[Lecturer]: Yesterday we developed the factorization for canonical ensemble, canonical ensemble, and the only method that we know how to actually use in order to solve problems where canonical ensemble representation is involved is the factorization. I remind you that the probabilities $f_i$ are provided by $f_i = \frac{1}{Z} e^{-\beta E_i}$. $E_i$ represent the energies at different states of the system. We have to compute the partition function $Z$, which is a summation over $i$, $Z = \sum_i e^{-\beta E_i}$. And if you want to make a connection to anything thermodynamical, anything macroscopical, we have the free energy, which is $F = -\frac{1}{\beta} \ln Z$.
+
+[00:01:05]
+[Lecturer]: How to solve it? How to find all of those? Specifically, you see we need the partition function. In order to find the partition function, we use two assumptions. We wrote the algorithm on the board and we used two assumptions:
+1. The energy of the system is a sum of energies of different particles—and those particles are loosely defined, what exactly I call a particle, okay? It's a constituent.
+2. The energies of the particles are independent.
+
+[00:02:13]
+[Lecturer]: And the next step is the factorization, which applies whenever 1 and 2 hold. And the factorization is that $Z$ is the multiplication of $i$ goes from $1$ to $N$ of $Z_i$, $Z = \prod_{i=1}^N Z_i$, where $Z_i$ is the partition function of particle number $i$. Okay? That's it. This is our method. This is what we're going to do. And we've already seen how it's applicable to a very simple system of, uh, where we have a two-state model.
+
+[00:03:01]
+[Lecturer]: The thing is, the moment that we have this multiplication over here, everything is scalable. You shove into the system another bunch of particles, the only thing that is affected is that you have some additional multiplicative forms over here. So everything is pretty easy, right, the moment that you have this. Yes?
+[Student]: This is for independent and non-interacting particles—
+[Lecturer]: Those two assumptions have to apply.
+[Student]: —but not necessarily the same particle—
+[Lecturer]: No, no, no, they don't have to be exactly the same. This is why I have $Z_i$. The moment that they are the same—when the particles are similar—it's just $Z^N$, when the properties of the particles are similar.
+[Student]: What is written here? $N$ divided by—
+[Lecturer]: $Z$ to the power of $N$.
+[Student]: No, on top.
+[Lecturer]: Number of $i$. Number—
+[Student]: No, higher.
+[Lecturer]: Higher? $Z$, partition function. Higher?
+[Student]: $N$ divided by—
+[Lecturer]: No, it's not—no, it's a $\Pi$. $\Pi$. So here is a sum, and there is a $\Pi$. Okay?
+
+[00:04:22]
+[Lecturer]: Okay, so this is what we achieved yesterday. We solved one example, and we're now going to another example. Yes?
+[Student]: One question. By energy, you mean free energy? Under the first assumption?
+[Lecturer]: No, energy of the system, not the free energy. So, the total energy. It's the usual assumption in thermodynamics, right, because the energy has to be extensive. So this is almost always holding, but you have to write it in this way.
+
+[00:04:52]
+[Lecturer]: Okay. So we solved one example yesterday, and what we're going to do for the next couple of lectures is we're going to solve different examples, okay, of canonical ensemble, and we'll see that, well, the problem is usually what are those different particles, and what are their different energies. Because sometimes the particles can be interacting, and we have to find a representation where they're not. That's it. Okay? So the goal is: find a representation such that number 1 and number 2 are satisfied. Okay? And then you can achieve everything that you want by using the factorization.
+
+[00:05:50]
+[Lecturer]: Okay. So we're going to the example—the polymer example. So we have a very crude—we're going to have a very crude description of a polymer. Let's assume the following thing. We have a wall. We have a wall. To the wall, we attach a molecule, which is some sort of a very long molecule, okay, which is constructed of many different monomers, right? So overall over here we have different monomers that are somehow connected to each other and they all sit and describe this very long molecule. Okay. They are somehow correlated, okay, meaning that they affect each other. Now, I've just told you that we need to assume some sort of independence, so we'll throw somehow this dependence out of the window.
+
+[00:07:10]
+[Lecturer]: Now, the experiment—it's actually a real experiment in the lab—is that I can attach this molecule to some specific bead. Okay. This bead can be a magnetic bead, or it can have some charge on it, and I can apply external force, and I can drive this bead to the right, to the left, up and down, and by measuring how much force I have to apply and how the extension of the polymer changes, I can describe such quantities like the spring constant of the polymer, or some effective energy of the polymer, right? So this is a real experiment. You take one single molecule, extremely long, you connect a bead—like a DNA, for example. A DNA is a polymer for our purpose, more complicated a little bit. You connect a bead to it, you drag the bead to one side, and the polymer starts to extend, you can compress it a little bit, depends on whatever is happening, whatever you're doing to your bead, and you measure, for example, the elastic modulus or the spring constant for a given temperature $T$ of the system.
+
+[00:08:30]
+[Lecturer]: All right.
+[Student]: זה מפריע לך? [Hebrew: Does it bother you?]
+[Lecturer]: לא, היה חם עכשיו. [Hebrew: No, it was hot just now.]
+[Lecturer]: Um, the next thing, the next thing that we do: we need to model, we need to model the polymer somehow, okay? So every physical system here, it's very complicated. Why is it complicated? Because, well, the different interactions between the different monomers are complicated, there are different forces, et cetera, et cetera, et cetera. So what do we do? We build a simple model that we can build and understand it, solve it, using this factorization and canonical representation. So what do we do? We look at this very long molecule and we say, all right, so let's describe each and single monomer as a line or as a vector with a specific direction, and our vectors or our monomers can point either up, either to the right, or to the left, to the left or to the right, up and down.
+[Student]: Monomer?
+[Lecturer]: Monomer. Monomer. A single molecule.
+
+[00:09:54]
+[Lecturer]: All right. Now, you describe all of this complicated creature by saying, well, I have some specific monomers that are going up and down, and they have exactly the same length, okay? Right? And eventually, I connect them to some bead—let's call it our mass, we can have it $mg$—and I have a pulley over here. Right? And by modifying the mass of this bead, I can make an extension or compress the monomer, and I measure everything at some given temperature $T$.
+
+[00:10:50]
+[Lecturer]: Okay. So this is a very crude description, this is a very crude description of whatever happens in nature. So instead of monomers that can be oriented in $x, y, z$, however they like, and they somehow affect each other, I have just very simple vectors. Okay. Now it's not enough just to say, oh, I have vectors and I have a specific force that's dragging everything downside. I need to describe what are the energies of the system. Okay? So how do I describe the energies of the system? I'm telling you the following: the moment that the monomer is oriented—forget the force, for example—let's look on every single monomer. The moment that the monomer is oriented in the direction of $x, y$—its energy is going to be zero. Zero and zero. When the monomer is pointing up or pointing down, its energy is going to be $\varepsilon$. Okay?
+
+[00:12:00]
+[Lecturer]: Now, I assume—here I assume, for the simplicity, otherwise it's going to be much harder to solve—that the energies of the different monomers do not affect each other at all. Right? That's it. So this is the setup, and I want to compute the elastic constant, the spring constant of this polymer, of my model, right, as a function of the temperature $T$. Right? This is the question: what is the elastic, the spring constant, as a function of $T$ for this system? I neglected a lot of things. And usually in physics, this is what you do. You have a system, right, you have a system, you neglect a bunch of things because otherwise it's unsolvable, and you look on the minimal model and say, okay, how it behaves, how I solve it, what can I get out of it? Yes, questions.
+
+[00:12:55]
+[Student]: אפשר בעברית?
+[Lecturer]: כן, אני אתרגם.
+[Student]: אממ, איך אפשר להניח שאנרגיות לא משפיעות, כאילו שזה לא מושפע?
+[Lecturer]: Okay. How can I neglect energy interactions? Well, I just did, right? Nothing bad happened to me. The real question is: is it still applicable? This is the real question. If I—and usually this is what I do in physics. I look on the system, and I make a bunch of assumptions. Usually those assumptions are such that I can solve something and not just go to a lab and measure it, or build a computer program that can solve it. Therefore I need to do something, and those assumptions penetrate into my system. I compute, look on the result, and compare it to whatever happens in nature. And if it somehow works out, then I say, oh, now I understand what's actually going on, what are the important quantities. So the nature of the game is there is something which is very important and it should be left inside, and there are a bunch of other things that are not very much important and I can throw them out. Okay? And what we will see, specifically for this general question—how the elastic modulus or how the spring constant behaves as a function of $T$—you don't really need all those interactions at all.
+
+[00:14:24]
+[Lecturer]: Other questions? Yes.
+[Student]: Did you define the energies per direction, or is it like a given physical property?
+[Lecturer]: So the assumption is here, when I'm pulling this in a specific direction, okay, the natural thing for any monomer to do is to align with respect to this direction. So I prefer to be in the $x$ direction and not flip in the $y$ direction. This is why I define it like that. Okay? This is the rationale. Yes.
+
+[00:14:55]
+[Student]: I mean, I understand the pattern you are using in order to solve the question, okay? But you are using so many assumptions, so I don't understand—
+[Lecturer]: No, I'm—
+[Student]: —how it's valid. Because even the energies, you are telling me it's—
+[Lecturer]: It is valid.
+[Student]: —zero or $\varepsilon$, but here, like the diagonal is not a straight one. So you have like in between, like cosine and—
+[Lecturer]: So what I'm going to describe to you is that eventually the result of what is the behavior at large temperatures of my spring constant for this guy and for that guy is going to be approximately the same.
+
+[00:15:35]
+[Lecturer]: Yes.
+[Student]: Why is the vector against the direction of the pulling zero?
+[Lecturer]: Oh, so you can—because for the simplicity, but you can actually also modify also those guys. You will see that that doesn't really matter. Okay?
+[Student]: Uh, also about the orientation. Is that oriented towards like a specific, like a universal—
+[Lecturer]: No, so I'm looking on a very specific—I'm saying my model is a two-dimensional, so let's assume that everything happens on a specific plane. It cannot move in the $z$ direction, which is perpendicular to the board, right? And I'm pulling it over here. And I want to solve this model. Can I continue?
+
+[00:16:22]
+[Lecturer]: Okay. So what do we need to do? Remember, the algorithm is: presetting the temperature—we set the temperature already. Next, let's write the energy of the system. Okay? Let's write the energy of the system. So how am I going to write the energy of the system? So let's assume the following: the algorithm—write down the energy of the system. Write down the energy of the system.
+
+[00:17:00]
+[Lecturer]: So first of all, I need to know how many monomers are pointing in the up direction or in the down direction, right? So:
+- $N_{y+}$: number of monomers in the $+y$ direction.
+- $N_{y-}$: number of monomers in the $-y$ direction.
+What else? We have:
+- $N_{x+}$: number of monomers in the $+x$ direction.
+- $N_{x-}$: number of monomers in the $-x$ direction.
+
+[00:18:08]
+[Lecturer]: Okay. Now I need to write the energy. So what is the energy? So first of all, there is the energy of each and single monomer—they're completely not interacting, right? They're completely not interacting. So when I'm writing the total energy, $E_{\text{total}}$, it equals to what? Well, I need to count only the particles or monomers that are pointing up and pointing down, so I have $N_{y+} \cdot \varepsilon + N_{y-} \cdot \varepsilon$. Is it the whole energy? Is it the whole energy of the system?
+
+[00:18:48]
+[Lecturer]: Well, it's connected to this guy over here, right? It's connected to this guy. So, well, I'm going to say there is additional energy, which is a gravitational energy, which is $L_x$—what is my $L_x$? I call the total length, the total extension of my polymer, model polymer, in the $x$ direction, I call it $L_x$—multiplied by $mg$, and let's put here another constant, $U_0$. Why? Well, because it depends on the level from which I'm measuring what is the gravitational potential energy. It's always undefined, right? There is always some constant that appears over there, and I'm choosing this $U_0$, and I don't really care what this constant is, because it's a constant, so I can choose this as zero. You'll see later that it has absolutely no effect if it's zero or not. Okay?
+
+[00:19:56]
+[Lecturer]: So this is my energy, total energy. Remember, the algorithm works the moment that I somehow write down the whole energy as a sum of different particles, or energies of different particles. Now, this does not look exactly as energy of different particles. Well, let's just write down what is $L_x$. So $L_x = (N_{x+} - N_{x-}) \cdot a$, and $a$ is the size of each single monomer.
+
+[00:20:45]
+[Lecturer]: That's it. The moment we started to write we have this energy, the next thing is somehow to write it down as a sum. So let's go and do whatever we need to do in order to write the energy as a sum of independent energies. Currently, $E_{\text{total}} = N_{y+} \varepsilon + N_{y-} \varepsilon - N_{x+} mg + N_{x-} mg$.
+[Student]: Plus—
+[Lecturer]: This is plus! This is plus. $N_{x+}$ multiplied by $mg$, okay, and we have plus $N_{x-}$ multiplied by $mg$. So this is—this is our total energy.
+[Student]: $a$!
+[Lecturer]: Sorry? What?
+[Student]: $a$!
+[Lecturer]: $a, a, a$. $mga$, $mga$. Now I don't really like this $mga$, so I'm just going to say $mg$ is just the force that I'm pulling down, so $mg = \tau$. This is the force with which I'm pulling down on the pulley.
+
+[00:22:15]
+[Lecturer]: Okay. Well, this is cumbersome because it's not exactly a sum of different stuff at the first glance. But I can say, well, let's do it the following: I want to write the whole thing as a summation—don't like this marker—as a summation of $i$ goes from $1$ to $N$, $\sum_{i=1}^N E_i$, where $E_i$, in my case, or let's call it $\tilde{\varepsilon}_i$, where $\tilde{\varepsilon}_i$ is the effective energy of particle number $i$.
+
+[00:23:18]
+[Lecturer]: So look on this system. What I'm doing: I'm going over each and single particle, and according to whatever is written over here, you see, each particle has to be in one of the four states. Either it's up, either it's down, either it's to the right, or to the left. Okay? One of the four states. So it's going to contribute to one of those four states: either to $N_{y+}$, either to $N_{y-}$, either to $N_{x+}$, or to $N_{x-}$. Right? So I'm going over each and single particle, and it either contributes over here, or over there, or over here, or over there. So although I defined the original energies as $\varepsilon, \varepsilon, 0, 0$, now I'm saying, okay, so let's look on the contributions to $N_{y+}$. If my particle is pointing—
+
+[00:24:10]
+[Lecturer]: ...energies as $\epsilon, \epsilon, 0, 0$. Now I'm saying, okay, so let's look on the contributions to $n_y^+$. If my particle is pointing up, so the energetic contribution is in this term. So the energy, the effective energy, is just $\epsilon$. Great. We are going to the next. If my particle is pointing down, it's contributing only to this term. Only to this term. And the energy contribution of all the particles that are pointing down is $n_y^- \epsilon$, so each particle contributes $\epsilon$.
+
+[00:24:53]
+[Lecturer]: We're going to the next term, this guy. So those are the particles that are pointing to the right, right? So all the particles that are pointing to the right contribute $-n_x^+ m g a$. So instead of $m g$ we write $\tau$. So each and single particle contributes $-\tau a$. Great. Now, the last term, this guy. So all the particles that are pointing to the left contribute to this term. How many of them? $n_x^-$. How each of them contributes? $m g a$, which is $\tau a$. Okay. So this is $\tilde{\epsilon}_i$.
+
+[00:25:41]
+[Lecturer]: Not the original energies where we have only $\epsilon, \epsilon, 0, 0$, okay? We created new particles, right? The new particles came from—or the additional energies for each and single particle came from where? They came from the pulley. All right, that's it. So the particles were independent, they still independent, but the energies are different. Those are not the original energies of the particles; they are effective energies. So this is some sort of an effective energy representation of the original problem.
+
+[00:26:16]
+[Lecturer]: Okay, so we wrote the energy as a sum of energies of different particles, right? And we also know that all the different particles, or all those different energies, are completely independent of each other. Well, that's it. The moment that I have this, I know that $Z = Z_1^N$, right? Because all the properties, energetic properties, are exactly the same, so I need only to compute $Z_1$. What is $Z_1$? $Z_1$, it is $e^{-\beta \epsilon}$—we go to this state—plus $e^{-\beta (-\tau a)}$—we go to this state—plus $e^{-\beta \epsilon}$ plus $e^{-\beta \tau a}$.
+
+[00:27:22]
+[Lecturer]: That's it. So this is our $Z_1$. If you want to write it a little bit differently, you can. It's simply $2 e^{-\beta \epsilon} + 2 \cosh(\beta \tau a)$.
+
+[00:28:06]
+[Lecturer]: So what did we obtain? We obtained that $Z = \left(2 e^{-\beta \epsilon} + 2 \cosh(\beta \tau a)\right)^N$. The free energy is $-\frac{1}{\beta} \ln(Z_1^N)$, which is $-\frac{1}{\beta} N \ln\left(2 e^{-\beta \epsilon} + 2 \cosh(\beta \tau a)\right)$. This is the free energy. You want to compute the energy now? It's very simple.
+
+[00:28:58]
+[Lecturer]: The original question, though, was not what is the free energy, was not what is the energy. It was: what is the elastic constant? Right? So we assume that this monomer behaves as if it is a spring, and I want to study a little bit the behavior of this spring. So in order to find out the behavior of the spring, I don't need the energy. I need something else. And this something else is the total extension of the particle, right? So how I measure elastic constant? I'm saying, well, $F = -k (L - L_0)$, something like that, right? So this is the Hooke's law.
+
+[00:29:54]
+[Lecturer]: I extend my—I work on all of this, I apply a little bit more force, I get a little bit more extension, okay? So the proportionality over here between the applied force and $L - L_0$, or the extension of the particle, okay, this is the elastic modulus. So in order to compute this, we need to find the total length of our polymer, right? So the total length of our polymer, it's a random number, right? We work on this, the polymer always oscillates, right? So we have this... just a second.
+
+[00:30:46]
+[Lecturer]: Great. Let's make this. So this is the wall, and this is the pulley, and I'm pulling on this, but there is a temperature. So all of this fluctuates all the time. So the extension is always modified—maybe not modified by a lot, but it fluctuates as a function of time because of the thermal fluctuations. So it's actually doing something like this, right? So when I'm saying what is the length of the polymer, it depends, because if you measure now it's going to be one number; you measure a minute later it's going to be something else, right? So when we're saying what is the extension, we mean what is the average extension $\langle L_x \rangle$.
+
+[00:31:34]
+[Lecturer]: Okay, so in order to measure this, what is $L_x$? $L_x$, I go from $i = 1$ to $N$, and I measure what is the extension of each and single monomer in my model. Okay, so questions? No? Yes.
+
+[00:31:56]
+[Student]: What are you averaging over?
+
+[00:31:59]
+[Lecturer]: I'm averaging over all possible realizations of the system.
+
+[00:32:04]
+[Student]: States.
+
+[00:32:05]
+[Lecturer]: States. States or realizations. Yes. So what is $\ell_x$? Remember, each monomer has four different states. When it's pointing to the right—so this is description now not of the energy, but it's description of $\ell_x$—when it's pointing to the right, it's $a$. When it's pointing to the left, it's $-a$. When it's pointing up, it's $0$. When it's pointing down, it's $0$. Okay. Yes?
+
+[00:32:39]
+[Student]: Can't you get the elastic modulus from the differential of the free energy?
+
+[00:32:44]
+[Lecturer]: I can, but I don't want to do it this way. You'll see in a second. It's not a good idea? No. And I want to make a point. Okay, so we need to take an average of this guy: $\sum_{i=1}^N \langle \ell_x \rangle$. So what is the average of a sum?
+
+[00:33:11]
+[Student]: Sum of the averages.
+
+[00:33:12]
+[Lecturer]: Sum of the averages, right? The most important thing that you have to know from probability class. This is $\langle L_x \rangle$. All right. So in order to compute the total extension, you have to compute local extensions and sum over all of them. Now because the different particles are similar, right, so this $\langle \ell_x \rangle$ is just exactly the same—it's independent of $i$—so it is $N \langle \ell_x \rangle$. Okay, so this is our extension.
+
+[00:33:47]
+[Lecturer]: How we compute $\langle \ell_x \rangle$? Can I go and make some sort of derivatives out of free energy and etc., etc.? Well, maybe I can, but I don't want to, and I will describe to you in a second why. For me it's much more easier. This approach is much more easier, and it gives you a perspective of: actually, you can operate on the level of a single particle. You always can operate on the level of a single particle the moment that you have factorization.
+
+[00:34:23]
+[Lecturer]: Okay. What is the average of $\ell_x$? The expectation value of $\ell_x$? It is, right, so we have four different states. So this is $a$, we have $-a$, and we have $0$ multiplied by something, and $0$ multiplied by something. Okay, so we can write down what we multiply them by: the probability to be in the right state, the probability to be in the left state, the probability to be in up state, the probability to be in down state. And we sum up over all—everybody.
+
+[00:35:05]
+[Student]: You said they're independent, so it's just a quarter for each.
+
+[00:35:09]
+[Lecturer]: No, it's not.
+
+[00:35:11]
+[Student]: You said each—
+
+[00:35:12]
+[Lecturer]: No, it's not. Okay. Absolutely not. What are those probabilities: $P_{\text{right}}, P_{\text{left}}, P_{\text{up}}, P_{\text{down}}$?
+
+[00:35:26]
+[Student]: $e^{-\beta E}$.
+
+[00:35:27]
+[Lecturer]: Exactly! $a$ multiplied by $e^{-\beta (-\tau a)}$—what is the energy when I'm in the right state? $-\tau a$, right?—divided by $Z_1$. Minus $a e^{-\beta \tau a}$—the energy corresponding to pointing to the left is $\tau a$—divided by $Z_1$. Here I don't really care. Why?
+
+[00:36:01]
+[Student]: Multiplied by zero.
+
+[00:36:02]
+[Lecturer]: It's multiplied by zero. So you see, this guy is not a quarter. So what we have? We have $a$ multiplied by—here we have $e^{\beta \tau a} - e^{-\beta \tau a}$, divided by what was our $Z_1$? $2 e^{-\beta \epsilon} + 2 \cosh(\beta \tau a)$. We're fine now? Okay, great.
+
+[00:36:50]
+[Lecturer]: So this is just $\langle \ell_x \rangle$. $\langle L_x \rangle$ large is $a$—instead of this I can write it as $2 \sinh$—and then $2 \sinh(\beta \tau a)$, and here I have $2 e^{-\beta \epsilon} + 2 \cosh(\beta \tau a)$. I cancel and multiply it by $N$. Right? So $2$ and $2$ get cancelled. And this is a very nice expression.
+
+[00:37:35]
+[Lecturer]: Okay. So what is the elastic modulus when I look on this guy over here? So I can take a derivative, right? I can take a derivative, but I don't really want to. Again, derivatives are ugly. We can look on this and say: in what regime do we expect elastic behavior? So first of all, this is not something which is linear in $\tau$, right? There is no linear connection between $\tau$ and $L$. It's an ugly connection that involves hyperbolic sines and hyperbolic cosines, so there's nothing linear here between the force, which is in our case $\tau$, and $L$. Nothing linear.
+
+[00:38:25]
+[Lecturer]: Okay. But—and this is not an assumption, but—where elasticity works. For what forces do you expect elastic response at all? So if I try and hit the wall extremely hard, do I get an elastic response?
+
+[00:38:43]
+[Student]: No. Yes.
+
+[00:38:44]
+[Lecturer]: No! No. No, it will break, and it's definitely not elastic. Either the wall will break or my hand will break, okay? It's not an elastic response. Elastic response, or what is called linear response, is applicable only when your forces are small, okay? So when I'm looking on this guy, I'm saying, okay, if I want to go into some Hooke's law description, I need to make the following assumption: $\tau \to 0$. Right? $\tau \to 0$. So for this to work, it's not enough that $\tau \to 0$, right? We want that $\beta \tau a \to 0$, or $\frac{\tau a}{k_B T} \to 0$.
+
+[00:39:33]
+[Lecturer]: Only in this regime do I expect some sort of linear response, some sort of a Hooke's description. So what do we do? We take the right-hand side and expand it in the limit when $\frac{\tau a}{k_B T} \to 0$. What happens to $\cosh(\beta \tau a)$ when $\beta \tau a \to 0$? To what value does this guy approach?
+
+[00:40:28]
+[Student]: To one.
+
+[00:40:29]
+[Lecturer]: To one. What happens to the hyperbolic sine in this limit when $\beta \tau a \to 0$?
+
+[00:40:45]
+[Student]: $\beta \tau a$.
+
+[00:40:46]
+[Lecturer]: $\beta \tau a$. Not zero, $\beta \tau a$. Indeed it's zero, but zero is never enough. Zero is nothing. We don't want nothing; we need some sort of an effect, right? Of course there is something else, okay? But the moment that you have something and it's not zero, you usually can stop in this place.
+
+[00:41:06]
+[Lecturer]: Okay, so what we're getting: in this regime, $\langle L_x \rangle$ is $N a$, instead of $\sinh(\beta \tau a)$ we have simply $\beta \tau a$, divided by $e^{-\beta \epsilon} + 1$. Okay, so let's write down the temperature over here. So this is $\frac{N a^2}{k_B T (1 + e^{-\beta \epsilon})} \tau$. So $\tau$ is proportional to $\frac{k_B T (1 + e^{-\beta \epsilon})}{N a^2} \langle L_x \rangle$. Expectation value.
+
+[00:42:34]
+[Lecturer]: So this is what we've got. What is this proportionality that we have in front of $\langle L_x \rangle$?
+
+[00:42:50]
+[Student]: This is $k$.
+
+[00:42:51]
+[Lecturer]: This is $k$. Well, you don't need the minus, right?
+
+[00:42:57]
+[Student]: This is the $k$.
+
+[00:42:58]
+[Lecturer]: This is the $k$. This is the $k$, the spring constant that we were looking for. Because if you're extending—or if you have a specific value of $L_x$—how much force you have to apply in order to restrict it, right? In order to get the particle to a very specific $L_x$, okay, you have to apply force which is proportional to $L_x$. The proportionality constant, this is your spring constant. Okay.
+
+[00:43:30]
+[Lecturer]: And you're done. That's it. You don't have to take a lot of different derivatives with respect to different functions, because usually you use the wrong functions on the way. Here, the only thing that you need to understand is: all right, what do I want to calculate? I want to calculate the average length, and get the proportionality constant between a linear expression that connects the external force and my length over here.
+
+[00:44:02]
+[Lecturer]: So what do we see, effectively? What happens to this $k$ over here? Does it grow or decay as a function of temperature?
+
+[00:44:13]
+[Student]: Grows.
+
+[00:44:14]
+[Lecturer]: Grows. Do you expect it to grow or to shrink? Right. So what was my expectation? So first of all, we were working in this limit of $\beta \tau a \to 0$. I remind you—so this is $k$, this is temperature—we were working in the limit of $\beta \tau a \to 0$, so $\frac{\tau a}{k_B T} \to 0$. So whatever we describe, it's not applicable in the limit of small temperatures. When the temperature will be extremely small compared to $\tau$, right, so you won't get this limit at all. So whatever we were doing, we were working in this limit over here for high temperatures. High enough temperatures.
+
+[00:45:14]
+[Lecturer]: What do we expect if you take a metallic spring—a simple metallic spring, okay—and you heat it up? You can do it in your home, you can do it in a lab. What will you get for a simple metallic spring? The expectation is: the hotter the spring is, okay, or the higher the temperature of the spring is, it's easier to pull, right? When it's easier to pull, the proportionality constant goes down. Right? This is what happens in a lab.
+
+[00:45:54]
+[Lecturer]: In our case—and this is what happens to real polymers, to DNA, to whatever you want, okay—the proportionality constant goes up. Metallic spring: goes down. Polymer-like spring: goes up. Why does it happen?
+
+[00:46:26]
+[Lecturer]: The forces are the... First of all, you go in the lab, you measure this. Although you neglected a lot of stuff—you neglected a huge amount of stuff, right? There are a lot of interactions, etc., etc. So the model is clearly oversimplified. It's clearly oversimplified. But, okay, but it still produces, effectively, very similar results. And for our case it is: the hotter the system is, the harder it is to pull this damn polymer.
+
+[00:47:00]
+[Lecturer]: Now why is that? Well, because the energies of a metallic spring are completely different from what we have. In our case, the hotter the system becomes, there are much more occupied states in the $y$-direction, right? You produce more heat into the system, you heat it up, more and more different monomers can point upwards. And instead of just extending and shrinking, you start to get something that does like this, okay? And it's harder to pull on this thing, because it occupies much more different states. That's it.
+
+[00:47:42]
+[Lecturer]: This is the very, very, very, very simple physics that you can get out of this without involving all the fine details of the polymer. Okay. And this happens to any polymer, to DNA, etc., etc.—it's always like that. To membranes, this is the behavior. And what we understand is that what controls, for high enough temperatures, what controls the system is not just the forces between the monomers, but some sort of an entropy: the number of states that you have, the number of accessible states that you're getting. Any question about this model, because we are done with it? No questions? Great. We're going to another example.
+
+[00:48:20]
+[Lecturer]: No questions? Great. We're going to another example. Another example is related to heat capacity of solids. So $C_V$ is $\frac{dE}{dT}$. Right, so it's basically you heat up the system and you measure the rate of increase of the energy of the system when you keep the volume constant. Okay.
+
+[00:49:10]
+[Lecturer]: And there was a very interesting behavior that people spotted more than 100 years ago about the behavior for a bunch of different solids. Very, very, very different solids, that the heat capacity there behaved exactly the same. And what I mean by the same, so if you took this $C_V$ and you measure it as a function of temperature, you get two universal limits. So this curve usually looks like this. Here you divide it by the number of particles or the size of the system. So there is a universal constant that you obtain for high enough temperatures, and the decay towards zero was always proportional to the temperature to the third order, to the third power, right? $T^3$.
+
+[00:50:20]
+[Lecturer]: Not just one solid, not just one lab. Many, many labs, many, many solids, some sort of universal behavior. And when you see universal, what I mean by universal is that it's not just for whatever you measured and that's it; universal is that everybody sees it in many different systems. That's what universality is for me. You start to think maybe there are some universal laws or general physics which is not dependent on the very specific properties of the different solids, right? Because you can have a diamond, or you can have a metal, you can have different kind of solids, but still you will obtain very similar behavior of the heat capacity. So it's not something about the specific configuration and the interaction inside the solid; it's something general. Physicists, usually when they see "Oh, I have a general behavior," there is general physics over here. That's interesting, right?
+
+[00:51:18]
+[Student]: The constant is different for each material?
+[Lecturer]: Sorry?
+[Student]: The constant is different for each—
+[Lecturer]: So if you divide it by a specific $N$ which was dependent on the size of your material, it always converged to exactly the same size.
+[Student]: In every material?
+[Lecturer]: In all the materials. For high enough temperatures, right? And it always was proportional to $T^3$.
+
+[00:51:43]
+[Lecturer]: So when I'm telling that it's an old problem, it's really old, because attempts were made to solve it already by Einstein, right? So usually we see Einstein, it's the law, the relativity, etc., etc., but no, no, no, the guy did lots of other stuff as well. So first attempt to see what happens over here, we'll do exactly what Professor Einstein did something like 100 years ago. And the idea is very simple, like most of the ideas of Einstein.
+
+[00:52:20]
+[Lecturer]: The model has to be simple. Your starting point has to be simple, otherwise you won't understand anything, right? So if you look at the solid... Okay, you look at the solid, and you think that your solid is some sort of a lattice, and on those lattice sites are sitting different particles, okay? Those different particles don't care about each other. Why? Again, why not? And they can oscillate. They can oscillate in the $x$ direction, they can oscillate in the $y$ direction, and they can also oscillate in the $z$ direction, right? So Einstein says: I have a system of $N$ particles, total of $N$ particles.
+
+[00:53:20]
+[Lecturer]: And each particle describes three harmonic oscillators. So if to simplify, he will simplify to the bare bones, right? So he said: I have particles, the particles are not interacting. It's a solid, so they're sitting somewhere, okay? They're sitting, but they're, well, they have to move a little bit, they have to oscillate, because those fluctuations of the particles inside a solid, this is the temperature. So they have to oscillate. How do I describe those oscillations? Let's assume that what? Each degree of motion of each single particle is a harmonic oscillator. So in total, in Einstein's model, $3N$ harmonic oscillators.
+
+[00:54:25]
+[Lecturer]: That's what we have: $3N$ harmonic oscillators. Moreover, another simplification: all those harmonic oscillators are identical. All oscillators are identical. This is the Einstein model, and you're not asking why Einstein assumed this, right? Because this is Einstein, so he can. And you and I can't. But actually, these are the simplest assumptions: Einstein model for solids. Okay.
+
+[00:55:10]
+[Lecturer]: Now, Einstein already had those ideas, right, that energies can be quantized. Okay? And we now understand, if you studied quantum mechanics, you now know that the energies of harmonic oscillators, right, are quantized. So if you look for each harmonic oscillator, we know the different energies $E_n$ are what? $(n + \frac{1}{2})\hbar\omega$. Okay.
+
+[00:56:00]
+[Lecturer]: So we know now that this is the case. Now Einstein hated quantum mechanics, as is known, but he had those ideas; he was actually the guy that started the quantum mechanics ideas. He had already those ideas that energy can be quantized. So when he looked at this, he said, "Well, I use exactly the same ideas that I already got the Nobel Prize for, right, is that if the energy of the light is quantized, so the energies of those oscillators is also quantized." Now when we look at the energies, right—
+[Student]: It's just a phonon?
+[Lecturer]: Wait, wait, wait, wait, wait. We still don't know what a phonon is.
+
+[00:56:40]
+[Lecturer]: So the energy $n\hbar\omega$ plus something, right, $\frac{1}{2}\hbar\omega$. I don't really care about this something, at least for our model, though Einstein had exactly the same idea. So this guy you don't care about. Why? Because it's a constant. So if all the oscillators are the same, $\omega$ is the same for all oscillators. So then you have an additional constant that's exactly the same for all different oscillators inside your system, and you don't care about additional constants when you're talking about energy.
+
+[00:57:30]
+[Lecturer]: Now, the question: why did Einstein do it? Yes?
+[Student]: Where did Einstein bring this formula for the energy?
+[Lecturer]: This guy? So you're familiar with his paper on—what's the effect called? Photoelectric effect. Right? Where did he bring the quantized energies there? Out of his big head, okay? This is an idea that explained experiments, okay? And now, there was a problem with the photoelectric effect. The explanation that was brought by Einstein, and he built his theory on ideas of Fokker—I'm sorry, on ideas of Planck—and he said, "Let's apply exactly the same formalism for those solids over here." That's it.
+
+[00:58:20]
+[Lecturer]: There is a problem with ultraviolet divergence, etc., etc. So there is a problem if you use regular oscillators. That doesn't work. It doesn't work for the photoelectric effect, it doesn't work for ultraviolet catastrophe. The usual description of classical oscillators does not work; there are a lot of divergences over there. In order to kill those divergences, Fokker said, "Well, let's kill them by producing a specific function." And Einstein said, "Well, this function comes from the idea that the energies are discrete." So this is a mathematical concept built up over a couple of generations. And then he said, "Well, why won't we apply it to something else?" Okay. That's the idea.
+
+[00:59:00]
+[Lecturer]: You have to understand, we now look at the theory when we know a lot of stuff about our world, we know a lot of stuff about quantum mechanics. They had no idea about quantum mechanics, but they had experimental facts in front of them. And in order to describe those experimental facts, you have to massage your understanding of the outside world. This is what they did. And eventually, after you throw out a lot of garbage, you say, "Well, this is most important in order to describe something."
+
+[00:59:35]
+[Lecturer]: Okay, so why did Einstein do all this? You remember there are two rules for computing anything, anything in statistical physics using the canonical ensemble and grand canonical ensemble. Those two rules are: you have to write your energy as a sum of energies of different particles, and those different particles, or the energies of those different particles, have to be independent. Right? The moment that you have those two rules, you can factorize and you can solve something.
+
+[01:00:10]
+[Lecturer]: So, I haven't spoken to Einstein, right, but I suspect that this is why he did all of those assumptions. Because this is the simplest setting that you can have without killing everything, the simplest setting that you can have in order to solve something, right? You need independence? Yes, all the particles are completely independent, okay? The energies of the different particles are also independent. Great. You can write down the energies: let's pick up something pretty, pretty simple, which is just $n$ multiplied by a constant. He had no idea about this $\hbar\omega$, probably. Let's work it out, right?
+
+[01:01:00]
+[Lecturer]: The model is very simple when you try to solve it, because usually you have to work hard for the independence, right? But the energy over here is what? You just sum up over all degrees of freedom in your system. So $E_{\text{total}} = \sum_{i=1}^{3N} E_i$. And what is $E_i$? $E_i$ is the energy of harmonic oscillator number $i$. That's it.
+
+[01:01:45]
+[Lecturer]: So you have additivity, you have independence—you have independence by construction, you basically pushed it inside, said everything is independent, right? Now go on and solve something. Now, the moment that you have this additivity, you just say: the partition function is the partition function, let's take one single degree of freedom, and take it to the power of $N$ [later corrected to $3N$]. That's it. What is $Z_1$? $Z_1$ is a summation of $n$ goes from $0$ to $\infty$, $e^{-\beta n \hbar\omega}$.
+
+[01:02:30]
+[Lecturer]: That's it. So what is this? It is a sum $\sum_{n=0}^{\infty} (e^{-\beta\hbar\omega})^n$. It is a—
+[Student]: Geometric—
+[Lecturer]: Geometrical sum. Okay? It converges, because $\hbar$ is positive, $\omega$ is positive, $\beta$ is positive, so it is $e$ to some negative number. It's always smaller than one, it's a convergent geometric series. It is $\frac{1}{1 - e^{-\beta\hbar\omega}}$. Right?
+
+[01:03:10]
+[Lecturer]: Minus or plus?
+[Student]: I think minus.
+[Lecturer]: Minus? Okay.
+[Student]: Isn't the total supposed to be to the power of $3N$?
+[Lecturer]: Sorry, sorry! $3N$, you are completely right. $3N$. Yes. So $Z = Z_1^{3N}$.
+
+[01:03:55]
+[Student]: Can I ask a question?
+[Lecturer]: Sure.
+[Student]: Usually in harmonic oscillators, the energy is determined by the length...
+[Lecturer]: Okay.
+[Student]: ...here that's not the case, it's determined by—
+[Lecturer]: By something, by a crude assumption of Professor Einstein. But, but, but think about it. If I give you a harmonic oscillator, okay, and in quantum mechanics, those are the energetic states. That's it.
+[Student]: These are the possible states.
+[Lecturer]: No, those are the only states.
+[Student]: Yeah.
+[Lecturer]: You solved it, right? You're now studying Quantum Mechanics 2?
+[Student]: Yeah.
+[Lecturer]: All right. So probably you solved those, so if in an exam you write something else for a quantum harmonic oscillator, I don't know what grade you're going to get. These are the only energies of a harmonic oscillator, quantum harmonic oscillator. There's nothing else.
+
+[01:04:50]
+[Student]: When Einstein derived this—
+[Lecturer]: He wrote it. He didn't derive it. He wrote it. It's a very big difference. He just wrote it, okay?
+[Student]: Did he not think what $n$ is, like it's not length or something? It's just—
+[Lecturer]: In the photoelectric effect, right? You studied the photoelectric effect. He just plugged something inside. Why? Because it worked. The answer is because it worked. The answer over here is exactly the same: it will work. It just worked.
+
+[01:05:25]
+[Lecturer]: So those are the ideas of the photoelectric effect. You look at the photoelectric effect, you look at this current and etc., etc., and even when you look at the ultraviolet catastrophe, right, of a hohlraum. You have to assume something in order to describe whatever happens in reality. And this something is discretization of different states, different energies. You cannot run away out of it. It's there. If you look, if you use simple classical mechanics, there are catastrophes, the description is not right, etc., etc.—there are problems. People have known those problems since the end of the 19th century. It's nothing new. People know that classical mechanics had a lot of problems. It had problems with respect to relativity, it had problems with respect to the molecular nature of the world. Huge problems, right? So two solutions: one is relativity, the other one is quantum mechanics. People didn't know what quantum mechanics is, but they still can assume whatever the energies are. All right? So go to Einstein, you know.
+
+[01:06:40]
+[Lecturer]: Now, what do we do? So we write down the free energy, which is $F = -\frac{1}{\beta} \ln\left(\left(\frac{1}{1 - e^{-\beta\hbar\omega}}\right)^{3N}\right)$.
+[Student]: $3N$.
+[Lecturer]: $3N$, thank you. All right. And we also can look at the average energy of this system, which is $E = -\frac{\partial}{\partial\beta} \ln\left(\left(\frac{1}{1 - e^{-\beta\hbar\omega}}\right)^{3N}\right)$. So I don't really care about the free energy, I want to look at the energy. Why? Because I remind you the question was $C_V = \frac{dE}{dT}$. So since I need to compute this, I have to compute that. Okay. Okay, so first of all, let's compute the energy, and afterwards take another derivative.
+
+[01:07:40]
+[Lecturer]: Okay, so first of all, let's compute the energy, and afterwards take another derivative with respect to temperature to compute the heat capacity. A lot of derivatives from now on.
+
+Right, so what is this? So $E = -3N$ outside, and we have a log—or let's call it plus $\frac{d}{d\beta} \ln(1 - e^{-\beta \hbar \omega})$.
+
+[01:08:20]
+[Lecturer]: The derivative of the log is one over, so we have $3N \frac{1}{1 - e^{-\beta \hbar \omega}}$, and we take the inner derivative, which is $-e^{-\beta \hbar \omega}$, multiplied—this derivative is with respect to $\beta$—so it's multiplied by $-\hbar \omega$.
+
+Right, so what we obtain is that the energy equals to:
+$$E = \frac{3N \hbar \omega}{1 - e^{-\beta \hbar \omega}}$$
+Or you know what? Better, we can do—we can push whatever is here to the denominator, and we'll have:
+$$E = \frac{3N \hbar \omega}{e^{\beta \hbar \omega} - 1}$$
+
+[01:09:20]
+[Lecturer]: Huh? Nice enough?
+[Student]: No.
+[Lecturer]: No? I'm sorry. It's going to be uglier from now on.
+
+Okay. Next step: we have $E$, and now we have to find the derivative of $C_V$. So $C_V = \frac{dE}{dT}$. I don't want to take the derivative with respect to $T$, so I will take the derivative with respect to $\beta$, and multiply it by the derivative of $\beta$ with respect to $T$:
+$$C_V = \frac{dE}{d\beta} \frac{d\beta}{dT}$$
+
+[01:10:00]
+[Lecturer]: Okay. $\frac{d\beta}{dT} = \frac{d}{dT}\left(\frac{1}{k_B T}\right) = -\frac{1}{k_B T^2}$. This is the derivative of $\beta$...
+[Student]: You multiply by $k_B$?
+[Lecturer]: Sorry?
+[Student]: You multiply by $k_B$?
+[Lecturer]: I multiply by $k_B$? Where? No, why?
+[Student]: No.
+[Lecturer]: Fine? Thanks. Okay.
+
+[01:10:30]
+[Lecturer]: So now we take the derivative of $E$ with respect to $\beta$. So what we have is $3N \hbar \omega$—this stays exactly the same. And here I have the derivative of this guy, which is $(e^{\beta \hbar \omega} - 1)^2$ [in the denominator]. I have a minus, because it's one over something, so it's $-1$. And the inner derivative of this guy is $e^{\beta \hbar \omega}$ multiplied—the derivative with respect to $\beta$—multiplied by $\hbar \omega$. Hopefully I'm right.
+
+[01:11:20]
+[Lecturer]: Okay. So $C_V =$: we multiply this guy by that guy. Well, at least we have a minus sign over here, we have a minus sign over here, so the minus sign cancels out. So, wait—let's write it... You wanted to write it like $-k_B \beta^2$? This is what you wanted? Yes, $\beta^2$? Yeah? Okay.
+
+[01:11:50]
+[Lecturer]: Uh, all right. Now, so let's look on this. So we have $3N (\hbar \omega)^2 e^{\beta \hbar \omega}$ divided by $(e^{\beta \hbar \omega} - 1)^2$. And have we forgot something?
+[Student]: $k_B \beta^2$.
+[Lecturer]: $k_B \beta^2$.
+
+All right, this is the general expression. It's ugly. Not very ugly, but pretty ugly. Pretty ugly.
+
+[01:12:40]
+[Lecturer]: We need to explore this expression in the two limits, because well, I can push it into Wolfram or Mathematica and plot it, but usually physics appears in some specific limits. So we need to look on the limit when $T \to 0$ and the limit when $T \to \infty$. So if we're looking on this as a function of $\beta$: $\beta \to 0$ and $\beta \to \infty$. Okay, those are the two limits. Um, and let's see what happens.
+
+[01:13:20]
+[Lecturer]: Okay, so first of all, $T \to 0$. Okay? $T \to 0$, what do we have? When $T \to 0$, $\beta$ goes to...
+[Student]: Infinity.
+[Lecturer]: Infinity, right? So we have an exponent of $\beta \hbar \omega$. $\hbar$ positive, as far as we know, $\omega$ positive, $\beta$ goes to infinity. Infinity. Okay, so it's not that I can write it any simpler than the exponent, okay? So the exponent stays the same. But what's important, if I have a $-1$ here, I don't care about the $-1$, so it's just $e^{\beta \hbar \omega}$. Right? Great.
+
+[01:14:05]
+[Lecturer]: Um, so we push everything inside. We push everything inside. So what we have:
+$$C_V = 3N k_B$$
+And what is left? So we have $(\hbar \omega)^2$ divided by $e^{2\beta \hbar \omega}$, $e^{\beta \hbar \omega}$ [in the numerator], and we also have $k_B \beta^2$.
+[Student]: Yeah, you already wrote the $k_B$.
+[Lecturer]: I already wrote the $k_B$. Thanks.
+
+[01:14:50]
+[Lecturer]: Okay. So all of this is:
+$$C_V = 3N k_B \frac{(\hbar \omega)^2}{(k_B T)^2} e^{-\frac{\hbar \omega}{k_B T}}$$
+Let's write it down with $T$ now, because we need the $T \to 0$ limit.
+
+[01:15:20]
+[Lecturer]: Okay. So first of all, does it go to zero?
+[Student]: Yes.
+[Lecturer]: So yes, it goes to zero. Although we have $1/T^2$ and it explodes as $T \to 0$, you have an exponent here, and this exponent controls everything because you have $1/T$ in the exponent, and it's $-1/T$, so the exponent converges to zero much faster than $1/T^2$ explodes. So all of this goes to zero.
+
+[01:15:55]
+[Lecturer]: Okay, which is nice. That's also what they observe in the lab.
+[Student]: It's cubic.
+[Lecturer]: Exactly! So the problem here is that the main contribution comes from this guy, not $1/T$. It comes from $-\frac{\hbar \omega}{k_B T}$. So it indeed converges to zero, but the exact mathematical form is wrong. So, something fishy. Great.
+
+[01:16:25]
+[Lecturer]: So let's check the other limit. What happens in the other limit? $T \to \infty$, $\beta \to 0$. Again, we look on this guy over here. Um, so now we can do something with this $e^{\beta \hbar \omega}$. $e^{\beta \hbar \omega}$ goes as $1$, right?
+[Student]: $1 + \beta \hbar \omega$.
+[Lecturer]: Exactly. So $1$ is not enough. Why $1$ is not enough? $1$ is not enough because if I just plug $1$ over here, I have $1 / (1 - 1)$, so I have $1/0^2$, doesn't care if it's squared or not, $1/0$ is infinity. I don't like it. So I put here $+ \beta \hbar \omega$.
+
+[01:17:20]
+[Lecturer]: It's a little bit of a dance with the equations, what—to which order to expand. Zero, it's not good. No matter what you do, you cannot obtain zero. So this is why I cannot just expand to $1$. But in the numerator, we are going to use just the $1$ over here, okay?
+
+So what I'm doing is I'm replacing $e^{\beta \hbar \omega}$ here [in the numerator] by $1$, and I'm replacing $e^{\beta \hbar \omega}$ [in the denominator] by $1 + \beta \hbar \omega$.
+
+[01:18:00]
+[Lecturer]: Okay. So we're getting the following result:
+$$C_V = 3N k_B$$
+Here we have $(\hbar \omega)^2 \cdot 1$, $k_B$...
+[Student]: You already multiplied by $k_B$.
+[Lecturer]: I already—thanks. $\beta^2$. Here I have $(1 + \beta \hbar \omega - 1)^2$.
+
+So I have:
+$$C_V = 3N k_B \frac{\hbar^2 \omega^2 \beta^2}{\beta^2 \hbar^2 \omega^2}$$
+Oh, very, very, very nice. This all cancels out. Okay, this all cancels out, and it's simply $3N k_B$.
+
+[01:19:05]
+[Lecturer]: So let's plot the result that Professor Einstein obtained. According to the model of Einstein, when we plot $C_V$ as a function of temperature—specifically, let's divide it by $3N$, okay—what we obtain is: it goes to zero, then it grows, and it converges to a constant. And this constant is exactly $k_B$. Exactly $k_B$.
+
+[01:19:55]
+[Lecturer]: Now, the problem—so what Einstein got correctly: from the experiments, this is the limit of high temperatures. For any solid, for high enough temperature, you get—if you know what exactly the number of degrees of freedom is, so if you divide it by volume—you get that it converges to a constant which is exactly $k_B$. Exactly $k_B$. So in this limit, Einstein got it correct.
+
+[01:20:25]
+[Lecturer]: In the lower limit of the small temperatures, so yes, it is converging to zero, but it's not converging to zero as $T^3$. It has a much stronger convergence: $e^{-\frac{\hbar \omega}{k_B T}}$.
+
+So, very well, Professor Einstein, for the high temperatures; really bad for the low temperatures. Okay, so it's kind of a mixed grade, right? Kind of a mixed grade. So it works, and we will see that actually this result can be obtained using something that's called the equipartition theorem, and it always produces this number, $k_B$.
+
+[01:21:15]
+[Lecturer]: I'm sorry. But what happens at the low temperatures? So the theory is somehow correct, okay? The theory is somehow correct, but not exactly. Okay, the theory is somehow correct, but not exactly. Now, where do you think that it can go wrong?
+
+So what is the most crucial part—what is the most crucial part in the system, in the setup, that Einstein basically just, well, neglected?
+[Student]: Particle interactions.
+[Lecturer]: Particle interactions. Okay, what else?
+[Student]: He assumed that all the oscillators have the same $\omega$.
+[Lecturer]: All right, very good. Yes.
+[Student]: The oscillators are coupled.
+[Lecturer]: Some coupling between the oscillators, also interactions.
+
+[01:22:05]
+[Lecturer]: What usually happens when you freeze—so this is the regime where it's not working, it's over here, right? So what usually happens when you freeze something extremely, extremely—you go to the very low temperatures?
+[Student]: [Inaudible]
+[Lecturer]: It's—no, not exactly the opposite. So if you look on two—sorry—so if you look on two atoms: in Einstein's assumptions, you look on those two atoms, two particles, they do whatever they like, okay? They somehow oscillate. Now, if the system is extremely frozen, what do you expect two atoms to do?
+[Student]: To do something together.
+[Lecturer]: To do something together! Okay, they will depend on each other. Their motion is going to depend on each other. And not just two particles—there are a lot of different particles that will move in a coordinated fashion, right?
+
+[01:23:00]
+[Lecturer]: So you cannot simply neglect those interactions. Somehow, somehow, those interactions are important, and when you neglect them, you get something wrong. So somehow we have to take the Einstein model and not throw out this intrinsic coordination of the motion of the different particles for low enough temperatures. Yes, questions.
+
+[Student]: [Inaudible question about freezing / degeneracy]
+[Lecturer]: It's not about that—it's, take two particles, freeze them, okay? Usually some sort of degree of motion, the inter-particle degree of motion, it starts to—it freezes, and they just move together. Right? Other questions. Yes.
+
+[01:23:50]
+[Student]: In the original model, we have $C_V / N$, the number of particles. Now it's divided by the number of degrees of freedom. Why is that?
+[Lecturer]: Yes. So it's exactly the same thing. So you'll get—instead of $k_B$, you have $3k_B$. But it always was some number, a constant number, multiplied by $k_B$. Yes.
+
+We will see, we will see that this is a general result for something that's called the equipartition theorem. And the equipartition theorem says that each degree of freedom contributes $\frac{1}{2} k_B$. And we'll see how it satisfies this result over here. You will hear about the equipartition theorem later. Other questions. Yes.
+
+[01:24:40]
+[Student]: Here we calculated the heat capacity when the volume is constant. How did we incorporate that into the equation?
+[Lecturer]: Well, well, in the first place, the number of particles is exactly the same, so this defines your volume. Yes. Okay.
+
+All right, so if there are no further questions, how exactly to do this—this is something that's called the Debye model, which is a modification of the Einstein model—we will do next week. Thank you all.
+
+[01:25:10]
+[Lecturer]: Uh, about the quiz: the quiz is going to be next week. I will send a message to everybody. Next week, exactly at this hour, at 12:00. We will publish also who is sitting where, because there are going to be two classrooms. See you all next week.
+
+[Student]: מה יהיה בבוחן?
+[Lecturer]: עד מיקרו.
+[Student]: עד מיקרו כולל?
+[Lecturer]: כולל.
+[Student]: מה, יהיו נוסחאות שנדרשות לפתרון?

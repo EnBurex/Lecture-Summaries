@@ -1,0 +1,213 @@
+[00:00:00]
+[Lecturer]: Great. Good morning, everybody. I will just remind you where we stopped, so we covered the equipartition theorem, and then we looked at something that we called the Gibbs paradox, where $Z$ for particles in a specific volume—and the gas was ideal, ideal gas—and we computed the partition function of one single particle inside this gas, using this factorization trick.
+
+[00:00:44]
+[Lecturer]: We have many, many, many, many particles, all the particles are non-interacting. We pick one specific particle, we compute the partition function of this particle using classical statistical physics, and we take it to the power of $N$, and we discovered something which was unpredictable from the first glance. And this was that the free energy was non-extensive.
+
+[00:01:23]
+[Lecturer]: Now, the problem with this non-extensivity is that it was our first assumption in this class that the energy and all the other thermodynamic potentials have to be extensive. Otherwise nothing works. Absolutely nothing works, and Gibbs discovered this, and he used a correction in order to fix this non-extensivity. And the correction was to divide everything by $N!$.
+
+[00:01:54]
+[Lecturer]: Now, why it is a paradox? The paradox—תודה. The paradox is because the particles, although they are identical, in classical mechanics there is no such thing as indistinguishable particles. I can always follow them. I can look at the picture taken at a specific time, and then I can follow each and every single particle. Therefore, all the different combinations are not going to be identical. I can say where this combination came from, and where that combination came from.
+
+[00:02:31]
+[Lecturer]: Therefore, this is the vision and hand-waving argument why I have to divide it and why the particles are indistinguishable, but they are also distinguishable. That's the paradox. Now, the mathematical fact is it works. It actually works. You can compute everything, everything is fine, you haven't broken anything, but there still stays this paradox of why to divide by $N!$.
+
+[00:03:01]
+[Lecturer]: And now we are going to dive a little bit into this matter, why this division by $N!$ works. And the answer is quantum mechanics. So when Gibbs devised this mechanism, it was the end of the 19th century, no one knew anything about quantum mechanics, but it shines from almost any aspect of physics in the end of the 19th century, beginning of the 20th century, that you look on. You just have to look for it.
+
+[00:03:33]
+[Lecturer]: Now, we know quantum mechanics, so we can look exactly what happens. So first of all, let's see what happens in a very simple problem where we have two particles. We can call them 1 and 2, and this is the classical perspective.
+
+[00:04:01]
+[Lecturer]: Now, let's assume that I have those two particles and I have two boxes, right? Now, how many states—different states—there are in the system? So first of all, I can put particle 1 in box number 1, on the left box, and I can put particle number 2 in the right box. So this is one state. Another state is when I put particle number 2 on the left-hand side, and I put particle 1 on the right-hand side. So this is another state.
+
+[00:04:42]
+[Lecturer]: Other states in classical physics: all the particles are sitting in the left-hand side box, and nothing is actually present in the right-hand side box. And the last state is where all the particles, number 1 and number 2, are sitting in the right-hand side box.
+
+[00:05:08]
+[Lecturer]: So those are—if I have two boxes and I have two particles—from a classical perspective, I can only have 1, 2, 3, 4—four states. So this is the classical perspective: four states.
+
+[00:05:25]
+[Lecturer]: Now, let's look at the quantum perspective. So for the quantum perspective, we have—remind you—we have bosons and we have fermions. So look at boson particles, bosons. Now, in bosons, if the particles are identical, I cannot name them 1 and 2 or something else. They don't have names.
+
+[00:05:53]
+[Lecturer]: So from this perspective, first of all, I can have the situation when one of the particles is sitting on the left, one of the particles is sitting on the right. Another state is when all the particles are sitting on the left, and none of them sitting on the right. And another state is when all the particles are sitting on the right. So from the perspective of bosons, I don't have four states, I have three states. Three states.
+
+[00:06:36]
+[Lecturer]: Another perspective, and the last one, is fermions, right? This is quantum. This is also quantum. And for fermions, the situation is even simpler, right? So for fermions, there is Pauli exclusion principle. They cannot occupy the same state. For me, the states are the boxes, so the only solution is one particle on the left, another particle on the right, and that's it. So here we have one state.
+
+[00:07:27]
+[Lecturer]: All right, so now we are looking and saying: the problem is from counting states. That's what Gibbs told us, okay? And the solution of Gibbs is you take all the possible states that you have in your system and divide it by $N!$, such that you can swipe everything back and forward, because the particles are identical. You don't need, or you don't have to do it, not for fermions, not for bosons, okay? But he says, well, your solution for a classical system, four states, is wrong. So what you have to do, according to Gibbs, you have to divide the number of states by—how many particles do you have? Two. So you take this 4, divide it by $2!$, and you get exactly 2.
+
+[00:08:20]
+[Lecturer]: So what is Gibbs suggesting? So Gibbs—we know that particles are either fermions or bosons. It's related to the possible symmetries of the Schrödinger equation and the solutions to the Schrödinger equation. There is nothing else, okay? So you have to be either over here, or either over here. What Gibbs is doing is neither bosons nor fermions; you're somewhere in between, right? You're somewhere in between those two. So you're neither of them. First of all, you're not going too much higher, because it's not 4, it's actually 2. And you can call it, well, it's some sort of a compromise, yes?
+
+[00:09:08]
+[Lecturer]: But it's not exactly so. Why it's not exactly so? Because Gibbs is actually way, way better than just saying I'm making a compromise—I'm sorry—I'm making a compromise between fermions and bosons. Gibbs is actually saying the following thing: when we're looking at high enough temperatures and you have a lot of boxes in your system, okay, when you're looking at such a situation, the possibility—whether it's bosons, fermions, classical particles—the possibility for a large system, for high enough temperature, the possibility of getting two particles in the exact same state is negligible, okay?
+
+[00:09:55]
+[Lecturer]: So when you're going to high temperatures, the probability that two particles occupy exactly the same state when you have many states is actually negligible. So for high enough temperatures—high enough—this is negligible. Well, no two particles occupying the exact same state for fermions in the first place. And then you can say, well, it's negligible also for the classical system, so you can erase those.
+
+[00:10:34]
+[Lecturer]: So what happens in all the systems when the temperatures are high enough? So for fermions, it's still one state. For bosons, you don't have three states, you have one state, probabilistically. It's not that it's not possible to be in this state; it's just the probability of such an event is completely negligible, so we forget about it. Now, what happens for the classical particle? For the classical particle, if you neglect the possibility of two particles occupying exactly the same state, you have two states. And when you have two states and you perform the Gibbs correction, you have $2 / 2!$, getting 1.
+
+[00:11:32]
+[Lecturer]: So what exactly Gibbs is doing? Saying for high enough temperatures—high enough temperatures can be actually not so, like zero Kelvin, it can be 50 Kelvin, depends on the material—for high enough temperatures, when you neglect the possibility of occupying exactly the same state, fermions, classical particles with the Gibbs correction, and bosons provide you exactly the same result.
+
+[00:12:00]
+[Lecturer]: So this is why Gibbs works, actually. But it works only for high enough temperatures. For low enough temperatures, the classical picture won't work, because you need to actually take into account quantum effects and you need to decide whether you're a boson or a fermion, because this will give you 1, this will give you 3, okay, and this will give you 2. So low temperatures, Gibbs correction, because it's a classical system, won't work. High enough temperatures, all the three models provide you exactly the same result, and this is why you need to divide by this $2!$. This is the physical explanation, the resolution of the Gibbs paradox.
+
+[00:12:51]
+[Lecturer]: Okay. So if we mentioned already quantum particles, this is where we're going. Any questions? Yes.
+
+[00:12:59]
+[Student]: Why do—why in high temperatures the two particles have a negligible probability to occupy the same state?
+
+[00:13:09]
+[Lecturer]: Let's assume that you have many, many, many, many boxes, okay? High enough temperatures, you have a spectrum that is very high, you can occupy many, many, many different boxes, and the probability that two particles occupy exactly the same box is going to zero. That's it.
+
+[00:13:23]
+[Student]: Suppose we have a two-level system...
+
+[00:13:25]
+[Lecturer]: If you have a two-level system, it won't work, yes. So only for systems that are large and you have many different states, yes. Other questions? No.
+
+[00:13:38]
+[Lecturer]: So if we mentioned quantum particles, we're going to the field of quantum statistics. Quantum statistics. So we have to take into account whether our particles are fermions or bosons, okay? Now, let's look at the simple model system—not two states, let's assume that we have three states, okay? And I have $\epsilon_1$, and I have $\epsilon_2$, and I have $\epsilon_3$. So this is the energetic spectrum of my system, okay? Great. And the particles are fermions.
+
+[00:14:38]
+[Lecturer]: And let's assume that I have two particles inside my system. Number of particles, $N = 2$. And they have exactly the same spin, okay? So I have fermions, they have exactly the same spin. When I have such a system, and I put one of the particles at the ground state, at the energetic level $\epsilon_1$, so what happens immediately?
+
+[00:15:14]
+[Lecturer]: If I put one of the particles at the lowest level, I know for sure, due to the Pauli exclusion principle, that the other particle cannot occupy this lowest energetic state, right? So it can be either over here or over here. Those are the two other possible states.
+
+[00:15:37]
+[Lecturer]: Now, this will happen even if I'm assuming that my fermions are absolutely not interacting, okay? So there are no forces between the two particles, but still, the Pauli exclusion principle—it's like a very hard, strong constraint that's present in the system. It always tells us: if one of the states is occupied, you cannot put another particle over here. You have to put it either to $\epsilon_2$ or either to $\epsilon_3$. So even if the particles are not interacting, they are interacting, okay?
+
+[00:16:16]
+[Lecturer]: It's not a paradox, it's just the statement of the Pauli exclusion principle. You don't care about some forces between the particles; the most important thing is the exclusion principle. They cannot occupy exactly the same state. So the particles for quantum systems, for fermions—for bosons it's a little bit different—but for fermions at least, the particles are always interacting. And not just always interacting; the interaction is extremely, extremely strong.
+
+[00:16:49]
+[Lecturer]: Now, remember what were the problems that we dealt with when we met these strong constraints? Where did we meet this strong constraint? In the microcanonical ensemble. So what happened in the microcanonical ensemble? It's very simple, right? You just count the number of states that are accessible to your system, you take a log of the number of states, you multiply it by $k_B$, this is your entropy, and then you take all the derivatives that you want and you solve the system, right? So solve any problem in the microcanonical ensemble.
+
+[00:17:22]
+[Lecturer]: But why haven't we stuck till this moment with the microcanonical perspective? Why at some point I told you: forget about the microcanonical perspective, let's switch to the canonical perspective? There were two claims. One: well, it's not so physical, right? Why is it not so physical? Because we're looking at a system, and when I look at any system, it's in contact with all the other particles that are in the room, there are some interactions. I cannot assume—sorry—I cannot assume that any given system is a microcanonical system; I have to do it for extremely large systems. So that was problem number one.
+
+[00:18:05]
+[Lecturer]: Problem number two, and a much more technical problem, was: the moment that we have constraints, hard constraints in the system, you are doomed. Why are you doomed? You can solve a simple system, you can maybe solve—or you can solve—two-level systems. You can solve, maybe after hard work, three-level systems, because you have to count all the possible configurations. You cannot say, well, neglect some of the configurations; you have to take everything into account because the constraint is extremely harsh.
+
+[00:18:38]
+[Lecturer]: This was the case in the microcanonical perspective, remember. I had a specific energy, and I had to fit all the particles such that the total energy would be exactly the sum of all the energies of all the particles, all the time. So this hard constraint makes the problem a very hard combinatorial problem. So maybe I can solve it for two states, maybe I can solve it for three states, but the moment that I have real physical problems where there are many states involved, I cannot simply deal with it, okay? Technically, I cannot solve big systems where I always have to consider hard constraints. I always have to keep in mind: no, no, no, I put this particle over here, therefore I cannot put here another particle.
+
+[00:19:28]
+[Lecturer]: Something is really, really bad with this problem. So how did we deal with it in the microcanonical perspective? What we have done is the following. Effectively, we assumed that the energy is not conserved, right? We just said, oh, we have a system, we have a heat bath, and our system can exchange energy somehow with the heat bath. So you had a constraint, and we replaced this constraint by some averaging, right? We just said, oh no, so the only thing that you know is the average energy, or the temperature of the system. This you keep constant; everything else, you do a specific game.
+
+[00:20:13]
+[Lecturer]: The same thing we're going to do for this problem of quantum statistics. The canonical perspective for quantum statistics leads you to a dead end. Eventually, for a large system with hard constraints, you will be doomed to use only numerics, because you have hard constraints, you always have to remember: no, no, no, I put one particle over here, I put another particle over there. Factorization won't work, okay? I won't prove it to you why factorization won't work, so you have to trust me, but for any system where there are strong constraints, factorization won't work because it leads to very strong dependencies.
+
+[00:20:55]
+[Lecturer]: So we need to invent another technique to treat systems with hard constraints in a similar fashion as we did for the microcanonical ensemble. So instead of saying, oh, I will teach you some very crazy combinatorial methods, right? I told you no, we will switch the technique, okay? We will look at the system from a different perspective. The same thing happens for quantum statistics. We're not going to do crazy combinatorics, okay? We're going to look at the system and say: let's assume something, and use this assumption to somehow go over those hard constraints.
+
+[00:21:41]
+[Lecturer]: It's not that I can neglect the Pauli exclusion principle; it's impossible, okay? Because it's a very strong interaction. But I need somehow to look at everything and say: let's modify something. How? So if in the microcanonical perspective we modified this by saying the energy is no longer conserved—in any statistical physics problem except the microcanonical ensemble, the energy is not conserved; you have no constant energy, you have some average energy, but the energy is never conserved. For quantum statistics, we need to assume something else, okay? And I will explain to you exactly what we're going to use. So here, it's not just that the energy is not going to be conserved; also the number of particles is not going to be conserved, okay? And I will show you now how we're going to develop this.
+
+[00:22:39]
+[Lecturer]: So in order to do so, we need a technique of how we generate ensembles, right? We started from the microcanonical ensemble, and then we hit a wall, and I said let's develop another ensemble, and then we developed the canonical ensemble, okay? So here we hit with the canonical ensemble another wall, due to the constraints. I'm going to say to you: let's develop another ensemble, okay? So instead of saying let's develop a very specific ensemble that is tailored specifically for this problem, I'm going to teach you how to develop any possible ensemble, okay? So if you treat—or you sometime in your life stumble across a problem, for example during an exam—where you need to develop another ensemble which is not microcanonical, not canonical, not grand canonical, that you'll have the tools to develop any ensemble that you want, okay?
+
+[00:23:40]
+[Lecturer]: And this is all related to probability and entropy: how to develop ensembles. So this is what we're going to do. We're going to talk first a little bit about what is entropy from the microscopic perspective, and we use the principle of...
+
+[00:24:10]
+[Lecturer]: ...first, a little bit about what is entropy from the microscopic perspective, and use the principle of maximum entropy to develop any ensemble that you want, okay?
+
+[00:24:25]
+[Lecturer]: So, what kind of entropy we have seen so far? We have seen two kinds of entropies, right? So first of all, we have seen that $dE = T\,dS - P\,dV$. And here, the entropy entered, as in thermodynamics, as something very general, something not really clear, and I had to tell you that there is a principle—the second law of thermodynamics—about the principle of maximum entropy, and I know that the entropy grows as a function of energy, and I know that it's concave, okay? So, it's a general principle, but I have no idea what entropy is.
+
+[00:25:15]
+[Lecturer]: The second time that we met entropy is when I told you that entropy is $k_B \log$ the number of states of the system, $\Omega$. Okay? And we used this formula—I haven't taught you where I brought it from, I just waved my hands, said, "Oh, there is extensivity, and the entropy has to be somehow... the number of states is also somehow grows geometrically, so let's take the logarithm of the number of states, and this is our entropy." So, why? How? Okay. But this is what we used in the microcanonical ensemble.
+
+[00:26:05]
+[Lecturer]: What I'm going to do now is to use this in order to somehow develop a more general principle for the entropy. Okay, so how do we do it? We have to start with the ideas of Ludwig Boltzmann—the same Boltzmann for the $k_B$.
+
+[00:26:38]
+[Lecturer]: "Entropy by Ludwig Boltzmann." I think there are two n's in there. Okay.
+
+[00:26:54]
+[Lecturer]: So, Ludwig Boltzmann believed in gases and what you can learn from gases. So he started from this, which is basically the first law of thermodynamics, okay: $dE = T\,dS - P\,dV$. And he also used the ideal gas equation. So we have $PV = N k_B T$, ideal gas. It's a simple system, and you always start from it and you try to see where it takes you.
+
+[00:27:42]
+[Lecturer]: Okay, so let's see what happens for the ideal gas. So first of all, I'm going to use this equation. From this equation, I'm going to see what is the entropy, and afterwards, by substituting this equation here, I'm going to try and obtain something more like an entropy for an ideal gas.
+
+[00:28:04]
+[Lecturer]: So what happens over here? So we have, from here, that $dS = \frac{1}{T}\,dE + \frac{P}{T}\,dV$. Okay? Now, I'm going to use the fact that $\frac{dE}{dT} = C_V$, okay? Therefore, $dS = \frac{C_V}{T}\,dT + \frac{P}{T}\,dV$. Okay? And I'm going to use the following physical perspective. So this is the general equation, right? I have a system where I know the heat capacity. I can measure the difference in the entropy...
+
+[00:29:10]
+[Lecturer]: ...by knowing what is the heat capacity, what is the temperature, what is the pressure, and measuring the differences in the temperature and the differences in the volume. So let's assume that I have a gas in a chamber, and the volume of this chamber is $V_1$, and by keeping somehow the temperature constant, I let the particles from this chamber on the left-hand side expand and occupy the whole chamber, which has the volume $V_2$. Okay? Now during this expansion, I assume that $T$ is constant.
+
+[00:30:10]
+[Lecturer]: Okay. So what happens for this case? So when $T$ is constant, I know that $dS = \frac{P}{T}\,dV$. I'm going to use the ideal gas, so instead of $P$, I have $\frac{N k_B T}{V T}\,dV$, sorry, $\frac{N k_B T}{V}\,dV$ divided by $T$. Or $dS$—I cancel $T$ and $T$—$dS = N k_B\,d(\log V)$.
+
+[00:30:57]
+[Lecturer]: So $\Delta S$, which is $S$ after all the gas expanded to the total volume $V_2$ minus $S$, the entropy at the initial state before the gas started to expand, equals to $N k_B \log V_2 - N k_B \log V_1$, or $\Delta S = N k_B \log(V_2 / V_1)$.
+
+[00:31:42]
+[Lecturer]: So all of this is the thermodynamical perspective—very simple, works for an ideal gas, great, great, great. Right. Very simple formula. Now, it is of course not enough, because remember, we want to talk about states, we want to talk about probabilities, etc., etc., etc.
+
+[00:32:09]
+[Lecturer]: Now, let's look on one single particle. Okay, we still have our chamber, and this single particle sits somewhere inside. This is our single particle. Now remember, there was some membrane that we deleted, and this is volume $V_1$, and the total volume is $V_2$.
+
+[00:32:44]
+[Lecturer]: Now I ask you the following question: what is the probability to find this one single particle inside of volume $V_1$ when there are no membranes whatsoever? The probability to find this particle on the left-hand side—let's call it $P_1$—it is $V_1 / V_2$, and that's it. Okay? All the volume that is accessible to this particle is $V_2$. I'm asking about the probability to find the particle in the volume $V_1$. I assume that the probabilities are homogeneous, okay, therefore it's the volume that I'm asking for divided by the total accessible volume. So this is the probability.
+
+[00:33:37]
+[Lecturer]: Okay. Now, let's assume that I have, instead of one particle, I have two particles. I have two particles. Okay. So then I can ask you, what is $P_2$?
+
+[00:34:00]
+[Lecturer]: $P_2$ is the probability to find two particles inside this volume $V_1$. So what's the probability for this event? They are completely independent. This is an ideal gas; they don't see each other, they don't care about each other, okay? So we can take this as independent random variables. So the probability of the first particle to be in volume $V_1$ multiplied by the probability of the second particle to be in the volume $V_1$. So this is $(V_1 / V_2) \cdot (V_1 / V_2) = (V_1 / V_2)^2$. Let's call it $P_1(V_1)$, $P_2(V_1)$.
+
+[00:34:48]
+[Lecturer]: Now we can continue this. As long as we're dealing with an ideal gas, we can continue with this, okay? Question? Yes? No? Okay. We can continue with this and add additional particles, okay? And then I can say, well, the probability of $N$ particles—it's an ideal gas, no matter how many particles I add in, they don't care about each other, okay, so the independence still sticks—so $P_N(V_1) = (V_1 / V_2)^N$.
+
+[00:35:26]
+[Lecturer]: Okay. By the way, what is $P_N(V_2)$? What is the probability to find $N$ particles in the total volume $V_2$?
+[Student]: One.
+[Lecturer]: One, of course it's one. Very simple.
+
+[00:35:45]
+[Lecturer]: Okay. Now, I want to connect those probabilities—somehow you see I have a fraction $V_1 / V_2$, here I have $V_2 / V_1$—so I want to connect those probabilities to the entropies, to the entropies that I have over here. So how do I do it? So first of all, let's look and say, well, what is $\log P_N(V_1)$? So it is simply $N \log(V_1 / V_2)$. What is $\log P_N(V_2)$? It is $0$.
+
+[00:36:43]
+[Lecturer]: Okay, so we have some sort of connection. Therefore, I can write the following: $\log P_N(V_2) - \log P_N(V_1) = -N \log(V_1 / V_2)$.
+
+[00:37:22]
+[Lecturer]: Now, this is already very close. See: $\Delta S$, $\log(V_1 / V_2)$, $\log(V_2 / V_1)$. Okay. So what do we have over here? So what we see is that $\Delta S = -N k_B \log(V_1 / V_2)$. Do you agree with me? So $\Delta S$—it is only $k_B$ multiplied by $\log P_N(V_1)$.
+
+[00:38:28]
+[Lecturer]: So we managed, we managed somehow to connect those probabilities. Have I switched something over here? There should be a minus, right? No?
+
+[00:38:50]
+[Lecturer]: Okay. Hmm.
+[Student]: Yes, it should have been minus the logarithm.
+[Lecturer]: Yeah. So there is a minus over here, right?
+
+[00:39:15]
+[Lecturer]: Then I can say the following, or Boltzmann said the following thing: $S$, if we start from some specific entropy, okay, and we call this level of the entropy as zero, which is just $S_0$: $S = -k_B \log P$, the probability of the state, okay?
+
+[00:39:42]
+[Lecturer]: So if we're looking on a specific system like the ideal gas, and we want to compute the entropy, okay, the only thing that you need to do is to say, well, let's take the probability of being in this state, of this specific state, okay, take a $\log$, and multiply it by $-k_B$.
+
+[00:40:10]
+[Lecturer]: Now what happens in an ideal gas, or any microcanonical system? $P$ is simply $1$ divided by the total states in the system, $\Omega$. Okay? So if $\Omega$ is the total states of the system, the probability of a specific state is $1 / \Omega$. We can say that $S = k_B \log \Omega$, the number of states inside the system.
+
+[00:40:53]
+[Lecturer]: Do you remember this formula? I waved my hands, said, "Well, there's exponential growth, we have to take the logarithm, etc., etc." But if you start from a very specific system, like the ideal gas, where all the different states are probabilistically exactly the same because everything is homogeneous, right, you obtain that the total entropy of your system is this formula, which is $k_B \log \Omega$. That's it! You don't need any hand-waving arguments, you don't need anything. Right, you just say, "All right, I'm using the first law of thermodynamics, I'm properly computing the probabilities"—okay, properly computing the probabilities by saying where the particles are located and what are the probabilities of the different particles, okay?—and from this perspective, you connect the entropy to the number of states of your system.
+
+[00:42:01]
+[Lecturer]: Now, what is more important is actually this: the entropy is connected to the probabilities. Okay? So great, we've done it, and we used this formula for the microcanonical ensemble, right? Now we can next ask a different question. So for the canonical ensemble, we need something else. We allow the system to exchange energy. And how do I describe it to you probabilistically? I said, well, now instead of computing regular probabilities, let's compute conditional probabilities.
+
+[00:42:37]
+[Lecturer]: So what I will do tomorrow is to obtain a more general expression for the entropy by using the probabilities from the canonical ensemble, okay? So this is great, this works, but how can we generalize this expression for something which is not a microcanonical ensemble and not an ideal gas? Okay? This was the next step. This was the entropy by Boltzmann; the next step is going to be the entropy by Shannon, which is a much more general expression than what we have over here. And this general expression is what will lead us to general ensembles.
+
+[00:43:19]
+[Lecturer]: So I will see you all tomorrow.

@@ -1,0 +1,840 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{21--23}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=nAnjSfqtAeg}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 21–23: סטטיסטיקת בוז–איינשטיין ועיבוי בוז–איינשטיין}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urltwentyone}{https://www.youtube.com/watch?v=nAnjSfqtAeg}
+\newcommand{\urltwentytwo}{https://www.youtube.com/watch?v=BziigTWrvh8}
+\newcommand{\urltwentythree}{https://www.youtube.com/watch?v=WnpF7GlISgM}
+\newcommand{\tstwentyone}[1]{\timestampfor{\urltwentyone}{L21}{#1}}
+\newcommand{\tstwentytwo}[1]{\timestampfor{\urltwentytwo}{L22}{#1}}
+\newcommand{\tstwentythree}[1]{\timestampfor{\urltwentythree}{L23}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{סטטיסטיקת בוז–איינשטיין, גז בוז אידיאלי ועיבוי בוז–איינשטיין}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{סטטיסטיקת בוז–איינשטיין וחסם הפוטנציאל הכימי:} לבוזונים (ספין שלם) אין עקרון איסור של פאולי, ולכן כל מצב קוונטי יכול להתאכלס במספר בלתי מוגבל של חלקיקים ($n = 0, 1, 2, \dots$). בצבר הגרנד-קאנוני כל רמת אנרגיה מטופלת כמערכת עצמאית שפונקציית החלוקה שלה היא טור גיאומטרי אינסופי $\mathcal{Z}_\epsilon = (1 - e^{-\beta(\epsilon-\mu)})^{-1}$, ומכאן מתקבלת התפלגות האכלוס הממוצעת $\langle n_\epsilon \rangle = \frac{1}{e^{\beta(\epsilon-\mu)} - 1}$. דרישת האי-שליליות $\langle n_\epsilon \rangle \ge 0$ והתכנסות הטור מחייבות לכל אורך הספקטרום $\mu < \epsilon_0$ (כאשר $\epsilon_0 = 0$ הוא מצב היסוד, כלומר $\mu < 0$ והפליטות $\xi = e^{\beta\mu} \in (0, 1)$).
+  \item \textbf{גז בוז חופשי, פולילוגריתם ואורך הגל התרמי:} עבור גז בוז חופשי בקופסה תלת-ממדית בנפח $V$ עם ניוון ספין $g_0$ וצפיפות מצבים $D(\epsilon) = \frac{V}{4\pi^2}\bigl(\frac{2m}{\hbar^2}\bigr)^{3/2}\sqrt{\epsilon}$, הפוטנציאל הגרנד-קאנוני ומספר החלקיקים הממוצע מתכנסים באמצעות פיתוח טור ואינטגרציה גאוסית לביטויים סגורים: $\langle N \rangle = \frac{g_0 V}{\lambda_T^3} F_{3/2}(\xi)$ ו-$\Psi = -\frac{g_0 V}{\lambda_T^3} k_B T F_{5/2}(\xi)$, כאשר $\lambda_T = \sqrt{\frac{2\pi\hbar^2}{m k_B T}}$ הוא אורך הגל התרמי ו-$F_\alpha(\xi) = \sum_{n=1}^{\infty} \frac{\xi^n}{n^\alpha}$ היא פונקציית הפולילוגריתם.
+  \item \textbf{פרדוקס החסם העליון ועיבוי בוז–איינשטיין (\textenglish{BEC}):} מאחר ש-$F_{3/2}(\xi)$ חסומה על-ידי $F_{3/2}(1) = \zeta(3/2) \approx 2.612$, קירוב הרצף כופה חסם עליון מדומה $\frac{\langle N \rangle \lambda_T^3}{g_0 V} \le 2.612$ על אף ש-$\langle N \rangle$, $V$ ו-$T$ נשלטים באופן חופשי. מקור הפרדוקס הוא בהתבדרות האכלוס של רמת היסוד $\epsilon_{111}$ כאשר $\mu \to \epsilon_{111}^-$ (בעוד הרמה המעוררת הראשונה חסומה כ-$N_{211} \le \frac{k_B T}{\epsilon_{211} - \epsilon_{111}}$), ולכן אינטגרל הרצף משמיט תרומה סינגולרית דמוית דלתא.
+  \item \textbf{הטמפרטורה הקריטית ושבר העיבוי:} מתחת לטמפרטורה הקריטית $T_c = \frac{2\pi\hbar^2}{m k_B}\bigl(\frac{\langle N \rangle}{g_0 V \zeta(3/2)}\bigr)^{2/3}$ (המניבה $\approx 3.13\,\mathrm{K}$ עבור $^4\mathrm{He}$ נוזלי, לעומת $2.17\,\mathrm{K}$ בניסוי) יש להפריד במפורש את רמת היסוד: $\langle N \rangle = \langle N_0 \rangle + \langle N_{\mathrm{ex}} \rangle$ עם $\langle N_0 \rangle = g_0\frac{\xi}{1-\xi}$ ו-$\Psi_0 = g_0 k_B T \ln(1 - \xi)$. בגבול התרמודינמי מתקבל שבר העיבוי $\frac{\langle N_0 \rangle}{\langle N \rangle} = 1 - \bigl(\frac{T}{T_c}\bigr)^{3/2}$ עבור $T \le T_c$ ואפס עבור $T > T_c$.
+  \item \textbf{האנרגיה הפנימית, קיבול החום ומעבר $\lambda$:} מתוך הזהות $E = \bigl(\frac{\partial(\beta\Psi)}{\partial\beta}\bigr)_{\beta\mu, V}$ מתקבל $E = \frac{3}{2} k_B T \langle N_{\mathrm{ex}} \rangle \frac{F_{5/2}(\xi)}{F_{3/2}(\xi)}$. בטמפרטורות גבוהות ($T \gg T_c$) משוחזרים האנרגיה הקלאסית $\frac{3}{2} N k_B T$ וחוק החלוקה השווה $C_V = \frac{3}{2} N k_B$; מתחת ל-$T_c$ מתקבלים $E \propto T^{5/2}$ ו-$C_V = \frac{15}{4}\frac{\zeta(5/2)}{\zeta(3/2)} N k_B \bigl(\frac{T}{T_c}\bigr)^{3/2} \approx 1.926\, N k_B \bigl(\frac{T}{T_c}\bigr)^{3/2}$, היוצרים שפיץ אופייני ב-$T_c$ (המזכיר את מעבר $\lambda$ בהליום נוזלי).
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת רצף והיקף:} סיכום זה ממשיך ישירות מסיום חטיבת גז פרמי (הרצאות~18--21א), ומכסה את חלקה השני של הרצאה~21 (מן הדקה~\textenglish{00:10:25} עם המעבר לבוזונים ועד סופה) וכן את הרצאות~22 ו-23 במלואן. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~21 (\textenglish{L21}), בהרצאה~22 (\textenglish{L22}) או בהרצאה~23 (\textenglish{L23}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.0pt}\setlength{\cftbeforesubsecskip}{0.4pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.6em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+טמפרטורה מוחלטת, קבוע בולצמן והטמפרטורה ההופכית $\beta = \frac{1}{k_B T}$ & $T,\; k_B,\; \beta$ \\
+אנרגיית מצב חד-חלקיקי, אנרגיית מצב היסוד ($n_x=n_y=n_z=1$) והרמה המעוררת הראשונה & $\epsilon,\; \epsilon_0 = \epsilon_{111},\; \epsilon_{211}$ \\
+הפוטנציאל הכימי (לבוזונים: $\mu < \epsilon_0$) והפליטות (\textenglish{fugacity}) $\xi = e^{\beta\mu} \in (0,1)$ & $\mu,\; \xi = e^{\beta\mu}$ \\
+ניוון הספין של כל רמת אנרגיה חד-חלקיקית (למשל $g_0 = 1$ לבוזון ספין $0$, $g_0 = 2s+1$) & $g_0$ \\
+פונקציית החלוקה הגרנד-קאנונית של מצב יחיד, פונקציית החלוקה הכוללת והפוטנציאל הגרנד-קאנוני $\Psi = -\frac{1}{\beta}\ln\mathcal{Z} = E - TS - \mu N$ & $\mathcal{Z}_\epsilon,\; \mathcal{Z},\; \Psi$ \\
+מספר האכלוס הממוצע ברמת אנרגיה $\epsilon$ & $\langle n_\epsilon \rangle$ \\
+נפח הקופסה ($V = L^3$), מסת הבוזון, וקטור הגל $k$ ומספרים קוונטיים & $V,\; m,\; k,\; (n_x, n_y, n_z)$ \\
+צפיפות המצבים החד-חלקיקית לענף ספין יחיד בתלת-ממד: $D(\epsilon) = \frac{V}{4\pi^2}\bigl(\frac{2m}{\hbar^2}\bigr)^{3/2}\sqrt{\epsilon}$ & $D(\epsilon)$ \\
+אורך הגל התרמי של דה ברולי: $\lambda_T = \sqrt{\frac{2\pi\hbar^2}{m k_B T}} = \frac{h}{\sqrt{2\pi m k_B T}}$ & $\lambda_T$ \\
+פונקציית הפולילוגריתם $F_\alpha(\xi) = \sum_{n=1}^{\infty} \frac{\xi^n}{n^\alpha}$ וערכיה ב-$\xi = 1$: $\zeta(3/2) \approx 2.612$, $\zeta(5/2) \approx 1.341$ & $F_\alpha(\xi),\; \zeta(\alpha)$ \\
+מספר החלקיקים הכולל, מספר החלקיקים במצב היסוד ומספר החלקיקים במצבים המעוררים & $\langle N \rangle,\; \langle N_0 \rangle,\; \langle N_{\mathrm{ex}} \rangle$ \\
+הטמפרטורה הקריטית לעיבוי בוז–איינשטיין ואורך הגל התרמי בטמפרטורה זו & $T_c,\; \lambda_{T_c}$ \\
+האנרגיה הפנימית הממוצעת וקיבול החום בנפח קבוע ($C_V = \bigl(\frac{\partial E}{\partial T}\bigr)_{N,V}$) & $E,\; C_V$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: BOSE-EINSTEIN STATISTICS OF DISCRETE LEVELS
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{סטטיסטיקת בוז–איינשטיין של רמות אנרגיה בדידות}
+
+בהמשך לדיון בגז פרמי (הרצאות~18--21א), שבו עקרון האיסור של פאולי אילץ את הפרמיונים להיערם מעלה בספקטרום האנרגיה עד לאנרגיית פרמי עצומה $\mu_F$ ויצר מערכת קשיחה שבה רק רצועה צרה ברוחב $\sim k_B T$ סביב $\mu_F$ פתוחה לעירורים, פרק זה מפתח את המכניקה הסטטיסטית של המחלקה השנייה של חלקיקים קוונטיים זהים — \textbf{הבוזונים}. המסגרת האנליטית נותרת זהה (הצבר הגרנד-קאנוני והתייחסות לכל רמת אנרגיה כישות עצמאית), אך הסרת מגבלת האכלוס מובילה להתפלגות חדשה ולמגבלה מפתיעה על הפוטנציאל הכימי.
+
+\subsection[סימטריית בוזונים ופונקציית החלוקה של מצב יחיד]{סימטריית בוזונים ופונקציית החלוקה של מצב יחיד\tstwentyone{00:13:36}}
+
+בוזונים הם חלקיקים קוונטיים בעלי ספין שלם ($s = 0, 1, 2, \dots$), אשר פונקציית הגל הרב-חלקיקית שלהם סימטרית תחת החלפת שני חלקיקים. בשל כך \textbf{עקרון האיסור של פאולי אינו חל עליהם}: ניתן לאכלס מצב קוונטי חד-חלקיקי יחיד במספר בלתי מוגבל של בוזונים ($n = 0, 1, 2, 3, \dots$). בדומה לטיפול בפרמיונים, נתחיל ממערכת מודל פשוטה בעלת שלוש רמות אנרגיה בדידות $\epsilon_1 < \epsilon_2 < \epsilon_3$, וניגש אליה במסגרת \textbf{הצבר הגרנד-קאנוני}.
+
+הרעיון המרכזי של הצבר הגרנד-קאנוני לגזים קוונטיים בלתי מקיימים אינטראקציה הוא שינוי נקודת המבט: במקום לעקוב אחר מיקומם של חלקיקים בודדים, מסתכלים על כל מצב קוונטי חד-חלקיקי (המאופיין באנרגיה $\epsilon_i$ ובמצב ספין נתון, למשל $\uparrow$) כעל \textbf{תת-מערכת עצמאית} היכולה להחליף אנרגיה וחלקיקים עם מאגר בטמפרטורה $\beta^{-1} = k_B T$ ופוטנציאל כימי $\mu$. המצב המיקרוסקופי של תת-מערכת כזו נקבע באופן מלא על-ידי שני פרמטרים: מספר החלקיקים $N_i = n$ השוהים בה והאנרגיה הכוללת שלה $E_i = n \epsilon_1$.
+
+פונקציית החלוקה הגרנד-קאנונית של המצב $(\epsilon_1, \uparrow)$ מתקבלת מסכימה על כל ערכי האכלוס האפשריים $n = 0, 1, 2, \dots$:
+\begin{equation}
+\label{eq:Z_single_boson_sum}
+\mathcal{Z}_{\epsilon_1\uparrow} = \sum_{n=0}^{\infty} e^{-\beta(E_n - \mu N_n)} = \sum_{n=0}^{\infty} e^{-\beta(\epsilon_1 n - \mu n)} = \sum_{n=0}^{\infty} \left(e^{-\beta(\epsilon_1 - \mu)}\right)^n.
+\end{equation}
+זוהי סדרת חזקות של \textbf{טור גיאומטרי אינסופי} שמתכנסת בתנאי שהמנה מקיימת $e^{-\beta(\epsilon_1 - \mu)} < 1$, כלומר $\epsilon_1 > \mu$. תחת תנאי זה סכום הטור מתכנס לצורה סגורה פשוטה:
+\begin{equation}
+\label{eq:Z_single_boson_closed}
+\mathcal{Z}_{\epsilon_1\uparrow} = \frac{1}{1 - e^{-\beta(\epsilon_1 - \mu)}}.
+\end{equation}
+בהשוואה לפרמיונים, שבהם הסכום נקטע לאחר שני איברים בלבד ($\mathcal{Z}_{\epsilon_1\uparrow}^{\mathrm{F}} = 1 + e^{-\beta(\epsilon_1 - \mu)}$), פתיחת הטור לאינסוף מחליפה את המכפלה בסימן פלוס בשבר בעל מכנה $1 - e^{-\beta(\epsilon_1 - \mu)}$ — הבדל מתמטי זעיר שיוליד התנהגות פיזיקלית הפוכה לחלוטין.
+
+\subsection[ניוון ספין ופקטוריזציה של פונקציית החלוקה הכוללת]{ניוון ספין ופקטוריזציה של פונקציית החלוקה הכוללת\tstwentyone{00:21:23}}
+
+בהיעדר אינטראקציות בין החלקיקים, אכלוס של מצב קוונטי אחד אינו משפיע על אכלוס של מצב אחר; המצבים בלתי תלויים סטטיסטית, ולכן פונקציית החלוקה הגרנד-קאנונית הכוללת מתפרקת למכפלה של פונקציות החלוקה של כל המצבים החד-חלקיקיים. עבור מערכת שלוש הרמות שבה לכל רמת אנרגיה שני מצבי ספין מנוונים (למשל $+1$ ו-$-1$ בהיעדר שדה מגנטי):
+\begin{equation}
+\label{eq:Z_3level_factor}
+\mathcal{Z} = \mathcal{Z}_{\epsilon_1\uparrow}\,\mathcal{Z}_{\epsilon_1\downarrow}\,\mathcal{Z}_{\epsilon_2\uparrow}\,\mathcal{Z}_{\epsilon_2\downarrow}\,\mathcal{Z}_{\epsilon_3\uparrow}\,\mathcal{Z}_{\epsilon_3\downarrow} = \prod_{j=1}^{3} \left(\frac{1}{1 - e^{-\beta(\epsilon_j - \mu)}}\right)^2.
+\end{equation}
+המעריך $2$ מבטא את \textbf{ניוון הספין} (\textenglish{degeneracy}) של כל רמת אנרגיה: מאחר שלמצבים בעלי ספין שונה אותה אנרגיה $\epsilon_j$, פונקציות החלוקה שלהם זהות ונכפלות זו בזו. באופן כללי, עבור בוזונים בעלי ספין $s$ וניוון $g_0$ (כגון $g_0 = 2s + 1$, או $g_0 = 2$ לפוטונים), פונקציית החלוקה הגרנד-קאנונית הכוללת על פני כל הספקטרום היא:
+\begin{equation}
+\label{eq:Z_total_bosons}
+\mathcal{Z} = \prod_{\epsilon} \left(\mathcal{Z}_\epsilon\right)^{g_0} = \prod_{\epsilon} \left(\frac{1}{1 - e^{-\beta(\epsilon - \mu)}}\right)^{g_0}.
+\end{equation}
+במעבר לפוטנציאל הגרנד-קאנוני $\Psi = -\frac{1}{\beta}\ln\mathcal{Z}$, חזקת הניוון $g_0$ יורדת כמקדם כפלי קבוע לפני הסכום על רמות האנרגיה.
+
+\subsection[גזירת התפלגות בוז–איינשטיין באמצעות טריק פיינמן]{גזירת התפלגות בוז–איינשטיין באמצעות טריק פיינמן\tstwentyone{00:25:55}}
+
+בניגוד לפרמיונים, שבהם המספר הממוצע של חלקיקים במצב יחיד הוא למעשה ההסתברות שהמצב מאוכלס (ומקיים $0 \le \langle n_\epsilon \rangle \le 1$), עבור בוזונים האכלוס הממוצע יכול לקבל כל ערך אי-שלילי. הודות לפקטוריזציה של פונקציית החלוקה, ניתן לחשב את האכלוס הממוצע $\langle n_{\epsilon_1\uparrow} \rangle$ תוך שימוש בפונקציית החלוקה של אותו מצב בלבד:
+\begin{equation}
+\label{eq:n_avg_def}
+\langle n_{\epsilon_1\uparrow} \rangle = \sum_{n=0}^{\infty} n\, P_{\epsilon_1\uparrow}(n) = \frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \sum_{n=0}^{\infty} n\, e^{-\beta(\epsilon_1 - \mu) n}.
+\end{equation}
+לצורך ביצוע הסכימה נגדיר פרמטר עזר $a \equiv \beta(\epsilon_1 - \mu)$ ונפעיל את \textbf{טריק פיינמן} (גזירה תחת סימן הסכום לפי פרמטר):
+\begin{align}
+\langle n_{\epsilon_1\uparrow} \rangle &= \frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \sum_{n=0}^{\infty} n\, e^{-an} = \frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \sum_{n=0}^{\infty} \left(-\frac{\partial}{\partial a} e^{-an}\right) \nonumber\\
+&= -\frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \frac{\partial}{\partial a} \sum_{n=0}^{\infty} e^{-an} = -\frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \frac{\partial \mathcal{Z}_{\epsilon_1\uparrow}}{\partial a} = -\frac{\partial}{\partial a} \ln \mathcal{Z}_{\epsilon_1\uparrow}.
+\label{eq:feynman_trick_bose}
+\end{align}
+הצבת הביטוי הסגור~\eqref{eq:Z_single_boson_closed} $\mathcal{Z}_{\epsilon_1\uparrow} = (1 - e^{-a})^{-1}$ מניבה מיד:
+\begin{equation}
+\label{eq:n_bose_step}
+\langle n_{\epsilon_1\uparrow} \rangle = -\frac{\partial}{\partial a} \ln\!\left(\frac{1}{1 - e^{-a}}\right) = \frac{\partial}{\partial a} \ln(1 - e^{-a}) = \frac{e^{-a}}{1 - e^{-a}} = \frac{1}{e^{a} - 1}.
+\end{equation}
+התוצאה תלויה ברמה אך ורק דרך האנרגיה $\epsilon$ שלה (ולא בכיוון הספין כל עוד אין שדה מגנטי השובר את הניוון). החזרת $a = \beta(\epsilon - \mu)$ נותנת את חוק היסוד של הסטטיסטיקה הבוזונית.
+
+\begin{defbox}[breakable=false]{התפלגות בוז–איינשטיין (\textenglish{Bose--Einstein Distribution})}
+מספר האכלוס הממוצע של מצב קוונטי חד-חלקיקי יחיד בעל אנרגיה $\epsilon$ בגז של בוזונים בלתי מקיימים אינטראקציה בטמפרטורה $T = (k_B\beta)^{-1}$ ופוטנציאל כימי $\mu$ הוא:
+\begin{equation}
+\label{eq:bose_einstein_dist}
+\langle n_\epsilon \rangle = \frac{1}{e^{\beta(\epsilon - \mu)} - 1}.
+\end{equation}
+\end{defbox}
+
+\subsection[מגבלת הפוטנציאל הכימי והשוואה לפרמיונים]{מגבלת הפוטנציאל הכימי והשוואה לפרמיונים\tstwentyone{00:34:55}}
+
+השוואת התפלגות בוז–איינשטיין~\eqref{eq:bose_einstein_dist} להתפלגות פרמי–דיראק, $\langle n_\epsilon \rangle_{\mathrm{FD}} = \frac{1}{e^{\beta(\epsilon - \mu)} + 1}$, ממחישה כי הסימן המפריד בין שתי הסטטיסטיקות ($-1$ לעומת $+1$) משנה מן היסוד את המבנה האנליטי והפיזיקלי של המערכת, כפי שמוצג באיור~\ref{fig:distributions}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_distributions.pdf}
+\end{english}
+\caption{השוואת מספר האכלוס הממוצע $\langle n_\epsilon \rangle$ כפונקציה של האנרגיה היחסית חסרת הממד $\beta(\epsilon - \mu)$: התפלגות בוז–איינשטיין (אדום) מתבדרת בגבול $\epsilon \to \mu^+$ ואסורה בתחום $\epsilon < \mu$ (מוצל באדום בהיר); התפלגות פרמי–דיראק (כחול) חסומה בין $0$ ל-$1$ וחוצה את $\frac{1}{2}$ ב-$\epsilon = \mu$; שלוש ההתפלגויות מתלכדות עם התפלגות מקסוול–בולצמן (אפור מקווקו) בגבול הקלאסי $\beta(\epsilon - \mu) \gg 1$.}
+\label{fig:distributions}
+\end{figure}
+
+שתי תכונות מכריעות עולות ישירות מן המכנה $e^{\beta(\epsilon - \mu)} - 1$:
+\begin{enumerate}
+  \item \textbf{אי-שליליות האכלוס וחסם עליון על $\mu$:} אם קיימת רמת אנרגיה $\epsilon$ בספקטרום המקיימת $\mu > \epsilon$, אזי המעריך $\beta(\epsilon - \mu)$ שלילי, ולכן $0 < e^{\beta(\epsilon - \mu)} < 1$. כתוצאה מכך המכנה שלילי ($e^{\beta(\epsilon - \mu)} - 1 < 0$) ומתקבל מספר חלקיקים ממוצע שלילי $\langle n_\epsilon \rangle < 0$ — סתירה פיזיקלית מוחלטת (אשר משקפת מתמטית את התבדרות הטור הגיאומטרי~\eqref{eq:Z_single_boson_sum}). מכאן נובע תנאי הכרחי לכל מערכת בוזונים:
+  \begin{equation}
+  \label{eq:mu_bound}
+  \mu < \epsilon_0 \qquad (\forall\,\epsilon \ge \epsilon_0),
+  \end{equation}
+  כאשר $\epsilon_0$ היא אנרגיית מצב היסוד. בפרט, כאשר קובעים את אפס האנרגיה במצב היסוד ($\epsilon_0 = 0$), הפוטנציאל הכימי של גז בוזונים אידיאלי \textbf{שלילי תמיד} ($\mu < 0$).
+  \item \textbf{התבדרות האכלוס בגבול $\mu \to \epsilon_0^-$:} בעוד שבגז פרמי $\mu$ גדל באופן חיובי מאוד ($\mu_F \gg k_B T$) עם הגדלת מספר החלקיקים $N$ ומאלץ את החלקיקים להיערם אנכית מעלה בספקטרום האנרגיה, בגז בוזונים $\mu$ חסום מלמעלה על-ידי $\epsilon_0$. כאשר $\mu \to \epsilon_0^-$, אכלוס רמת היסוד $\langle n_{\epsilon_0} \rangle$ מתבדר לאינסוף. מאחר שבמערכת פיזיקלית מספר החלקיקים הכולל $N$ סופי אך עצום, המשמעות היא שחלקיקים רבים יכולים להיערם \textbf{לרוחב} בתוך אותה רמת יסוד עצמה — זהו המקור האינטואיטיבי לתופעת \textbf{עיבוי בוז–איינשטיין (\textenglish{Bose--Einstein Condensation})}, כפי שמתואר בסכמה שבאיור~\ref{fig:fermi_vs_bose_piling}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Left panel: Fermions (vertical piling)
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\bfseries, text=navy] at (1.5, 3.85) {\texthebrew{פרמיונים (עקרון פאולי)}};
+    \draw[->, thick, navy] (0.5, 0.2) -- (0.5, 3.10) node[above] {$\epsilon$};
+    \draw[dashed, slate, thin] (0.3, 2.55) -- (2.5, 2.55);
+    \node[right, font=\small, text=navy] at (2.55, 2.55) {$\mu_F \gg k_B T$};
+    \node[left, font=\small, text=slate] at (0.4, 0.55) {$\epsilon_0$};
+    \foreach \y in {0.55, 0.85, 1.15, 1.45, 1.75, 2.05, 2.35} {
+      \draw[slate, thin] (0.42, \y) -- (1.8, \y);
+      \draw[navy, fill=navybg, thick] (1.15, \y) circle (0.11);
+    }
+    \draw[->, thick, ochre] (2.1, 0.65) -- (2.1, 2.35)
+      node[midway, right, font=\footnotesize, text=ochre] {\texthebrew{היערמות מעלה}};
+  \end{scope}
+
+  % Divider
+  \draw[slate!45, dashed] (4.35, 0.1) -- (4.35, 3.95);
+
+  % Right panel: Bosons (sideways piling at ground state)
+  \begin{scope}[shift={(5.3,0)}]
+    \node[font=\bfseries, text=burgundy] at (2.1, 3.85) {\texthebrew{בוזונים (עיבוי בוז–איינשטיין)}};
+    \draw[->, thick, burgundy] (0.5, 0.2) -- (0.5, 3.10) node[above] {$\epsilon$};
+    \draw[slate, thin] (0.42, 0.55) -- (4.1, 0.55);
+    \draw[slate!60, thin] (0.42, 1.65) -- (1.9, 1.65);
+    \draw[slate!60, thin] (0.42, 2.30) -- (1.9, 2.30);
+    \node[left, font=\small, text=slate] at (0.4, 0.55) {$\epsilon_0 = 0$};
+    \draw[dashed, ochre, thick] (0.3, 0.34) -- (3.8, 0.34);
+    \node[right, font=\footnotesize, text=ochre] at (3.82, 0.34) {$\mu < \epsilon_0$};
+    \foreach \x in {0.9, 1.22, 1.54, 1.86, 2.18, 2.50, 2.82, 3.14, 3.46} {
+      \draw[burgundy, fill=burgundybg, thick] (\x, 0.55) circle (0.11);
+    }
+    % A couple of excited particles
+    \draw[burgundy, fill=burgundybg, thick] (1.05, 1.65) circle (0.11);
+    \draw[burgundy, fill=burgundybg, thick] (1.05, 2.30) circle (0.11);
+    \draw[->, thick, burgundy] (1.1, 0.96) -- (3.45, 0.96);
+    \node[above, font=\footnotesize, text=burgundy] at (2.35, 0.98) {\texthebrew{היערמות לרוחב במצב היסוד}};
+    \node[font=\footnotesize, text=slate] at (3.05, 2.50) {\texthebrew{מספר מקרוסקופי ב-$\epsilon_0$}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{הבדל המנגנון הסטטיסטי בגבול טמפרטורות נמוכות ו-$N$ גדול: פרמיונים (שמאל, כחול) נערמים כלפי מעלה עד לרמת פרמי $\mu_F$ בשל עקרון האיסור; בוזונים (ימין, אדום) בעלי $\mu < \epsilon_0$ נערמים לרוחב במצב היסוד $\epsilon_0$ ויוצרים עיבוי בוז–איינשטיין.}
+\label{fig:fermi_vs_bose_piling}
+\end{figure}
+
+טבלה~\ref{tab:fermi_bose_compare} מסכמת את ההבדלים היסודיים בין שלוש הסטטיסטיקות במכניקה הסטטיסטית.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{4.3cm} R{4.4cm} R{4.3cm} R{2.4cm}}
+\toprule
+\textbf{מקסוול–בולצמן (קלאסי)} & \textbf{בוז–איינשטיין} & \textbf{פרמי–דיראק} & \textbf{מאפיין} \\
+\midrule
+חלקיקים קלאסיים (גבול צפיפות נמוכה / $T$ גבוה) & ספין שלם ($0, 1, 2, \dots$), ללא עקרון איסור & ספין חצי-שלם ($\frac{1}{2}, \frac{3}{2}, \dots$), עקרון פאולי & סוג החלקיקים \\
+$n \in \{0, 1, 2, \dots\}$ (בקירוב $\langle n_\epsilon \rangle \ll 1$) & $n \in \{0, 1, 2, \dots, \infty\}$ & $n \in \{0, 1\}$ & אכלוס מותר למצב \\
+— (גבול $\mathcal{Z}_\epsilon \approx 1 + e^{-\beta(\epsilon-\mu)}$) & $\mathcal{Z}_\epsilon = \frac{1}{1 - e^{-\beta(\epsilon-\mu)}}$ & $\mathcal{Z}_\epsilon = 1 + e^{-\beta(\epsilon-\mu)}$ & פונקציית חלוקה למצב \\
+$e^{-\beta(\epsilon-\mu)}$ & $\frac{1}{e^{\beta(\epsilon-\mu)} - 1}$ & $\frac{1}{e^{\beta(\epsilon-\mu)} + 1}$ & אכלוס ממוצע $\langle n_\epsilon \rangle$ \\
+$\mu \ll \epsilon_0$ (שלילי וגדול) & חסום: $\mu < \epsilon_0$ תמיד & לא חסום; חיובי וגדול ($\mu_F$) ב-$T \to 0$ & פוטנציאל כימי $\mu$ \\
+גז אידיאלי קלאסי & עיבוי לרוחב במצב היסוד (\textenglish{BEC}) & היערמות אנכית (ים פרמי) & תופעה ב-$T$ נמוך \\
+\bottomrule
+\end{tabular}
+\caption{השוואה תמציתית בין סטטיסטיקת פרמי–דיראק, בוז–איינשטיין וגבול מקסוול–בולצמן.}
+\label{tab:fermi_bose_compare}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 2: FREE 3D BOSE GAS AND THERMAL WAVELENGTH
+% ==============================================================================
+\clearpage
+
+\section{גז בוז חופשי בתלת-ממד ופיתוח אורך הגל התרמי}
+
+כדי לחקור באופן כמותי את השלכותיה של התפלגות בוז–איינשטיין במערכת מקרוסקופית, עוברים כעת ממערכת שלוש הרמות אל \textbf{גז בוז אידיאלי חופשי} של חלקיקים בעלי מסה $m$ וניוון ספין $g_0$ הכלואים בקופסה תלת-ממדית בנפח $V = L^3$. בפרק זה נגזור את הפוטנציאל הגרנד-קאנוני $\Psi$ ואת מספר החלקיקים הממוצע $\langle N \rangle$ בקירוב הרצף, ונביא אותם לצורה סגורה באמצעות פונקציות הפולילוגריתם ואורך הגל התרמי $\lambda_T$.
+
+\subsection[הפוטנציאל הגרנד-קאנוני וצפיפות המצבים]{הפוטנציאל הגרנד-קאנוני וצפיפות המצבים\tstwentytwo{00:00:00}}
+
+עבור בוזונים חופשיים נטולי אינטראקציה בקופסה בנפח $V$, האנרגיה של כל חלקיק היא אנרגיה קינטית בלבד:
+\begin{equation}
+\label{eq:free_dispersion}
+\epsilon(k) = \frac{\hbar^2 k^2}{2m} \ge 0.
+\end{equation}
+מתוך פונקציית החלוקה הכוללת~\eqref{eq:Z_total_bosons}, הפוטנציאל הגרנד-קאנוני $\Psi = -\frac{1}{\beta}\ln\mathcal{Z}$ מתפרק לסכום על כל רמות האנרגיה בספקטרום:
+\begin{equation}
+\label{eq:Psi_sum}
+\Psi = -\frac{1}{\beta} \ln \prod_{\epsilon} \left(\frac{1}{1 - e^{-\beta(\epsilon - \mu)}}\right)^{g_0} = \frac{g_0}{\beta} \sum_{\epsilon} \ln\!\left(1 - e^{-\beta(\epsilon - \mu)}\right).
+\end{equation}
+פתרון משוואת שרדינגר בקופסה בעלת תנאי שפה משקפים (פונקציית הגל מתאפסת על הדפנות) מניב גלים עומדים בעלי ספקטרום בדיד וצפוף מאוד. בדומה למודל דיביי ולגז פרמי, ממירים את הסכום~\eqref{eq:Psi_sum} לאינטגרל רציף בעזרת \textbf{צפיפות המצבים החד-חלקיקית} $D(\epsilon)$ (לענף ספין יחיד):
+\begin{equation}
+\label{eq:dos_derivation}
+D(\epsilon) = \frac{V}{2\pi^2} k^2 \frac{dk}{d\epsilon}.
+\end{equation}
+מתוך יחס הנפיצה~\eqref{eq:free_dispersion} מקבלים $k = \sqrt{\frac{2m\epsilon}{\hbar^2}}$ ונגזרתו $\frac{dk}{d\epsilon} = \sqrt{\frac{2m}{\hbar^2}}\frac{1}{2\sqrt{\epsilon}}$, ולכן הצבתם ב-\eqref{eq:dos_derivation} נותנת:
+\begin{equation}
+\label{eq:dos_explicit}
+D(\epsilon) = \frac{V}{2\pi^2} \left(\frac{2m\epsilon}{\hbar^2}\right) \left(\sqrt{\frac{2m}{\hbar^2}}\frac{1}{2\sqrt{\epsilon}}\right) = \frac{V}{4\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \sqrt{\epsilon}.
+\end{equation}
+הצבת~\eqref{eq:dos_explicit} בתוך הפוטנציאל הגרנד-קאנוני~\eqref{eq:Psi_sum} מניבה את הביטוי האינטגרלי הראשוני:
+\begin{equation}
+\label{eq:Psi_integral_raw}
+\Psi = \frac{g_0 V}{4\pi^2 \beta} \left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^\infty \ln\!\left(1 - e^{-\beta(\epsilon - \mu)}\right) \sqrt{\epsilon}\,d\epsilon.
+\end{equation}
+מטרת הפיתוח האלגברי הבא היא לחלץ מתוך $\Psi$ ביטוי מפורש עבור מספר החלקיקים הממוצע $\langle N \rangle$ כפונקציה של $T$, $V$ ו-$\mu$, ולאחר מכן להפוך את הקשר ולבחון כיצד מגיב $\mu$ (ואיתו כלל המערכת) כאשר $\langle N \rangle$ גדול ונקבע ניסיונית.
+
+\subsection[אינטגרציה בחלקים וחישוב מספר החלקיקים הממוצע]{אינטגרציה בחלקים וחישוב מספר החלקיקים הממוצע\tstwentytwo{00:12:40}}
+
+נסמן את הקבוע הקדמי ב-\eqref{eq:Psi_integral_raw} ב-$A \equiv \frac{g_0 V}{4\pi^2\beta}\bigl(\frac{2m}{\hbar^2}\bigr)^{3/2}$ ונבצע \textbf{אינטגרציה בחלקים} על האינטגרל, תוך שילוב של $\sqrt{\epsilon}$ (שהאינטגרל שלו הוא $\frac{2}{3}\epsilon^{3/2}$) וגזירה של הלוגריתם:
+\begin{equation}
+\label{eq:Psi_ibp}
+\int_0^\infty \ln\!\left(1 - e^{-\beta(\epsilon - \mu)}\right) \sqrt{\epsilon}\,d\epsilon
+= \left.\frac{2}{3}\epsilon^{3/2}\ln\!\left(1 - e^{-\beta(\epsilon - \mu)}\right)\right|_0^\infty
+- \frac{2}{3}\int_0^\infty \epsilon^{3/2} \frac{\beta e^{-\beta(\epsilon - \mu)}}{1 - e^{-\beta(\epsilon - \mu)}}\,d\epsilon.
+\end{equation}
+נבדוק את איבר השפה בשני הגבולות:
+\begin{itemize}
+  \item ב-$\epsilon \to 0^+$: מאחר ש-$\mu < 0$, הלוגריתם סופי ($\ln(1 - e^{\beta\mu})$) ומוכפל ב-$\epsilon^{3/2} \to 0$, ולכן הגבול התחתון מתאפס.
+  \item ב-$\epsilon \to \infty$: האקספוננט $x = e^{-\beta(\epsilon - \mu)} \to 0$, ולפי פיתוח טיילור $\ln(1 - x) \sim -x$ מתקבל $\epsilon^{3/2}\ln(1 - x) \sim -\epsilon^{3/2} e^{-\beta(\epsilon - \mu)} \to 0$, שכן הדעיכה המעריכית גוברת על כל חזקה פולינומית.
+\end{itemize}
+לאחר ביטול איבר השפה והכפלה ב-$A$ (תוך צמצום $\beta$ עם $\frac{1}{\beta}$ וחלוקת המונה והמכנה ב-$e^{-\beta(\epsilon - \mu)}$) מתקבלת צורה נקייה בהרבה לפוטנציאל הגרנד-קאנוני:
+\begin{equation}
+\label{eq:Psi_clean}
+\Psi = -\frac{2}{3}\frac{g_0 V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^\infty \frac{\epsilon^{3/2}}{e^{\beta(\epsilon - \mu)} - 1}\,d\epsilon.
+\end{equation}
+מהטרנספורמציה הלז'נדרית $\Psi = E - TS - \mu N$ נובע כי מספר החלקיקים הממוצע מתקבל מגזירה חלקית לפי $\mu$ (ב-$T$ ו-$V$ קבועים):
+\begin{equation}
+\label{eq:N_from_Psi}
+\langle N \rangle = -\left(\frac{\partial \Psi}{\partial \mu}\right)_{T,V}.
+\end{equation}
+נגדיר $B \equiv \frac{2}{3}\frac{g_0 V}{4\pi^2}\bigl(\frac{2m}{\hbar^2}\bigr)^{3/2}$, נחליף את סדר הגזירה והאינטגרציה, ונבצע גזירה לפי $\mu$:
+\begin{equation}
+\label{eq:N_deriv_mu}
+\langle N \rangle = B \int_0^\infty \frac{\partial}{\partial\mu}\!\left(\frac{\epsilon^{3/2}}{e^{\beta(\epsilon - \mu)} - 1}\right)d\epsilon = B\beta \int_0^\infty \epsilon^{3/2} \frac{e^{\beta(\epsilon - \mu)}}{\left(e^{\beta(\epsilon - \mu)} - 1\right)^2}\,d\epsilon.
+\end{equation}
+נבצע אינטגרציה בחלקים שנייה על-ידי ההצבה $u = e^{\beta(\epsilon - \mu)} - 1$ (ולכן $du = \beta e^{\beta(\epsilon - \mu)}\,d\epsilon$):
+\begin{equation}
+\label{eq:u_sub_ibp}
+\int \frac{e^{\beta(\epsilon - \mu)}}{\left(e^{\beta(\epsilon - \mu)} - 1\right)^2}\,d\epsilon = \frac{1}{\beta}\int \frac{du}{u^2} = -\frac{1}{\beta u} = -\frac{1}{\beta}\frac{1}{e^{\beta(\epsilon - \mu)} - 1}.
+\end{equation}
+הצבת~\eqref{eq:u_sub_ibp} באינטגרציה בחלקים של~\eqref{eq:N_deriv_mu} נותנת:
+\begin{equation}
+\label{eq:N_ibp_2}
+\langle N \rangle = B\beta \left[ \left.-\frac{\epsilon^{3/2}}{\beta\left(e^{\beta(\epsilon - \mu)} - 1\right)}\right|_0^\infty + \frac{3}{2\beta} \int_0^\infty \frac{\epsilon^{1/2}}{e^{\beta(\epsilon - \mu)} - 1}\,d\epsilon \right].
+\end{equation}
+גם כאן איבר השפה מתאפס בשני הקצוות (ב-$\epsilon \to 0^+$ מפני ש-$\epsilon^{3/2} \to 0$ והמכנה סופי עבור $\mu < 0$; ב-$\epsilon \to \infty$ בשל הדעיכה האקספוננציאלית $e^{-\beta\epsilon}$). המקדמים $\beta$ ו-$\frac{1}{\beta}$ מצטמצמים, וכן $\frac{2}{3}\cdot\frac{3}{2} = 1$, ומתקבל הביטוי הצפוי:
+\begin{equation}
+\label{eq:N_integral_clean}
+\langle N \rangle = \frac{g_0 V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^\infty \frac{\epsilon^{1/2}}{e^{\beta(\epsilon - \mu)} - 1}\,d\epsilon = g_0 \int_0^\infty D(\epsilon)\,\langle n_\epsilon \rangle\,d\epsilon.
+\end{equation}
+
+\begin{aibox}[breakable=false]{דרך קיצור: גזירה ישירה לפני אינטגרציה בחלקים}
+במשוואה~\eqref{eq:N_integral_clean} מתגלה זהות פשוטה: מספר החלקיקים הכולל הוא בדיוק אינטגרל צפיפות המצבים $g_0 D(\epsilon)$ כפול מספר האכלוס הממוצע $\langle n_\epsilon \rangle$. ניתן להגיע לאותה תוצאה בשלב אחד בלבד אם גוזרים את משוואה~\eqref{eq:Psi_integral_raw} ישירות לפי $\mu$ \emph{לפני} האינטגרציה בחלקים:
+\begin{align*}
+\langle N \rangle = -\frac{\partial\Psi}{\partial\mu}
+&= -\frac{g_0}{\beta}\int_0^\infty D(\epsilon)\,\frac{\partial}{\partial\mu}\ln\!\left(1 - e^{-\beta(\epsilon - \mu)}\right)d\epsilon \\
+&= g_0\int_0^\infty D(\epsilon)\,\frac{e^{-\beta(\epsilon - \mu)}}{1 - e^{-\beta(\epsilon - \mu)}}\,d\epsilon = g_0\int_0^\infty \frac{D(\epsilon)}{e^{\beta(\epsilon-\mu)} - 1}\,d\epsilon.
+\end{align*}
+יתרונה של משוואה~\eqref{eq:Psi_clean} יבוא לידי ביטוי מיד גם בקשר לאנרגיה הפנימית וללחץ, שכן היא מקשרת ישירות בין הפוטנציאל הגרנד-קאנוני $\Psi$ לבין אינטגרל האנרגיה ($\Psi = -\frac{2}{3} E$).
+\end{aibox}
+
+\subsection[הצגת הפליטות, פיתוח בטור ופונקציות הפולילוגריתם]{הצגת הפליטות, פיתוח בטור ופונקציות הפולילוגריתם\tstwentytwo{00:31:05}}
+
+כדי להפוך את האינטגרל~\eqref{eq:N_integral_clean} לביטוי אנליטי שניתן לנתח את תכונותיו הגבוליות, נגדיר את \textbf{הפליטות} (\textenglish{fugacity}):
+\begin{equation}
+\label{eq:fugacity_def}
+\xi \equiv e^{\beta\mu}.
+\end{equation}
+מאחר שלגז בוזונים חופשי מתקיים $\mu < 0$ ו-$\beta > 0$, הפליטות מוגבלת תמיד לתחום:
+\begin{equation}
+\label{eq:fugacity_range}
+0 < \xi < 1.
+\end{equation}
+במונחי הקבוע $G \equiv \frac{g_0 V}{4\pi^2}\bigl(\frac{2m}{\hbar^2}\bigr)^{3/2}$ והפליטות $\xi$, ניתן לכתוב את~\eqref{eq:N_integral_clean} בצורה:
+\begin{equation}
+\label{eq:N_with_xi}
+\langle N \rangle = G \int_0^\infty \frac{\epsilon^{1/2}}{\xi^{-1} e^{\beta\epsilon} - 1}\,d\epsilon = G\,\xi \int_0^\infty \frac{\epsilon^{1/2} e^{-\beta\epsilon}}{1 - \xi e^{-\beta\epsilon}}\,d\epsilon.
+\end{equation}
+מאחר שלכל $\epsilon \ge 0$ מתקיים $0 < \xi e^{-\beta\epsilon} < 1$, ניתן יהיה לפתח את המכנה בטור גיאומטרי מתכנס. תחילה נסלק את השורש $\epsilon^{1/2}$ בעזרת החלפת המשתנה $\epsilon = x^2$ (ולכן $d\epsilon = 2x\,dx$, בתחום $x \in [0, \infty)$), הממירה את האינטגרל לאינטגרל גאוסי:
+\begin{equation}
+\label{eq:N_x2_sub}
+\langle N \rangle = 2 G \xi \int_0^\infty \frac{x^2 e^{-\beta x^2}}{1 - \xi e^{-\beta x^2}}\,dx.
+\end{equation}
+כעת מפעילים בשנית את טריק פיינמן, $x^2 e^{-\beta x^2} = -\frac{\partial}{\partial\beta}\bigl(e^{-\beta x^2}\bigr)$, ופורשים את המכנה לטור גיאומטרי $\frac{1}{1 - \xi e^{-\beta x^2}} = \sum_{n=0}^{\infty} \xi^n e^{-\beta n x^2}$:
+\begin{align}
+\langle N \rangle &= -2 G \xi \sum_{n=0}^{\infty} \xi^n \int_0^\infty e^{-\beta n x^2} \frac{\partial}{\partial\beta}\!\left(e^{-\beta x^2}\right) dx \nonumber\\
+&= -2 G \sum_{n=0}^{\infty} \frac{\xi^{n+1}}{n+1} \frac{\partial}{\partial\beta} \int_0^\infty e^{-\beta(n+1) x^2}\,dx.
+\label{eq:N_series_gaussian}
+\end{align}
+במעבר השני השתמשנו בכלל השרשרת $e^{-\beta n x^2}\frac{\partial}{\partial\beta}(e^{-\beta x^2}) = \frac{1}{n+1}\frac{\partial}{\partial\beta}\bigl(e^{-\beta(n+1) x^2}\bigr)$ והוצאנו את הגזירה לפי $\beta$ אל מחוץ לאינטגרל. האינטגרל הגאוסי המתקבל ידוע במדויק:
+\begin{equation}
+\label{eq:gaussian_integral}
+\int_0^\infty e^{-\beta(n+1) x^2}\,dx = \frac{1}{2}\sqrt{\frac{\pi}{\beta(n+1)}}.
+\end{equation}
+נגזור את~\eqref{eq:gaussian_integral} לפי $\beta$:
+\begin{equation}
+\label{eq:gaussian_deriv}
+\frac{\partial}{\partial\beta}\!\left(\frac{1}{2}\sqrt{\frac{\pi}{n+1}}\,\beta^{-1/2}\right) = -\frac{1}{4}\sqrt{\frac{\pi}{n+1}}\,\beta^{-3/2}.
+\end{equation}
+הצבת~\eqref{eq:gaussian_deriv} בחזרה ב-\eqref{eq:N_series_gaussian} (והחלפת אינדקס הסכימה $m = n + 1$ מ-$1$ עד $\infty$) נותנת:
+\begin{align}
+\langle N \rangle &= \frac{1}{2}\,G\sqrt{\pi}\,\beta^{-3/2} \sum_{n=0}^{\infty} \frac{\xi^{n+1}}{(n+1)^{3/2}} \nonumber\\
+&= \frac{1}{2}\cdot\frac{g_0 V}{4\pi^2}\left(\frac{2m}{\hbar^2\beta}\right)^{3/2}\sqrt{\pi} \sum_{m=1}^{\infty} \frac{\xi^m}{m^{3/2}}
+= g_0 V \left(\frac{m}{2\pi\hbar^2\beta}\right)^{3/2} \sum_{m=1}^{\infty} \frac{\xi^m}{m^{3/2}}.
+\label{eq:N_before_lambda}
+\end{align}
+הסכום שמופיע במשוואה~\eqref{eq:N_before_lambda} הוא מקרה פרטי של משפחת פונקציות מיוחדות המכונות \textbf{פונקציות הפולילוגריתם} (או פונקציות בוז–איינשטיין):
+\begin{equation}
+\label{eq:polylog_def}
+F_\alpha(\xi) \equiv \sum_{n=1}^{\infty} \frac{\xi^n}{n^\alpha} = \xi + \frac{\xi^2}{2^\alpha} + \frac{\xi^3}{3^\alpha} + \dots \qquad (0 \le \xi \le 1,\; \alpha > 1).
+\end{equation}
+התנהגותן המדויקת של שתי הפונקציות המרכזיות בקורס, $F_{3/2}(\xi)$ ו-$F_{5/2}(\xi)$, מוצגת באיור~\ref{fig:polylog}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.90\textwidth]{figures/fig_polylog.pdf}
+\end{english}
+\caption{פונקציות הפולילוגריתם $F_{3/2}(\xi)$ (כחול) ו-$F_{5/2}(\xi)$ (אדום) בתחום הפיזיקלי $\xi \in [0, 1]$, לצד הקירוב הקלאסי הליניארי $F_\alpha(\xi) \approx \xi$ (אפור מקווקו) בגבול $\xi \to 0$. שתי הפונקציות עולות מונוטונית ומגיעות לערכים סופיים בקצה $\xi = 1$: $F_{3/2}(1) = \zeta(3/2) \approx 2.612$ (עם משיק אנכי, שכן $F'_{3/2}(\xi) = F_{1/2}(\xi)/\xi \to \infty$) ו-$F_{5/2}(1) = \zeta(5/2) \approx 1.341$.}
+\label{fig:polylog}
+\end{figure}
+
+\subsection[אורך הגל התרמי והצורה הסגורה של מספר החלקיקים]{אורך הגל התרמי והצורה הסגורה של מספר החלקיקים\tstwentytwo{00:49:40}}
+
+את המקדם בעל ממדי הפוך-נפח שבמשוואה~\eqref{eq:N_before_lambda} מקובל לאגד באמצעות סקאלת אורך קוונטית-תרמית בסיסית — \textbf{אורך הגל התרמי של דה ברולי} $\lambda_T$:
+\begin{equation}
+\label{eq:lambda_T_def}
+\lambda_T \equiv \sqrt{\frac{2\pi\hbar^2\beta}{m}} = \sqrt{\frac{2\pi\hbar^2}{m k_B T}} = \frac{h}{\sqrt{2\pi m k_B T}}.
+\end{equation}
+מבחינה פיזיקלית, $\lambda_T$ מייצג את אורך גל דה ברולי האופייני של חלקיק בעל אנרגיה קינטית תרמית $\sim k_B T$. ככל שהטמפרטורה יורדת, חבילת הגל של כל חלקיק מתרחבת ($\lambda_T \propto T^{-1/2}$), עד שכאשר $\lambda_T$ מגיע לסדר הגודל של המרחק הממוצע בין החלקיקים $(V/N)^{1/3}$, חפיפת פונקציות הגל הופכת משמעותית והסטטיסטיקה הקוונטית שולטת במערכת.
+
+\begin{defbox}[breakable=false]{מספר החלקיקים הממוצע בגז בוז חופשי (בקירוב הרצף)}
+במונחי אורך הגל התרמי $\lambda_T$ ופונקציית הפולילוגריתם $F_{3/2}(\xi)$, מספר החלקיקים הממוצע בגז בוז תלת-ממדי בקירוב הרצף הוא:
+\begin{equation}
+\label{eq:N_closed_continuum}
+\langle N \rangle = \frac{g_0 V}{\lambda_T^3}\, F_{3/2}(\xi), \qquad \lambda_T = \sqrt{\frac{2\pi\hbar^2}{m k_B T}}, \qquad \xi = e^{\beta\mu} \in (0, 1).
+\end{equation}
+\end{defbox}
+
+בגבול טמפרטורות גבוהות או צפיפויות נמוכות ($\frac{\langle N \rangle \lambda_T^3}{g_0 V} \ll 1$), מתקיים $\xi \ll 1$, ולכן $F_{3/2}(\xi) \approx \xi$ ומשוואה~\eqref{eq:N_closed_continuum} משחזרת את הקשר הקלאסי $\xi = e^{\beta\mu} \approx \frac{\langle N \rangle \lambda_T^3}{g_0 V}$ של גז אידיאלי בולצמני. ואולם בגבול הטמפרטורות הנמוכות והצפיפויות הגבוהות, למשוואה~\eqref{eq:N_closed_continuum} יש תכונה מטרידה במיוחד — היא כופה לכאורה תקרה עליונה על מספר החלקיקים.
+
+% ==============================================================================
+% CHAPTER 3: UPPER-BOUND PARADOX, CONTINUUM FAILURE & BEC
+% ==============================================================================
+\clearpage
+
+\section{פרדוקס החסם העליון, כשל קירוב הרצף ועיבוי בוז–איינשטיין}
+
+משוואה~\eqref{eq:N_closed_continuum} היא נקודת המפנה המושגית של תורת גז בוז: לכאורה, הפיתוח האנליטי המדויק שביצענו מוביל לסתירה חזיתית עם הניסוי. פרק זה מנתח את הפרדוקס, מאתר במדויק את הנקודה שבה קירוב הרצף נשבר מתמטית ופיזיקלית, וגוזר ממנו את תופעת עיבוי בוז–איינשטיין ואת הטמפרטורה הקריטית $T_c$.
+
+\subsection[הפרדוקס התרמודינמי: חסם על צפיפות החלקיקים]{הפרדוקס התרמודינמי: חסם על צפיפות החלקיקים\tstwentytwo{00:52:55}}
+
+נבודד במשוואה~\eqref{eq:N_closed_continuum} את הפונקציה התלויה בפליטות $\xi$:
+\begin{equation}
+\label{eq:paradox_ineq}
+\frac{\langle N \rangle \lambda_T^3}{g_0 V} = F_{3/2}(\xi).
+\end{equation}
+כפי שראינו בפרק~1, הפוטנציאל הכימי של בוזונים חופשיים מקיים $\mu < 0$, ולכן $\xi \in (0, 1)$. מאחר ש-$F_{3/2}(\xi)$ היא פונקציה עולה מונוטונית בתחום זה, ערכה המרבי מושג בגבול $\xi \to 1^-$ (כלומר $\mu \to 0^-$) והוא שווה לפונקציית זטא של רימן בנקודה $\frac{3}{2}$:
+\begin{equation}
+\label{eq:zeta_3_2}
+F_{3/2}(1) = \sum_{n=1}^{\infty} \frac{1}{n^{3/2}} = \zeta(3/2) \approx 2.612.
+\end{equation}
+למרות שנגזרתה $F'_{3/2}(\xi) = \frac{1}{\xi} F_{1/2}(\xi)$ מתבדרת ב-$\xi \to 1^-$, ערך הפונקציה עצמו \textbf{סופי וחסום}. לפיכך משוואה~\eqref{eq:paradox_ineq} גוזרת לכאורה אי-שוויון אוניברסלי:
+\begin{equation}
+\label{eq:paradox_bound}
+\frac{\langle N \rangle \lambda_T^3}{g_0 V} \le 2.612.
+\end{equation}
+כאן מתעורר \textbf{פרדוקס פיזיקלי חריף}: כל הגדלים שבאגף שמאל נמצאים בשליטה ניסיונית ישירה ובלתי מוגבלת. ניתן לדחוס מספר עצום של חלקיקים $N$ לתוך נפח $V$ נתון, וניתן לקרר את המערכת לטמפרטורה $T$ נמוכה כרצוננו (וכך להגדיל את $\lambda_T^3 \propto T^{-3/2}$ ללא גבול). מספר החלקיקים אינו יכול "להיעלם" מעבר לחסם $2.612$, וגם הטענה שבצבר הגרנד-קאנוני $N$ אינו נשלט אינה פותרת דבר — קיים קשר חד-חד-ערכי בין $\mu$ ל-$\langle N \rangle$, וניתן לקבע את $\langle N \rangle$ ולמצוא את $\mu$ המתאים. מאחר שכל צעדי האינטגרציה והטורים בפרק~2 היו מדויקים, הכשל חייב להסתתר ב\textbf{הנחה היחידה} שהוכנסה בראשית הפיתוח: החלפת הסכום הבדיד $\sum_\epsilon$ באינטגרל רציף $\int_0^\infty D(\epsilon)\,d\epsilon$.
+
+\subsection[בדיקת צפיפות הספקטרום הבדיד בקופסה תלת-ממדית]{בדיקת צפיפות הספקטרום הבדיד בקופסה תלת-ממדית\tstwentytwo{01:02:35}}
+
+לכאורה, ניתן לחשוד שספקטרום האנרגיות בקופסה אינו צפוף מספיק כדי להצדיק מעבר מסכום לאינטגרל. נבדוק זאת ישירות מתוך פתרון משוואת שרדינגר לחלקיק חופשי בקופסה קובייתית בעלת צלע $L = V^{1/3}$. תנאי הגלים העומדים בכל ציר הם $n_i \frac{\lambda_i}{2} = L$ עבור $n_x, n_y, n_z \in \{1, 2, 3, \dots\}$, כלומר $\lambda_i = \frac{2 V^{1/3}}{n_i}$. מאחר ש-$p_i = h/\lambda_i$, ספקטרום האנרגיות הבדיד הוא:
+\begin{equation}
+\label{eq:box_spectrum}
+\epsilon_{n_x, n_y, n_z} = \frac{p^2}{2m} = \frac{h^2}{2m}\left(\frac{1}{\lambda_x^2} + \frac{1}{\lambda_y^2} + \frac{1}{\lambda_z^2}\right) = \frac{h^2}{8 m V^{2/3}} \left(n_x^2 + n_y^2 + n_z^2\right).
+\end{equation}
+מצב היסוד הוא $(1, 1, 1)$ עם $n_x^2 + n_y^2 + n_z^2 = 3$, והרמה המעוררת הראשונה היא $(2, 1, 1)$ (וכן $(1,2,1)$ ו-$(1,1,2)$) עם $n_x^2 + n_y^2 + n_z^2 = 6$. לפיכך פער האנרגיה הבסיסי בין מצב היסוד לרמה המעוררת הראשונה הוא:
+\begin{equation}
+\label{eq:first_gap}
+\Delta\epsilon \equiv \epsilon_{211} - \epsilon_{111} = \frac{3 h^2}{8 m V^{2/3}}.
+\end{equation}
+נעריך את גודלו המספרי של פער זה עבור אטומי הליום-4 ($^4\mathrm{He}$, מסה $m \approx 6.65 \times 10^{-27}\,\mathrm{kg}$) במכל בנפח ליטר אחד ($V = 10^{-3}\,\mathrm{m}^3$, כלומר $V^{2/3} = 10^{-2}\,\mathrm{m}^2$):
+\begin{equation}
+\label{eq:he4_gap_num}
+\Delta\epsilon \approx 2.48 \times 10^{-39}\,\mathrm{J}, \qquad \frac{\Delta\epsilon}{k_B} \approx 1.79 \times 10^{-16}\,\mathrm{K}.
+\end{equation}
+(ואף במכל זעיר של $1\,\mathrm{cm}^3$, הפער הוא $\Delta\epsilon \approx 2.48 \times 10^{-37}\,\mathrm{J}$ בלבד, המקביל ל-$\Delta\epsilon/k_B \approx 1.8 \times 10^{-14}\,\mathrm{K}$.) הספקטרום אכן צפוף לאין שיעור, וצפיפות המצבים $D(\epsilon)$ מדויקת ביותר! אם כן, צפיפות הרמות כשלעצמה \textbf{אינה} מקור הפרדוקס.
+
+\subsection[כשל ההחלפה מאינטגרל לסכום: התבדרות רמת היסוד מול חסימות הרמה המעוררת]{כשל ההחלפה מאינטגרל לסכום: התבדרות רמת היסוד מול חסימות הרמה המעוררת\tstwentytwo{01:10:05}}
+
+מן החשבון האינפיניטסימלי ידוע כי קירוב סכום בדיד $\sum_\epsilon g(\epsilon)$ באמצעות אינטגרל $\int g(\epsilon) D(\epsilon)\,d\epsilon$ דורש \emph{שני} תנאים: לא רק שהמרווח בין הנקודות יהיה זעיר, אלא גם שהפונקציה הנסכמת לא תכלול \textbf{נקודה סינגולרית בודדת} שתרומתה מקרוסקופית (מעין תרומת פונקציית דלתא). באינטגרל רגיל ניתן להשמיט נקודה בודדת בלי לשנות את ערכו; אם לנקודה בודדת יש משקל מקרוסקופי, האינטגרל משמיט אותה כליל.
+
+נבחן מה קורה לאכלוס שתי הרמות הנמוכות ביותר כאשר מקררים את המערכת ו-$\mu$ מתקרב מלמטה לאנרגיית מצב היסוד $\epsilon_{111}$ ($\beta(\epsilon_{111} - \mu) \ll 1$). בפיתוח האקספוננט $e^x \approx 1 + x$:
+\begin{enumerate}
+  \item \textbf{מצב היסוד $(1, 1, 1)$:}
+  \begin{equation}
+  \label{eq:n0_asymptotic}
+  \langle n_{111} \rangle = \frac{1}{e^{\beta(\epsilon_{111} - \mu)} - 1} \approx \frac{1}{\beta(\epsilon_{111} - \mu)} = \frac{k_B T}{\epsilon_{111} - \mu} \xrightarrow{\mu \to \epsilon_{111}^-} \infty.
+  \end{equation}
+  מאחר ש-$\mu$ יכול להתקרב אל $\epsilon_{111}$ באופן שרירותי (מבלי לחצות אותה), אכלוס מצב היסוד \textbf{אינו חסום מלמעלה} ויכול להכיל מספר מקרוסקופי של חלקיקים ($\sim 10^{23}$).
+  \item \textbf{הרמה המעוררת הראשונה $(2, 1, 1)$:} נפריד במכנה את הפער הקבוע $\Delta\epsilon = \epsilon_{211} - \epsilon_{111} > 0$:
+  \begin{equation}
+  \label{eq:n211_bounded}
+  \langle n_{211} \rangle = \frac{1}{e^{\beta(\epsilon_{211} - \mu)} - 1} \approx \frac{k_B T}{(\epsilon_{211} - \epsilon_{111}) + (\epsilon_{111} - \mu)} < \frac{k_B T}{\epsilon_{211} - \epsilon_{111}}.
+  \end{equation}
+  גם כאשר $\epsilon_{111} - \mu \to 0^+$, הפער $\epsilon_{211} - \epsilon_{111}$ נותר חיובי וגודלו נקבע על-ידי ממדי הקופסה. לכן אכלוס הרמה המעוררת הראשונה (וכן כל רמה מעוררת גבוהה יותר) \textbf{חסום מלמעלה}! עבור ליטר של $^4\mathrm{He}$ נוזלי ($N \sim 2.2 \times 10^{25}$) בטמפרטורה של $\sim 1$--$2\,\mathrm{K}$, החסם העליון~\eqref{eq:n211_bounded} הוא $\langle n_{211} \rangle \lesssim 10^{16}$, כך שיחס האכלוס מקיים $\frac{\langle n_{211} \rangle}{\langle n_{111} \rangle} \lesssim 10^{-9} \ll 1$ (וב-$1\,\mathrm{cm}^3$, מסדר $10^{-8}$--$10^{-7}$).
+\end{enumerate}
+
+\begin{aibox}[breakable=false]{מדוע האינטגרל משמיט את מצב היסוד באופן אוטומטי?}
+נוסף על הסינגולריות של $\langle n_\epsilon \rangle$ ב-$\epsilon \to \epsilon_0$, שימו לב לצורת צפיפות המצבים בתלת-ממד: $D(\epsilon) \propto \sqrt{\epsilon}$, כך שבנקודת הקצה $\epsilon = 0$ מתקיים $D(0) = 0$! כתוצאה מכך, האינטגרל $\int_0^\infty D(\epsilon)\langle n_\epsilon \rangle\,d\epsilon$ מעניק משקל \textbf{אפס} בדיוק למצב היסוד $\epsilon = 0$, בעוד שבסכום הבדיד האמיתי משקלו הוא $g_0 \ge 1$. כאשר $\langle n_0 \rangle$ מיקרוסקופי ($T > T_c$) להשמטה זו אין השפעה; אך כאשר $\langle n_0 \rangle = \mathcal{O}(N)$ ($T < T_c$), האינטגרל סופר אך ורק את החלקיקים ב\textbf{רמות המעוררות} $\langle N_{\mathrm{ex}} \rangle$, ומפספס את מלוא אוכלוסיית מצב היסוד!
+\end{aibox}
+
+במילים אחרות, מצב היסוד מתפקד כ"בור אינסופי" הקולט מספר בלתי מוגבל של בוזונים, ובכך "מגן" על כל שאר הרמות המעוררות מפני אכלוס-יתר (איור~\ref{fig:delta_spike}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Axes
+  \draw[->, thick, slate] (0, 0) -- (7.6, 0) node[right, text=black] {$\epsilon$};
+  \draw[->, thick, slate] (0, 0) -- (0, 3.1) node[above, text=black] {\texthebrew{אכלוס רמות}};
+
+  % Smooth excited distribution (shaded)
+  \fill[navybg] (0.35, 0) -- plot[smooth, domain=0.35:6.8, samples=80] (\x, {1.85*sqrt(\x-0.3)/(exp(0.55*(\x-0.3))-0.25)}) -- (6.8, 0) -- cycle;
+  \draw[navy, very thick] plot[smooth, domain=0.35:6.8, samples=80] (\x, {1.85*sqrt(\x-0.3)/(exp(0.55*(\x-0.3))-0.25)});
+
+  % Discrete ticks on epsilon axis
+  \foreach \x in {0.88, 1.15, 1.42, 1.69, 1.96, 2.23, 2.50, 2.77, 3.04, 3.31} {
+    \draw[slate, thin] (\x, -0.08) -- (\x, 0.08);
+  }
+
+  % Singular delta-like spike at ground state epsilon_111
+  \draw[burgundy, line width=2.2pt, ->] (0.35, 0) -- (0.35, 2.85);
+  \node[below, font=\small, text=burgundy, xshift=-4pt] at (0.35, -0.10) {$\epsilon_{111}$};
+  \node[below, font=\small, text=slate, xshift=4pt] at (0.88, -0.10) {$\epsilon_{211}$};
+
+  % Annotations
+  \node[right, align=right, font=\small, text=burgundy] at (0.60, 2.65) {\texthebrew{תרומה סינגולרית (דמוית דלתא)}\\ \texthebrew{$\langle N_0 \rangle = \mathcal{O}(N)$ במצב היסוד}};
+  \node[align=center, font=\small, text=navy] at (4.55, 1.72) {\texthebrew{הספקטרום הרציף המעורר}\\ $\langle N_{\mathrm{ex}} \rangle = g_0 \int_0^\infty D(\epsilon)\langle n_\epsilon \rangle\,d\epsilon$};
+  \draw[->, navy, thick] (3.35, 1.38) -- (2.35, 0.88);
+\end{tikzpicture}
+\end{english}
+\caption{כשל קירוב הרצף מתחת לטמפרטורה הקריטית: הספקטרום המעורר (כחול) חלק ומתואר במדויק על-ידי האינטגרל $\langle N_{\mathrm{ex}} \rangle$, אך במצב היסוד $\epsilon_{111}$ צומח שיא סינגולרי דמוי פונקציית דלתא (אדום) המכיל שבר מקרוסקופי מן החלקיקים.}
+\label{fig:delta_spike}
+\end{figure}
+
+\subsection[הפרדת רמת היסוד, הטמפרטורה הקריטית והשוואה להליום-4]{הפרדת רמת היסוד, הטמפרטורה הקריטית והשוואה להליום-4\tstwentytwo{01:22:50}}
+
+נקודת הסף שבה אוכלוסיית המצבים המעוררים מגיעה לקיבולתה המרבית — ואילך כל תוספת חלקיקים או ירידה נוספת בטמפרטורה חייבות לזרום אל מצב היסוד — מתקבלת מהשוואת משוואה~\eqref{eq:paradox_bound} לגבול העליון $\xi \to 1^-$:
+\begin{equation}
+\label{eq:Tc_condition}
+\frac{\langle N \rangle \lambda_{T_c}^3}{g_0 V} = F_{3/2}(1) = \zeta(3/2) \approx 2.612 \implies \lambda_{T_c} = \left(\frac{g_0 V\,\zeta(3/2)}{\langle N \rangle}\right)^{1/3}.
+\end{equation}
+בהצבת ההגדרה $\lambda_{T_c} = \sqrt{\frac{2\pi\hbar^2}{m k_B T_c}}$ ופתרון עבור $T_c$ מתקבלת הנוסחה הסגורה לטמפרטורת העיבוי הקריטית.
+
+\begin{defbox}[breakable=false]{הטמפרטורה הקריטית לעיבוי בוז–איינשטיין ($T_c$)}
+עבור גז בוז חופשי בעל צפיפות חלקיקים $n = \langle N \rangle / V$, מסה $m$ וניוון ספין $g_0$, עיבוי בוז–איינשטיין מתחיל בטמפרטורה הקריטית:
+\begin{equation}
+\label{eq:Tc_formula}
+T_c = \frac{2\pi\hbar^2}{m k_B} \left(\frac{\langle N \rangle}{g_0 V\,\zeta(3/2)}\right)^{2/3}, \qquad \zeta(3/2) \approx 2.612.
+\end{equation}
+\end{defbox}
+
+שימו לב כי $T_c$ אינה קבוע אוניברסלי של החומר בלבד, אלא תלויה ישירות בצפיפות החלקיקים $n = \langle N \rangle / V$: ככל שהצפיפות גבוהה יותר או מסת החלקיקים קטנה יותר, כך חפיפת פונקציות הגל מתרחשת כבר בטמפרטורה גבוהה יותר.
+
+\begin{rulebox}[breakable=false]{בדיקת סדר גודל: הליום-4 נוזלי ($^4\mathrm{He}$)}
+אטום $^4\mathrm{He}$ הוא בוזון חסר ספין ($g_0 = 1$) בעל מסה $m \approx 6.65 \times 10^{-27}\,\mathrm{kg}$. בצפיפות ההליום הנוזלי ($\rho \approx 0.145\,\mathrm{g/cm^3}$, כלומר $n = \rho/m \approx 2.18 \times 10^{28}\,\mathrm{m}^{-3}$), הצבה בנוסחה~\eqref{eq:Tc_formula} נותנת:
+\[
+T_c^{\mathrm{ideal}} \approx 3.13\,\mathrm{K}.
+\]
+בניסוי מתרחש המעבר לנוזל-על (\textenglish{superfluidity}) ב-$T_\lambda = 2.17\,\mathrm{K}$. ההתאמה הקרובה לסדר הגודל — על אף שהזנחנו לחלוטין את האינטראקציות הבין-אטומיות החזקות בנוזל — ממחישה כי עיבוי בוז–איינשטיין הוא המנגנון היסודי בבסיס התופעה.
+\end{rulebox}
+
+מתחת ל-$T_c$, חלק מקרוסקופי מן הבוזונים מאכלס את אותה פונקציית גל יחידה של מצב היסוד. עובדה זו מסבירה באופן איכותי את היעדר החיכוך ב\textbf{נוזל-על} (ובאופן אנלוגי את תופעת מוליכות-העל עבור זוגות קופר): חיכוך מחייב עירור של חלקיק בודד לרמת אנרגיה גבוהה יותר ופיזור אנרגיה, אך כאשר כל החלקיקים חולקים מצב קוונטי קוהרנטי יחיד לא ניתן לעורר חלקיק יחיד באופן בלתי תלוי מתחת למהירות קריטית.
+
+\subsection[התיאור המתוקן בשני התחומים ו"כוחו של האחד"]{התיאור המתוקן בשני התחומים ו"כוחו של האחד"\tstwentythree{00:11:00}}
+
+פתרון הפרדוקס הוא לפיכך פשוט ואלגנטי: מפרידים במפורש את רמת היסוד $\epsilon_0 = 0$ מיתר הספקטרום, ומשאירים את האינטגרל הרציף לתיאור הרמות המעוררות בלבד. עבור מצב היסוד $\epsilon_0 = 0$ עם ניוון $g_0$, מספר האכלוס הממוצע הוא:
+\begin{equation}
+\label{eq:N0_exact}
+\langle N_0 \rangle = \frac{g_0}{e^{\beta(\epsilon_0 - \mu)} - 1} = \frac{g_0}{e^{-\beta\mu} - 1} = \frac{g_0}{\xi^{-1} - 1} = g_0\,\frac{\xi}{1 - \xi}.
+\end{equation}
+(עבור בוזונים חסרי ספין כגון $^4\mathrm{He}$ מתקיים $g_0 = 1$, ולכן $\langle N_0 \rangle = \frac{\xi}{1 - \xi}$.) לפיכך, התיאור המלא של מספר החלקיקים הממוצע מתפצל לשני תחומים סביב $T_c$:
+\begin{equation}
+\label{eq:N_two_regimes}
+\langle N \rangle =
+\begin{cases}
+\displaystyle \frac{g_0 V}{\lambda_T^3}\,F_{3/2}(\xi), & T > T_c \quad (\langle N_0 \rangle / \langle N \rangle \to 0), \\[10pt]
+\displaystyle \langle N_0 \rangle + \langle N_{\mathrm{ex}} \rangle = g_0\,\frac{\xi}{1 - \xi} + \frac{g_0 V}{\lambda_T^3}\,F_{3/2}(\xi), & T < T_c.
+\end{cases}
+\end{equation}
+מנקודת מבט מושגית, עיבוי בוז–איינשטיין שונה מהותית ממעברי פאזה קלאסיים (כגון גז--נוזל או נוזל--מוצק), שכן הוא מתרחש \textbf{בהיעדר מוחלט של אינטראקציות} בין החלקיקים ונובע אך ורק מן הסטטיסטיקה הקוונטית. ההבדל המהותי בין שני התחומים מתומצת בניגוד בין "כוחם של הרבים" ל"כוחו של האחד": מעל $T_c$, כל התכונות המקרוסקופיות הן סכום של המוני תרומות מיקרוסקופיות שכל אחת מהן זניחה בפני עצמה (ניתן להשמיט כל רמת אנרגיה יחידה בלי לשנות את התוצאה); מתחת ל-$T_c$, לעומת זאת, רמה מיקרוסקופית \emph{אחת ויחידה} צוברת משקל מקרוסקופי ואינה ניתנת עוד להזנחה.
+
+% ==============================================================================
+% CHAPTER 4: GRAND CANONICAL POTENTIAL & CONDENSATE FRACTION
+% ==============================================================================
+\clearpage
+
+\section{הפוטנציאל הגרנד-קאנוני ושבר העיבוי מתחת ל-$T_c$}
+
+לאחר שביססנו את התיאור המתוקן של מספר החלקיקים בשני התחומים, נדרש הפוטנציאל התרמודינמי המלא — הפוטנציאל הגרנד-קאנוני $\Psi(T, V, \mu)$ — שבאמצעות גזירותיו ניתן להפיק את כל הגדלים המדידים במעבדה (האנרגיה הפנימית, הלחץ, האנטרופיה וקיבול החום). פרק זה משחזר את $\Psi$ בשני התחומים, מבהיר את עקביות הגבול $\xi \to 1^-$ מתחת ל-$T_c$, וגוזר את שבר העיבוי בגבול התרמודינמי.
+
+\subsection[שחזור הפוטנציאל הגרנד-קאנוני מאינטגרציה של $\langle N \rangle$]{שחזור הפוטנציאל הגרנד-קאנוני מאינטגרציה של $\langle N \rangle$\tstwentythree{00:22:55}}
+
+מתוך הקשר היסודי~\eqref{eq:N_from_Psi} $\langle N \rangle = -\bigl(\frac{\partial\Psi}{\partial\mu}\bigr)_{T,V}$ ניתן לשחזר את $\Psi$ ישירות מאינטגרציה לפי $\mu$ (עד כדי קבוע אינטגרציה שמתאפס, כפי שנווכח בהמשך):
+\begin{equation}
+\label{eq:Psi_from_N_int}
+\Psi = -\int \langle N \rangle\,d\mu.
+\end{equation}
+בתחום הטמפרטורות הגבוהות ($T > T_c$), נציב את~\eqref{eq:N_closed_continuum} ונפרוש את $F_{3/2}(e^{\beta\mu})$ לטור החזקות~\eqref{eq:polylog_def}:
+\begin{equation}
+\label{eq:Psi_above_steps}
+\Psi = -\int \frac{g_0 V}{\lambda_T^3}\,F_{3/2}(e^{\beta\mu})\,d\mu
+= -\frac{g_0 V}{\lambda_T^3} \sum_{n=1}^{\infty} \frac{1}{n^{3/2}} \int e^{\beta n \mu}\,d\mu.
+\end{equation}
+מאחר ש-$\int e^{\beta n \mu}\,d\mu = \frac{1}{\beta n} e^{\beta n \mu}$ ו-$\frac{1}{\beta} = k_B T$, החזקה במכנה גדלה מ-$n^{3/2}$ ל-$n^{5/2}$:
+\begin{equation}
+\label{eq:Psi_above_closed}
+\Psi = -\frac{g_0 V}{\lambda_T^3}\,k_B T \sum_{n=1}^{\infty} \frac{e^{\beta n \mu}}{n^{5/2}} = -\frac{g_0 V}{\lambda_T^3}\,k_B T\,F_{5/2}(\xi) \qquad (T > T_c).
+\end{equation}
+(היעדר קבוע האינטגרציה נובע מתנאי הגבול $\mu \to -\infty$ ($\xi \to 0$), שבו כל המצבים ריקים, $\mathcal{Z} \to 1$, ולכן $\Psi = -\frac{1}{\beta}\ln\mathcal{Z} \to 0$.)
+
+\subsection[פיצול הפוטנציאל מתחת ל-$T_c$ ועקביות הקירוב $\xi \to 1^-$]{פיצול הפוטנציאל מתחת ל-$T_c$ ועקביות הקירוב $\xi \to 1^-$\tstwentythree{00:28:40}}
+
+מתחת לטמפרטורה הקריטית ($T < T_c$), הפרדת מספר החלקיקים $\langle N \rangle = \langle N_{\mathrm{ex}} \rangle + \langle N_0 \rangle$ גוררת פיצול מקביל של הפוטנציאל הגרנד-קאנוני:
+\begin{equation}
+\label{eq:Psi_split}
+\Psi = \Psi_{\mathrm{ex}} + \Psi_0.
+\end{equation}
+עבור תרומת מצב היסוד $\Psi_0$, אינטגרציה של $\langle N_0 \rangle = g_0\frac{e^{\beta\mu}}{1 - e^{\beta\mu}}$ לפי $\mu$ בעזרת ההצבה $x = 1 - e^{\beta\mu}$ ($dx = -\beta e^{\beta\mu}\,d\mu$) מניבה:
+\begin{equation}
+\label{eq:Psi0_exact}
+\Psi_0 = -g_0 \int \frac{e^{\beta\mu}}{1 - e^{\beta\mu}}\,d\mu = \frac{g_0}{\beta} \int \frac{dx}{x} = g_0 k_B T \ln\!\left(1 - e^{\beta\mu}\right) = g_0 k_B T \ln(1 - \xi).
+\end{equation}
+תוצאה זו מתלכדת במדויק עם ההגדרה הישירה $\Psi_0 = -\frac{1}{\beta}\ln\bigl(\mathcal{Z}_0^{g_0}\bigr) = -\frac{g_0}{\beta}\ln\bigl(\frac{1}{1-\xi}\bigr)$. ואולם בתרומת הרמות המעוררות $\Psi_{\mathrm{ex}}$ מחליפים את $F_{5/2}(\xi)$ בערכה הגבולי $F_{5/2}(1) = \zeta(5/2) \approx 1.341$:
+\begin{equation}
+\label{eq:Psi_below_Tc}
+\Psi = -\frac{g_0 V}{\lambda_T^3}\,k_B T\,F_{5/2}(1) + g_0 k_B T \ln\!\left(1 - e^{\beta\mu}\right) \qquad (T < T_c).
+\end{equation}
+
+\begin{aibox}[breakable=false]{עקביות הקירוב: מדוע מציבים $\xi = 1$ ב-$F_{5/2}(\xi)$ אך \emph{לא} ב-$\ln(1 - \xi)$?}
+במבט ראשון, משוואה~\eqref{eq:Psi_below_Tc} נראית בלתי עקבית: באותו ביטוי עצמו הצבנו $\xi = 1$ באיבר הראשון והשארנו $\xi = e^{\beta\mu} < 1$ באיבר השני. כדי להיווכח שהקירוב עקבי לחלוטין בגבול התרמודינמי ($\langle N \rangle \to \infty$), נכתוב $\xi = 1 - \delta$ כאשר $\delta > 0$ זעיר ביותר. מתוך~\eqref{eq:N0_exact}, כדי ש-$\langle N_0 \rangle = g_0\frac{1-\delta}{\delta} \sim \mathcal{O}(N)$ יהיה מקרוסקופי, חייב להתקיים:
+\[
+\delta = 1 - \xi \sim \frac{g_0}{\langle N_0 \rangle} \sim \mathcal{O}(N^{-1}) \sim 10^{-23}.
+\]
+\begin{itemize}
+  \item בפונקציית הפולילוגריתם $F_{5/2}(\xi)$ (וכן ב-$F_{3/2}(\xi)$), הגבול $\xi \to 1^-$ \textbf{סופי ורציף}: השגיאה בהחלפת $F_{5/2}(1 - \delta)$ ב-$F_{5/2}(1) \approx 1.341$ היא מסדר $\mathcal{O}(\delta) \sim N^{-1}$ (וב-$F_{3/2}(1-\delta)$ מסדר $\mathcal{O}(\sqrt{\delta}) \sim N^{-1/2}$), כלומר תיקון זניח לחלוטין בגבול התרמודינמי.
+  \item לעומת זאת, בלוגריתם $\ln(1 - \xi) = \ln\delta$ (ובנגזרתו $\langle N_0 \rangle \propto \delta^{-1}$), הצבת $\delta = 0$ גורמת להתבדרות ל-$-\infty$! שמירת $\delta = 1 - e^{\beta\mu}$ באיבר $\Psi_0$ הכרחית כדי שהגזירה $-\frac{\partial\Psi_0}{\partial\mu}$ תניב את האכלוס הסופי $\langle N_0 \rangle$, ואילו תרומת $\Psi_0$ עצמה לצפיפות הפוטנציאל $\Psi/V \sim \frac{\ln N}{V} \to 0$ מתאפסת בגבול התרמודינמי.
+\end{itemize}
+\end{aibox}
+
+\subsection[חישוב שבר העיבוי בגבול התרמודינמי]{חישוב שבר העיבוי בגבול התרמודינמי\tstwentythree{00:39:00}}
+
+כעת נחשב במפורש את התלות בטמפרטורה של \textbf{שבר העיבוי} $\frac{\langle N_0 \rangle}{\langle N \rangle}$ בגבול התרמודינמי ($\langle N \rangle \to \infty$, $V \to \infty$, בצפיפות קבועה $n = \langle N \rangle / V$). מציאת התלות המפורשת $\mu(T)$ מן המשוואה הסתומה~\eqref{eq:N_two_regimes} היא משימה אנליטית קשה מעל $T_c$, אך מתחת ל-$T_c$ הקירוב $\xi \to 1^-$ מאפשר פתרון מיידי ומדויק.
+
+\begin{enumerate}
+  \item \textbf{מעל הטמפרטורה הקריטית ($T > T_c$):} מספר החלקיקים במצב היסוד הוא מסדר $\mathcal{O}(1)$ (שכן $\xi < 1$ מרוחק מאחד), בעוד $\langle N \rangle \to \infty$, ולכן:
+  \begin{equation}
+  \label{eq:condensate_above}
+  \frac{\langle N_0 \rangle}{\langle N \rangle} \longrightarrow 0 \qquad (T > T_c).
+  \end{equation}
+  \item \textbf{בדיוק בטמפרטורה הקריטית ($T = T_c$):} הפליטות מגיעה ל-$\xi \to 1^-$ בעוד שבר העיבוי עדיין אפס, ולכן מספר החלקיקים הכולל הקבוע במכל מקיים:
+  \begin{equation}
+  \label{eq:N_at_Tc}
+  \langle N \rangle = \frac{g_0 V}{\lambda_{T_c}^3}\,F_{3/2}(1).
+  \end{equation}
+  \item \textbf{מתחת לטמפרטורה הקריטית ($T < T_c$):} הפליטות נותרת צמודה ל-$1^-$ ($\delta \sim N^{-1}$), כך שאוכלוסיית המצבים המעוררים מתוארת בגבול התרמודינמי על-ידי:
+  \begin{equation}
+  \label{eq:Nex_below_Tc}
+  \langle N_{\mathrm{ex}} \rangle = \frac{g_0 V}{\lambda_T^3}\,F_{3/2}(1).
+  \end{equation}
+  מתוך שימור מספר החלקיקים הכולל $\langle N_0 \rangle = \langle N \rangle - \langle N_{\mathrm{ex}} \rangle$ וחלוקה ב-$\langle N \rangle$ (תוך הצבת~\eqref{eq:N_at_Tc} במכנה ו-\eqref{eq:Nex_below_Tc} במונה) מצטמצמים כל הקבועים $g_0$, $V$ ו-$F_{3/2}(1)$:
+  \begin{equation}
+  \label{eq:condensate_derivation}
+  \frac{\langle N_0 \rangle}{\langle N \rangle} = 1 - \frac{\langle N_{\mathrm{ex}} \rangle}{\langle N \rangle}
+  = 1 - \frac{\frac{g_0 V}{\lambda_T^3} F_{3/2}(1)}{\frac{g_0 V}{\lambda_{T_c}^3} F_{3/2}(1)}
+  = 1 - \left(\frac{\lambda_{T_c}}{\lambda_T}\right)^3
+  = 1 - \left(\frac{\sqrt{2\pi\hbar^2 / (m k_B T_c)}}{\sqrt{2\pi\hbar^2 / (m k_B T)}}\right)^3.
+  \end{equation}
+\end{enumerate}
+
+\begin{defbox}[breakable=false]{שבר העיבוי ושבר החלקיקים המעוררים בגז בוז אידיאלי}
+בגבול התרמודינמי, שבר החלקיקים המאכלסים את מצב היסוד $\epsilon_0 = 0$ הוא:
+\begin{equation}
+\label{eq:condensate_fraction}
+\frac{\langle N_0 \rangle}{\langle N \rangle} =
+\begin{cases}
+\displaystyle 1 - \left(\frac{T}{T_c}\right)^{3/2}, & T \le T_c, \\[8pt]
+0, & T > T_c,
+\end{cases}
+\end{equation}
+ובהתאם לכך, אוכלוסיית המצבים המעוררים מתחת לטמפרטורה הקריטית היא:
+\begin{equation}
+\label{eq:Nex_ratio}
+\langle N_{\mathrm{ex}} \rangle = \langle N \rangle \left(\frac{T}{T_c}\right)^{3/2} \qquad (T \le T_c).
+\end{equation}
+\end{defbox}
+
+באיור~\ref{fig:condensate_fugacity} מוצגת התלות המדויקת של שבר העיבוי $\langle N_0 \rangle / \langle N \rangle$ ושבר המצבים המעוררים $\langle N_{\mathrm{ex}} \rangle / \langle N \rangle$ (סעיף~\textenglish{(a)}), לצד ההתנהגות הנומרית המדויקת של הפליטות $\xi(T)$ מעל $T_c$ ומתחתיו (סעיף~\textenglish{(b)}). ב-$T = 0$ כלל $100\%$ מהחלקיקים מעובים במצב היסוד; עם העלייה בטמפרטורה הם מתאדים בהדרגה לרמות המעוררות, עד שברגע חציית $T_c$ שבר העיבוי מתאפס באופן רציף אך עם שבירת נגזרת חדה.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_condensate_fugacity.pdf}
+\end{english}
+\caption{התנהגות גז בוז אידיאלי משני צדי הטמפרטורה הקריטית $T_c$: (סעיף~\textenglish{(a)}) שבר העיבוי $\langle N_0 \rangle / \langle N \rangle = 1 - (T/T_c)^{3/2}$ (כחול) ושבר המצבים המעוררים $\langle N_{\mathrm{ex}} \rangle / \langle N \rangle$ (אדום מקווקו); (סעיף~\textenglish{(b)}) הפליטות $\xi(T)$ (כחול) הננעלת על $\xi \to 1^-$ בכל תחום העיבוי $T \le T_c$ ודועכת חלקות מעל $T_c$ אל הקירוב הקלאסי $\zeta(3/2)(T_c/T)^{3/2}$ (כתום מקווקו).}
+\label{fig:condensate_fugacity}
+\end{figure}
+
+% ==============================================================================
+% CHAPTER 5: INTERNAL ENERGY, HEAT CAPACITY & LAMBDA TRANSITION
+% ==============================================================================
+\clearpage
+
+\section{האנרגיה הפנימית, קיבול החום ומעבר $\lambda$}
+
+בניסוי מעבדה במקרוסקופיה תרמודינמית לא ניתן לרוב למדוד ישירות את מספר החלקיקים המאכלסים רמת אנרגיה מיקרוסקופית בודדת. כדי לזהות ניסיונית את עיבוי בוז–איינשטיין, נדרשים גדלים תרמודינמיים מדידים — בראש ובראשונה \textbf{האנרגיה הפנימית} $E(T)$ ו\textbf{קיבול החום בנפח קבוע} $C_V = \bigl(\frac{\partial E}{\partial T}\bigr)_{N,V}$. פרק זה מפתח נוסחת גזירה נוחה לאנרגיה מתוך הפוטנציאל הגרנד-קאנוני $\Psi$, מחשב את $E(T)$ ו-$C_V(T)$ בגבול הטמפרטורות הנמוכות והגבוהות, ומקשר את השפיץ ב-$C_V(T_c)$ למעבר $\lambda$ הניסיוני.
+
+\subsection[גזירת הזהות $E = \bigl(\partial(\beta\Psi)/\partial\beta\bigr)_{\beta\mu}$]{גזירת הזהות $E = \bigl(\partial(\beta\Psi)/\partial\beta\bigr)_{\beta\mu}$\tstwentythree{00:54:10}}
+
+בדומה לחישוב $\langle n_\epsilon \rangle$ בפרק~1, נחשב תחילה את התרומה הממוצעת לאנרגיה $E_\epsilon$ של מצב קוונטי חד-חלקיקי יחיד בעל אנרגיה $\epsilon$:
+\begin{equation}
+\label{eq:E_single_def}
+E_\epsilon = \sum_{n=0}^{\infty} (n\epsilon)\,P_\epsilon(n) = \frac{1}{\mathcal{Z}_\epsilon} \sum_{n=0}^{\infty} n\epsilon\,e^{-\beta n(\epsilon - \mu)} = \frac{1}{\mathcal{Z}_\epsilon} \sum_{n=0}^{\infty} n\epsilon\,e^{-\beta n\epsilon}\,e^{\beta\mu n}.
+\end{equation}
+כדי להמיר את הגורם $n\epsilon$ לנגזרת לפי $\beta$ מבלי לגזור את הגורם $e^{\beta\mu n}$, נפעיל טכנית גזירה חלקית לפי $\beta$ תוך \textbf{שמירת המכפלה $\beta\mu$ (או הפליטות $\xi = e^{\beta\mu}$) קבועה}:
+\begin{equation}
+\label{eq:E_single_deriv}
+E_\epsilon = \frac{1}{\mathcal{Z}_\epsilon} \sum_{n=0}^{\infty} \left(-\frac{\partial}{\partial\beta} e^{-\beta n\epsilon}\right) e^{\beta\mu n}
+= -\frac{1}{\mathcal{Z}_\epsilon} \left(\frac{\partial}{\partial\beta} \sum_{n=0}^{\infty} e^{-\beta n\epsilon} e^{\beta\mu n}\right)_{\beta\mu}
+= -\left(\frac{\partial \ln\mathcal{Z}_\epsilon}{\partial\beta}\right)_{\beta\mu}.
+\end{equation}
+זוהי זהות מתמטית מדויקת — לא קירוב פיזיקלי: בזמן ביצוע הגזירה החלקית מחזיקים את המשתנה $\xi = e^{\beta\mu}$ קבוע כמשתנה בלתי תלוי שני לצד $\beta$, ורק לאחר סיום הגזירה מציבים את הערך הפיזיקלי של $\xi(T)$.
+
+סיכום משוואה~\eqref{eq:E_single_deriv} על פני כל המצבים החד-חלקיקיים (כולל הניוון $g_0$) והשימוש בהגדרה $\sum_\epsilon g_0 \ln\mathcal{Z}_\epsilon = -\beta\Psi$ מניבים מיד את הזהות התרמודינמית המרכזית:
+\begin{equation}
+\label{eq:E_from_beta_Psi}
+E = \sum_{\epsilon} g_0 E_\epsilon = -\left(\frac{\partial}{\partial\beta}\sum_{\epsilon} g_0 \ln\mathcal{Z}_\epsilon\right)_{\beta\mu, V} = \left(\frac{\partial(\beta\Psi)}{\partial\beta}\right)_{\xi, V}.
+\end{equation}
+
+\begin{aibox}[breakable=false]{מדוע רמת היסוד $\Psi_0$ אינה תורמת לאנרגיה $E$?}
+מתוך משוואה~\eqref{eq:Psi_below_Tc}, המכפלה $\beta\Psi$ מתחת ל-$T_c$ היא:
+\[
+\beta\Psi = -\frac{g_0 V}{\lambda_T^3}\,F_{5/2}(\xi) + g_0 \ln(1 - \xi).
+\]
+האיבר השני, $\beta\Psi_0 = g_0\ln(1 - \xi)$, תלוי אך ורק בפליטות $\xi$ ואינו מכיל כל תלות מפורשת ב-$\beta$! לכן כאשר גוזרים לפי $\beta$ ב-$\xi$ קבוע לפי~\eqref{eq:E_from_beta_Psi}, מתקבלת תרומת אפס בדיוק:
+\[
+\left(\frac{\partial(\beta\Psi_0)}{\partial\beta}\right)_{\xi, V} = 0.
+\]
+תוצאה זו משקפת עובדה פיזיקלית מיידית: לכל החלקיקים המעובים במצב היסוד אנרגיה $\epsilon_0 = 0$, ולכן הם אינם תורמים דבר לאנרגיה הקינטית הכוללת של הגז. כמו כן, מאחר שהקבוע שהושמט באינטגרציה~\eqref{eq:Psi_from_N_int} הוא אפס זהותית לכל $\beta$ (מתנאי הגבול $\Psi \to 0$ כאשר $\xi \to 0$), אין כל איבר נסתר התלוי ב-$\beta$.
+\end{aibox}
+
+\subsection[האנרגיה הפנימית בגבול הקלאסי ומתחת ל-$T_c$]{האנרגיה הפנימית בגבול הקלאסי ומתחת ל-$T_c$\tstwentythree{01:08:50}}
+
+נציב כעת את $\beta\Psi_{\mathrm{ex}} = -\frac{g_0 V}{\lambda_T^3} F_{5/2}(\xi) = -g_0 V \bigl(\frac{m}{2\pi\hbar^2}\bigr)^{3/2} \beta^{-3/2} F_{5/2}(\xi)$ בנוסחה~\eqref{eq:E_from_beta_Psi}. מאחר ש-$\xi$ מוחזק קבוע בגזירה, הגורם היחיד הנגזר הוא $\beta^{-3/2}$:
+\begin{equation}
+\label{eq:E_general_raw}
+E = -g_0 V \left(\frac{m}{2\pi\hbar^2}\right)^{3/2} \left(-\frac{3}{2}\beta^{-5/2}\right) F_{5/2}(\xi)
+= \frac{3}{2} k_B T \,\frac{g_0 V}{\lambda_T^3}\,F_{5/2}(\xi).
+\end{equation}
+(שימו לב לקשר האוניברסלי לגזים לא-יחסותיים בתלת-ממד: $\Psi = -PV = -\frac{2}{3} E$, כלומר משוואת המצב $PV = \frac{2}{3} E$ תקפה לכל טמפרטורה, מעל $T_c$ ומתחתיו!)
+
+אם נכפיל ונחלק את משוואה~\eqref{eq:E_general_raw} ב-$F_{3/2}(\xi)$ ונזהה כי $\langle N_{\mathrm{ex}} \rangle = \frac{g_0 V}{\lambda_T^3} F_{3/2}(\xi)$, נקבל ביטוי שקוף במיוחד המקשר את האנרגיה הפנימית לאנרגיית הגז האידיאלי הקלאסי:
+\begin{equation}
+\label{eq:E_general_clean}
+E = \frac{3}{2} k_B T\,\langle N_{\mathrm{ex}} \rangle\,\frac{F_{5/2}(\xi)}{F_{3/2}(\xi)}.
+\end{equation}
+המבנה של~\eqref{eq:E_general_clean} מאיר עיניים: רק החלקיקים המעוררים $\langle N_{\mathrm{ex}} \rangle$ נושאים אנרגיה קינטית (משום ש-$\epsilon_0 = 0$), והגורם $\frac{F_{5/2}(\xi)}{F_{3/2}(\xi)} \le 1$ הוא התיקון הקוונטי הנובע מנטיית הבוזונים להתקבץ ברמות הנמוכות יותר. נבחן את שני הגבולות:
+\begin{itemize}
+  \item \textbf{גבול הטמפרטורות הגבוהות ($T \gg T_c$, $\xi \to 0^+$):} כל החלקיקים במצבים המעוררים ($\langle N_{\mathrm{ex}} \rangle = \langle N \rangle$), ומפיתוח~\eqref{eq:polylog_def} מתקיים $F_\alpha(\xi) = \xi + \mathcal{O}(\xi^2)$, כך שהיחס $\frac{F_{5/2}(\xi)}{F_{3/2}(\xi)} \to 1$. מתקבל בדיוק חוק הגז האידיאלי הקלאסי:
+  \begin{equation}
+  \label{eq:E_classical}
+  E \simeq \frac{3}{2} \langle N \rangle k_B T \qquad (T \gg T_c).
+  \end{equation}
+  \item \textbf{תחום העיבוי ($T \le T_c$, $\xi \to 1^-$):} מציבים $F_\alpha(\xi) \to F_\alpha(1) = \zeta(\alpha)$ ואת שבר המצבים המעוררים~\eqref{eq:Nex_ratio} $\langle N_{\mathrm{ex}} \rangle = \langle N \rangle \bigl(\frac{T}{T_c}\bigr)^{3/2}$:
+  \begin{equation}
+  \label{eq:E_below_Tc}
+  E(T) = \frac{3}{2} \langle N \rangle k_B T \left(\frac{T}{T_c}\right)^{3/2} \frac{\zeta(5/2)}{\zeta(3/2)} \approx 0.770\,\langle N \rangle k_B T_c \left(\frac{T}{T_c}\right)^{5/2} \qquad (T \le T_c).
+  \end{equation}
+\end{itemize}
+שני אפקטים קוונטיים מצטרפים כאן יחד כדי להקטין את האנרגיה מתחת ל-$T_c$: הן הירידה במספר החלקיקים הפעילים $\langle N_{\mathrm{ex}} \rangle \propto T^{3/2}$ (הופכת את התלות מ-$T$ ל-$T^{5/2}$), והן המקדם הקוונטי הקבוע $\frac{\zeta(5/2)}{\zeta(3/2)} \approx 0.514$.
+
+\subsection[קיבול החום, חוק החלוקה השווה ומעבר $\lambda$]{קיבול החום, חוק החלוקה השווה ומעבר $\lambda$\tstwentythree{01:22:10}}
+
+קיבול החום בנפח קבוע (ובמספר חלקיקים קבוע) מוגדר כנגזרת האנרגיה הפנימית לפי הטמפרטורה:
+\begin{equation}
+\label{eq:CV_def}
+C_V = \left(\frac{\partial E}{\partial T}\right)_{N,V}.
+\end{equation}
+בתחום העיבוי ($T < T_c$), משוואה~\eqref{eq:E_below_Tc} נותנת ביטוי מפורש ופשוט ב-$T$ בלבד, ולכן גזירה מיידית לפי $T$ (תוך שימוש ב-$\frac{d}{dT} T^{5/2} = \frac{5}{2} T^{3/2}$) מניבה:
+\begin{equation}
+\label{eq:CV_below_Tc}
+C_V(T) = \frac{15}{4}\,\frac{\zeta(5/2)}{\zeta(3/2)}\,\langle N \rangle k_B \left(\frac{T}{T_c}\right)^{3/2} \approx 1.926\,\langle N \rangle k_B \left(\frac{T}{T_c}\right)^{3/2} \qquad (T \le T_c).
+\end{equation}
+מעל הטמפרטורה הקריטית ($T > T_c$), הפליטות $\xi(T)$ עצמה תלויה בטמפרטורה באופן סתום דרך משוואת השימור $F_{3/2}(\xi) = \zeta(3/2)(T_c/T)^{3/2}$, ולכן הגזירה של~\eqref{eq:E_general_clean} לפי $T$ מורכבת יותר ודורשת גזירה סתומה של הפולילוגריתמים.
+
+\begin{aibox}[breakable=false]{גזירה מדויקת של $C_V(T)$ מעל $T_c$ והוכחת השפיץ ב-$T_c$}
+לפונקציות הפולילוגריתם תכונת גזירה מעגלית פשוטה הנובעת ישירות מן הטור~\eqref{eq:polylog_def}:
+\[
+\xi \frac{d}{d\xi} F_\alpha(\xi) = \sum_{n=1}^{\infty} \frac{n\,\xi^n}{n^\alpha} = F_{\alpha - 1}(\xi).
+\]
+גזירת אילוץ שימור החלקיקים $T^{3/2} F_{3/2}(\xi) = \mathrm{const}$ לפי $T$ נותנת את קצב השינוי של הפליטות:
+\[
+\frac{3}{2} T^{1/2} F_{3/2}(\xi) + T^{3/2} \frac{F_{1/2}(\xi)}{\xi}\frac{d\xi}{dT} = 0 \implies \frac{T}{\xi}\frac{d\xi}{dT} = -\frac{3}{2}\frac{F_{3/2}(\xi)}{F_{1/2}(\xi)}.
+\]
+כעת נגזור את $E = \frac{3}{2} N k_B T \frac{F_{5/2}(\xi)}{F_{3/2}(\xi)}$ לפי $T$ ונציב את $\frac{T}{\xi}\frac{d\xi}{dT}$:
+\begin{equation}
+\label{eq:CV_above_exact}
+C_V(T) = \langle N \rangle k_B \left[\frac{15}{4}\frac{F_{5/2}(\xi)}{F_{3/2}(\xi)} - \frac{9}{4}\frac{F_{3/2}(\xi)}{F_{1/2}(\xi)}\right] \qquad (T > T_c).
+\end{equation}
+שתי תכונות חשובות נובעות מיד ממשוואה~\eqref{eq:CV_above_exact}:
+\begin{itemize}
+  \item \textbf{רציפות ב-$T_c$ אך שבירת נגזרת (שפיץ):} כאשר $T \to T_c^+$ ($\xi \to 1^-$), $F_{1/2}(\xi) \to \infty$ ולכן האיבר השני מתאפס, כך ש-$C_V(T_c^+) = \frac{15}{4}\frac{\zeta(5/2)}{\zeta(3/2)} N k_B = C_V(T_c^-) \approx 1.926\,N k_B$ — קיבול החום רציף! אולם נגזרתו $\frac{\partial C_V}{\partial T}$ קופצת במעבר ב-$T_c$ מערך חיובי לערך שלילי, ויוצרת \textbf{שפיץ חד} (\textenglish{cusp}).
+  \item \textbf{גבול החלוקה השווה ($T \gg T_c$):} כאשר $\xi \to 0^+$, כל יחסי הפולילוגריתמים שואפים ל-$1$, ולכן $C_V \to \bigl(\frac{15}{4} - \frac{9}{4}\bigr) N k_B = \frac{3}{2} N k_B$ — שחזור מדויק של משפט החלוקה השווה.
+\end{itemize}
+\end{aibox}
+
+\begin{defbox}[breakable=false]{קיבול החום של גז בוז אידיאלי ומעבר $\lambda$}
+קיבול החום של גז בוז אידיאלי בתלת-ממד עולה כ-$T^{3/2}$ מ-$0$ אל שיא של $\approx 1.926\,\langle N \rangle k_B$ (גבוה מן הערך הקלאסי $\frac{3}{2}\langle N \rangle k_B$) ב-$T = T_c$, ולאחר מכן יורד מונוטונית אל גבול החלוקה השווה:
+\begin{equation}
+\label{eq:CV_summary}
+C_V(T) \simeq
+\begin{cases}
+\displaystyle 1.926\,\langle N \rangle k_B \left(\frac{T}{T_c}\right)^{3/2}, & T \le T_c, \\[8pt]
+\displaystyle \frac{3}{2}\,\langle N \rangle k_B, & T \gg T_c.
+\end{cases}
+\end{equation}
+\end{defbox}
+
+באיור~\ref{fig:energy_cv} מוצגים הפתרונות הנומריים המדויקים של האנרגיה הפנימית $E(T)$ (סעיף~\textenglish{(a)}) ושל קיבול החום $C_V(T)$ (סעיף~\textenglish{(b)}) כפונקציה של $T / T_c$. צורתו האופיינית של השפיץ ב-$C_V(T)$ סביב $T_c$ — עלייה חדה עד לשיא ולאחריה ירידה מתונה אל הערך האסימפטוטי — מזכירה את האות היוונית $\lambda$, ומכאן כינויה ההיסטורי \textbf{מעבר $\lambda$ (\textenglish{$\lambda$-transition})} (שב-$^4\mathrm{He}$ נוזלי ממשי, עקב אינטראקציות, מתחדד אף להתבדרות לוגריתמית ב-$T_\lambda = 2.17\,\mathrm{K}$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_energy_cv.pdf}
+\end{english}
+\caption{האנרגיה הפנימית וקיבול החום של גז בוז אידיאלי (חישוב נומרי מדויק): (סעיף~\textenglish{(a)}) האנרגיה המנורמלת $E / (N k_B T_c)$ (כחול) עולה כ-$T^{5/2}$ מתחת ל-$T_c$ ומתקרבת אסימפטוטית מתחת לקו הגז האידיאלי הקלאסי $\frac{3}{2} T / T_c$ (אפור מקווקו); (סעיף~\textenglish{(b)}) קיבול החום המנורמל $C_V / (N k_B)$ (אדום) מציג עלייה כ-$T^{3/2}$, שפיץ חד ב-$T = T_c$ שגובהו $\approx 1.926\,N k_B$ (המזכיר מעבר $\lambda$), ודעיכה מונוטונית אל גבול החלוקה השווה $\frac{3}{2} N k_B$ (אפור מקווקו).}
+\label{fig:energy_cv}
+\end{figure}
+
+טבלה~\ref{tab:bec_regimes} מסכמת את כל הגדלים התרמודינמיים של גז בוז אידיאלי בתלת-ממד בשלושת תחומי הטמפרטורה.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{R{4.3cm} R{4.1cm} R{4.5cm} R{2.5cm}}
+\toprule
+\textbf{גבול קלאסי ($T \gg T_c$)} & \textbf{נקודה קריטית ($T = T_c$)} & \textbf{פאזת עיבוי ($T < T_c$)} & \textbf{גודל פיזיקלי} \\
+\midrule
+$\xi \simeq \frac{\langle N \rangle \lambda_T^3}{g_0 V} \ll 1$ & $\xi \to 1^-$ ($\mu \to 0^-$) & $\xi = 1 - \mathcal{O}(N^{-1}) \to 1^-$ & פליטות $\xi = e^{\beta\mu}$ \\
+$0$ & $0$ (רציף, שבר נגזרת) & $1 - \bigl(\frac{T}{T_c}\bigr)^{3/2}$ & שבר עיבוי $\frac{\langle N_0 \rangle}{\langle N \rangle}$ \\
+$\langle N \rangle$ & $\langle N \rangle = \frac{g_0 V}{\lambda_{T_c}^3}\zeta(3/2)$ & $\langle N \rangle \bigl(\frac{T}{T_c}\bigr)^{3/2}$ & מעוררים $\langle N_{\mathrm{ex}} \rangle$ \\
+$-\langle N \rangle k_B T$ & $-\frac{\zeta(5/2)}{\zeta(3/2)}\langle N \rangle k_B T_c$ & $-\frac{g_0 V}{\lambda_T^3} k_B T \zeta(5/2) + g_0 k_B T \ln(1-\xi)$ & פוטנציאל $\Psi$ \\
+$\frac{3}{2}\langle N \rangle k_B T$ & $\approx 0.770\,\langle N \rangle k_B T_c$ & $\frac{3}{2}\frac{\zeta(5/2)}{\zeta(3/2)}\langle N \rangle k_B T \bigl(\frac{T}{T_c}\bigr)^{3/2}$ & אנרגיה $E(T)$ \\
+$\frac{3}{2}\langle N \rangle k_B$ & $\approx 1.926\,\langle N \rangle k_B$ (שפיץ) & $\approx 1.926\,\langle N \rangle k_B \bigl(\frac{T}{T_c}\bigr)^{3/2}$ & קיבול חום $C_V(T)$ \\
+\bottomrule
+\end{tabular}
+\caption{סיכום התנהגותם של הגדלים התרמודינמיים של גז בוז אידיאלי תלת-ממדי בפאזת העיבוי, בנקודה הקריטית ובגבול הקלאסי.}
+\label{tab:bec_regimes}
+\end{table}
+
+\begin{rulebox}[breakable=false]{תמצית פיזיקלית: מן האכלוס המיקרוסקופי אל החתימה המקרוסקופית}
+התנהגותו של קיבול החום — השפיץ הבלתי רגיל ב-$T_c$ והירידה מתחתיו כ-$T^{3/2}$ — היא החתימה הניסיונית של תופעה קוונטית טהורה ברמה המיקרוסקופית: מעבר ממצב שבו אכלוס כל רמת אנרגיה זניח בפני עצמו אל פאזה שבה מצב היסוד הבודד מאכלס שבר מקרוסקופי מן המערכת. בכך נשלמת תמונת הגזים הקוונטיים האידיאליים — מהיערמות פרמיונית מעלה אל עיבוי בוזוני במצב היסוד — ונסללת הדרך לניתוח מעברי פאזה הנובעים מאינטראקציות, ובמרכזם מודל איזינג.
+\end{rulebox}
+
+\end{document}

@@ -1,0 +1,176 @@
+[00:00:00]
+[Lecturer]: Good morning everybody. We will continue our treatment of the canonical ensemble. I remind you where we stopped. So first of all, for microcanonical ensemble, we assume the following: that the energy is constant. This constant energy implies that we have a very harsh constraint in our system, and every problem becomes a hard combinatorial problem because many constituents have to satisfy this extremely harsh constraint. On the other hand, what we've done in the canonical ensemble, we get rid of this hard constraint, and we said that: canonical ensemble.
+
+[00:01:00]
+[Lecturer]: We said $E$ is not constant. Our system can exchange energy with the reservoir—so this is our system, this is our heat bath, reservoir—and the prominent thing about the canonical ensemble is that the temperature is constant. So, constant temperature. What this implies is that, A, we don't have a very harsh constraint. That can sound a little bit of—yeah, that's good, less constraints is usually a less harder problem. But the energy is not constant, so how the energy is... well, we have to have a constant energy in our system! So the total energy in the heat bath and our system is constant, and we're using microcanonical ensemble for the whole system, and this is how we derived
+
+[00:02:10]
+[Lecturer]: the equations for the probabilities to occupy each given state. So $P_i = \frac{1}{Z} e^{-\beta E_i}$. The moment that we have the energy of each state—state with energy $E_i$, the probability to be in this state, to occupy state $i$—okay, where $Z$ is the partition function, and equals the summation over all states, $e^{-\beta E_i}$. Okay.
+
+[00:03:00]
+[Lecturer]: So we don't have constant energy, we have many energies. The system is never sitting in any given specific energy, right? It can transit from different energies accessible to it. What helps it to actually exchange the energy and modify its energy? The constant temperature. Due to the constant temperature, there are some fluctuations, so some of the energy gets out to the heat reservoir, some of the energy gets in, and this is why the energy is not conserved. And we now have a probabilistic description of everything—a microscopical probabilistic description. Find me the microscopical states, associate with each state the energy, and here you have the probabilities.
+
+[00:03:45]
+[Lecturer]: How you connect it to the macroscopical description of thermodynamics? We have the following equations: $F = -\frac{1}{\beta} \ln Z$. For example, we derived that the energy, which is the average energy, equals to $-\frac{\partial}{\partial \beta} \ln Z$. Okay. So the moment that you compute the partition function, you're done. Right? You know the probabilities, you know the free energy, you know the energy, everything is clear. So the road is always somehow to find a way to compute the partition function. Okay. So this is basically where we stopped.
+
+[00:04:30]
+[Lecturer]: Now we'll describe the only way we know to compute the partition function—except some examples where you have additional ways—but usually we always need to perform something that is called factorization. And now I'll describe to you—we've seen a specific example of this factorization—now I'll describe to you what exactly this factorization means. Factorization in general words means we want to describe the system as if it is constituted by particles which are independent.
+
+[00:05:10]
+[Lecturer]: Okay. So, factorization of the partition function. Again, the partition function is $Z = \sum_i e^{-\beta E_i}$. Don't remember? $\beta = \frac{1}{k_B T}$. Okay.
+
+[00:05:50]
+[Lecturer]: Now, the next step is to write down this energy as a sum of many different energies of different particles or different entities that we have in our system. We say that the energy $E_i$ is what? So let's look at the different energies of the different particles. So we have particle 1, and it's going to be in state $i$, and we have a particle 2, and it's going to be in state $i$, and we have a particle 3, and it's also going to be in state $i$, okay, and eventually we have a particle $N$, and it's going to be in state $i$.
+
+[00:06:45]
+[Lecturer]: What exactly are particles? Who they are, what are their names, what are their colors—we don't care. Okay, so it's just a mathematical description of whatever we have. So the first assumption in our way to factorize anything is that we have to write—let's write it in red—so the assumption is that we have, or we need, to write our energy as a sum of energies of the different particles. Okay, so this is the first assumption.
+
+[00:07:25]
+[Lecturer]: You can say, "Stas, it's always like that because the energy is extensive," but it doesn't have to be like that. Why? Because, well, maybe there is some sort of interactions between those particles. So maybe there are terms where there are multiplications between the energies of particle number 1 and particle number 3. Okay. So if you write this in this multiplicative way, it's not good. So this whole factorization approach says: write down, find the particles, find a description such that—I don't really care how you call those particles—but whatever you do, write down your energy as a sum of different energies. And those energies are the energies of your particles, so-called particles. So this is the first assumption.
+
+[00:08:15]
+[Lecturer]: The second assumption—so this is additivity. The second assumption is independence. All the energies $E_j^i$ are independent. Independent. Okay, so the second assumption is independence. Second: independence. What I mean by this independence?
+
+[00:09:05]
+[Lecturer]: And this is the second assumption: independence means that when I'm looking at my additive representation, I'm saying this energy can have whatever value, okay, and it doesn't really care—or it doesn't care at all—what value is in $E_2$, or what value is in $E_3$, and what value is in $E_N$. So all these different particles have different energies, and those energies are independent of each other. One particle can have $37 k_B T$, and $E_N$ is going to have $6 k_B T$. They don't care about each other at all. Okay. So this is the independence part.
+
+[00:09:50]
+[Lecturer]: Two assumptions. Those two assumptions make everything as if we are looking at an ideal gas. Ideal gas representation. Right? So what is an ideal gas? You put particles in a box, you say, "What is the energy of the gas?" You count all the kinetic energies of the particles, so your total energy is just the sum of the different kinetic energies of all the particles. This is assumption number one.
+
+[00:10:25]
+[Lecturer]: Now, each of those different particles can have a different energy. They do not interact with each other, so they have completely different energies. They don't care about each other, okay? So this is assumption number two. This is why I call this—not just I, this is the ideal gas representation. Now, it doesn't mean that we have indeed non-interacting particles. The idea is: look at your system and find a way to represent it—using new coordinates, using some associations between different molecules, whatever you want—but find a way to represent it as an ideal gas: additivity and independence.
+
+[00:11:10]
+[Lecturer]: Okay. So what does this factorization mean? Eventually, we need to compute this function, right? This is $Z$. $Z$ is counting over all the possible states of my system, right? So I can write down: what is a state?
+
+[00:11:40]
+[Student]: Questions?
+[Lecturer]: Yes.
+[Student]: $E_i$ means $E_{\text{total}}$?
+[Lecturer]: So $E_i$—what, this guy? So this is the total... I will describe exactly what it is now. Right. So what is $E_1$? $E_1$—I'm looking at all the different energies, so $E_1$, first of all, I'm looking at the energy of the first particle at state $i$. So you're right, this is $E_{\text{total}}$. Those are the different energies, okay, that correspond to... ah, this is a naughty—I understand your question now.
+
+[00:12:20]
+[Lecturer]: So what we will do: try to write it down like this: $E_1^i$ and $E_2^i$ and $E_3^i$ and $E_N^i$. So $E_i$ signifies the total energy of the system in state $i$. $E_1^i$—particle 1, superscript $i$—is the energy of particle number 1 at state $i$. Right? So I will write it down: $E_j^i$—number of the particle, identity of the particle.
+
+[00:13:15]
+[Student]: Shouldn't it be $E_j^i$?
+[Lecturer]: Ah, it doesn't matter. Why does it matter if it's $ij$ or $ji$? The state of the system.
+[Student]: But what do you mean by "state of..."?
+[Lecturer]: Exactly now—that's what I'm going to describe to you, what exactly is a state.
+
+[00:13:40]
+[Lecturer]: So state, for me, state $i$, is the energy—or is always defined by the energy. Right? So $E_i$ is the state number $i$. In state number $i$, what I mean by state is that I'm looking at the representation of all my system, or all my particles, and I'm saying: well, I have $E_1^i$, and I have $E_2^i$, and I have $E_3^i$... so I'm looking at a combination, or vector if you like, of all the different energies of all the different particles, okay? This is 2, this is 3, this is $N$.
+
+[00:14:35]
+[Lecturer]: So the state $i$ is described when particle number 1 has energy $E_1^i$, when particle number 2 has energy $E_2^i$, when particle number 3 has energy $E_3^i$, etc., etc., etc. This is exactly my state. So I choose a vector of energies, all right? I put here specific numbers accessible to each and single particle, right, and I call this a state with a given specific energy.
+
+[00:15:10]
+[Lecturer]: Right. There can be some sort of degeneracy, right? So what I mean by degeneracy? There can be two different states—so for example, I can switch $E_1^i$ and $E_2^i$. They can have exactly the same numbers. It's going to create exactly the same energy, but the two states will differ, right, because the vectors are different. So the state is defined by a very specific vector of all the different energies of all the different particles, okay? The energy is just the sum of all of those different energies. So the degeneracy can come from different vectors that correspond to exactly the same sum.
+
+[00:16:00]
+[Lecturer]: Now, what I'm doing over here in constructing the partition function $Z$ is I'm taking the first state, which corresponds to a very specific set of numbers. I sum up all those numbers, okay, and I'm putting them into $E_1$. Right? Then I choose the second state by some combination of all the different numbers that I have over here, right? And I'm putting them all together, and I have $E_2$, and this is $e^{-\beta E_2}$. $E_1$ and $E_2$ can be exactly the same number! All right? It can be exactly the same number. But I'm counting not on the different energies, I'm counting on the different states of the system—different representations of this vector that I wrote over here.
+
+[00:16:55]
+[Lecturer]: And I'm continuing this summation, and I'm summing over all the possible states. $E_i$ here is the energy of each state; there can be some sort of degeneracy. Okay. So I have to count over all the possible representations of this vector. Now, how I have to count depends, right? I have to count all the possible values of $E_1$ (this guy), all the possible values of $E_2$, all the possible values of $E_3$, all the possible values of $E_4$, etc., etc., etc.
+
+[00:17:40]
+[Lecturer]: What if I tell you the following thing? Let's perform this summation: $Z = \sum_i e^{-\beta E_i}$. And I'll do the following thing: I'm summing over all the possible states, and instead of $e^{-\beta E_i}$, I will write $E_1^i + E_{\text{everything else}}$. Everything else. What is $E_{EE}$? The energy of all the particles except the first one. Okay? So I split my system into two: the first particle, and the rest.
+
+[00:19:05]
+[Lecturer]: Now, I have to sum up over all the possible representations of the different vectors. Now, what I'm suggesting to do is to perform the summation in the following way: let's first sum up—let's keep the $E_{\text{everything else}}$ constant, okay? Let's choose a very specific representation of all of those guys, all right? And just modify the energies of the first particle.
+
+[00:19:40]
+[Lecturer]: So what is going to happen? So it is:
+$Z = \sum_{\text{all states of } EE} \sum_{\text{states of 1st particle}}$
+Can I do that? I have a total summation, and I separate it into two sums: let's count first the values of this guy, and then afterwards count all the different values of that guy. So it is $e^{-\beta (E_1^i + E_{EE}^j)}$. I call it $j$; $j$ is going to be upwards.
+
+[00:21:10]
+[Lecturer]: So what happens? So I have $\sum_{\text{all states of } EE}$. Now look at this guy. This is just a sum. So I'm having:
+$e^{-\beta (E_1^1 + E_{EE}^j)} + e^{-\beta (E_1^2 + E_{EE}^j)} + e^{-\beta (E_1^3 + E_{EE}^j)} + \cdots$
+Right? So I'm just keeping this part constant, and I'm just modifying the energy of the first particle over here.
+
+[00:22:20]
+[Lecturer]: Okay. So if those are constants, I will rewrite them in the following way:
+$\sum_{\text{all states of } EE}$
+And here I have—this is an exponent of a sum. An exponent of a sum is just a multiplication. So I have:
+$e^{-\beta E_1^1} e^{-\beta E_{EE}^j} + e^{-\beta E_1^2} e^{-\beta E_{EE}^j} + e^{-\beta E_1^3} e^{-\beta E_{EE}^j} + \cdots$
+
+[00:23:40]
+[Lecturer]: Now notice something: this—because I'm keeping the state of everybody else constant—this is exactly like this, and exactly like this. So I have a constant prefactor in this sum in the parentheses that multiplies each and every term in this very long sum that can actually be infinite. So I'm taking this constant prefactor out. I'll have $e^{-\beta E_{EE}^j}$...
+
+[00:24:10]
+[Lecturer]: ...factor out. I'll have $e^{-\beta E}$ of everybody else in some state $i$, and I'm summing up over all the possible states $i$—now it is all states of everybody else. And here I have what I have: $e^{-\beta E_{11}} + e^{-\beta E_{12}} + \dots$. What is this sum?
+
+[00:24:55]
+[Student]: It's the partition function of the individual particle.
+[Lecturer]: Exactly. So this is $Z_1$. It is a summation over—let's call it $j$, right—$e^{-\beta E_{1j}}$. So I'm looking at all the different states of one single particle, and I'm computing here the partition function of this one single particle. Now, this is a constant. Due to my independence assumption, I can perform all those steps, and the $Z_1$ is completely independent of all the different states of everybody else, right? I counted over all possible values of $E_1$ over here; they are completely independent of all the different other values. So this $Z_1$ is not dependent on all the different other guys here.
+
+[00:25:55]
+[Lecturer]: So what I obtained, I obtained the following: $Z = Z_1$ multiplied by the summation over all states of everybody else, right, $e^{-\beta E_{\text{everybody else}, i}}$. Great, right? So $Z_1$ is the partition function of the first particle. This is the partition function of everybody else, so I can write it down: $Z = Z_1 \cdot Z_{\text{everybody else}}$.
+
+[00:26:45]
+[Lecturer]: Great. Now, let's perform this once again. $Z$ of everybody else...
+[Student]: Is just $Z_2$ times $Z$ of everybody else.
+[Lecturer]: Exactly. I'm looking at what is $Z$ of everybody else. I have to look on what is the $E_{\text{everybody else}, i}$. It's represented by a vector. Now we start with $E_{2i}$, and $E_{3i}$, and $E_{4i}$, so all the different particles up to $E_{Ni}$—all the different particles except particle number one. Now I'm doing the same trick again. It's a one-trick pony, right? You're doing this all over again: "Oh, what is $Z_E$? Let's—this is just summing all the different values of this $E_2, E_3, E_4$ up to $E_N$. Well, how are we going to sum it? Let's again sum only on the values of $E_{2i}$." And that's it. So when I'm doing this summation over the values of $E_{2i}$, it gives me that $Z$ of everybody else equals to $Z_2$ times $Z$ of everybody else, everybody else. Okay? And what is $Z_2$? $Z_2$ is just a summation over $i$ of $e^{-\beta E_{2i}}$. You just sum up over all the different values of $E_2$. That's it.
+
+[00:28:40]
+[Lecturer]: Now I do it again. I look on the $Z$ of everybody else of everybody else. That's going to be exactly like this guy, just without the first part of the vector. And I do this trick again and again and again. Eventually, what we obtain? We obtain that $Z = Z_1 \cdot Z_2 \cdot Z_3 \cdots Z_N$. We look on each different particle inside our system, and we compute the partition function for this particle.
+
+[00:29:30]
+[Lecturer]: Now, this is factorization. I remind you that factorization is the only trick that we're going to see in this class—and if you go to advanced statistical mechanics, probably over there too, most of the time, until we reach something that's called renormalization group. It's the only trick that we usually perform in order to compute the partition function. The partition function encodes in it all the information that we have to know to compute something—anything—about the system. And the only way that we're going to learn how to compute the partition function is by performing this factorization trick.
+
+[00:30:20]
+[Lecturer]: So all of physics—all of physics—is how we take a given system which looks complicated, which looks interacting, where the particles somehow depend on each other strongly, and how we're going to transform this complicated system into an ideal gas representation. That's the whole physics, always, almost in any class that you learn, and it's also the same over here. Two caveats: eventually, it's hard—really hard sometimes—to represent the system as an additive sum of different particles, and that those particles are independent. It's hard to find this representation. Okay? So this is what makes statistical mechanics hard sometimes.
+
+[00:31:10]
+[Lecturer]: Now another thing that we have over here is the following. Do you remember how we developed this canonical ensemble representation? We had a very strong assumption, because otherwise it won't work. And the assumption was: we have a system, right, and we have a heat bath, and there was an exchange of energy between the system and the heat bath, and we have some constant $T$ which is defined for a macroscopic system. But the whole idea for everything over here was that everything is macroscopic. All the descriptions, all the derivations—go back to your notebooks, you'll see that we always do something which is not really applicable to one system, because we apply thermodynamics, which is applicable to a large system, a macroscopic system.
+
+[00:32:30]
+[Lecturer]: And what am I doing here with this factorization? I'm saying, "Well, forget about the macroscopic property of the system. Focus on one single particle at a time. Compute its partition function." What is a partition function for one single particle, right? The partition function is a creature that we obtain by using a macroscopic description of everything, and now I'm saying, "Well, forget about it, throw it out of the window, look on one single particle—a microscopic description."
+
+[00:33:10]
+[Lecturer]: So how can we do that? Is it okay? And the answer is yes, because we haven't done anything wrong mathematically. And actually, when you're looking at a system like an ideal gas, you don't care if it's one particle or many particles, right? You don't really care. As long as this math is correct, okay, you've done everything right. You haven't broken any assumptions. Although it's a little bit strange to compute the partition function of a single particle, because all your assumptions were based on some sort of macroscopic statistical physics, right, and large systems. But due to this independence, it's fine. Only due to the independence; otherwise, this procedure can't survive.
+
+[00:34:00]
+[Lecturer]: So it's fine to go into the microscopic description of each single particle, as long as the particles are independent. Now, usually, what you have is that the particles are not just independent; they have very, very similar properties. So when the properties of the particles are similar, $Z = Z_1^N$. That's it. Because this multiplication is just taking $Z_1$ to the power of $N$, because $Z_1 = Z_2 = Z_3 = \dots = Z_N$.
+
+[00:35:05]
+[Lecturer]: I won't discuss something called the Gibbs paradox. If you know what it is, forget about it for a while; if you don't know, it's fine. So for us, $Z$ is just $Z_1^N$, right? So now we are capable of computing almost any problem. Almost any problem. The procedure for the canonical ensemble is much easier than the microcanonical ensemble. So the algorithm—if you remember I wrote an algorithm for how to solve problems in the microcanonical ensemble—the algorithm for the canonical ensemble is:
+
+[00:35:55]
+[Lecturer]: 1. Set constant $T$. Your temperature is set to something. You can maybe modify it later, but set temperature. You can afterwards change it and modify it, but you set the temperature.
+2. Write down the energy in additive form. Your energy at each given state $i$ is $E_{1i} + E_{2i} + \dots + E_{Ni}$.
+3. Make sure that all the $E_{ij}$ and $E_{kl}$ are independent when $k \neq i$. Okay? So you have different particles, and you need that all the different energies of $E_i$ and $E_j$ are independent.
+
+[00:37:30]
+[Lecturer]: Step number 4: For each particle $j$, compute $Z_j = \sum_{\text{all states}} e^{-\beta E_{ji}}$.
+Step number 5: $Z = \prod_{j=1}^N Z_j$.
+Step number 6 (if you wish, you don't have to): you finished. Because the moment that you have the partition function, you're done. The goal is to compute the partition function. Out of the partition function, everything is known: probabilities, the transition to free energy—everything is known the moment that you have written this guy over here.
+
+[00:38:55]
+[Lecturer]: Now, in the three or four minutes that we've got left, let's compute the same example that we've solved with the two-state model. Okay? So I remind you: we have a box of particles. All those particles are independent of each other. And for each particle, the energy spectrum is either $0$ or $\epsilon$. Those are the two states. Okay. So we want to find what we have found over there—I don't remember if we found the free energy or we found the heat capacity—but for our purposes, we need to find the partition function, because out of the partition function, you can compute whatever you like.
+
+[00:40:15]
+[Lecturer]: So first of all, we set a constant $T$. $T$ is some specific value, constant. Write down the energy in additive form. Okay, this is easy because all the particles are independent, and the total energy is just the sum of all the different particles: $E = E_{1i} + E_{2i} + \dots + E_{Ni}$. Great. Are they independent? Step number three. They are independent by construction, right? So it was provided to me that all the particles inside my box for this two-state model are completely independent. Great. So this is one done, two done, three done.
+
+[00:41:05]
+[Lecturer]: For each particle $j$, compute $Z_j$. Okay. Each particle—how many states does it have? Two, just two states, right? So if each particle has two states, $Z_j = e^{-\beta \cdot 0}$—what is the first state? The energy of the first state is zero, so $e^{-\beta \cdot 0}$. What is the second state?
+[Student]: $e^{-\beta \epsilon}$.
+[Lecturer]: $e^{-\beta \epsilon}$, you're absolutely right. Now, all the different particles have exactly the same properties. So $Z_1 = Z_2 = Z_3 = \dots = Z_N$. This means that $Z$, the partition function, is just $Z_1^N$. All right. So $Z = (1 + e^{-\beta \epsilon})^N$.
+
+[00:42:15]
+[Lecturer]: If you want to compute anything, right, if you want to compute anything, you go and say, "Well, the free energy is $F = -\frac{1}{\beta} \ln Z$." In our case, $F = -\frac{1}{\beta} N \ln(1 + e^{-\beta \epsilon})$. You know everything that everyone needs to know about thermodynamical properties. If you want to compute anything, you take the respective derivative of the free energy with respect to whatever coordinate that you want, and you're done. Okay? Easy peasy. We worked something like half an hour, a little bit more, for the two-state problem with all these Stirling approximations, etc., etc.—it was extremely long. Here it's extremely easy.
+
+[00:43:15]
+[Lecturer]: But what is much more important: the microcanonical ensemble approach is not scalable. If I want to solve the same problem in a microcanonical way where I have $0, \epsilon_1, \epsilon_2$, I am in big trouble because this combinatorial problem of setting all the different particles in all the different states is hard. Microcanonical is a hard approach. In our case, well, you add an additional energy? The only thing that I'm going to do is modify this guy from $\epsilon$ to $\epsilon_1$, and add an additional state $e^{-\beta \epsilon_2}$, and I'm done. That's it. That's the whole story. So you add something a little bit more, the approach or the difficulty is almost exactly the same. Nothing changes. So this is the great advantage of the canonical ensemble.
+
+[00:44:15]
+[Lecturer]: We're done for today. We'll continue to another interesting example of the canonical ensemble tomorrow. I have a question for you before you go out free. The quiz is next week on Wednesday, right? Wednesday. So I got several emails from people that it's very, very hard for you to get up very, very early and arrive here at 8:00 AM. My suggestion, after some discussions with the TAs maybe, is to move it to the lecture time on Tuesday at 12:00, and I'll have an additional lecture on some Wednesday morning for whoever cannot arrive at such an early time. What do you say?
+[Student]: Yes!
+[Lecturer]: Yes? There is a general agreement with that? Okay. So I'll try to speak with Nirit, and I'll speak to Nirit about that, and if we can find another classroom—because this classroom is going to be too small; you are around 120 students in the class registered, this class is about 110, and usually on the quiz a lot more people arrive. So if we will find another classroom, that's what we will do. All right, see you all tomorrow.
+
+[00:45:40]
+[Student]: (chatting in Hebrew while packing up) אפשר לשאול שאלה?
+[Lecturer]: כן.
+[Student]: השאלה היא שדרשת פיתוח... דרשת הסבר...
+[Lecturer]: בעזרה, כולם בלתי תלויים...

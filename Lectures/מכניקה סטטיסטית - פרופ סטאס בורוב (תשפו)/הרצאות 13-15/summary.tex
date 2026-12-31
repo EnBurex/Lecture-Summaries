@@ -1,0 +1,750 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{13--15}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=mhMWSTR3TlQ}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 13–15: מודל דיביי למוצקים, צפיפות מצבים וקיבול חום}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlthirteen}{https://www.youtube.com/watch?v=mhMWSTR3TlQ}
+\newcommand{\urlfourteen}{https://www.youtube.com/watch?v=iXc7Me3qGRw}
+\newcommand{\urlfifteen}{https://www.youtube.com/watch?v=0H04fzxYzHE}
+\newcommand{\tsthirteen}[1]{\timestampfor{\urlthirteen}{L13}{#1}}
+\newcommand{\tsfourteen}[1]{\timestampfor{\urlfourteen}{L14}{#1}}
+\newcommand{\tsfifteen}[1]{\timestampfor{\urlfifteen}{L15}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{מודל דיביי למוצקים: צפיפות מצבים וקיבול חום}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{מן הסכום הבדיד אל צפיפות המצבים:} לכסון ההמילטוניאן ההרמוני של גביש תלת-ממדי מניב $3N$ אופני תנודה עצמיים בלתי תלויים (\textbf{פונונים}) בעלי תדירויות שונות $\omega_i$, ולכן $Z = \prod_{i=1}^{3N} Z(\omega_i)$ ו-$F = -\frac{1}{\beta}\sum_{i=1}^{3N}\ln Z(\omega_i)$. בהנחת ספקטרום צפוף ($\Delta\omega \to 0$) מחליפים את הסכום באינטגרל $F = -\frac{1}{\beta}\int_0^{\omega_D} \ln Z(\omega)\,D(\omega)\,d\omega$, כאשר $D(\omega) = \frac{d\Omega(\omega)}{d\omega}$ היא \textbf{צפיפות המצבים}.
+  \item \textbf{גלים עומדים וצפיפות המצבים בממד $1$ ובממד $3$:} הפונונים מתוארים כגלים עומדים חסרי דעיכה המקיימים תנאי שפה בקופסה: בממד אחד $k = \frac{n\pi}{L}$ מניב $\Omega_{\mathrm{1D}}(k) = \frac{kL}{\pi}$ ו-$D_{\mathrm{1D}}(\omega) = \frac{L}{\pi}\frac{dk}{d\omega}$; בשלושה ממדים ספירת נקודות הסריג בשמינית הכדור החיובית ($n_x, n_y, n_z \in \mathbb{N}$) מניבה $\Omega_{\mathrm{3D}}(k) = \frac{Vk^3}{6\pi^2}$ וצפיפות מצבים לענף קיטוב יחיד $D_1(\omega) = \frac{V}{2\pi^2}k^2\frac{dk}{d\omega}$.
+  \item \textbf{יחס הנפיצה הליניארי ותדירות דיביי:} תחת קירוב אלסטי ליניארי $\omega(k) = c k$ וסיכום שלושת הקיטובים (אורכי אחד ושניים רוחביים עם מהירות אפקטיבית $\frac{3}{c^3} = \frac{1}{c_l^3} + \frac{1}{c_{t_1}^3} + \frac{1}{c_{t_2}^3}$) מתקבלת צפיפות המצבים $D(\omega) = \frac{3V}{2\pi^2 c^3}\omega^2$. דרישת שימור מספר דרגות החופש $\int_0^{\omega_D} D(\omega)\,d\omega = 3N$ קובעת את תדירות הקיטעון: $\omega_D = \left(\frac{6\pi^2 N c^3}{V}\right)^{1/3}$.
+  \item \textbf{האנרגיה הפנימית וקיבול החום של דיביי:} הצבת פונקציית החלוקה הקוונטית של מתנד הרמוני $Z(\omega) = (1 - e^{-\beta\hbar\omega})^{-1}$ וגזירה לפי $\beta$ ולפי $T$, ולאחריהן החלפת משתנה חסרת ממד $u = \frac{\hbar\omega}{k_B T}$, מרכזות את מלוא התלות בטמפרטורה בגבול האינטגרציה העליון:
+  $C_V = \frac{3V k_B^4}{2\pi^2 c^3 \hbar^3} T^3 \int_0^{\hbar\omega_D/(k_B T)} \frac{u^4 e^u}{(e^u - 1)^2}\,du$.
+  \item \textbf{חוק $T^3$ וחוק דולונג–פטי:} בגבול הטמפרטורות הנמוכות ($T \to 0$) הגבול העליון שואף לאינסוף, האינטגרל מתכנס לקבוע $A = \frac{4\pi^4}{15}$, ומתקבל \textbf{חוק $T^3$ של דיביי} ($C_V \propto T^3$) המתאר תנודות קולקטיביות ארוכות-גל. בגבול הטמפרטורות הגבוהות ($T \to \infty$) פיתוח האינטגרנד ל-$u^2$ משחזר במדויק את \textbf{חוק דולונג–פטי} האוניברסלי: $C_V = 3 N k_B$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת רצף והיקף:} סיכום זה ממשיך ישירות מן הנקודה שבה הסתיימה הרצאה~12 (לכסון הפוטנציאל ההרמוני של גביש והגדרת הפונונים כאופני תנודה עצמיים), ומכסה במלואן את הרצאות~13 ו-14 וכן את חלקה הראשון של הרצאה~15 (עד הדקה~\textenglish{00:23:55}) — עד לסיום המלא של מודל דיביי למוצקים. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~13 (\textenglish{L13}), בהרצאה~14 (\textenglish{L14}) או בהרצאה~15 (\textenglish{L15}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.2pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+מספר החלקיקים בגביש ומספר דרגות החופש המרחביות הכולל & $N,\; 3N$ \\
+אורך דופן הקופסה ונפח המוצק התלת-ממדי ($V = L^3$) & $L,\; V$ \\
+הסטות החלקיקים מנקודת המינימום של הפוטנציאל ומטריצת הנגזרות השניות ($3N \times 3N$) & $\vec{\xi},\; A_{ij} = \frac{1}{2}\left.\frac{\partial^2 U}{\partial x_i \partial x_j}\right|_{\min}$ \\
+מטריצת הווקטורים העצמיים של $A$ וקואורדינטות הפונונים (אופני התנודה העצמיים) & $S,\; z_i$ \\
+תדירות זוויתית של אופן תנודה (פונון) ופונקציית החלוקה החד-פונונית שלו & $\omega,\; \omega_i,\; Z(\omega)$ \\
+פונקציית החלוקה הקאנונית הכוללת, אנרגיית הלמהולץ והאנרגיה הממוצעת & $Z,\; F,\; E = \langle E \rangle$ \\
+טמפרטורה מוחלטת, קבוע בולצמן והטמפרטורה ההופכית $\beta = \frac{1}{k_B T}$ & $T,\; k_B,\; \beta$ \\
+מספר המצבים (הגלים העומדים) המצטבר עד לתדירות $\omega$ (או עד לווקטור גל $k$) & $\Omega(\omega),\; \Omega(k)$ \\
+פונקציית צפיפות המצבים ($D(\omega) = \frac{d\Omega}{d\omega}$) וצפיפות המצבים לענף קיטוב יחיד & $D(\omega),\; D_1(\omega)$ \\
+אורך גל, וקטור גל $\vec{k} = (k_x, k_y, k_z)$ וגודלו $k = |\vec{k}| = \frac{2\pi}{\lambda}$ & $\lambda,\; \vec{k},\; k$ \\
+מספרים שלמים חיוביים הממספרים גלים עומדים ($n_x, n_y, n_z \in \{1,2,3,\dots\}$) & $n,\; (n_x, n_y, n_z)$ \\
+מהירויות הגלים האורכי והרוחביים ומהירות הקול האפקטיבית של דיביי & $c_l,\; c_{t_1},\; c_{t_2},\; c$ \\
+וקטור הגל, התדירות והטמפרטורה של דיביי ($T_D = \frac{\hbar\omega_D}{k_B}$) & $k_D,\; \omega_D,\; T_D$ \\
+המשתנה חסר הממד $u = \frac{\hbar\omega}{k_B T}$, הגבול העליון $u_D = \frac{\hbar\omega_D}{k_B T}$ והקבוע $A = \frac{4\pi^4}{15}$ & $u,\; u_D,\; A$ \\
+קיבול החום בנפח קבוע ($C_V = \frac{\partial E}{\partial T}$) & $C_V$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: FROM PHONON HAMILTONIAN TO CONTINUOUS SPECTRUM & 1D STANDING WAVES
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מהמילטוניאן הפונונים אל הספקטרום הרציף וגלים עומדים בחד-ממד}
+
+מודל איינשטיין סיפק הסבר קוונטי ראשון לירידת קיבול החום של מוצקים בטמפרטורות נמוכות ושחזר את חוק דולונג–פטי בטמפרטורות גבוהות, אולם ניבויו בגבול $T \to 0$ (דעיכה מעריכית $C_V \propto e^{-\hbar\omega/(k_B T)}$) נכשל בהתאמה למדידות הניסיוניות, המראות התנהגות חזקתית אוניברסלית $C_V \propto T^3$. פרק זה פותח את הפיתוח השיטתי של \textbf{מודל דיביי (\textenglish{Debye Model})}: מעבר מאוסף של $3N$ אופני תנודה בדידים בעלי תדירויות לא ידועות אל תיאור רציף באמצעות פונקציית צפיפות מצבים $D(\omega)$, וגיבוש האלגוריתם לספירת מצבים של גלים עומדים במערכת חד-ממדית.
+
+\subsection[ממודל איינשטיין אל פונונים בעלי תדירויות שונות]{ממודל איינשטיין אל פונונים בעלי תדירויות שונות\tsthirteen{00:00:00}}
+
+נקודת המוצא של מודל דיביי היא סריג גבישי תלת-ממדי בן $N$ חלקיקים (אטומים) המקיימים ביניהם אינטראקציה כללית המתוארת על-ידי אנרגיה פוטנציאלית רבת-משתנים $U(x_{1,1}, x_{1,2}, x_{1,3}, \dots, x_{N,3})$. במקום להניח מראש, כבמודל איינשטיין, שכל חלקיק מתנודד בנפרד ובאופן בלתי תלוי בשכניו, שומרים את האינטראקציות והתנועות ההדדיות בין החלקיקים ומבצעים \textbf{פיתוח טיילור עד לסדר שני} סביב תצורת שיווי המשקל (המינימום) של הפוטנציאל.
+
+בהגדרת וקטור הסטיות מן המינימום $\vec{\xi}$ ומטריצת הנגזרות השניות (ההסיאן) בגודל $3N \times 3N$,
+\begin{equation}
+\label{eq:hessian_matrix}
+A_{ij} = \frac{1}{2}\left.\frac{\partial^2 U}{\partial x_i \partial x_j}\right|_{\min},
+\end{equation}
+ניתן ללכסן את התבנית הריבועית באמצעות מטריצה אורתוגונלית $S$ הבנויה מהווקטורים העצמיים של $A$. המעבר לקואורדינטות החדשות $\vec{z} = S^{T}\vec{\xi}$ מפרק את ההמילטוניאן הכולל (עד כדי קבוע חיבורי חסר משמעות $U_0$) לסכום של $3N$ מתנדים הרמוניים בלתי מצומדים:
+\begin{equation}
+\label{eq:phonon_hamiltonian}
+H = \frac{1}{2}m \sum_{i=1}^{3N} \left(\dot{z}_i^2 + \omega_i^2 z_i^2\right).
+\end{equation}
+הקואורדינטות $z_i$ אינן מייצגות מיקומים של אטומים בודדים, אלא צירופים ליניאריים של תנודות אטומים רבים בגביש כולו — אלו הם הקוואזי-חלקיקים המכונים \textbf{פונונים (\textenglish{phonons})}. מכיוון שבהמילטוניאן~\eqref{eq:phonon_hamiltonian} אין איברי ערבוב ($z_i z_j$ עבור $i \neq j$), הפונונים מקיימים אדיטיביות ואי-תלות סטטיסטית מלאה, ולכן משפט הפקטוריזציה של הצבר הקאנוני תקף.
+
+עם זאת, קיים הבדל מכריע בין שני המודלים:
+\begin{itemize}
+  \item \textbf{במודל איינשטיין:} כל התדירויות זהות ($\omega_i = \omega$ לכל $i$), ולכן פונקציית החלוקה מתקבלת מהעלאה בחזקה של פונקציית חלוקה יחידה: $Z = (Z_1)^{3N}$.
+  \item \textbf{במודל דיביי:} התדירויות $\omega_i$ שונות זו מזו (נקבעות על-ידי הערכים העצמיים של המטריצה $A$), ולכן פונקציית החלוקה היא מכפלה של $3N$ גורמים שונים:
+  \begin{equation}
+  \label{eq:debye_Z_product}
+  Z = \prod_{i=1}^{3N} Z_i(\omega_i).
+  \end{equation}
+\end{itemize}
+מבחינה מעשית, עבור מוצק מקרוסקופי ($N \sim 10^{23}$) אין כל אפשרות ללכסן מטריצה מסדר $3N \times 3N$ ולמצוא במפורש את כל הערכים העצמיים $\omega_i$. לפיכך, יש להמיר את הבעיה האלגברית הבלתי פתירה בהנחות פיזיקליות מבוקרות שיאפשרו חישוב אנליטי של הגדלים התרמודינמיים.
+
+\subsection[מעבר מסכום לאינטגרל: ספקטרום רציף וצפיפות המצבים]{מעבר מסכום לאינטגרל: ספקטרום רציף וצפיפות המצבים\tsthirteen{00:08:30}}
+
+הגודל התרמודינמי היסודי הנגזר מפונקציית החלוקה הוא האנרגיה החופשית של הלמהולץ, $F = -\frac{1}{\beta}\ln Z$. הצבת המכפלה~\eqref{eq:debye_Z_product} הופכת אותה לסכום על פני כל התדירויות החיוביות (מכיוון שבהמילטוניאן~\eqref{eq:phonon_hamiltonian} מופיעה רק $\omega_i^2$, מספיק להתבונן ב-$\omega_i > 0$):
+\begin{equation}
+\label{eq:F_discrete_sum}
+F = -\frac{1}{\beta}\ln\!\left(\prod_{i=1}^{3N} Z_i(\omega_i)\right) = -\frac{1}{\beta}\sum_{i=1}^{3N} \ln Z(\omega_i).
+\end{equation}
+מכיוון שמספר המצבים $3N$ עצום, המרווח הטיפוסי בין שתי תדירויות סמוכות בספקטרום המסודר ($\omega_1, \omega_2, \omega_3, \dots$) זעיר ביותר. תחת ההנחה הפיזיקלית שספקטרום התדירויות צפוף דיו ($\Delta\omega \to 0$) עד שניתן לראותו כרציף, ממירים את הסכום~\eqref{eq:F_discrete_sum} באינטגרל על פני המשתנה הרציף $\omega$:
+\begin{equation}
+\label{eq:F_continuous_integral}
+F = -\frac{1}{\beta}\int_{\omega_{\min}}^{\omega_{\max}} \ln Z(\omega)\, D(\omega)\, d\omega.
+\end{equation}
+כאשר עוברים מסכום בדיד לאינטגרל, אין די בהחלפת $\sum_i \to \int d\omega$: יש לשקלל כל מרווח אינפיניטסימלי $[\omega, \omega + d\omega]$ במספר המצבים השוכנים בו. הגורם $D(\omega)$ הוא \textbf{פונקציית צפיפות המצבים (\textenglish{density of states})}, המוגדרת כגבול היחס בין מספר המצבים במרווח $\Delta\omega$ לרוחב המרווח:
+\begin{equation}
+\label{eq:dos_limit_def}
+D(\omega) = \lim_{\Delta\omega \to 0} \frac{\text{\hebmath{מספר המצבים במרווח}}\;\Delta\omega}{\Delta\omega},
+\end{equation}
+כך ש-$D(\omega)\,d\omega$ הוא מספר אופני התנודה (הפונונים) בעלי תדירות בתחום $[\omega, \omega + d\omega]$. המעבר מ-\eqref{eq:F_discrete_sum} ל-\eqref{eq:F_continuous_integral} מרכז את הבעיה בשלוש שאלות מוגדרות היטב: מהי הצפיפות $D(\omega)$, מהו גבול האינטגרציה התחתון $\omega_{\min}$, ומהו גבול האינטגרציה העליון $\omega_{\max}$?
+
+\subsection[אנלוגיית צפיפות המסה וגלים עומדים ללא דעיכה]{אנלוגיית צפיפות המסה וגלים עומדים ללא דעיכה\tsthirteen{00:13:58}}
+
+לכאורה נראה שהבעיה רק שינתה צורה, שכן עדיין איננו יודעים לפתור את הערכים העצמיים של המטריצה $A$. פריצת הדרך נובעת מן הפרשנות הפיזיקלית של כל אופן תנודה $z_i$: האנרגיה של פונון יחיד היא אנרגיה של מתנד הרמוני טהור, $\frac{1}{2}m(\dot{z}_i^2 + \omega_i^2 z_i^2)$, ללא חיכוך וללא איבוד אנרגיה. תנודות הרמוניות מסוג $\cos(\omega_i t)$ ו-$\sin(\omega_i t)$ המתקיימות לאורך זמן ממושך בתוך נפח סגור של מוצק ללא דעיכה אינן אלא \textbf{גלים עומדים (\textenglish{standing waves})} המקיימים את תנאי השפה של המערכת. כל גל שאינו עומד יתפזר או ייעלם בהדרגה, ולכן אופני התנודה העצמיים השורדים במערכת מזדהים עם מכלול הגלים העומדים הבלתי תלויים בתוכה.
+
+כדי למצוא את צפיפות המצבים $D(\omega)$ של הגלים העומדים, נאמץ אנלוגיה ישירה לצפיפות מסה קווית במוט חד-ממדי באורך $L$: אם צפיפות המסה היא $\rho(x)$, אזי המסה המצטברת מראשית המוט עד לנקודה $x$ היא $M(x) = \int_0^x \rho(x')\,dx'$. במצב ההפוך — שבו ידועה הפונקציה המצטברת $M(x)$ ונדרשת הצפיפות — די לגזור: $\rho(x) = \frac{dM(x)}{dx}$. באופן אנלוגי לחלוטין, נגדיר את \textbf{פונקציית הספירה המצטברת} $\Omega(\omega)$ כמספר הגלים העומדים במערכת שתדירותם מקיימת $\omega' \le \omega$:
+\begin{equation}
+\label{eq:omega_cumulative_def}
+\Omega(\omega) = \int_0^{\omega} D(\omega')\,d\omega'
+\quad\Longleftrightarrow\quad
+D(\omega) = \frac{d\Omega(\omega)}{d\omega}.
+\end{equation}
+
+\begin{rulebox}[breakable=false]{האלגוריתם למציאת צפיפות המצבים $D(\omega)$}
+במקום לחפש את התדירויות העצמיות הבודדות מתוך לכסון מטריצה:
+\begin{enumerate}
+  \item סופרים את המספר המצטבר $\Omega(\omega)$ של גלים עומדים במערכת המקיימים $\omega' \le \omega$ באמצעות תנאי השפה הגאומטריים ומספרי המצבים השלמים.
+  \item גוזרים את הפונקציה המצטברת לפי התדירות לקבלת הצפיפות: $D(\omega) = \frac{d\Omega(\omega)}{d\omega}$.
+\end{enumerate}
+\end{rulebox}
+
+\subsection[ספירת מצבים וצפיפות המצבים במערכת חד-ממדית]{ספירת מצבים וצפיפות המצבים במערכת חד-ממדית\tsthirteen{00:24:00}}
+
+כחימום המדגים את עקרון הספירה בפשטות מרבית, נתבונן תחילה במערכת חד-ממדית באורך $L$. תנאי השפה לגל עומד בעל אורך גל $\lambda$ בקטע באורך $L$ (למשל קצוות קשורים) דורש כי מספר שלם של חצאי אורכי גל ייכנס באורך $L$:
+\begin{equation}
+\label{eq:standing_wave_1d}
+\frac{L}{\lambda / 2} = n,
+\qquad n = 1, 2, 3, \dots
+\end{equation}
+נציין כי הבדידות של המספרים השלמים $n$ אינה נובעת בשלב זה ממכניקת הקוונטים, אלא מתנאי השפה של גלים קלאסיים בלבד (אם כי במכניקת הקוונטים מופיעה הקוונטיזציה של פונקציות גל מאותו מנגנון מתמטי עצמו). במעבר ממספר הגל $\lambda$ ל\textbf{וקטור הגל (\textenglish{wavevector})} $k = \frac{2\pi}{\lambda}$, כלומר $\lambda = \frac{2\pi}{k}$, מתקבל מתוך~\eqref{eq:standing_wave_1d}:
+\begin{equation}
+\label{eq:k_1d_quantization}
+\frac{2L}{2\pi / k} = n
+\quad\Longrightarrow\quad
+k = \frac{n\pi}{L},
+\qquad n = 1, 2, 3, \dots
+\end{equation}
+
+כעת נבצע את מעבר הספירה התלת-שלבי $\omega \longrightarrow k \longrightarrow n$ (איור~\ref{fig:1d_standing_waves}): בהינתן יחס נפיצה (\textenglish{dispersion relation}) מונוטוני $\omega(k)$ הקושר בין התדירות לוקטור הגל, ספירת כל הגלים העומדים המקיימים $\omega' \le \omega(k)$ שקולה לספירת כל וקטורי הגל $k' \le k$. מכיוון ש-$k' = \frac{n'\pi}{L}$ ו-$k = \frac{n\pi}{L}$, אי-השוויון $k' \le k$ שקול לאי-השוויון בין המספרים השלמים $n' \le n = \frac{kL}{\pi}$.
+
+מכיוון ש-$n'$ רץ על פני המספרים הטבעיים $1, 2, 3, \dots$ עד לערך $n = \frac{kL}{\pi}$ (לדוגמה, עבור $n=5$ יש בדיוק חמישה מצבים: $1,2,3,4,5$), מספר המצבים המצטבר בחד-ממד הוא פשוט:
+\begin{equation}
+\label{eq:omega_1d}
+\Omega_{\mathrm{1D}}\!\left(\omega(k)\right) = \frac{kL}{\pi}.
+\end{equation}
+גזירה לפי כלל השרשרת נותנת מיד את צפיפות המצבים החד-ממדית:
+\begin{equation}
+\label{eq:dos_1d}
+D_{\mathrm{1D}}(\omega) = \frac{d\Omega_{\mathrm{1D}}}{d\omega} = \frac{d\Omega_{\mathrm{1D}}}{dk}\frac{dk}{d\omega} = \frac{L}{\pi}\frac{dk}{d\omega}.
+\end{equation}
+תוצאה זו מהווה התקדמות עקרונית: בעיית הלכסון של מטריצה עצומה הצטמצמה כולה לידיעת גודל יחיד — הנגזרת $\frac{dk}{d\omega}$, הנקבעת במלואה על-ידי יחס הנפיצה $\omega(k)$ של הגלים בתווך.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Left side: 1D standing waves in box of length L
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \node[anchor=south, font=\small\bfseries, text=navy] at (2.8, 2.95) {\texthebrew{גלים עומדים בקופסה חד-ממדית ($L$)}};
+    % Fixed walls
+    \draw[thick, slate] (0, -0.15) -- (0, 2.35);
+    \draw[thick, slate] (5.6, -0.15) -- (5.6, 2.35);
+    % Mode n=1
+    \draw[slate!50, dashed] (0, 1.85) -- (5.6, 1.85);
+    \draw[navy, very thick, domain=0:5.6, samples=120] plot (\x, {1.85 + 0.42*sin(deg(pi*\x/5.6))});
+    \node[anchor=west, font=\footnotesize, text=navy] at (5.75, 1.85) {$n=1$};
+    % Mode n=2
+    \draw[slate!50, dashed] (0, 1.00) -- (5.6, 1.00);
+    \draw[burgundy, very thick, domain=0:5.6, samples=120] plot (\x, {1.00 + 0.36*sin(deg(2*pi*\x/5.6))});
+    \node[anchor=west, font=\footnotesize, text=burgundy] at (5.75, 1.00) {$n=2$};
+    % Mode n=3
+    \draw[slate!50, dashed] (0, 0.18) -- (5.6, 0.18);
+    \draw[ochre, very thick, domain=0:5.6, samples=120] plot (\x, {0.18 + 0.30*sin(deg(3*pi*\x/5.6))});
+    \node[anchor=west, font=\footnotesize, text=ochre] at (5.75, 0.18) {$n=3$};
+    % Length brace
+    \draw[<->, thick, black] (0, -0.35) -- (5.6, -0.35) node[midway, below, font=\small] {$L = n\dfrac{\lambda}{2} \;\Longrightarrow\; k = \dfrac{n\pi}{L}$};
+  \end{scope}
+
+  % Right side: 3-stage counting mapping omega -> k -> n
+  \begin{scope}[xshift=8.0cm, yshift=0cm]
+    \node[anchor=south, font=\small\bfseries, text=navy] at (2.8, 2.95) {\texthebrew{מסלול הספירה: $\omega \leftrightarrow k \leftrightarrow n$}};
+
+    % Axis 1: omega
+    \draw[->, thick, navy] (0.5, -0.1) -- (0.5, 2.35) node[above, font=\small] {$\omega$};
+    \draw[navy, thick] (0.38, 0.0) -- (0.62, 0.0) node[left, xshift=-6pt, font=\footnotesize] {$0$};
+    \draw[burgundy, thick] (0.36, 1.65) -- (0.64, 1.65) node[left, xshift=-6pt, font=\footnotesize, text=burgundy] {$\omega$};
+    \fill[navy!18] (0.44, 0.0) rectangle (0.56, 1.65);
+
+    % Arrow 1 -> 2
+    \draw[->, thick, slate] (0.95, 1.15) -- (2.15, 1.15) node[midway, above, font=\scriptsize, text=slate] {$\omega(k)$};
+
+    % Axis 2: k
+    \draw[->, thick, navy] (2.6, -0.1) -- (2.6, 2.35) node[above, font=\small] {$k$};
+    \draw[navy, thick] (2.48, 0.0) -- (2.72, 0.0) node[left, xshift=-6pt, font=\footnotesize] {$0$};
+    \draw[burgundy, thick] (2.46, 1.65) -- (2.74, 1.65) node[left, xshift=-6pt, font=\footnotesize, text=burgundy] {$k$};
+    \foreach \y in {0.33, 0.66, 0.99, 1.32, 1.65, 1.98} {
+      \fill[navy] (2.6, \y) circle (1.5pt);
+    }
+
+    % Arrow 2 -> 3
+    \draw[->, thick, slate] (3.05, 1.15) -- (4.25, 1.15) node[midway, above, font=\scriptsize, text=slate] {$n = \frac{kL}{\pi}$};
+
+    % Axis 3: n
+    \draw[->, thick, navy] (4.7, -0.1) -- (4.7, 2.35) node[above, font=\small] {$n$};
+    \draw[navy, thick] (4.58, 0.0) -- (4.82, 0.0) node[right, xshift=3pt, font=\footnotesize] {$0$};
+    \foreach \i/\y in {1/0.33, 2/0.66, 3/0.99, 4/1.32, 5/1.65} {
+      \fill[burgundy] (4.7, \y) circle (1.8pt);
+      \node[right, font=\scriptsize, text=burgundy] at (4.82, \y) {$\i$};
+    }
+    \fill[slate] (4.7, 1.98) circle (1.5pt);
+
+    \node[anchor=north, font=\footnotesize, align=center] at (2.7, -0.25)
+      {\texthebrew{ספירת שלמים $n' \le n$}\\[-1pt]$\Omega_{\mathrm{1D}}(\omega(k)) = \dfrac{kL}{\pi}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{שמאל: שלושת אופני הגל העומד הראשונים ($n=1,2,3$) במערכת חד-ממדית באורך $L$, המכתיבים קוונטיזציה של וקטור הגל $k = n\pi/L$. ימין: מסלול הספירה הממיר ספירת מצבים עד לתדירות $\omega$ לספירת וקטורי גל $k' \le k$ ולספירה ישירה של מספרים שלמים $n' \le kL/\pi$.}
+\label{fig:1d_standing_waves}
+\end{figure}
+
+\begin{aibox}[breakable=false]{הערה על תנאי שפה קשורים מול מחזוריים ואי-תלות בצפיפות}
+בפיתוח נעשה שימוש בתנאי שפה של קצוות קשורים (\textenglish{Dirichlet}), המניבים $k = \frac{n\pi}{L}$ עם מספרים שלמים חיוביים בלבד ($n \ge 1$). בספרות נהוג לעיתים להשתמש גם בתנאי שפה מחזוריים (\textenglish{Born--von Karman}), שבהם $k = \frac{2\pi m}{L}$ אך $m \in \mathbb{Z}$ מקבל גם ערכים שליליים. בגבול התרמודינמי ($L \to \infty$) שתי הבחירות שקולות לחלוטין: תנאי השפה המחזוריים מרווחים את המצבים פי~$2$ בכל ציר, אך מאפשרים את שני הסימנים $\pm$ בכל ציר (כלומר את מלוא הכדור ולא רק שמיניתו בתלת-ממד), כך שגורמי $2^d$ מצטמצמים במדויק וצפיפות המצבים $D(\omega)$ נותרת זהה.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 2: 3D DENSITY OF STATES, DISPERSION RELATION & DEBYE FREQUENCY
+% ==============================================================================
+\clearpage
+
+\section{צפיפות המצבים בתלת-ממד, יחס הנפיצה ותדירות דיביי}
+
+לאחר שביססנו את עקרון הספירה בחד-ממד, נכליל אותו אל מוצק תלת-ממדי מציאותי. בפרק זה נגזור את צפיפות המצבים הגאומטרית בשלושה ממדים באמצעות ספירת נקודות סריג בשמינית כדור במרחב המספרים השלמים, נציג את הנחת יחס הנפיצה הליניארי של דיביי ואת המקור הפיזיקלי לתדירות הקיטעון, נשקלל את שלושת ענפי הקיטוב האלסטיים, ונחלץ את תדירות דיביי $\omega_D$ מדרישת שימור דרגות החופש.
+
+\subsection[ספירת וקטורי גל בתלת-ממד: שמינית הכדור במרחב השלמים]{ספירת וקטורי גל בתלת-ממד: שמינית הכדור במרחב השלמים\tsthirteen{00:44:42}}
+
+נתבונן בקוביית מוצק תלת-ממדית שצלעותיה $L \times L \times L$ ונפחה $V = L^3$ (כך ש-$L = V^{1/3}$). וקטור הגל הוא כעת וקטור תלת-ממדי $\vec{k} = k_x\hat{x} + k_y\hat{y} + k_z\hat{z}$, וכל אחד מרכיביו מקיים בנפרד את תנאי השפה של גל עומד~\eqref{eq:k_1d_quantization}:
+\begin{equation}
+\label{eq:k_3d_quantization}
+k_x = \frac{\pi n_x}{L}, \qquad k_y = \frac{\pi n_y}{L}, \qquad k_z = \frac{\pi n_z}{L}
+\quad\Longrightarrow\quad
+\vec{k} = \frac{\pi}{V^{1/3}}(n_x, n_y, n_z),
+\end{equation}
+כאשר $n_x, n_y, n_z \in \{1, 2, 3, \dots\}$ הם מספרים שלמים חיוביים. בהנחת איזוטרופיות, יחס הנפיצה $\omega(k)$ תלוי בגודל וקטור הגל בלבד:
+\begin{equation}
+\label{eq:k_magnitude}
+k = |\vec{k}| = \sqrt{k_x^2 + k_y^2 + k_z^2} = \frac{\pi}{V^{1/3}}\sqrt{n_x^2 + n_y^2 + n_z^2}.
+\end{equation}
+
+לפי אותו עקרון ספירה ששימש בחד-ממד, מספר המצבים המצטבר $\Omega(\omega(k))$ בעלי $\omega' \le \omega(k)$ הוא מספר השלשות הטבעיות $(n_x', n_y', n_z')$ המקיימות $k' \le k$, כלומר:
+\begin{equation}
+\label{eq:octant_inequality}
+\sqrt{{n_x'}^2 + {n_y'}^2 + {n_z'}^2} \le \frac{k V^{1/3}}{\pi} \equiv R.
+\end{equation}
+אי-שוויון זה מגדיר מבחינה גאומטרית את כל נקודות הסריג השלם $(n_x', n_y', n_z')$ השוכנות בתוך כדור ברדיוס $R = \frac{kV^{1/3}}{\pi}$, אולם \textbf{באוקטנט החיובי בלבד} ($n_x', n_y', n_z' > 0$), כלומר בשמינית ($\frac{1}{8}$) מן הכדור (איור~\ref{fig:3d_octant}). מכיוון שסביב כל נקודת סריג שלם ניתן להצמיד קוביית יחידה שנפחה $1$ במרחב $(n_x', n_y', n_z')$, סך כל נקודות הסריג שווה (עד כדי תיקוני שפה זניחים בגבול $R \gg 1$) לנפח שמינית הכדור:
+\begin{equation}
+\label{eq:omega_3d}
+\Omega_{\mathrm{3D}}\!\left(\omega(k)\right)
+= \frac{1}{8}\cdot\frac{4}{3}\pi R^3
+= \frac{1}{8}\cdot\frac{4}{3}\pi \left(\frac{k V^{1/3}}{\pi}\right)^3
+= \frac{V}{6\pi^2} k^3.
+\end{equation}
+גזירה לפי $\omega$ באמצעות כלל השרשרת מניבה את צפיפות המצבים בתלת-ממד עבור ענף גלים (קיטוב) יחיד:
+\begin{equation}
+\label{eq:dos_3d_single}
+D_1(\omega) = \frac{d\Omega_{\mathrm{3D}}}{d\omega}
+= \frac{d\Omega_{\mathrm{3D}}}{dk}\frac{dk}{d\omega}
+= \frac{V}{6\pi^2}\cdot 3k^2\frac{dk}{d\omega}
+= \frac{V}{2\pi^2} k^2(\omega)\frac{dk}{d\omega}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Left panel: 2D quadrant projection showing unit cells per lattice point
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \node[anchor=south, font=\small\bfseries, text=navy] at (1.35, 3.35) {\texthebrew{היטל דו-ממדי: שטח $1$ לכל נקודה}};
+    % Faint arc beyond first quadrant to show why only positive quadrant is kept
+    \draw[slate!50, dashed] ({2.2*cos(-18)}, {2.2*sin(-18)}) arc (-18:108:2.2cm);
+    % Shaded positive quadrant
+    \fill[ochrebg] (0,0) -- (2.2,0) arc (0:90:2.2cm) -- cycle;
+    % Axes
+    \draw[->, thick, black] (-0.45,0) -- (2.75,0) node[right, font=\small] {$n_x'$};
+    \draw[->, thick, black] (0,-0.45) -- (0,2.75) node[above, font=\small] {$n_y'$};
+    % Unit square highlight around (1,1)
+    \fill[navy!18] (0.55,0.55) rectangle (1.10,1.10);
+    \draw[navy, thin] (0.55,0.55) rectangle (1.10,1.10);
+    % Quarter-circle boundary
+    \draw[burgundy, very thick] (2.2,0) arc (0:90:2.2cm);
+    % Lattice points in positive quadrant
+    \foreach \ix in {1,2,3,4} {
+      \foreach \iy in {1,2,3,4} {
+        \pgfmathsetmacro{\px}{0.55*\ix}
+        \pgfmathsetmacro{\py}{0.55*\iy}
+        \pgfmathsetmacro{\rr}{sqrt(\px*\px + \py*\py)}
+        \ifdim \rr pt < 2.22pt
+          \fill[navy] (\px, \py) circle (1.6pt);
+        \else
+          \fill[slate!55] (\px, \py) circle (1.1pt);
+        \fi
+      }
+    }
+    % Radius arrow
+    \draw[->, thick, burgundy] (0,0) -- ({2.2*cos(32)}, {2.2*sin(32)});
+    \node[lblbg=burgundy, font=\footnotesize] at (1.52, 0.72) {$R$};
+    \node[anchor=north, font=\scriptsize, text=slate] at (1.35, -0.58) {\texthebrew{רבע עיגול ($n_x', n_y' > 0$)}};
+  \end{scope}
+
+  % Right panel: 3D positive octant of sphere of radius R = k V^{1/3}/pi
+  \begin{scope}[xshift=7.4cm, yshift=0cm]
+    \node[anchor=south, font=\small\bfseries, text=navy] at (1.2, 3.35) {\texthebrew{שמינית הכדור במרחב $(n_x', n_y', n_z')$}};
+    % 3D projected axes: x down-left, y right, z up
+    \coordinate (O) at (0.8, 0.5);
+    \coordinate (Xend) at (-0.85, -0.65);
+    \coordinate (Yend) at (3.65, 0.5);
+    \coordinate (Zend) at (0.8, 3.05);
+
+    % Octant corner points at radius R = 2.05
+    \coordinate (Rx) at (-0.28, -0.25);
+    \coordinate (Ry) at (2.85, 0.5);
+    \coordinate (Rz) at (0.8, 2.55);
+
+    % Fill octant surface gently
+    \fill[navybg, opacity=0.9] (O) -- (Rx) to[bend right=24] (Ry) -- (O) -- cycle;
+    \fill[ochrebg, opacity=0.75] (Rx) to[bend right=24] (Ry) to[bend right=28] (Rz) to[bend right=26] (Rx);
+
+    % Axes
+    \draw[->, thick, black] (O) -- (Xend) node[below left, font=\small] {$n_x'$};
+    \draw[->, thick, black] (O) -- (Yend) node[right, font=\small] {$n_y'$};
+    \draw[->, thick, black] (O) -- (Zend) node[above, font=\small] {$n_z'$};
+
+    % Octant boundary arcs
+    \draw[burgundy, very thick] (Rx) to[bend right=24] (Ry);
+    \draw[burgundy, very thick] (Ry) to[bend right=28] (Rz);
+    \draw[burgundy, very thick] (Rz) to[bend right=26] (Rx);
+
+    % Scattered interior lattice dots
+    \foreach \p in {(0.85,1.05), (1.35,1.15), (1.85,1.00), (1.10,1.65), (1.55,1.60),
+                    (0.50,0.80), (0.95,0.45), (1.50,0.55), (2.10,0.65), (0.55,1.40),
+                    (1.25,0.80), (0.35,0.25), (0.85,2.00)} {
+      \fill[navy] \p circle (1.4pt);
+    }
+
+    % Radius vector
+    \draw[->, thick, burgundy] (O) -- (2.15, 1.85);
+    \node[lblbg=burgundy, font=\footnotesize] at (2.82, 2.02) {$R = \dfrac{k V^{1/3}}{\pi}$};
+
+    % Formula summary underneath
+    \node[anchor=north, font=\footnotesize, text=navy] at (1.55, -0.35)
+      {$\Omega_{\mathrm{3D}}(k) = \dfrac{1}{8}\!\left(\dfrac{4}{3}\pi R^3\right) = \dfrac{V k^3}{6\pi^2}$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{שמאל: היטל דו-ממדי של ספירת נקודות הסריג ברבע העיגול החיובי; סביב כל נקודה קיים תא יחידה ששטחו $1$, ולכן מספר הנקודות בקירוב טוב שווה לשטח הרבע. ימין: בתלת-ממד נספרות כל שלשות המספרים הטבעיים $(n_x', n_y', n_z')$ בשמינית הכדור שברדיוס $R = kV^{1/3}/\pi$.}
+\label{fig:3d_octant}
+\end{figure}
+
+\subsection[יחס הנפיצה הליניארי של דיביי והמקור הפיזיקלי לקיטעון]{יחס הנפיצה הליניארי של דיביי והמקור הפיזיקלי לקיטעון\tsthirteen{01:01:20}}
+
+משוואה~\eqref{eq:dos_3d_single} מעבירה את עיקר הבעיה אל קביעת יחס הנפיצה $\omega(k)$ (וממנו הפונקציה ההפוכה $k(\omega)$ והנגזרת $\frac{dk}{d\omega}$). בגביש אמיתי, יחס הנפיצה הנמדד ניסיונית עשוי להיות עקומה מורכבת ולא-ליניארית (איור~\ref{fig:dispersion_dos}, סעיף~\textenglish{(a)}, עקומה כחולה). כאן נכנסת ההנחה הפיזיקלית המרכזית השנייה של מודל דיביי (לאחר פיתוח הפוטנציאל עד סדר שני): במקום לנסות לחשב את הספקטרום המלא המורכב, מניחים את המודל האלסטי הפשוט ביותר — \textbf{יחס נפיצה ליניארי} של גלי קול בתווך אלסטי רציף:
+\begin{equation}
+\label{eq:linear_dispersion}
+\omega(k) = c\,k,
+\qquad
+\frac{d\omega}{dk} = c,
+\qquad
+\frac{dk}{d\omega} = \frac{1}{c},
+\end{equation}
+כאשר $c$ היא מהירות התקדמות הגל האלסטי (מהירות הקול) במוצק.
+
+אולם יחס ליניארי זה אינו יכול להימשך עד $k \to \infty$, וזאת מסיבה פיזיקלית עקרונית: מכיוון ש-$k = \frac{2\pi}{\lambda}$, ערכים גדולים מאוד של $k$ מתאימים לאורכי גל $\lambda$ קטנים מאוד. במוצק ממשי, הגורם המתנודד הוא סריג האטומים הבדידים המרוחקים זה מזה במרחק בין-אטומי סופי $a$. כאשר אורך הגל קטן מן המרחק הבין-אטומי, אין שום חומר בין האטומים שיכול להתנודד, ולכן לא ייתכנו אופני תנודה מעבר לגבול עליון סופי של וקטור הגל (האזורים המקווקווים באיור~\ref{fig:dispersion_dos}, סעיף~\textenglish{(a)}). בהתאם לכך, מודל דיביי קוטע את הספקטרום הליניארי בערך מרבי $k_D$ המתאים ל\textbf{תדירות דיביי} $\omega_D = c k_D$, ומאפס את צפיפות המצבים מעבר לה.
+
+\subsection[קיטובים אלסטיים ומהירות הקול האפקטיבית]{קיטובים אלסטיים ומהירות הקול האפקטיבית\tsthirteen{01:05:11}}
+
+בניגוד לגלים אלקטרומגנטיים בריק — שלהם שני קיטובים רוחביים בלבד — במוצק תלת-ממדי האטומים מסוגלים להתנודד בכל שלושת הכיוונים במרחב ביחס לכיוון התקדמות הגל. לכן, עבור כל וקטור גל $\vec{k}$ קיימים \textbf{שלושה ענפי קיטוב} בלתי תלויים:
+\begin{itemize}
+  \item \textbf{גל אורכי אחד (\textenglish{longitudinal}, $l$):} התנודה היא לאורך כיוון ההתקדמות של הגל, עם יחס נפיצה $\omega(k) = c_l k$.
+  \item \textbf{שני גלים רוחביים (\textenglish{transverse}, $t_1, t_2$):} התנודות ניצבות לכיוון ההתקדמות בשני כיוונים מאונכים זה לזה, עם יחסי הנפיצה $\omega(k) = c_{t_1} k$ ו-$\omega(k) = c_{t_2} k$.
+\end{itemize}
+מכיוון שצפיפות המצבים הכוללת חייבת למנות את \emph{כל} אופני התנודה בעלי תדירות $\omega$, יש לסכום את צפיפויות המצבים של שלושת הענפים, כאשר בכל ענף מציבים $k = \frac{\omega}{c_\alpha}$ ו-$\frac{dk}{d\omega} = \frac{1}{c_\alpha}$ בתוך~\eqref{eq:dos_3d_single}:
+\begin{align}
+\label{eq:dos_three_polarizations}
+D(\omega) &= D_l(\omega) + D_{t_1}(\omega) + D_{t_2}(\omega) \nonumber\\
+&= \frac{V}{2\pi^2}\left(\frac{\omega}{c_l}\right)^2\frac{1}{c_l}
+ + \frac{V}{2\pi^2}\left(\frac{\omega}{c_{t_1}}\right)^2\frac{1}{c_{t_1}}
+ + \frac{V}{2\pi^2}\left(\frac{\omega}{c_{t_2}}\right)^2\frac{1}{c_{t_2}} \nonumber\\
+&= \frac{V}{2\pi^2}\omega^2\left(\frac{1}{c_l^3} + \frac{1}{c_{t_1}^3} + \frac{1}{c_{t_2}^3}\right).
+\end{align}
+לשם נוחות מגדירים \textbf{מהירות קול אפקטיבית} $c$ באמצעות הממוצע ההרמוני המעוקב:
+\begin{equation}
+\label{eq:effective_sound_speed}
+\frac{3}{c^3} \equiv \frac{1}{c_l^3} + \frac{1}{c_{t_1}^3} + \frac{1}{c_{t_2}^3},
+\end{equation}
+ומקבלים את הביטוי הסופי לצפיפות המצבים במודל דיביי:
+\begin{equation}
+\label{eq:debye_dos}
+D(\omega) = \frac{3V}{2\pi^2 c^3}\,\omega^2,
+\qquad 0 \le \omega \le \omega_D.
+\end{equation}
+
+\subsection[קביעת גבולות האינטגרציה ותדירות דיביי $\omega_D$]{קביעת גבולות האינטגרציה ותדירות דיביי $\omega_D$\tsthirteen{01:15:10}}
+
+כעת נותר לקבוע את שני גבולות האינטגרל באנרגיה החופשית~\eqref{eq:F_continuous_integral}:
+\begin{enumerate}
+  \item \textbf{הגבול התחתון ($\omega_{\min} = 0$):} יחס הנפיצה האלסטי $\omega(k) = ck$ מתחיל בראשית ($\omega(0) = 0$), ולכן הספקטרום מתחיל באפס.
+  \item \textbf{הגבול העליון ($\omega_{\max} = \omega_D$):} קביעת $\omega_D$ נובעת מדרישת שימור מספר דרגות החופש. בסריג בן $N$ אטומים בשלושה ממדים יש בדיוק $3N$ דרגות חופש מרחביות, כלומר בדיוק $3N$ אופני תנודה עצמיים (פונונים) במערכת כולה. באנלוגיית צפיפות המסה, "המסה הכוללת" של הספקטרום על פני מלוא התחום $[0, \omega_D]$ חייבת להשתוות ל-$3N$:
+\end{enumerate}
+\begin{equation}
+\label{eq:debye_normalization}
+3N = \int_0^{\omega_D} D(\omega)\,d\omega
+= \frac{3V}{2\pi^2 c^3}\int_0^{\omega_D} \omega^2\,d\omega
+= \frac{3V}{2\pi^2 c^3}\cdot\frac{\omega_D^3}{3}
+= \frac{V}{2\pi^2 c^3}\,\omega_D^3.
+\end{equation}
+מחילוץ $\omega_D$ מתקבלת נוסחת תדירות דיביי (איור~\ref{fig:dispersion_dos}, סעיף~\textenglish{(b)}):
+\begin{equation}
+\label{eq:omega_D}
+\omega_D = \left(\frac{6\pi^2 N c^3}{V}\right)^{1/3}.
+\end{equation}
+
+\begin{defbox}[breakable=false]{צפיפות המצבים ותדירות הקיטעון של דיביי}
+עבור מוצק תלת-ממדי בנפח $V$ המכיל $N$ אטומים ובעל מהירות קול אפקטיבית $c$ (לפי~\eqref{eq:effective_sound_speed}), צפיפות המצבים הפונונית ותדירות הקיטעון הן:
+\[
+D(\omega) = \begin{cases}
+\dfrac{3V}{2\pi^2 c^3}\,\omega^2, & 0 \le \omega \le \omega_D, \\[8pt]
+0, & \omega > \omega_D,
+\end{cases}
+\qquad
+\omega_D = \left(\frac{6\pi^2 N c^3}{V}\right)^{1/3}.
+\]
+התדירות $\omega_D$ תלויה בצפיפות החלקיקים $N/V$ ובמהירות הקול $c$, אך \textbf{אינה תלויה בטמפרטורה $T$}.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_dispersion_dos.pdf}
+\end{english}
+\caption{(a) השוואה בין עקומת הנפיצה האקוסטית האמיתית בגביש (כחול) לבין הקירוב הליניארי של דיביי $\omega = c|k|$ (אדום מקווקו) הנקטע ב-$\pm k_D$; באזורים האפורים המקווקווים אורך הגל קטן מן המרווח הבין-אטומי ולכן לא קיימות תנודות. (b) צפיפות המצבים הפרבולית $D(\omega) \propto \omega^2$ הנקטעת ב-$\omega_D$ כך שהשטח הכתום מתחת לעקומה שווה במדויק ל-$3N$.}
+\label{fig:dispersion_dos}
+\end{figure}
+
+ראוי להדגיש כי באמצעות קירוב הפוטנציאל ההרמוני ולכסונו הומרה מערכת צפופה של אטומים בעלי אינטראקציות מורכבות במערכת של קוואזי-חלקיקים (פונונים) \textbf{בלתי תלויים} — בדומה לפירוק פורייה של שדה גלים למודים עצמיים. האינטראקציות האפקטיביות בין האטומים מגולמות במהירות הקול $c$ וביחס הנפיצה, בעוד שהיעדר איברי צימוד בין אופני התנודה מאפשר לטפל בהם כב"גז אידיאלי" של מתנדים הרמוניים.
+
+% ==============================================================================
+% CHAPTER 3: INTERNAL ENERGY AND HEAT CAPACITY IN THE DEBYE MODEL
+% ==============================================================================
+\clearpage
+
+\section{האנרגיה הפנימית וקיבול החום במודל דיביי}
+
+לאחר שנמצאו צפיפות המצבים $D(\omega)$ וגבולות האינטגרציה $[0, \omega_D]$, נותר לשלב את פונקציית החלוקה של פונון יחיד $Z(\omega)$ ולגזור ממנה את הגדלים הנמדדים במעבדה: האנרגיה הפנימית הממוצעת $E(T)$ וקיבול החום בנפח קבוע $C_V(T)$. פרק זה מבצע את מלוא הגזירה האנליטית עד לקבלת הייצוג חסר הממד המרכזי של קיבול החום במודל דיביי.
+
+\subsection[פונקציית החלוקה הקוונטית של פונון בודד]{פונקציית החלוקה הקוונטית של פונון בודד\tsfourteen{00:19:10}}
+
+מבחינה מתמטית, ההמילטוניאן של פונון יחיד בתדירות $\omega$ זהה לחלוטין להמילטוניאן של מתנד הרמוני חד-ממדי רגיל — בין שמדובר בחלקיק ממשי ובין שבקוואזי-חלקיק. כשם שנעשה במודל איינשטיין, תיאור קלאסי של המתנד אינו מסוגל להסביר את ירידת קיבול החום ב-$T \to 0$, ולכן נדרש הספקטרום הקוונטי הבדיד של המתנד ההרמוני:
+\begin{equation}
+\label{eq:phonon_spectrum}
+E_\omega(n) = n\hbar\omega,
+\qquad n = 0, 1, 2, \dots
+\end{equation}
+השמטת אנרגיית נקודת האפס $\frac{1}{2}\hbar\omega$ מן הספקטרום המדויק $\left(n + \frac{1}{2}\right)\hbar\omega$ אינה משנה אף גודל תרמודינמי מדיד: תוספת קבועה לאנרגיה (שאינה תלויה בטמפרטורה) שקולה להזזת נקודת הייחוס של האנרגיה בלבד, ומתאפסת מיד בכל גזירה לפי הטמפרטורה (כגון בחישוב קיבול החום $C_V = \frac{\partial E}{\partial T}$).
+
+הצבת הספקטרום~\eqref{eq:phonon_spectrum} בהגדרת פונקציית החלוקה הקאנונית של פונון יחיד מניבה טור הנדסי מתכנס (מכיוון ש-$\beta\hbar\omega > 0$):
+\begin{equation}
+\label{eq:single_phonon_Z}
+Z(\omega) = \sum_{n=0}^{\infty} e^{-\beta E_\omega(n)}
+= \sum_{n=0}^{\infty} \left(e^{-\beta\hbar\omega}\right)^n
+= \frac{1}{1 - e^{-\beta\hbar\omega}}.
+\end{equation}
+
+\subsection[גזירת האנרגיה הפנימית הממוצעת $E(T)$]{גזירת האנרגיה הפנימית הממוצעת $E(T)$\tsfourteen{00:25:43}}
+
+מתוך הקשר הקאנוני $E = -\frac{\partial}{\partial\beta}\ln Z$ ומן ההמרה הרציפה $\ln Z = \int_0^{\omega_D} \ln Z(\omega)\,D(\omega)\,d\omega$, נציב את~\eqref{eq:debye_dos} ואת~\eqref{eq:single_phonon_Z}:
+\begin{equation}
+\label{eq:E_start}
+E = -\frac{\partial}{\partial\beta} \int_0^{\omega_D} \ln\!\left(\frac{1}{1 - e^{-\beta\hbar\omega}}\right) \frac{3V}{2\pi^2 c^3}\omega^2\,d\omega.
+\end{equation}
+מכיוון שהגורם $\frac{3V}{2\pi^2 c^3}$ אינו תלוי ב-$\omega$ או ב-$\beta$, וכן גבול האינטגרציה העליון $\omega_D$ אינו תלוי ב-$\beta$, נוציא את הקבועים מחוץ לנגזרת ונשתמש בזהות $-\ln\!\left(\frac{1}{x}\right) = +\ln x$:
+\begin{equation}
+\label{eq:E_pull_out}
+E = \frac{3V}{2\pi^2 c^3}\,\frac{\partial}{\partial\beta} \int_0^{\omega_D} \ln\!\left(1 - e^{-\beta\hbar\omega}\right)\omega^2\,d\omega.
+\end{equation}
+בהנחת התכנסות במדה שווה המאפשרת הכנסת הנגזרת לתוך האינטגרל (כלל לייבניץ, כאשר $\omega_D$ קבוע ביחס ל-$\beta$), נגזור את הלוגריתם לפי $\beta$:
+\begin{align}
+\label{eq:E_derivation}
+E &= \frac{3V}{2\pi^2 c^3} \int_0^{\omega_D} \frac{\partial}{\partial\beta}\!\left[\ln\!\left(1 - e^{-\beta\hbar\omega}\right)\right]\omega^2\,d\omega \nonumber\\
+  &= \frac{3V}{2\pi^2 c^3} \int_0^{\omega_D} \frac{\left(-e^{-\beta\hbar\omega}\right)(-\hbar\omega)}{1 - e^{-\beta\hbar\omega}}\,\omega^2\,d\omega.
+\end{align}
+שני סימני המינוס מצטמצמים, וכפל המונה והמכנה ב-$e^{\beta\hbar\omega}$ מעביר את האקספוננט למכנה ומניב את ביטוי האנרגיה הפנימית הממוצעת במודל דיביי:
+\begin{equation}
+\label{eq:E_debye}
+E = \frac{3V\hbar}{2\pi^2 c^3} \int_0^{\omega_D} \frac{\omega^3}{e^{\beta\hbar\omega} - 1}\,d\omega.
+\end{equation}
+נשים לב למבנה השקוף של האינטגרנד: המכפלה $D(\omega)\,d\omega \propto \omega^2 d\omega$ היא מספר האופנים בתדירות $\omega$, הגורם $\hbar\omega$ הוא מנת האנרגיה של פונון בודד, והגורם $\frac{1}{e^{\beta\hbar\omega}-1}$ הוא מספר האכלוס הממוצע (התפלגות פלאנק / בוז–איינשטיין) של אופנים בתדירות זו.
+
+\subsection[גזירת קיבול החום והמעבר למשתנה חסר ממד]{גזירת קיבול החום והמעבר למשתנה חסר ממד\tsfourteen{00:29:25}}
+
+הגודל המדיד במעבדה הוא קיבול החום בנפח קבוע $C_V = \frac{\partial E}{\partial T}$. מכיוון שהאנרגיה~\eqref{eq:E_debye} מבוטאת באמצעות $\beta = \frac{1}{k_B T}$, נשתמש בכלל השרשרת:
+\begin{equation}
+\label{eq:Cv_chain_rule}
+C_V = \frac{\partial E}{\partial T} = \frac{\partial E}{\partial\beta}\frac{d\beta}{dT}
+= \frac{\partial E}{\partial\beta}\left(-\frac{1}{k_B T^2}\right).
+\end{equation}
+נחשב תחילה את $\frac{\partial E}{\partial\beta}$ על-ידי הכנסת הנגזרת לתוך האינטגרל~\eqref{eq:E_debye}:
+\begin{align}
+\label{eq:dE_dbeta}
+\frac{\partial E}{\partial\beta}
+&= \frac{3V\hbar}{2\pi^2 c^3} \int_0^{\omega_D} \frac{\partial}{\partial\beta}\!\left(\frac{1}{e^{\beta\hbar\omega} - 1}\right)\omega^3\,d\omega \nonumber\\
+&= \frac{3V\hbar}{2\pi^2 c^3} \int_0^{\omega_D} \frac{(-1)\,e^{\beta\hbar\omega}\cdot(\hbar\omega)}{\left(e^{\beta\hbar\omega} - 1\right)^2}\,\omega^3\,d\omega
+= -\frac{3V\hbar^2}{2\pi^2 c^3} \int_0^{\omega_D} \frac{\omega^4 e^{\beta\hbar\omega}}{\left(e^{\beta\hbar\omega} - 1\right)^2}\,d\omega.
+\end{align}
+הצבת~\eqref{eq:dE_dbeta} ב-\eqref{eq:Cv_chain_rule} מבטלת את שני סימני המינוס ומביאה לביטוי המלא של קיבול החום:
+\begin{equation}
+\label{eq:Cv_omega_form}
+C_V = \frac{3V\hbar^2}{2\pi^2 c^3 k_B T^2} \int_0^{\omega_D} \frac{\omega^4 e^{\frac{\hbar\omega}{k_B T}}}{\left(e^{\frac{\hbar\omega}{k_B T}} - 1\right)^2}\,d\omega.
+\end{equation}
+
+בצורתו הנוכחית קשה לקרוא מתוך~\eqref{eq:Cv_omega_form} את התלות האמיתית בטמפרטורה, שכן $T$ מופיעה הן במקדם החיצוני והן בתוך האקספוננטים שבאינטגרנד. כדי לחלץ את התלות ב-$T$ החוצה, נבצע החלפת משתנה חסרת ממד:
+\begin{equation}
+\label{eq:u_substitution}
+u = \frac{\hbar\omega}{k_B T},
+\qquad
+\omega = \frac{k_B T}{\hbar}\,u,
+\qquad
+d\omega = \frac{k_B T}{\hbar}\,du.
+\end{equation}
+גבולות האינטגרציה משתנים בהתאמה: עבור $\omega = 0$ מתקבל $u = 0$, ועבור $\omega = \omega_D$ מתקבל הגבול העליון התלוי בטמפרטורה
+\begin{equation}
+\label{eq:u_D_def}
+u_D \equiv \frac{\hbar\omega_D}{k_B T} = \frac{T_D}{T},
+\end{equation}
+כאשר $T_D \equiv \frac{\hbar\omega_D}{k_B}$ היא \textbf{טמפרטורת דיביי} האופיינית לחומר. נציב את~\eqref{eq:u_substitution} באינטגרל~\eqref{eq:Cv_omega_form}:
+\begin{align}
+\label{eq:Cv_u_derivation}
+C_V &= \frac{3V\hbar^2}{2\pi^2 c^3 k_B T^2} \int_0^{\frac{\hbar\omega_D}{k_B T}} \left(\frac{k_B T}{\hbar} u\right)^4 \frac{e^u}{(e^u - 1)^2}\,\frac{k_B T}{\hbar}\,du \nonumber\\
+    &= \frac{3V}{2\pi^2 c^3}\,\frac{\hbar^2}{k_B T^2}\cdot\frac{k_B^5 T^5}{\hbar^5} \int_0^{\frac{\hbar\omega_D}{k_B T}} \frac{u^4 e^u}{(e^u - 1)^2}\,du.
+\end{align}
+צמצום החזקות של $\hbar$, $k_B$ ו-$T$ מניב את הנוסחה הקאנונית של קיבול החום במודל דיביי:
+
+\begin{defbox}[breakable=false]{נוסחת דיביי לקיבול החום של מוצק}
+לאחר מעבר למשתנה חסר הממד $u = \frac{\hbar\omega}{k_B T}$, קיבול החום בנפח קבוע נתון על-ידי:
+\begin{equation}
+\label{eq:Cv_debye_master}
+C_V(T) = \frac{3V k_B^4}{2\pi^2 c^3 \hbar^3}\,T^3 \int_0^{\frac{\hbar\omega_D}{k_B T}} \frac{u^4 e^u}{(e^u - 1)^2}\,du.
+\end{equation}
+היתרון המכריע של הצגה זו הוא ש\textbf{כל} התלות בטמפרטורה שבתוך האינטגרל נדחפה אל הגבול העליון $u_D = \frac{\hbar\omega_D}{k_B T}$ בלבד, ואילו האינטגרנד $g(u) = \frac{u^4 e^u}{(e^u-1)^2}$ הוא פונקציה אוניברסלית בלתי תלויה בחומר ובטמפרטורה.
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_debye_integrand.pdf}
+\end{english}
+\caption{התנהגות האינטגרנד האוניברסלי של דיביי $g(u) = \frac{u^4 e^u}{(e^u-1)^2}$ (כחול): עבור $u \ll 1$ הוא מתנהג כ-$u^2$ (אדום מקווקו), מגיע לשיא ב-$u_{\max} \approx 3.83$, ועבור $u \gg 1$ דועך מעריכית כ-$u^4 e^{-u}$ (כתום מנוקד). בגבול $T \gg T_D$ האינטגרציה נעצרת בגבול קטן $u_D \ll 1$ (אזור אדום בהיר), ואילו בגבול $T \to 0$ האינטגרציה מכסה את כל התחום $[0,\infty)$ (אזור כחול בהיר) ומתכנסת לקבוע $A = \frac{4\pi^4}{15}$.}
+\label{fig:debye_integrand}
+\end{figure}
+
+\begin{aibox}[breakable=false]{ייצוג שקול באמצעות טמפרטורת דיביי $T_D$}
+מהגדרת תדירות דיביי~\eqref{eq:omega_D} נובע כי $\frac{V}{2\pi^2 c^3} = \frac{3N}{\omega_D^3}$. הצבת קשר זה במקדם של~\eqref{eq:Cv_debye_master} מפשטת את הנוסחה לצורה האוניברסלית חסרת הפרמטרים (כפונקציה של היחס $T/T_D$ בלבד, כאשר $T_D \equiv \frac{\hbar\omega_D}{k_B}$):
+\[
+C_V(T) = 3N k_B \cdot 3\left(\frac{T}{T_D}\right)^3 \int_0^{T_D / T} \frac{u^4 e^u}{(e^u - 1)^2}\,du
+= 9 N k_B \left(\frac{T}{T_D}\right)^3 \int_0^{T_D / T} \frac{u^4 e^u}{(e^u - 1)^2}\,du.
+\]
+מכאן נובעת תופעת \textbf{החוק התואם (\textenglish{law of corresponding states})}: אם מנרמלים את $C_V$ ב-$3Nk_B$ ואת הטמפרטורה ב-$T_D$, כל המוצקים הדיאלקטריים נופלים על אותה עקומה אוניברסלית יחידה.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 4: ASYMPTOTIC LIMITS & PHYSICAL SYNTHESIS OF THE DEBYE MODEL
+% ==============================================================================
+\clearpage
+
+\section{הגבולות האסימפטוטיים של קיבול החום ופיזיקת המודל}
+
+האינטגרל בנוסחת דיביי~\eqref{eq:Cv_debye_master} אינו ניתן להבעה סגורה באמצעות פונקציות אלמנטריות עבור טמפרטורה שרירותית, אולם צורתו חסרת הממד מאפשרת ניתוח מדויק ופשוט של שני הגבולות הפיזיקליים המכריעים — $T \to 0$ ו-$T \to \infty$ (איור~\ref{fig:debye_integrand}). פרק זה מוכיח את שני חוקי הגבול האוניברסליים, משווה בין מודל איינשטיין למודל דיביי ברמה הפיזיקלית, ומציב את השאלה הפתוחה על מקורו של הקבוע $3Nk_B$ בטמפרטורות גבוהות.
+
+\subsection[גבול הטמפרטורות הנמוכות ($T \to 0$): חוק $T^3$ של דיביי]{גבול הטמפרטורות הנמוכות ($T \to 0$): חוק $T^3$ של דיביי\tsfourteen{00:42:31}}
+
+נתבונן תחילה בגבול הטמפרטורות הנמוכות ($T \to 0$, או במדויק $T \ll T_D$), שבו כשל מודל איינשטיין. כאשר $T \to 0$, הגבול העליון של האינטגרל ב-\eqref{eq:Cv_debye_master} מתבדר לאינסוף:
+\begin{equation}
+\label{eq:uD_lowT}
+u_D = \frac{\hbar\omega_D}{k_B T} \xrightarrow[T \to 0]{} \infty.
+\end{equation}
+לפיכך האינטגרל הופך לאינטגרל לא-אמיתי קבוע, בלתי תלוי בטמפרטורה, בנפח או במספר החלקיקים:
+\begin{equation}
+\label{eq:A_constant}
+A \equiv \int_0^{\infty} \frac{u^4 e^u}{(e^u - 1)^2}\,du.
+\end{equation}
+חשוב לוודא שהאינטגרל $A$ אכן מתכנס לערך סופי: בקרבת $u \to 0$ מתקיים $\frac{u^4 e^u}{(e^u-1)^2} \sim \frac{u^4}{u^2} = u^2 \to 0$, כך שאין סינגולריות בראשית. בקצה העליון ($u \to \infty$) האקספוננט במכנה שולט על המונה:
+\begin{equation}
+\label{eq:integrand_tail}
+\frac{u^4 e^u}{(e^u - 1)^2} \underset{u \to \infty}{\sim} \frac{u^4 e^u}{e^{2u}} = u^4 e^{-u},
+\end{equation}
+הדועך מעריכית לאפס ומבטיח התכנסות מהירה למספר חיובי סופי $A$. בהצבת הקבוע $A$ בנוסחת דיביי~\eqref{eq:Cv_debye_master} מתקבל ישירות \textbf{חוק $T^3$ של דיביי}:
+\begin{equation}
+\label{eq:debye_T3_law}
+C_V(T) \underset{T \to 0}{\longrightarrow} \frac{3V k_B^4 A}{2\pi^2 c^3 \hbar^3}\,T^3
+= \frac{12\pi^4}{5}\,N k_B \left(\frac{T}{T_D}\right)^3.
+\end{equation}
+כל פרמטרי המערכת ($V$, $c$, $\hbar$, $k_B$, $A$) נאספים למקדם קבוע, ואילו התלות בטמפרטורה היא בדיוק $C_V \propto T^3$ — בהתאמה מלאה לתוצאות הניסיוניות במוצקים.
+
+\begin{aibox}[breakable=false]{חישוב מדויק של הקבוע $A$ באמצעות פונקציית זטא של רימן}
+נבצע אינטגרציה בחלקים על~\eqref{eq:A_constant} באמצעות הזהות $\frac{d}{du}\!\left(\frac{-1}{e^u - 1}\right) = \frac{e^u}{(e^u - 1)^2}$:
+\[
+A = \int_0^{\infty} u^4 \frac{d}{du}\!\left(\frac{-1}{e^u - 1}\right)du
+= \left.\frac{-u^4}{e^u - 1}\right|_0^{\infty} + 4\int_0^{\infty} \frac{u^3}{e^u - 1}\,du.
+\]
+איבר השפה מתאפס בשני הקצוות (ב-$u\to 0$ הוא מתנהג כ-$-u^3$, וב-$u\to\infty$ כ-$-u^4 e^{-u}$). את האינטגרל שנותר נחשב באמצעות פיתוח טור הנדסי $\frac{1}{e^u - 1} = \sum_{m=1}^{\infty} e^{-mu}$ והחלפת משתנה $t = mu$:
+\[
+A = 4 \sum_{m=1}^{\infty} \int_0^{\infty} u^3 e^{-mu}\,du
+= 4 \sum_{m=1}^{\infty} \frac{1}{m^4}\int_0^{\infty} t^3 e^{-t}\,dt
+= 4\,\Gamma(4)\,\zeta(4)
+= 4 \cdot 6 \cdot \frac{\pi^4}{90} = \frac{4\pi^4}{15} \approx 25.976.
+\]
+הצבת $A = \frac{4\pi^4}{15}$ בתוך $C_V \to 9 N k_B \left(\frac{T}{T_D}\right)^3 A$ מניבה את המקדם המדויק $\frac{12\pi^4}{5}$ שבמשוואה~\eqref{eq:debye_T3_law} (וכן $\frac{C_V}{3N k_B} \to \frac{4\pi^4}{5}\left(\frac{T}{T_D}\right)^3$).
+\end{aibox}
+
+\subsection[גבול הטמפרטורות הגבוהות ($T \to \infty$): חוק דולונג–פטי]{גבול הטמפרטורות הגבוהות ($T \to \infty$): חוק דולונג–פטי\tsfifteen{00:04:55}}
+
+תיאוריה שלמה למוצקים חייבת לא רק לתקן את גבול הטמפרטורות הנמוכות, אלא גם לשחזר במלואו את גבול הטמפרטורות הגבוהות ($T \to \infty$, או $T \gg T_D$). בגבול זה הגבול העליון של האינטגרל שואף לאפס:
+\begin{equation}
+\label{eq:uD_highT}
+u_D = \frac{\hbar\omega_D}{k_B T} \xrightarrow[T \to \infty]{} 0.
+\end{equation}
+מכיוון שמשתנה האינטגרציה מקיים $u \in \left[0, \frac{\hbar\omega_D}{k_B T}\right]$, הרי ש-$u$ קטן מאוד לאורך כל תחום האינטגרציה ($u \ll 1$). לכן נפתח את האקספוננטים שבאינטגרנד בטור טיילור עד לסדר המוביל שאינו מתאפס: במונה $e^u \approx 1$, ובמכנה $e^u - 1 \approx u$ (ולכן $(e^u - 1)^2 \approx u^2$). מתקבל:
+\begin{equation}
+\label{eq:highT_integral}
+\int_0^{\frac{\hbar\omega_D}{k_B T}} \frac{u^4 e^u}{(e^u - 1)^2}\,du
+\approx \int_0^{\frac{\hbar\omega_D}{k_B T}} \frac{u^4 \cdot 1}{u^2}\,du
+= \int_0^{\frac{\hbar\omega_D}{k_B T}} u^2\,du
+= \frac{1}{3}\left(\frac{\hbar\omega_D}{k_B T}\right)^3.
+\end{equation}
+נציב תוצאה זו בנוסחת דיביי~\eqref{eq:Cv_debye_master}:
+\begin{equation}
+\label{eq:highT_substitution}
+C_V \underset{T \to \infty}{\longrightarrow}
+\frac{3V k_B^4}{2\pi^2 c^3 \hbar^3}\,T^3 \cdot \frac{1}{3}\left(\frac{\hbar\omega_D}{k_B T}\right)^3
+= \frac{V k_B \omega_D^3}{2\pi^2 c^3}.
+\end{equation}
+כל החזקות של $T$ ושל $\hbar$ מצטמצמות לחלוטין! כעת נציב את ביטוי תדירות דיביי~\eqref{eq:omega_D}, $\omega_D^3 = \frac{6\pi^2 N c^3}{V}$:
+\begin{equation}
+\label{eq:dulong_petit}
+C_V \underset{T \to \infty}{\longrightarrow}
+\frac{V k_B}{2\pi^2 c^3}\cdot\frac{6\pi^2 N c^3}{V}
+= 3 N k_B
+\quad\Longleftrightarrow\quad
+\frac{C_V}{3N} \xrightarrow[T \to \infty]{} k_B.
+\end{equation}
+הנפח $V$, מהירות הקול $c$ והקבוע $\pi^2$ מצטמצמים כולם, ומתקבל \textbf{חוק דולונג–פטי (\textenglish{Dulong--Petit Law})} האוניברסלי: קיבול החום לדרגת חופש מרחבית מתכנס ל-$k_B$ ללא תלות בפרטי הגביש.
+
+\begin{aibox}[breakable=false]{התיקון הקוונטי הראשון בגבול הטמפרטורות הגבוהות}
+כדי לבדוק את גודל התיקון המוביל מעבר לגבול דולונג–פטי, יש לפתח את המונה ואת המכנה באופן עקבי. נכתוב את האינטגרנד בצורה הסימטרית:
+\[
+\frac{u^4 e^u}{(e^u - 1)^2} = \frac{u^4}{\left(e^{u/2} - e^{-u/2}\right)^2}
+= \frac{u^4}{4\sinh^2(u/2)}.
+\]
+מכיוון שזו פונקציה \textbf{זוגית} ב-$u$, כל החזקות האי-זוגיות (ובפרט האיבר מסדר $u^3$) מתאפסות זהותית. מפיתוח $\sinh(u/2) = \frac{u}{2}\left(1 + \frac{u^2}{24} + \cdots\right)$ מתקבל $\frac{u^4}{4\sinh^2(u/2)} = u^2 - \frac{1}{12}u^4 + O(u^6)$, ולאחר אינטגרציה:
+\[
+\int_0^{u_D} \frac{u^4 e^u}{(e^u - 1)^2}\,du = \frac{1}{3}u_D^3 - \frac{1}{60}u_D^5 + O(u_D^7)
+\;\Longrightarrow\;
+C_V(T) = 3 N k_B \left[1 - \frac{1}{20}\left(\frac{T_D}{T}\right)^2 + O\!\left(\frac{T_D^4}{T^4}\right)\right].
+\]
+התיקון הקוונטי הראשון הוא אפוא שלילי ומסדר $O(T^{-2})$, כפי שנראה בהתקרבות האיטית מלמטה אל האסימפטוטה $1$ באיור~\ref{fig:debye_vs_einstein_cv} (סעיף~\textenglish{(a)}).
+\end{aibox}
+
+\subsection[השוואה פיזיקלית בין מודל איינשטיין למודל דיביי]{השוואה פיזיקלית בין מודל איינשטיין למודל דיביי\tsfifteen{00:13:10}}
+
+הצלחתו הכפולה של מודל דיביי — תיאור מדויק של חוק $T^3$ בטמפרטורות נמוכות ושחזור $3Nk_B$ בטמפרטורות גבוהות — מאירה את הפיזיקה העמוקה של התנודות במוצק ואת ההבדל המהותי בינו לבין מודל איינשטיין (איור~\ref{fig:debye_vs_einstein_cv} וטבלה~\ref{tab:einstein_vs_debye}):
+
+\begin{itemize}
+  \item \textbf{משטר הטמפרטורות הנמוכות ($T \ll T_D$) — שליטת התנודות הקולקטיביות:} בטמפרטורות נמוכות האנרגיה התרמית $k_B T$ קטנה מאוד בהשוואה לאנרגיית האינטראקציה בין אטומים שכנים. משקל בולצמן $f_i = \frac{1}{Z}e^{-\beta E_i}$ מדכא בחריפות אופנים בעלי תדירות גבוהה (שבהם אטומים שכנים נעים זה כנגד זה), ומותיר מאוכלסים רק אופני תנודה ארוכי-גל ובעלי תדירות נמוכה מאוד ($\hbar\omega \lesssim k_B T$). אלו הן \textbf{תנודות קולקטיביות (מתואמות)} שבהן אטומים רבים נעים יחד באותו שלב כגלי קול (פונונים). במודל איינשטיין האינטראקציות הוזנחו מלכתחילה ולכל המתנדים תדירות סף אחידה $\omega_E > 0$, ולכן אין שום מצבים בעלי אנרגיה שרירותית קטנה — מה שגורם לקיפאון מעריכי מהיר מדי ($e^{-\hbar\omega_E/(k_B T)}$).
+  \item \textbf{משטר הטמפרטורות הגבוהות ($T \gg T_D$) — אובדן החשיבות של תנועה מתואמת:} כאשר הטמפרטורה גבוהה מספיק, האנרגיה הקינטית התרמית של כל אטום גדולה מאוד ביחס להבדלי האנרגיה הקוונטיים בין הרמות ($\hbar\omega_D \ll k_B T$). כל $3N$ אופני התנודה מאוכלסים באופן מלא ומגיעים לגבולם הקלאסי, כך שהקורלציות הקולקטיביות ופרטי ספקטרום התדירויות נעשים חסרי השפעה על קיבול החום. מסיבה זו מתלכדים מודל איינשטיין ומודל דיביי לאותו גבול $C_V = 3Nk_B$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_debye_vs_einstein_cv.pdf}
+\end{english}
+\caption{השוואה כמותית של קיבול החום המנורמל $C_V/(3Nk_B)$ כפונקציה של הטמפרטורה המנורמלת $T/T_D$: (a) בטווח המלא שני המודלים מתכנסים לגבול דולונג–פטי ($1$, אפור מנוקד), כאשר מודל דיביי (כחול) ומודל איינשטיין עבור $T_E = 0.75\,T_D$ (אדום מקווקו) קרובים מאוד בטמפרטורות גבוהות. (b) בתקריב לטמפרטורות נמוכות מתגלה הפער המכריע: מודל דיביי עוקב אחר חוק החזקה $\frac{4\pi^4}{5}(T/T_D)^3$ (כתום קו-נקודה), בעוד שמודל איינשטיין דועך מעריכית מהר מדי אל האפס.}
+\label{fig:debye_vs_einstein_cv}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה מערכתית בין מודל איינשטיין למודל דיביי לתיאור קיבול החום של מוצקים.}
+\label{tab:einstein_vs_debye}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{5.7cm} R{5.5cm} R{3.6cm}}
+\toprule
+\textbf{מודל דיביי} & \textbf{מודל איינשטיין} & \textbf{מאפיין} \\
+\midrule
+אופני תנודה קולקטיביים (פונונים) מלכסון הפוטנציאל ההרמוני & $N$ אטומים מתנודדים עצמאית ללא צימוד ביניהם & \textbf{דרגות החופש היסודיות} \\
+רציף $\omega \in [0, \omega_D]$ עם צפיפות $D(\omega) = \frac{3V}{2\pi^2 c^3}\omega^2$ & תדירות אחידה אחת $\omega_E$ ($D(\omega) = 3N\,\delta(\omega - \omega_E)$) & \textbf{ספקטרום התדירויות} \\
+$Z = \prod_{i=1}^{3N} Z(\omega_i)$, ומכאן $\ln Z = \int_0^{\omega_D} \ln Z(\omega)\,D(\omega)\,d\omega$ & $Z = \left[Z(\omega_E)\right]^{3N}$, ומכאן $\ln Z = 3N\ln Z(\omega_E)$ & \textbf{פקטוריזציה של $Z$} \\
+חוק חזקה $C_V \propto T^3$ (תואם לניסוי) & דעיכה מעריכית $C_V \propto e^{-\hbar\omega_E/(k_B T)}$ (מהירה מדי) & \textbf{גבול $T \to 0$} \\
+$C_V \to 3 N k_B$ (חוק דולונג–פטי) & $C_V \to 3 N k_B$ (חוק דולונג–פטי) & \textbf{גבול $T \to \infty$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[מקור הקבוע האוניברסלי $3Nk_B$ ושאלת הפער בפקטור $2$]{מקור הקבוע האוניברסלי $3Nk_B$ ושאלת הפער בפקטור $2$\tsfifteen{00:20:03}}
+
+העובדה ששני מודלים שונים כל-כך מניבים בטמפרטורות גבוהות בדיוק את אותו קבוע אוניברסלי $C_V/(3N) = k_B$ מעלה שאלה יסודית: אם ננסה להסביר זאת מתוך האנרגיה הקינטית התרמית של $N$ אטומים הנעים בשלושה ממדים ($3N$ רכיבי מהירות), ונציב את הערך הקלאסי המדויק $\left\langle \frac{1}{2}m v_\alpha^2 \right\rangle = \frac{1}{2}k_B T$ לכל רכיב מהירות, נקבל אנרגיה קינטית ממוצעת $E_{\mathrm{kin}} = 3N \cdot \frac{1}{2}k_B T = \frac{3}{2}Nk_B T$ — כלומר קיבול חום של $\frac{3}{2}N k_B$ בלבד, בדיוק \emph{מחצית} מן הערך הניסיוני $3Nk_B$. הפער בפקטור $2$ מעיד שגם בטמפרטורות גבוהות האנרגיה הקינטית לבדה אינה מספרת את הסיפור המלא, אלא קיימת תרומה שווה בגודלה מדרגות החופש של האנרגיה הפוטנציאלית ההרמונית — תופעה כללית המוסברת במלואה באמצעות פונקציית החלוקה הקלאסית ו\textbf{משפט החלוקה השווה (\textenglish{Equipartition Theorem})}.
+
+\begin{rulebox}[breakable=false]{סיכום תוצאות המפתח של מודל דיביי}
+\begin{itemize}
+  \item פירוק התנודות ההרמוניות בגביש לגלים עומדים (פונונים) עם יחס נפיצה ליניארי $\omega = ck$ ושלושה קיטובים מניב $D(\omega) = \frac{3V}{2\pi^2 c^3}\omega^2$ עד לקיטעון $\omega_D = \left(\frac{6\pi^2 N c^3}{V}\right)^{1/3}$.
+  \item קיבול החום הוא $C_V = \frac{3V k_B^4}{2\pi^2 c^3 \hbar^3}T^3 \int_0^{\hbar\omega_D/(k_B T)} \frac{u^4 e^u}{(e^u-1)^2}\,du = 9Nk_B\left(\frac{T}{T_D}\right)^3 \int_0^{T_D/T} \frac{u^4 e^u}{(e^u-1)^2}\,du$.
+  \item בשני קצות הסקאלה מתקבלים שני החוקים האוניברסליים: $C_V \propto T^3$ ב-$T \ll T_D$ (תנודות פונונים קולקטיביות), ו-$C_V \to 3Nk_B$ ב-$T \gg T_D$ (חוק דולונג–פטי).
+\end{itemize}
+\end{rulebox}
+
+\end{document}

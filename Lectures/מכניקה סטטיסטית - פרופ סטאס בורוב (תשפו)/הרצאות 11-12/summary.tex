@@ -1,0 +1,761 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{11--12}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=s0_QNqSJ6So}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 11–12: אלסטיות אנטרופית של פולימר, מודל איינשטיין ומודל דביי למוצקים}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urleleven}{https://www.youtube.com/watch?v=s0_QNqSJ6So}
+\newcommand{\urltwelve}{https://www.youtube.com/watch?v=fD2nyU4pBEs}
+\newcommand{\tseleven}[1]{\timestampfor{\urleleven}{L11}{#1}}
+\newcommand{\tstwelve}[1]{\timestampfor{\urltwelve}{L12}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{אלסטיות אנטרופית של פולימר, מודל איינשטיין ומודל דביי למוצקים}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{ייצוג אנרגיות אפקטיביות במודל הפולימר הדו-ממדי:} יישום אלגוריתם הפקטוריזציה הקאנוני ($Z = \prod_i Z_i$) לשרשרת בת $N$ מונומרים באורך $a$ הנתונה למתיחה חיצונית $\tau = mg$ באמצעות בליעת אנרגיית הכובד הגלובלית $-\tau L_x$ לתוך אנרגיות חד-חלקיקיות אפקטיביות $\tilde{\epsilon}_i \in \{\epsilon, \epsilon, -\tau a, +\tau a\}$. פונקציית החלוקה מתפרקת מיד ל-$Z = Z_1^N$ כאשר $Z_1 = 2e^{-\beta\epsilon} + 2\cosh(\beta\tau a)$.
+  \item \textbf{אלסטיות אנטרופית וקבוע קפיץ עולה עם הטמפרטורה:} חישוב ההתארכות הממוצעת ברמת המונומר הבודד מניב $\langle L_x \rangle = Na\,\frac{\sinh(\beta\tau a)}{e^{-\beta\epsilon} + \cosh(\beta\tau a)}$. בגבול התגובה הליניארית ($\beta\tau a \ll 1$) מתקבל חוק הוק $\tau \approx k(T)\langle L_x \rangle$ עם $k(T) = \frac{k_B T(1 + e^{-\beta\epsilon})}{N a^2}$ — קשיחות הגדלה עם הטמפרטורה בניגוד לקפיץ מתכתי, עקב אכלוס תרמי של מצבים רוחביים ועליית האנטרופיה הקונפורמציונית.
+  \item \textbf{מודל איינשטיין לקיבול החום של מוצקים:} מידול גביש תלת-ממדי בן $N$ אטומים כ-$3N$ מתנדים הרמוניים קוונטיים בלתי תלויים וזהים בתדירות $\omega$ ($E_n = (n+\frac{1}{2})\hbar\omega$) מניב $Z_1 = (1 - e^{-\beta\hbar\omega})^{-1}$, אנרגיה ממוצעת $E = \frac{3N\hbar\omega}{e^{\beta\hbar\omega}-1}$ וקיבול חום $C_V = 3Nk_B(\beta\hbar\omega)^2\frac{e^{\beta\hbar\omega}}{(e^{\beta\hbar\omega}-1)^2}$.
+  \item \textbf{הצלחה חלקית וכשלון בטמפרטורות נמוכות:} בגבול $T \to \infty$ משחזר מודל איינשטיין במדויק את חוק דולונג–פטי האוניברסלי ($C_V \to 3Nk_B$, כלומר $k_B$ לכל אופן תנודה). אולם בגבול $T \to 0$ הוא דועך מעריכית כ-$e^{-\hbar\omega/(k_B T)}$ — מהר בהרבה מחוק החזקה הניסיוני האוניברסלי $C_V \propto T^3$ — בשל הזנחת הצימוד והתנועה הקולקטיבית בין אטומים.
+  \item \textbf{מודל דביי: לכסון אורתוגונלי, פונונים וצפיפות מצבים:} פיתוח טיילור לסדר שני של פוטנציאל אינטראקציה כללי $U(\mathbf{x})$ סביב שיווי המשקל $\mathbf{x}_0$ מניב המילטוניאן ריבועי $H = U_0 + \frac{1}{2}m\,\dot{\boldsymbol{\xi}}\dot{\boldsymbol{\xi}}^T + \boldsymbol{\xi} A \boldsymbol{\xi}^T$. לכסון מטריצת ההסיאן הסימטרית $A = SDS^T$ ומעבר לקואורדינטות נורמליות $\mathbf{z} = \boldsymbol{\xi} S$ מפרקים את המוצק המצומד ל-$3N$ מתנדים קולקטיביים בלתי תלויים (\textbf{פונונים}) בעלי תדירויות \emph{שונות} $\omega_i$, שמובילים ל-$F = -\frac{1}{\beta}\sum_{i=1}^{3N}\ln Z(\omega_i) \longrightarrow -\frac{1}{\beta}\int_0^{\omega_{\max}} D(\omega)\ln Z(\omega)\,d\omega$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת רצף וסימונים:} סיכום זה ממשיך ישירות את פיתוח הצבר הקאנוני ותורת הפקטוריזציה (הרצאות~9--10), ומכסה את הרצאות~11 ו-12 במלואן. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~11 (\textenglish{L11}) או בהרצאה~12 (\textenglish{L12}). בפרק~3 מסומנים וקטורי הקואורדינטות $\mathbf{x}, \boldsymbol{\xi}, \mathbf{z}$ כוקטורי שורה באורך $3N$ (בהתאמה למוסכמת ההרצאה), ומופרד בבירור בין המטריצה האלכסונית $D$ לבין פונקציית צפיפות המצבים $D(\omega)$.
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.2pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+טמפרטורה, קבוע בולצמן והטמפרטורה ההופכית $\beta = \frac{1}{k_B T}$ & $T,\; k_B,\; \beta$ \\
+פונקציית החלוקה הכוללת, החד-חלקיקית (או חד-אופנית) והאנרגיה החופשית של הלמהולץ & $Z,\; Z_1,\; Z(\omega_i);\; F$ \\
+מספר המונומרים בפולימר (או מספר האטומים בגביש) ואורך מונומר בודד & $N,\; a$ \\
+מספר המונומרים המכוונים לכיוונים $+\hat{x}, -\hat{x}, +\hat{y}, -\hat{y}$ & $N_x^+,\; N_x^-,\; N_y^+,\; N_y^-$ \\
+אנרגיית כיוון רוחבי ($\pm\hat{y}$), כוח המתיחה החיצוני $\tau = mg$ ואנרגיה אפקטיבית למונומר & $\epsilon,\; \tau,\; \tilde{\epsilon}_i$ \\
+התארכות מונומר בודד, התארכות כוללת, תוחלתה וקבוע הקפיץ האפקטיבי & $\ell_x,\; L_x,\; \langle L_x \rangle,\; k(T)$ \\
+אנרגיה ממוצעת וקיבול חום בנפח קבוע $C_V = \left(\frac{\partial E}{\partial T}\right)_V$ & $E,\; C_V$ \\
+תדירות זוויתית של מתנד (איינשטיין / אופן נורמלי $i$) וטמפרטורת איינשטיין $T_E = \frac{\hbar\omega}{k_B}$ & $\omega,\; \omega_i,\; T_E$ \\
+המילטוניאן המערכת, מסת אטום ואנרגיה פוטנציאלית רב-חלקיקית & $H,\; m,\; U(\mathbf{x})$ \\
+וקטור שורה של $3N$ הקואורדינטות, נקודת המינימום ווקטור ההסטות $\boldsymbol{\xi} = \mathbf{x} - \mathbf{x}_0$ & $\mathbf{x},\; \mathbf{x}_0,\; \boldsymbol{\xi}$ \\
+מטריצת ההסיאן הסימטרית $A_{ij} = \frac{1}{2}\left.\frac{\partial^2 U}{\partial x_i \partial x_j}\right|_{\mathbf{x}_0}$, מטריצת לכסון אורתוגונלית $S$ ומטריצה אלכסונית $D$ & $A,\; S,\; D$ \\
+וקטור שורה של הקואורדינטות הנורמליות (אופני הפונונים) $\mathbf{z} = \boldsymbol{\xi} S$ & $\mathbf{z} = (z_1, \dots, z_{3N})$ \\
+פונקציית צפיפות המצבים (צפיפות התדירויות) והגבול העליון של האינטגרציה & $D(\omega),\; \omega_{\max}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: 2D POLYMER MODEL AND ENTROPIC ELASTICITY
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מודל הפולימר הדו-ממדי ואלסטיות אנטרופית}
+
+בהרצאות הקודמות נוסח הצבר הקאנוני יחד עם כלי החישוב המרכזי שלו — \textbf{תורת הפקטוריזציה}. בעוד מודל שתי הרמות ומודל שלוש הרמות סיפקו הדגמה אלגברית ישירה של שיטה זו, עיקר האתגר הפיזיקלי במכניקה סטטיסטית טמון במציאת \emph{ייצוג} שבו מערכת מורכבת מתפרקת לרכיבים בעלי אנרגיות אדיטיביות ובלתי תלויות. פרק זה מדגים עיקרון זה לראשונה על מודל פיזיקלי עשיר: שרשרת פולימרית (כגון מולקולת \textenglish{DNA}) הנתונה למתיחה חיצונית בטמפרטורה קבועה. דרך פתרון מודל דו-ממדי פשוט נחשפת תופעה מפתיעה ובעלת חשיבות מרכזית בביופיזיקה ובפיזיקה של חומר רך — \textbf{אלסטיות אנטרופית (\textenglish{entropic elasticity})}.
+
+\subsection[חזרה על עקרון הפקטוריזציה והצגת מודל הפולימר]{חזרה על עקרון הפקטוריזציה והצגת מודל הפולימר\tseleven{00:00:00}}
+
+נזכיר בקצרה את יסודות הצבר הקאנוני עבור מערכת בטמפרטורה קבועה $T$ ($\beta = \frac{1}{k_B T}$): ההסתברות לאכלס מצב מיקרוסקופי $i$ בעל אנרגיה $E_i$ היא $f_i = \frac{1}{Z}e^{-\beta E_i}$, כאשר $Z = \sum_i e^{-\beta E_i}$ היא פונקציית החלוקה, והגשר אל התרמודינמיקה הוא האנרגיה החופשית של הלמהולץ $F = -\frac{1}{\beta}\ln Z$. כדי לחשב את $Z$ בפועל נדרשות שתי הנחות יסודיות על ייצוג המערכת:
+\begin{enumerate}
+  \item \textbf{אדיטיביות:} האנרגיה הכוללת של המערכת נכתבת כסכום של אנרגיות של "חלקיקים" (רכיבים או ישויות אפקטיביות) נפרדים.
+  \item \textbf{אי-תלות סטטיסטית:} האנרגיות של אותם "חלקיקים" בלתי תלויות זו בזו.
+\end{enumerate}
+כאשר שתי ההנחות מתקיימות, פונקציית החלוקה מתפרקת למכפלה:
+\begin{equation}
+\label{eq:factorization_recap}
+Z = \prod_{i=1}^{N} Z_i,
+\qquad
+Z = Z_1^{N} \quad \hebmath{(עבור חלקיקים בעלי תכונות זהות)},
+\end{equation}
+כאשר $Z_i$ היא פונקציית החלוקה של הרכיב ה-$i$. המטרה הפיזיקלית בפתרון בעיות חדשות היא אפוא לאתר ייצוג (או הגדרה של חלקיקים אפקטיביים) שבו מתקיימות שתי ההנחות הללו.
+
+נתבונן כעת בניסוי מתיחה חד-מולקולרי של \textbf{פולימר (\textenglish{polymer})}: מולקולה ארוכה מאוד הבנויה מרצף של יחידות חוזרות הנקראות \textbf{מונומרים (\textenglish{monomers})}, שקצה האחד מעוגן לקיר קשיח וקצה השני מחובר לחרוז מגנטי או טעון שאליו מופעל כוח משיכה חיצוני קבוע בטמפרטורה $T$ (לדוגמה, מדידת קבוע האלסטיות של מולקולת \textenglish{DNA}). במערכת אמיתית המונומרים נעים בשלושה ממדים ומקיימים אינטראקציות מורכבות ביניהם. כדי להבין את המנגנון הפיזיקלי המכתיב את התלות של קבוע הקפיץ בטמפרטורה $k(T)$, נבנה \textbf{מודל מינימלי דו-ממדי} במישור $(x,y)$:
+\begin{itemize}
+  \item הפולימר מורכב מ-$N$ מונומרים קשיחים בעלי אורך זהה $a$, המחוברים זה לזה ברצף מן הקיר אל גלגלת שעליה תלויה משקולת בעלת משקל $\tau = mg$ המפעילה כוח משיכה ימינה (לכיוון $+\hat{x}$).
+  \item כל מונומר יכול לכוון לאחד מארבעה כיוונים בדידים בלבד: ימינה ($+\hat{x}$), שמאלה ($-\hat{x}$), מעלה ($+\hat{y}$) או מטה ($-\hat{y}$).
+  \item \textbf{אנרגיות פנימיות של מונומר בודד:} בהיעדר הכוח החיצוני, מונומרים המכוונים לאורך ציר המשיכה ($\pm\hat{x}$) הם בעלי אנרגיה $0$, ואילו מונומרים המכוונים בניצב לו ($\pm\hat{y}$) נושאים קנס אנרגטי $\epsilon > 0$.
+  \item מזניחים אינטראקציות ישירות בין מונומרים שונים (כולל איסור חפיפה עצמית), כך שהכיוונים של המונומרים השונים בלתי תלויים.
+\end{itemize}
+
+איור~\ref{fig:polymer_model} מציג את מערכת הפולימר הדו-ממדית ואת המעבר מן האנרגיות הפנימיות המקוריות אל ייצוג האנרגיות האפקטיביות שיוגדר בסעיף הבא.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- Panel (a): 2D Lattice Polymer + Pulley ---
+  \node[font=\bfseries, text=navy] at (3.2, 3.85) {\texthebrew{מערכת הפולימר הדו-ממדית} $\mathrm{(a)}$};
+
+  % Wall
+  \draw[line width=1.2pt, burgundy] (0, 0.2) -- (0, 3.2);
+  \foreach \y in {0.35, 0.65, ..., 3.05} {
+    \draw[burgundy, line width=0.6pt] (-0.22, \y-0.14) -- (0, \y);
+  }
+  \node[text=burgundy, font=\footnotesize] at (-0.25, 3.40) {\texthebrew{קיר}};
+
+  % Lattice polymer path (monomers of length a = 0.75)
+  \draw[line width=1.2pt, navy, ->] (0, 1.85) -- (0.75, 1.85);
+  \draw[line width=1.2pt, navy, ->] (0.75, 1.85) -- (0.75, 2.60);
+  \draw[line width=1.2pt, navy, ->] (0.75, 2.60) -- (1.50, 2.60);
+  \draw[line width=1.2pt, navy, ->] (1.50, 2.60) -- (1.50, 1.85);
+  \draw[line width=1.2pt, navy, ->] (1.50, 1.85) -- (1.50, 1.10);
+  \draw[line width=1.2pt, navy, ->] (1.50, 1.10) -- (0.75, 1.10);
+  \draw[line width=1.2pt, navy, ->] (0.75, 1.10) -- (0.75, 0.55);
+  \draw[line width=1.2pt, navy, ->] (0.75, 0.55) -- (1.50, 0.55);
+  \draw[line width=1.2pt, navy, ->] (1.50, 0.55) -- (2.25, 0.55);
+  \draw[line width=1.2pt, navy, ->] (2.25, 0.55) -- (2.25, 1.85);
+  \draw[line width=1.2pt, navy, ->] (2.25, 1.85) -- (3.00, 1.85);
+  \draw[line width=1.2pt, navy, ->] (3.00, 1.85) -- (3.75, 1.85);
+
+  % Monomer length label a
+  \draw[<->, ochre, line width=0.7pt] (0.04, 2.08) -- (0.71, 2.08);
+  \node[ochre, font=\footnotesize] at (0.375, 2.28) {$a$};
+
+  % String to pulley + pulley + hanging weight
+  \draw[line width=0.9pt, slate] (3.75, 1.85) -- (5.30, 1.85);
+  \draw[line width=1.0pt, slate, fill=navybg] (5.30, 1.55) circle (0.30);
+  \draw[line width=0.9pt, slate] (5.60, 1.55) -- (5.60, 0.85);
+  \draw[line width=1.0pt, burgundy, fill=burgundybg, rounded corners=1.5pt] (5.15, 0.15) rectangle (6.05, 0.85);
+  \node[text=burgundy] at (5.60, 0.50) {$mg$};
+  \draw[->, burgundy, line width=1.0pt] (6.30, 0.80) -- (6.30, 0.15);
+  \node[text=burgundy, font=\footnotesize] at (6.52, 0.48) {$\tau$};
+  \node[text=slate, font=\footnotesize] at (4.50, 2.12) {$T = \mathrm{const}$};
+
+  % Extension bracket L_x
+  \draw[dashed, slate, line width=0.6pt] (3.75, 1.85) -- (3.75, -0.15);
+  \draw[<->, line width=0.9pt, navy] (0.0, -0.10) -- (3.75, -0.10);
+  \node[fill=white, inner sep=2.2pt, text=navy, font=\small] at (1.875, -0.10) {$L_x = (N_x^+ - N_x^-)a$};
+
+  % Vertical separator
+  \draw[slate!50, line width=0.7pt] (7.10, -0.25) -- (7.10, 4.00);
+
+  % --- Panel (b): 4-State Orientation Compass ---
+  \node[font=\bfseries, text=navy] at (10.95, 3.85) {\texthebrew{אנרגיות אפקטיביות והתארכות למונומר} $\mathrm{(b)}$};
+
+  % Left compass: Effective energies \tilde{\epsilon}_i
+  \begin{scope}[shift={(8.95, 1.85)}]
+    \draw[->, line width=1.1pt, ochre] (0, 0.14) -- (0, 0.85);
+    \draw[->, line width=1.1pt, ochre] (0, -0.14) -- (0, -0.85);
+    \draw[->, line width=1.1pt, navy] (0.14, 0) -- (0.85, 0);
+    \draw[->, line width=1.1pt, burgundy] (-0.14, 0) -- (-0.85, 0);
+    \fill[slate] (0,0) circle (1.6pt);
+    \node[ochre, anchor=south] at (0, 0.88) {$\epsilon$};
+    \node[ochre, anchor=north] at (0, -0.88) {$\epsilon$};
+    \node[navy, anchor=west] at (0.88, 0) {$-\tau a$};
+    \node[burgundy, anchor=east] at (-0.88, 0) {$+\tau a$};
+    \node[font=\footnotesize, text=slate] at (0, -1.75) {\texthebrew{אנרגיה אפקטיבית} $\tilde{\epsilon}_i$};
+  \end{scope}
+
+  % Right compass: Single-monomer extension \ell_x
+  \begin{scope}[shift={(13.00, 1.85)}]
+    \draw[->, line width=1.1pt, ochre] (0, 0.14) -- (0, 0.85);
+    \draw[->, line width=1.1pt, ochre] (0, -0.14) -- (0, -0.85);
+    \draw[->, line width=1.1pt, navy] (0.14, 0) -- (0.85, 0);
+    \draw[->, line width=1.1pt, burgundy] (-0.14, 0) -- (-0.85, 0);
+    \fill[slate] (0,0) circle (1.6pt);
+    \node[ochre, anchor=south] at (0, 0.88) {$0$};
+    \node[ochre, anchor=north] at (0, -0.88) {$0$};
+    \node[navy, anchor=west] at (0.88, 0) {$+a$};
+    \node[burgundy, anchor=east] at (-0.88, 0) {$-a$};
+    \node[font=\footnotesize, text=slate] at (0, -1.75) {\texthebrew{תרומה להתארכות} $\ell_x$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{מודל הפולימר הדו-ממדי בצבר הקאנוני. (סעיף~\textenglish{(a)}) שרשרת בת $N$ מונומרים באורך $a$ המעוגנת לקיר ונמתחת בכוח קבוע $\tau = mg$ דרך גלגלת בטמפרטורה $T$, בעלת התארכות אופקית כוללת $L_x = (N_x^+ - N_x^-)a$. (סעיף~\textenglish{(b)}) ארבעת מצבי הכיוון של מונומר בודד: משמאל האנרגיות האפקטיביות $\tilde{\epsilon}_i$ לאחר בליעת אנרגיית הכובד של המשקולת (כחול: $+\hat{x}$, אדום: $-\hat{x}$, כתום: $\pm\hat{y}$), ומימין תרומת כל מצב להתארכות האופקית $\ell_x$.}
+\label{fig:polymer_model}
+\end{figure}
+
+\subsection[ייצוג אנרגיות אפקטיביות ופונקציית החלוקה]{ייצוג אנרגיות אפקטיביות ופונקציית החלוקה\tseleven{00:16:22}}
+
+כדי ליישם את האלגוריתם הקאנוני, נגדיר את מספרי האכלוס $N_y^+, N_y^-, N_x^+, N_x^-$ כמספר המונומרים המכוונים לכיוונים $+\hat{y}, -\hat{y}, +\hat{x}, -\hat{x}$ בהתאמה (כך ש-$N_x^+ + N_x^- + N_y^+ + N_y^- = N$). ההתארכות הכוללת של קצה הפולימר בכיוון $x$ היא:
+\begin{equation}
+\label{eq:polymer_Lx_def}
+L_x = (N_x^+ - N_x^-)\,a.
+\end{equation}
+כאשר השרשרת מתארכת ב-$L_x$, המשקולת יורדת באותו שיעור, ולכן האנרגיה הפוטנציאלית הכבידתית שלה יורדת ב-$mg L_x$ ביחס לנקודת ייחוס שרירותית $U_0$. סך האנרגיה של המערכת (מונומרים + משקולת) הוא אפוא:
+\begin{equation}
+\label{eq:polymer_Etot}
+E_{\mathrm{tot}} = N_y^+ \epsilon + N_y^- \epsilon - mg L_x + U_0.
+\end{equation}
+מכיוון שהאנרגיה מוגדרת עד כדי קבוע אדיטיבי חסר השפעה על הסתברויות האכלוס, נבחר $U_0 = 0$. נציב את~\eqref{eq:polymer_Lx_def} ונסמן את כוח המתיחה החיצוני $\tau = mg$:
+\begin{equation}
+\label{eq:polymer_Etot_expanded}
+E_{\mathrm{tot}} = N_y^+ \epsilon + N_y^- \epsilon - N_x^+ \tau a + N_x^- \tau a = \sum_{i=1}^{N} \tilde{\epsilon}_i.
+\end{equation}
+
+בשורה~\eqref{eq:polymer_Etot_expanded} מתגלה הרעיון המרכזי: במבט ראשון האנרגיה הכבידתית $-mg L_x$ נראית כאיבר גלובלי שאינו שייך למונומר בודד, אך הצבת $L_x = (N_x^+ - N_x^-)a$ מפרקת אותה בדיוק לסכום על פני $N$ מונומרים בלתי תלויים, שכל אחד מהם נושא \textbf{אנרגיה אפקטיבית} $\tilde{\epsilon}_i$ המגלמת גם את פעולת הגלגלת והמשקולת (איור~\ref{fig:polymer_model}, סעיף~\textenglish{(b)}):
+\begin{equation}
+\label{eq:polymer_eff_energy}
+\tilde{\epsilon}_i =
+\begin{cases}
+  \epsilon, & \hebmath{כיוון}\; +\hat{y}\; \hebmath{או}\; -\hat{y}, \\
+  -\tau a,  & \hebmath{כיוון}\; +\hat{x}, \\
+  +\tau a,  & \hebmath{כיוון}\; -\hat{x}.
+\end{cases}
+\end{equation}
+משהושג ייצוג אדיטיבי של $N$ רכיבים בלתי תלויים וזהים, פקטוריזציית פונקציית החלוקה מיידית. נסכם את התוצאה בתיבת ההגדרה שלהלן.
+
+\begin{defbox}[breakable=false]{פונקציית החלוקה והאנרגיה החופשית של מודל הפולימר הדו-ממדי}
+פונקציית החלוקה של מונומר אפקטיבי בודד מתקבלת מסכימה על ארבעת מצבי הכיוון ב-\eqref{eq:polymer_eff_energy}:
+\begin{equation}
+\label{eq:polymer_Z1}
+Z_1 = e^{-\beta\epsilon} + e^{-\beta(-\tau a)} + e^{-\beta\epsilon} + e^{-\beta\tau a}
+    = 2e^{-\beta\epsilon} + 2\cosh(\beta\tau a).
+\end{equation}
+מאי-תלות המונומרים וזהותם מתקבלות פונקציית החלוקה הכוללת והאנרגיה החופשית של הלמהולץ:
+\begin{equation}
+\label{eq:polymer_ZF}
+Z = Z_1^{N} = \bigl(2e^{-\beta\epsilon} + 2\cosh(\beta\tau a)\bigr)^{N},
+\qquad
+F = -\frac{1}{\beta}\ln Z = -\frac{N}{\beta}\ln\!\bigl[2e^{-\beta\epsilon} + 2\cosh(\beta\tau a)\bigr].
+\end{equation}
+\end{defbox}
+
+לפני שנחשב את ההתארכות הממוצעת, נוודא בקצרה מדוע השמטת הקבוע האדיטיבי $U_0$ ב-\eqref{eq:polymer_Etot} היא מדויקת לחלוטין.
+
+\begin{aibox}[breakable=false]{אי-תלות התוצאות הפיזיקליות בקבוע האנרגיה $U_0$}
+אילו היינו שומרים על $U_0 \neq 0$ ב-\eqref{eq:polymer_Etot}, הייתה פונקציית החלוקה מוכפלת בגורם קבוע $Z \to e^{-\beta U_0} Z$. בעקבות זאת:
+\begin{itemize}
+  \item הסתברויות בולצמן $f_i = \frac{e^{-\beta(E_i + U_0)}}{e^{-\beta U_0} Z} = \frac{e^{-\beta E_i}}{Z}$ נותרות זהות לחלוטין (הגורם $e^{-\beta U_0}$ מצטמצם בין המונה למכנה).
+  \item האנרגיה החופשית מוסטת בקבוע בלבד: $F \to -\frac{1}{\beta}\ln(e^{-\beta U_0}Z) = F + U_0$, ולכן כל נגזרת של $F$ לפי $T$ או לפי $\tau$ (כגון האנטרופיה $S$, קיבול החום $C_V$ או ההתארכות $\langle L_x \rangle$) אינה תלויה ב-$U_0$.
+\end{itemize}
+\end{aibox}
+
+\subsection[ההתארכות הממוצעת, התגובה הליניארית וקבוע הקפיץ]{ההתארכות הממוצעת, התגובה הליניארית וקבוע הקפיץ\tseleven{00:28:58}}
+
+מטרתנו המרכזית היא לקבוע את קבוע האלסטיות (קבוע הקפיץ) $k(T)$ המקשר בין כוח המתיחה המופעל $\tau$ לבין ההתארכות הממוצעת של הפולימר $\langle L_x \rangle$ (בדומה לחוק הוק $|F_{\mathrm{ext}}| = k(L - L_0)$). בשל התנודות התרמיות בטמפרטורה $T > 0$, אורך הפולימר $L_x$ אינו קבוע אלא משתנה אקראית בזמן, ולכן הגודל המקרוסקופי המדיד הוא התוחלת $\langle L_x \rangle$ על פני הצבר הקאנוני.
+
+נכתוב את האורך הכולל כסכום תרומות המונומרים הבודדים: $L_x = \sum_{i=1}^{N} \ell_{x,i}$, כאשר $\ell_{x,i} \in \{+a, -a, 0, 0\}$ עבור הכיוונים $+\hat{x}, -\hat{x}, +\hat{y}, -\hat{y}$ בהתאמה (איור~\ref{fig:polymer_model}, סעיף~\textenglish{(b)}). מליניאריות התוחלת ומהזהות הסטטיסטית של כל המונומרים:
+\begin{equation}
+\label{eq:polymer_Lx_linearity}
+\langle L_x \rangle = \left\langle \sum_{i=1}^{N} \ell_{x,i} \right\rangle
+                    = \sum_{i=1}^{N} \langle \ell_{x,i} \rangle
+                    = N \langle \ell_x \rangle.
+\end{equation}
+יתרון מכריע של הפקטוריזציה הוא האפשרות לחשב תוחלות אדיטיביות ישירות ברמת החלקיק הבודד, בעזרת הסתברויות האכלוס של בולצמן $f_\rightarrow, f_\leftarrow, f_\uparrow, f_\downarrow$ (אשר כמובן אינן שוות ל-$1/4$, שכן לארבעת הכיוונים אנרגיות אפקטיביות שונות!):
+\begin{align}
+\langle \ell_x \rangle &= a\,f_\rightarrow - a\,f_\leftarrow + 0\cdot f_\uparrow + 0\cdot f_\downarrow \nonumber \\
+  &= a\,\frac{e^{-\beta(-\tau a)}}{Z_1} - a\,\frac{e^{-\beta(\tau a)}}{Z_1}
+   = a\,\frac{e^{\beta\tau a} - e^{-\beta\tau a}}{2e^{-\beta\epsilon} + 2\cosh(\beta\tau a)}
+   = a\,\frac{\sinh(\beta\tau a)}{e^{-\beta\epsilon} + \cosh(\beta\tau a)}.
+\label{eq:polymer_lx_avg}
+\end{align}
+כפל ב-$N$ מניב את משוואת המצב המדויקת (עקומת הכוח–התארכות) של הפולימר הדו-ממדי לכל כוח $\tau$ ולכל טמפרטורה~$T$:
+\begin{equation}
+\label{eq:polymer_Lx_exact}
+\langle L_x \rangle = N a\,\frac{\sinh(\beta\tau a)}{e^{-\beta\epsilon} + \cosh(\beta\tau a)}.
+\end{equation}
+
+בתיבת ההשלמה הבאה נראה כי תוצאה זו מתלכדת זהותית עם הגזירה התרמודינמית של האנרגיה החופשית לפי כוח המתיחה.
+
+\begin{aibox}[breakable=false]{שקילות לגזירה התרמודינמית של האנרגיה החופשית $-\frac{\partial F}{\partial\tau}$}
+מכיוון שהאנרגיה הכוללת היא $E_{\mathrm{tot}} = E_{\mathrm{int}} - \tau L_x$, גזירת פונקציית החלוקה $Z = \sum_i e^{-\beta(E_{\mathrm{int},i} - \tau L_{x,i})}$ לפי $\tau$ (טריק פיינמן עבור המשתנה הצמוד $\tau$) מניבה מיד:
+\[
+-\frac{\partial F}{\partial \tau} = \frac{1}{\beta}\frac{\partial \ln Z}{\partial \tau}
+= \frac{1}{\beta Z}\sum_i (\beta L_{x,i}) e^{-\beta E_i} = \langle L_x \rangle.
+\]
+נבדוק זאת ישירות על הביטוי~\eqref{eq:polymer_ZF}:
+\[
+-\frac{\partial F}{\partial\tau}
+= \frac{N}{\beta}\frac{\partial}{\partial\tau}\ln\!\bigl[2e^{-\beta\epsilon} + 2\cosh(\beta\tau a)\bigr]
+= \frac{N}{\beta}\,\frac{2\beta a\,\sinh(\beta\tau a)}{2e^{-\beta\epsilon} + 2\cosh(\beta\tau a)}
+= N a\,\frac{\sinh(\beta\tau a)}{e^{-\beta\epsilon} + \cosh(\beta\tau a)},
+\]
+בדיוק כפי שהתקבל בחישוב החד-חלקיקי הישיר~\eqref{eq:polymer_Lx_exact}.
+\end{aibox}
+
+הקשר~\eqref{eq:polymer_Lx_exact} בין $\tau$ ל-$\langle L_x \rangle$ הוא לא-ליניארי (ובפרט רווי לערך המקסימלי $\langle L_x \rangle \to Na$ בכוחות חזקים, כאשר כל המונומרים נמתחים לימין; איור~\ref{fig:polymer_elasticity}, סעיף~\textenglish{(a)}). כבכל מערכת אלסטית, \textbf{תגובה ליניארית (\textenglish{linear response})} מסוג חוק הוק מתקבלת רק עבור כוחות חלשים ביחס לאנרגיה התרמית, כלומר כאשר הפרמטר חסר-הממדים קטן מאוד:
+\begin{equation}
+\label{eq:linear_response_cond}
+\beta\tau a = \frac{\tau a}{k_B T} \ll 1.
+\end{equation}
+בגבול זה נפתח את הפונקציות ההיפרבוליות לסדר המוביל שאינו מתאפס:
+\[
+\cosh(\beta\tau a) \xrightarrow{\beta\tau a \to 0} 1 + O\!\bigl((\beta\tau a)^2\bigr),
+\qquad
+\sinh(\beta\tau a) \xrightarrow{\beta\tau a \to 0} \beta\tau a + O\!\bigl((\beta\tau a)^3\bigr).
+\]
+הצבה במשוואה~\eqref{eq:polymer_Lx_exact} מניבה יחס ליניארי בין ההתארכות לכוח:
+\begin{equation}
+\label{eq:polymer_Lx_linear}
+\langle L_x \rangle \approx \frac{N a\,(\beta\tau a)}{e^{-\beta\epsilon} + 1}
+= \frac{N a^2}{k_B T\bigl(1 + e^{-\beta\epsilon}\bigr)}\,\tau.
+\end{equation}
+היפוך הקשר~\eqref{eq:polymer_Lx_linear} חושף את קבוע הקפיץ האפקטיבי של הפולימר.
+
+\begin{defbox}[breakable=false]{חוק הוק וקבוע הקפיץ האפקטיבי של הפולימר}
+בתחום התגובה הליניארית ($\frac{\tau a}{k_B T} \ll 1$), כוח המתיחה פרופורציוני להתארכות הממוצעת:
+\begin{equation}
+\label{eq:polymer_hooke}
+\tau \approx k(T)\,\langle L_x \rangle,
+\qquad
+k(T) = \frac{k_B T\bigl(1 + e^{-\epsilon/(k_B T)}\bigr)}{N a^2}.
+\end{equation}
+בפרט, עבור טמפרטורות גבוהות ($k_B T \gg \epsilon$, כך ש-$e^{-\beta\epsilon} \to 1$) הקשיחות גדלה ליניארית עם הטמפרטורה: $k(T) \approx \frac{2k_B T}{N a^2}$.
+\end{defbox}
+
+\subsection[אלסטיות אנטרופית: פולימר מול קפיץ מתכתי]{אלסטיות אנטרופית: פולימר מול קפיץ מתכתי\tseleven{00:44:02}}
+
+בחינת התלות של $k(T)$ במשוואה~\eqref{eq:polymer_hooke} חושפת תוצאה פיזיקלית מפתיעה (איור~\ref{fig:polymer_elasticity}, סעיף~\textenglish{(b)}): עבור כל טמפרטורה שבה תקף גבול התגובה הליניארית ($k_B T \gg \tau a$), \textbf{קבוע הקפיץ $k(T)$ גדל מונוטונית עם הטמפרטורה}. ככל שמחממים את הפולימר, הוא נעשה \emph{קשיח יותר} וקשה יותר למתוח אותו!
+
+התנהגות זו הפוכה לחלוטין מזו של קפיץ מתכתי רגיל: כאשר מחממים קפיץ מתכתי, הקשרים הבין-אטומיים נחלשים והוא נעשה רך יותר ($k(T)$ יורד עם $T$). לעומת זאת, בפולימרים אמיתיים — כגון גומי, \textenglish{DNA} וממברנות ביולוגיות — חימום אכן מגדיל את כוח ההחזרה ואת קבוע האלסטיות. המנגנון המיקרוסקופי ברור כבר מן המודל המינימלי שפתרנו:
+\begin{itemize}
+  \item כאשר הטמפרטורה עולה, עולה ההסתברות התרמית לאכלוס מצבים רוחביים בכיוונים $+\hat{y}$ ו-$-\hat{y}$ (הגרף המשובץ באיור~\ref{fig:polymer_elasticity}, סעיף~\textenglish{(b)}, מראה כי ב-$\tau = 0$ חלק המונומרים הרוחביים $f_\uparrow + f_\downarrow = \frac{e^{-\beta\epsilon}}{1 + e^{-\beta\epsilon}}$ עולה מ-$0$ אל $1/2$).
+  \item השרשרת מתקפלת למספר עצום של קונפורמציות מתפתלות בעלות התארכות $L_x$ קטנה. מתיחת הפולימר מאלצת את המונומרים להתיישר לכיוון $+\hat{x}$ ובכך \textbf{מצמצמת את מספר המצבים המיקרוסקופיים הנגישים} (מקטינה את האנטרופיה). ההתנגדות למתיחה היא אפוא כוח שמקורו אנטרופי — \textbf{אלסטיות אנטרופית}.
+\end{itemize}
+שימו לב גם למגבלת התחום: מכיוון שהפיתוח הניח $\frac{\tau a}{k_B T} \ll 1$, הביטוי~\eqref{eq:polymer_hooke} אינו תקף ב-$T \to 0$ עבור כוח סופי קבוע $\tau > 0$ (כאשר $k_B T \ll \tau a$ הפולימר נמתח כמעט במלואו לרוויה $\langle L_x \rangle \to Na$).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_polymer_elasticity.pdf}
+\end{english}
+\caption{התנהגות אלסטית מדויקת של מודל הפולימר הדו-ממדי. (סעיף~\textenglish{(a)}) ההתארכות היחסית $\langle L_x \rangle/(Na)$ כפונקציה של הכוח חסר-הממדים $\beta\tau a$ עבור $\beta\epsilon = 0$ (כחול), $\beta\epsilon = 1$ (אדום) ו-$\beta\epsilon = 2.5$ (כתום); הקו הכחול המקווקו מדגים את הקירוב הליניארי (חוק הוק) ב-$\beta\tau a \ll 1$ והקו האפור המנוקד מסמן את גבול הרוויה $\langle L_x \rangle = Na$. (סעיף~\textenglish{(b)}) קבוע הקפיץ האנטרופי חסר-הממדים $k(T)\cdot Na^2/\epsilon$ (כחול) כפונקציה של $k_B T/\epsilon$, העובר משיפוע $1$ (אפור מנוקד) לשיפוע $2$ בטמפרטורות גבוהות (אדום מקווקו); האזור המוצלל משמאל מציין טמפרטורות נמוכות שבהן תנאי התגובה הליניארית $\beta\tau a \ll 1$ עלול להיכשל. הגרף המשובץ מציג את חלק המונומרים בכיוונים הרוחביים $f_\uparrow + f_\downarrow$ ב-$\tau = 0$ (כתום), המסביר את הכפלת השיפוע עם פתיחת דרגות החופש הרוחביות.}
+\label{fig:polymer_elasticity}
+\end{figure}
+
+טבלה~\ref{tab:polymer_vs_metal} מסכמת את ההבדלים המהותיים בין אלסטיות אנטרופית של פולימר לאלסטיות אנרגטית של קפיץ מתכתי.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין תכונות אלסטיות של פולימר (אלסטיות אנטרופית) לבין קפיץ מתכתי (אלסטיות אנרגטית).}
+\label{tab:polymer_vs_metal}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{6.1cm} R{6.1cm} R{3.4cm}}
+\toprule
+\textbf{קפיץ מתכתי (אלסטיות אנרגטית)} & \textbf{פולימר / \textenglish{DNA} (אלסטיות אנטרופית)} & \textbf{מאפיין} \\
+\midrule
+התנגדות לעיוות הקשרים הבין-אטומיים (אנרגיה פוטנציאלית $U$) & צמצום מספר המצבים הקונפורמציוניים הנגישים (אנטרופיה $S$) & מקור כוח ההחזרה \\
+יורד עם עליית הטמפרטורה (המתכת מתרככת) & עולה עם הטמפרטורה: $k(T) = \frac{k_B T(1+e^{-\beta\epsilon})}{Na^2}$ & תלות $k(T)$ בטמפרטורה \\
+מוגדרת גם ב-$T \to 0$ (תלויה בחוזק הקשרים) & בטמפרטורות גבוהות $k(T) \propto T/N$ (תוצאה אוניברסלית) & קנה מידה פיזיקלי \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rulebox}[breakable=false]{עקרון הפתרון האפקטיבי והתגובה הליניארית}
+\begin{itemize}
+  \item כאשר אנרגיה חיצונית (כגון משיכת משקולת $-\tau L_x$) תלויה בסכום ליניארי של משתנים חד-חלקיקיים, ניתן לספוג אותה ישירות לתוך \textbf{אנרגיות אפקטיביות} $\tilde{\epsilon}_i$ ולשחזר פקטוריזציה מלאה $Z = Z_1^N$.
+  \item תגובה אלסטית ליניארית (חוק הוק) היא תמיד קירוב אסימפטוטי לכוחות קטנים ביחס לתנודות התרמיות ($\beta\tau a \ll 1$), ולא תכונה גלובלית של המערכת.
+\end{itemize}
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 2: HEAT CAPACITY OF SOLIDS AND THE EINSTEIN MODEL
+% ==============================================================================
+\clearpage
+\section{קיבול החום של מוצקים ומודל איינשטיין}
+
+הדוגמה המרכזית השנייה לכוחו של הצבר הקאנוני — וגם לגבולותיהם של מודלים מפושטים — היא בעיית \textbf{קיבול החום של מוצקים גבישיים}. מדידות ניסיוניות מהמאה ה-19 וראשית המאה ה-20 חשפו התנהגות אוניברסלית מובהקת במגוון עצום של חומרים, ממתכות ועד יהלום. פרק זה מציג את הממצאים הניסיוניים, מפתח במלואו את \textbf{מודל איינשטיין (1907)}, בוחן את גבולותיו בטמפרטורות גבוהות ונמוכות ומאבחן את הסיבה הפיזיקלית לכשלונו בטמפרטורות נמוכות.
+
+\subsection[האוניברסליות הניסיונית של קיבול החום במוצקים]{האוניברסליות הניסיונית של קיבול החום במוצקים\tseleven{00:48:20}}
+
+\textbf{קיבול החום בנפח קבוע} מוגדר כקצב העלייה של האנרגיה הפנימית הממוצעת של המערכת עם הטמפרטורה תחת שמירת נפח קבוע (ומספר חלקיקים קבוע $N$):
+\begin{equation}
+\label{eq:cv_def}
+C_V = \left(\frac{\partial E}{\partial T}\right)_{V}.
+\end{equation}
+כאשר מודדים את קיבול החום ליחידת גודל (לאטום, $C_V/N$, או לדרגת חופש, $C_V/(3N)$) כפונקציה של הטמפרטורה $T$ במוצקים שונים בתכלית (מתכות, מבודדים, יהלום ועוד), מתגלים בכל החומרים שני \textbf{גבולות אוניברסליים} שאינם תלויים בפרטי הקשרים הכימיים או במבנה הספציפי של הסריג:
+\begin{enumerate}
+  \item \textbf{גבול הטמפרטורות הגבוהות (חוק דולונג–פטי):} קיבול החום מתכנס לקבוע אוניברסלי שאינו תלוי בחומר:
+  \[
+  \frac{C_V}{N} \xrightarrow{T \to \infty} 3k_B \qquad \Longleftrightarrow \qquad \frac{C_V}{3N} \xrightarrow{T \to \infty} k_B.
+  \]
+  \item \textbf{גבול הטמפרטורות הנמוכות:} קיבול החום דועך לאפס לפי חוק חזקה מעוקב אוניברסלי:
+  \[
+  C_V(T) \propto T^3 \qquad (T \to 0).
+  \]
+\end{enumerate}
+קיומה של אוניברסליות כזו על פני חומרים כה שונים מעיד כי ההתנהגות נובעת מחוק פיזיקלי כללי ועמוק, ולא מפרטים מיקרוסקופיים פרטיים של חומר זה או אחר.
+
+\subsection[הנחות מודל איינשטיין ופונקציית החלוקה]{הנחות מודל איינשטיין ופונקציית החלוקה\tseleven{00:51:43}}
+
+הניסיון התיאורטי הראשון להסביר את דעיכת קיבול החום בטמפרטורות נמוכות (תופעה שסתרה לחלוטין את המכניקה הסטטיסטית הקלאסית שחזתה $C_V = 3Nk_B$ בכל טמפרטורה) הוצע על-ידי אלברט איינשטיין. על-מנת לקבל מודל פתיר באופן אנליטי באמצעות פקטוריזציה קאנונית, הניח איינשטיין את מערכת ההנחות הפשוטה ביותר האפשרית:
+\begin{itemize}
+  \item \textbf{סריג בן $N$ אטומים בשלושה ממדים:} האטומים מקובעים סביב אתרי הסריג שלהם ומתנודדים תרמית סביב נקודות שיווי המשקל לאורך שלושת הצירים $x, y, z$. כל אטום תורם אפוא $3$ מתנדים הרמוניים חד-ממדיים, ובסך הכול יש במערכת \textbf{$3N$ מתנדים הרמוניים}.
+  \item \textbf{אי-תלות מוחלטת:} המתנדים אינם מקיימים אינטראקציה זה עם זה, ולכן האנרגיה הכוללת היא סכום אדיטיבי של $3N$ אנרגיות בלתי תלויות: $E_{\mathrm{tot}} = \sum_{i=1}^{3N} E_i$.
+  \item \textbf{זהות כל המתנדים:} לכל $3N$ המתנדים אותה תדירות זוויתית יחידה $\omega$.
+  \item \textbf{קוונטיזציה של האנרגיה:} בהשראת היפותזת הקוונטים של פלאנק (לפתרון הקטסטרופה האולטרה-סגולה בקרינת גוף שחור) וההסבר לאפקט הפוטואלקטרי, רמות האנרגיה של כל מתנד הרמוני קוונטי הן בדידות:
+  \begin{equation}
+  \label{eq:qho_spectrum}
+  E_n = \left(n + \frac{1}{2}\right)\hbar\omega = n\hbar\omega + \frac{1}{2}\hbar\omega, \qquad n = 0, 1, 2, \dots
+  \end{equation}
+\end{itemize}
+
+מכיוון שכל המתנדים בעלי אותה תדירות $\omega$, אנרגיית נקודת האפס $\frac{1}{2}\hbar\omega$ מוסיפה לאנרגיה הכוללת קבוע זהה ובלתי תלוי בטמפרטורה ($\frac{3}{2}N\hbar\omega$), שאינו משפיע על קיבול החום $C_V = \partial E / \partial T$. נשמיט אפוא קבוע זה ונציב $E_n = n\hbar\omega$ (בדיקה מפורשת הכוללת את $\frac{1}{2}\hbar\omega$ מובאת בתיבת ההשלמה שלהלן).
+
+\begin{defbox}[breakable=false]{פונקציית החלוקה והאנרגיה החופשית במודל איינשטיין}
+עבור מתנד הרמוני קוונטי חד-ממדי בודד ($E_n = n\hbar\omega$), פונקציית החלוקה היא טור הנדסי מתכנס (שכן $\beta\hbar\omega > 0 \implies e^{-\beta\hbar\omega} < 1$):
+\begin{equation}
+\label{eq:einstein_Z1}
+Z_1 = \sum_{n=0}^{\infty} e^{-\beta n\hbar\omega}
+    = \sum_{n=0}^{\infty} \bigl(e^{-\beta\hbar\omega}\bigr)^{n}
+    = \frac{1}{1 - e^{-\beta\hbar\omega}}.
+\end{equation}
+מפקטוריזציה של $3N$ מתנדים בלתי תלויים וזהים מתקבלות פונקציית החלוקה הכוללת והאנרגיה החופשית של הלמהולץ:
+\begin{equation}
+\label{eq:einstein_ZF}
+Z = Z_1^{3N} = \left(\frac{1}{1 - e^{-\beta\hbar\omega}}\right)^{3N},
+\qquad
+F = -\frac{1}{\beta}\ln Z = \frac{3N}{\beta}\ln\!\bigl(1 - e^{-\beta\hbar\omega}\bigr).
+\end{equation}
+\end{defbox}
+
+\begin{aibox}[breakable=false]{בדיקת תרומת אנרגיית נקודת האפס $\frac{1}{2}\hbar\omega$}
+אם משאירים את האיבר $\frac{1}{2}\hbar\omega$ בספקטרום~\eqref{eq:qho_spectrum}, מקבלים:
+\[
+Z_1^{\mathrm{full}} = \sum_{n=0}^{\infty} e^{-\beta(n + 1/2)\hbar\omega}
+= \frac{e^{-\beta\hbar\omega/2}}{1 - e^{-\beta\hbar\omega}}
+= \frac{1}{2\sinh(\beta\hbar\omega/2)}.
+\]
+פונקציית החלוקה הכוללת היא $Z^{\mathrm{full}} = e^{-\frac{3}{2}N\beta\hbar\omega}\,Z$, ומכאן:
+\[
+F^{\mathrm{full}} = \frac{3}{2}N\hbar\omega + \frac{3N}{\beta}\ln\!\bigl(1 - e^{-\beta\hbar\omega}\bigr),
+\qquad
+E^{\mathrm{full}} = -\frac{\partial\ln Z^{\mathrm{full}}}{\partial\beta}
+= \frac{3}{2}N\hbar\omega + \frac{3N\hbar\omega}{e^{\beta\hbar\omega} - 1}.
+\]
+מכיוון שהאיבר $\frac{3}{2}N\hbar\omega$ אינו תלוי בטמפרטורה $T$, נגזרתו לפי $T$ מתאפסת זהותית וקיבול החום $C_V = \frac{\partial E}{\partial T}$ נותר זהה לחלוטין.
+\end{aibox}
+
+\subsection[גזירת האנרגיה הממוצעת וקיבול החום של איינשטיין]{גזירת האנרגיה הממוצעת וקיבול החום של איינשטיין\tseleven{01:06:40}}
+
+נחשב תחילה את האנרגיה הפנימית הממוצעת $E$ בעזרת טריק פיינמן מתוך~\eqref{eq:einstein_ZF}:
+\begin{align}
+E = -\frac{\partial \ln Z}{\partial \beta}
+  &= -\frac{\partial}{\partial \beta}\!\left[-3N\ln\!\bigl(1 - e^{-\beta\hbar\omega}\bigr)\right]
+   = 3N\,\frac{\partial}{\partial\beta}\ln\!\bigl(1 - e^{-\beta\hbar\omega}\bigr) \nonumber \\
+  &= 3N\,\frac{\bigl(-e^{-\beta\hbar\omega}\bigr)(-\hbar\omega)}{1 - e^{-\beta\hbar\omega}}
+   = \frac{3N\hbar\omega\,e^{-\beta\hbar\omega}}{1 - e^{-\beta\hbar\omega}}
+   = \frac{3N\hbar\omega}{e^{\beta\hbar\omega} - 1}.
+\label{eq:einstein_E}
+\end{align}
+כעת נגזור את $E$ לפי $T$ כדי לקבל את קיבול החום $C_V$. נוח במיוחד להשתמש בכלל השרשרת דרך $\beta = \frac{1}{k_B T}$:
+\begin{equation}
+\label{eq:dbeta_dT}
+C_V = \frac{\partial E}{\partial T} = \frac{\partial E}{\partial \beta}\frac{d\beta}{dT},
+\qquad
+\frac{d\beta}{dT} = \frac{d}{dT}\!\left(\frac{1}{k_B T}\right) = -\frac{1}{k_B T^2} = -k_B \beta^2.
+\end{equation}
+גזירת~\eqref{eq:einstein_E} לפי $\beta$ נותנת:
+\begin{equation}
+\label{eq:dE_dbeta}
+\frac{\partial E}{\partial\beta}
+= 3N\hbar\omega\,\frac{(-1)\cdot e^{\beta\hbar\omega}\cdot \hbar\omega}{\bigl(e^{\beta\hbar\omega} - 1\bigr)^2}
+= -\frac{3N(\hbar\omega)^2\,e^{\beta\hbar\omega}}{\bigl(e^{\beta\hbar\omega} - 1\bigr)^2}.
+\end{equation}
+הכפלת~\eqref{eq:dE_dbeta} ב-$\frac{d\beta}{dT} = -k_B\beta^2$ מבטלת את סימני המינוס ומניבה את הנוסחה המלאה לקיבול החום של איינשטיין.
+
+\begin{defbox}[breakable=false]{קיבול החום של מוצק במודל איינשטיין}
+קיבול החום בנפח קבוע של $N$ אטומים ($3N$ מתנדים קוונטיים בלתי תלויים בתדירות $\omega$) נתון על-ידי:
+\begin{equation}
+\label{eq:einstein_Cv}
+C_V(T) = 3N k_B\,\frac{(\beta\hbar\omega)^2\,e^{\beta\hbar\omega}}{\bigl(e^{\beta\hbar\omega} - 1\bigr)^2}
+       = 3N k_B \left[\frac{\beta\hbar\omega/2}{\sinh(\beta\hbar\omega/2)}\right]^2,
+\end{equation}
+כאשר $\beta\hbar\omega = \frac{\hbar\omega}{k_B T}$.
+\end{defbox}
+
+\subsection[גבולות אסימפטוטיים, הצלחת המודל וכשלונו בטמפרטורות נמוכות]{גבולות אסימפטוטיים, הצלחת המודל וכשלונו בטמפרטורות נמוכות\tseleven{01:12:40}}
+
+המשמעות הפיזיקלית של הביטוי~\eqref{eq:einstein_Cv} מתבהרת במלואה בבחינת שני הגבולות האסימפטוטיים הקיצוניים (נהוג להגדיר את \textbf{טמפרטורת איינשטיין} $T_E = \frac{\hbar\omega}{k_B}$, כך ש-$\beta\hbar\omega = T_E / T$):
+
+\begin{enumerate}
+  \item \textbf{גבול הטמפרטורות הנמוכות ($T \to 0$, כלומר $\beta\hbar\omega \to \infty$):}
+  במכנה של~\eqref{eq:einstein_Cv} האקספוננט שואף לאינסוף, ולכן ניתן להזניח את $-1$ לעומת $e^{\beta\hbar\omega}$: $e^{\beta\hbar\omega} - 1 \approx e^{\beta\hbar\omega}$. ההצבה נותנת:
+  \begin{equation}
+  \label{eq:einstein_lowT}
+  C_V(T) \approx 3N k_B\,(\beta\hbar\omega)^2\,\frac{e^{\beta\hbar\omega}}{e^{2\beta\hbar\omega}}
+  = 3N k_B \left(\frac{\hbar\omega}{k_B T}\right)^2 e^{-\hbar\omega/(k_B T)} \xrightarrow{T \to 0} 0.
+  \end{equation}
+  אף שהגורם $1/T^2$ מתבדר כאשר $T \to 0$, הגורם המעריכי $e^{-\hbar\omega/(k_B T)}$ שולט וגורם לקיבול החום לדעוך לאפס. זו הייתה פריצת דרך היסטורית: לראשונה הסבירה תיאוריה מיקרוסקופית מדוע קיבול החום דועך לאפס בטמפרטורות נמוכות (הקפאת אופני התנודה הקוונטיים כאשר $k_B T \ll \hbar\omega$). אולם \textbf{הצורה המתמטית של הדעיכה שגויה}: הדעיכה המעריכית $e^{-T_E/T}$ מהירה באופן דרמטי מהחוק הניסיוני האוניברסלי $C_V \propto T^3$ (איור~\ref{fig:einstein_heat_capacity}, סעיף~\textenglish{(b)}).
+
+  \item \textbf{גבול הטמפרטורות הגבוהות ($T \to \infty$, כלומר $\beta\hbar\omega \to 0$):}
+  במונה נציב את הסדר המוביל $e^{\beta\hbar\omega} \approx 1$. במכנה אי אפשר להסתפק ב-$1$, שכן $1 - 1 = 0$ מניב סינגולריות; לכן מפתחים לסדר ראשון שאינו מתאפס ($e^{\beta\hbar\omega} \approx 1 + \beta\hbar\omega$):
+  \begin{equation}
+  \label{eq:einstein_highT}
+  C_V(T) \approx 3N k_B\,\frac{(\beta\hbar\omega)^2 \cdot 1}{\bigl(1 + \beta\hbar\omega - 1\bigr)^2}
+  = 3N k_B\,\frac{\beta^2\hbar^2\omega^2}{\beta^2\hbar^2\omega^2}
+  = 3N k_B.
+  \end{equation}
+  בגבול זה מתקבלת התאמה מדויקת ל\textbf{חוק דולונג–פטי}: $C_V/N \to 3k_B$ (או $C_V/(3N) \to k_B$ לכל דרגת חופש תנודתית; איור~\ref{fig:einstein_heat_capacity}, סעיף~\textenglish{(a)}). תוצאה זו היא ביטוי מוקדם של \textbf{משפט חלוקת האנרגיה השווה (\textenglish{equipartition theorem})} הקלאסי שיידון בהמשך הקורס: כל איבר ריבועי בהמילטוניאן תורם $\frac{1}{2}k_B$ לקיבול החום, ולכן כל מתנד הרמוני חד-ממדי (בעל איבר קינטי ריבועי ואיבר פוטנציאלי ריבועי) תורם $2 \times \frac{1}{2}k_B = k_B$, ושלושה ממדים מניבים $3k_B$ לאטום.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\includegraphics[width=0.98\textwidth]{figures/fig_einstein_heat_capacity.pdf}
+\end{english}
+\caption{קיבול החום המנורמל $C_V/(3Nk_B)$ של מוצק כפונקציה של הטמפרטורה חסרת-הממדים $T/T_E$ ($T_E = \hbar\omega/k_B$). (סעיף~\textenglish{(a)}) השוואה בין מודל איינשטיין~\eqref{eq:einstein_Cv} (כחול) לבין ההתנהגות הניסיונית האוניברסלית (אדום מקווקו, מחושבת באמצעות אינטגרל דביי התלת-ממדי עם $T_D/T_E = \sqrt{5/3}$ להתאמת הברך בטמפרטורות גבוהות): שני העקומים מתכנסים אל גבול דולונג–פטי $C_V/(3Nk_B) = 1$ (אפור מנוקד), כלומר $C_V/N = 3k_B$. (סעיף~\textenglish{(b)}) תקריב לטמפרטורות נמוכות ($T/T_E \le 0.32$), הממחיש כי מודל איינשטיין (כחול) וגבולו המעריכי $(T_E/T)^2 e^{-T_E/T}$ (כתום מנוקד) דועכים לאפס מהר בהרבה מחוק החזקה הניסיוני $\propto T^3$ (אדום מקווקו).}
+\label{fig:einstein_heat_capacity}
+\end{figure}
+
+\paragraph{אבחון הכשל הפיזיקלי בטמפרטורות נמוכות:}
+הצלחת מודל איינשטיין בטמפרטורות גבוהות וכשלונו בטמפרטורות נמוכות אינם מקריים. כאשר האנרגיה התרמית נמוכה ($k_B T \ll \hbar\omega$), אטומים שכנים בגביש אינם נעים בנפרד ובאופן אקראי; האינטראקציות הבין-אטומיות מאלצות קבוצות גדולות של אטומים לנוע ב\textbf{תיאום קולקטיבי} (גלים ארוכי-גל בעלי תדירויות נמוכות מאוד). מכיוון שאיינשטיין הזניח לחלוטין את הצימוד בין אטומים וכפה על כל דרגות החופש תדירות גבוהה אחידה $\omega$, לא נותר במודל שלו אף עירור בעל אנרגיה נמוכה מ-$\hbar\omega$, ולכן כל התנודות "קופאות" מעריכית מוקדם מדי.
+
+\begin{rulebox}[breakable=false]{תוצאות מודל איינשטיין והמסקנה לקראת מודל דביי}
+\begin{itemize}
+  \item \textbf{הצלחה בטמפרטורות גבוהות:} $C_V \to 3Nk_B$ — קוונטיזציה של $3N$ מתנדים בלתי תלויים משחזרת את חוק דולונג–פטי.
+  \item \textbf{כשל בטמפרטורות נמוכות:} $C_V \sim (\beta\hbar\omega)^2 e^{-\beta\hbar\omega}$ דועך מהר מדי ביחס לחוק הניסיוני $\propto T^3$, מפני שהנחת אי-התלות האטומית והתדירות היחידה $\omega$ מוחקות את האופנים הקולקטיביים ארוכי-הגל.
+\end{itemize}
+\end{rulebox}
+
+% ==============================================================================
+% CHAPTER 3: DEBYE MODEL — COUPLED OSCILLATORS, NORMAL MODES, AND PHONONS
+% ==============================================================================
+\clearpage
+\section{מודל דביי: צימוד הרמוני, לכסון לאופנים נורמליים ופונונים}
+
+כדי לפתור את כשלונו של מודל איינשטיין ולהבין את מקור חוק $T^3$ האוניברסלי, ניגש פיטר דביי לבעיית המוצק מבלי לזרוק את האינטראקציות הבין-אטומיות כבר בנקודת הפתיחה. פרק זה מפתח את המנגנון המתמטי-פיזיקלי המאפשר להפוך מערכת של $N$ אטומים \emph{מצומדים} לאוסף של $3N$ מתנדים \emph{בלתי תלויים} באמצעות פיתוח הרמוני ולכסון אורתוגונלי של מטריצת ההסיאן. בכך נחשפים מושג ה\textbf{פונון (\textenglish{phonon})}, ההבדל המהותי של ספקטרום תדירויות לא אחיד $\omega_i$, והמעבר לרצף באמצעות \textbf{פונקציית צפיפות המצבים $D(\omega)$}.
+
+\subsection[מן הביקורת על מודל איינשטיין אל המילטוניאן של מוצק מצומד]{מן הביקורת על מודל איינשטיין אל המילטוניאן של מוצק מצומד\tstwelve{00:00:00}}
+
+נקודת המוצא של דביי היא מוצק תלת-ממדי המכיל $N$ אטומים ($3N$ דרגות חופש תנודתיות) המקיימים ביניהם אינטראקציות כלליות. לשם פשטות נניח כי כל האטומים זהים ובעלי אותה מסה $m$ (הכללה למסות שונות אפשרית בקלות, כפי שמוסבר להלן). נסמן את הקואורדינטות של אטום $i \in \{1,\dots,N\}$ בכיוון $j \in \{1,2,3\}$ (כלומר $x, y, z$) ב-$x_{ij}$. ההמילטוניאן הכללי של הגביש הוא סכום האנרגיה הקינטית והאנרגיה הפוטנציאלית הרב-חלקיקית:
+\begin{equation}
+\label{eq:debye_H_general}
+H = \frac{1}{2}m \sum_{i=1}^{N}\sum_{j=1}^{3} \dot{x}_{ij}^2
+  + U(x_{11}, x_{12}, x_{13}, x_{21}, x_{22}, \dots, x_{N3}).
+\end{equation}
+בניגוד לאיינשטיין, שהחליף מראש את $U$ בסכום של מתנדים בלתי תלויים, הפוטנציאל $U$ ב-\eqref{eq:debye_H_general} הוא פונקציה כללית ומצומדת של כל $3N$ הקואורדינטות ($N \sim N_A \sim 10^{23}$). במצבו הגולמי ההמילטוניאן אינו אדיטיבי ואינו בלתי תלוי, ולכן לא ניתן ליישם עליו פקטוריזציה ישירה.
+
+\subsection[קירוב התנודות הקטנות וההצגה הריבועית המטריציונית]{קירוב התנודות הקטנות וההצגה הריבועית המטריציונית\tstwelve{00:10:08}}
+
+כדי להתקדם מבלי לוותר על הצימוד, נשתמש בהנחה פיזיקלית טבעית המאפיינת כל מוצק יציב: בשיווי משקל המערכת שוהה בקרבת קונפיגורציית המינימום של האנרגיה הפוטנציאלית, והתנודות סביבה קטנות (שאם לא כן המוצק היה ניתך או משנה את צורתו). נוותר על המספור הכפול $(i,j)$ ונקבץ את כל $3N$ דרגות החופש לווקטור שורה יחיד $\mathbf{x} = (x_1, x_2, \dots, x_{3N})$ ואת נקודת המינימום לווקטור שורה $\mathbf{x}_0 = (x_1^0, x_2^0, \dots, x_{3N}^0)$.
+
+נפתח את $U(\mathbf{x})$ בטור טיילור רב-משתני סביב $\mathbf{x}_0$:
+\begin{equation}
+\label{eq:taylor_U}
+U(\mathbf{x}) \approx U(\mathbf{x}_0)
+  + \underbrace{\sum_{i=1}^{3N} \left.\frac{\partial U}{\partial x_i}\right|_{\mathbf{x}=\mathbf{x}_0} (x_i - x_i^0)}_{=\,0}
+  + \sum_{i=1}^{3N}\sum_{j=1}^{3N} \frac{1}{2}\left.\frac{\partial^2 U}{\partial x_i \partial x_j}\right|_{\mathbf{x}=\mathbf{x}_0} (x_i - x_i^0)(x_j - x_j^0) + \cdots
+\end{equation}
+מכיוון ש-$\mathbf{x}_0$ היא נקודת מינימום של האנרגיה הפוטנציאלית, כל הנגזרות הראשונות מתאפסות זהותית ($\left.\frac{\partial U}{\partial x_i}\right|_{\mathbf{x}=\mathbf{x}_0} = 0$). האיבר הקבוע $U_0 = U(\mathbf{x}_0)$ לבדו אינו מתאר דינמיקה, ולכן עוצרים באיבר הראשון הלא-קבוע שאינו מתאפס — \textbf{התבנית הריבועית (הקירוב ההרמוני)} — ומזניחים איברים אנהרמוניים מסדר שלישי ומעלה. נשים לב כי רובם המוחלט של האיברים בסכום הכפול ב-\eqref{eq:taylor_U} הם \textbf{איברים מעורבים} ($i \neq j$), המבטאים את האינטראקציה הישירה בין קואורדינטות שונות.
+
+נגדיר את \textbf{וקטור שורת ההסטות} סביב המינימום:
+\begin{equation}
+\label{eq:xi_def}
+\xi_i = x_i - x_i^0 \quad \Longrightarrow \quad x_i = \xi_i + x_i^0, \qquad \dot{x}_i = \dot{\xi}_i,
+\end{equation}
+ונרשום הן את האנרגיה הקינטית והן את האנרגיה הפוטנציאלית בהצגה מטריציונית קומפקטית (כאשר $\boldsymbol{\xi} = (\xi_1, \dots, \xi_{3N})$ הוא וקטור שורה ו-$\boldsymbol{\xi}^T$ הוא וקטור עמודה).
+
+\begin{defbox}[breakable=false]{ההמילטוניאן ההרמוני בהצגה מטריציונית}
+בקירוב התנודות הקטנות סביב $\mathbf{x}_0$, ההמילטוניאן של $N$ אטומים מצומדים בעלי מסה זהה $m$ מקבל את הצורה הריבועית:
+\begin{equation}
+\label{eq:debye_H_matrix}
+H = \frac{1}{2}m\,\dot{\boldsymbol{\xi}}\dot{\boldsymbol{\xi}}^T + U_0 + \boldsymbol{\xi} A \boldsymbol{\xi}^T,
+\end{equation}
+כאשר $A$ היא מטריצה ממשית בגודל $3N \times 3N$ (מחצית מטריצת ההסיאן בנקודת המינימום) שאיבריה הם:
+\begin{equation}
+\label{eq:hessian_A}
+A_{ij} = \frac{1}{2}\left.\frac{\partial^2 U}{\partial x_i \partial x_j}\right|_{\mathbf{x}=\mathbf{x}_0}
+       = \frac{1}{2}\left.\frac{\partial^2 U}{\partial \xi_i \partial \xi_j}\right|_{\boldsymbol{\xi}=\mathbf{0}}.
+\end{equation}
+\end{defbox}
+
+בתיבה הבאה מובהרות שתי תכונות מבניות חשובות של $A$, וכן ההכללה הפשוטה למקרה של אטומים בעלי מסות שונות.
+
+\begin{aibox}[breakable=false]{תכונות מטריצת ההסיאן $A$ והכללה למסות לא זהות}
+\begin{itemize}
+  \item \textbf{סימטריה וחיוביות למחצה:} משוויון הנגזרות המעורבות (משפט שוורץ) נובע $A_{ij} = A_{ji}$, ולכן $A$ היא מטריצה \textbf{ממשית וסימטרית} ($A^T = A$). בנוסף, משום ש-$\mathbf{x}_0$ היא נקודת מינימום מקומית יציבה של $U$, $A$ היא חיובית למחצה — כל ערכיה העצמיים מקיימים $D_{ii} \ge 0$ (מתוכם לכל היותר $6$ אופני תנועה קשיחה של הגביש כולו — $3$ הזזות ו-$3$ סיבובים — בעלי $D_{ii} = 0$, חלק זניח מתוך $3N \sim 10^{23}$ אופנים).
+  \item \textbf{מסות שונות ($m_i$):} כאשר לאטומים שונים מסות שונות, מגדירים קואורדינטות משוקללות-מסה $\tilde{\xi}_i = \sqrt{m_i}\,\xi_i$. בכך חוזרת האנרגיה הקינטית לצורה איזוטרופית $\frac{1}{2}\dot{\tilde{\boldsymbol{\xi}}}\dot{\tilde{\boldsymbol{\xi}}}^T$ ומטריצת ההסיאן מוחלפת במטריצה הדינמית הסימטרית $\tilde{A}_{ij} = A_{ij}/\sqrt{m_i m_j}$, כך שאותו תהליך לכסון אורתוגונלי בדיוק פועל ללא שינוי.
+\end{itemize}
+\end{aibox}
+
+\subsection[לכסון אורתוגונלי ומעבר לקואורדינטות נורמליות]{לכסון אורתוגונלי ומעבר לקואורדינטות נורמליות\tstwelve{00:23:16}}
+
+מטרתנו כעת היא להיפטר מכל האיברים המעורבים ב-$\boldsymbol{\xi} A \boldsymbol{\xi}^T$ מבלי להרוס את הצורה האלכסונית הפשוטה של האנרגיה הקינטית $\frac{1}{2}m\,\dot{\boldsymbol{\xi}}\dot{\boldsymbol{\xi}}^T$. מכיוון ש-$A$ ממשית וסימטרית, משפט הלכסון האורתוגונלי מאלגברה ליניארית (המשפט הספקטרלי) מבטיח כי קיימות מטריצה אלכסונית $D$ ומטריצה אורתוגונלית $S$ (שעמודותיה הן הווקטורים העצמיים האורתונורמליים של $A$) המקיימות:
+\begin{equation}
+\label{eq:spectral_decomp}
+A = S D S^T,
+\qquad
+S^{-1} = S^T \quad \Longrightarrow \quad S S^T = S^T S = I.
+\end{equation}
+
+נציב את הפירוק~\eqref{eq:spectral_decomp} לתוך ההמילטוניאן~\eqref{eq:debye_H_matrix} ונעקוב אחר האלגברה המטריציונית שלב אחר שלב:
+\begin{align}
+H &= \frac{1}{2}m\,\dot{\boldsymbol{\xi}}\dot{\boldsymbol{\xi}}^T + U_0 + \boldsymbol{\xi} S D S^T \boldsymbol{\xi}^T \nonumber \\
+  &= \frac{1}{2}m\,\dot{\boldsymbol{\xi}}\dot{\boldsymbol{\xi}}^T + U_0 + (\boldsymbol{\xi} S)\, D\, (\boldsymbol{\xi} S)^T,
+\label{eq:diag_step1}
+\end{align}
+כאשר השתמשנו בזהות $S^T \boldsymbol{\xi}^T = (\boldsymbol{\xi} S)^T$. כעת נטפל באופן תואם גם באנרגיה הקינטית: נשחיל לתוכה את מטריצת היחידה $I = S S^T$ ונפעיל את אותה זהות:
+\begin{align}
+H &= \frac{1}{2}m\,\dot{\boldsymbol{\xi}}\, I\, \dot{\boldsymbol{\xi}}^T + U_0 + (\boldsymbol{\xi} S)\, D\, (\boldsymbol{\xi} S)^T \nonumber \\
+  &= \frac{1}{2}m\,\dot{\boldsymbol{\xi}}\, S S^T\, \dot{\boldsymbol{\xi}}^T + U_0 + (\boldsymbol{\xi} S)\, D\, (\boldsymbol{\xi} S)^T \nonumber \\
+  &= \frac{1}{2}m\,(\dot{\boldsymbol{\xi}} S)(\dot{\boldsymbol{\xi}} S)^T + U_0 + (\boldsymbol{\xi} S)\, D\, (\boldsymbol{\xi} S)^T.
+\label{eq:diag_step2}
+\end{align}
+נגדיר כעת את \textbf{וקטור הקואורדינטות הנורמליות} $\mathbf{z} = (z_1, z_2, \dots, z_{3N})$:
+\begin{equation}
+\label{eq:normal_coords}
+\mathbf{z} = \boldsymbol{\xi} S,
+\qquad
+\dot{\mathbf{z}} = \dot{\boldsymbol{\xi}} S,
+\end{equation}
+שכן $S$ היא מטריצה קבועה בזמן. ההצבה במשוואה~\eqref{eq:diag_step2} מביאה את ההמילטוניאן לצורה אלכסונית מלאה.
+
+\begin{defbox}[breakable=false]{ההמילטוניאן המלוכסן באופנים נורמליים (פונונים)}
+בקואורדינטות הנורמליות $\mathbf{z} = \boldsymbol{\xi} S$, האנרגיה הקינטית והאנרגיה הפוטנציאלית מתפרקות שתיהן לסכום יחיד ללא כל איברים מעורבים:
+\begin{equation}
+\label{eq:debye_H_diag}
+H = U_0 + \frac{1}{2}m\,\dot{\mathbf{z}}\dot{\mathbf{z}}^T + \mathbf{z} D \mathbf{z}^T
+  = U_0 + \sum_{i=1}^{3N}\left(\frac{1}{2}m\dot{z}_i^2 + D_{ii} z_i^2\right)
+  = U_0 + \frac{1}{2}m \sum_{i=1}^{3N}\left(\dot{z}_i^2 + \omega_i^2 z_i^2\right),
+\end{equation}
+כאשר הערכים העצמיים של $A$ מגדירים את תדירויות האופנים הנורמליים באמצעות הקשר $D_{ii} = \frac{1}{2}m\omega_i^2$ (כלומר $\omega_i = \sqrt{2 D_{ii}/m}$).
+\end{defbox}
+
+התוצאה~\eqref{eq:debye_H_diag} מדהימה בפשטותה: אף שהתחלנו ממוצק בעל אינטראקציות כלליות לחלוטין בין $N$ אטומים, ההמילטוניאן חוזר להיות בדיוק \textbf{סכום של $3N$ מתנדים הרמוניים בלתי תלויים}! איור~\ref{fig:normal_mode_diagonalization} ממחיש את המעבר המבני מהמרחב הממשי המצומד אל מרחב האופנים הנורמליים המפורק.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- Left Panel: Coupled atoms in real space ---
+  \draw[rounded corners=4pt, line width=0.8pt, burgundy, fill=burgundybg] (-0.4, -0.3) rectangle (6.0, 3.6);
+  \node[font=\bfseries, text=burgundy] at (2.8, 3.22) {\texthebrew{מרחב ממשי: אטומים מצומדים} ($\boldsymbol{\xi}$)};
+
+  % Couplings (horizontal, vertical, diagonal)
+  \draw[burgundy!70, line width=0.9pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.8pt}] (1.1,2.25) -- (2.8,2.25);
+  \draw[burgundy!70, line width=0.9pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.8pt}] (2.8,2.25) -- (4.5,2.25);
+  \draw[burgundy!70, line width=0.9pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.8pt}] (1.1,0.95) -- (2.8,0.95);
+  \draw[burgundy!70, line width=0.9pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.8pt}] (2.8,0.95) -- (4.5,0.95);
+  \draw[burgundy!70, line width=0.9pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.8pt}] (1.1,0.95) -- (1.1,2.25);
+  \draw[burgundy!70, line width=0.9pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.8pt}] (2.8,0.95) -- (2.8,2.25);
+  \draw[burgundy!70, line width=0.9pt, decorate, decoration={zigzag, segment length=5pt, amplitude=1.8pt}] (4.5,0.95) -- (4.5,2.25);
+  \draw[slate!55, dashed, line width=0.7pt] (1.1,0.95) -- (2.8,2.25);
+  \draw[slate!55, dashed, line width=0.7pt] (2.8,0.95) -- (4.5,2.25);
+  \draw[slate!55, dashed, line width=0.7pt] (1.1,2.25) -- (2.8,0.95);
+  \draw[slate!55, dashed, line width=0.7pt] (2.8,2.25) -- (4.5,0.95);
+
+  % Atom nodes
+  \foreach \x in {1.1, 2.8, 4.5} {
+    \foreach \y in {0.95, 2.25} {
+      \fill[burgundy] (\x, \y) circle (4.2pt);
+    }
+  }
+  \node[font=\scriptsize, text=black] at (2.8, 0.18) {$H = U_0 + \frac{1}{2}m\dot{\boldsymbol{\xi}}\dot{\boldsymbol{\xi}}^T + \boldsymbol{\xi} A \boldsymbol{\xi}^T$ \texthebrew{(איברים מעורבים)}};
+
+  % --- Center Transformation Arrow ---
+  \draw[->, line width=1.4pt, ochre] (6.25, 1.65) -- (7.85, 1.65);
+  \node[text=ochre, font=\footnotesize\bfseries, anchor=south] at (7.05, 1.78) {$A = S D S^T$};
+  \node[text=ochre, font=\footnotesize, anchor=north] at (7.05, 1.50) {$\mathbf{z} = \boldsymbol{\xi} S$};
+
+  % --- Right Panel: Decoupled Normal Modes (Phonons) ---
+  \draw[rounded corners=4pt, line width=0.8pt, navy, fill=navybg] (8.1, -0.3) rectangle (14.5, 3.6);
+  \node[font=\bfseries, text=navy] at (11.3, 3.22) {\texthebrew{מרחב נורמלי: פונונים בלתי תלויים} ($\mathbf{z}$)};
+
+  % Three independent harmonic oscillator wells with different frequencies
+  \foreach \cx/\lbl/\wlbl in {9.25/z_1/\omega_1, 11.3/z_2/\omega_2, 13.35/z_{3N}/\omega_{3N}} {
+    \draw[navy, line width=1.0pt, domain=-0.65:0.65, samples=40]
+      plot ({\cx + \x}, {1.05 + 2.4*(\x)^2});
+    \fill[ochre] (\cx + 0.28, {1.05 + 2.4*(0.28)^2}) circle (2.6pt);
+    \node[font=\footnotesize, text=navy] at (\cx, 2.45) {$\wlbl$};
+    \node[font=\footnotesize, text=slate] at (\cx, 0.72) {$\lbl$};
+  }
+  \node[font=\bfseries, text=slate] at (12.32, 1.65) {$\cdots$};
+  \node[font=\scriptsize, text=black] at (11.3, 0.18) {$H = U_0 + \frac{1}{2}m\sum_{i=1}^{3N}(\dot{z}_i^2 + \omega_i^2 z_i^2)$ \texthebrew{(ללא צימוד)}};
+\end{tikzpicture}
+\end{english}
+\caption{פירוק המוצק המצומד לאופנים נורמליים (פונונים). משמאל: $N$ אטומים במרחב הממשי המקיימים אינטראקציות מעורבות המתוארות על-ידי מטריצת ההסיאן הלא-אלכסונית $A$ (אדום). הלכסון האורתוגונלי $A = SDS^T$ והטרנספורמציה $\mathbf{z} = \boldsymbol{\xi} S$ (כתום) ממפים את המערכת מימין אל $3N$ מתנדים הרמוניים קולקטיביים בלתי תלויים (כחול) בעלי תדירויות שונות $\omega_1, \omega_2, \dots, \omega_{3N}$.}
+\label{fig:normal_mode_diagonalization}
+\end{figure}
+
+\subsection[פונונים, ספקטרום תדירויות מובחן והמעבר לרצף באמצעות צפיפות מצבים]{פונונים, ספקטרום תדירויות מובחן והמעבר לרצף באמצעות צפיפות מצבים\tstwelve{00:32:20}}
+
+למרות הדמיון השטחי למודל איינשטיין, המשוואה~\eqref{eq:debye_H_diag} חושפת \textbf{שני הבדלים מהותיים} שמסבירים הן מדוע התמונה ההרמונית הייתה מוצדקת מבחינה עקרונית והן מדוע מודל איינשטיין נכשל בטמפרטורות נמוכות:
+\begin{enumerate}
+  \item \textbf{הישויות אינן אטומים אלא פונונים:} כל קואורדינטה נורמלית $z_i = \sum_{k=1}^{3N} \xi_k S_{ki}$ היא צירוף ליניארי של הסטות \emph{כל} האטומים בגביש. אין שום אטום ממשי היושב ב-$z_1$ או ב-$z_2$; כל מתנד $z_i$ מתאר אופן תנודה קולקטיבי (גל עומד) של הסריג כולו. הקוונטות של אופני תנודה אפקטיביים אלה נקראות \textbf{פונונים (\textenglish{phonons})}.
+  \item \textbf{התדירויות שונות מאופן לאופן:} בניגוד להנחת איינשטיין של תדירות יחידה זהה $\omega$, הערכים העצמיים $D_{ii}$ — ולכן התדירויות $\omega_i = \sqrt{2D_{ii}/m}$ — שונים עבור כל אופן נורמלי $i = 1, \dots, 3N$.
+\end{enumerate}
+
+כעת ניתן לבדוק את שני תנאי הפקטוריזציה הקאנונית על ההמילטוניאן~\eqref{eq:debye_H_diag} (ללא הקבוע חסר המשמעות $U_0$): האנרגיה אדיטיבית בסכום על $3N$ הפונונים, והפונונים בלתי תלויים לחלוטין (אין איברים מעורבים בין $z_i$ ל-$z_j$). מכיוון שהתדירויות $\omega_i$ שונות זו מזו, פונקציית החלוקה אינה חזקה של $Z_1$, אלא מכפלה של פונקציות חלוקה שונות (שכל אחת מהן היא פונקציית החלוקה של מתנד הרמוני קוונטי בתדירות $\omega_i$, $Z(\omega_i) = (1 - e^{-\beta\hbar\omega_i})^{-1}$):
+\begin{equation}
+\label{eq:debye_ZF_discrete}
+Z = \prod_{i=1}^{3N} Z(\omega_i) = Z(\omega_1)\,Z(\omega_2)\cdots Z(\omega_{3N}),
+\qquad
+F = -\frac{1}{\beta}\ln Z = -\frac{1}{\beta}\sum_{i=1}^{3N} \ln Z(\omega_i).
+\end{equation}
+
+כאן מתעורר מכשול חישובי מכריע: כדי לחשב את הסכום ב-\eqref{eq:debye_ZF_discrete} יש לדעת את כל $3N$ התדירויות $\omega_i$. אולם $N \sim N_A \sim 10^{23}$, ולכסון ישיר של מטריצה בגודל $3N \times 3N$ הוא משימה בלתי אפשרית בעליל. צעדו הגדול של דביי הוא ההכרה בכך שספקטרום הגלים העומדים בתוך גביש מקרוסקופי הוא \textbf{צפוף ביותר}: התדירויות $\omega_i$ צפופות כל-כך לאורך ציר התדירות החיובי ($\omega \ge 0$), עד שניתן להחליף את הסכום הבדיד ב-\eqref{eq:debye_ZF_discrete} ב\textbf{אינטגרל רציף}, משוקלל באמצעות \textbf{פונקציית צפיפות מצבים (\textenglish{density of states})} $D(\omega)$ הסופרת כמה אופני תנודה קיימים בכל תחום תדירויות $[\omega, \omega + d\omega]$.
+
+\begin{defbox}[breakable=false]{המעבר לרצף והאנרגיה החופשית במודל דביי}
+בהינתן ספקטרום תדירויות צפוף של $3N$ פונונים בלתי תלויים, מוחלף הסכום הבדיד~\eqref{eq:debye_ZF_discrete} באינטגרל משוקלל על-ידי צפיפות המצבים $D(\omega)$:
+\begin{equation}
+\label{eq:debye_F_continuum}
+F = -\frac{1}{\beta}\sum_{i=1}^{3N}\ln Z(\omega_i)
+  \;\longrightarrow\;
+  F = -\frac{1}{\beta}\int_{0}^{\omega_{\max}} D(\omega)\,\ln Z(\omega)\,d\omega.
+\end{equation}
+קביעת הצורה המפורשת של צפיפות המצבים $D(\omega)$ וגבול הקטיעה העליון $\omega_{\max}$ היא הנושא המרכזי של ההרצאה הבאה.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{תנאי הנרמול הקובע את תדירות הקטיעה העליונה $\omega_{\max}$}
+אף שהאינטגרל ב-\eqref{eq:debye_F_continuum} מחליף את הסכום הבדיד ברצף, המספר הכולל של אופני תנודה (דרגות חופש) בגביש בן $N$ אטומים נותר בדיוק $3N$. לכן פונקציית צפיפות המצבים $D(\omega)$ והגבול העליון $\omega_{\max}$ (שייקרא בהמשך \textbf{תדירות דביי} $\omega_D$) חייבים לקיים את תנאי השימור:
+\[
+\int_{0}^{\omega_{\max}} D(\omega)\,d\omega = 3N.
+\]
+תנאי זה מבטיח כי בגבול הטמפרטורות הגבוהות ($k_B T \gg \hbar\omega_{\max}$), שבו כל אופן תורם $k_B$ לקיבול החום, יתקבל אוטומטית חוק דולונג–פטי $C_V = k_B \int_0^{\omega_{\max}} D(\omega)\,d\omega = 3Nk_B$, בעוד קיומם של אופנים ארוכי-גל ($\omega \to 0$) מאפשר עירור תרמי גם ב-$T \to 0$ ומוליד את החוק הניסיוני $C_V \propto T^3$.
+\end{aibox}
+
+טבלה~\ref{tab:einstein_vs_debye} מרכזת את ההשוואה השיטתית בין מודל איינשטיין לבין המסגרת של מודל דביי.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין מודל איינשטיין לבין מודל דביי למוצקים גבישיים.}
+\label{tab:einstein_vs_debye}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{6.1cm} R{6.1cm} R{3.4cm}}
+\toprule
+\textbf{מודל דביי} & \textbf{מודל איינשטיין} & \textbf{מאפיין} \\
+\midrule
+$3N$ אופני תנודה קולקטיביים — \textbf{פונונים} ($\mathbf{z} = \boldsymbol{\xi} S$) & $3N$ תנודות של $N$ אטומים בודדים במרחב הממשי & הישויות הבלתי תלויות \\
+נלקחות בחשבון בקירוב ההרמוני ($A_{ij} = \frac{1}{2}\partial_i\partial_j U$) ומפורקות בלכסון & מוזנחות לחלוטין מנקודת המוצא & אינטראקציות בין-אטומיות \\
+ספקטרום צפוף של תדירויות שונות $\omega_i$, מתואר על-ידי $D(\omega)$ & תדירות אחידה יחידה $\omega$ לכל המתנדים & ספקטרום התדירויות \\
+$Z = \prod_{i=1}^{3N} Z(\omega_i)$ & $Z = Z_1^{3N}$ & פונקציית החלוקה \\
+$F = -\frac{1}{\beta}\int_0^{\omega_{\max}} D(\omega)\ln Z(\omega)\,d\omega$ & $F = \frac{3N}{\beta}\ln(1 - e^{-\beta\hbar\omega})$ & האנרגיה החופשית $F$ \\
+$C_V \to 3Nk_B$ (דולונג–פטי) ו-$C_V \propto T^3$ (ב-$T \to 0$) & $C_V \to 3Nk_B$ (נכון) ו-$C_V \sim (\beta\hbar\omega)^2 e^{-\beta\hbar\omega}$ (מהיר מדי) & התאמה לניסוי \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rulebox}[breakable=false]{תמונת-על: אסטרטגיית הפקטוריזציה בשלושת המודלים}
+שלושת המודלים שנדונו בהרצאות אלה ממחישים שלוש דרגות תחכום בהפיכת בעיה סטטיסטית לפקטוריזבילית:
+\begin{itemize}
+  \item \textbf{פולימר במתיחה:} בליעת איבר חיצוני גלובלי ($-\tau L_x$) לתוך אנרגיות חד-חלקיקיות אפקטיביות $\tilde{\epsilon}_i$.
+  \item \textbf{מודל איינשטיין:} הנחת אי-תלות וזהות ישירה של $3N$ מתנדים קוונטיים ($Z = Z_1^{3N}$).
+  \item \textbf{מודל דביי:} שימור האינטראקציות, מעבר באמצעות לכסון אורתוגונלי ל\textbf{קוואזי-חלקיקים בלתי תלויים (פונונים)} בעלי תדירויות שונות, והמרת הסכום לאינטגרל בעזרת צפיפות המצבים $D(\omega)$.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

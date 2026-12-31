@@ -1,0 +1,181 @@
+[00:00:00]
+[Lecturer]: So, we started to treat the solid models, and we described the Einstein model for solids, which was kind of a mixed picture, right, or mixed success. The assumptions of Einstein, I will remind you, is that we have a three-dimensional solid. In this three dimension, there are particles that are somehow quenched to their position, and those are our atoms, and the motion of those atoms is described by harmonic oscillator oscillations in the $x$ direction, $y$ direction, and the $z$ direction.
+
+[00:00:55]
+[Lecturer]: So in total, we have $N$ particles, which means that we have $3N$ degrees of motion. Einstein solved it using this assumption. Okay, so remember, in order to solve anything in statistical physics, we need two assumptions. We need that the energy should be an additive function of some entities, okay? This is step number one. Step number two is that the energy—or this additive function—should be a sum of entities that are completely independent. So Einstein basically pushed those two assumptions inside his model. We have $3N$ particles, they are completely independent, so the total energy is just a sum of the energies of all the different particles, right? And since they are independent, all those summands are independent. That's it.
+
+[00:02:10]
+[Lecturer]: So, factorization trick immediately applies. This is how you can compute the partition function for one single particle, and by using this and using factorization, you have the total partition function of everything. Thanks. But—and there is a but—we know from experiment how the heat capacity divided by $3N$ is behaving as a function of temperature. And the behavior is that it of course converges to zero, right? And for high enough temperatures, it converges to a constant, and this constant was $3k_B$.
+
+[00:03:11]
+[Lecturer]: $3k_B$. Einstein's idea, okay, Einstein's behavior was: well, yes, we indeed obtain this behavior. So the red one was true, the blue one was Einstein, so they converge and they describe exactly the same behavior for high enough temperatures, but for low enough temperatures, the Einstein model was converging to zero extremely fast—too fast. Okay, so this guy, or the experiments, show as $T^3$, okay? And the Einstein model showed as $e^{-1/(k_B T)}$, and what we had over here was $\hbar\omega$ (or $\hbar\nu$).
+
+[00:04:04]
+[Lecturer]: So extremely fast. The exponential convergence when we have $1/T$ is much, much, much faster than the power-law convergence. So something went wrong. Now, the expectation that it would work is a little bit naive because we threw away a huge number of interactions, right? Think about it. We said that a solid is basically a sum of harmonic oscillators, and somehow miraculously it still works for high enough temperatures—we'll explain why it actually works—okay, but it of course fails because the materials are not just non-interacting harmonic oscillators, right? So, this is the first attempt. Alright, so science usually works like that: you try something, you see where it succeeds, you see where it fails, and then you try again when you incorporate some new additional information into your model.
+
+[00:05:04]
+[Lecturer]: So the next step to understand the solids and the behavior of the heat capacity—which is universal! It's not that they found one specific material that behaves like this. No, the interesting part is that almost any solid, or the majority of the solids, have exactly the same behavior: convergence to a constant, and $T^3$. So this is why you actually need to solve this problem, because the universality, the general application of this $T^3$ for low temperatures, says something: well, there is laws, universal laws, general laws. This is all what physics is about, right? Something that is not applied only in this cup of tea, something that's applied everywhere.
+
+[00:05:54]
+[Lecturer]: So the next step is Debye. So, Debye was a scientist, not as known as Einstein, of course, but he worked on the same problem a couple of years after Einstein. And the understanding goes as follows. So, indeed, we look on a solid. We can try, right, we can try and look on it indeed as a bunch of $N$ particles that somehow sit on a lattice, and they somehow interact with each other, but we don't start at the beginning from this assumption: "Let's throw away all the correlations or the dependencies of all the different particles out of the window from start." Let's try and work with the problem as it is.
+
+[00:07:02]
+[Lecturer]: Okay, and what I mean by "work with the problem as it is": so we still have $3N$ particles—sorry, $N$ particles, $3N$ degrees of motion—but the particles are interacting. And this is crucial. So in the first place, particles are non-interacting; Einstein started with this. Debye said: well, let's start with interactions, not throw away those interactions immediately. So if we start with interactions, still in some classical domain, let's write a Hamiltonian. Although we can look on the Hamiltonian also in the quantum domain, but let's write our Hamiltonian. So what is this our Hamiltonian? Hamiltonian is, as always, kinetic energy and potential energy. There's nothing more to it.
+
+[00:07:50]
+[Lecturer]: Okay, so we have a Hamiltonian, and let's assume that for simplicity—it can be modified later, it doesn't really matter—for simplicity let's assume that all those particles are identical, meaning they have exactly the same mass. It can be modified later, it actually doesn't matter at all. So we have:
+$\frac{1}{2} m \sum_i \sum_j \dot{x}_{ij}^2$.
+So $i$: number of particles, goes from $1$ to $N$. $j$: $j$ is the different coordinates of each of the different particles, right? So it has an $x$-coordinate, a $y$-coordinate, and a $z$-coordinate. So $j$ goes from $1$ to $3$. This is the kinetic energy.
+
+[00:08:59]
+[Lecturer]: What else do we have? We have a potential energy. Now Einstein said, "Well, the potential energy is just a bunch of harmonic oscillators, let's write it down from start." Debye says, "Well, no." So we have some potential energy which depends on everything, right? Every, every, everything. So we have to write it down as $x_{11}, x_{12}, x_{13}, x_{21}, x_{22}$, etc., etc., pam pam pam. And we'll continue this extremely long vector of $x$'s, which actually has $3N$ entries, okay, and $N$ is on the order of the Avogadro number, okay, but we continue this to $x_{N3}$. And this is the potential energy.
+
+[00:10:08]
+[Lecturer]: All right, so we succeeded writing everything down. The problem with this is that you cannot do anything, because this is a very complicated function of a huge number of different coordinates—you have $3N$ coordinates—and you're stuck, right? So this is why Einstein said, "Oh, oh, let's start with a harmonic potential, harmonic oscillators." So you need to do something, and this something is a physical assumption. So what usually happens? What usually happens is that the system is in equilibrium, and it sits at a specific point, right? There is a minimal energy of this guy and this guy; there is a minimal energy, the system prefers to be in the minimal energy, right? But it has some fluctuations, so it fluctuates a little bit to the right and a little bit to the left in this $3N$-dimensional space, okay?
+
+[00:11:02]
+[Lecturer]: So, and the fluctuations shouldn't be extremely large, because otherwise we will see, you know, modifications of the matter as a function of time, but we see usually—take a material, a solid, you look on the marker—nothing happens with the marker. Okay, so fluctuations should not be extremely large. So what we will do, we will expand this function in a Taylor series, right? Why not? Around some specific minimum, okay? So there is a minimum, let's call it $\vec{x}_0$, which is $(x_{11}^0, x_{12}^0, x_{13}^0, \dots, x_{N3}^0)$, which is the position of minimal energy.
+
+[00:12:04]
+[Lecturer]: And we will expand our potential around this minimum in a Taylor series. That's all. Now, you don't really need to expand anything over here, right? You don't need to expand anything over here [kinetic energy], you need just to expand this function [potential energy]. Now, as a good physicist, you always expand until something interesting happens, right? Because, well, Taylor series sometimes is convergent, sometimes is divergent, but Taylor series can in most cases—unless something funky happens to the function—you always can replace a function by a Taylor series. But in a lot of cases, specifically when you have such a long vector inside the function, it's usually useless, so you need to be careful with your expansion.
+
+[00:13:02]
+[Lecturer]: So what do you do? You say, "Well, I take this $U(\vec{x})$, right?" And $\vec{x}$ is a general thing, which is $\vec{x} = (x_{11}, x_{12}, \dots, x_{N3})$. Okay, so this is the general position that describes the whole system. We use each single position of each single particle in all three-dimensional space. And we say, "Well, this is approximately $U(\vec{x}_0)$ plus a sum of $i$ goes from $1$ to $3N$ of $\left.\frac{\partial U}{\partial x_i}\right|_{\vec{x}=\vec{x}_0} (x_i - x_i^0)$."
+
+[00:14:15]
+[Lecturer]: Okay, so this is the first expansion. Now notice that here I start to count—instead of counting, "Oh, this is the first particle, this is the second particle, this is still the first particle"—I stop caring. I'm looking on my coordinates as if I have $3N$ degrees of motion; I don't care how they interact, all those degrees of motion. I'm starting to forget that they all describe different particles. So here, this is the third degree of motion of the first particle—I don't care, for me it's going to be the third degree of motion. And this is the first degree of motion of the second particle—I don't care, I will call it the fourth degree of motion. So in total I have $x_1$ to $x_{3N}$. Okay, great.
+
+[00:14:58]
+[Lecturer]: Now, usually I expand to... this is a constant, right? This is a constant, I don't care about constants. And there is something else which is going to depend on the small fluctuations around the minimum. Should I stop over here? What do you think?
+[Student]: No.
+[Lecturer]: Why not?
+[Student]: It's zero.
+[Lecturer]: Great, great! It is zero. I'm expanding around a minimum. So $\vec{x}_0$ is the point of minimal energy. What energy? Potential energy, right? I'm expanding around the minimum potential energy, so this guy is zero. I don't care about this guy, equals zero, okay? All right. Constant is never enough—well, never say never—but a constant is usually not enough, especially here. So we are going to expand to the next term. And what is the next term?
+
+[00:15:56]
+[Lecturer]: Plus $\sum_{i=1}^{3N} \sum_{j=1}^{3N} \frac{1}{2} \left.\frac{\partial^2 U}{\partial x_i \partial x_j}\right|_{\vec{x}=\vec{x}_0} (x_i - x_i^0)(x_j - x_j^0)$. So this is a quadratic form. Usually when you have a function of a single variable, you just have a square over here. Because you expand according to many, many, many, many variables, there is a lot of mixed terms, right? The majority of the terms are actually mixed. And you have plus something, and you don't care about this something.
+[Student]: Why?
+[Lecturer]: Why not? The answer is: you always try to include something which is not zero, not a constant, okay, and forget about all the additional effects because they are going to complicate your calculation. And if you're going to succeed with minimal assumptions, then you're good. Okay? You always try to succeed with minimal assumptions. You need to assume as little as possible, okay, or you need to include as minimal an amount of information as possible. Otherwise it's going to be more and more complicated. That's it.
+
+[00:17:55]
+[Student]: Why did you decide to take only the mixed terms?
+[Lecturer]: No, no, no, there are also not-mixed terms, there are different terms. But the majority, because of the double sum, the majority of terms are going to be mixed, right?
+[Student]: How can a non-mixed term appear?
+[Lecturer]: They're going to be when $i = j$, this is not a mixed term, okay? And you have a double sum, and due to this double sum, the majority of the terms are going to be mixed, right? Okay, so let's write it down, this and the kinetic energy, in a more matrix form, right? So I don't want to carry on all the summations, not in the potential energy, not in the kinetic energy. I want to write it down much, much, much, much more neatly.
+
+[00:18:48]
+[Lecturer]: So what I'm going to do? I'm going to say the following thing. Let's do that $x_i - x_i^0$ is going to be $\xi_i$, okay? Now, out of this, I know that $x_i = \xi_i + x_i^0$. So this is the value of the coordinate $x_i$ at minima; this is the fluctuation around the minima, okay? Now, I'll need those guys in this form, and I need those guys in the kinetic energy form, okay? Now in the kinetic energy I have dots, so derivatives, and I know that $\dot{x}_i = \dot{\xi}_i$.
+
+[00:20:03]
+[Lecturer]: So, all those sums I'm going to replace by what? By multiplication of vectors. Let's take care of the kinetic energy first, and then of the potential energy. So the kinetic energy, we have multiplications of different $\dot{x}_{ij}$'s, etc., etc. So what is the multiplication of different parts? I have $\frac{1}{2}$, so the energy is $\frac{1}{2} m$, and here I write $\dot{\vec{\xi}} \cdot \dot{\vec{\xi}}^T$. Okay, much more neatly than to write all those sums, a double sum. It's easier to write it as it is, okay, just multiplication of two vectors. Remember, I'm still assuming that all the particles are identical, they have exactly the same mass. We can modify it if the masses are different.
+
+[00:21:14]
+[Lecturer]: Okay, and what happens with the potential energy? I am taking only the potential energy up to the second-order expansion. So I have here $U_0$, which is a constant, right? It's computed at the minimum of the potential energy. And instead of all those summations, I write it down as $\vec{\xi} A \vec{\xi}^T$, okay, that's it. You see all those terms $x_i - x_i^0$, which are $\xi_i$'s, over here and over here. So what is this exact function? So the mixed terms are coming from multiplication of a row vector, a matrix, and a column vector. And the entries of $A_{ij}$ are simply $\frac{1}{2} \left.\frac{\partial^2 U}{\partial \xi_i \partial \xi_j}\right|_{\text{min}}$.
+
+[00:22:32]
+[Lecturer]: Much more neat form, okay, for the total energy. Okay. Now, this is some sort of a quadratic form, right? What I mean by quadratic: I have multiplications of $\xi$ and $\xi$ transpose, and here I have a lot of mixed terms, and what I want to do is to modify somehow this function into a function without all the different mixed terms.
+[Student]: Did you forget to put the dot in the kinetic energy?
+[Lecturer]: I have to put a dot in the kinetic energy, of course. Thanks.
+
+[00:23:16]
+[Lecturer]: All right, so what are we going to do? This is our Hamiltonian or the energy—let's write it as a Hamiltonian, $H$—and we have written it in a quadratic form. So we now want to diagonalize it. That's it. That's what we're going to do, we're going to diagonalize our Hamiltonian over here. All right, so how do we do it? So first of all, $A$ is symmetric. If it's symmetric, there is a theorem in linear algebra that you once have been taught, and $A = S D S^T$ [writes $D S S^T$ verbally correcting order]: $D$ diagonal matrix, and $S$ matrix constructed...
+
+[00:24:10]
+[Lecturer]: $S$, matrix constructed of eigenvectors of $A$. Okay? So this is a representation that I want to use.
+
+[00:24:40]
+[Lecturer]: All right, so our Hamiltonian becomes $\frac{1}{2} m \dot{\xi} \dot{\xi}^T + U_0 + \xi$. Instead of $A$, I'm writing $S D S^T \xi^T$. Okay. Now, I have $\frac{1}{2} m \dot{\xi} \dot{\xi}^T + U_0 + \xi S D$, and instead of writing $S^T \xi^T$, I'm writing it as $(\xi S)^T$. Okay?
+
+[00:25:40]
+[Lecturer]: So we have this guy, $D$, $D$ is diagonal, $(\xi S)^T$. So we need to introduce another modification in the kinetic energy. Now, what do we know? We know the following thing. First of all, we know that $S S^{-1} = I$. Okay? And moreover, because $S$ is constructed of eigenvectors of $A$ and $A$ is symmetric, $S^{-1} = S^T$. Okay? So we know that $S S^T = I$.
+
+[00:26:20]
+[Lecturer]: Okay, so I'm writing down this as $\frac{1}{2} m \dot{\xi} I \dot{\xi}^T$—dot over here—$+ U_0$ (a constant) $+ \xi S D (\xi S)^T$. Okay, instead of $I$, I'm writing as $\frac{1}{2} m \dot{\xi} S S^T \dot{\xi}^T + U_0 + \xi S D (\xi S)^T$. Okay?
+
+[00:27:10]
+[Lecturer]: And finally, I'm having $\frac{1}{2} m \dot{\xi} S S^T \dot{\xi}^T$—it is like $(\dot{\xi} S) (\dot{\xi} S)^T$, right?—$+ U_0 + \xi S D (\xi S)^T$.
+
+[00:28:10]
+[Lecturer]: Okay, what have we succeeded in doing? Let's call this vector $\xi S$, because it's a vector multiplied by a matrix, so it's a vector. Call it $Z$: $Z = \xi S$. Okay? It's just a vector. So the Hamiltonian is $\frac{1}{2} m \dot{Z} \dot{Z}^T + U_0$, which is a constant—that I don't care about constants when I'm talking about energy, because energy is always defined up to a specific level—$+ Z D Z^T$.
+
+[00:29:10]
+[Lecturer]: Now remember, this is crucial: $D$ is diagonal. Now if I'm writing it down—very nice, all those vectors—but eventually what I've got, let's write everything so it will be crystal clear, with sums. I have the following:
+$$\frac{1}{2} m \sum_{i=1}^{3N} \dot{z}_i^2$$
+This is the kinetic energy, multiplication of two vectors, just one single sum. Plus, now here, due to the diagonal property of $D$, what I have:
+$$+ \sum_{i=1}^{3N} z_i D_{ii} z_i = \sum_{i=1}^{3N} D_{ii} z_i^2$$
+
+[00:30:15]
+[Lecturer]: It's a single sum, not a double sum. So remember you asked me, "Oh, what about these mixed terms?" and I said the majority of them are mixed terms. Whatever we've done, eventually we diagonalize everything, and this diagonalization means that we can write down the full Hamiltonian—of course expanded around the minima of the potential energy—as a bunch of what? As a bunch—so what are these? So this is kinetic energy. Kinetic energy. This is potential energy. This is a potential energy of what?
+
+[00:31:00]
+[Student]: [inaudible]
+[Lecturer]: Outputs?
+[Student]: A virtual Hamiltonian... a Hamiltonian of a virtual particle.
+[Lecturer]: No. Forget about virtual particle for a second. If I'm writing down—let's take one $z$, just one $z$, $z_1$. Okay? So what I have: $\frac{1}{2} m \dot{z}_1^2 + D_{11} z_1^2$, okay?
+[Student]: Like a harmonic oscillator.
+[Lecturer]: It's a harmonic oscillator!
+
+[00:31:35]
+[Lecturer]: So we started by saying, "Oh, Einstein, you fool, what have you done? You neglected everything, right? We will do better," said Professor Debye. He expanded and expanded and expanded, and he also got a bunch of harmonic oscillators! Which are independent, right? They don't care about each other. $z_1$ does not care about $z_2$, there are no mixed terms. When I say that they are affecting each other, is when the Hamiltonian depends on multiplication of $z_1$ and $z_2$, or $z_3$ and $z_{75}$, right? Then they affect each other. But when they are written as a single sum, all the different $z_i$ do not affect each other, right?
+
+[00:32:20]
+[Lecturer]: So we have a bunch of harmonic oscillators, and now to your "virtual particles"—what are those $z$'s? Okay? I remind you: $z$ is this guy. Okay? What is $z$? Is it the position of a single particle? It's not the position of a single particle. So Einstein did something—so the assumption about harmonic oscillators is actually okay, right? Nothing bad about it, it's just taking fluctuations about a minimal value of potential energy. It's fine. Okay? But there are two "buts" in this game.
+
+[00:33:05]
+[Lecturer]: First of all, those are not positions of single particles. So $Z$, right, vector, is the fluctuations around the minima. So what do you have to do? You have to find the different positions of all the different particles, okay, of all the different particles somehow, at a minimum—which is a really hard thing to do. This is key, right? And around this minima, you have to take fluctuations. Moreover, you have to take this matrix $A$—I remind you, $A$ is $\frac{1}{2} \frac{\partial^2 U}{\partial x_i \partial x_j}$—so you have to take this matrix, which is enormous and huge, right? Find all the different entries to this matrix, which is enormous, and $S$ is constructed by eigenvectors of this matrix $A$.
+
+[00:34:08]
+[Lecturer]: So think about it: you have a matrix which has Avogadro number of rows, Avogadro number of columns, and you have to diagonalize it, okay? And then after you diagonalize it, right, you'll get somehow the eigenvectors, and then from those eigenvectors—good luck with doing that—you construct a matrix $S$, and you multiply this by that, and this is where you're getting all the different positions of your particles.
+
+[00:34:40]
+[Lecturer]: That's not positions of a particle, because no particle is sitting in a specific $z_1$ or $z_2$ or $z_3$, right? It's a mixture—a linear mixture, because those are just multiplications of different positions with different numbers—so all the different $z$'s are not a specific position of one single particle, it's a mixture of a lot of different positions of different particles.
+
+[00:35:08]
+[Lecturer]: Remember what I told you, that whenever we try to do—we try to invent different representations. So what Debye is telling us is: yes, the harmonic oscillator picture is fine, but it does not describe single particles. It describes something else. Those $z$'s, okay? So $z$'s, they have a name. They are related to—not exactly virtual particles, but we'll call them effective particles, and these are phonons. Okay?
+
+[00:35:43]
+[Lecturer]: Those are the particles that we are looking at. They're not real particles; they're not a specific particle that's sitting at $z_1$. Nothing sits there, because it's a linear mixture of different positions of Avogadro number of different particles. Nothing sits in $z_1$ or $z_2$ or $z_3$ or $z_4$. Nothing. But when you use this mathematical representation, you can describe everything as a bunch of non-interacting oscillators.
+
+[00:36:17]
+[Lecturer]: So this is "but" number one, which is important. You say, "Well, okay, not different particles, different phonons. I don't care how you call them. From now on, the description is exactly the same as Einstein." And this is the second "but." What is the second "but"? The $D_{ii}$. Remember what Einstein said? Einstein said everything was simple, let's forget about everything. All the different harmonic oscillators are identical, perfectly identical, and they have exactly the same $\omega$'s, exactly the same frequencies. When you do it properly—and I'm sure that Einstein did it properly and decided again to continue with his assumptions—when you do this properly, $D_{ii}$ is different for each $z_i$.
+
+[00:37:15]
+[Student]: אתם החלטתם איפה ישב הבוחן?
+[Lecturer]: השיעור ייגמר בארבע, אחרי זה נבדוק.
+
+[00:37:28]
+[Lecturer]: Okay. Two assumptions that are broken. One: not real particles, phonons. The other one is: different $D_i$'s. So yes, a bunch of oscillators—not particles, oscillators, call them phonons. B: those have different $D_i$'s, right? So the particles are not exactly the same. They're not exactly the same. What does it mean for us?
+
+[00:37:56]
+[Lecturer]: So the moment that you have written this as a bunch of harmonic oscillators, we can proceed as Einstein. But—we can forget about that these are not real particles, they are phonons—but we cannot forget that all the different $D_i$'s are different. Okay? So I write it down in a slightly different form. Instead of $D_i$, I rewrite my Hamiltonian: $U_0$—absolutely not important, right? Energy is always defined up to a specific constant, so $U_0$ is absolutely not important—$+ m \sum_{i=1}^{3N} \left( \frac{1}{2} \dot{z}_i^2 + \omega_i^2 z_i^2 \right)$. (I said infinity, I'm sorry, $3N$.)
+
+[00:39:12]
+[Lecturer]: Okay. Now it's a perfect description of a bunch of harmonic oscillators. Instead of saying those are harmonic oscillators, I call them phonons. Okay, so what is the next step? We check: A, is our Hamiltonian an additive function of different constituents? Yes, it is. Assumption number one, confirmed. Assumption number two: are all the different constituents independent from each other? Yes, they are! This is just a bunch of different phonons. They do not affect each other. How do we know? Because there are no mixed terms.
+
+[00:39:52]
+[Lecturer]: Great. So what do we know? The factorization applies, right? Now in Einstein, the factorization was—because they were all identical, absolutely identical—you take $Z_1$ up to the $3N$ power, okay? In our case, it's not true, because each single particle has a different $\omega$. Therefore, for Debye:
+$$Z = Z(\omega_1) Z(\omega_2) Z(\omega_3) \cdots Z(\omega_{3N})$$
+You have to compute all the partition functions of all the different particles with different $\omega$'s.
+
+[00:40:44]
+[Lecturer]: And the question still stands: what are $D_i$'s? What are the different $\omega$'s? Right? So we don't know what those guys are. Very nice that Debye managed to write it down. Why is it important? Because great, we compute the partition function, we have a factorization, right? We even can use the Einstein trick to find what each different $Z(\omega_i)$ is. But in order to follow—for example, to compute the heat capacity—remember what is $F$: $F = -\frac{1}{\beta} \ln Z$. Always applies. So:
+$$F = -\frac{1}{\beta} \sum_{i=1}^{3N} \ln Z(\omega_i)$$
+
+[00:41:48]
+[Lecturer]: I need to know all the different $\omega_i$'s in order to compute this sum. Okay? And the idea of Debye up to this point is actually very simple. And the true, you know, big step of Debye is to say the following: "I don't know what all the different $\omega_i$'s are. I have absolutely no idea what they are. Why? Because there is not a chance in the world that somebody will manage to diagonalize a $3N \times 3N$ matrix—where $N$ is Avogadro number of particles—and to find the eigenvectors of this matrix. Even not with a quantum computer. Okay? There is no way that you can do it. Absolutely no way."
+
+[00:42:38]
+[Lecturer]: Okay, so what can I do? I can say the following: so look, let's make the following assumption. We look on the energetic spectrum of everything. Usually, all the different $\omega_i$'s, what do they describe? Different particles—effective particles, different phonons. Um, but what are those phonons? Those phonons are harmonic oscillators. Those harmonic oscillators describe what? They describe standing waves inside a material, right? So what kind of waves can I have? So all the different $\omega_i$'s, or $D_i$'s, are all the different $k$-vectors, right, that can live inside a medium.
+
+[00:43:30]
+[Lecturer]: So if you look on this from the energetic perspective, you're saying, "Oh, I have energies, and the energies are—well, in quantum mechanics they are somehow discrete." But if they're discrete, the spectrum is very dense. Okay? If everything is extremely, extremely, extremely dense, okay? Therefore, if the energies are very, very, extremely dense, I can also say, "Well, all the different $\omega_i$'s are also somehow very, very, very dense."
+
+[00:44:25]
+[Lecturer]: I don't have a discrete perspective; I don't want to go into a discretization and a summation. I will do the following: if $\omega_i$'s are dense enough, what I can do is to make out of this, instead of a sum, I have to do what? An integral! So I have to integrate over something. Well, I know that I have to start with the boundary $0$—I don't have $\omega$ which is less than $0$. I don't know up to where I have to integrate. This is $3N$, not exactly for you, okay? Here I will have still $\ln Z(\omega)$, here I would have $d\omega$, right?
+
+[00:45:17]
+[Lecturer]: Let's forget about $i$. But it's not that you just replace this by this, right? You need also some notion of how dense your states are, how dense the $\omega$'s are. So you need a density function, $D(\omega)$. Density function. Okay? You need the density function. And what we're going to talk about Wednesday—because tomorrow you have a quiz—Wednesday we're going to talk how to find this density function, what are the great assumptions that Debye made in order to find it, what is the upper limit of this integral, okay, and why it actually works. Okay? So I will see you all tomorrow during the quiz, and we will continue this lecture on Wednesday morning. Thank you very much.
+
+[00:46:10]
+[Student]: רגע, סטאס, באיזה כיתה הבוחן?
+[Lecturer]: אנחנו נשלח—אני אשלח הודעה ספציפית עם רשימת שמות מי יושב איפה. הבוחן יתקיים—the quiz is going to be in this classroom and in 301. The exact list of who is sitting where we are going to publish today.

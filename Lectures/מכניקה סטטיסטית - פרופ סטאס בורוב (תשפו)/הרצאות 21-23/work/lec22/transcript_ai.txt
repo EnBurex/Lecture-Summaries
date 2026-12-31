@@ -1,0 +1,542 @@
+[00:00:00]
+[Lecturer]: So, we will continue the treatment of Bose gas using the grand canonical perspective. We have seen that for each given state—so it's bosons and grand canonical ensemble—we have seen that the probability... actually, the average number of particles at a given energetic level $\epsilon$ was:
+$$\frac{1}{e^{\beta(\epsilon - \mu)} - 1}$$
+And this $-1$—just this $-1$—this makes everything different from the fermions. Okay, that's the only difference mathematically, as we see, and it makes a crucial difference.
+
+[00:01:20]
+[Lecturer]: Now, we looked at the system of three energetic states, and now let's generalize it to a free boson gas. So, free Bose gas. The extension is very similar to the way how we made the extension from three states for fermions—three energetic states for fermions—to a free Fermi gas. The same happens over here. Okay, we have energy... or well, we have a box of volume $V$.
+
+[00:02:05]
+[Lecturer]: Um, the energy of all the bosons that sit inside are just the kinetic energy, okay? Therefore, $\epsilon = \frac{\hbar^2}{2m} k^2$. And we have to start from energy zero; kinetic energy cannot be lower than zero in our case. It's not exactly zero, it's just a little bit above zero, because if the particle has a specific energy zero, well, it's not moving and we know where exactly it has to be, so the lowest—the ground state—is not zero, it's a little bit above it.
+
+[00:03:04]
+[Lecturer]: All right, so what we want to write is the total grand canonical potential. Grand canonical potential, which is $-\frac{1}{\beta} \ln \mathcal{Z}$. The moment that we know what is the grand canonical potential, we can obtain any other value by taking the appropriate derivative, right? Okay, so $\mathcal{Z}$ is the multiplication over all the possible $\epsilon$s that we have in our system, of $\mathcal{Z}_\epsilon$ to the power of $g$, where $g$—or $g_0$, let's call it—$g$ is... what is $g$? What is $g$?
+
+[00:04:12]
+[Student]: The degeneracy?
+[Lecturer]: Degeneracy. Great. Now, what is $\mathcal{Z}_\epsilon$? $\mathcal{Z}_\epsilon$ is—um, do you remember what $\mathcal{Z}_\epsilon$ is? We obtained it last time. It's just $\frac{1}{1 - e^{-\beta(\epsilon - \mu)}}$.
+
+[00:04:50]
+[Lecturer]: This is our $\mathcal{Z}_\epsilon$ for any given energetic level over here. $g$, well, depends on the spins—the allowed spins for bosons. So those are $\mathcal{Z}_\epsilon$. So therefore, we can write down our grand canonical potential in the following form, which is:
+$$-\frac{1}{\beta} \ln \prod_{\epsilon} \frac{1}{1 - e^{-\beta(\epsilon - \mu)}}$$
+and that's it.
+
+[00:05:30]
+[Lecturer]: Now, the problem is to perform this multiplication. Of course, we don't need to perform the multiplication because of the $\ln$ over here, okay? We have the factorization, so it's simply $-\frac{1}{\beta}$ a summation over all possible $\epsilon$s of $\ln\left(\frac{1}{1 - e^{-\beta(\epsilon - \mu)}}\right)$. And we can write it down more simply by saying it's $\frac{1}{\beta} \sum_\epsilon \ln\left(1 - e^{-\beta(\epsilon - \mu)}\right)$.
+
+[00:06:11]
+[Lecturer]: Now, how we continued for the case of the fermions: instead of taking the summation, we somehow transform it into integration, where we have $D(\epsilon)$, which is the density, $d\epsilon$. And whatever stands over here will stand over here. The bounds of the integral are: $\epsilon$ starts from $0$ and goes up to infinity—this is our kinetic energy—so $0$ up to $\infty$.
+
+[00:06:50]
+[Lecturer]: I remind you what is $D(\epsilon)$: we obtained it for the fermions, and it's exactly the same for bosons. Those are the standing waves. We have particles that somehow survive inside this box; you have to solve a Schrödinger equation. Schrödinger equation, as you all know, is a wave equation, so eventually it's a wave equation with boundary conditions that the wave function is zero on the edges, okay? Those reflecting boundary conditions. So the only solutions are waves, or standing waves. Therefore, we have a discrete spectrum of the particles that can be inside the system, and this idea that we have been using since the model of Debye for writing down this density is exactly the same over here.
+
+[00:07:56]
+[Lecturer]: So $D(\epsilon)$ is what? It is $\frac{V}{2\pi^2} k^2 \frac{dk}{d\epsilon}$. That's it. Now, what is $\frac{dk}{d\epsilon}$? So we can write down the connection between $k$ and $\epsilon$ as:
+$$k = \sqrt{\frac{2m\epsilon}{\hbar^2}}$$
+So therefore:
+$$\frac{dk}{d\epsilon} = \sqrt{\frac{2m}{\hbar^2}} \frac{1}{2\sqrt{\epsilon}}$$
+
+[00:08:51]
+[Lecturer]: All right, so now we plug everything inside. We obtain that:
+$$D(\epsilon) = \frac{V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \sqrt{\epsilon} \cdot \frac{1}{2}$$
+and this $\frac{1}{2}$ is going to modify the denominator over here... so we can write down as $\frac{V}{4\pi^2}$ (actually lecturer writes $\frac{V}{2\pi^2}$ on board with the factor of $1/2$). A little bit of algebra, and we have our $D(\epsilon)$.
+
+[00:09:45]
+[Lecturer]: Okay. Now we can plug everything inside this integral and try to solve... oh, so what I have forgotten! I have forgotten something. So there was $g_0$ over here, and the $g_0$ goes—or it's not $g_0$, it's just $g$—$g$ here, have $g$, and that's it. So it's $\frac{g}{\beta}$.
+
+[00:10:25]
+[Lecturer]: Okay, so we have an integral expression for our grand canonical potential. And this expression goes as:
+$$\Psi = \frac{g}{\beta} \int_0^\infty \ln\left(1 - e^{-\beta(\epsilon - \mu)}\right) \frac{V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \sqrt{\epsilon}\, d\epsilon$$
+Very nice integral.
+
+[00:11:18]
+[Lecturer]: Okay, so the goal is to bring this integral into something more acceptable, okay, something more nice, and to work with this. The final idea is not just to obtain $\Psi$; the final idea is somehow to connect between the average number of particles—total number of particles inside the system—and $\mu$. Remember where the interesting physics came from in the fermion case, right? So we tried to calculate $\mu_F$, and discovered that since in our system the average number of particles is very, very, very large, all the particles in the energetic spectrum have to pile up on top of each other. This gave an enormous $\mu_F$ and interesting physics, right? So the same idea we apply over here. We take this $\Psi$, we make out of this ugly expression something more comfortable, we compute the average number of particles, and then we try to observe an interesting effect coming from what happens to $\mu$, what happens to all the system when $N$ is large, right? Okay, so a lot of algebra is coming our way. Buckle up.
+
+[00:12:40]
+[Lecturer]: All right, so what I want you to do: first of all, let's try and get everything out of the integral that's not related to $\epsilon$, okay? Which is mainly this ugly stuff over here. So we have:
+$$\frac{g}{\beta} \frac{V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^\infty \ln\left(1 - e^{-\beta(\epsilon - \mu)}\right) \sqrt{\epsilon}\, d\epsilon$$
+Let's call all of this as $A$ for simplicity.
+
+[00:13:23]
+[Lecturer]: Okay, now I'm looking on this integral. I want to solve it, and I will try to solve it by using integration by parts, right? So what I have, I have an integral from $0$ to $\infty$ of $\ln\left(1 - e^{-\beta(\epsilon - \mu)}\right) \sqrt{\epsilon}\, d\epsilon$. I claim that I can integrate this part, and it's easy to take derivatives out of logarithms, right? So I will just say the following:
+$$\left. \frac{2}{3} \epsilon^{3/2} \ln\left(1 - e^{-\beta(\epsilon - \mu)}\right) \right|_0^\infty - \int_0^\infty \frac{2}{3} \epsilon^{3/2} \frac{d}{d\epsilon}\left[\ln\left(1 - e^{-\beta(\epsilon - \mu)}\right)\right] d\epsilon$$
+
+[00:14:38]
+[Lecturer]: Now, the derivative of a logarithm, it's always very easy. It's:
+$$\frac{1}{1 - e^{-\beta(\epsilon - \mu)}}$$
+And the inner derivative is just $-1$, so we have $-1$ multiplied by $e^{-\beta(\epsilon - \mu)}$. Now the derivative is with respect to what?
+[Student]: $\epsilon$.
+[Lecturer]: $\epsilon$, okay? So we also have $-\beta$ over here, $d\epsilon$. Yeah, right? Looks reasonable.
+
+[00:15:24]
+[Lecturer]: Now, the first part with the logarithm: first of all, let's compute in the two limits. When $\epsilon$ goes to $0$, this guy goes to $0$; nothing really bad happens over here, okay? So in the lower limit, it's just simply zero. When $\epsilon$ goes to $\infty$, this guy explodes, right? And what happens over here?
+[Student]: Zero.
+[Lecturer]: Zero. Okay. Who goes faster to zero? Who goes faster to zero?
+[Student]: Probably the exponent.
+[Lecturer]: What is $\ln(1 - x)$ when $x$ is small? It is $-x$, right? It is $-x$. The Taylor expansion of a logarithm around $1$, of $1 - x$, when $x \to 0$, is $-x$, okay? So in the upper limit, what we have: this is an extremely small number, okay? So we have $\epsilon^{3/2}$ multiplied by whatever we have over here, which is $-e^{-\beta(\epsilon - \mu)}$, okay? And as $\epsilon \to \infty$, it goes just to zero, okay? Because this guy goes exponentially fast to zero, and this guy goes polynomially fast to infinity. Exponents always win polynomials, so we don't need this term at all.
+
+[00:17:10]
+[Lecturer]: Okay, so what do we have eventually? So we have $A$ over here, but $A$ includes $\frac{1}{\beta}$; we have $\beta$ from here; we have one minus, two minuses, three minuses, okay? So we keep up all those minuses. Let's write it down with the ugly prefactor. So we have:
+$$\Psi = -\frac{2}{3} \frac{gV}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^\infty \frac{\epsilon^{3/2}}{e^{\beta(\epsilon - \mu)} - 1}\, d\epsilon$$
+Here we have $\beta$, here we had $\frac{1}{\beta}$, so they cancel. We have a prefactor of $-\frac{2}{3}$. And we're left with an integral from $0$ to $\infty$ of... let's take this down, so we have $\frac{\epsilon^{3/2}}{e^{\beta(\epsilon - \mu)} - 1}\, d\epsilon$. Much nicer.
+
+[00:18:40]
+[Lecturer]: Okay, great. So this is our $\Psi$. Now, what I actually want to compute is not $\Psi$; it is the average number of particles, $\langle N \rangle$. Why? Because eventually I will have this $N$ to be very large, okay? So nothing really happens when $N$ is small. When it's large, for fermions we observed an interesting fact that $\mu_F$ is also very large, and so the interactions are not playing any role. So I want to compute $N$, and at some point to take this $N$ to be very, very large, because I can control $N$ experimentally. I can put a lot of particles inside a box, okay?
+
+[00:19:30]
+[Lecturer]: Great. So what is $N$? Do you remember?
+[Student]: $-\frac{\partial \Psi}{\partial \mu}$.
+[Lecturer]: $-\frac{\partial \Psi}{\partial \mu}$, okay? How I remember this: the grand canonical potential is $\Psi = E - TS - \mu N$, okay? So the Legendre transformation—since I took $N$ out, the $\mu$ that appears over here—it is $\frac{\partial \Psi}{\partial \mu}$, and with the minus sign. So if you remember what's the Legendre transformation from the energy to the grand canonical potential, you always know how to obtain all the different variables.
+
+[00:20:10]
+[Lecturer]: Great. So we take this guy—okay, questions? No—and we take $\frac{\partial}{\partial \mu}$ of whatever is inside. Now, all the prefactor is just a prefactor, we don't care about it. So we have $-\frac{2}{3} \frac{gV}{2\pi^2}$...
+[Student]: The minus cancels out.
+[Lecturer]: Minus cancels out, thank you, so we don't have the minus over here.
+$$\langle N \rangle = \frac{2}{3} \frac{gV}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \frac{\partial}{\partial \mu} \int_0^\infty \frac{\epsilon^{3/2}}{e^{\beta(\epsilon - \mu)} - 1}\, d\epsilon$$
+
+[00:21:06]
+[Lecturer]: Okay. Um, what we do next? So if we are mathematicians, we try to prove that this integral is converging to something homogeneously. And if we are physicists, we just say: "Ah, it's here, right? You can do it. Why not?" Right? So this is what we do: we switch the order of integration and differentiation, and we really don't think too much about whether the convergence is homogeneous or not. Who cares?
+
+[00:21:46]
+[Lecturer]: Okay, so again, call this $B$. So this is:
+$$B \int_0^\infty \frac{\partial}{\partial \mu} \left(\frac{\epsilon^{3/2}}{e^{\beta(\epsilon - \mu)} - 1}\right) d\epsilon$$
+And let's take the derivative with respect to $\mu$. So what do we have over here? $\epsilon^{3/2}$ stays as it is. It's $\frac{1}{(e^{\beta(\epsilon - \mu)} - 1)^2}$, okay? Here we have $-1$, and we have $e^{\beta(\epsilon - \mu)}$ multiplied by $-\beta$, and all of this $d\epsilon$. Yeah, right? So minus-minus cancels.
+
+[00:22:43]
+[Lecturer]: And what we eventually have is this number $B$ multiplied by $\beta$, an integral from $0$ to $\infty$ of:
+$$B \beta \int_0^\infty \epsilon^{3/2} \frac{e^{\beta(\epsilon - \mu)}}{\left(e^{\beta(\epsilon - \mu)} - 1\right)^2}\, d\epsilon$$
+Okay, so this is the average number.
+
+[00:23:20]
+[Lecturer]: Okay, so what we do with this integral? Make it nicer. What I mean by make it nicer: let's solve it by parts—integration by parts. I look on this guy separately, and I look on this guy separately. Okay. Now, instead of taking another derivative of this guy and making an integration of this guy (which is simple), I will make an integration of this part, okay? So what is an integral of $\frac{e^{\beta(\epsilon - \mu)}}{(e^{\beta(\epsilon - \mu)} - 1)^2}\, d\epsilon$? So I will call $(e^{\beta(\epsilon - \mu)} - 1)$... [chunk ends]
+
+[00:24:10]
+[Lecturer]: So I will call, I will call to $e^{\beta(\epsilon - \mu)} - 1$ squared, can I call it... what can I call it?
+[Student]: $u$.
+[Lecturer]: $u$. $u$ is nice, or $u^2$? $u$. $u$ is nice. Okay.
+
+[00:24:39]
+[Student]: You lost a $\beta$ along the way.
+[Lecturer]: Where? Where?
+[Student]: $A$... $G$ divided by $\beta$.
+[Lecturer]: Yes, multiplied by $\beta$. Okay. That's fine. That's why I changed the $\beta$ over here. I wanted to include the $2/3$.
+
+[00:25:03]
+[Lecturer]: Okay, so let's, let's call it... let's call it $u$, without the square. Let's call it $u$, it's easier. Okay, so if this is $u$, all right, what is $du$? $du$ equals to what? $du$ equals to $e^{\beta(\epsilon - \mu)}$ multiplied by what?
+[Student]: $\beta$.
+[Lecturer]: $\beta d\epsilon$. Okay. So this is our transformation, and this is why I called it, because, well, we have this part—just without the $\beta$—over here.
+
+[00:25:58]
+[Lecturer]: If you're tired already from all the integrals, it will continue for another half an hour. Okay, so what we have that this integral, this integral, it is what? It is an integral of... it's $1/\beta$, it's $1/\beta$ of $du / u^2$, which is $\beta$ multiplied by $-1$ multiplied by $u^{-1}$.
+[Student]: $1/\beta$.
+[Lecturer]: $1/\beta$, thank you. $1/\beta$, which is $-1/\beta$, and we know what is $u$: $1 / (e^{\beta(\epsilon - \mu)} - 1)$.
+
+[00:27:05]
+[Lecturer]: So all of this is transformed to what? Transformed to $\epsilon^{3/2}$ multiplied by $-\frac{1}{\beta} \frac{1}{e^{\beta(\epsilon - \mu)} - 1}$ in the limits $0$ and $\infty$. Okay. And, and, and we have an integral, with minus, an integral from $0$ to $\infty$, the derivative of $\epsilon^{3/2}$ is what? Is $\frac{3}{2}$, $\frac{3}{2} \epsilon^{1/2}$, multiplied by $-1/\beta$, multiplied by $\frac{1}{e^{\beta(\epsilon - \mu)} - 1} d\epsilon$.
+
+[00:28:10]
+[Lecturer]: Now let's look on the first part. It's exactly the same game. When $\epsilon$ goes to $0$, this guy goes to $0$, this goes to some constant, so it's just $0$. Okay. When $\epsilon$ goes to $\infty$, this part diverges, this guy goes to $0$, again exponentially fast, because we have $1/\beta\epsilon$ over here; when $\epsilon$ diverges, this part diverges exponentially, so we don't care about this part at all.
+
+[00:28:46]
+[Lecturer]: Okay. So eventually, what we obtain is that $\langle N \rangle = B \beta$ multiplied by—so we have a minus, minus—multiplied by $\frac{3}{2} \frac{1}{\beta}$ and an integral from $0$ to $\infty$ of $\frac{\epsilon^{1/2}}{e^{\beta(\epsilon - \mu)} - 1} d\epsilon$.
+
+[00:29:22]
+[Lecturer]: Now we have $2/3$, we have $3/2$, so if we substitute everything, everything, everything inside, we obtain that the average $N$ is—$\beta, \beta$ cancels, $3/2, 2/3$ cancels—we have $\frac{g V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2}$ and an integral from $0$ to $\infty$, $\frac{\epsilon^{1/2}}{e^{\beta(\epsilon - \mu)} - 1} d\epsilon$. Much nicer.
+
+[00:30:11]
+[Lecturer]: Okay. But do we—can we see something out of this integral? So what if $N$ is large? So it's somehow, somehow restricted. Okay. All this integral, still we don't see—well, maybe there is a problem, maybe there is interesting physics, maybe something. We don't really know what to expect from it. The moment that you have a general expression that you don't know how it behaves in specific limits, you just have to push forward. Okay. Maybe if we take this integral and solve it and represent it by something different, okay, maybe, just maybe, we'll see the interesting physics that I promised you.
+
+[00:31:05]
+[Lecturer]: Okay, so we take this integral and we want to continue forward just with this integral. So notice that the interesting part is this $\mu$, which we don't really know what it is, but we do know that it can't be that $\mu$ is exactly zero. Right? Because what we told each other yesterday, what I taught you yesterday, is that $\mu$ has to be lower than any, any potential energy or any energy of your system. Okay. So if our lowest energy is zero, $\mu$ has to be lower than zero.
+
+[00:31:48]
+[Lecturer]: Okay. Now, instead of carrying all this $\mu$ around, what we will do is that we call this quantity $e^{\beta \mu}$, we call it $z$, and this is fugacity. In Hebrew: פליטות. And we'll operate now on with this fugacity. Now notice, notice that here it's not without the minus sign—it will play a very specific role.
+
+[00:32:30]
+[Lecturer]: So the average $N$, it is this $\frac{g V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2}$ an integral from $0$ to $\infty$ of $\epsilon^{1/2}$, here we have the fugacity $z^{-1} e^{\beta \epsilon} - 1$, $d\epsilon$.
+
+[00:33:08]
+[Lecturer]: Okay. I would like to make something different of this integral, and specifically at some point of time, I would like to expand in Taylor series this part over here. Okay. So I'll take everything outside. So I have an integral, let's call it—so what we had? We have $A, B$, $C$ is not a good number, $D, E$ we have—let's call it $G$, okay? Let's call it $G$. This is the big $G$. So we have $G$ multiplied by an integration from $0$ to $\infty$. Here we have this fugacity $z$, without any power $-1$, $\epsilon^{1/2}$, what else? We have $e^{-\beta \epsilon}$, and here we have $1 - z e^{-\beta \epsilon}$, $d\epsilon$.
+
+[00:34:25]
+[Lecturer]: Notice now this specific representation. So what we have in the denominator? We have $1 - z$, the fugacity is $e^{\beta \mu}$. $\mu$ is probably smaller than $0$. $\beta$ is $1 / k_B T$, so it's a positive number. So this guy is what? Is something that's smaller than $1$ [speaker misspeaks: "larger than one"]. Okay. But it can be very small. Okay, or very close to $1$. Here we have $e^{-\beta \epsilon}$, and this $\epsilon$ is larger than $0$ [speaker says "larger than one"], so probably, okay, all this number over here is smaller than $1$. Okay. For any given $\epsilon$. Okay.
+
+[00:35:15]
+[Lecturer]: So if this number is smaller than $1$, in the following we can expand all of this, we can expand all of this in a Taylor series. Okay. That would be the goal. Because I don't know how to solve this integral exactly, but sometimes the integrals where I have some denominators, I can expand part of the functions, right? I can expand part of the functions, and then solve the integration part by part of the sum that I will obtain.
+
+[00:35:47]
+[Lecturer]: Okay. Now another thing, another thing that bothers me is that I have $\epsilon^{1/2}$ and here I have $e^{-\beta \epsilon}$. Um, you know, it's not such a good deal because the square roots, they always complicate things around. So I would like to introduce—I would like to introduce a transformation of coordinates. So specifically, specifically, I would say let's call $\epsilon$ as $x^2$. Okay.
+
+[00:36:25]
+[Lecturer]: Now why $x^2$? Because I do know how to solve Gaussian integrals. This is something that I do know. And you also know how to solve Gaussian integrals. Okay, and here is $0$ to $\infty$. So if I'll have some sort of a Gaussian integral, probably I will be capable of solving it. Okay, so if I have $\epsilon = x^2$, I know that $d\epsilon = 2x\,dx$. All right. So with this transformation over here, what do I have?
+
+[00:36:54]
+[Lecturer]: I have that it equals to this big $G$, we can take the fugacity out, an integration from $0$ to $\infty$, right? Here we have $x$, here we have $e^{-\beta x^2}$, and in the denominator we have $1 - z e^{-\beta x^2}\,dx$.
+[Student]: Don't forget the $2x$.
+[Lecturer]: $2x$. Wonderful.
+
+[00:37:28]
+[Lecturer]: Now take this $2$ out, and here I have $x^2$. Okay, so write it down as $G$, the fugacity $z$, an integration from $0$ to $\infty$, $2$ out, here I have $x^2 e^{-\beta x^2}$ divided by $1 - z e^{-\beta x^2}\,dx$.
+
+[00:38:01]
+[Lecturer]: What will be the next move? The next move is to use Feynman's trick. I notice—told you that I like Gaussian integrals, you should also like Gaussian integrals—so I notice that this guy, I can make something out of it, okay, which is $x^2 e^{-\beta x^2} = -\frac{d}{d\beta} e^{-\beta x^2}$. Right? So I plug it inside. But I do it carefully. I do it carefully.
+
+[00:38:46]
+[Lecturer]: And I obtain that it is $2 G$, the fugacity $z$, an integral from $0$ to $\infty$, $-\frac{d}{d\beta}$ of what? Of $e^{-\beta x^2}$ divided by $1 - z e^{-\beta x^2}\,dx$.
+
+[00:39:15]
+[Lecturer]: Okay, next step. Next step is realize that maybe this Feynman can be extended. So the next step would be: let's expand it. I know that $\frac{1}{1 - x}$ is a summation, $n$ goes from $0$ to $\infty$, of what? Of $\frac{1}{n!} x^n$.
+[Student]: No!
+[Lecturer]: No?
+[Student]: That's $e^x$. Just $x^n$.
+[Lecturer]: Yeah. Just $x^n$. Yes. Okay. Sorry. So $x^n$. Okay.
+
+[00:40:02]
+[Lecturer]: So this is $2 G$ an integral from $0$ to $\infty$, $-\frac{d}{d\beta} e^{-\beta x^2}$, here I have a summation $n$ goes from $0$ to $\infty$ of $(z e^{-\beta x^2})^n\,dx$. Fine? Looks fine. Okay.
+
+[00:40:38]
+[Lecturer]: Now, let's take everything out. What I mean by taking everything out, I'm taking everything that is not related to the integration of $x$ outside of the integral. Again, I am assuming that eventually everything will converge, so I don't care what I do first: summation, integration, okay? Good physics approach. So we have $-2 G z$, uh, what else? I have a sum $n$ goes from $0$ to $\infty$ of $z^n$, fugacity to the power $n$, an integration from $0$ to $\infty$ of what? Of $e^{-\beta x^2 n}$ multiplied by $\frac{d}{d\beta}$, right, of $e^{-\beta x^2}\,dx$. Yes? Okay.
+
+[00:41:52]
+[Lecturer]: Now it is $-2 G$. I'm looking on this guy and saying let's do—it's just a derivative of what? What is this? It's derivative... so if I had a derivative of $(e^{-\beta x^2})^{n+1}$ over $n+1$. And I will take a derivative out of this with respect to $\beta$, $\frac{d}{d\beta}$. Okay. What will happen? So $n+1$ goes down, so I have $\frac{n+1}{n+1}$, okay, multiplied by $(e^{-\beta x^2})^n$ multiplied by $\frac{d}{d\beta}$ of $e^{-\beta x^2}$. Right?
+
+[00:43:08]
+[Lecturer]: So all of this, let's take $\frac{1}{n+1}$ out, so all of this—okay, this—is just $\frac{1}{n+1} \frac{d}{d\beta} \left(e^{-\beta x^2(n+1)}\right)$.
+
+[00:43:35]
+[Lecturer]: So I have minus... $-2 G$, $-2 G$, fugacity—let's put the fugacity inside the sum—a summation $n$ goes from $0$ to $\infty$, fugacity to the power of $n+1$. And I have an integral from $0$ to $\infty$ of $\frac{d}{d\beta} \left(\frac{1}{n+1} e^{-\beta x^2 (n+1)}\right) dx$.
+
+[00:44:22]
+[Lecturer]: Let's take this outside of the integration. So we'll have $-2 G$ a summation of $n$ goes from $0$ to $\infty$ of $\frac{z^{n+1}}{n+1}$. Okay. And here I have $\frac{d}{d\beta}$ an integral from $0$ to $\infty$ of $e^{-\beta (n+1) x^2}\,dx$.
+
+[00:45:01]
+[Lecturer]: And I told you that I like Gaussian integrals, because we know how exactly to solve them. So what is this integral equals to? It is $\frac{1}{2} \sqrt{\frac{\pi}{\beta(n+1)}}$. Right?
+
+[00:45:29]
+[Lecturer]: Okay, so what we have is $-2 G$ summation $n$ goes from $0$ to $\infty$ $\frac{z^{n+1}}{n+1}$, and let's take $\frac{d}{d\beta}$ of this guy. So it is $\frac{1}{2} \sqrt{\frac{\pi}{n+1}}$, and here I have $\beta^{-1/2}$, so we have $-\frac{1}{2} \beta^{-3/2}$. All right.
+
+[00:46:16]
+[Lecturer]: Okay, now what was $G$? I already forgot what was $G$. Do you remember what was $G$? Large $G$.
+[Student]: $\frac{g V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2}$.
+[Lecturer]: $\frac{g V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2}$. I had a number over here?
+[Student]: No.
+[Lecturer]: No, I haven't. All right. I haven't.
+[Student]: $\hbar$ what?
+[Lecturer]: Sorry?
+[Student]: $\hbar$ what?
+[Lecturer]: $\hbar^2$.
+
+[00:46:52]
+[Lecturer]: Okay. Now let's see what happens over here. I have $2$ and I have $2$ and I have $2$. So in total I have $1/2$ [speaker says "two"] over here. I have $\beta$, I can put it inside, all right. And I have a summation, I have a summation of what? Of $n$ goes from $0$ to $\infty$ of $\frac{z^{n+1}}{(n+1)^{3/2}}$.
+
+[00:47:37]
+[Lecturer]: Okay. Um, and we use something which is known as a polylogarithm function: $f_\alpha(z)$ equals to a summation of what? From $n$ goes from $0$—not $0$—from $1$ to $\infty$ of $\frac{z^n}{n^\alpha}$.
+
+[00:48:20]
+[Lecturer]: ...no, $\alpha$ is over here. Ah, so $n$ to the power $\alpha$. $z$ to the $n$ and to the power $\alpha$.
+
+[Student]: [Hebrew question: לא הבנתי איך קיבלנו חצי...]
+
+[Lecturer]: Here? So we had one half from the integration, from the Gaussian integration. This is one half, because the integral from minus infinity to infinity is $\sqrt{\pi}$, and here it is $\frac{1}{2}\sqrt{\pi}$. Okay, this is just why we have one half. So this is one half over here, and the other one half arrives from the derivative of $\beta$ of $\beta^{-1/2}$.
+
+[00:49:10]
+[Lecturer]: Okay, so the final result...
+
+[Student]: Where'd the $\sqrt{\pi}$ go?
+
+[Lecturer]: Where the $\sqrt{\pi}$ go? Where's square root of what? Oh, oh, oh, oh, oh! So we have another square root. So we need $\sqrt{\pi}$. $\sqrt{\pi}$, two, two, two.
+
+[00:49:40]
+[Lecturer]: Okay, now let's write it down with everything inside.
+
+[00:49:50]
+[Lecturer]: Average $N$ equals to $\frac{g V}{\lambda_T^3}$—three halves—okay, multiplied by $f_{3/2}$ of fugacity. And this is a polylogarithmic function that you can explore. Polylogarithm.
+
+[00:50:40]
+[Lecturer]: Okay. What is $\lambda_T$? $\lambda_T$ is whatever we had out of here, right? So what we had: $2m$, $\hbar$, $\beta$. So we have $2^3$, $\hbar$, $\beta$, $\pi$. So we have $\lambda_T$, it is $\sqrt{\frac{2\pi \hbar^2 \beta}{m}}$... wait a minute about this 2. Um, we have $\pi$ over here, and let's take care of this 2. So we have $2^{3/2}$, okay, we have $2^3$, okay, so $2^3$ to the $3/2$ is just 2 over here. This is $\lambda_T$.
+
+[00:51:50]
+[Lecturer]: Great. Now, this is also called thermal wavelength. That is just a constant for us. Look, it depends on the temperature. Why? Because $\beta$ is the temperature, so we can write it down as $\frac{h}{\sqrt{2\pi m k_B T}}$. This is the degeneracy, the volume, and something that depends only on the fugacity.
+
+[00:52:30]
+[Lecturer]: So again, neat formula, lot of work, it took us an hour to get here, okay. A little bit less. So now let's explore how this polylogarithmic function looks like. It's actually a little bit boring, okay. You can explore it, you can expand it, but it's really, really, really boring.
+
+[00:52:55]
+[Lecturer]: So this is your fugacity, okay. This is $f_{3/2}$ of fugacity. And remember—remember that the fugacity, it's bound. What is the fugacity? It is $e^{\beta\mu}$.
+
+[00:53:20]
+[Lecturer]: $\mu$ is bound, so the fugacity is bound. $\mu$ cannot overcome zero, or a very, very, very small number, our ground state... equals 1. Okay.
+
+[00:53:35]
+[Lecturer]: And now you plot this function. It starts linearly, then grows, it grows, it grows, it grows. Its derivative explodes, but it reaches a finite point, okay. So at 1, the value of this function is $2.612$.
+
+[00:54:20]
+[Lecturer]: $2.612$. And this $2.612$ has enormous implications. Enormous implications! Because look what we found. We found that $\langle N \rangle$, the average number of particles, multiplied by $\lambda_T^3$ divided by $g V$... well, we know that is $f_{3/2}$ of the fugacity, right? But the right-hand side is smaller or equal to $2.612$.
+
+[00:55:10]
+[Lecturer]: Okay. So we have found a bound to this left-hand side: the average number of particles, the degeneracy, the volume of the system, and the thermal wavelength. Thermal wavelength, well, I can make it small or large as possible because I can control the temperature. Okay.
+
+[00:55:35]
+[Lecturer]: The same holds for the temperature over here... uh, for the number of particles. So number of particles or the volume is something that I can control, right? I can make my volume larger, I can make my volume smaller, so eventually it's going to be something that I control experimentally. And also $N$ is something that I can control experimentally, okay? I can put more particles and I can put less particles inside the system.
+
+[00:56:10]
+[Lecturer]: So everything on the left-hand side is something that I can control. But what all this long derivation tells me: no, you can't, right? Because this ratio has to be always smaller than $2.612$. But if I'll put a lot of particles in my system, surely I can overcome this point $2.612$.
+
+[00:56:40]
+[Lecturer]: Okay, so this is a conundrum. All my derivatives—all my derivations—showed me that I have a ratio that is smaller than a given number. The physics and the experimental facts tell me that this guy is unbound. Absolutely unbound, right? So I can take $V$ small and $N$ large, okay, and I can make this ratio as large as I want.
+
+[00:57:05]
+[Lecturer]: Remember, it won't work when $N$ is small. Like in the fermions, okay? The physics appeared when $N$ was large. The same goes over here. When $N$ is small, yeah, yeah, there is a bound, I don't care about this bound, the ratio $N/V$ is something, something. But when $N$ is large, there is nothing, absolutely nothing that stops me from putting a lot of particles inside the system and making this ratio extremely large.
+
+[00:57:40]
+[Lecturer]: Okay. So this is a paradox, okay. Some sort of a paradox. We expect—we expect this ratio to be unbound. All our calculations, all our math, the one hour that we invested in following this integration by parts, expansion, Fermi tricks twice, etc., etc., etc., etc., leads us to this trick.
+
+[00:58:10]
+[Lecturer]: Which... what is right and what is wrong? Is our physical perspective of that this ratio $N/V$ is unbound is correct, or our mathematical results that it is bound by $2.612$ is correct? What do you think? And how do we resolve it? Something went wrong, right? Absolutely something went wrong. Yes?
+
+[00:58:40]
+[Student]: Um, Stas, isn't the... in the lesson that... isn't the very, our assumption of the derivation of everything about the boson gas statistics... we don't we assume that $N$ is unbound, like where...
+
+[Lecturer]: You just strengthened my claim: $N$ is unbound, right? You just say...
+
+[Student]: No, I mean it's not something that we can control, it's where...
+
+[Lecturer]: Of course we can! Of course we can! No, you've forgotten what I told you. Of course we can. This is the only thing we can control. We cannot control $\mu$, and $\mu$ is somehow going to be defined by the number of particles that we put inside the system. We cannot control $\mu$, we can control $N$. And we can push more and more particles inside the system. What you're telling me is by some magic, those particles are going to disappear.
+
+[00:59:45]
+[Student]: No, I'm saying that if we assume...
+
+[Lecturer]: Don't stick to the math. No, you are wrong. You are wrong. Why you're wrong? Because there is a specific connection between what is a parameter and what is an outcome. I can fix $\mu$ and find $N$, or I can fix $N$ and find $\mu$. Right? That's it. It doesn't matter what I fix. I developed everything by fixing $\mu$, but eventually I can now redo all my steps backwards and say $N$ was a specific number, therefore $\mu$ has to be such and such. Okay? That's it.
+
+[01:00:25]
+[Student]: [Hebrew: ה-g יכול להיות גדול?]
+
+[Lecturer]: $g$? 1, 2, 3, 4, 5, 6. It's a number. Not very large, okay. I can pick specific particles that have spins 1 and $+1$, so $g$ is 1, 2, 3. So it's an order of 1.
+
+[Student]: [Hebrew: הטמפרטורה?]
+
+[Lecturer]: Temperature you can control. You can make it large, small, big, whatever. Yes?
+
+[01:00:55]
+[Student]: So the only assumption we made here is $\mu$ being negative, right? Did we make any more assumptions?
+
+[Lecturer]: No. Well, we made some specific assumption, right? We made an assumption—I told you, you believed me—that the spectrum is continuous, right? I told you, look, we have a continuous spectrum and we have this density of states. So density of states is correct, but is the spectrum truly continuous?
+
+[01:01:30]
+[Lecturer]: The only assumption that we somehow put inside all of this, which is maybe questionable, is that, well, Stas, those are quantum particles, right? And those quantum particles, they have discrete spectrum. The spectrum is very, very, very, very, very, very, very dense, and the only assumption that I made from start is that I can look on this very dense spectrum and say to you it's a continuum.
+
+[01:02:05]
+[Lecturer]: That was an approximation made, right? I had a summation over all possible $\epsilon$'s, okay, and I said that everything is $d\epsilon$. Okay. That's the only point where we had any specific assumptions all the way. It started at the beginning at all, but this is the only point where we might get wrong something.
+
+[01:02:35]
+[Lecturer]: Now let's try and resolve it, see what actually happens over here. Okay, so what are $\epsilon$'s? What are our energetic states? So they're actually quantum numbers, right? Because where the $\epsilon$'s are coming from? They're not just numbers I'm saying, oh, it's a kinetic energy and the kinetic energy can be whatever you want. It's a solution to a Schrödinger equation, right?
+
+[01:03:00]
+[Lecturer]: So you have taken Quantum 1, Quantum 2, you solved particle in a box. When you solve particle in a box, in one dimension you get one quantum number, in three dimensions you get three quantum numbers: you have $n_x$, $n_y$, and $n_z$. Okay.
+
+[01:03:20]
+[Lecturer]: This is your energy, which is $\frac{p^2}{2m}$, and you solve it, you obtain that this is $h$—Planck constant, not $\hbar$, it's $h$—squared divided by $2m$, $\left(\frac{1}{\lambda_x^2} + \frac{1}{\lambda_y^2} + \frac{1}{\lambda_z^2}\right)$, okay.
+
+[01:03:50]
+[Lecturer]: Now, what are $\lambda_x$ and $\lambda_y$ and $\lambda_z$? They are somehow the waves that survive the solution of the Schrödinger equation. So you know that $n_x \frac{\lambda_x}{2}$ is the dimension in the $x$ direction. You know that $n_y \frac{\lambda_y}{2} = L$, and you know that $n_z \frac{\lambda_z}{2} = L$. Okay. This is something that you know.
+
+[01:04:30]
+[Lecturer]: Right. So I know that $\lambda_x = \frac{2L}{n_x} = \frac{2 V^{1/3}}{n_x}$. And I know that $\lambda_y = \frac{2 V^{1/3}}{n_y}$ ($V$ is the volume), and I know that $\lambda_z = \frac{2 V^{1/3}}{n_z}$. Okay. So I can plug it inside and see what is my energy. I plug it over here.
+
+[01:05:25]
+[Lecturer]: So it equals to $\frac{h^2}{2m}$, and I have $\frac{1}{\lambda_x^2}$, it is $\frac{n_x^2}{4 V^{2/3}} + \frac{n_y^2}{4 V^{2/3}} + \frac{n_z^2}{4 V^{2/3}}$. Two or four? Four. Yeah. So in total, we obtain it is $\frac{h^2}{8 m V^{2/3}} (n_x^2 + n_y^2 + n_z^2)$. Okay.
+
+[01:06:30]
+[Lecturer]: Okay. Now, if I'll do this, and plug specific numbers inside. Okay, so let's look—we're saying the density, it is indeed a dense system, okay. So let's think or let's calculate what is the distance between the ground state where $n_x = 1$, $n_y = 1$, and $n_z = 1$, right, and the next state. So I want to calculate what is $\epsilon_{211} - \epsilon_{111}$, because $\epsilon_{111}$ is my ground state. Okay, so what do I obtain? I obtain that it is $\frac{6 h^2}{8 m V^{2/3}}$ [note: lecturer writes/says $2 m V^{2/3}$].
+
+[01:07:20]
+[Lecturer]: Okay, I plug specific numbers. I'm looking on Helium-4. All right. So the mass is approximately $6.6 \times 10^{-27}\text{ kg}$, and I take a liter of this thing, so $V = 10^{-3}\text{ m}^3$.
+
+[01:07:45]
+[Lecturer]: And I obtain that $\epsilon_{211} - \epsilon_{111}$ is approximately $2.5 \times 10^{-37}\text{ J}$. Okay, so it's indeed very, very, very, very dense. If I want to calculate it—so if I'm taking $\epsilon_{211} - \epsilon_{111}$, I divide it by $k_B$, I obtain that it's approximately $10^{-14}\text{ K}$, if I'm measuring it as a function of some temperature.
+
+[01:08:25]
+[Lecturer]: It's extremely dense! Unbelievably dense, right? So the assumption that I can go from a summation to an integration is very, very satisfied, right? It's extremely small numbers, extremely small numbers. So yeah, the transition from the summation to the integration is good.
+
+[01:08:50]
+[Lecturer]: Is it enough? So, but we still have this problem over here, right? The guy won't go above $2.612$. Where else—where else can we have a problem? Again, the only assumption was this: density of states. But density of states is fine. It's very much fine. It's much finer than in the Debye model because the solutions of the Schrödinger equation are indeed waves. They're free waves with specific boundary conditions. Okay.
+
+[01:09:30]
+[Lecturer]: Yes?
+
+[Student]: Perhaps above a certain threshold we can no longer integrate? We...
+
+[Lecturer]: Well, you always can integrate, okay? You always can integrate.
+
+[Student]: No, like something akin to the Debye frequency or...
+
+[Lecturer]: Hmm, there is no physical problem with having very large energies.
+
+[Student]: Did we account for degeneracy?
+
+[Lecturer]: Yes, yes. Anything else?
+
+[01:10:05]
+[Lecturer]: Can we always integrate? Can we always, always integrate? So integration brings you back to whoever studied Calculus 101 in the math department—Calculus 201—has seen those problems. I don't know if it was taught in the physics department. So the approximation of a function, or an integration of a function by integral, goes like this.
+
+[01:10:45]
+[Lecturer]: So, let's assume that you have a discrete spectrum, right? Because what eventually have we done? We integrated over a specific spectrum of a given function, right? We had a summation of $\epsilon$'s of a $\log$ of something, right? This is what we've done. We included the—not Debye, the density of states—but this is what we've done. It was discrete. Okay.
+
+[01:11:15]
+[Lecturer]: What I mean by discrete: so this is our function of $\epsilon$, as a function of $\epsilon$. What we've done is, well, it has a value over here, and a value over here, and a value over here, and a value over here, and a value over here. Well, it has a specific shape. Now, all those points are extremely dense one to each other, right?
+
+[01:11:45]
+[Lecturer]: So what we've done, what we had to do, is to look on all the values over here, and for each value of $\epsilon$, you multiply those quantum numbers, you go and you pick a specific $\epsilon$, you pick a specific value, the given value of your function, and you sum them up. Okay. Now, it's very hard to sum things up, so we usually do an integration.
+
+[01:12:15]
+[Lecturer]: So we say, all right, we approximate this function because it's very dense—okay, we approximate this function because it's extremely, extremely dense—by a continuous function. And what we do is we calculate the integral. This is what we have done. Okay. And the assumption... [cuts off at 01:12:40]
+
+[01:12:30]
+[Lecturer]: And what we do is we calculate the integral. This is what you have done. And the assumption—there are several assumptions—but one assumption is that those guys have to be extremely, extremely narrow to each other in order for this to work. Great.
+
+[01:13:00]
+[Lecturer]: This is all very good and this works well, but mathematicians have additional conditions for the approximation of a sum to the integral for it to work. And what is the additional condition? The additional condition is: well, it will work unless—unless at some point you have something that goes to infinity.
+
+[01:13:20]
+[Lecturer]: Unless if at some point your function is not just diverging in a specific region. If it's diverging in a specific region, it's fine. But if there is a singular point where only for this point this function explodes.
+
+[01:13:40]
+[Lecturer]: So it's like a delta function contribution, right? In some sense, if I have a delta function contribution, I cannot just say "well, I just integrate over everything and that's it." I have to treat this one specific point very, very carefully. That's it.
+
+[01:14:00]
+[Lecturer]: So what happens in our case? We lower the temperature. We lower the temperature. We know that we have discrete states in our system. We know that we have discrete states in our system, so we look at those states and we count for each state this logarithm of $1/\mathcal{Z}$, whatever.
+
+[01:14:25]
+[Lecturer]: What happens to the occupation of each given state? So what is that we know? Where is this? It is over here. What is this we know? We know the following:
+
+[01:14:45]
+[Lecturer]: At the ground state, the average number of particles—what is the average number of particles at the ground state? It is—we know this—it is:
+$$\langle n_{111} \rangle = \frac{1}{e^{\beta(\epsilon_{111} - \mu)} - 1}$$
+
+[01:15:05]
+[Lecturer]: At the ground state, if you want to calculate—before going to all those continuum approximations, summation, etc.—look at the ground state. Pick your quantum numbers $(1,1,1)$, calculate the specific energy, and this is the average number of particles at your state.
+
+[01:15:25]
+[Lecturer]: Now, what happens? As you lower the temperature, as you lower the temperature, $\mu$ goes up. We have seen this. As you lower the temperature, $\mu$ goes up, and eventually—so $T \to 0$, $\mu$ has to be always smaller than $\epsilon_{111}$, right? But it approaches $\epsilon_{111}$.
+
+[01:15:55]
+[Lecturer]: So when it approaches $\epsilon_{111}$, this guy is small. So we can expand this, right? So we can expand this in the following: it is
+$$\frac{1}{1 + \beta(\epsilon_{111} - \mu) - 1}$$
+So $1$ and $-1$ cancel. So we know that $N_0$ is approximately:
+$$N_0 \approx \frac{1}{\beta(\epsilon_{111} - \mu)} = \frac{k_B T}{\epsilon_{111} - \mu}$$
+
+[01:16:35]
+[Lecturer]: Now, in the limit where $\mu$ approaches $\epsilon_{111}$, this is a very large number. So this goes to infinity—or basically diverges—when $\mu \to \epsilon_{111}$.
+
+[01:17:05]
+[Lecturer]: This is the lowest possible state. What happens at the state above? So what I'm saying, the problem might be that I have an extremely large number somewhere, and the next guy is going to be much, much, much smaller.
+
+[01:17:30]
+[Lecturer]: So let's compute the average number of particles at the next level, not at the ground state, but at the next level. So what happens at $N_{211}$? We know that is:
+$$N_{211} = \frac{1}{e^{\beta(\epsilon_{211} - \mu)} - 1}$$
+
+[01:17:55]
+[Lecturer]: So I also—this is still a small number—so it is
+$$\frac{1}{1 + \beta(\epsilon_{211} - \mu) - 1}$$
+So $1 - 1$ cancels. But I want to write it down as:
+$$\frac{1}{\beta\bigl((\epsilon_{211} - \epsilon_{111}) + (\epsilon_{111} - \mu)\bigr)} = \frac{k_B T}{(\epsilon_{211} - \epsilon_{111}) + (\epsilon_{111} - \mu)}$$
+
+[01:18:45]
+[Lecturer]: You can say: "Stas, this is also a small number! Why? Because you just showed to us that the difference between $\epsilon_{211}$ and $\epsilon_{111}$ is a very small number."
+
+[01:19:05]
+[Lecturer]: But $\epsilon_{211} - \epsilon_{111}$ is always greater than $0$—or let's call it, it is greater than some $c > 0$. It never goes to zero. Never goes to zero. $\mu$ can approach $\epsilon_{111}$ as much as we want.
+
+[01:19:30]
+[Lecturer]: So $N_0$ is not limited from above. $N_{211}$ is limited by what? By:
+$$N_{211} \le \frac{k_B T}{\epsilon_{211} - \epsilon_{111}}$$
+Right?
+
+[01:19:55]
+[Lecturer]: So there is a limit of how many particles are sitting at the next excited state, and there is no limit to $N_0$.
+
+[01:20:05]
+[Lecturer]: So what happens in reality? What is the ratio when I plug everything inside? When I plug everything inside, and I have a liter of particles and many particles inside the system—when I plug everything inside, I obtain that:
+$$\frac{N_{211}}{N_0} \sim 10^{-7}$$
+
+[01:20:30]
+[Lecturer]: So think about it. I have a function, as a function of $\epsilon$, and everything is neat. Everything is neat, but at zero—or here—I have a delta function. That's what mathematically I have. And I haven't treated this delta function at all.
+
+[01:21:00]
+[Lecturer]: So the density of states are absolutely fine. The states are very, very, very, very dense. But there is a specific state where there's a huge number of particles, and the number of particles that can sit at this state is actually unbound, and the next excited state is bound. It is bound; there is a specific bound given by this guy. It can be large—who cares? Still, who cares?
+
+[01:21:25]
+[Lecturer]: So what actually happens is that if I'm looking on the energetic level, for low enough temperatures, I will get a huge number of particles that—instead of for fermions, everybody piles up—here everybody piles sideways.
+
+[01:21:55]
+[Lecturer]: You can say: "Stas, so what? So you have a little bit of more particles on the lowest level." It's not a little bit. It's a macroscopic fraction. Think about it: those are microscopic states. So the assumption is there is a microscopic number of particles for each state, and together they give me the macroscopic number of $10^{23}$, the Avogadro number.
+
+[01:22:20]
+[Lecturer]: But what I'm telling to you is that there is one specific state, the lowest state, that for low enough temperatures, when we approach somewhere over here in this region, a macroscopic number of particles are sitting over here piling up at the same energetic state. Instead of going up, they are going sideways. They are all sitting together at exactly the same energetic state.
+
+[01:22:50]
+[Lecturer]: So where does it approximately happen? It has to happen when we approach this guy. Right? It has to happen when we approach this guy.
+
+[01:23:05]
+[Lecturer]: So what we know is that there should be some critical temperature $T_c$ where this part equals exactly to this part. So we know that:
+$$\frac{N \lambda_{T_c}^3}{g V} = 2.612$$
+
+[01:23:40]
+[Lecturer]: So getting out, what is $\lambda_{T_c}$? Do we remember? I don't remember. What is $\lambda_T$?
+[Student]: $k_B T$, $m$, $2\pi\hbar^2$...
+[Lecturer]: No, there is no $N$ inside, there is no $N$ inside. $m$! Okay, so $\lambda_T$ was:
+$$\lambda_T = \left(\frac{2\pi\hbar^2}{m k_B T}\right)^{1/2}$$
+(Note: lecturer writes $m k_B T$ over $2\pi\hbar^2$ inverted on the board before solving for $T_c$.)
+
+[01:24:20]
+[Lecturer]: So what we obtain is that $\lambda_{T_c}$ is for a specific critical $T_c$. And we get out of this that:
+$$\lambda_{T_c} = \left(\frac{2.612 \, g V}{N}\right)^{1/3}$$
+So we obtain that the critical temperature is:
+$$T_c = \frac{2\pi\hbar^2}{m k_B} \left(\frac{N}{2.612 \, g V}\right)^{2/3}$$
+(Note: lecturer writes the fraction inside the parentheses inverted on the board as $2.612 g / (\langle N \rangle V)$.)
+
+[01:25:15]
+[Lecturer]: So take a macroscopical system with large $N$, or large volume $V^{2/3}$, lower your temperature enough, such that when $N$ is extremely high, you will get this critical temperature.
+
+[01:25:30]
+[Lecturer]: So for helium—for helium-4—this temperature was found around $3\,\text{K}$. You go and measure in reality, and you find that in reality, in experiment, it is $2.17\,\text{K}$.
+
+[01:26:15]
+[Lecturer]: Extremely, extremely, extremely close. Remember we forgot any interactions whatsoever. So interactions matter a little bit, not too much.
+
+[01:26:25]
+[Lecturer]: But the idea is: what happens in systems is that you can transit from a specific distribution of particles among different states to a situation where the majority of your particles—a huge number of your particles—are sitting at the lowest state possible. This is called Bose-Einstein—
+[Student]: Condensation.
+[Lecturer]: Condensation, yeah. Condensation. Sorry.
+
+[01:27:10]
+[Lecturer]: So what happens in Bose-Einstein condensation? If you have enough particles in your system and you lower your temperature, at some point you'll hit this limit, $2.612$. And above this limit, something else has to happen.
+
+[01:27:30]
+[Lecturer]: Now, but it can't because your integrals are whatever they give you. What happens is that there is a macroscopic number of particles sitting at your lowest state, and you haven't counted them properly.
+
+[01:27:45]
+[Lecturer]: So for high enough temperatures, there is no delta function. Nothing happens, your integrals are fine, everything is fine. You lower the temperature enough, there is accumulation of particles at the lowest state, you can no longer integrate this—you have to treat it separately, and this gives you another contribution.
+
+[01:28:10]
+[Lecturer]: So all our results are good, but we forgot something. We forgot this lowest state that below this critical temperature has to be accounted for. So this is what we are going to do next.
+
+[01:28:25]
+[Lecturer]: But this is a very surprising result, and it's in a very big contrast to the Fermi behavior. Fermi behavior: they pile up upwards. And you have a macroscopic number of particles, so therefore your $\mu_F$ is extremely large. Here they pile not downwards, they pile sideways, so therefore everybody is sitting in exactly the same state.
+
+[01:28:55]
+[Lecturer]: And from a quantum perspective—and this is the neat result, we won't discuss it—the neat result is: if all the particles are sitting at exactly the same state, they have exactly the same wave function. And if you want to excite one of them, you can't, because you don't know who is who.
+
+[01:29:15]
+[Lecturer]: So you obtain some cool results like superconductivity, or superfluidity for helium—this helium flows without any friction. Because what is friction? Friction is excitation that brings your particle to an upper level, and from this upper level it has to lose energy to come backwards. But if you cannot excite anybody, because they all have exactly the same wave function, you don't have friction.
+
+[01:29:45]
+[Lecturer]: All right, a little bit more about what happens below the critical temperature and how we find it—next week. Thank you all.
+
+[01:29:55]
+[Lecturer]: בוא לפה, תשאל אותי.
+[Student]: [Inaudible / shuffling background noise] כן. ... לא...
+[Lecturer]: זהו, זה... זה $\mu$, זה $\mu$. ה-$\mu$ זה מה שחשוב.
+[Student]: [Inaudible] זה משהו פיזיקלי?
+[Lecturer]: לא, לא כל כך. ה-$\mu$ זה הפוטנציאל הכימי שלך.
+[01:30:13]

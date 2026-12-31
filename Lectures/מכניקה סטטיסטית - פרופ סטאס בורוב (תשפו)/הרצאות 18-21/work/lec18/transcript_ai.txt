@@ -1,0 +1,240 @@
+[00:00:00]
+[Lecturer]: Good morning, everybody. We will continue today our treatment of physical systems, and specifically, we will deal with grand canonical ensemble.
+
+We have seen last lecture that for the grand canonical ensemble, the partition function and the probabilities are described by the following equation:
+
+$F = \frac{1}{Z}$, where $Z$ is the partition function, $e^{-\beta(\epsilon_i - \mu n_i)}$.
+
+[00:00:46]
+[Lecturer]: Okay, so notice, instead of having only one parameter, like the temperature or the $\beta$, we have two: the chemical potential $\mu$, and the $\beta$. They define the parameters of the system.
+
+So this is the probability. $Z$ is the partition function, which is a summation over all of $i$: $e^{-\beta(\epsilon_i - \mu n_i)}$.
+
+[00:01:33]
+[Lecturer]: We know that for the grand canonical ensemble, the energy of the system is not constant, and the number of particles of the system is also not constant. So $\epsilon_i$ is the energy of state $i$, and $n_i$ is the number of particles of state $i$.
+
+[00:02:16]
+[Lecturer]: So this is the microscopical description of the grand canonical ensemble. Temperature defines $\beta$, chemical potential defines $\mu$—it is exactly $\mu$, right? The energies and the number of particles for each state are undefined, and this is the microscopical description.
+
+How do we connect this microscopical description to something which is macroscopical or thermodynamical? So we know that there is, for each ensemble, a thermodynamical potential that is associated with this ensemble. Specifically, for the canonical ensemble, this was the Helmholtz free energy.
+
+[00:03:05]
+[Lecturer]: Now, for the grand canonical ensemble, we have shown that the thermodynamical potential is the grand canonical energy, or grand canonical potential, which is $E - TS - \mu N$.
+
+And how do you connect this description and the thermodynamical potential, which is the grand canonical potential?
+
+[00:03:55]
+[Lecturer]: The connection is very simple, and it works in the same way for any connection between the microscopical description of the ensemble and the thermodynamical potentials, which is:
+
+$$\Psi = -\frac{1}{\beta} \ln Z$$
+
+And that's it. The moment that you know $\Psi$, you can obtain any variable, average variable, by making appropriate derivatives, by taking appropriate derivatives of this specific grand canonical potential. We'll see this in a second.
+
+[00:04:34]
+[Lecturer]: Great. So we have those two descriptions. Now, let us focus on why we developed this. So remember, the problem that we started with is constant $N$.
+
+[00:04:53]
+[Lecturer]: For this, for any system that is described by the grand canonical ensemble, the number of particles is not conserved in the system. Okay? Very similar to the situation that for canonical ensemble the energy is not conserved. There is an exchange of particles or exchange of energy.
+
+Why have we done this trick? So this trick was performed in order to avoid cumbersome combinatorial calculations. Specifically, those calculations are unavoidable when you treat quantum particles. Because in quantum statistics, there is always the Pauli exclusion principle, and the Pauli exclusion principle is an extremely strong interaction that you cannot just simply sweep under the rug.
+
+[00:05:44]
+[Lecturer]: So let's see the specific system that I already told you that we will start with. Quantum statistics: simple example.
+
+All right, so what do we have? Our system has exactly three energetic levels.
+
+So this is our energetic spectrum. I don't know what this axis means, but actually what we have is $\epsilon_1$, we have $\epsilon_2$, and we have $\epsilon_3$.
+
+[00:06:37]
+[Lecturer]: So those are the three states. $\epsilon_1$ is the ground state, and there are excited states $\epsilon_2$ and $\epsilon_3$. For now, let's forget that there are any other possible states above $\epsilon_3$; we only focus on these three states.
+
+Okay, now, we are going to deal for this example with fermions.
+
+[00:07:08]
+[Lecturer]: Fermions. Okay, so the Pauli exclusion principle states the following: if we put one single particle, and we know its spins—let's consider the specific situation that the spins can be $+\frac{1}{2}$ and $-\frac{1}{2}$, okay, or fine—then we can look at them just like up and down. The moment that we have one single particle on this specific state, we cannot put another particle in the same state. Okay, that is forbidden. This is the Pauli exclusion principle. You cannot do this, and this is why we look at the situation where we have different $n_i$'s and $\epsilon_i$'s.
+
+[00:07:57]
+[Lecturer]: So how are we going to address it? Everything in statistical physics is related to computing this partition function. The moment that you know the partition function, you can calculate the probabilities; you can calculate probabilities, you can calculate whatever you want. You know the partition function, you can calculate the grand canonical potential, etc., etc., etc. So everything is related to the partition function, however it is defined given the ensemble.
+
+[00:08:27]
+[Lecturer]: All right. So what are we going to do? The idea is—well, those two states are forbidden, right? Now remember, the only trick that we know, and anybody knows, is to somehow factorize this damn thing. We don't know any other tricks but factorization. There are a very small amount of examples where you can calculate the partition function without actually factorizing it, and even in those specific systems you somehow factorize.
+
+[00:09:07]
+[Lecturer]: Okay, so the problem with factorization, remember, depends on the following thing. So first of all, the energy is what? It is a sum of energies of different particles—usually we have quote-unquote "particles". Why "quote-unquote"? Because those are not usually, or they don't have to be, real particles; it's just a sum of energies of something.
+
+[00:09:49]
+[Lecturer]: So this is the first rule. Second rule: those energies of particles are independent.
+
+[00:10:11]
+[Lecturer]: So in order to calculate the partition function, or to reach factorization, those two conditions have to be satisfied, okay? Summation, so the additive property, and independence.
+
+Now, the moment you have the Pauli exclusion principle, you don't have independence. It's not there, right? Why? Because I'm saying, "Okay, so what is the energy of my first particle?"—let's assume that I can identify them, which is impossible in quantum mechanics, but let's for a moment assume that I can identify them. Okay, I'm looking: "Okay, so the energy of the first particle is $\epsilon_1$." I'm looking now at the second particle, because the total energy is the sum of energies of different particles. "I'm looking at the energy of the second particle... oh! It can't be $\epsilon_1$!" Why? Because the first particle has $\epsilon_1$.
+
+[00:11:14]
+[Lecturer]: So you don't have independence. Even for the simplest case—forget about the third level, right?—even if you have only two levels, you have this strong constraint, and this strong constraint kills independence. All right, that's it. This is why the regular approach of factorization does not work. This is why we're going to use grand canonical ensemble.
+
+[00:11:41]
+[Lecturer]: Now, the cool thing is those particles—we don't need to count particles, we just need to find some entities that represent the total energy of the system. That's it. This is what we've done in Debye, this is what we've done in the polymer model. We eventually found something that we called particles—sometimes they are not even real particles—and we used those two conditions. The same thing is going to happen over here.
+
+So what I suggest is to say: well, we are not going to use the particles perspective. We are going to use the energetic states perspective.
+
+[00:12:40]
+[Lecturer]: And the energetic state perspective is, for this specific example, much simpler.
+
+So what I'm suggesting is the following: in order to use this factorization trick, we need to satisfy those two things. Okay, so first of all, the total energy of the system is:
+
+$$E = E(\text{state } 1) + E(\text{state } 2) + E(\text{state } 3)$$
+
+Okay, so great! The first condition is satisfied.
+
+[00:13:36]
+[Lecturer]: Now, what about the second condition? When I'm looking at the system—let's forget about the Pauli exclusion picture—when I'm looking at this perspective, and I'm looking not at the particles, I have a different perspective now, right? I'm not looking at the particles; I don't even know how many particles there are in the system, right? Because I'm in the grand canonical ensemble and the number of particles is not conserved.
+
+I'm looking at $\epsilon_1$ or $\epsilon_2$. Does it care if $\epsilon_1$ has a particle or not? No! It doesn't matter. It's a fermion perspective, so either it's occupied or not occupied. It doesn't care if $\epsilon_3$ is occupied or $\epsilon_1$ is occupied; you absolutely don't care, right?
+
+[00:14:35]
+[Lecturer]: Otherwise, the physical perspective of the Schrödinger equation, etc., etc., has to include those. But we changed the perspective: we are not looking at the particle—this is not the identical state of the particle, whatever, whatever. We're looking at those states. Either there is a particle or not. It doesn't care if there is a particle in $\epsilon_1$ or $\epsilon_2$.
+
+But you can say: "But Stas, no! You have told us something about the minimal energy, and the minimal energy is important, etc., etc., etc. So the particles will probably prefer to sit in $\epsilon_1$ and $\epsilon_2$, and this is not independence!"
+
+And the answer is: this should be an outcome of whatever we're doing, and not something that we include in the first place in the system. Okay? So the minimal energy of the system and the preference of the particles to occupy lowest states and not excited states is not something that I put by hand; it's something that I obtain out of the equations. It's not an assumption, it's something that I get out.
+
+[00:15:49]
+[Lecturer]: From the pure physical perspective, I have energies. Each energy is either occupied or not occupied; there is no dependence on the different states.
+
+Okay, so this is one, this is two: energies of different states are independent. So number two is satisfied as well.
+
+[00:16:28]
+[Lecturer]: All right, so the moment I know this, the factorization is applicable.
+
+[00:16:48]
+[Lecturer]: לא, לא, לא, סליחה. נפל.
+
+[00:16:53]
+[Lecturer]: The factorization is applicable.
+
+Now, what we're going to do next is: if the factorization is applicable, and I'm looking at the energies of different states, I can apply the perspective to each single state as if it is an independent system. I don't care if it's macroscopical, microscopical—I don't care, right? So this is the mathematics. The moment that you can factorize, you can take each single state and simply describe the partition function of each single state.
+
+[00:17:38]
+[Lecturer]: So if factorization is applicable, and we're talking about fermions, the factorization tells us: write down the partition function of each state.
+
+[00:18:13]
+[Lecturer]: Okay, so let's see what states do we have. First, we have the state with $\epsilon_1$. So what is $Z_1$?
+
+$Z_1$ is a summation over all possible states of energetic state $\epsilon_1$. What I mean by "state" now is how many particles are going to sit over here. It is still $e^{-\beta(\epsilon_i - \mu n_i)}$.
+
+[00:19:10]
+[Lecturer]: And as in the systems where we used canonical ensemble, you can shout: "Stas, it's a single state! What is the temperature and what is the chemical potential?" We don't care again. Why? Because factorization works. Factorization was developed as a mathematical trick. If you start with a macroscopical system where you can define what is $\beta$ and what is $\mu$—right, because you know what is the chemical potential, what is the temperature of the system, it's a macroscopical system so you can use it and define it—the factorization trick is a mathematical trick that tells us: you take all this and you factorize, but you still keep the $\beta$ and the $\mu$ of the macroscopical system. So there you go.
+
+[00:19:54]
+[Lecturer]: Okay. So now we're going to all the different states of this first $\epsilon_1$.
+
+So what are the different states? First state is: no particles are sitting in $\epsilon_1$. So this is going to be the first state: $e^{-\beta(0 - \mu \cdot 0)}$.
+
+What is the energy of the first state if no particles are sitting over there? What? If no particles are sitting over here, what's the energy of this state? How does it contribute—remember, when I say energy, what is the contribution of the first state to the total energy if no particles are occupying $\epsilon_1$?
+
+[00:20:37]
+[Student]: Zero.
+
+[Lecturer]: Zero, absolutely right. Okay, we continue, so it's $-\mu$ times zero—no particles are occupying this state, multiplied by zero. So this is the first case.
+
+The second case: $+ e^{-\beta(\epsilon_1 - \mu \cdot 1)}$. Now we have one particle sitting in this state. So the energy contribution to the total energy of the first energetic state when it's occupied by one single particle is just $\epsilon_1$, minus $\mu$, and only one single particle is occupying this energetic state, multiplied by one.
+
+[00:21:35]
+[Lecturer]: Are there any other situations or possibilities for this energetic state?
+
+[Student]: No.
+
+[Lecturer]: No. We counted them all, and it's very, very simple. So we obtain that:
+
+$$Z_1 = 1 + e^{-\beta(\epsilon_1 - \mu)}$$
+
+[00:22:02]
+[Lecturer]: All right, so this is $Z_1$. What's going to happen about $Z_2$?
+
+[Student]: The same thing, instead of $\epsilon_1$ it's $\epsilon_2$.
+
+[Lecturer]: Great. The same thing happens, right? I'm going to the second energetic state, and I'm saying, "All right, let's write $Z_2$." And $Z_2$ is a summation over all possible states of energetic state $\epsilon_2$: $e^{-\beta(\epsilon_i - \mu n_i)}$.
+
+[00:22:45]
+[Lecturer]: Now I'm going to say, okay, so the first scenario is that no particle is occupying the second energetic state. When no particles are occupying the second energetic state, the contribution—that's what's important—to the total energy is zero. So we have $e^{-\beta(0 - \mu \cdot 0)}$. Plus $e^{-\beta(\epsilon_2 - \mu \cdot 1)}$: I put one single particle here, so the energy contribution to the total energy is $\epsilon_2$, minus $\mu$ multiplied by one.
+
+[00:23:37]
+[Lecturer]: So:
+
+$$Z_2 = 1 + e^{-\beta(\epsilon_2 - \mu)}$$
+
+By the same arguments, I can say that:
+
+$$Z_3 = 1 + e^{-\beta(\epsilon_3 - \mu)}$$
+
+[00:24:01]
+[Lecturer]: So we have $Z_1$, $Z_2$, and $Z_3$. What about something else? Have we forgotten anything?
+
+[Student]: Maybe zero, a zero?
+[Lecturer]: No, there is no zero.
+[Student]: Oh, okay.
+[Lecturer]: The ground state is $\epsilon_1$. Okay? So you should say, all right, the partition function $Z = Z_1 Z_2 Z_3$, right? And we have what is $Z_1$, what is $Z_2$, $Z_3$. Let's write $Z_1$ over here: $Z_1 = 1 + e^{-\beta(\epsilon_1 - \mu)}$. So we have this multiplication.
+
+[00:25:05]
+[Lecturer]: This is it? Anything else we should count? Check, have I forgotten anything? Take my glass of water. Is it okay? Claim is not. Why not? Well, because how I stated the problem: we have fermions, and each fermion can have either spin up or spin down, $+1/2, -1/2$. Right? Now, if we don't have an external magnetic field, we have degeneracy, right? So Pauli exclusion principle does not allow two identical particles to occupy exactly the same state.
+
+[00:25:55]
+[Lecturer]: But different spins means we have different states. So Pauli exclusion principle allows this, right? Two particles can occupy the same state; they just have different spins. So, maybe whatever we have done with $Z_1$ and $Z_2$—all possible states of the—we should also count those additional particles here, right? We should count them. We have zero particles, one particle with spin up, one particle with spin down, two particles with spin up and down. Right? So here we have two contributions—why don't we have another one and another one? Why don't we have four instead of three? Why don't we have four?
+
+[00:26:50]
+[Lecturer]: Because I'm not looking at the particles; I'm looking at the states. Right? And for me, I define a state of the system using all the quantum information that I have. Okay? So I'm not looking at the system as if I have $\epsilon_1$ and I can put on this $\epsilon_1$ two particles. No, no, no. The state is defined as a specific state of the system, the energetic state. So for me, there are two energies: one $\epsilon_1$ with spin up, the other one is $\epsilon_1$ with spin down. So there are two energetic states, right?
+
+[00:27:55]
+[Lecturer]: So in those ideas, I have energy of state 1 with up, plus energy of state 1 with spin down; energy of state 2, plus energy of $\epsilon_2$ with spin down; energy of state 3, plus energy of $\epsilon_3$ with spin down. Those are different states. Okay?
+[Student]: So 0 and 1, instead of one particle and zero particles, is like 0 is down and 1 is up?
+[Lecturer]: Yeah—well, no, no, no, no, no. I'm saying that what I tried to prescribe before, one over here and one over there for $\epsilon_1$, it is: the $\epsilon_1$ with up is occupied, and $\epsilon_1$ with down is also occupied. But I don't care about those two, right? Each of them is independent from each other.
+[Student]: Yeah.
+[Lecturer]: That's the point. You need to account for independence. Right? And if my focus is on the states and not on the particles, just on the states—
+
+[00:29:10]
+[Lecturer]: —those are different situations. So here what I calculated is $Z_1$ with spin up, and $Z_2$ with spin up, and $Z_3$ with spin up. Okay? And what should I add to this? What should I add to this is $Z_1$ with spin down, $Z_2$ with spin down, and $Z_3$ with spin down. I don't focus on specific particles and use all the possible fluctuations with the different states, because it's a mixture of states. And I want to create one single state. So what if it has exactly the same energy? Those two states are different, and if I apply an external magnetic field, they will split, all right? Those are different states from the quantum perspective. So I have to treat each of them separately.
+
+[00:30:05]
+[Lecturer]: Now, the point is that due to the situation $\epsilon_{1\uparrow} = \epsilon_{1\downarrow}$, and $\epsilon_{2\uparrow} = \epsilon_{2\downarrow}$, and $\epsilon_{3\uparrow} = \epsilon_{3\downarrow}$, okay? I know that $Z_{1\uparrow} = Z_{1\downarrow}$, and $Z_{2\uparrow} = Z_{2\downarrow}$, and $Z_{3\uparrow} = Z_{3\downarrow}$, because I have this degeneracy. So how does degeneracy enter my factorization scheme? $Z = Z_{1\uparrow} Z_{2\uparrow} Z_{3\uparrow}$, and the degeneracy is just the power of the partition function: $Z_{1\uparrow}^2 Z_{2\uparrow}^2 Z_{3\uparrow}^2$. To obtain that the partition function $Z = (Z_{1\uparrow} Z_{2\uparrow} Z_{3\uparrow})^2$.
+
+[00:31:40]
+[Lecturer]: This is where degeneracy belongs. This is how you count. Okay? You do not count by looking at the specific energy and saying, "Oh, let's count the different variations of the different spins." Those are different spins; different spins are accounted differently. For each specific state, it's a different state, and you look at the state and you calculate the possibilities of a specific state. The spin enters the definition of your state, so you have to account for each different state separately. Not together, not a mixture. The moment you start to mix everything, the perspective of different states disappears, and the independence part also disappears. Remember: you have to define your states such that their occupation is independent, because your perspective is not particles—states.
+
+[00:32:35]
+[Lecturer]: Okay, so this is it. We already know what is $Z_2$—so this is $Z_{2\uparrow}$, $Z_{3\uparrow}$, $Z_{1\uparrow}$. We know everything, and just a little bit of math is left. Okay. So what we have is:
+$Z = \left[\left(1 + e^{-\beta(\epsilon_1 - \mu)}\right)\left(1 + e^{-\beta(\epsilon_2 - \mu)}\right)\left(1 + e^{-\beta(\epsilon_3 - \mu)}\right)\right]^2$.
+
+[00:33:50]
+[Lecturer]: Okay. Now we can ask different questions. What are the questions that we can ask? For example—
+
+[00:34:00]
+[Lecturer]: —what is the probability, or the occupation probability, of state $1\uparrow$? So mathematically, we can address this in the nice way and in the wrong way. They are both correct, but one is neat, the other one is extremely long, and you lose a lot of time if you try to do it at home or during the exam. So what is this long way—also correct? You say, all right, if I have—I need to address this thing with state up—I have to count what is the possibility of this specific configuration, right?
+
+[00:35:05]
+[Lecturer]: So this possibility of this specific configuration, I know $Z$, I know what are the probabilities, they are defined by a very specific grand canonical perspective. Okay. So this is $\epsilon_1$, this is $\epsilon_2$, this is $\epsilon_3$. Right? I should put one particle over here—it's going to be up, okay—and I should count all the different configurations that come with this specific state 1, right? Because what I know, I know the following:
+$f_i = \frac{1}{Z} e^{-\beta(E_i - \mu N_i)}$.
+
+[00:36:15]
+[Lecturer]: Now don't make a mistake: this is, where I write $\epsilon_i$ over here—this is the specific state, okay, not the ground state, let's write it separately as $E_i$. So $E_i$, this is the energy. Now spin up contributes to what configuration? When level $\epsilon_1$ is occupied and levels $\epsilon_2$ and $\epsilon_3$ are not occupied. But it also can occur in a situation when $\epsilon_1$ is occupied and also $\epsilon_3$ is occupied. So when you calculate the probabilities, right, you should sum up over all the different situations when this occupation of the lowest possible energy comes inside. So it's not just one specific state; it's a summation of all the different states—this state and this state and also possibly this state, right? You have to sum up. Yes.
+
+[00:37:35]
+[Lecturer]: No. It's even simpler than that. It's even simpler than that. Why? They're independent, right? So we started with this perspective of independence. So when I'm looking at this description, I'm saying, "Oh, but I don't need all those, because I had the state perspective, right? I had the state perspective." Instead of looking at this from the perspective of what—of the whole states that I have inside my system—okay, I can say, "Well, Stas, forget about it. Completely forget about it." Why? Because if they're all independent, the states are independent, $f_i$ is going to be the probability of a state with energy $\epsilon_1$.
+
+[00:38:50]
+[Lecturer]: So what is going to happen? It is $\frac{1}{Z_1}$—or let's write it $P(\epsilon_1) = \frac{1}{Z_1} e^{-\beta(n_1 \epsilon_1 - \mu n_1)}$. What is $n_1$? $n_1 = 1$: the state is occupied; $n_1 = 0$: the state is unoccupied. Why can we do this? Well, because everything is independent, right? The factorization allowed me to separate everything into the perspective of different states. The states are independent, so I don't care about what happens on the other states. I don't have to sum over all the possibilities. It eventually has to give me exactly the same result, but it's a very long way to sum over different possibilities, right? Let's focus just on this state. We care about this, and that's all. Okay?
+
+[00:40:10]
+[Lecturer]: So what is the occupation probability of state 1? The occupation probability of state 1 is the situation where this $n_1 = 1$. The probability that state $\epsilon_1$ is occupied is $\frac{1}{Z_1} e^{-\beta(\epsilon_1 - \mu)}$. And the probability that this state is unoccupied is $\frac{e^{-\beta(0 \cdot \epsilon_1 - \mu \cdot 0)}}{Z_1} = \frac{1}{Z_1}$. And $Z_1 = 1 + e^{-\beta(\epsilon_1 - \mu)}$.
+
+[00:41:40]
+[Lecturer]: You don't care about anything else. This grand canonical perspective of separating everything—at least for fermionic situations—into different states and focusing on the different states lets you operate on the level of the energetic state, and you don't care about the other energetic states at all. Okay, we will continue this treatment and what exactly those occupation probabilities—what we can take out of this behavior of this form and that form—we will continue this. Well, tomorrow there is no lecture, so we will continue this in a week from now. Thank you all.
+
+[00:42:25]
+[Student]: אז בעצם זה כאילו להחליף את האי-תלות של החלקיקים באי-תלות של המצבים?
+[Lecturer]: את התלות של החלקיקים באי-תלות של המצבים. כן, כן, בדיוק. זה הנקודה. כי אחרת אתה כל הזמן צריך לחשוב "רגע, החלקיק הזה פה יכול להיכנס, פה הוא לא יכול להיכנס, פה הוא לא יכול להיכנס". אתה צריך לחשוב על זה. אבל המצב הוא רק—לא אכפת לו מי נמצא שם, כן?
+[Student]: נכון.
+[Lecturer]: או שהוא ככה, או שהוא מלא או שלא. זהו.
+[Student]: בסדר. תודה.
+
+[00:43:04]

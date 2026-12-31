@@ -1,0 +1,196 @@
+[00:00:00]
+[Lecturer]: Good morning everybody. Um, today we will continue the quantum gases, the specific example that we started last week. Let me find it. Okay. So just remind you what we obtained. The problem was: we have a three-level system. These are our energies, so we have $\epsilon_1$, and $\epsilon_2$, and $\epsilon_3$. And the idea was to use Grand Canonical ensemble.
+
+[00:00:40]
+[Lecturer]: Grand Canonical ensemble. Which means that we have a specific $\mu$, chemical potential, and specific $\beta$, which is $1/(k_B T)$.
+
+[00:01:00]
+[Lecturer]: Now, the idea is not to look on independent particles. We don't care about particles, because the number of particles is not conserved the moment that we are treating everything with Grand Canonical ensemble. The number of particles can change and it actually defines state. Each state is defined by $N_i$ and $E_i$, okay, instead of just the energy, also the number of particles defines state. And what we managed to obtain is the general partition function for the Grand Canonical ensemble. The idea was not to look on given particles or independent particles; what we're looking on is the independence of states, right? Energetic states. Each state does not care if any other state is occupied or not occupied. Particles interact; states, they do not interact. Okay?
+
+[00:02:00]
+[Lecturer]: And what we obtain is that for each given state—and when I'm telling you "state" it is the energy, energetic state, but also the spin. You can say, "Well, but the spin, there are two spins, up and down, and the energies are independent of the orientation of the spin," but for me it's just different states, so I count them differently, okay? So for each given state, the partition function, $Z_{\epsilon_i}$, for example with state up, was $1 + e^{-\beta(\epsilon_i - \mu)}$.
+
+[00:02:42]
+[Lecturer]: Now we're dealing here with fermions. And this is the harsh constraint that each state can be occupied either by zero particles or one particle. Now you see that indeed it is independent of the orientation of spin. Therefore, the grand canonical partition function $Z$ was $Z_{\epsilon_1,\uparrow} Z_{\epsilon_1,\downarrow} Z_{\epsilon_2,\uparrow} Z_{\epsilon_2,\downarrow} Z_{\epsilon_3,\uparrow} Z_{\epsilon_3,\downarrow}$, right?
+
+[00:03:28]
+[Lecturer]: So in total, what we obtain is that the partition function was $(1 + e^{-\beta(\epsilon_1 - \mu)})^2$—why? Because of the degeneracy of the spin—$(1 + e^{-\beta(\epsilon_2 - \mu)})^2$, and $(1 + e^{-\beta(\epsilon_3 - \mu)})^2$. Okay.
+
+[00:04:04]
+[Lecturer]: Now, the moment that we have the partition function, all the thermodynamic quantities are obtained by using the thermodynamical potential that is associated with the Grand Canonical ensemble. And we know what is the thermodynamical potential that is associated with the Grand Canonical ensemble: it is the Legendre transformation of the energy, $E - TS - \mu N$. Our coordinates become $T$ and $\mu$ instead of $S$ and $N$, okay? And this is the grand canonical potential. So there is the partition function, there is the grand canonical potential, and the connection between those two is $\Psi = -\frac{1}{\beta} \ln Z$.
+
+[00:04:58]
+[Lecturer]: Now you have those three. You have the microscopical details in terms of what is $\epsilon_1$, what is $\epsilon_2$. You have the states and the temperature in $\beta$, and you have the chemical potential $\mu$, and you should get everything out of those three equations.
+
+[00:05:18]
+[Lecturer]: Now, we stopped at the point that before going on computing what is the average number of particles in the system, what is the average energy in the system, etc., etc., etc., we want to compute a very specific quantity that is going to be very useful later, which is the occupation probability of energetic level $i$, okay?
+
+[00:05:55]
+[Lecturer]: The question is: I'm looking, for example, on the energy level $\epsilon_2$—it is not the specific state over here of the whole system, but a very specific energetic level—and I'm asking what is the probability that I will find there a particle? Okay, so the energetic level $i$, and usually I also should write down whether I'm looking on specific spin up or spin down. So let's, for example, let's consider the spin up.
+
+[00:06:28]
+[Lecturer]: All right, so how am I computing this? Because several students asked me specifically about this computation that we performed the last minutes of the class, I will repeat it. So the question is as follows: I want a specific probability that there is a particle with spin, for example, up, sitting at $\epsilon_2$. Okay.
+
+[00:06:58]
+[Lecturer]: Great. What do I know and how should I compute this probability? I know that a probability of a state—a given probability of a state—is giving me how... So the state for me, remember, the state of the system is not the specific state of a specific energetic level; the state of the system is: I'm looking on the system and I'm asking, "All right, what are the different occupations of the different levels?" And I have to look on the whole different levels, right? So when I'm asking a state, okay, let's consider it's a vector, okay?
+
+[00:07:41]
+[Lecturer]: And this is $\epsilon_1$ with up; this entrance is $\epsilon_1$ with down; this entrance is $\epsilon_2$ with up; this entrance is $\epsilon_2$ with down; this entrance is $\epsilon_3$ with up; and this entrance is $\epsilon_3$ with down. What do I mean by entrance? So consider that I have a vector, okay? And in this vector there are $1, 2, 3, 4, 5, 6$—six different places—and for each place I'm writing either $0$ or $1$. Okay?
+
+[00:08:24]
+[Lecturer]: So for example, $(1, 0, 1, 1, 0, 0)$, it's a specific state of the system for which there is a particle, fermion, at energetic level $\epsilon_1$ with spin up; there is no particle at $\epsilon_1$ with spin down; there is one particle at $\epsilon_2$ with spin up; there is one particle at $\epsilon_2$ with spin down; there are no particles at all at level $\epsilon_3$, disregarding the spin. Okay? So this is a specific state of the system.
+
+[00:09:03]
+[Lecturer]: When I'm asking about occupation probability of the energetic levels, I have to consider all the different vectors, okay, for which I don't really care what happens at the first two places, I don't really care about the three other places; the only thing that I care about is what is sitting at this place, okay? So the only thing that is important for me, if I'm asking occupation probability for energetic level $\epsilon_2$ with spin up, I have to look on all the different states for which here I have $1, 1, 1$, etc., etc., etc. I have to count all the different states, okay, compute the probability for each different state, okay, and sum all those probabilities because those are different realizations of my system, right?
+
+[00:10:09]
+[Lecturer]: Now, why do I have to compute the probability of the whole system, of the whole state, right? Because this is what Grand Canonical ensemble was designed for. Right? If you remember—if you remember—if I have a canonical ensemble or grand canonical ensemble, the probability of any given state $i$—when I'm writing here $f_i$, the probability of a state, I mean the probability of one of those, right?—of a system to be in state $i$—and this is one of those states—is $f_i = \frac{1}{Z} e^{-\beta(E_i - \mu N_i)}$. This is the probability. Okay?
+
+[00:11:24]
+[Lecturer]: So I know how to compute probabilities, and the occupation probability, right, by computing those guys. $Z$ I know—I know what $Z$ is. $E_i, N_i$ I also know. Why? Because, well, I look on the state, for example this one, I'm saying, "Okay, so what's the energy of this state?" The energy of this state: I have $\epsilon_1$ contribution $1$, $\epsilon_2$ contribution $2$, and $\epsilon_3$ contribution $0$. So $E_i$ for this specific case is what? Is $\epsilon_1 + 2\epsilon_2$. And $N_i$, it is $1 + 2 + 0$. Right? I substitute those numbers into this equation and I obtain the probability. Right? That's it.
+
+[00:12:23]
+[Lecturer]: Now, this is not enough. Why is it not enough? Because you see, I have different states that contribute exactly to this occupation probability: this state contributes to the occupation probability that $\epsilon_2$ with spin up is occupied; this state also contributes to the probability that energetic state $\epsilon_2$ with spin up is occupied; etc., etc., etc. Okay? So I have the occupation probability equals to $\sum_{\text{all relevant } i} \frac{1}{Z} e^{-\beta(E_i - \mu N_i)}$.
+
+[00:13:15]
+[Lecturer]: This is the occupation probability. I have, first of all, according to the basic laws of probability, to define or look on how my probability is defined—this is how my probability is defined. Now associate with each probability a specific outcome, and count all the possible outcomes that are relevant to my question. My question is: occupation probability of a specific energetic level. Okay? Great.
+
+[00:13:49]
+[Student]: If you have an integer spin like $0, 1, -1$—
+[Lecturer]: So that is what I have here. This is what I have here: I have plus... ah, zero... no, it's not a fermion! We'll deal with bosons later.
+[Student]: Okay.
+[Lecturer]: All right? The idea is going to be very, very similar, but it's bosons and the Pauli exclusion principle is not present.
+[Student]: Mhm.
+
+[00:14:11]
+[Lecturer]: Okay. All right. Now, so what is this? This guy involves, because of the $E_i$ and $N_i$ and how it's represented by different indices or different entrances of this vector, it's actually not a regular probability. It is a joint probability, right? Because it's a joint probability of energetic state $\epsilon_1$, and $\epsilon_2$, and $\epsilon_3$. So this is joint probability. Joint probability. In Hebrew, הסתברות משותפת, התפלגות משותפת. Okay?
+
+[00:14:54]
+[Lecturer]: Now, I am not interested—why I have to sum those up? What is this summation? Remember first-year probability class: I'm interested in the regular probability, right? Singular probability. התפלגות שולית. How am I going from joint probability to regular probability? I sum up over all the possible states of everybody else except the only guy that I'm interested in, okay? This is why the summation.
+
+[00:15:24]
+[Lecturer]: Now, there is a general statement that applies to independent random variables. I remind you, if I have $X_1$ and $X_2$ random variables, and I want to compute the probability density function, or the probability—the probability function—of random variable $X_1$, and I have a mutual or joint probability function $P_{X_1, X_2}(x_1, x_2)$, okay? What I do—and this is what I performed over here—I sum up over all the different values of $x_2$ of the joint probability $P_{X_1, X_2}(x_1, x_2)$. This is why I'm summing up over here, and this is why mathematically it works, and we proved it—or at least I proved it to some of you in my class two years ago.
+
+[00:16:36]
+[Lecturer]: All right. Now, so we sum them up, we have the probability, yes, we have to sum everything, but there is one exclusion: in the case when $X_1$ and $X_2$ are independent. What happens when they're independent? When they're independent, $P_{X_1, X_2}(x_1, x_2)$, okay, it is just the multiplication of $P_{X_1}(x_1) P_{X_2}(x_2)$. Right? Ah, I'm sorry, $x_1$, $P_{X_2}(x_2)$. The probability, the joint probability, okay, of everybody, when everybody are independent, is just the multiplication of the probabilities.
+
+[00:17:30]
+[Lecturer]: Okay, I plug all of this inside. So what I get: $P_{X_1}(x_1) = \sum_{x_2} P_{X_1, X_2}(x_1, x_2) = \sum_{x_2} P_{X_1}(x_1) P_{X_2}(x_2)$. Out of the summation, okay, I have $P_{X_1}(x_1) \sum_{x_2} P_{X_2}(x_2)$. I don't care [about the sum, it equals $1$]. Okay? So the regular probability that's coming out of the summation is just the single probability of a single state, okay? $P_{X_1}(x_1)$.
+
+[00:18:20]
+[Lecturer]: What I'm trying to say to you is that we have a factorization trick. The factorization trick, it's not a trick; it's a probabilistic idea of saying that everybody—our entities, in our case it's not particles, but energetic levels—are independent. So I don't care that I designed this joint probability for a microscopical system of many, many, many, many different energetic levels. We don't care. The moment that they are independent, we can treat each and single one of them independently, right?
+
+[00:18:56]
+[Lecturer]: Now, this means that although all of this discussion over here is very much relevant and it's very much important, okay, because this is what exactly you have to do, but the factorization trick—which leads to multiplication, which is independence in probabilistic language—says to you the following: you don't have to calculate the joint probability; you don't have to care about everybody else, right? In the words of Richard Feynman: "What do you care about what other people think?"
+
+[00:19:31]
+[Lecturer]: You only care about yourself, which is your occupation level. So $f_{\text{occ}}(\epsilon_i)$ is going to be $\frac{1}{Z_{\epsilon_i, \uparrow}} e^{-\beta(\epsilon_i - \mu)}$. And that's it. And that's it. Right? You don't have to care about everybody else. Why? Because they're independent. Well, there is a mathematical reason, etc., etc., etc. The factorization trick is not a trick; it's the same as in probability. If you look on almost everything that is done in probability—advanced probability, regular probability, okay—so there are a lot of large words, a lot of words that mathematicians like, but eventually they operate over independent entities. The same is done over here. We know how to treat independent particles. Yes?
+
+[00:20:38]
+[Student]: In what situation would you not be able to say that the particle states are independent?
+[Lecturer]: For example, if you try to solve everything not by independence of energetic states, but by the independence of particles. They are not independent, because of the Pauli exclusion principle. So everything won't work.
+[Student]: But this is an example where you have, like if you have two particles in the same energy level, you don't have another term that changes the energy according to spin, there's no like fine structure or something like that.
+[Lecturer]: No, no, no, no, no, no. So your perspective has to be very different. The perspective is: energetic levels are the entities. They are occupied or not occupied; particles are not the entities, okay? That's crucial. If you look on the particles, particles are always dependent—there is nothing that I can do, okay, in order to break the Pauli exclusion principle. It won't work. But for each level, it doesn't care, okay? So it's like a minor perspective—you think, "Well, what do I care, particles or levels?"—but it's a huge perspective in terms of independence, okay?
+[Student]: It's an abstraction you do in...
+[Lecturer]: Yeah, yeah.
+[Student]: Okay.
+[Lecturer]: Eventually, the goal is to solve, right? My goal is to solve something, and not just to say to you, "Oh, it's very complicated, let's run a simulation," right? My goal is to solve something and understand something.
+
+[00:21:59]
+[Lecturer]: Okay, so this is the occupation probability: one single energetic level with a specific spin. So we choose a very specific level or state of the system by using an energetic level with a specific set of quantum numbers, okay? Great. Now let's look how this guy looks like.
+
+[00:22:24]
+[Lecturer]: So we choose a specific energetic level $\epsilon$, and instead of writing $\epsilon_i$, I will write $\epsilon$. So this $f(\epsilon)$—I will need this occupation probability—and it is:
+$$f(\epsilon) = \frac{e^{-\beta(\epsilon - \mu)}}{1 + e^{-\beta(\epsilon - \mu)}}.$$
+
+[00:22:52]
+[Lecturer]: Now notice, $\epsilon$ is the different energetic levels that I have. I haven't told you what they are: they can be $3, 4\text{ J}$, $10{,}000\text{ J}$, $7k_B T$, etc., etc., etc. So I'm going to vary the energy. Now usually what is prescribed in the Grand Canonical ensemble, it is the $\beta$ and $\mu$. So $\beta$ is $1/(k_B T)$ and $\mu$ is the chemical potential. Okay.
+
+[00:23:37]
+[Lecturer]: Now instead of writing it like this—ah, you know what, it's like this, I don't care. So this is $f$. Yes?
+[Student]: What happened to $N_i$?
+[Lecturer]: What happened to $N_i$?
+[Student]: Usually you put it in the partition function, do you assume it's $1$?
+[Lecturer]: This is for a single state. What happens to the single state? It's either $0$ or $1$.
+[Student]: Okay, so...
+[Lecturer]: When it's $0$, it's not contributing to the occupation probability. The occupation probability is contributing only the realization where here starts what? $1$.
+
+[Student]: I mean, did any degeneracy like before has disappeared because of the factorization?
+[Lecturer]: The degeneracy—no, no, no, I'm looking on a very specific state. There is no degeneracy.
+[Student]: Right.
+[Lecturer]: All right? No degeneracy, because I defined: I want to look on energetic state—let's consider $\epsilon_2$—with spin up. Absolutely no degeneracy. It's either unoccupied, then the number of particles is zero, or occupied, one, and the occupation probability is when I plug here one.
+
+[00:24:46]
+[Lecturer]: Okay, so this is our $f$, this is our $\epsilon$, and let's see what happens to this function. Let's see what happens to this function. So first of all, I know the following: I know, no matter what my temperature is, when $\epsilon$ is very, very, very large—okay, so you know what, let's write it even differently:
+$$f(\epsilon) = \frac{1}{e^{\beta(\epsilon - \mu)} + 1}$$
+All right. It's also sometimes called Fermi distribution.
+
+[00:25:38]
+[Lecturer]: For us right now it's not a distribution, it's a probability, there is a difference, but we'll see why it's called Fermi distribution later. Okay. So, when we're plotting this guy as a function of $\epsilon$, but we have two parameters, $\beta$ and $\mu$, okay, which are the temperature of the system and the chemical potential of the system. Now, for very large $\epsilon$'s, where does this guy go?
+[Student]: Zero.
+[Lecturer]: Zero, right? The exponent of something which is extremely large, okay, no matter—the $\mu$ is constant, okay—we take $\epsilon$ to infinity, we have the exponent of something very large plus one, we don't care about this one. So, for large $\epsilon$'s, it always goes to zero.
+
+[00:26:27]
+[Lecturer]: Okay. Now, what happens, what happens for small $\epsilon$'s? Okay. What happens for very, very, very, very small energies, okay, when energy goes to here? Well, it actually depends on the $\beta$, okay, it actually depends on the $\beta$ over here, but if, for example, the energy could be negative, it will go to one. Right? So if $\epsilon$ is very, very, very, very, very large and very, very, very negative, okay, it will go to one. Okay, so the idea is that it somehow approaches this one over here. So this is what we know.
+
+[00:27:09]
+[Lecturer]: All right, but there is a very special point in the middle. What happens when $\epsilon$ equals exactly to $\mu$? Okay, when $\epsilon$ equals exactly to $\mu$, so we have an exponent of $\beta$ multiplied by zero, so all of this is one, okay, and we have plus one, and $1/(1+1)$ is half. So here is the $\mu$, and what we know is that somehow our function has to cross this point which is exactly one half.
+
+[00:27:56]
+[Lecturer]: Okay, so the function looks—no, that's bad. This is approximately how the function looks like. Now what we see is: the lower the energy is, the higher the occupation probability is. The higher the energy is, the lower the occupation probability is. So logical, right? It's a physical assumption that usually the lower your energy is, the higher the probability that you're going to occupy it, and this is exactly what we see over here for each given state. Each given state has $\epsilon$.
+
+[00:28:40]
+[Lecturer]: Now, how is this guy modified when we change $T$? Okay, so $\beta$—this is a plot for a very specific temperature, okay. This is a plot for a very specific—but this temperature can be high or low, okay. Now, what happens when $\beta$ is very, very, very, very high? Okay, so for extremely high $\beta$, what happens over here? Do we care if it's $e^{\beta(\epsilon - \mu)}$?
+
+[00:29:15]
+[Lecturer]: So—I'm sorry, I'm sorry, the temperature is—let's put it over here, mixed up a little bit—high temperatures. High $T$. So for high temperature, $\beta = \frac{1}{k_B T}$ goes to zero, right? $\beta$ goes to zero. So when $\beta$ goes to zero, $e$ to the power zero multiplied by something, which I don't really care what this something is, is just one. Okay? So for high enough temperatures, the occupation fraction—occupation probability—is almost independent of the $\epsilon$. Okay, so maybe it's a little bit higher over here, and it's a little bit lower over here.
+
+[00:30:20]
+[Lecturer]: But in general it's almost flat. So we have equal probability to be—no matter what $\epsilon$ here it is—we have equal probability of occupation of an energetic state if the temperatures are very, very, very, very high. So what do we know? When the temperature is extremely high, the value of the energy of my given state is irrelevant, right? My energy can be very low, or it can be very, very, very high, the occupation probability is always almost one half. Okay.
+
+[00:31:00]
+[Lecturer]: Now why does it happen? Because when the temperature is very high, the—how should I put it—the kinetic energy, which is $\frac{1}{2} k_B T$, goes to infinity. So the specific energetic state is irrelevant because I have very large kinetic energy, so I can occupy any energetic level with exactly the same probability. So this is $T \to \infty$. Okay.
+
+[00:31:33]
+[Lecturer]: What happens when $T$—low temperatures? For low temperatures, $\beta = \frac{1}{k_B T}$ goes to infinity. So here it's a little bit different story. $\mu$ plays a major role over here. So when $\epsilon$, my energy of my given state, is lower than the chemical potential $\mu$, okay, this number $\epsilon - \mu$ is what? It's negative. So we have $e$ to the power of $\beta$, which is infinity or something extremely large, multiplied by a negative number, so this is extremely small! So it's $1$ divided by something very small plus one. So it is almost like this.
+[Student]: Yes, yes, it's a step function.
+[Lecturer]: Yes, yes, it's almost one.
+
+[00:32:49]
+[Lecturer]: Okay. What happens for $\epsilon$'s that are larger—the energies that are larger than the chemical potential? So I have $e$ to the power of something big multiplied by something positive. So here I have, instead of getting a very small number, I'm going to have a very large number. I don't care about one, so $1$ divided by something extremely large is almost zero. So we have this guy.
+
+[00:33:22]
+[Lecturer]: Okay. So this function now tells me the following: if your energy of the state that you're looking on, this $\epsilon$, when you're looking in the limit of low temperatures—if the energy is lower than this $\mu$, the probability that this state is going to be occupied is exactly one. Okay? But, but, if the energy of your state is higher than this $\mu$, okay, the probability that your state is going to be occupied is exactly zero. Okay?
+
+[00:33:57]
+[Lecturer]: This $\mu$, in the limit of these low temperatures, has a specific name. It's called Fermi level. And what we know is that all the states, all the energies below the $\mu_F$, are occupied because the occupation probability is one, and all the states that are above $\mu_F$ are unoccupied. Okay, so you now want to look on the different energetic levels of the system, and you look on this function—by the way, the people who learn here AI know this function, it's called a sigmoid function.
+
+[00:34:50]
+[Lecturer]: And this is exactly how the different neurons in neural networks operate. You have a little different entrances and the system defines if it's going to put outside a one, a voltage, or zero based on this function, so all the AI networks somehow operate on this Fermi—for us it's irrelevant, but it's very, very relevant for other systems. Yes, have a question? No. Okay.
+
+[00:35:22]
+[Lecturer]: So, two very simple basic limits of occupation. Low energies: the only thing that matters is $\mu_F$. You're below $\mu_F$, the probability that I will find there a particle is always one. I'm above $\mu_F$, the probability that I find a particle over there is always zero. High temperatures, okay: $\mu_F$ is irrelevant. Any state has exactly the same occupation probability which is one half. Okay.
+
+[00:35:55]
+[Lecturer]: Somewhere in between, I have not high temperatures, not low temperatures—green temperatures, okay. I will have something that looks like this. It has to decay to zero. It has to decay to zero, right? But, well, depends on exactly what's the level of the temperature, what your temperature is. Now this Fermi distribution, okay, this dependence on this function, is very, very, very important for any system where there are fermions—Pauli exclusion principle.
+
+[00:36:33]
+[Lecturer]: Because what you're going to do in the next class—we are going to do tomorrow—we're going to operate with this function even for systems where there are interactions. Why? Because explicitly at the level of low temperatures you see you don't care about anything. The only thing that matters is your $\mu_F$, okay? That's the only thing that matters. Now you can say "but Stas, they are interacting somehow, they're pushing somehow, etc., etc., etc." The only thing that matters is the Pauli exclusion principle, and what we will see is that this $\mu_F$ is very strong. So at low temperatures, the number of particles can be huge, it can be large, and the thing is that every state is occupied up to some specific $\mu_F$.
+
+[00:37:21]
+[Lecturer]: Well, it may be a little bit unclear, I will repeat myself tomorrow, but this guy, this object, Fermi distribution, defines all the properties, the regular properties of electrons in metals. Okay, we will see something about that tomorrow. Thank you.
+
+[00:37:56]
+[Student]: יש עוד שאלה, רציתי לשאול...
+[Lecturer]: לפני מה?
+[Student]: לפני שסוגרים...
+[Lecturer]: כן, כן, כן, כמובן. אתה עובד באיזשהו גבול, אתה אומר בסדר, יש לך טווח דינמי עד שאתה מגיע. הטווח הדינמי הוא בערך מסדר גודל של $k_B T$, כי זה דועך כמו $1/(k_B T)$. אז יש לך טווח דינמי, כל מה שזה אומר זה שאתה לא חייב להגיע לפונקציית תטא... אתה איכשהו יכול להגיד רגע פה, כן, התחום הזה הוא $2 k_B T$, ופה אתה עובד. זה רק אומר לך איפה אתה עובד מסביב לפרמי. אתה לא חייב ללכת לתחומים, לטמפרטורות מאוד מאוד נמוכות. כל הזמן אתה עובד פה.
+[Student]: אוקיי. רק שאלה אחת.
+[Lecturer]: אז אם לא ראיתם את זה בתרגול ולא ראיתם את זה בהרצאה, תפנו למתרגל ותגידו להם: "לא למדנו".
+
+[00:39:00]
+[Student]: לא, אבל צריך להציג אותה...
+[Lecturer]: כן, זה הבעיה.
+[Student]: הנה, זה $\mu$.
+[Lecturer]: זה $\mu$.
+[Student]: אבל למה דווקא...

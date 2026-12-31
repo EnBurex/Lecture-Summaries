@@ -1,0 +1,568 @@
+[00:00:00]
+[Lecturer]: Good morning everybody. We are starting our lecture. Despite the Bar-Ilan storm, physics must go on.
+
+I remind you first where we ended, not yesterday—yesterday was a quiz—but on Monday. All right. So, just a sec.
+
+The idea is that Einstein model was disappointing at low temperatures. What we managed to do—not me, but Debye—is to correct those assumptions made by Einstein. Again, we start with a three-dimensional lattice, we have fluctuations.
+
+[00:00:55]
+[Lecturer]: We have some sort of fluctuations, but we do not throw away all the correlations and the mutual motions of different particles. The idea is it's not that every single particle over here oscillates on its own; every single particle is doing something together with all the different other particles.
+
+Now, when we do all of this, and we diagonalize—so we build a Hamiltonian, we diagonalize the Hamiltonian—eventually we obtain that the Hamiltonian was of the form $m \sum_{i=1}^{3N} \left( \dot{z}_i^2 + \omega_i^2 z_i^2 \right)$ (let's write it down as $\omega$'s).
+
+[00:01:50]
+[Lecturer]: So we got a bunch of harmonic oscillators. The only thing is that those $z_i$'s are not representing real positions of real particles. I remind you that the $z$ vector was a multiplication of a vector $\xi$ by some matrix $S$. So what was this vector $\xi$? Those $\xi$'s were the fluctuations around a minimum of a very general function $u(x_{1,1}, x_{1,2}, x_{1,3}, \dots, x_{N,3})$.
+
+[00:02:38]
+[Lecturer]: So we had a huge potential energy of all the different positions, of all the different degrees of freedom. We found a minimum. $\xi$'s are fluctuations around this minimum of all the different degrees of motion. Moreover, we took a second derivative: $A_{ij} = \frac{\partial^2 U}{\partial x_i \partial x_j}$. So we got this huge matrix, which was $3N$ by $3N$. Right?
+
+And we said, if we take this matrix, we find the eigenvectors of this matrix. Out of these eigenvectors we build the $S$ matrix—great, impossible to do—then we find the minimum over here, multiply this $\xi$ by this $S$, and voila, we have those new coordinates, we call them $z_i$'s. We had a name for them: those are phonons.
+
+[00:03:54]
+[Lecturer]: Okay. And those are fluctuating, but it's impossible to find their positions. So in principle, Einstein was right: it is indeed a bunch of harmonic oscillators, to some extent.
+
+Problem is that the harmonic oscillators are not single particles, but some coordinate that describes a specific position of this and this and that particle. Okay.
+
+Problem number two—not just the position—are what are all these $\omega_i$'s. In Einstein model, all the $\omega$'s were exactly the same. For any $i$, $\omega_i = \omega$. That's it, you solve everything, you have one single $\omega$, and that corresponded to what? To the partition function being just $Z_1$, you have to compute the partition function of one single particle, and take it to the power of $3N$.
+
+[00:04:54]
+[Lecturer]: In Debye, it's different. So we don't know what those $\omega_i$'s are. Moreover, we know that those $\omega_i$'s are different because they came from this huge matrix $A$ somehow. We don't know what they are, but we just know that they exist. Okay?
+
+So we don't know. What then can we do for the partition function? So this is a sum of independent particles, we call them phonons. Those particles have kinetic energy and harmonic potential energy. They are independent. So we can use factorization, but the factorization means we have to go from $i = 1$ to $3N$ of $Z_i$, and this $Z_i$ is going to depend on $\omega_i$.
+
+[00:05:48]
+[Lecturer]: So that's the problem: not just everything is identical—it's not identical—and we don't know what those $\omega_i$'s are. Okay? That's important.
+
+The next step that we suggested—so that's the problem, this is what we need to solve. We need to find $\omega_i$'s, for each $\omega_i$ we need to compute $Z_i(\omega_i)$, and then we'll have the partition function. The moment we have the partition function, we can take a derivative of this guy, a derivative of that guy, etc., etc. Okay?
+
+And then out of this—בוקר טוב—and out of this, we can compute the appropriate partition function. Okay.
+
+[00:06:34]
+[Lecturer]: So how did we start to find the partition function? We did the following thing. We said we cannot find those $\omega_i$'s explicitly. Why? Again, it's related to these huge matrices $S$ and huge potential energy, which depends on $N$—this huge, enormous matrix, $3N$ by $3N$. Think about $N$ as always of the order of Avogadro's number, so it's $10^{23}$. Think of diagonalizing a matrix of $10^{23}$ by $10^{23}$—impossible.
+
+It was impossible when Debye tried it, and it is impossible even today. And probably it's going to be impossible tomorrow.
+
+Now, next thing is to say: well, look, we don't really know what $\omega_i$'s are, so we need to introduce physical intuition.
+
+[00:07:38]
+[Lecturer]: The moment I say physical intuition, what I mean is some assumptions. So any real physical system composed of many particles—not the stuff that you've been taught in classical mechanics, analytical mechanics, electromagnetism, where you have a single particle, you have a wall, very, very simple and nice—any real system is not neat, it has a bunch of degrees of freedom, and you always need to know or understand, or mainly assume, what's important. Okay? So when I'm saying let's introduce physical intuition, I'm saying let's try and impose something on the system. Okay?
+
+Great. So, בוקר טוב. So what are we doing? We suggested the following approach.
+
+[00:08:30]
+[Lecturer]: Remember, eventually we need to compute the free energy. Free energy is $F = -\frac{1}{\beta} \ln Z$. In our case, $Z$ is a multiplication of a bunch of partition functions. When you apply logarithm to a multiplication, it turns into a summation over different logarithms. So $F$ in our case is going to be:
+$$F = -\frac{1}{\beta} \ln \prod_{i=1}^{3N} Z_i(\omega_i) = -\frac{1}{\beta} \sum_{i=1}^{3N} \ln Z_i(\omega_i)$$
+
+Again, well, nothing difficult, but in order to compute this integral you need to know all the $\omega_i$'s.
+
+[00:09:30]
+[Lecturer]: The physical assumption comes: let's assume that $\omega_i$'s somehow, maybe, they're almost dense. Okay? So we need a spectrum of all those $\omega_i$'s, right?
+
+So if you look at $\omega_i$'s, $\omega_i$'s have to be positive, because positive and negative are exactly the same for a harmonic oscillator, because you have $\omega_i^2$. So we look only at the spectrum of possible $\omega_i$'s. So we'll have, if we sort them out up to $z_1, z_2, z_3, z_4$, we have $\omega_1$, and $\omega_2$, and $\omega_3$, and $\omega_4$, etc., etc., etc.
+
+The problem is to find the spectrum. Physical assumption comes and says: what if the spectrum is actually continuous? Okay? So instead of having those discrete $\omega_i$'s—they have to be—assume that those differences over here are very small, tiny. This is our physical intuition: $\Delta\omega \to 0$.
+
+[00:10:42]
+[Lecturer]: If $\Delta\omega$ is small enough, then we can say: well, instead of a discrete spectrum, we have a continuous spectrum. Okay?
+
+And if you have a continuous spectrum, instead of this summation, you have to produce an integral, right? So this guy goes to an integral. I have $-\frac{1}{\beta}$, that stays exactly the same. I still don't really know what is the lower limit of my integration and what is the upper limit of my integration. Okay?
+
+[00:11:32]
+[Lecturer]: But I know what's going to be inside—at least partially—לבריאות—and what's going to be inside is $\ln Z(\omega)$, right? $Z$ depends only on $\omega$. $\omega$ is now a continuous function somehow, going from I don't know what to I don't know what yet. Okay? And we'll say, oh, let's put here $d\omega$.
+
+Now, that's not true. Why? Because when you go from a discrete spectrum to a continuous spectrum, you need to introduce the density. Right? So here has to come some $D(\omega)$, density of $\omega$. Right?
+
+[00:12:24]
+[Lecturer]: So I need some density function of $\omega$'s, okay, that I don't know what it is yet. Okay, so again the story: I don't know what the $\omega_i$'s are. I make a physical intuition that they are somehow dense. If they are dense, so I have not a discrete spectrum, I have a continuous spectrum. I have a continuous spectrum, I can make this summation into an integral, but I don't know what the density is—I have to include the density. Anytime that I go from a sum to an integral, I have to include the density. Okay? It's always like that. If you want, I can explicitly show it to you, but you've probably seen it already.
+
+So now it's three questions: lower limit, upper limit, density of $\omega$.
+
+[00:13:12]
+[Lecturer]: It sounds like I am not making almost any progress—just some cosmetical issues: summation, integration—but the very hard questions are still inside. So instead of a specific explicit spectrum, I need a density. How do I find the density? I still don't know; maybe it's related to this extremely large matrix, etc., etc. But this is actually progress. And this is where my physical intuition comes extremely handy.
+
+What are those? So let's think about it for a second. We're saying we have phonons. And each phonon is described by a harmonic oscillator, right?
+
+[00:13:58]
+[Lecturer]: So if you look at some specific $z_i$, so phonon number $i$, $z_i$, we know that the energy of this phonon is what? Is $\frac{1}{2} m \left( \dot{z}_i^2 + \omega_i^2 z_i^2 \right)$. Okay. This is the phonon. And $\omega$ describes the oscillations of those phonons. Okay.
+
+[00:14:38]
+[Lecturer]: Think about it. So if we have a harmonic oscillator, the oscillations describe what? The oscillations of harmonic oscillators are cosines or sines, right? That's it.
+
+But it's not that there is no dissipation over here. So if I have indeed harmonic oscillators, what it tells me is that each harmonic oscillator describes a specific wave that lives inside the system; this wave has a frequency $\omega_i$, and it does not die off. That's very important.
+
+[00:15:20]
+[Lecturer]: I take a particle, I connect it to a spring, I don't have any friction. So what happens? I pull it out a little bit, and then the spring starts to oscillate, right? And it will oscillate forever. This you know from regular Newtonian mechanics: if the spring is oscillating and I'm not affecting it by friction, it will continue to oscillate, continue to oscillate, continue to oscillate.
+
+So each harmonic oscillator describes a wave that lives inside the system. Not just a wave—a standing wave.
+
+[00:16:00]
+[Lecturer]: So—and it's important—what we now see is that our description is that instead of thinking of single particles that are doing something, we're saying we're describing the whole system as a bunch of standing waves that somehow live inside the system. And all those standing waves do not—absolutely do not—interact. Why? Because the energy is a sum of different energies. So I have a wave and it's doing something and it continues to do something. It might be affected by the temperature, yes, okay, but it's still a standing wave.
+
+All right, so if we have a standing wave, maybe I can find the density of $\omega$'s by making an analysis of what? Making an analysis of how many standing waves I have inside my system. And that's it.
+
+[00:16:56]
+[Lecturer]: So the idea is you've done it with mass. How do you find the mass density? Remember Physics 101, classical mechanics, even not analytical—classical as you've been taught in the physics department, or if you've been taught this in the engineering department, who knows, I'm teaching there right now—but the idea is the same.
+
+If you have a mass, right, if you have a beam, okay, and you know that in this beam the density of the mass is $\rho(x)$—this is $x$, and the density of the mass is $\rho(x)$. Now, the simplest example is when the mass is uniformly distributed inside the beam, but it does not have to be that way. We know that the total mass $M$, okay, is what? An integral—this is $0$, this is $L$—an integral from $0$ to $L$ of $\rho(x)\,dx$, right? This is total mass.
+
+[00:18:10]
+[Lecturer]: We want to find—okay, but what is the mass density, $\rho(x)$? So usually I know what is $\rho(x)$, and this is how I find $M$. But what if I have it opposite, upside down? What if I know what is $M(x)$? Right? I know what is $M(x)$ somehow. And $M(x)$ is just an integral from $0$ to $x$ of $\rho(x')\,dx'$. So if I know how much mass I have in the beam as a function of $x$, I can find the density, I can find $\rho(x)$. So $\rho(x) = \frac{dM(x)}{dx}$—I take the derivative of this guy, it's just whatever stands inside, simply $\rho(x)$.
+
+[00:19:12]
+[Lecturer]: So I know how to find mass density: I need just to calculate the mass as a function of $x$, all right, and take a derivative with respect to this $x$. You compute the total mass, you take a derivative, this is your density.
+
+What if we can use exactly the same idea to find how many standing waves we have inside the system? Or more properly, what is this density $D(\omega)$?
+
+The idea is as follows. If I can compute—here, okay—if I can compute the number of standing waves, I call it $\Omega(\omega)$, that have $\omega' < \omega$.
+
+[00:20:06]
+[Lecturer]: So what I'm doing, I'm asking: what is the number of standing waves from here to here? If you think about the discrete spectrum, it's easy: you just have to count all the different $\omega$'s that are inside, okay, so you count their numbers, and then you make a derivative, right? So if you take this $\Omega(\omega)$, which is your "mass" up to a specific point—this is the total number of standing waves up to a specific $\omega$—and you take its derivative with respect to $d\omega$, $\frac{d\Omega(\omega)}{d\omega}$, you'll get your density $D(\omega)$.
+
+[00:20:50]
+[Lecturer]: And this is progress, right? Why is it progress? It's progress because we have now an idea of how to find this guy. We say the only thing that you need to do is to count the number of $\omega$'s up to a specific point. Moreover, it's not just some arbitrary $\omega$'s; those are $\omega$'s that are standing waves inside your system.
+
+So yeah, first of all—this is the algorithm, this is the prescription for finding the $D(\omega)$—first of all, understand how many standing waves you have up to a specific $\omega$, all right? The moment that you know it, take a derivative of this number, and you get the density. Okay?
+
+So what we need to do is just to count the number of standing waves, because we understand that each $\omega$ is a standing wave. If we know how many standing waves we have up to a specific threshold, okay, that's enough. This is going to be $\Omega(\omega)$, take a derivative, and you're done.
+
+[00:21:58]
+[Lecturer]: And the standing wave is crucial here, because we know a lot about standing waves. Okay, so let's do it first as if I have a one-dimensional system, because it's easier, and then we'll go to three dimensions.
+
+[00:22:12]
+[Student]: למה זה שווה ל-density?
+[Lecturer]: Why this equals exactly to the density? You understand this on the level of the mass? It's exactly the same.
+[Student]: כן, למה?
+[Lecturer]: Okay, so because the integral from $0$ to $\omega$ of $\frac{d\Omega(\omega')}{d\omega'}\,d\omega'$, it equals to what? It equals to the total number of $\omega$'s in this limit. Right? This is exactly $\Omega(\omega)$. Think about it: this is exactly like the mass density, nothing more. But instead of writing $M$, I'm writing $\Omega$, that's it.
+
+[00:22:54]
+[Lecturer]: Okay. So now we need to find $\Omega(\omega)$, and we know that those are described by standing waves.
+
+[00:23:06]
+[Student]: סטאס?
+[Lecturer]: כן. Yes.
+[Student]: Could you repeat why are they a standing wave? Why isn't it just any general wave?
+[Lecturer]: No, because it's harmonic. Any general wave will eventually dissipate, right? If you take a wave and it's not a standing wave, it eventually dissipates out of the system. This is something that persists for an extremely long amount of time.
+[Student]: Uh-huh.
+[Lecturer]: All right? That's it.
+[Student]: So they don't dissipate.
+[Lecturer]: They don't dissipate. Do we have friction over here? In this perspective, you don't have any friction. They do not dissipate, they're always there. The only kind of waves that survive in the system eventually are standing waves that somehow satisfy boundary conditions. Otherwise they will go away.
+[Student]: Okay. Thank you.
+
+[00:24:00]
+[Lecturer]: Okay. So what we are going to do first is counting the number of standing waves.
+
+[00:24:10]
+[Lecturer]: counting number of standing waves. We first do it in one-dimensional system, it's easier, and then I will show you how to do it in three dimensions. Okay? First in 1D.
+
+[00:24:45]
+[Lecturer]: All right. Let's assume this is my system. It's one-dimensional. The size of the system is $L$. So what do I know for standing waves? For standing waves, I know that $L$ divided by $\lambda$ — it's the wavelength — divided by 2. What is $\lambda$? This is the wavelength. Okay? Equals to what? It's a number. מספר שלם. $n$. $n = 1, 2, 3, 4, 5$. Not one and a half, not one and a third, not one and a second. It's always waves, standing waves, that do, for example, something like this — depends on your boundary condition — or they do something like this, okay, or they do something like this.
+
+[00:26:05]
+[Lecturer]: Okay? You have standing waves, and you know that the different standing waves, how I find the different standing waves, depends on a number $n$, which is discrete. It has nothing to do with quantum mechanics, although the quantum mechanics discreteness comes exactly from the same origin, right? Why there is discreteness in quantum mechanics? Because you have wave functions and you treat it as a wave, and the wave has to satisfy specific boundary conditions — Sturm-Liouville, blah blah blah — and you have these discrete numbers. Here, don't care about quantum mechanics, we just look at a classical system with $n$. And this $n$ is $1, 2, 3, 4, 5, 6, 7$.
+
+[00:26:52]
+[Lecturer]: Okay. So this we know, this will help us to count waves, because somehow we understand that we just need to count specific $n$'s, and that's it. Okay, so what do we do? We do the following thing. So first of all, I don't want to operate with $\lambda$, I want to operate with $k$ vector, okay, or wave vector. Remind you, what is $k$? $k$ is just $2\pi / \lambda$.
+
+[00:27:22]
+[Lecturer]: Okay. So what we obtain from this, what we obtain from this guy, is that — let's substitute it here, so we have $L$ multiplied by 2 divided by, instead of $\lambda$, I have — I'm sorry, so out of this is $\lambda = 2\pi / k$. Okay. So here I have $2L$ divided by $\lambda$; instead of $\lambda$, I write $2\pi / k$, equals to $n$.
+
+[00:28:08]
+[Lecturer]: And I obtain a very nice expression that you've probably seen in other classes: $k$, this wave vector, equals to $n L / \pi$ —
+
+[00:28:24]
+[Student]: $n \pi$ over $L$.
+
+[00:28:26]
+[Lecturer]: $n \pi / L$. Ah, yes, yes, yes, yes. Sorry. You're absolutely right. $n \pi / L$. Okay.
+
+[00:28:58]
+[Lecturer]: This will help us to count waves. The next step is to say: all right, remember, what is the idea? The idea is to count the number of waves that survive in the system up to a specific $\omega$. Okay? This is what we want to compute. This is the total number of waves. All right. Now, remember, $\omega$ somehow depends on $k$ due to a dispersion relation. $\omega(k)$: dispersion relation. We don't know what exactly this dependence is for now, but there is some dispersion relation $\omega(k)$.
+
+[00:29:57]
+[Lecturer]: All right, so we can say that $\Omega$ — large $\Omega$ — is $\Omega$ that depends on a specific $k$. So in order to count the number of standing waves up to a specific $\omega$ is to count the number of standing waves up to a specific $k$. Okay?
+
+[00:30:40]
+[Lecturer]: So we pick up $k$. We pick up a specific $k$. How many waves there are in the system that have a $k$ vector which is equal to $k$ or smaller to it? So count all possible $k'$, such that $k' \le k$.
+
+[00:31:30]
+[Lecturer]: But all the different $k'$ — so all $k' = n' \pi / L$. So when we say count all the $k'$ such that it is smaller than $k$, it is exactly as if we count all the $n'$ such that they are smaller than a specific $n$.
+
+[00:32:16]
+[Lecturer]: So $n'$ depends on $k'$, and $n$ depends on $k$. So in order to count the standing waves, I know each standing wave has a specific number, full number, regular number $1, 2, 3, 4, 5$. So I don't need to find what this specific $k$ is; I need to find the number of standing waves with $k$ lower than the large $k$. Which actually says, okay, pick your $k$. For this $k$, find the appropriate $n$. It's going to be $1, 2, 3, 4, 5, 6, 7$, whatever, it's going to be a specific number. You pick this one, great. Now you ask the question: what are the numbers that are lower than this $n_k$?
+
+[00:33:05]
+[Lecturer]: It's easy in 1D. So for example, $n$ goes from 1 to 2 to 3 to 4. So if I pick $n = 5$, right, so the total number of standing waves with $n' \le 5$ is how many? Have 1, and 2, 3, 4, 5 — just 5, okay? That means that $\Omega(k) = 5$, for the specific $k$ for which $n = 5$.
+
+[00:33:50]
+[Lecturer]: So it's easy, now we see — at least for this one-dimensional case — the number is just: okay, pick up this $n$, describe this $n$ in terms of $k$, and then count all the different numbers that are smaller than this number.
+
+[00:34:20]
+[Lecturer]: What is the number of different $n'$ such that $n' \le$ what? To what was the relation? We remember what's the relation between $k$ and $n$: $k = n \pi / L$, right? So $n$ equals to what?
+
+[00:34:54]
+[Student]: $k L$ over $\pi$.
+
+[00:34:56]
+[Lecturer]: $k L / \pi$. What is the number of different $n'$ such that $n' \le k L / \pi$? Remember, $n$ can get 1, and 2, and 3, and 4, and 5, and 6, and 7, 8. So this number is just $k L / \pi$. You count them, it's easy, you go and count 1, 2, 3, 4, 5 till you reach $k L / \pi$, and then you stop. Right?
+
+[00:35:34]
+[Lecturer]: So we found our $\Omega(k)$. This $\Omega(k) = k L / \pi$. So for a one-dimensional system, we found the number of waves, okay, up to a specific $\omega$. The only problem is, okay, what is $D(\omega)$ going to be? $D(\omega)$ is always $d\Omega / d\omega$. In our case, it is $\frac{d\Omega}{dk} \frac{dk}{d\omega}$. And for 1D, $d\Omega / dk$ is what? Is $L / \pi$. Okay, it's $L / \pi$ multiplied by $dk / d\omega$.
+
+[00:36:35]
+[Lecturer]: It's a huge progress. Why it's a huge progress? Because we found the density. The only unknown thing in our density over here is this guy: what is $dk / d\omega$? So your physics has to describe — eventually pin it down — what you need to assume, what are the crucial physical assumptions inside your system, where the physics comes in. And it's coming in now, at least in 1D, in how $k$, the wave vector, depends on $\omega$.
+
+[00:37:16]
+[Lecturer]: To do that, you know how to apply whatever you have learned in the class of waves or in different other classes on optics: is the dispersion relation. You know the dispersion relation, you know the $dk / d\omega$. So the density of states is completely, completely defined by your dispersion relation, at least in 1D. Absolutely, completely defined. You know something about the dispersion relation, you know the density of states, because that's the only thing that is left to find. How you know the dispersion relation? You can measure it, you can include your knowledge out of somewhere else, you maybe can compute it sometimes, you can assume what the dispersion relation is. So there are many ways; you don't need to diagonalize the matrix now. You know that everything boils down to this guy. Assume something about your dispersion relation and you're done.
+
+[00:38:22]
+[Lecturer]: Okay, so all of this was for 1D. Let's generalize it to 3D. It's exactly the same procedure. Why? You say, oh, I have standing waves inside my system. The standing waves are described by some discrete numbers $n$. I relate those numbers $n$ — I'm going to have instead of one $n$, I'm going to have $n_x$, and $n_y$, and $n_z$, okay, because I have waves in this direction, here, waves there. Okay?
+
+[00:38:56]
+[Lecturer]: And the moment that I have this, I count all the different $n$'s, I obtain the total number of standing waves up to a specific threshold, I take a derivative, and I'm going to be done, because over there it's again going to be some dispersion relation multiplied by a different prefactor. Okay, so let's do it for 3D. Still have time. Questions so far?
+
+[00:39:23]
+[Student]: Could you repeat what is $n'$ and $k'$?
+
+[00:39:26]
+[Lecturer]: Yes, yes, yes. So remember what the goal is. We assume that we have some specific spectrum of $\omega$'s. I pick a specific $\omega$, and I want to compute $D(\omega)$, the density, right? How I compute the density? I count the number of states that sit inside this region, from 0 up to $\omega$. I'm saying the total mass of $\omega$'s here is $\Omega(\omega)$. Okay? And $D(\omega)$ is going to be just the derivative, as you do with mass, with respect to $\omega$.
+
+[00:40:36]
+[Lecturer]: Okay. Now, how to find this total mass $\Omega$? You say for each specific $\omega$, there is a very specific — so you have to count all the number of states of all the different $\omega$'s that sit here. And you have an integral from 0 to $\omega$ of $D(\omega') d\omega'$. So all those $\omega'$ that sit inside here, you have to count them. Okay? Now, I don't know how to count $\omega$'s, but I know that there is a relation between $\omega$ and $k$. This is the dispersion relation. So I say, well, let's build exactly the same thing for $k$. Okay? And there is some sort of a density or number of states that live inside here. And in order to find this large $\Omega$, it's exactly the same number of states that live here, right? So instead of counting all the different $\omega'$, I count all the different $k'$ that sit between 0 and some $k$.
+
+[00:41:44]
+[Lecturer]: And for each $k'$, there is a specific $n'$. Right? Because I know that $k$ is a wave vector. Wave vector has a specific number: $1, 2, 3, 4, 5$. Now the specific number is $n$. So instead of counting from here to 0 from $k$ on $k'$, I say, oh, it's exactly the same as: for $k$, there is a specific $n$. Okay? And then there are a bunch of different $n'$ that are lower than this $n$, okay? So I want to count this; I say I can count that, and eventually I count this. So I have discrete numbers, and I go and count all those discrete numbers up to a specific $n$. What is this $n$? This $n$ is exactly this $k$, and what is this $k$? Is exactly my $\omega$. Clear?
+
+[00:42:40]
+[Student]: Yeah.
+
+[00:42:42]
+[Lecturer]: Okay. I did it for 1D, and we'll do exactly the same procedure for 3D now. Okay? But the ideology is what I just told you. Look on $\omega$'s; instead of $\omega$'s, look on $k$'s; instead of $k$'s, look on $n$'s. For $n$'s it's easy to count. We know how to count 1, and 2, and 3, and 4, and 5, right? So we'll do this, we'll obtain something about the number of states which sits over here. It's easy. You know this, you know this, you know this, you know that. You take a derivative, you're done.
+
+[00:43:20]
+[Student]: כן.
+
+[00:43:21]
+[Lecturer]: Yes.
+
+[00:43:23]
+[Student]: איך אתה יודע שיחס הדיספרסיה הוא הפיך? מה אם נגיד $k$ שווה $\omega$ בריבוע?
+
+[00:43:31]
+[Lecturer]: I have no idea what the dispersion relation is, and I'm going to assume something simple that works. As a good physicist, I worry about problems when I encounter them. Okay? I don't know what the dispersion relation is. I will assume — you should see this by now. All those problems, all those models, eventually you want to assume something which is simple enough that you can solve anything at all, all right, but it gives you predictions that work in nature. So what I'm going to do with Debye: you usually start with the simplest thing that you can imagine and then you go on. If it breaks, well, you deal with that. If it does not break, you succeeded. So the dispersion relation — the simplest dispersion relation, which is actually applicable to most materials in nature, is the linear dispersion relation. And this is what we're going to assume, okay? Don't worry. You can assume crazy dispersion relations that will bring you something different, but the linear dispersion relation works, and this is what we're going to do in a couple of minutes.
+
+[00:44:42]
+[Lecturer]: All right, so what happens in 3D? In 3D, the idea is exactly the same idea. So instead of vector or number $k$, it is a $\vec{k}$ vector, right? So a $\vec{k}$ vector is $k_x \hat{x} + k_y \hat{y} + k_z \hat{z}$. Each of the constituents, $k_x, k_y, k_z$, has to satisfy exactly the same boundary conditions to describe standing waves. So if it describes standing waves, $k_x$ is $\pi n_x / L$, and $k_y$ is $\pi n_y / L$, and $k_z$ is $\pi n_z / L$. So I'm assuming that my three-dimensional thing is a box of $L$ by $L$ by $L$. Okay? So the volume: I have $L$, I have $L$, and I have $L$.
+
+[00:46:05]
+[Lecturer]: Right? So this is what I have: the vector $\vec{k}$ is just $\frac{\pi}{L} (n_x, n_y, n_z)$. $n_x$ is $1, 2, 3, \dots$; $n_y$ is $1, 2, 3, \dots$; $n_z$ is $1, 2, 3, \dots$. Don't fall asleep.
+
+[00:46:31]
+[Lecturer]: Now, instead of $L$, what I know — it's easier to operate this — I know that $L \cdot L \cdot L$ is the volume of the system, right? So $L^3 = V$, so $L = V^{1/3}$. I write down my $\vec{k}$ vector as $\frac{\pi}{V^{1/3}} (n_x, n_y, n_z)$.
+
+[00:47:06]
+[Lecturer]: Okay, now I do exactly the same thing as I've done before, because the ideology is — I repeat it because it's the most important part, everything else is some math, it's not important. You want to count the number of states from 0 to $\omega$. You don't know how to count it, you go to $k$. You want to count from 0 to some specific $k$, you don't know how to count it; you go, you know, oh, there are integer numbers that represent $k$. And integer numbers I can count. So instead of counting on $k$'s, I'm counting on $n$'s, and that's easy. So count this, you then know how to count this, then you know how to count that.
+
+[00:47:48]
+[Lecturer]: The same idea applies for $n_x, n_y$, and $n_z$. But now, if beforehand we counted in one line, now we're counting in three dimensions. Right? Because $k$ in the dispersion relation — $k$ is size and not direction. Okay? $\omega(k)$: $k = \sqrt{k_x^2 + k_y^2 + k_z^2}$. So when you want to count
+
+[00:48:20]
+[Lecturer]: ...squared plus $k_z^2$. So, when you want to count all the $\omega$'s smaller than $\omega(k)$, you need to count all the $k'$ smaller or equal to $k$. And let's describe this $k$ in terms of integer numbers $n_x$, $n_y$, and $n_z$. Okay? So what do we know from this guy? We know the following: let's find the size of $k$.
+
+[00:49:06]
+[Lecturer]: So $k$ equals to $\frac{\pi}{V^{1/3}}$, and instead of writing it as a vector, we write it as $\sqrt{n_x^2 + n_y^2 + n_z^2}$. And we need to find all the $k'$—all the $k'$ that are going to be lower than $k$.
+
+[00:49:39]
+[Lecturer]: Which means we need to find all the $n_x'^2$, and $n_y'^2$, and all $n_z'$, such that this guy is... $\frac{\pi}{V^{1/3}}$ smaller than $\frac{\pi}{V^{1/3}} \sqrt{n_x^2 + n_y^2 + n_z^2}$. Okay? So what is this? This is all the $k'$ that are smaller than $k$. We chose $\omega$, we chose $k$, we chose $n_x, n_y, n_z$, and then we have to count all the different $k'$ that are smaller than $k$, which is equivalent to counting on all the integers $n_x'$, all the integers $n_y'$, and all the integers $n_z'$ such that they're smaller than $n_x, n_y, n_z$. Okay?
+
+[00:50:50]
+[Lecturer]: So we need to find the number of states—so all possible $n_x$, and all possible $n_y$, and all possible $n_z$—such that $\sqrt{n_x'^2 + n_y'^2 + n_z'^2} \le \sqrt{n_x^2 + n_y^2 + n_z^2}$. Previously we had one integer number; now we have three, so we have much more states over there.
+
+[00:51:40]
+[Lecturer]: Going forward, what I have here, it's a three-dimensional thing, so I have three dimensions. So we know that we have to find $n_x, n_y, n_z$ that are smaller than some specific number. Okay, so this is $n_x'$, $n_y'$, and $n_z'$. Okay. So in three dimensions we're looking at a bunch of points that are somehow situated in space. Okay? And this is actually a three-dimensional being.
+
+[00:52:40]
+[Lecturer]: And we're saying the following thing: we need to count all the points such that the distance for each and single point that we take into account is smaller than some specific distance over here. Okay. This is just what? This is $\frac{k V^{1/3}}{\pi}$. So what is the number of points that sits where? All the points, yes? No?
+
+[00:53:20]
+[Student]: בתוך הכדור?
+
+[Lecturer]: Exactly. But not exactly, so we need to take a ball of radius $\frac{k V^{1/3}}{\pi}$, but not the whole ball.
+
+[Student]: Only the integers.
+
+[Lecturer]: Okay? So this guy is just $1/8$ of the ball, right? You understand why just $1/8$ of the ball?
+
+[00:53:50]
+[Student]: כי כשזה יהיה חיובי.
+
+[Lecturer]: Exactly, exactly. So we don't count negative $n_x$, and negative $n_z$, and negative $n_y$. So think about it in two dimensions, it's easier. For example, in two dimensions we had $n_x'$, $n_y'$, and we had a bunch of points that are sitting over here. Okay? And I'm saying I need to count all the points that their distance from the origin is smaller than $\frac{k V^{1/3}}{\pi}$.
+
+[00:54:30]
+[Lecturer]: So I'm taking a radius, okay, and this radius is $\frac{k V^{1/3}}{\pi}$. Right? So I need to take here a surface, okay, or the area of the ball, but I don't need all the ball because all the ball is what? Including also negative $n_x'$ and negative $n_y'$, or anything. Okay? So in order to count the number of points, I can count the volume of the ball with radius $\frac{k V^{1/3}}{\pi}$, okay, and I take only the part where all the integer numbers are positive. Because I'm not interested in taking negative integer numbers; they're not real for me. Okay? Remember, I counted integers, only positive integers, due to the standing waves.
+
+[00:55:27]
+[Lecturer]: So we reach the following: $\Omega(\omega(k))$ in 3D is what? It is the volume divided by $8$ of a ball of radius $\frac{k V^{1/3}}{\pi}$.
+
+[00:56:15]
+[Lecturer]: So what is the volume of a ball with a radius $R$? Do you remember?
+
+[Student]: Can I ask a question?
+
+[Lecturer]: Yes.
+
+[Student]: When you use the formula for volume of a ball with this kind of radius, you kind of assume that the points are continuously dense, no?
+
+[Lecturer]: No, I neglect a little bit. I neglect some variations near the boundary. But they don't have to be dense, because what I'm saying is each point is contributing an area of $1$. Okay? So when I'm counting the total area and I'm saying that each point contributed an area of $1$ around it, so the total area is just the total number of points. That's it. Okay? There's some negligence around the boundary, but we can completely neglect it.
+
+[00:57:18]
+[Lecturer]: Okay, so the volume is $\frac{4}{3}\pi R^3$—volume of a ball. So in our case, $\Omega(\omega(k))$ is going to be $\frac{4}{3}\pi \left(\frac{k V^{1/3}}{\pi}\right)^3$, and we do not use all the integer numbers, just the positive ones; because of that we have $\frac{1}{8}$.
+
+[00:58:12]
+[Lecturer]: Great. Where it leads us: $\Omega(\omega(k)) = \frac{1}{6 \pi^2} k^3 V$.
+
+[00:58:50]
+[Lecturer]: Next thing is: what is $D(\omega)$? As we've seen, $D(\omega) = \frac{d\Omega}{d\omega} = \frac{d\Omega}{dk} \frac{dk}{d\omega}$. We can erase everything, erase our understanding of whatever we have over here.
+
+[00:59:27]
+[Lecturer]: And we obtain the following nice thing: $D(\omega)$—what is the derivative of this with respect to $k$? So you have—the prefactor $\frac{V}{6\pi^2}$ is the same. We take the derivative of $k^3$ with respect to $k$, so it's $3 k^2 \frac{dk}{d\omega}$. [Lecturer writes $2 k^2$ on the board instead of $3 k^2$.]
+
+[01:00:05]
+[Lecturer]: Okay, so eventually $D(\omega(k)) = \frac{V}{3\pi^2} k^2 \frac{dk}{d\omega}$.
+
+[01:00:22]
+[Student]: למה זה לא שלוש ושתיים?
+
+[Lecturer]: Because of the two...
+
+[Student]: כאילו, שלוש או שתיים?
+
+[Lecturer]: Ah! Sorry. Three, two. Thanks.
+
+[Student]: ו-$V$ אפשר להחליף כבר ל-$L^3$?
+
+[Lecturer]: No, no, we keep it like this. We keep the volume as volume, because it's easier to take into account volume and not the linear dimensions.
+
+[01:00:47]
+[Lecturer]: All right, we're almost done. Because it's like in 1D: eventually, you need to know what $k(\omega)$ is, or what $\omega$ as a function of $k$ is—the dispersion relation.
+
+[01:01:20]
+[Lecturer]: What is the dispersion relation? We don't know. Because the dispersion relation tells us about the spectrum somehow, and the spectrum is unknown. So you need to assume something. And here Debye understood that everything boils down to: what is the dispersion relation? I can obtain everything, I can obtain the density, I can plug it into the integral that we've seen before, etc., etc. Everything, when you know the dispersion relation, becomes easy. So what is the dispersion relation?
+
+[01:01:55]
+[Lecturer]: If you go—and you can measure dispersion relations—$\omega$ as a function of $k$. You need only the positive $k$, but usually they plot both because $k$ positive and $k$ negative is exactly the same. You look in nature at what the dispersion relations usually look like, because you can measure them. And they usually look like something like this—quite complicated. Maybe they're symmetric, but they're quite complicated.
+
+[01:02:32]
+[Lecturer]: And that's the question that I was asked before: how do I know that if I have $\omega(k)$ I can understand what is $k(\omega)$? But even before that, what is the dispersion relation? It can be a complicated function, and you have to find it and you have to compute it, etc., etc., etc. So the idea, as I told you with physicists, is to assume something as simple as possible that still captures whatever happens in nature.
+
+[01:03:00]
+[Lecturer]: Because you need to describe—it's our religion—we need to describe nature in simple terms. Sometimes it does not work, and sometimes this religion breaks down, but this is the basic assumption in physics: nature is simple enough, and we need to understand it in simple terms. Question: what is simple? Yes.
+
+[01:03:22]
+[Lecturer]: But for Debye—this was Debye's idea—he said the following thing: "Look, I'm going to assume that my spectrum is linear." Okay? It's going to be linear up to some specific $k$, call it $k_D$, Debye $k_D$, which is going to correspond to $\omega_D$, Debye frequency. And then it's going to be zero. And then zero.
+
+[01:04:15]
+[Lecturer]: So this is the spectrum: a V-function, very linear, okay, and then nothing. So you've probably seen this in the class of waves: $\omega(k) = c k$, where $c$ is the speed of the wave, right, multiplied by $k$. So $\frac{d\omega}{dk}$ is just $c$, the speed of the wave. This is the assumption. It is the assumption of a harmonic or elastic material. Remember? Some sort of elasticity—the system does something which does not break it completely. There are no breakings of anything, so a bunch of springs. Okay.
+
+[01:05:11]
+[Lecturer]: But this is still not enough for us. Why is it not enough for us? Nothing is enough for us today. And it's not enough because... how many waves do we have? So when we think of a wave, usually we think of a wave that just oscillates and it has a specific speed, right? So it's oscillating up and down, up and down.
+
+[01:05:40]
+[Lecturer]: But in three-dimensional material, the wave does something else, right? So when you think of the wave, there are longitudinal waves, that are, for example, if the wave is propagating in this direction and the wave is oscillating in the direction of propagation. So we can write that there is $\omega(k) = c_L k$. $k$ now describes the oscillations of the wave in the direction of propagation. Okay.
+
+[01:06:13]
+[Lecturer]: Also, you have—when the wave is propagating in that direction—you can have oscillations that are perpendicular to the propagation of the wave. Okay? Those are called transversal oscillations. Now, if the wave is propagating over here, the longitudinal can only have one specific direction, because you have a specific direction of propagation; you can have only one type of longitudinal oscillations. But for transversal, it's not true, because if this is your direction of propagation, you can oscillate in the perpendicular direction to the propagation like this, and you can oscillate in the perpendicular direction like that.
+
+[01:07:00]
+[Lecturer]: So you have also $\omega(k) = c_{T1} k$, $c$ transversal 1 multiplied by $k$, and you have also $\omega(k) = c_{T2} k$, $c$ transversal 2 multiplied by $k$. So assume this direction and that direction.
+
+[01:07:25]
+[Lecturer]: Which $c$ should we pick? $c_L$, $c_{T1}$, $c_{T2}$? And the answer is: you pick up everything, right? You have to pick everything. Why do you have to pick everything? Because you counted the number of states, the different $\omega$'s. Now there are $\omega$'s that correspond to those waves, there are $\omega$'s that correspond to these waves, and there are $\omega$'s that correspond to that wave.
+
+[01:07:52]
+[Lecturer]: So whatever we have done—whatever we have done so far—we need to do three times. Don't worry, we're going to do it. One for those types of waves, longitudinal, and find the number of those longitudinal waves and find their density; we can do that. One for the transversal waves in this direction, and another one for transversal waves in that direction. Okay?
+
+[01:08:20]
+[Student]: אבל אם התחלנו מקפיצים אז זה בהכרח גל כזה או לא?
+
+[Lecturer]: No. In three dimensions, no. It's like this, and like that, and like that. And also whatever. The only—for example, I don't know if you did it, but for example electromagnetic waves, they don't have longitudinal oscillations; they only have transversal oscillations. But springs, they can do this, they can do that, and they can do whatever, as long as you let them, as long as you let them. If you have one-dimensional springs that cannot do this or that, it's only this and then you're right. But in three dimensions when you allow your masses to go in $y$ and in $x$ and in $z$, then you have to take into account everything.
+
+[01:09:12]
+[Lecturer]: Okay. So now, usually, what we're getting out of this: $k^2$ is still $k^2$. You don't really care about what it is. So you go into this guy and you say, "This is my dispersion relation." So the density—instead of just writing one density—I have to sum up over all the possible densities of all the possible waves, right? So it is going to be $D_L(\omega) + D_{T1}(\omega) + D_{T2}(\omega)$.
+
+[01:10:00]
+[Lecturer]: You have to take into account all the possible densities because you count the number of states of whatever $\omega$'s that you have. You don't care longitudinal, this one, that one—you don't care. Remember, you need to count eventually for the partition function all the possible waves, all the possible $\omega$'s.
+
+[01:10:18]
+[Lecturer]: Okay, so we use this form for each and single $\omega$: $\omega$ with $c_L$, $\omega$ with $c_{T1}$, $\omega$ with $c_{T2}$. So you write it down: $D(\omega)$—this is your full, full, full density—it is $\frac{V}{2\pi^2}$. Now instead of $k^2$, we sign up here, we take this one: here $k = \frac{\omega}{c_L}$, and here $k = \frac{\omega}{c_{T1}}$, and here we have $k = \frac{\omega}{c_{T2}}$.
+
+[01:11:15]
+[Lecturer]: And we substitute it over here. So instead of $k^2$, we have the first one: $\left(\frac{\omega}{c_L}\right)^2$, and the derivative $\frac{dk}{d\omega}$ is just $\frac{1}{c_L}$. Okay, this is that one. This guy, the prefactor is the same: $\frac{V}{2\pi^2}$. Now instead of $k^2$, we have $\left(\frac{\omega}{c_{T1}}\right)^2$, multiplied by $\frac{1}{c_{T1}}$. And the last one: plus $\frac{V}{2\pi^2} \left(\frac{\omega}{c_{T2}}\right)^2 \frac{1}{c_{T2}}$.
+
+[01:12:30]
+[Lecturer]: Fantastic. So, let us write down everything. So, we can take prefactor $V/(2\pi^2)$ and $\omega^2$ out. So $D(\omega)$ equals to the volume divided by $2\pi^2$, multiplied by $\omega^2$, and here we have:
+$$\frac{1}{c_l^3} + \frac{1}{c_{t1}^3} + \frac{1}{c_{t2}^3}$$
+
+[01:13:30]
+[Lecturer]: Now, it's inconvenient to constantly drag this one over this plus one over that plus one over this, so I write it down as $3$ multiplied by $1/c^3$. Some effective velocity, okay? So, this is the final, the final, the final formula:
+$$D(\omega) = \frac{3 V}{2\pi^2 c^3} \omega^2$$
+This was the purpose—our purpose, our goal—to find the density, and this is the density that we found.
+
+[01:14:30]
+[Lecturer]: Now we go back and back and back and back and back where we started. It was a lot of math, a lot of physics in between, a lot of stories about standing waves. Those stories are a little bit different in one dimension, two dimensions, and three dimensions, because you have to count this volume. But the story is always the same—the ideology, I'm sorry. Now, after we've done all of this, and we got very, very, very tired—and it's raining outside—still, we wanted to compute the free energy.
+
+[01:15:10]
+[Lecturer]: And this free energy was:
+$$F = -\frac{1}{\beta} \sum_{i=1}^{3N} \log Z(\omega_i)$$
+And we said, instead we don't want—we don't know how to count $\omega_i$'s, we want to use some assumptions, we want to introduce an integration. So this guy goes to:
+$$F = -\frac{1}{\beta} \int_{?}^{?} \log Z(\omega) \, D(\omega) \, d\omega$$
+Well, we don't need $\omega_i$, because we just count over them, $D(\omega)$. And this is the $D(\omega)$ that we found. Okay. So we succeeded in $D(\omega)$.
+
+[01:16:05]
+[Lecturer]: And now we have still two unknowns. What is the lower bound of the integral, and what is the higher bound of the integral? And this is related to what $\omega$'s you include inside. What is the bound? Let's start with the lower bound of $\omega$'s. We used it in a dispersion relation. Remember? We assumed it in a dispersion relation. Dispersion relation $\omega$ as a function of $k$ was what? Was zero. It's always started from zero. And it went to a specific $k_D$, $\omega_D$. But it was started from zero. This was the assumption of Debye, okay? If we had a specific spectrum where for $k=0$ it won't be zero—okay, some other oscillations—it would be different. But in our case, it starts from zero. So this is zero. This is the lower integral.
+
+[01:17:15]
+[Lecturer]: What is the higher—the upper—bound of the integral?
+
+[Student]: $\omega_D$ [Omega Debye].
+
+[Lecturer]: $\omega_D$. Whatever $\omega_D$ is, so $\omega_D$.
+
+[01:17:30]
+[Lecturer]: We don't know what $\omega_D$ is, but we put it in any case, $\omega_D$. Okay? So we're almost done. Don't worry, eventually we'll have to do this integral, which is—which is a nice integral, not today, but which is a nice integral. But we know almost everything. We know what $Z$'s are, right? They are very similar—I'll show them, not today—they are similar to Einstein partition function. So $Z$'s are simple, we've seen them. $D(\omega)$, we know what it is, we computed it. Lower bound is known, upper bound we say this is $\omega_D$.
+
+[01:18:10]
+[Lecturer]: So the last, last, last point is: what is $\omega_D$? What is $\omega_D$? And here it's not clear because we included a lot of assumptions, but originally it is clear that the total summation is over the whole, whole, whole possible degrees of motion in your system. And since you have $N$ particles, each particle has three degrees of motion, this is why you sum up up to $3N$. Okay? So the number of degrees of motion inside your system is $3N$. Okay.
+
+[01:19:00]
+[Lecturer]: Now remember, what was each $\omega$? Each $\omega$ described a single harmonic oscillator that is one of those $3N$ degrees of motion. So what is the total number of allowed $\omega$'s? Each $\omega$ is one degree of motion. The total number of $\omega$'s have to be $3N$. We know that $3N$—total number of degrees of motion—it's also the total number of allowed $\omega$'s inside the system, right? You remember this.
+
+[01:19:35]
+[Lecturer]: So what we know according to our assumption—it's like just computing the whole mass. We know that the whole mass is what? $3N$. How do we compute mass? We go from $0$ to $\omega_D$—this is the largest $\omega$ that we can have inside our system according to Debye—$D(\omega) \, d\omega$. Okay? So we have this, and this will describe us what $\omega_D$ is. So let's write it down.
+
+[01:20:20]
+[Lecturer]: $3N$ equals to integral from $0$ to $\omega_D$ of what we had over here: $\frac{3}{2\pi^2} V \frac{\omega^2}{c^3}$, right? This was our $D(\omega)$, okay? $d\omega$. Okay, so we take this integral, so:
+$$3N = \frac{3}{2\pi^2} \frac{V}{c^3} \int_0^{\omega_D} \omega^2 \, d\omega = \frac{3}{2\pi^2} \frac{V}{c^3} \cdot \frac{1}{3} \omega_D^3$$
+So $\omega_D$ equals to... um, $3$, $3$, $3$ cancels out, so we have:
+$$\omega_D = \left(\frac{6 N \pi^2 c^3}{V}\right)^{1/3}$$
+
+[01:21:45]
+[Lecturer]: So we know what $\omega_D$ is. This is done. We know what $D(\omega)$—let's write it again:
+$$D(\omega) = \frac{3 V}{2\pi^2 c^3} \omega^2$$
+We know what this is, what the lower part is. Now we know how to compute it. So the only thing that's left is to write down the dependence of the partition functions for a single harmonic oscillator.
+
+[01:22:20]
+[Lecturer]: We know how to do it, we've done it for Einstein model. I remind you in the next lecture. Plug it over here, and hooray, hooray. What we managed to do: we started with a system with a lot of interacting particles, and after a lot of work—it took us three hours up to now, right? It's already three hours—we managed to describe everything, everything, everything as a set of non-interacting particles. Those particles, they are not really particles, they are phonons. It was really hard to find their properties, like their $\omega$'s, but we managed to do it.
+
+[01:23:00]
+[Lecturer]: Okay? So in three hours, we started from a system of something that looked like an interacting system with a lot of interacting particles—definitely not a gas, ideal gas, it's something different—but still eventually treated it as an ideal gas without any lot of assumptions. Okay? This is what I told you: any physical system that we will solve in this class is to take something which looks complicated, looks nasty, looks interacting, and somehow to perform a crazy transformation that will eventually bring us to: "Oh, it's just like a gas. It's very similar to a gas, yes, well... well, there you have continuous $\omega$'s, etc., etc., like a gas."
+
+[01:23:45]
+[Lecturer]: How to solve this integral and what we're getting for the heat capacity, right? Is it going as Einstein, is it not going as Einstein? We will do next week. Happy Hanukkah! And to who already arrived today—the three brave students—thank you all, you will get three points for your final grade.
+
+[Student]: כן?
+
+[Lecturer]: כן, רשמו את השם. תודה רבה.
+
+[Student]: Can I ask a question?
+
+[Lecturer]: You're not getting three points.
+
+[Student]: No, no, not that.
+
+[01:24:30]
+[Student]: כן. הנחת שם שיש בדיוק $3N$ מצבים שונים לאומגות.
+
+[Lecturer]: זה דרגות החופש שיש לך במערכת.
+
+[Student]: אה, רגע... מאוד הגיוני שיהיה ניוון.
+
+[Lecturer]: מה, מה, מה? עוד פעם, תחזור על השאלה?
+
+[Student]: מאוד הגיוני שיהיה ניוון.
+
+[Lecturer]: למה? למה שיהיה... למה זה הגיוני? למה לא?
+
+[Student]: לא יודע, זה נראה לי כאילו...
+
+[01:25:05]
+[Lecturer]: אם אני מניח קשר ליניארי—אם אני... תחשוב על זה, אני מניח קשר ליניארי. אם זה לא היה ליניארי, אז יהיה ניוון אולי. אבל אם אני מניח קשר ליניארי, ויש לי $n_x, n_y, n_z$ שהם כולם שונים, לא יהיה שום ניוון ככה. אני זורק את זה קצת, כן? אבל לא יהיה. וחוץ מזה, הניוונים האלה באומגות השונות, אני השתמשתי בהם כדי להכניס את זה ל-$D$, כן? היו לי שלושה $D$-ים: 1, 2, 3. ספרתי טוב. יכול להיות שאתה אומר "אולי יכול להיות ששכחת משהו לספור", אבל אני כן—היה ניוון לגבי כל אומגה, ולכן הכנסתי את זה בפקטור של ה-3 שנכנס לתוך ה-$D(\omega)$. הניוון היה, כן? רק בגלים longitudinal and transversal. חוץ מגלים אורכיים ורוחביים לא היה שום ניוון, כי לכל אחד יש לו את הסט מספרים המאוד שונה של המספרים השלמים שמגדיר את הווקטור גל. ברגע שאני מגדיר את הווקטור גל עם המספרים השלמים האלה כמו שצריך, אין ניוון. בסדר?
+
+[01:26:05]
+[Student]: אני לא מדבר על החלק הזה, אלא שסך כל מצבי האומגה הם $3N$.
+
+[Lecturer]: טוב, תקפוץ אליי למשרד ונדבר. בסדר?
+
+[Student]: אוקיי.
+
+[Lecturer]: כן. אז זה גם מה שהוא שאל. את זוכרת מה זה ה-$D(\omega)$? זה כל האומיגות האפשריות שאנחנו סופרים. עוד פעם, כשאת חושבת על זה, תנסי תמיד לחשוב על מסה—מסה, מסה, מסה, מסה. אוקיי? האומיגות פה מתארות את האומיגות האפשריות. את זוכרת, היה לנו המילטוניאן:
+$$H = m \sum_{i=1}^{3N} \left(\dot{z}_i^2 + \omega_i^2 z_i^2\right)$$
+זה אוסילטור הרמוני. כל האומיגות האלה פה מתאימות כל אחת לדרגת חופש אחרת. בסדר? כל אחת לדרגת חופש אחרת. זאת הטענה שלנו.
+
+[01:27:10]
+[Lecturer]: הוא לדוגמה שאל למה יש כל מיני אומיגות שהם בדיוק אותו דבר לכל מיני אוסילטורים הרמוניים. בסדר, נזרוק את זה קצת החוצה, זה שאלה נכונה אבל יותר עמוקה. עכשיו אני אומר, בסדר, אז כמה—מה אני ספרתי כשאני הגדרתי את ה-$D(\omega)$? אז אני צריך לא רק להגיד מהו אומגה ספציפי, בסדר? אני צריך להגיד כמה מצבים חיים—כלומר, אם אני ארשום את הספקטרום של האומגה, אז הוא רציף. $D(\omega)$ אומר את הדבר הבא: קחי אומגה מסוים, מסביב לאומגה הזה ב-$\Delta\omega$ תחשבי את כמות המצבים שיש כאן. אוקיי? עכשיו את כמות המצבים שיש כאן תחלקי ב-$\Delta\omega$ ותשאיפי $\Delta\omega$ לאפס. אז:
+$$D(\omega) = \lim_{\Delta\omega \to 0} \frac{\text{כמות המצבים ב-}\Delta\omega}{\Delta\omega}$$
+בדיוק הצפיפות. זאת הגדרה של צפיפות. זה $D(\omega)$.
+
+[01:28:25]
+[Lecturer]: אז עכשיו מתוך ההגדרה הזאת, אם אני אעשה אינטגרציה בין $0$ לאומגה של $D(\omega') \, d\omega'$, לפי ההגדרה הזאת אני פשוט אמספר את כמות המצבים שיש לי בין $0$ עד לאומגה, נכון? כי אני סופר—זה ממספר את כמות המצבים, אני עושה אינטגרציה, זה ממספר את כמות המצבים שיש לי. דביי אמר: יש גבול עליון לאומגה, נקרא לו $\omega_D$. מעבר לזה אין מצבים, אין מצבים בכלל. אז כל המצבים האפשריים יושבים לי בין $0$ ל-$\omega_D$, וככה אני ממספר אותם. כמה בסך הכל מצבים יש לי? $3N$. האם יש לי כל מיני ניוונים, כלומר אומגה אחד ספציפי מתאים ל-3, 4, 5, 6, 7 מצבים? זרקתי את זה מהחלון. אוקיי? כי ברגע שאמרתי שיש לי ספקטרום רציף—ברגע שאמרתי את הנקודה הזאת, כן? ספקטרום רציף—זה אומר לכל אומגה יש איזשהו מצב. איך שהוא אני אולי אכניס מצבים אחרים, כי אני אתייחס לגלים מסוג כזה וגלים מסוג כזה והתנודות לסוג כזה. זה משהו אחר, כן? זה הניוון שנכנס פנימה. אבל ברגע שאמרתי יש ספקטרום רציף, כל נקודה מצב אחד, כל נקודה מצב אחד. זה ההנחה של ספקטרום רציף. בסדר?
+
+[Student]: כן.
+
+[Lecturer]: אני לא אשכח את השמות שלכן. רק תזכירו לי בסוף הסמסטר, כן? לא להתבייש.
+
+[01:30:05]
+[Student]: כשאתה מקבל בעצם את היחס דיספרסיה, זה תכלס אומר לך איך הגל מתקדם...
+
+[Lecturer]: כן, זה אומר שהגלים שלך הם גלים אלסטיים.
+
+[Student]: אבל אז זה אומר שאם אתה יודע—נגיד לא תחת ההנחה של קירוב ליניארי—אם אתה אומר ש... כאילו לא תחת ההנחה של קשר ליניארי, אתה יודע את היחס דיספרסיה, אתה בעצם יודע איך ההפרעה מתקדמת בתוך המדיום, זה אומר שאתה יודע את האינטראקציות?
+
+[Lecturer]: אתה מניח משהו לגבי האינטראקציות, כן.
+
+[Student]: אבל אם אני נגיד אמרתי שאפשר למדוד את זה גם, את היחס דיספרסיה...
+
+[Lecturer]: כן.
+
+[Student]: ...אז אני בעצם יודע מתוך מדידות לדעת כאילו מה האינטראקציות...
+
+[Lecturer]: אתה יכול להגיד אינטראקציות אפקטיביות. כי האינטראקציות נורא נורא מסובכות. כשאתה מחשב איזשהו קשר דיספרסיה אתה הנחת פנימה משהו לגבי שיש לי גלים והגלים נוצרים על ידי כל מיני... בסוף אתה תמדוד איזה שהם אינטראקציות אפקטיביות, כאשר למה אני קורא אפקטיביות? כי יש לך סוג מסוים של אינטראקציות שנותן לך גלים. בסדר? אז עכשיו האינטראקציות האמיתיות הם משהו קצת אחר. אז אתה מדמה כאילו שהם דומים לגלים, לאותם אינטראקציות, עם איזה שהם קבועים. את הקבועים האלה אתה תוכל למדוד, אבל זה לא בהכרח אומר שכל האינטראקציות הם רק כאלה. הם דומות לזה—יותר מסובכות, אבל דומות לזה. בקירוב מסוים הם כן.
+
+[01:31:25]
+[Student]: אבל אז זה אומר שהפונונים הם לאו דווקא בלתי תלויים?
+
+[Lecturer]: לא, למה? לא קשור. זה לא קשור. ברגע שרשמת את זה—ברגע שרשמת את זה, הם בלתי תלויים.
+
+[Student]: אז מה זה האינטראקציות בין הגלים שנוצרים?
+
+[Lecturer]: הגלים—לא, הגלים אף פעם לא עושים אינטראקציה בין הגלים.
+
+[Student]: אה, כי זה מודים כאילו... הבנתי.
+
+[Lecturer]: ברגע שאתה... זה כמו טור פורייה. אתה מפרק לפורייה, הם כולם בלתי תלויים. ברגע שרשמת את זה בצורה כזאת, האם שינוי של $z_2$ משפיע על שינוי של $z_3$? זה היה משפיע אך ורק, כן, אם היה לך פלוס איזשהו coupling, נניח $z_2 z_1$. אם היה לך דבר כזה, אז זה משפיעים אחד על השני. אבל אנחנו לכסנו את הכל, בגלל זה עבדתי קשה כדי ללכסן. כי אז $z_1$ משתנה, אז $z_2$ גם יכול להשתנות, וה-couplings האלה הם משפיעים על... ברגע שאין לך את זה, אתה יכול להשאיר את $z_2$ איך שבא לך ולהזיז את $z_1$, זה לא משנה ולא משפיע.
+
+[01:32:10]
+[Student]: אז מה המשמעות של אינטראקציות אפקטיביות?
+
+[Lecturer]: מה?
+
+[Student]: כאילו מה המשמעות של האינטראקציות האפקטיביות, מה...
+
+[Lecturer]: כי בסוף בסוף אני יכול להגיד לך שהחומר הוא כך. זוכר שפיתחתי:
+$$U(x) = U_{\min}(x_0) + \left.\frac{dU}{dx}\right|_{x_0} (x - x_0) + \frac{1}{2} \left.\frac{d^2 U}{dx^2}\right|_{x_0} (x - x_0)^2$$
+למה לזרוק את כל שאר הדברים?
+
+[Student]: כאילו קירוב ו...
+
+[Lecturer]: מותר או לא? פה אני חתכתי, נכון? חתכתי.
+
+[Student]: אז זה תכלס...
+
+[Lecturer]: זה האפקטיבי. אני אמרתי: אני אפתח עד לסדר שני, אני אזרוק את כל שאר הדברים לפח, כי מותר, כי אפשר, כי למה לא, בסדר? ונשארתי עם איזשהם אינטראקציות—נשארתי עם קפיץ, תחשוב על זה. אני התחלתי עם מערכת, ועקרונית בסוף בסוף נשארתי עם איזה שהם קפיצים, סוג של. לכן זה לא מפתיע שיווצרו לי כל מיני פונונים ואוסילציות וכו' וכו'. כי אני חתכתי את האינטראקציות שלי. האם הם חשובות או לא, זה כבר עניין פיזיקלי. איך אני אבדוק עניין פיזיקלי? האם התיאוריה שלי מתארת מה שקורה בטבע? אם היא מתארת את זה טוב, אז היה מותר לי לזרוק את זה. אם לא מתארת את זה טוב, אז לא, אתה צריך לקחת את כל שאר הדברים.
+
+[Student]: הבנתי. כן.
+
+[Lecturer]: כי לא לקחתי את כל... פונקציה מסובכת וארוכה לא לקחתי את כולה.
+
+[Student]: כן, אוקיי. טוב, תודה רבה.
+
+[Lecturer]: בבקשה.

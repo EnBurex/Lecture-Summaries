@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{18--21}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=l7eD67fW5mU}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 18–21: סטטיסטיקה קוונטית של פרמיונים וגז פרמי אידיאלי}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urleighteen}{https://www.youtube.com/watch?v=l7eD67fW5mU}
+\newcommand{\urlnineteen}{https://www.youtube.com/watch?v=JAN8myEZtqQ}
+\newcommand{\urltwenty}{https://www.youtube.com/watch?v=_GIOuVYgWwM}
+\newcommand{\urltwentyone}{https://www.youtube.com/watch?v=nAnjSfqtAeg}
+\newcommand{\tseighteen}[1]{\timestampfor{\urleighteen}{L18}{#1}}
+\newcommand{\tsnineteen}[1]{\timestampfor{\urlnineteen}{L19}{#1}}
+\newcommand{\tstwenty}[1]{\timestampfor{\urltwenty}{L20}{#1}}
+\newcommand{\tstwentyone}[1]{\timestampfor{\urltwentyone}{L21}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{סטטיסטיקה קוונטית של פרמיונים וגז פרמי אידיאלי}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{שינוי פרספקטיבה — מחלקיקים אל מצבים קוונטיים:} עקרון האיסור של פאולי כופה תלות חזקה בין חלקיקים פרמיוניים ושובר את תנאי האי-תלות הדרוש לפקטוריזציה בצבר הקאנוני. במעבר אל \textbf{הצבר הגראנד-קאנוני} ($\Psi = E - TS - \mu \bar{N} = -\frac{1}{\beta}\ln Z$) ואל \textbf{נקודת המבט של מצבי אנרגיה} (כולל מספר קוונטי של ספין), אכלוסו של כל מצב קוונטי בודד ($n_{j,\sigma} \in \{0,1\}$) בלתי תלוי בשאר המצבים, ופונקציית החלוקה מתפרקת ל-$Z = \prod_{j,\sigma} Z_{j,\sigma}$ עם $Z_{j,\sigma} = 1 + e^{-\beta(\epsilon_j - \mu)}$; ניוון הספין נכנס כחזקה של פונקציית החלוקה.
+  \item \textbf{התפלגות פרמי–דיראק וגבולות הטמפרטורה:} מתוך אי-תלות המצבים (שקול לשוליות של התפלגות משותפת) מתקבלת הסתברות האכלוס של מצב קוונטי בודד, המזדהה עם מספר החלקיקים הממוצע בו:
+  $f(\epsilon) = \langle n(\epsilon,\sigma) \rangle = \frac{1}{e^{\beta(\epsilon - \mu)} + 1}$.
+  עבור $\epsilon = \mu$ מתקיים תמיד $f(\mu) = \frac{1}{2}$; בגבול $T \to 0$ הופכת $f(\epsilon)$ לפונקציית מדרגה $\Theta(\mu - \epsilon)$ עם טווח פעילות תרמית ברוחב $2k_B T$ סביב $\mu$, ואילו בגבול $T \to \infty$ (בקיבוע $\mu$) היא משתטחת ל-$\frac{1}{2}$.
+  \item \textbf{היפוך תפקידי $\mu$ ו-$\bar{N}$ ופתרון מודל שלוש הרמות:} אף ש-$\mu$ הוא פרמטר הבקרה הפורמלי של הצבר הגראנד-קאנוני, ניתן לשלוט בו באמצעות מספר החלקיקים הממוצע $\bar{N}(\mu) = \sum_{j,\sigma} f(\epsilon_j)$ בזכות ההתאמה החד-חד-ערכית ביניהם. במודל שלוש הרמות עם $\bar{N} = 4$ בגבול $T \to 0$, קירוב האכלוס מניב $\mu(T) \approx \frac{1}{2\beta}\ln\!\big((e^{\beta\epsilon_1} + e^{\beta\epsilon_2})e^{\beta\epsilon_3}\big) \xrightarrow{T \to 0} \frac{\epsilon_2 + \epsilon_3}{2}$.
+  \item \textbf{גז פרמי החופשי בשלושה ממדים ואנרגיית פרמי:} לאלקטרונים חופשיים בעלי ספין $\pm\frac{1}{2}$ בקופסה בנפח $V$ עם $\epsilon(\vec{k}) = \frac{\hbar^2 k^2}{2m}$, צפיפות המצבים (כולל ניוון ספין $2$) היא $D(\epsilon) = \frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\epsilon^{1/2}$, הפוטנציאל הגראנד-קאנוני הוא $\Psi = -\frac{k_B T V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\int_0^\infty \ln\!\left(1 + e^{-\beta(\epsilon-\mu)}\right)\epsilon^{1/2}\,d\epsilon$, וגזירה $\bar{N} = -\left(\frac{\partial\Psi}{\partial\mu}\right)_{T,V}$ בגבול $T \to 0$ מניבה את \textbf{אנרגיית פרמי}:
+  $\mu_F = \frac{\hbar^2}{2m}\left(3\pi^2 \frac{\bar{N}}{V}\right)^{2/3}$.
+  \item \textbf{חסינות ים פרמי והצלחת מודל האלקטרונים החופשיים במתכות:} בצפיפות אלקטרונים מתכתית (\mbox{$\frac{\bar{N}}{V} \sim 10^{22}\text{--}10^{23}\,\mathrm{cm}^{-3}$}), עקרון פאולי עורם את האלקטרונים עד טמפרטורת פרמי אפקטיבית $T_F = \frac{\mu_F}{k_B} \sim 10^4\text{--}10^5\,\mathrm{K}$. בטמפרטורת החדר ($T \sim 300\,\mathrm{K}$), הרוחב היחסי של השכבה הפעילה הוא $\frac{k_B T}{\mu_F} \sim 10^{-3}$; המצבים העמוקים בים פרמי מוגנים בזכות אי-מובחנות קוונטית, עקרון אי-הוודאות של הייזנברג ואיסור פאולי, ולכן אינטראקציות חלשות מ-$\mu_F$ כמעט אינן משנות את ההתנהגות התרמודינמית.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת רצף והיקף:} סיכום זה ממשיך ישירות מן הפיתוח של הצבר הגראנד-קאנוני שסיים את הרצאה~17, ומכסה במלואן את הרצאות~18, 19 ו-20 וכן את חלקה הראשון של הרצאה~21 (עד הדקה~\textenglish{00:13:35}) — עד לסיום המלא של נושא הפרמיונים וגז פרמי האידיאלי (טרם המעבר לבוזונים). הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~18 (\textenglish{L18}), בהרצאה~19 (\textenglish{L19}), בהרצאה~20 (\textenglish{L20}) או בהרצאה~21 (\textenglish{L21}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.2pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+טמפרטורה מוחלטת, קבוע בולצמן והטמפרטורה ההופכית $\beta = \frac{1}{k_B T}$ & $T,\; k_B,\; \beta$ \\
+פוטנציאל כימי, אנרגיית פרמי (רמת פרמי בגבול $T \to 0$) וטמפרטורת פרמי $T_F = \frac{\mu_F}{k_B}$ & $\mu,\; \mu_F,\; T_F$ \\
+אנרגיה כוללת ומספר חלקיקים כולל של מצב מיקרוסקופי $i$ של המערכת & $E_i,\; N_i$ \\
+אנרגיה ממוצעת, אנטרופיה ומספר חלקיקים ממוצע ($\bar{N} = \langle N \rangle$) בצבר הגראנד-קאנוני & $E,\; S,\; \bar{N}$ \\
+פונקציית החלוקה הגראנד-קאנונית הכוללת והפוטנציאל הגראנד-קאנוני $\Psi = E - TS - \mu\bar{N} = -\frac{1}{\beta}\ln Z$ & $Z,\; \Psi$ \\
+הסתברות המצב המיקרוסקופי $i$ בצבר הגראנד-קאנוני: $f_i = \frac{1}{Z}e^{-\beta(E_i - \mu N_i)}$ & $f_i$ \\
+רמת אנרגיה חד-חלקיקית בדידה (במודל 3 הרמות: $\epsilon_1 < \epsilon_2 < \epsilon_3$) או רציפה & $\epsilon_j,\; \epsilon$ \\
+מספר קוונטי של הספין לאלקטרון ($\sigma \in \{\uparrow, \downarrow\}$, כלומר $s = \pm\frac{1}{2}$) וגורם הניוון ($g_s = 2$) & $\sigma,\; s,\; g_s$ \\
+מספר האכלוס של מצב קוונטי בודד ($n_{j,\sigma} \in \{0,1\}$ לפרמיונים) ותוחלתו & $n_{j,\sigma},\; \langle n(\epsilon_j,\sigma) \rangle$ \\
+פונקציית החלוקה הגראנד-קאנונית של מצב קוונטי בודד (רמת אנרגיה וספין נתונים) & $Z_{\epsilon_j,\sigma},\; Z_{k,s}$ \\
+פונקציית ההתפלגות (הסתברות האכלוס) של פרמי–דיראק: $f(\epsilon) = \frac{1}{e^{\beta(\epsilon - \mu)} + 1}$ & $f(\epsilon),\; f_{\mathrm{occ}}(\epsilon_j,\sigma)$ \\
+נפח הקופסה, מסת האלקטרון, קבוע פלאנק המצומצם, תנע ווקטור גל & $V,\; m,\; \hbar,\; \vec{p},\; \vec{k}$ \\
+צפיפות המצבים החד-ספינית וצפיפות המצבים הכוללת באנרגיה ($D(\epsilon) = 2D_1(\epsilon)$) & $D_1(\epsilon),\; D(\epsilon)$ \\
+פונקציית מדרגה של הביסייד ($\Theta(x)=1$ ל-$x>0$, ו-$0$ ל-$x<0$) וצפיפות החלקיקים & $\Theta(x),\; n = \frac{\bar{N}}{V}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: FROM PARTICLES TO ENERGETIC STATES IN THE GRAND CANONICAL ENSEMBLE
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מנקודת המבט של חלקיקים אל נקודת המבט של מצבים: פרמיונים בצבר הגראנד-קאנוני}
+
+הצבר הגראנד-קאנוני פותח כדי לשחרר את המערכת מאילוץ שימור מספר החלקיקים המדויק, ובכך לעקוף סכימות קומבינטוריות מסורבלות הבלתי נמנעות בסטטיסטיקה קוונטית. פרק זה מראה כיצד שילוב בין הצבר הגראנד-קאנוני לבין שינוי עמוק בנקודת המבט — ממספור \emph{חלקיקים} אל מספור \emph{מצבים קוונטיים} — מחזיר את תכונת האי-תלות הסטטיסטית ומאפשר פקטוריזציה מידית של פונקציית החלוקה לפרמיונים.
+
+\subsection[חזרה על הצבר הגראנד-קאנוני והצורך בשינוי פרספקטיבה]{חזרה על הצבר הגראנד-קאנוני והצורך בשינוי פרספקטיבה\tseighteen{00:00:00}}
+
+בצבר הגראנד-קאנוני המערכת מצויה בשיווי משקל תרמי וכימי עם מאגר חום ומאגר חלקיקים, ולכן האנרגיה ומספר החלקיקים במערכת אינם קבועים, אלא משתנים בין המצבים המיקרוסקופיים השונים. הפרמטרים המקרוסקופיים המגדירים את הצבר הם הטמפרטורה ההופכית $\beta = \frac{1}{k_B T}$ והפוטנציאל הכימי $\mu$. כל מצב מיקרוסקופי $i$ של המערכת מאופיין בזוג $(E_i, N_i)$ — האנרגיה הכוללת ומספר החלקיקים הכולל באותו מצב — והסתברותו נתונה על-ידי:
+\begin{equation}
+\label{eq:gc_prob}
+f_i = \frac{1}{Z}\, e^{-\beta(E_i - \mu N_i)},
+\qquad
+Z = \sum_{i} e^{-\beta(E_i - \mu N_i)},
+\end{equation}
+כאשר $Z$ היא פונקציית החלוקה הגראנד-קאנונית. הגשר מן התיאור המיקרוסקופי אל התרמודינמיקה המקרוסקופית עובר דרך הפוטנציאל התרמודינמי הטבעי של הצבר — \textbf{הפוטנציאל הגראנד-קאנוני (\textenglish{Grand Canonical Potential})}, שהוא התמרת לז'נדר כפולה של האנרגיה הפנימית מן המשתנים $(S, \bar{N})$ אל $(T, \mu)$:
+\begin{equation}
+\label{eq:gc_potential}
+\Psi = E - TS - \mu \bar{N} = -\frac{1}{\beta}\ln Z.
+\end{equation}
+מרגע שמחושב $Z$ (וממנו $\Psi$), ניתן לגזור ממנו כל גודל תרמודינמי ממוצע באמצעות נגזרות חלקיות מתאימות של $\Psi$.
+
+במערכות קלאסיות שבהן מספר החלקיקים $N$ קבוע, הצבר הקאנוני הסתמך כמעט תמיד על שיטת ה\textbf{פקטוריזציה}: פירוק פונקציית החלוקה הכוללת למכפלה של פונקציות חלוקה פשוטות. פקטוריזציה זו דורשת שיתקיימו שני תנאים הכרחיים על הישויות הבסיסיות שמהן בנויה המערכת:
+\begin{enumerate}
+  \item \textbf{אדיטיביות:} האנרגיה הכוללת של המערכת נכתבת כסכום של אנרגיות של "חלקיקים" (רכיבים או ישויות אפקטיביות) נפרדים.
+  \item \textbf{אי-תלות סטטיסטית:} האנרגיות של אותם רכיבים בלתי תלויות זו בזו.
+\end{enumerate}
+בסטטיסטיקה קוונטית של \textbf{פרמיונים} נכנס לתמונה \textbf{עקרון האיסור של פאולי (\textenglish{Pauli Exclusion Principle})}, המהווה אילוץ חזק ביותר שאינו ניתן להזנחה — גם כאשר אין כל כוח משיכה או דחייה ישיר בין החלקיקים.
+
+\subsection[מודל שלוש הרמות לפרמיונים וכשל הפקטוריזציה בחלקיקים]{מודל שלוש הרמות לפרמיונים וכשל הפקטוריזציה בחלקיקים\tseighteen{00:05:44}}
+
+כדי לבודד את המנגנון המתמטי של סטטיסטיקת פרמיונים בצורה השקופה ביותר, נתבונן בדוגמה פשוטה: מערכת קוונטית שבה קיימות שלוש רמות אנרגיה בדידות בלבד,
+\begin{equation}
+\label{eq:three_levels}
+\epsilon_1 < \epsilon_2 < \epsilon_3,
+\end{equation}
+כאשר $\epsilon_1$ היא רמת היסוד ו-$\epsilon_2, \epsilon_3$ הן שתי רמות מעוררות, והחלקיקים המאכלסים את המערכת הם \textbf{פרמיונים בעלי ספין $\frac{1}{2}$}, כלומר לכל חלקיק שני מצבי ספין אפשריים: ספין מעלה ($\uparrow$, $s = +\frac{1}{2}$) וספין מטה ($\downarrow$, $s = -\frac{1}{2}$). בהיעדר שדה מגנטי חיצוני, אנרגיית הרמה אינה תלויה בכיוון הספין (ניוון דו-ערכי בכל רמה).
+
+עקרון האיסור של פאולי קובע כי לא ייתכן ששני פרמיונים זהים יאכלסו בדיוק את אותו מצב קוונטי מלא (אותה רמת אנרגיה ואותו ספין). אם מנסים ליישם את גישת הפקטוריזציה הרגילה מנקודת המבט של \emph{חלקיקים} — גם תחת הפשטת-יתר שבה ניתן למספר "חלקיק~1" ו"חלקיק~2" — התנאי השני קורס מיד: ברגע שלחלקיק~1 משויך המצב $(\epsilon_1, \uparrow)$, נאסר על חלקיק~2 לאכלס את אותו מצב. קביעת מצבו של חלקיק אחד מצמצמת את מרחב המצבים המותר של כל שאר החלקיקים, ולכן האנרגיות של החלקיקים אינן בלתי תלויות ושיטת הפקטוריזציה הרגילה נכשלת כבר בשתי רמות אנרגיה.
+
+\subsection[פקטוריזציה לפי מצבי אנרגיה וטיפול בניוון הספין]{פקטוריזציה לפי מצבי אנרגיה וטיפול בניוון הספין\tseighteen{00:11:41}}
+
+המפתח לפתרון — בדומה למעבר לקואורדינטות פונונים במודל דיביי או לאנרגיות מונומר אפקטיביות במודל הפולימר — הוא להחליף את \emph{הישויות} שעליהן פועלת הפקטוריזציה. במקום להתבונן ב\textbf{חלקיקים} כתת-מערכות, עוברים אל \textbf{נקודת המבט של מצבי אנרגיה (\textenglish{energetic states perspective})}: כל מצב קוונטי חד-חלקיקי מלא (המוגדר על-ידי רמת האנרגיה $\epsilon_j$ \emph{וגם} הספין $\sigma \in \{\uparrow, \downarrow\}$) משמש כתת-מערכת עצמאית.
+
+במערכת שלוש הרמות עם ספין $\pm\frac{1}{2}$ קיימים אפוא שישה מצבים קוונטיים מובחנים:
+\[
+(\epsilon_1, \uparrow),\quad (\epsilon_1, \downarrow),\quad
+(\epsilon_2, \uparrow),\quad (\epsilon_2, \downarrow),\quad
+(\epsilon_3, \uparrow),\quad (\epsilon_3, \downarrow).
+\]
+בנקודת מבט זו, משום שמספר החלקיקים הכולל אינו מוגבל מראש בצבר הגראנד-קאנוני, מתקיימים שני תנאי הפקטוריזציה במלואם:
+\begin{enumerate}
+  \item \textbf{אדיטיביות האנרגיה (ומספר החלקיקים):} האנרגיה הכוללת היא סכום תרומות האנרגיה של ששת המצבים הקוונטיים,
+  \begin{equation}
+  \label{eq:energy_sum_states}
+  E = \sum_{j=1}^{3} \Big(E(\epsilon_j, \uparrow) + E(\epsilon_j, \downarrow)\Big) = \sum_{j=1}^{3}\sum_{\sigma \in \{\uparrow,\downarrow\}} n_{j,\sigma}\,\epsilon_j,
+  \qquad
+  N = \sum_{j=1}^{3}\sum_{\sigma \in \{\uparrow,\downarrow\}} n_{j,\sigma},
+  \end{equation}
+  כאשר $n_{j,\sigma} \in \{0,1\}$ הוא מספר האכלוס של המצב $(\epsilon_j, \sigma)$.
+  \item \textbf{אי-תלות המצבים:} אכלוסו של המצב $(\epsilon_2, \uparrow)$ — האם הוא ריק ($n_{2,\uparrow}=0$) או מאוכלס בפרמיון יחיד ($n_{2,\uparrow}=1$) — אינו תלוי כלל בשאלה אם המצב $(\epsilon_1, \uparrow)$ או $(\epsilon_3, \downarrow)$ מאוכלס או ריק. ההעדפה הפיזיקלית לאכלוס רמות אנרגיה נמוכות אינה אילוץ בין-מצבי המוכנס ביד, אלא תוצאה שתנבע באופן טבעי מן השקלול הבולצמני במשוואות הצבר.
+\end{enumerate}
+
+איור~\ref{fig:fermion_3level_states} ממחיש את ההבדל המהותי בין נקודת המבט של חלקיקים לבין נקודת המבט של מצבים קוונטיים במודל שלוש הרמות.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- Panel (a): Particle perspective (coupled by Pauli) ---
+  \node[font=\small\bfseries, text=navy] at (2.70, 3.58) {\texthebrew{נקודת מבט של חלקיקים (תלויים)} $\mathrm{(a)}$};
+
+  % Energy axis
+  \draw[->, line width=0.9pt, slate] (0.55, 0.30) -- (0.55, 3.05) node[above, text=navy] {$\epsilon$};
+  \foreach \y/\lbl in {0.88/\epsilon_1, 1.70/\epsilon_2, 2.52/\epsilon_3} {
+    \draw[line width=0.95pt, navy] (0.55, \y) -- (4.75, \y);
+    \node[left, text=navy] at (0.50, \y) {$\lbl$};
+  }
+
+  % Occupied spin-up particle at epsilon_1
+  \fill[navybg] (1.85, 0.88) circle (0.26);
+  \draw[navy, line width=1.0pt] (1.85, 0.88) circle (0.26);
+  \draw[->, navy, line width=1.1pt] (1.85, 0.70) -- (1.85, 1.06);
+
+  % Forbidden second spin-up particle at epsilon_1
+  \fill[burgundybg] (3.35, 0.88) circle (0.26);
+  \draw[burgundy, line width=1.0pt] (3.35, 0.88) circle (0.26);
+  \draw[->, burgundy, line width=1.1pt] (3.35, 0.70) -- (3.35, 1.06);
+  \draw[burgundy, line width=1.30pt] (3.00, 0.53) -- (3.70, 1.23);
+  \draw[burgundy, line width=1.30pt] (3.00, 1.23) -- (3.70, 0.53);
+
+  \node[text=burgundy, font=\footnotesize, align=center] at (3.35, 0.14) {\texthebrew{אסור לפי פאולי}};
+  \draw[<->, dashed, burgundy, line width=0.8pt] (2.18, 1.18) to[bend left=25] node[above, font=\footnotesize, text=burgundy] {\texthebrew{תלות חזקה}} (3.02, 1.18);
+
+  % Vertical separator
+  \draw[slate!45, line width=0.7pt] (5.85, -0.05) -- (5.85, 3.72);
+
+  % --- Panel (b): State perspective (6 independent spin-orbitals) ---
+  \node[font=\small\bfseries, text=navy] at (10.45, 3.58) {\texthebrew{נקודת מבט של מצבים (בלתי תלויים)} $\mathrm{(b)}$};
+
+  % Draw 6 independent state boxes (3 levels x 2 spins)
+  \foreach \y/\j in {0.88/1, 1.70/2, 2.52/3} {
+    \node[left, text=navy] at (6.72, \y) {$\epsilon_{\j}$};
+    % Spin up box
+    \draw[rounded corners=2.5pt, line width=0.9pt, navy, fill=navybg] (6.95, \y-0.27) rectangle (9.95, \y+0.27);
+    \node[text=navy, font=\footnotesize] at (8.45, \y) {$(\epsilon_{\j},\uparrow):\; n_{\j,\uparrow}\in\{0,1\}$};
+    % Spin down box
+    \draw[rounded corners=2.5pt, line width=0.9pt, ochre, fill=ochrebg] (10.40, \y-0.27) rectangle (13.40, \y+0.27);
+    \node[text=ochre, font=\footnotesize] at (11.90, \y) {$(\epsilon_{\j},\downarrow):\; n_{\j,\downarrow}\in\{0,1\}$};
+  }
+
+  \node[font=\footnotesize, text=navy] at (8.45, 3.05) {\texthebrew{ספין מעלה} ($+\tfrac{1}{2}$)};
+  \node[font=\footnotesize, text=ochre] at (11.90, 3.05) {\texthebrew{ספין מטה} ($-\tfrac{1}{2}$)};
+
+  \node[text=slate, font=\footnotesize, align=center] at (10.18, 0.16) {$Z = \prod_{j=1}^{3} Z_{\epsilon_j,\uparrow}\, Z_{\epsilon_j,\downarrow}$ \;\; \texthebrew{כל קופסה בלתי תלויה בשאר:}};
+\end{tikzpicture}
+\end{english}
+\caption{מעבר מנקודת המבט של חלקיקים (סעיף \textenglish{(a)}), שבה עקרון פאולי יוצר תלות בין חלקיקים ומונע פקטוריזציה, אל נקודת המבט של מצבים קוונטיים בצבר הגראנד-קאנוני (סעיף \textenglish{(b)}), שבה כל אחד מששת המצבים $(\epsilon_j, \sigma)$ הוא תת-מערכת בלתי תלויה המאפשרת אכלוס $n_{j,\sigma} \in \{0,1\}$ בלבד.}
+\label{fig:fermion_3level_states}
+\end{figure}
+
+משום שכל מצב קוונטי בלתי תלוי בשאר המצבים, הפקטוריזציה מאפשרת לחשב פונקציית חלוקה גראנד-קאנונית $Z_{\epsilon_j,\sigma}$ עבור מצב בודד $(\epsilon_j,\sigma)$ תוך שמירה על הפרמטרים המקרוסקופיים $(\beta, \mu)$ של המערכת כולה. למצב $(\epsilon_1, \uparrow)$ קיימות שתי אפשרויות אכלוס בלבד:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{מצב ריק ($n_{1,\uparrow} = 0$):} תרומתו לאנרגיה הכוללת היא $0$ ומספר חלקיקיו $0$, ולכן גורם בולצמן הגראנד-קאנוני הוא $e^{-\beta(0 - \mu\cdot 0)} = 1$.
+  \item \textbf{מצב מאוכלס ($n_{1,\uparrow} = 1$):} תרומתו לאנרגיה הכוללת היא $\epsilon_1$ ומספר חלקיקיו $1$, ולכן גורם בולצמן הוא $e^{-\beta(\epsilon_1 - \mu\cdot 1)} = e^{-\beta(\epsilon_1 - \mu)}$.
+\end{itemize}
+סכימה על שתי האפשרויות המוצות מניבה עבור כל מצב $(\epsilon_j, \sigma)$:
+\begin{equation}
+\label{eq:Z_single_fermion_state}
+Z_{\epsilon_j,\sigma} = \sum_{n_{j,\sigma}=0}^{1} e^{-\beta(n_{j,\sigma}\epsilon_j - \mu n_{j,\sigma})} = 1 + e^{-\beta(\epsilon_j - \mu)}.
+\end{equation}
+
+כעת יש לשלב את ניוון הספין בזהירות. אין לרכז את שני כיווני הספין לתוך "מצב אנרגיה יחיד $\epsilon_j$" ולמנות בו ארבע תצורות ($0$, $\uparrow$, $\downarrow$, $\uparrow\downarrow$), אף שבמקרה זה היה מתקבל ביטוי אלגברי שווה-ערך; הדרך העקרונית השומרת על אי-תלות המצבים היא להגדיר כל צירוף של כל המספרים הקוונטיים — אנרגיה \emph{וספין} — כמצב נפרד (שכן הפעלת שדה מגנטי תפצל את אנרגיות הספינים). בהיעדר שדה מגנטי מתקיים $\epsilon_{j,\uparrow} = \epsilon_{j,\downarrow} = \epsilon_j$, ומכאן $Z_{\epsilon_j,\uparrow} = Z_{\epsilon_j,\downarrow}$, ולכן פונקציית החלוקה הכוללת היא מכפלת כל ששת המצבים:
+\begin{equation}
+\label{eq:Z_three_level_full}
+Z = Z_{\epsilon_1,\uparrow} Z_{\epsilon_1,\downarrow} Z_{\epsilon_2,\uparrow} Z_{\epsilon_2,\downarrow} Z_{\epsilon_3,\uparrow} Z_{\epsilon_3,\downarrow}
+= \left[\left(1 + e^{-\beta(\epsilon_1 - \mu)}\right)\left(1 + e^{-\beta(\epsilon_2 - \mu)}\right)\left(1 + e^{-\beta(\epsilon_3 - \mu)}\right)\right]^{2}.
+\end{equation}
+
+\begin{defbox}[breakable=false,top=3pt,bottom=3pt]{פונקציית החלוקה הגראנד-קאנונית של פרמיונים בלתי תלויים}
+במערכת פרמיונים שבה לכל רמת אנרגיה $\epsilon_j$ יש ניוון ספין $g_s$ (עבור ספין $\frac{1}{2}$: $g_s = 2$), פונקציית החלוקה הגראנד-קאנונית מתפרקת למכפלה על כל המצבים הקוונטיים החד-חלקיקיים:
+\[
+Z_{\epsilon_j,\sigma} = 1 + e^{-\beta(\epsilon_j - \mu)},
+\qquad
+Z = \prod_{j}\prod_{\sigma} Z_{\epsilon_j,\sigma} = \prod_{j} \left(1 + e^{-\beta(\epsilon_j - \mu)}\right)^{g_s}.
+\]
+\end{defbox}
+
+\begin{rulebox}[breakable=false,top=4pt,bottom=4pt]{כלל מעשי לטיפול בניוון (\textenglish{Degeneracy}) בסטטיסטיקה קוונטית}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item הגדירו כל מצב קוונטי באמצעות \textbf{מלוא המספרים הקוונטיים} (אנרגיה, וקטור גל, ספין) — כך נשמרת אי-תלות מוחלטת בין המצבים.
+  \item חשבו את $Z_{j,\sigma}$ עבור מצב קוונטי לא-מנוון יחיד; כאשר ל-$g_s$ מצבים שונים יש אותה אנרגיה $\epsilon_j$, הניוון נכנס תמיד כ\textbf{חזקה} $g_s$: $Z_j = (Z_{j,\sigma})^{g_s}$.
+\end{itemize}
+\end{rulebox}
+
+\subsection[הסתברות אכלוס של מצב בודד מתוך אי-תלות המצבים]{הסתברות אכלוס של מצב בודד מתוך אי-תלות המצבים\tseighteen{00:33:50}}
+
+נתמקד כעת בשאלה יסודית: מהי \textbf{הסתברות האכלוס} $f_{\mathrm{occ}}(\epsilon_1,\uparrow)$ — כלומר ההסתברות למצוא פרמיון במצב $(\epsilon_1, \uparrow)$, ללא תלות בשאלה אילו מבין חמשת המצבים האחרים מאוכלסים?
+
+לכאורה, בדרך הישירה והארוכה, יש להשתמש בהתפלגות הצבר הגראנד-קאנוני~\eqref{eq:gc_prob} של המערכת \emph{כולה}, לאתר את כל התצורות המיקרוסקופיות שבהן $n_{1,\uparrow} = 1$ (מצבים שבהם שאר הרמות ריקות, או חלקן מאוכלסות — סך הכול $2^5 = 32$ תצורות שונות) ולסכם את הסתברויותיהן. ואולם, בזכות פקטוריזציית פונקציית החלוקה והאי-תלות בין המצבים הקוונטיים, ניתן להתייחס למצב $(\epsilon_1,\uparrow)$ כמערכת עצמאית לגמרי בעלת פונקציית חלוקה $Z_{\epsilon_1,\uparrow}$:
+\begin{equation}
+\label{eq:single_state_dist}
+P(n_{1,\uparrow}) = \frac{e^{-\beta(n_{1,\uparrow}\epsilon_1 - \mu n_{1,\uparrow})}}{Z_{\epsilon_1,\uparrow}},
+\qquad n_{1,\uparrow} \in \{0, 1\}.
+\end{equation}
+מהשוואת שני הערכים האפשריים מתקבלות מיד הסתברות האכלוס והסתברות אי-האכלוס של המצב (שסכומן $1$):
+\begin{equation}
+\label{eq:occ_unocc_probs}
+f_{\mathrm{occ}}(\epsilon_1, \uparrow) = P(n_{1,\uparrow}=1) = \frac{e^{-\beta(\epsilon_1 - \mu)}}{1 + e^{-\beta(\epsilon_1 - \mu)}},
+\qquad
+P(n_{1,\uparrow}=0) = \frac{1}{1 + e^{-\beta(\epsilon_1 - \mu)}}.
+\end{equation}
+
+\begin{aibox}[breakable=false,top=3pt,bottom=3pt]{אימות אלגברי: שוויון בין הסכימה הגלובלית לבין החישוב החד-מצבי}
+נסכם במפורש על כל $2^5 = 32$ התצורות האפשריות של חמשת המצבים האחרים (נסמנם באינדקס $\alpha \neq (1,\uparrow)$) תוך קיבוע $n_{1,\uparrow} = 1$. מכיוון ש-$E_i - \mu N_i = (\epsilon_1 - \mu) + \sum_{\alpha} n_\alpha(\epsilon_\alpha - \mu)$, האקספוננט מתפרק למכפלה ויוצא מחוץ לסכום:
+\[
+\sum_{\{n_\alpha \in \{0,1\}\}} \frac{1}{Z}\, e^{-\beta(\epsilon_1 - \mu)} \prod_{\alpha} e^{-\beta n_\alpha (\epsilon_\alpha - \mu)}
+= \frac{e^{-\beta(\epsilon_1 - \mu)}}{Z_{\epsilon_1,\uparrow} \prod_{\alpha} Z_\alpha} \prod_{\alpha} \underbrace{\left(\sum_{n_\alpha = 0}^{1} e^{-\beta n_\alpha(\epsilon_\alpha - \mu)}\right)}_{=\, Z_\alpha}
+= \frac{e^{-\beta(\epsilon_1 - \mu)}}{Z_{\epsilon_1,\uparrow}}.
+\]
+כל חמש פונקציות החלוקה של המצבים האחרים מצטמצמות במדויק בין המונה למכנה, ומותירות את התוצאה החד-מצבית~\eqref{eq:occ_unocc_probs} ללא כל קירוב.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 2: FERMI-DIRAC DISTRIBUTION — PROBABILITY & TEMPERATURE LIMITS
+% ==============================================================================
+\clearpage
+\section{התפלגות פרמי–דיראק: הצדקה הסתברותית וגבולות הטמפרטורה}
+
+הקיצור החד-מצבי ששימש לקבלת משוואה~\eqref{eq:occ_unocc_probs} הוא ביטוי ישיר לעיקרון יסודי בתורת ההסתברות: המעבר מהתפלגות משותפת להתפלגות שולית עבור משתנים מקריים בלתי תלויים. פרק זה מבסס את הגזירה ההסתברותית של התפלגות האכלוס, מציג אותה בצורתה הקאנונית — \textbf{התפלגות פרמי–דיראק} — ומנתח את התנהגותה האסימפטוטית בטמפרטורות נמוכות וגבוהות.
+
+\subsection[וקטור האכלוס, התפלגות משותפת והתפלגות שולית]{וקטור האכלוס, התפלגות משותפת והתפלגות שולית\tsnineteen{00:05:18}}
+
+מצב מיקרוסקופי מלא $i$ של מערכת שלוש הרמות מיוצג במדויק על-ידי \textbf{וקטור אכלוס (\textenglish{occupation vector})} באורך $6$, שבו כל כניסה מקבלת את הערך $0$ (ריק) או $1$ (מאוכלס):
+\begin{equation}
+\label{eq:occ_vector}
+\vec{n} = \big(n_{1,\uparrow},\; n_{1,\downarrow},\; n_{2,\uparrow},\; n_{2,\downarrow},\; n_{3,\uparrow},\; n_{3,\downarrow}\big) \in \{0,1\}^6.
+\end{equation}
+לדוגמה, הווקטור $\vec{n} = (1, 0, 1, 1, 0, 0)$ מתאר מצב מיקרוסקופי שבו יש פרמיון אחד ברמה $(\epsilon_1,\uparrow)$, שני פרמיונים ברמה $\epsilon_2$ (אחד עם $\uparrow$ ואחד עם $\downarrow$), ורמה $\epsilon_3$ ריקה; האנרגיה ומספר החלקיקים שלו הם $E_i = \epsilon_1 + 2\epsilon_2$ ו-$N_i = 1 + 2 + 0 = 3$.
+
+ההסתברות $f_i = \frac{1}{Z}e^{-\beta(E_i - \mu N_i)}$ היא אפוא \textbf{הסתברות משותפת (\textenglish{joint probability})} של ששת המשתנים המקריים $(n_{1,\uparrow}, \dots, n_{3,\downarrow})$. כדי למצוא את הסתברות האכלוס של מצב מסוים — למשל $(\epsilon_2, \uparrow)$ — יש לקבע $n_{2,\uparrow} = 1$ ולסכם על כל צירופי האכלוס של חמש הכניסות האחרות; בלשון תורת ההסתברות זוהי \textbf{ההתפלגות השולית (\textenglish{marginal distribution})}.
+
+עבור שני משתנים מקריים כלליים $X_1, X_2$ בעלי התפלגות משותפת $P_{X_1,X_2}(x_1, x_2)$, ההתפלגות השולית של $X_1$ היא $P_{X_1}(x_1) = \sum_{x_2} P_{X_1,X_2}(x_1, x_2)$. כאשר $X_1$ ו-$X_2$ \textbf{בלתי תלויים סטטיסטית}, ההתפלגות המשותפת מתפרקת למכפלה $P_{X_1,X_2}(x_1,x_2) = P_{X_1}(x_1)P_{X_2}(x_2)$, ולכן הסכימה על שאר המשתנים טריוויאלית:
+\begin{equation}
+\label{eq:marginal_indep}
+P_{X_1}(x_1) = \sum_{x_2} P_{X_1}(x_1)\,P_{X_2}(x_2) = P_{X_1}(x_1)\underbrace{\sum_{x_2} P_{X_2}(x_2)}_{=\,1} = P_{X_1}(x_1).
+\end{equation}
+מכיוון שהפקטוריזציה של $Z$ שקולה בדיוק לפירוק ההסתברות המשותפת למכפלת ההסתברויות החד-מצביות, ההתפלגות השולית של כל מצב קוונטי בודד $(\epsilon_j, \sigma)$ תלויה אך ורק באנרגיה $\epsilon_j$ שלו ובפרמטרים $(\beta, \mu)$, ולחלוטין אינה תלויה בניוון הספין או במבנה יתר הרמות.
+
+\subsection[פונקציית פרמי–דיראק והתנהגותה בגבולות $T \to 0$ ו-$T \to \infty$]{פונקציית פרמי–דיראק והתנהגותה בגבולות $T \to 0$ ו-$T \to \infty$\tsnineteen{00:21:59}}
+
+נכתוב כעת את הסתברות האכלוס~\eqref{eq:occ_unocc_probs} כפונקציה של משתנה אנרגיה כללי $\epsilon$ על-ידי חלוקת המונה והמכנה ב-$e^{-\beta(\epsilon - \mu)}$. כך מתקבלת הצורה הקאנונית של \textbf{התפלגות פרמי–דיראק (\textenglish{Fermi--Dirac Distribution})}:
+\begin{equation}
+\label{eq:fermi_dirac}
+f(\epsilon) = \frac{e^{-\beta(\epsilon - \mu)}}{1 + e^{-\beta(\epsilon - \mu)}} = \frac{1}{e^{\beta(\epsilon - \mu)} + 1}.
+\end{equation}
+מבחינה מתמטית זוהי \textbf{פונקציית סיגמואיד (\textenglish{sigmoid function})} חלקה היורדת מונוטונית עם האנרגיה $\epsilon$ — תוצאה פיזיקלית טבעית המבטאת העדפה לאכלוס רמות נמוכות. הפונקציה תלויה בשני פרמטרים, $\beta = \frac{1}{k_B T}$ ו-$\mu$, ומאופיינת בתכונות מפתח ברורות:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{נקודת הציר האוניברסלית ($\epsilon = \mu$):} בכל טמפרטורה סופית $T > 0$ מתקיים $e^{\beta(\mu - \mu)} = e^0 = 1$, ולכן $f(\mu) = \frac{1}{1+1} = \frac{1}{2}$.
+  \item \textbf{אסימפטוטיקה באנרגיות קיצוניות:} לכל $\beta > 0$ ו-$\mu$ קבוע, עבור $\epsilon \to +\infty$ מתקיים $e^{\beta(\epsilon - \mu)} \to \infty$ ולכן $f(\epsilon) \to 0$; באנרגיות נמוכות מאוד ($\epsilon \ll \mu$) הפונקציה שואפת ל-$1$.
+  \item \textbf{גבול הטמפרטורות הנמוכות ($T \to 0$, כלומר $\beta \to \infty$):} הפוטנציאל הכימי הופך לנקודת מעבר חדה המכונה \textbf{רמת פרמי (\textenglish{Fermi level})} ומסומנת $\mu_F$: עבור $\epsilon < \mu_F$ מתקיים $\beta(\epsilon - \mu_F) \to -\infty$ ולכן $f(\epsilon) \to 1$ (המצב מאוכלס בוודאות), ואילו עבור $\epsilon > \mu_F$ מתקיים $\beta(\epsilon - \mu_F) \to +\infty$ ולכן $f(\epsilon) \to 0$ (המצב ריק בוודאות). כלומר, בגבול $T \to 0$ הופכת התפלגות פרמי–דיראק לפונקציית מדרגה של הביסייד:
+  \begin{equation}
+  \label{eq:fermi_step}
+  \lim_{T \to 0} f(\epsilon) = \Theta(\mu_F - \epsilon) =
+  \begin{cases}
+    1, & \epsilon < \mu_F, \\
+    0, & \epsilon > \mu_F.
+  \end{cases}
+  \end{equation}
+  \item \textbf{גבול הטמפרטורות הגבוהות ($T \to \infty$, כלומר $\beta \to 0$, בקיבוע $\mu$):} המעריך $\beta(\epsilon - \mu) \to 0$ לכל $\epsilon$ סופית, כך ש-$e^{\beta(\epsilon - \mu)} \to 1$ ו-$f(\epsilon) \to \frac{1}{2}$ באופן אחיד כמעט ללא תלות באנרגיה $\epsilon$. פיזיקלית, האנרגיה התרמית $k_B T$ הופכת עצומה ביחס להפרשי הרמות, ולכן לכל רמה בדידה הסתברות שווה להיות מאוכלסת או ריקה.
+\end{itemize}
+
+איור~\ref{fig:fermi_distribution} מציג במדויק את פונקציית פרמי–דיראק במשטרי הטמפרטורה השונים (סעיף~\textenglish{(a)}) ואת נגזרתה השלילית $-\frac{\partial f}{\partial \epsilon}$ (סעיף~\textenglish{(b)}), הממחישה כי כל שינוי אכלוס תרמי מתרכז ברצועה צרה סביב $\mu$. טבלה~\ref{tab:fermi_regimes} מסכמת את השוואת המשטרים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.94\textwidth]{figures/fig_fermi_distribution.pdf}
+\end{english}
+\caption{התפלגות פרמי–דיראק והנגזרת התרמית שלה. \textenglish{(a)} הסתברות האכלוס $f(\epsilon)$ עבור גבול $T \to 0$ (כחול, פונקציית מדרגה), טמפרטורות ביניים (אדום וכתום) וגבול $T \to \infty$ בקיבוע $\mu$ (אפור מקווקו); כל העקומות חוצות את הנקודה $(\mu, \frac{1}{2})$, והפס הכתום המוצלל מציין את תחום הפעילות $2k_B T$. \textenglish{(b)} הגרעין התרמי $-\mu\,\partial f/\partial\epsilon$ המרוכז חדות בתחום $\mu \pm k_B T$.}
+\label{fig:fermi_distribution}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{4.3cm} R{4.4cm} R{3.7cm} R{2.1cm}}
+\toprule
+\textbf{משמעות פיזיקלית} & \textbf{צורת $f(\epsilon)$} & \textbf{תחום פרמטרים} & \textbf{משטר} \\
+\midrule
+כל המצבים מתחת ל-$\mu_F$ מלאים ומעליה ריקים לחלוטין & $\Theta(\mu_F - \epsilon)$ (פונקציית מדרגה חדה) & $T \to 0$ ($\beta \to \infty$) & \textbf{טמפ' אפס} \\
+מריחה חלקה ברוחב $2k_B T$ סביב $\mu$; קצוות דועכים מעריכית & $\frac{1}{e^{\beta(\epsilon-\mu)}+1}$,\; $f(\mu)=\frac{1}{2}$ & $0 < k_B T \ll \mu$ & \textbf{טמפ' נמוכות} \\
+האנרגיה התרמית גוברת על הפרשי הרמות; הסתברות אחידה & $f(\epsilon) \to \frac{1}{2}$ (שטוחה ובלתי תלויה ב-$\epsilon$) & $T \to \infty$ ($\beta \to 0$, $\mu$ קבוע) & \textbf{טמפ' גבוהות} \\
+\bottomrule
+\end{tabular}
+\caption{השוואת משטרי הטמפרטורה של התפלגות פרמי–דיראק עבור פוטנציאל כימי קבוע $\mu$.}
+\label{tab:fermi_regimes}
+\end{table}
+
+\begin{aibox}[breakable=false,top=3pt,bottom=3pt]{הבהרה: גבול $T \to \infty$ בקיבוע $\mu$ לעומת קיבוע צפיפות חלקיקים בגז רציף}
+התוצאה $f(\epsilon) \to \frac{1}{2}$ בגבול $T \to \infty$ נכונה כאשר שומרים את $\mu$ קבוע (ובפרט במערכת בעלת מספר סופי של רמות כגון מודל שלוש הרמות, שבה עבור $\bar{N} = 3$ אכן מתקיים $f(\epsilon_j) \to \frac{1}{2}$). לעומת זאת, בגז פרמי תלת-ממדי בעל ספקטרום אינסופי ($\epsilon \in [0,\infty)$) שבו שומרים את \emph{צפיפות החלקיקים} $n = \frac{\bar{N}}{V}$ קבועה, הפוטנציאל הכימי אינו נשאר קבוע עם עליית הטמפרטורה אלא יורד לערכים שליליים גדולים ($\mu(T) \to -\infty$ כך ש-$e^{-\beta\mu} \gg 1$). במצב זה $f(\epsilon) \approx e^{-\beta(\epsilon - \mu)} \ll 1$, והתפלגות פרמי–דיראק משחזרת את הגבול הקלאסי של מקסוול–בולצמן.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 3: CONTROLLING MU VIA N_BAR & LOW-T ANALYTICAL SOLUTION
+% ==============================================================================
+\clearpage
+\section{שליטה בפוטנציאל הכימי $\mu$ באמצעות $\bar{N}$ ופתרון אנליטי בגבול $T \to 0$}
+
+השימוש בצבר הגראנד-קאנוני הציב בפנינו שני פרמטרים חיצוניים: הטמפרטורה $T$ והפוטנציאל הכימי $\mu$. בעוד שאת הטמפרטורה ניתן לקבוע ישירות בניסוי, קשה מאוד לכוון את $\mu$ באופן ישיר. פרק זה מציג את עקרון היפוך התפקידים בין $\mu$ לבין מספר החלקיקים הממוצע $\bar{N}$, פותר את המשוואה עבור $\mu(T)$ במודל שלוש הרמות בגבול הטמפרטורות הנמוכות, ומכמת את רוחב הטווח הדינמי סביב רמת פרמי.
+
+\subsection[היפוך תפקידי הפרמטר והמשתנה: קביעת $\mu$ מתוך $\bar{N}(\mu)$]{היפוך תפקידי הפרמטר והמשתנה: קביעת $\mu$ מתוך $\bar{N}(\mu)$\tstwenty{00:03:12}}
+
+כדי לקשר בין הפוטנציאל הכימי $\mu$ לבין גודל הניתן לשליטה ניסיונית, נחשב את \textbf{מספר החלקיקים הממוצע} $\bar{N}(\mu)$ כפונקציה של $\mu$ ו-$\beta$. ראשית, עבור מצב קוונטי בודד $(\epsilon_j, \sigma)$ בעל שני ערכי אכלוס אפשריים בלבד ($0$ או $1$), מספר החלקיקים הממוצע בו מזדהה מתמטית עם הסתברות האכלוס שלו:
+\begin{equation}
+\label{eq:avg_n_single}
+\langle n(\epsilon_j, \sigma) \rangle = 0 \cdot P(n_{j,\sigma}=0) + 1 \cdot P(n_{j,\sigma}=1)
+= \frac{e^{-\beta(\epsilon_j - \mu)}}{1 + e^{-\beta(\epsilon_j - \mu)}}
+= \frac{1}{e^{\beta(\epsilon_j - \mu)} + 1} = f(\epsilon_j).
+\end{equation}
+מכאן מתבאר גם הכינוי "התפלגות פרמי": $f(\epsilon_j)$ אינה רק הסתברות האכלוס של המצב, אלא גם \emph{האכלוס הממוצע} של המצב הקוונטי $(\epsilon_j, \sigma)$. סכימה על כל ששת המצבים במודל שלוש הרמות (תוך ניצול ניוון הספין הכפול בכל רמה) מניבה את מספר החלקיקים הממוצע הכולל:
+\begin{equation}
+\label{eq:N_bar_3level}
+\bar{N}(\mu) = \sum_{j=1}^{3}\sum_{\sigma \in \{\uparrow,\downarrow\}} \langle n(\epsilon_j, \sigma) \rangle
+= 2\left(\frac{1}{1 + e^{\beta(\epsilon_1 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_2 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_3 - \mu)}}\right).
+\end{equation}
+
+משוואה~\eqref{eq:N_bar_3level} גוזרה במסגרת הצבר הגראנד-קאנוני שבה $(\beta, \mu)$ הם פרמטרי הבקרה ו-$\bar{N}$ הוא תוצאה. כעת מבצעים \textbf{היפוך תפקידים}: משום שעבור ספקטרום אנרגיות נתון וטמפרטורה קבועה קיימת התאמה חד-חד-ערכית בין $\mu$ לבין $\bar{N}$, ניתן לקבע את מספר החלקיקים הממוצע $\bar{N}$ כפרמטר שליטה חיצוני ולפתור את משוואה~\eqref{eq:N_bar_3level} עבור המשתנה הבלתי ידוע $\mu = \mu(\epsilon_1, \epsilon_2, \epsilon_3, T, \bar{N})$. אין בכך סתירה להגדרת הצבר הגראנד-קאנוני: הנגזרות וההתפלגויות פותחו כולן תחת תנאי הצבר, ורק במשוואת השיווי המשקל הסופית הופכים את תפקיד הנתון והנעלם.
+
+\begin{aibox}[breakable=false]{הצדקה מתמטית לחד-חד-ערכיות ההתאמה $\mu \longleftrightarrow \bar{N}$}
+נגזור את משוואה~\eqref{eq:N_bar_3level} לפי $\mu$ בטמפרטורה קבועה $T > 0$ ($\beta > 0$):
+\[
+\left(\frac{\partial \bar{N}}{\partial \mu}\right)_{T} = 2\beta \sum_{j=1}^{3} \frac{e^{\beta(\epsilon_j - \mu)}}{\left(1 + e^{\beta(\epsilon_j - \mu)}\right)^{2}} > 0.
+\]
+הנגזרת חיובית ממש לכל $\mu \in (-\infty, \infty)$, כאשר $\lim_{\mu\to -\infty}\bar{N}(\mu) = 0$ ו-$\lim_{\mu\to +\infty}\bar{N}(\mu) = 6$. לכן $\bar{N}(\mu)$ עולה בחדות וברציפות מ-$0$ ל-$6$, ולקיבוע כל ערך $\bar{N} \in (0,6)$ (לאו דווקא שלם) קיים פתרון \emph{יחיד} $\mu(\bar{N}, T)$. אותה תכונה מתקיימת לכל מערכת פרמיונים, לרבות גז פרמי הרציף.
+\end{aibox}
+
+\subsection[קירוב טמפרטורות נמוכות לפוטנציאל הכימי עבור $\bar{N} = 4$]{קירוב טמפרטורות נמוכות לפוטנציאל הכימי עבור $\bar{N} = 4$\tstwenty{00:15:23}}
+
+באופן כללי, משוואה~\eqref{eq:N_bar_3level} היא משוואה טרנסצנדנטית לא-ליניארית שאין לה פתרון אנליטי סגור לטמפרטורה שרירותית (ונדרשת שיטה נומרית). עם זאת, בגבול הטמפרטורות הנמוכות ($T \to 0$, $\beta \to \infty$) ניתן לפתח קירוב אנליטי מדויק. נבחר את המקרה הקונקרטי $\bar{N} = 4$, כך שמשוואה~\eqref{eq:N_bar_3level} מקבלת (לאחר חלוקה ב-$2$) את הצורה:
+\begin{equation}
+\label{eq:N4_eq}
+2 = \frac{1}{1 + e^{\beta(\epsilon_1 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_2 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_3 - \mu)}}.
+\end{equation}
+
+ראשית, נאתר את התחום שבו חייב להימצא $\mu$ בעזרת תמונת פונקציית המדרגה בגבול $T \to 0$. ארבעה פרמיונים חייבים למלא את שתי הרמות הנמוכות ביותר במלואן — שני פרמיונים ($\uparrow,\downarrow$) ב-$\epsilon_1$ ושני פרמיונים ($\uparrow,\downarrow$) ב-$\epsilon_2$ — בעוד הרמה העליונה $\epsilon_3$ נותרת ריקה. לפיכך:
+\begin{itemize}
+  \item לא ייתכן ש-$\mu < \epsilon_1$ או $\epsilon_1 < \mu < \epsilon_2$, שכן אז $f(\epsilon_2) \to 0$ ולא ניתן לאכלס $4$ חלקיקים.
+  \item לא ייתכן ש-$\mu > \epsilon_3$, שכן אז גם $\epsilon_3$ הייתה מתמלאת והיו מתקבלים $6$ חלקיקים.
+\end{itemize}
+מכאן נובע בהכרח כי בטמפרטורות נמוכות מתקיים האי-שוויון:
+\begin{equation}
+\label{eq:mu_bracket}
+\epsilon_2 < \mu < \epsilon_3.
+\end{equation}
+
+כעת לא נסתפק בהחלפה גסה של $f(\epsilon)$ ב-$0$ ו-$1$ (שמבטלת כליל את התלות ב-$\mu$), אלא נשמור את התיקון המעריכי הראשון בגבול $\beta \to \infty$ בכל אחד משני התחומים:
+\begin{equation}
+\label{eq:fermi_asymptotics}
+f(\epsilon) = \frac{1}{1 + e^{\beta(\epsilon - \mu)}} \approx
+\begin{cases}
+  e^{-\beta(\epsilon - \mu)}, & \epsilon - \mu > 0, \\[4pt]
+  1 - e^{\beta(\epsilon - \mu)}, & \epsilon - \mu < 0.
+\end{cases}
+\end{equation}
+בענף העליון ($\epsilon - \mu > 0$) האקספוננט במכנה ענק ולכן מזניחים את $1$ מולו; בענף התחתון ($\epsilon - \mu < 0$) האקספוננט זעיר ומפתחים $\frac{1}{1+x} \approx 1 - x$ עבור $x \to 0$. מאי-השוויון~\eqref{eq:mu_bracket} מתקיים $\epsilon_1 - \mu < 0$, $\epsilon_2 - \mu < 0$ ו-$\epsilon_3 - \mu > 0$. הצבת הקירובים~\eqref{eq:fermi_asymptotics} לתוך משוואה~\eqref{eq:N4_eq} מניבה:
+\begin{equation}
+\label{eq:N4_approx_step1}
+2 = \Big(1 - e^{\beta(\epsilon_1 - \mu)}\Big) + \Big(1 - e^{\beta(\epsilon_2 - \mu)}\Big) + e^{-\beta(\epsilon_3 - \mu)}.
+\end{equation}
+הקבועים המספריים מצטמצמים בדיוק ($2 = 1 + 1$), ומקבלים משוואה שבה ניתן לבודד את $\mu$ באלגברה ישירה:
+\begin{align}
+e^{\beta(\epsilon_1 - \mu)} + e^{\beta(\epsilon_2 - \mu)} &= e^{-\beta(\epsilon_3 - \mu)}, \label{eq:N4_exp_balance} \\
+e^{-\beta\mu}\left(e^{\beta\epsilon_1} + e^{\beta\epsilon_2}\right) &= e^{\beta\mu} e^{-\beta\epsilon_3}.
+\end{align}
+הכפלת שני האגפים ב-$e^{\beta\mu} e^{\beta\epsilon_3}$ נותנת $e^{2\beta\mu} = \left(e^{\beta\epsilon_1} + e^{\beta\epsilon_2}\right)e^{\beta\epsilon_3}$, ולקיחת לוגריתם משני האגפים מובילה לביטוי הסגור לפוטנציאל הכימי בטמפרטורות נמוכות:
+\begin{equation}
+\label{eq:mu_3level_final}
+\mu(T) \approx \frac{1}{2\beta}\ln\!\Big[\left(e^{\beta\epsilon_1} + e^{\beta\epsilon_2}\right)e^{\beta\epsilon_3}\Big].
+\end{equation}
+
+ביטוי זה ממחיש עיקרון כללי: הפוטנציאל הכימי תלוי בפירוט הספקטרום המיקרוסקופי ($\epsilon_1, \epsilon_2, \epsilon_3$), בטמפרטורה ($\beta$) ובמספר החלקיקים ($\bar{N}$). הקירוב האנליטי הצליח כאן משום שמספר החלקיקים $\bar{N}=4$ מילא בדיוק שתי רמות שלמות וגרם לצמצום הקבועים במשוואה~\eqref{eq:N4_approx_step1}; עבור ערכים כלליים (כגון $\bar{N}=3$ או $\bar{N}=3.75$) אין צמצום כזה ונדרש פתרון נומרי.
+
+\begin{aibox}[breakable=false]{בדיקת גבול $T \to 0$: התכנסות $\mu$ אל אמצע הפער $\frac{\epsilon_2 + \epsilon_3}{2}$}
+נוציא את הגורם הדומיננטי $e^{\beta\epsilon_2}$ מתוך הסוגריים במשוואה~\eqref{eq:mu_3level_final} (מכיוון ש-$\epsilon_1 < \epsilon_2$, מתקיים $\epsilon_2 - \epsilon_1 > 0$):
+\[
+\mu(T) \approx \frac{1}{2\beta}\ln\!\Big[e^{\beta(\epsilon_2 + \epsilon_3)}\left(1 + e^{-\beta(\epsilon_2 - \epsilon_1)}\right)\Big]
+= \frac{\epsilon_2 + \epsilon_3}{2} + \frac{k_B T}{2}\ln\!\left(1 + e^{-\beta(\epsilon_2 - \epsilon_1)}\right).
+\]
+בגבול $T \to 0$ ($\beta \to \infty$), האקספוננט דועך לאפס ולכן $\lim_{T\to 0^+} \mu(T) = \frac{\epsilon_2 + \epsilon_3}{2}$ — בדיוק באמצע פער האנרגיה בין הרמה המאוכלסת הגבוהה ביותר ($\epsilon_2$) לבין הרמה הריקה הנמוכה ביותר ($\epsilon_3$). מבחינה פיזיקלית, סימטריה זו מאזנת בין מספר ה"חורים" התרמיים הנוצרים ב-$\epsilon_2$ לבין מספר האלקטרונים העולים ל-$\epsilon_3$ כדי לשמר $\bar{N} = 4$.
+\end{aibox}
+
+איור~\ref{fig:3level_mu} משווה את הפתרון הנומרי המדויק של משוואה~\eqref{eq:N4_eq} מול נוסחת הקירוב~\eqref{eq:mu_3level_final} (סעיף~\textenglish{(a)}) ומציג את התפלגות האכלוס של שלוש הרמות עם עליית הטמפרטורה (סעיף~\textenglish{(b)}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=\textwidth]{figures/fig_3level_mu.pdf}
+\end{english}
+\caption{מודל שלוש הרמות לפרמיונים עבור $\epsilon_1 = 0,\; \epsilon_2 = 1,\; \epsilon_3 = 3$ באילוץ $\bar{N} = 4$. \textenglish{(a)} השוואה בין הפתרון הנומרי המדויק $\mu(T)$ (כחול) לבין הקירוב האנליטי~\eqref{eq:mu_3level_final} (אדום מקווקו) וגבול אמצע הפער $(\epsilon_2+\epsilon_3)/2$ (אפור מנוקד); שתי העקומות כמעט מתלכדות עד $k_B T \approx 0.4$. \textenglish{(b)} האכלוס הממוצע בכל רמה $2f(\epsilon_j)$ כפונקציה של $k_B T$, עם התכנסות ל-$4/3$ לכל רמה בגבול $T \to \infty$.}
+\label{fig:3level_mu}
+\end{figure}
+
+\subsection[רוחב הטווח הדינמי $2k_B T$ סביב רמת פרמי]{רוחב הטווח הדינמי $2k_B T$ סביב רמת פרמי\tstwenty{00:38:46}}
+
+בכל טמפרטורה סופית $T > 0$, פונקציית פרמי–דיראק אינה מדרגה אידיאלית אלא עוברת באופן חלק מ-$1$ ל-$0$ סביב הנקודה $(\mu, \frac{1}{2})$. קצב ההתכנסות אל $1$ משמאל ל-$\mu$ ואל $0$ מימין ל-$\mu$ הוא מעריכי ונקבע אך ורק על-ידי סקלת האנרגיה התרמית $k_B T = \beta^{-1}$.
+
+לפיכך, כל סטייה משמעותית מן הערכים הקיצוניים $1$ ו-$0$ מרוכזת ב\textbf{טווח דינמי} שרוחבו מסדר גודל של $2k_B T$ סביב $\mu$, כלומר בתחום $[\mu - k_B T,\, \mu + k_B T]$. כבר במרחק של כמה יחידות $k_B T$ מן הרמה (לדוגמה, $\epsilon \gtrsim \mu + 3k_B T$ או $\epsilon \lesssim \mu - 3k_B T$), מתקבל $f(\epsilon) \approx e^{-3} \approx 0.05 \to 0$ מימין ו-$f(\epsilon) \approx 1 - e^{-3} \approx 0.95 \to 1$ משמאל. המסקנה הפיזיקלית מכרעת ותלווה את כל פרק~4: בטמפרטורות נמוכות, המצבים הרחוקים מרמת פרמי "קפואים" (מלאים לחלוטין או ריקים לחלוטין), וכל הדינמיקה של עירורים והחלפות אכלוס מתרחשת אך ורק בחלון הצר $\mu \pm k_B T$.
+
+% ==============================================================================
+% CHAPTER 4: 3D FREE FERMI GAS & STABILITY OF THE FERMI SEA IN METALS
+% ==============================================================================
+\clearpage
+\section{גז פרמי החופשי בשלושה ממדים ויציבות ים פרמי במתכות}
+
+מודל שלוש הרמות סיפק את שלד השיטה, אך במתכת מקרוסקופית שוכנים כ-$10^{23}$ אלקטרוני הולכה חופשיים בקירוב בעלי ספקטרום אנרגיה צפוף וכמעט רציף. פרק זה בונה את \textbf{מודל גז פרמי החופשי (\textenglish{Free Fermi Gas})}, משלב את פקטוריזציית הצבר הגראנד-קאנוני עם שיטת צפיפות המצבים שהוכרה במודל דיביי, גוזר את נוסחת אנרגיית פרמי $\mu_F$, ומסביר מדוע מודל האלקטרונים החופשיים מצליח להפליא במתכות למרות קיומן של אינטראקציות קולומביות.
+
+\subsection[המודל של אלקטרונים חופשיים בקופסה ופונקציית החלוקה הגראנד-קאנונית]{המודל של אלקטרונים חופשיים בקופסה ופונקציית החלוקה הגראנד-קאנונית\tstwenty{00:46:49}}
+
+במתכת קיימים אלקטרוני הולכה הנעים בנפח $V$ ומקיימים בפועל אינטראקציות חשמליות הדדיות ואינטראקציות עם יוני הסריג. רעיון היסוד של פרמי היה לבחון תחילה מודל אידיאלי שבו \textbf{משמיטים את כל האינטראקציות} בין האלקטרונים ומשמרים אילוץ יחיד — \textbf{עקרון האיסור של פאולי} (כלומר, אלקטרונים "חופשיים ובלתי תלויים" במובן של העדר אינטראקציה פוטנציאלית, אך כפופים לסטטיסטיקה פרמיונית).
+
+עבור אלקטרון חופשי בעל מסה $m$ וספין $s = \pm\frac{1}{2}$, האנרגיה של מצב חד-חלקיקי בעל תנע $\vec{p} = \hbar\vec{k}$ היא אנרגיה קינטית טהורה בלבד:
+\begin{equation}
+\label{eq:free_electron_dispersion}
+\epsilon(\vec{k}) = \frac{p^2}{2m} = \frac{\hbar^2 k^2}{2m},
+\end{equation}
+כאשר $\vec{k}$ הוא וקטור הגל ו-$k = |\vec{k}|$. בהתאם לנקודת המבט של מצבים קוונטיים, כל מצב המאופיין ב-$(\vec{k}, s)$ הוא תת-מערכת בלתי תלויה שיכולה להכיל $0$ או $1$ אלקטרונים בלבד, ולכן פונקציית החלוקה הגראנד-קאנונית החד-מצבית שלו היא:
+\begin{equation}
+\label{eq:Z_ks_fermi_gas}
+Z_{\vec{k},s} = 1 + e^{-\beta\left(\frac{\hbar^2 k^2}{2m} - \mu\right)}.
+\end{equation}
+מכיוון שהאנרגיה~\eqref{eq:free_electron_dispersion} אינה תלויה בכיוון הספין ($Z_{\vec{k},+1/2} = Z_{\vec{k},-1/2}$), ניוון הספין הכפול נכנס כחזקה $2$, ופונקציית החלוקה הכוללת של גז הפרמי מתפרקת למכפלה על כל וקטורי הגל המותרים בקופסה:
+\begin{equation}
+\label{eq:Z_fermi_gas_prod}
+Z = \prod_{\vec{k},\, s} Z_{\vec{k},s} = \prod_{\vec{k}} \left(1 + e^{-\beta\left(\frac{\hbar^2 k^2}{2m} - \mu\right)}\right)^{2}.
+\end{equation}
+הצבת~\eqref{eq:Z_fermi_gas_prod} בהגדרת הפוטנציאל הגראנד-קאנוני $\Psi = -\frac{1}{\beta}\ln Z = -k_B T \ln Z$ הופכת את המכפלה לסכום על כל מצבי הגל:
+\begin{equation}
+\label{eq:Psi_fermi_sum}
+\Psi = -2 k_B T \sum_{\vec{k}} \ln\!\left(1 + e^{-\beta\left(\frac{\hbar^2 k^2}{2m} - \mu\right)}\right).
+\end{equation}
+
+\subsection[מעבר לרצף, צפיפות המצבים $D(\epsilon)$ והפוטנציאל הגראנד-קאנוני]{מעבר לרצף, צפיפות המצבים $D(\epsilon)$ והפוטנציאל הגראנד-קאנוני\tstwenty{00:54:25}}
+
+כדי לחשב את הסכום~\eqref{eq:Psi_fermi_sum} עבור מערכת מקרוסקופית בנפח $V$, פותרים את משוואת שרדינגר לחלקיק חופשי בתוך בור פוטנציאל תלת-ממדי בעל קירות אינסופיים (האלקטרונים כלואים בנפח $V$ ואינם בורחים מן המתכת). תנאי השפה כופים גלים עומדים מסוג סינוסים — בדיוק אותה בעיה גאומטרית של ספירת גלים עומדים בקופסה תלת-ממדית שפותחה במודל דיביי. עבור ענף ספין בודד, צפיפות המצבים המרחבית במרחב וקטורי הגל היא:
+\begin{equation}
+\label{eq:dos_k_single_spin}
+D_1(k)\,dk = \frac{V}{2\pi^2}\,k^2\,dk.
+\end{equation}
+במעבר אל משתנה האנרגיה $\epsilon$ (באמצעות $D_1(\omega)\,d\omega = \frac{V}{2\pi^2}k^2\frac{dk}{d\epsilon}\frac{d\epsilon}{d\omega}\,d\omega = \frac{V}{2\pi^2}k^2\frac{dk}{d\epsilon}\,d\epsilon$, שכן $\epsilon = \hbar\omega \implies \frac{d\epsilon}{d\omega}\,d\omega = \hbar\cdot\frac{d\epsilon}{\hbar} = d\epsilon$), מחלצים את $k$ מתוך יחס הנפיצה~\eqref{eq:free_electron_dispersion}:
+\begin{equation}
+\label{eq:k_of_eps}
+k^2 = \frac{2m\epsilon}{\hbar^2}
+\quad\Longrightarrow\quad
+k = \left(\frac{2m}{\hbar^2}\right)^{1/2}\epsilon^{1/2},
+\qquad
+\frac{dk}{d\epsilon} = \frac{1}{2}\left(\frac{2m}{\hbar^2}\right)^{1/2}\epsilon^{-1/2}.
+\end{equation}
+הצבת~\eqref{eq:k_of_eps} במשוואה~\eqref{eq:dos_k_single_spin} נותנת את צפיפות המצבים באנרגיה לענף ספין יחיד, והכפלה בגורם ניוון הספין $g_s = 2$ נותנת את \textbf{צפיפות המצבים הכוללת של גז פרמי תלת-ממדי}:
+\begin{equation}
+\label{eq:dos_fermi_3d}
+D_1(\epsilon) = \frac{V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\epsilon^{1/2},
+\qquad
+D(\epsilon) = 2 D_1(\epsilon) = \frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\epsilon^{1/2}.
+\end{equation}
+
+כעת ניתן להמיר את הסכום~\eqref{eq:Psi_fermi_sum} באינטגרל על פני האנרגיה $\epsilon$. מהם גבולות האינטגרציה? האנרגיה הקינטית אינה יכולה להיות שלילית, ולכן הגבול התחתון הוא $\epsilon = 0$. בניגוד למודל דיביי — שבו מספר דרגות החופש של הסריג כפה תדירות קיטעון עליונה $\omega_D$ — בגז אלקטרונים לא-יחסותי במכניקת קוונטים אין חסם עליון לאנרגיה הקינטית (גבול מהירות אור אינסופית), ולכן הגבול העליון הוא $\infty$. שילוב~\eqref{eq:Psi_fermi_sum} ו-\eqref{eq:dos_fermi_3d} מניב את הפוטנציאל הגראנד-קאנוני של גז פרמי התלת-ממדי:
+\begin{align}
+\Psi(T, V, \mu) &= -k_B T \int_{0}^{\infty} D(\epsilon)\,\ln\!\left(1 + e^{-\beta(\epsilon - \mu)}\right) d\epsilon \nonumber \\
+&= -\frac{k_B T V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_{0}^{\infty} \ln\!\left(1 + e^{-\beta(\epsilon - \mu)}\right) \epsilon^{1/2}\,d\epsilon.
+\label{eq:Psi_fermi_integral}
+\end{align}
+
+\begin{aibox}[breakable=false]{בדיקה ממדית של $D(\epsilon)$ ושל הפוטנציאל הגראנד-קאנוני $\Psi$}
+נוודא עקביות ממדית מלאה ביחידות \textenglish{SI}:
+\begin{itemize}
+  \item מתוך $\epsilon = \frac{\hbar^2 k^2}{2m}$ מתקבל $\left[\frac{2m\epsilon}{\hbar^2}\right] = [k^2] = \mathrm{m}^{-2}$, ולכן $\left[\left(\frac{2m}{\hbar^2}\right)^{3/2}\epsilon^{3/2}\right] = \mathrm{m}^{-3} = [V]^{-1}$.
+  \item מכאן $\left[D(\epsilon)\,d\epsilon\right] = \left[V\left(\frac{2m}{\hbar^2}\right)^{3/2}\epsilon^{1/2}\,d\epsilon\right] = \mathrm{m}^3\cdot\mathrm{m}^{-3} = 1$ (מספר מצבים חסר ממד), כנדרש.
+  \item בהתאם, ממדי $\Psi$ במשוואה~\eqref{eq:Psi_fermi_integral} הם $[k_B T]\cdot 1 = \mathrm{J}$ (אנרגיה), וממדי $\bar{N} = -\frac{\partial\Psi}{\partial\mu}$ הם $\mathrm{J}/\mathrm{J} = 1$ (מספר חלקיקים חסר ממד).
+\end{itemize}
+\end{aibox}
+
+\subsection[חישוב $\bar{N}$ מתוך $\Psi$ ואנרגיית פרמי $\mu_F$ בגבול $T \to 0$]{חישוב $\bar{N}$ מתוך $\Psi$ ואנרגיית פרמי $\mu_F$ בגבול $T \to 0$\tstwenty{01:09:57}}
+
+הגודל המרכזי הקובע את התנהגות הגז הוא רמת פרמי $\mu_F$. בדומה למודל שלוש הרמות, ניישם את עקרון היפוך התפקידים: נחשב תחילה את מספר החלקיקים הממוצע $\bar{N}$ מתוך הפוטנציאל הגראנד-קאנוני $\Psi = E - TS - \mu\bar{N}$ בעזרת הזהות התרמודינמית:
+\begin{equation}
+\label{eq:N_from_Psi}
+\bar{N} = -\left(\frac{\partial \Psi}{\partial \mu}\right)_{T,V}.
+\end{equation}
+נגזור את~\eqref{eq:Psi_fermi_integral} לפי $\mu$ מתחת לסימן האינטגרל (כאשר $\epsilon^{1/2}$ אינו תלוי ב-$\mu$). נגזרת הלוגריתם היא:
+\begin{equation}
+\label{eq:dln_dmu}
+\frac{\partial}{\partial \mu}\ln\!\left(1 + e^{-\beta(\epsilon - \mu)}\right)
+= \frac{\beta\, e^{-\beta(\epsilon - \mu)}}{1 + e^{-\beta(\epsilon - \mu)}}
+= \frac{\beta}{e^{\beta(\epsilon - \mu)} + 1} = \beta\, f(\epsilon).
+\end{equation}
+כאשר מציבים תוצאה זו במשוואה~\eqref{eq:N_from_Psi}, הסימן השלילי מתבטל וכן $k_B T \cdot \beta = 1$, ומתקבלת המשוואה המדויקת המקשרת בין $\bar{N}$ לבין $\mu$ בכל טמפרטורה:
+\begin{equation}
+\label{eq:N_fermi_exact}
+\bar{N}(T, V, \mu) = \frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_{0}^{\infty} \frac{\epsilon^{1/2}}{e^{\beta(\epsilon - \mu)} + 1}\,d\epsilon = \int_{0}^{\infty} D(\epsilon)\,f(\epsilon)\,d\epsilon.
+\end{equation}
+למשוואה זו משמעות פיזיקלית שקופה להפליא: מספר החלקיקים הכולל הוא סכימה על פני כל האנרגיות של מספר המצבים $D(\epsilon)\,d\epsilon$ כפול אכלוסו הממוצע של כל מצב $f(\epsilon)$.
+
+עבור טמפרטורה כללית אין לאינטגרל~\eqref{eq:N_fermi_exact} צורה סגורה פשוטה, אולם בגבול הטמפרטורות הנמוכות ($T \to 0$) מחליפים את התפלגות פרמי–דיראק בפונקציית המדרגה $f(\epsilon) \to \Theta(\mu_F - \epsilon)$, המצמצמת את תחום האינטגרציה אל $[0, \mu_F]$ בלבד:
+\begin{equation}
+\label{eq:N_fermi_T0}
+\bar{N} = \frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_{0}^{\mu_F} \epsilon^{1/2}\,d\epsilon
+= \frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \cdot \frac{2}{3}\mu_F^{3/2}
+= \frac{V}{3\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \mu_F^{3/2}.
+\end{equation}
+כעת הופכים את הקשר ומבודדים את אנרגיית פרמי $\mu_F$ כפונקציה של צפיפות החלקיקים $n = \frac{\bar{N}}{V}$:
+\begin{equation}
+\label{eq:mu_F_formula}
+\mu_F = \left[3\pi^2 \frac{\bar{N}}{V}\left(\frac{2m}{\hbar^2}\right)^{-3/2}\right]^{2/3}
+= \frac{\hbar^2}{2m}\left(3\pi^2 \frac{\bar{N}}{V}\right)^{2/3}.
+\end{equation}
+
+\begin{defbox}[breakable=false]{אנרגיית פרמי וטמפרטורת פרמי של גז פרמי תלת-ממדי}
+בגבול הטמפרטורות הנמוכות ($T \to 0$), אנרגיית המצב המאוכלס הגבוה ביותר בגז פרמי תלת-ממדי חופשי בעל ספין $\frac{1}{2}$ וצפיפות $n = \frac{\bar{N}}{V}$ נתונה על-ידי:
+\[
+\mu_F = \frac{\hbar^2}{2m}\left(3\pi^2 \frac{\bar{N}}{V}\right)^{2/3},
+\qquad
+T_F = \frac{\mu_F}{k_B}.
+\]
+בטמפרטורות סופיות קטנות ($T \ll T_F$), הפוטנציאל הכימי מקבל תיקונים תרמיים קטנים המתאפסים כאשר $T \to 0$ (מסדר $\mathcal{O}((T/T_F)^2)$, הנגזרים באמצעות פיתוח זומרפלד).
+\end{defbox}
+
+\begin{aibox}[breakable=false]{הצדקת הגזירה מתחת לסימן האינטגרל ושימור שטח האכלוס ב-$T > 0$}
+האינטגרנד ב-\eqref{eq:Psi_fermi_integral}, $g(\epsilon,\mu) = \epsilon^{1/2}\ln(1 + e^{-\beta(\epsilon-\mu)})$, רציף וגזיר ברציפות לפי $\mu$ לכל $\epsilon > 0$, ונגזרתו החלקית $\left|\frac{\partial g}{\partial \mu}\right| = \beta\,\epsilon^{1/2} f(\epsilon) \le \beta\,\epsilon^{1/2} e^{-\beta(\epsilon-\mu)}$ חסומה על-ידי פונקציה אינטגרבילית באופן אחיד בכל סביבה חסומה של $\mu$; לכן משפט ההתכנסות הנשלטת של לבג מצדיק גזירה מתחת לסימן האינטגרל. יתרה מכך, בטמפרטורה סופית $T > 0$ שימור השטח הכולל $\int_0^\infty D(\epsilon)f(\epsilon)\,d\epsilon = \bar{N}$ מחייב ש-$\mu(T)$ יירד מעט מתחת ל-$\mu_F$ (מכיוון ש-$D(\epsilon) \propto \sqrt{\epsilon}$ עולה עם האנרגיה, יש יותר מצבים זמינים מעל $\mu_F$ מאשר מתחתיה): כפי שמוצג באיור~\ref{fig:fermi_gas_dos}, עבור $T = 0.08\,T_F$ מתקבל $\mu(T)/\mu_F \approx 0.9947$, כמעט זהה ל-$\mu_F$.
+\end{aibox}
+
+איור~\ref{fig:fermi_gas_dos} מציג את צפיפות המצבים $D(\epsilon) \propto \sqrt{\epsilon}$ ואת צפיפות המצבים המאוכלסים $D(\epsilon)f(\epsilon)$ ב-$T=0$ ובטמפרטורה סופית $T = 0.08\,T_F$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.92\textwidth]{figures/fig_fermi_gas_dos.pdf}
+\end{english}
+\caption{צפיפות המצבים $D(\epsilon) \propto \sqrt{\epsilon}$ (אפור מקווקו) וצפיפות המצבים המאוכלסים של גז פרמי תלת-ממדי: באפס המוחלט (כחול) כל המצבים עד $\mu_F$ מלאים ויוצרים את \textbf{ים פרמי}; בטמפרטורה סופית $T = 0.08\,T_F$ (אדום) מרוקנים רק מעט מצבים מתחת ל-$\mu_F$ (כתום) ואלקטרונים מעוררים מעל $\mu_F$ (אדום מוצלל) בתחום צר מסדר $k_B T$.}
+\label{fig:fermi_gas_dos}
+\end{figure}
+
+\subsection[סדר הגודל של $T_F$ במתכות, חסינות ים פרמי והגנת המצבים הנמוכים]{סדר הגודל של $T_F$ במתכות, חסינות ים פרמי והגנת המצבים הנמוכים\tstwentyone{00:00:00}}
+
+כדי לעמוד על המשמעות הפיזיקלית הדרמטית של נוסחה~\eqref{eq:mu_F_formula}, נציב בה צפיפות אלקטרוני הולכה אופיינית למתכת: $n = \frac{\bar{N}}{V} \sim 10^{22}\text{--}10^{23}\,\mathrm{cm}^{-3} = 10^{28}\text{--}10^{29}\,\mathrm{m}^{-3}$, יחד עם מסת האלקטרון $m \approx 9.11\times 10^{-31}\,\mathrm{kg}$ ו-$\hbar \approx 1.055\times 10^{-34}\,\mathrm{J\cdot s}$. כדי לבטא את אנרגיית פרמי בסקלה תרמית נוחה, נגדיר את \textbf{טמפרטורת פרמי האפקטיבית} $T_F = \frac{\mu_F}{k_B}$ (כלומר $\mu_F = k_B T_F$). ההצבה מניבה ערכים עצומים:
+\begin{equation}
+\label{eq:T_F_order}
+T_F = \frac{\mu_F}{k_B} \sim 10^4\text{--}10^5\,\mathrm{K}.
+\end{equation}
+טבלה~\ref{tab:metals_fermi} מרכזת חישובים מדויקים מתוך משוואה~\eqref{eq:mu_F_formula} עבור צפיפויות אופייניות של מתכות נפוצות ומשווה אותן לטמפרטורת החדר ($T = 300\,\mathrm{K}$).
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{2.7cm} R{2.9cm} R{2.3cm} R{3.1cm} R{2.5cm}}
+\toprule
+\textbf{יחס $T / T_F$ ב-$300\,\mathrm{K}$} & \textbf{טמפרטורת פרמי $T_F$} & \textbf{אנרגיית פרמי $\mu_F$} & \textbf{צפיפות אלקטרונים $n$} & \textbf{דוגמה / מתכת} \\
+\midrule
+$1.5 \times 10^{-2}$ & $1.96 \times 10^4\,\mathrm{K}$ & $1.69\,\mathrm{eV}$ & $1.00 \times 10^{22}\,\mathrm{cm}^{-3}$ & \textbf{סקלה כללית} \\
+$8.0 \times 10^{-3}$ & $3.76 \times 10^4\,\mathrm{K}$ & $3.24\,\mathrm{eV}$ & $2.65 \times 10^{22}\,\mathrm{cm}^{-3}$ & \textbf{נתרן (\textenglish{Na})} \\
+$3.7 \times 10^{-3}$ & $8.16 \times 10^4\,\mathrm{K}$ & $7.03\,\mathrm{eV}$ & $8.47 \times 10^{22}\,\mathrm{cm}^{-3}$ & \textbf{נחושת (\textenglish{Cu})} \\
+$2.2 \times 10^{-3}$ & $1.35 \times 10^5\,\mathrm{K}$ & $11.67\,\mathrm{eV}$ & $1.81 \times 10^{23}\,\mathrm{cm}^{-3}$ & \textbf{אלומיניום (\textenglish{Al})} \\
+\bottomrule
+\end{tabular}
+\caption{אנרגיית פרמי $\mu_F$, טמפרטורת פרמי $T_F = \mu_F/k_B$ והרוחב היחסי של השכבה התרמית בטמפרטורת החדר ($T = 300\,\mathrm{K}$) מתוך נוסחה~\eqref{eq:mu_F_formula}.}
+\label{tab:metals_fermi}
+\end{table}
+
+מסדרי גודל אלה עולות שלוש תובנות פיזיקליות מרכזיות, הממחישות מדוע מודל גז פרמי החופשי מתאר בהצלחה רבה את אלקטרוני ההולכה במתכות:
+\begin{enumerate}
+  \item \textbf{ערימת פאולי ורוחב שכבה פעילה זעיר:} בשל עקרון האיסור של פאולי והצפיפות הגבוהה של האלקטרונים, המצבים הקוונטיים מתמלאים ונערמים זה על גבי זה מאנרגיה $0$ ועד רמת פרמי הגבוהה $\mu_F \sim 10^5\,k_B\,\mathrm{K}$. אפילו בטמפרטורת החדר ($k_B T \sim 3 \times 10^2\,k_B\,\mathrm{K}$), הרוחב היחסי של החלון שבו מתאפשרים מעברים בין מצבים מאוכלסים לריקים הוא זעיר ביותר:
+  \begin{equation}
+  \label{eq:relative_width}
+  \frac{k_B T}{\mu_F} \sim \frac{10^2}{10^5} \sim 10^{-3}.
+  \end{equation}
+  מבחינת האלקטרונים במתכת, טמפרטורת החדר היא "טמפרטורה נמוכה מאוד" ($T \ll T_F$), ולכן קירוב $T \to 0$ תקף בדיוק יוצא דופן.
+  \item \textbf{מדוע ניתן להזניח אינטראקציות, ומתי המודל נשבר:} כדי שאינטראקציה חיצונית או בין-אלקטרונית תשנה מהותית את פיזור האכלוס של המערכת, עליה לפעול בסקלת האנרגיה של השכבה הפעילה — כלומר להיות מסדר גודל של $\mu_F$ עצמה. כל עוד עוצמת האינטראקציות והאנרגיה התרמית קטנות בהרבה מ-$\mu_F$, השפעתן נדחקת לתיקון קטן בקרבת פני פרמי בלבד, ומודל הגז החופשי שומר על תקפותו. המודל נשבר בשלושה תרחישים מוגדרים: (א) בטמפרטורות קיצוניות מסדר $T \sim 10^4\text{--}10^5\,\mathrm{K}$ (משטר פלזמה או כוכבים חמים מאוד), אז $k_B T \sim \mu_F$; (ב) במערכות דלילות או בעלות מספר חלקיקים קטן שבהן $\frac{\bar{N}}{V}$ קטן ולכן $\mu_F$ אינה גבוהה; (ג) כאשר האינטראקציות חזקות עד כדי שהן מגיעות לסקלת $\mu_F$.
+  \item \textbf{הגנת המצבים העמוקים בתחתית הספקטרום ($\epsilon \approx 0$):} מתעוררת שאלה טבעית: האלקטרונים שליד $\mu_F$ אכן "חמים" ובעלי אנרגיה קינטית עצומה שקשה להטריד, אך בתחתית ים פרמי ($\epsilon \approx 0$) יושבים אלקטרונים בעלי אנרגיה קינטית זעומה — מדוע אינטראקציות חלשות אינן מפזרות ומפריעות \emph{להם}? התשובה נעוצה במכניקת הקוונטים עצמה:
+  \begin{itemize}
+    \item \textbf{אי-מובחנות ועקרון אי-הוודאות של הייזנברג:} בניגוד לגז קלאסי שבו ניתן לסמן חלקיק איטי ולהפעיל עליו כוח, בפרמיונים זהים לא ניתן "לבחור" חלקיק ספציפי במרחב. ניסיון למקם חלקיק בתוך אזור צר גורם על-פי עקרון אי-הוודאות להתבדרות אי-הוודאות בתנע (ובמהירות) שלו.
+    \item \textbf{חסימת פאולי של מצבי היעד:} גם אם מופעלת הפרעה אנרגטית קטנה $\Delta\epsilon \ll \mu_F$ על מצב עמוק שבאנרגיה $\epsilon \approx 0$, כל המצבים הסמוכים לו בתוך ים פרמי כבר תפוסים לחלוטין ($f(\epsilon) = 1$). מכיוון שעקרון פאולי אוסר על מעבר למצב תפוס, פיזור כזה חסום.
+    \item \textbf{השפעה על הספקטרום לעומת הדינמיקה:} גם אם הפרעה חיצונית מקומית משנה את ריווח הרמות בתחתית הספקטרום סביב $\epsilon \approx 0$, האלקטרונים עדיין ממלאים ברצף את כל המצבים הזמינים עד $\mu_F$, כך שכל הדינמיקה והתגובה התרמודינמית נותרות מוגבלות לשכבה הדקה $\mu_F \pm k_B T$.
+  \end{itemize}
+\end{enumerate}
+
+איור~\ref{fig:fermi_sea_protection} מסכם באופן סכמטי את מבנה סקלות האנרגיה של ים פרמי במתכת ואת מנגנון החסימה המגן על המצבים העמוקים.
+
+\begin{figure}[H]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % --- Energy tower / Fermi sea on left ---
+  \draw[->, line width=1.0pt, slate] (1.6, 0.2) -- (1.6, 5.25) node[above, text=navy, font=\bfseries] {$\epsilon$};
+
+  % Filled Fermi sea rectangle (deep locked states)
+  \fill[navybg] (1.85, 0.40) rectangle (4.35, 3.65);
+  % Active thermal band around mu_F
+  \fill[ochrebg] (1.85, 3.65) rectangle (4.35, 4.15);
+  % Empty states above mu_F
+  \fill[white] (1.85, 4.15) rectangle (4.35, 4.95);
+
+  % Outer frame of energy column
+  \draw[navy, line width=0.9pt] (1.85, 0.40) rectangle (4.35, 4.95);
+
+  % Stacked fermion circles inside the sea
+  \foreach \y in {0.65, 1.05, 1.45, 1.85, 2.25, 2.65, 3.05, 3.45} {
+    \draw[navy, fill=navy!22, line width=0.65pt] (2.65, \y) circle (0.14);
+    \draw[navy, fill=navy!22, line width=0.65pt] (3.55, \y) circle (0.14);
+  }
+  % Partially occupied active band
+  \draw[ochre, fill=ochre!30, line width=0.75pt] (2.65, 3.90) circle (0.14);
+  \draw[ochre, dashed, line width=0.75pt] (3.55, 3.90) circle (0.14);
+  % Empty states above
+  \draw[slate!60, dashed, line width=0.65pt] (2.65, 4.45) circle (0.14);
+  \draw[slate!60, dashed, line width=0.65pt] (3.55, 4.45) circle (0.14);
+
+  % Horizontal reference lines for 0 and mu_F
+  \draw[line width=0.9pt, slate] (1.42, 0.40) -- (1.85, 0.40);
+  \node[left, text=navy] at (1.38, 0.40) {$0$};
+  \draw[line width=1.15pt, burgundy] (1.42, 3.90) -- (4.55, 3.90);
+  \node[left, text=burgundy, font=\bfseries] at (1.38, 3.90) {$\mu_F$};
+  \node[left, text=burgundy, font=\footnotesize] at (1.38, 3.55) {$\sim 10^5\,k_B\,\mathrm{K}$};
+
+  % --- Right-side explanatory callouts ---
+  % Empty region
+  \draw[<-, slate, line width=0.8pt] (4.48, 4.58) -- (5.25, 4.58);
+  \node[right, text=slate, align=right] at (5.32, 4.58) {\texthebrew{מצבים ריקים ($f(\epsilon) \approx 0$)}};
+
+  % Active thermal band
+  \draw[decorate, decoration={brace, amplitude=4pt}, ochre, line width=0.9pt] (4.48, 4.15) -- (4.48, 3.65);
+  \node[right, text=ochre, align=right] at (4.72, 3.90) {\texthebrew{\textbf{שכבה פעילה} $\mu_F \pm k_B T$}\\\texthebrew{רוחב יחסי $\frac{k_B T}{\mu_F} \sim 10^{-3}$ (ב-$300\,\mathrm{K}$)}};
+
+  % Locked Fermi sea
+  \draw[decorate, decoration={brace, amplitude=5pt}, navy, line width=0.9pt] (4.48, 3.55) -- (4.48, 0.50);
+  \node[right, text=navy, align=right] at (4.72, 2.02) {\texthebrew{\textbf{ים פרמי נעול ומאוכלס} ($f(\epsilon) \approx 1$)}\\\texthebrew{אינטראקציות חלשות מ-$\mu_F$ אינן מפזרות אלקטרונים}\\\texthebrew{בשל חסימת פאולי, אי-מובחנות ואי-ודאות הייזנברג}};
+
+  % Blocked transition arrow inside sea
+  \draw[->, burgundy, line width=0.95pt] (2.22, 0.85) to[bend left=35] (2.22, 1.65);
+  \node[text=burgundy, font=\bfseries\footnotesize] at (2.06, 1.25) {$\times$};
+\end{tikzpicture}
+\end{english}
+\caption{מבנה האנרגיה של גז פרמי במתכת: עקרון פאולי עורם את האלקטרונים עד $\mu_F \sim 10^5\,k_B\,\mathrm{K}$, ונועל את כלל המצבים העמוקים (כחול). בטמפרטורת החדר מתרחשת כל הפעילות התרמית והדינמית בשכבה צרה ברוחב $2k_B T$ סביב רמת פרמי (כתום), ברוחב יחסי $\sim 10^{-3}$.}
+\label{fig:fermi_sea_protection}
+\end{figure}
+
+\begin{rulebox}[breakable=false]{תמונת המפתח של גז פרמי האידיאלי}
+\begin{itemize}
+  \item בפרמיונים, עקרון האיסור של פאולי דוחף את החלקיקים מעלה בספקטרום האנרגיה עד לרמה גבוהה $\mu_F \propto (N/V)^{2/3}$.
+  \item כל המצבים מתחת ל-$\mu_F - k_B T$ נעולים ומלאים ($f \approx 1$), וכל המצבים מעל $\mu_F + k_B T$ ריקים ($f \approx 0$); רק שכבת פני השטח $\mu_F \pm k_B T$ משתתפת בדינמיקה.
+  \item במתכות, $T_F \sim 10^4\text{--}10^5\,\mathrm{K}$, ולכן בטמפרטורת החדר מודל האלקטרונים החופשיים תקף בדיוק גבוה כל עוד עוצמת האינטראקציות והטמפרטורה קטנות בהרבה מ-$\mu_F$.
+\end{itemize}
+\end{rulebox}
+
+\end{document}

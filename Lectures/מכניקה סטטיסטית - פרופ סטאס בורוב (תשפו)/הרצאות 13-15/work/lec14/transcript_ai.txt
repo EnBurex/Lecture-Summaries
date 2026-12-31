@@ -1,0 +1,206 @@
+[00:00:00]
+[Lecturer]: We still continue—good morning, everybody—we still continue our treatment of the Debye model. Debye model for solids. I remind you what the question, initial question was and what was the dilemma, and the dilemma is that the simple Einstein description of whatever happens inside solids is not good enough. What I mean by not good enough is when we look on the heat capacity as a function of temperature, in all the solids it has exactly or almost exactly the same curve: starts from zero, and it goes to constant, and if we divide it approximately by the size of the system, or the number of particles of the system multiplied by $3N$, this constant over here always converging to $3 k_B$.
+
+[00:01:10]
+[Lecturer]: Okay. And three, or just $k_B$? $k_B$. Just $k_B$ multiplied by $T$, or—if, yeah—$k_B$. And the behavior in the vicinity of low temperatures was always $T$ to the third power. Third or second, I don't remember. Sure, we don't remember—sure, yeah.
+
+[00:01:45]
+[Lecturer]: This was the question, this is what we started, and what we managed to do so far: first of all, we described everything by some general function. We took the approximation as if the only thing that we care are fluctuations around the minima of this very general potential. The approximation that we took is up to the second order; we Taylor expanded everything, so we had a quadratic form for the potential energy. Together with the kinetic energy, there was an additional quadratic term. That was a huge Hamiltonian; we managed to diagonalize it, okay, we managed to diagonalize it.
+
+[00:02:30]
+[Lecturer]: And then we said: well, whatever we obtain eventually are not positions of different particles, but are some quasiparticles that we call phonons. They do not describe—again, they do not describe certain particles that sit at certain places. That's definitely not true. What is true is that they effectively behave as particles. And the energies of those phonons are harmonic energies, so they describe just fluctuations or oscillations of harmonic oscillator. So whatever those phonons are, they exactly behave as standing waves inside the material.
+
+[00:03:10]
+[Lecturer]: Now those standing waves, they never dissipate. We do not have—in our description so far at least—we don't have dissipation. Absolutely not. So what we've done: we use this approach of standing waves in order to describe some sort of quantification of how many waves there is for a specific $\omega$. So instead of finding what exactly happened to each and every one of those phonons, we said: we have $\omega$, and instead of saying each $\omega$ over here represents a specific phonon with specific frequency that lives inside the system—instead of doing this and looking for the exact spectrum, we said: no, the only thing that we care about (or this is our approximation) is that $\omega$ have almost non-discrete, okay, but continuous spectrum. And in order to describe this spectrum, we need some density $D(\omega)$.
+
+[00:04:30]
+[Lecturer]: Why we needed this density $D(\omega)$? Because the moment that we have understood that we have independent phonons that live inside the system that describe the waves, okay, we know that the partition function is just multiplication of all possible $\omega$'s that we have inside our system, $Z(\omega)$, where $Z(\omega)$ is the partition function of each and single phonon that lives inside the system.
+
+[00:05:00]
+[Lecturer]: Why we do need this $D(\omega)$, or why we do need all these different $\omega$'s? Well, for the partition function, due to the factorization, we have to multiply all of them. If you want to compute something, like for example the free energy, which is $-1/\beta \log Z$, this transforms to $-1/\beta$—instead of multiplication, we have summation—we have a summation over all possible $\omega$'s of $\log Z(\omega)$.
+
+[00:05:35]
+[Lecturer]: Again, it's unreasonable to find all the possible $\omega$'s. It's like unreasonable to find what are the exact all the different phonons' positions, right? It's impossible because in order to do so, we need to solve a matrix which is $6N \times 6N$. $N$ is approximately Avogadro number, so it's simply unreasonable or impossible to do so. So what we do—this is where $D(\omega)$ entered our calculations—we said the following: instead of doing this summation, we will look on $\int \log Z(\omega) D(\omega) \, d\omega$. $F$ was from $-1/\beta$, et cetera, et cetera.
+
+[00:06:25]
+[Lecturer]: The question was: what is $D(\omega)$, and what are those limits of our integration? Right? Now we've done it last week, on Wednesday, and what we managed to obtain is the following thing. Again, why? Because each phonon is a standing wave. It's a standing wave, it has specific boundary conditions. We use those boundary conditions for standing waves—remember, so the number of half wavelengths have to be an integer number inside the material, otherwise it will dissipate. Okay, so we use those boundary conditions for standing waves, so absolutely no quantum mechanics so far, right? It's just quantization that appears due to boundary conditions and the wave description. By the way, this is exactly how quantization enters quantum mechanics: if you take everything and describe it as if it is a wave, boundary conditions will impose quantization on specific values in your system. Why? Because if you say, "Oh, I only have standing waves in my system," standing waves—quantification, quantization of specific values of wavelengths, et cetera, et cetera.
+
+[00:07:40]
+[Lecturer]: So what we managed to obtain is the following. First of all, we found what is $D(\omega)$. And what is $D(\omega)$? Again, we've done it in 3D; the exact $D(\omega)$ depends on the dimensionality and the volume of your system. We've done it for 1D and we've done it for 3D. So 1D was just an example in order to show how the algorithm works to find $D(\omega)$, and then we did it for 3D, and for 3D, $D(\omega)$ that we obtained was $\frac{1}{2} \frac{V}{\pi^2} k^2(\omega) \frac{dk}{d\omega}$, where $V$ is the volume of your system.
+
+[00:08:30]
+[Lecturer]: Okay, great. And wait a second—we haven't done anything yet for the lower limit of your integral and the upper limit of the integral. Now you see over here, there is a specific $k(\omega)$. What is this $k(\omega)$? It is the dispersion relation. Usually, we have $\omega$ which depends on the $k$, where $k$ is your wavevector. Now you have to assume something or understand something about the system. Instead of saying, "Oh, I know all the $\omega$'s," now we are saying, "No, you need to know all the $k$ vectors." Meaning it means that you need to know something about the dispersion relation for the standing waves, or for the waves—elastic waves, we can say—that are inside your system.
+
+[00:09:20]
+[Lecturer]: This is a difficult thing to find. Again, we're going from one difficult problem to another difficult problem to another difficult problem. But for $k(\omega)$, we have some sort of intuition, okay? Why? Because we have some, maybe mechanical understanding of what's going on inside the system. Usually when we look on $\omega(k)$—I plot it symmetrically for positive $k$ and negative $k$, but we only need the positive term.
+
+[00:09:50]
+[Lecturer]: And the usual thing that is difficult: it usually starts from zero, and doing something, and then doing something else, doing something and doing something else, it can decay, et cetera, et cetera. It's a complicated function that you have to work really hard in order to find. What Debye did—and here are two big assumptions. One is: I can expand the general energy around its minima up to a second order, and that's enough. That was the first assumption of Debye; afterwards, a lot of math, but absolutely no assumptions whatsoever.
+
+[00:10:30]
+[Lecturer]: This is the second assumption. The second assumption is: okay, so instead of using this complicated spectrum, I use the minimal physical setting that I can think about. It's always about assuming something minimal and checking if it works, okay? So what Debye assumed: he said, "I'll have a linear function, a linear spectrum, linear dependence between $\omega(k)$ and $k$. But it cannot be linear forever, right? Because if we plug in some integrals that we have over here an infinite number, it will explode, okay? And you don't have a lot of $\omega$ for very high, high frequencies."
+
+[00:11:15]
+[Lecturer]: Why? Because eventually—they had no understanding of this back then, but eventually—what is oscillating? The material is oscillating, right? So you have oscillations of some material. So the properties of $\omega$ and $k$ is the oscillations of your material. Now, the larger $k$ is, the smaller the wavelength is, right? Remember that $k$ is proportional to $1$ over the length wave inside your system. So when you're going to larger and larger $k$'s, you're sampling smaller and smaller wavelengths. Now what is oscillating? Those atoms are oscillating. So at some point, for your atoms—this atom goes up, this atom goes down, this atom stays at the place—so those are the oscillations of the atom; they can oscillate in $y$-direction, $x$-direction, $z$-direction, whatever, but the atoms are oscillating.
+
+[00:12:15]
+[Lecturer]: Now at some point, when $k$ is very, very large, $\lambda$ is very, very, very small, you're saying, "I'm looking on oscillations of my atoms, of my particles, that are smaller, okay, than the distance between the atoms." What can oscillate here in between the atoms? Nothing oscillating over there, because there is nothing there! So you always have some specific cutoff for your $k$, because at some very large $k$, you're entering the domain where nothing can oscillate, because there's nothing there. So in any case, you'll have a cutoff. Nothing can be over here, and nothing can be over there. All right? So it's only in some elastic medium which is continuous to any scale that you can continue the spectrum infinitely to the right or infinitely to the left. But physics says: you have to have a cutoff.
+
+[00:13:15]
+[Lecturer]: Debye went even further, and he said: well, what I am assuming is that I will have this linear dispersion, elastic relation between $\omega(k)$ and $k$, and it will continue to some value—call it $k_D$. (We haven't usually used $k_D$; afterwards it was $k_D$.) Therefore, it goes up to $\omega_D$. So $k$ over here is simply $\omega(k) = c k$. That's it. Now you have to assume that you have longitudinal waves, you have transversal waves, and therefore something happens over here, a specific constant. But this is the idea that we've done last week, okay?
+
+[00:14:15]
+[Lecturer]: So the $D(\omega)$ we know, okay, $D(\omega)$ we know. The lower limit of the integral is zero, because your spectrum starts from zero, and it goes up to $\omega_D$. Okay. So we found everything. We found $\omega_D$, we found $D(\omega)$, and I'll write it down. Here was a short summary of why we've done all of this.
+
+[00:14:50]
+[Student]: [Question about wanting $\omega_D$ to depend on the density of the atoms in some way]
+[Lecturer]: No, I don't. I don't. Because the moment that I will start to complicate everything, there begins the question: "Well, maybe I should change this, or it's better to take not a linear but some additional quadratic approximation and modify this." Okay? So the moment that you start modifying the simplest assumptions, you have to think very carefully where you modify them. Okay? It's very important to think very carefully where the modifications are important and where they are not. In the lowest approximation, in the simplest approximations, you don't think about those things, right? You're right, the moment that I start to mingle with this, something has to be done: $\omega_D$, this part, other part—I don't know. I don't care at least for now.
+
+[00:15:50]
+[Lecturer]: Right, so what we know so far, we know the following thing:
+$D(\omega) = \frac{3}{2} \frac{V}{\pi^2} \frac{\omega^2}{c^3}$,
+where $c$ is the speed of the wave propagation to the third. And $\omega_D$ was:
+$\omega_D = \left(\frac{6 N c^3 \pi^2}{V}\right)^{1/3}$,
+where $N$ is the number of particles, $V$ is the volume. Okay. Great.
+
+[00:16:35]
+[Lecturer]: So what is our goal? Our goal is to find the heat capacity and to see: have we gotten everything right, or not? And the heat capacity is obtained from the energy, so $C_V = \frac{dU}{dT}$, or $\frac{dE}{dT}$, our energy. And the energy is just $-\frac{d}{d\beta} \log Z$. All right. So now what is left—all the physics is gone, okay, there are just a bunch of integrals. Well, some physics is still left, some physics is still left.
+
+[00:17:20]
+[Lecturer]: So what we need to know, or what we need to find: we need to find $Z$. We know that this $Z$ is a multiplication. Now because we are looking on the logarithm of $Z$ over here, we can perform a transformation from a logarithm, which is going to be a summation, to some integral. Okay, we'll do it in a second. We'll have to find this integral, and then we have to take a derivative with respect to $\beta$, and afterwards a derivative with respect to $T$. Okay, so a lot of math ahead of us, but it's only math.
+
+[00:18:00]
+[Lecturer]: Right, so let me write down what we are going to do. So in order to find $C_V$, we first need to find the average energy, then we have to take the derivative of this average energy with respect to the temperature. What is $\log Z$? Okay, I remind you: $Z = \prod_\omega Z(\omega)$. So $\log Z = \sum_\omega \log Z(\omega)$. And instead of doing this summation, what we're doing is an integration from $0$ to $\omega_D$ that I've written over here of $\log Z(\omega) D(\omega) \, d\omega$. Okay, so this is $\log Z$, and the energy equals $-\frac{d}{d\beta}$ of this guy.
+
+[00:19:10]
+[Lecturer]: Okay, so $D(\omega)$ we know, $\omega_D$ we know, hopefully we know how to take derivatives and take integrals, so the only thing that's left is: what is $Z(\omega)$? What is $Z(\omega)$?
+
+[00:19:30]
+[Lecturer]: So what do you think Debye said, what is $Z(\omega)$? $Z(\omega)$ describes what? $Z(\omega)$ describes the partition function of a single particle—in our case quasiparticle—that we call phonon. This phonon is what? Is a particle that is affected by a harmonic oscillator. Who already solved for us, at least in solids, the behavior of a particle in a harmonic oscillator?
+[Student]: Einstein.
+[Lecturer]: Einstein, right! So Debye said, "I will not complicate it any further. I will go and see what $Z(\omega)$ is according to Einstein. Because I don't care if it's a real particle that's oscillating or something that we call a phonon, because mathematically it's all the same." Right? It doesn't matter if it's a quasiparticle or a real particle, because what I need to do is to compute the partition function for all these guys.
+
+[00:20:45]
+[Lecturer]: Now $E(\omega)$ according to Einstein is what? Is $n \hbar \omega$, where $n$ goes from $0, 1, 2, \ldots$ up to infinity. Okay. So you do not go and solve the classical problem, because it won't get you anywhere, okay? You go and use the Einstein assumption, which is actually taking into account the—what?—the quantum mechanical description of any harmonic oscillator. Why Einstein did it? Well, because he did it beforehand for the photoelectric effect. So he continued to do it for other systems as well.
+
+[00:21:30]
+[Lecturer]: Okay, so $Z(\omega)$ is what? A summation, $n$ goes from $0$ to infinity, of $e^{-\beta E(\omega, n)}$ (let's write it as a function of $n$), which is $\sum_{n=0}^{\infty} e^{-\beta n \hbar \omega}$. This is a geometric series, right? A convergent geometric series, and it equals to $\frac{1}{1 - e^{-\beta \hbar \omega}}$.
+
+[00:22:20]
+[Lecturer]: Okay. Hooray, hooray! So we know that we take this expression, we plug it inside. So:
+$E = -\frac{d}{d\beta} \int_0^{\omega_D} \log\left(\frac{1}{1 - e^{-\beta \hbar \omega}}\right) D(\omega) \, d\omega$.
+Now I remind you, $\omega_D$ does not depend on temperature, so we don't care about this derivative; it's some number for us, depends on the number of particles, the volume, the speed of the waves, et cetera, et cetera. And $D(\omega)$ is $\frac{3}{2} \frac{V}{\pi^2} \frac{\omega^2}{c^3} \, d\omega$.
+
+[00:23:35]
+[Lecturer]: So now in the next 20 minutes or so, we'll work on what? On this integral. We will be interested in the behavior of the heat capacity, so let's first try and do something nice out of this integral here. So you see the integral is with respect to $\omega$, the derivative is with respect to $\beta$. Let's take out of this integral anything that's not related either to $\omega$ or to $\beta$ outside of the derivative at all. So—yes?
+
+[00:24:19]
+[Student]: Why aren't we using the real energy spectrum, the quantum harmonic oscillator?
+
+[00:24:27]
+[Lecturer]: Without the—with the addition? Because the same thing happened to Einstein, right? Any addition of constant part you don't care about. So think about the energy. Think about the energy. If you care about the energies, and you have, "Oh, I have a ground energy, ground state," right? So let's assume that you have a ground state which is not zero. You won't care, okay? Because you always can decide, okay, so I define the ground state—whatever the number there is—I will define it to be a zero. That's it.
+
+[00:25:08]
+[Lecturer]: So any time that you have a constant that you add to your energy, okay, nothing really happens. Think about it from a thermodynamical perspective. Let's assume that you have an energy plus a constant, okay? Any thermodynamical relations are some sort of derivatives of your energy or your free energy with respect to something, right? So if you have a constant plus your energy, and you take any kind of derivative, this constant just disappears, okay?
+
+[00:25:43]
+[Lecturer]: Okay, so we are taking everything, absolutely everything that is not related to either $\beta$ or $\omega$ outside. So what we can take? So $\frac{3}{2} \frac{V}{\pi^2 c^3}$ is getting out. So
+$$E = \frac{3}{2} \frac{V}{\pi^2 c^3} \frac{d}{d\beta} \int_0^{\omega_D} \ln\left(1 - e^{-\beta \hbar \omega}\right) \omega^2 \, d\omega.$$
+Now, instead of $\ln$ of one over, I'm writing a minus $\ln$, and this minus cancels this minus over here. I'm writing down $\ln(1 - e^{-\beta \hbar \omega}) \omega^2 \, d\omega$. Okay, so the minus that was here cancelled out with the minus $\ln$.
+
+[00:26:51]
+[Lecturer]: Okay, now assuming that everything here is converging, so I am taking this derivative and plug inside the integral. So
+$$\frac{3}{2} \frac{V}{\pi^2 c^3} \int_0^{\omega_D} \frac{d}{d\beta} \left[\ln\left(1 - e^{-\beta \hbar \omega}\right)\right] \omega^2 \, d\omega.$$
+Okay, so some algebra:
+$$\frac{3}{2} \frac{V}{\pi^2 c^3} \int_0^{\omega_D} \frac{1}{1 - e^{-\beta \hbar \omega}} \cdot \left(-e^{-\beta \hbar \omega}\right) \cdot (-\hbar \omega) \omega^2 \, d\omega.$$
+
+[00:27:58]
+[Lecturer]: Okay, let's fix everything. So minus-minus cancels. The $e^{-\beta \hbar \omega}$, I'm driving it to the denominator. So I have—whatever stands in the front of the integral is still the same, so it's $\frac{3}{2} \frac{V}{\pi^2 c^3}$. $\hbar$ I'm taking out. An integral from $0$ to $\omega_D$. Now, instead of writing it this way, I'm writing as
+$$\frac{\omega^3}{e^{\beta \hbar \omega} - 1} \, d\omega.$$
+So this is the average energy.
+
+[00:28:52]
+[Lecturer]: What is $\omega_D$? We know what's $\omega_D$, it's over here. Okay, so what we managed to compute, we managed to compute the average energy. Great. It's not enough, because the observable that is measured in the lab is not the energy, it's the heat capacity. So we have to go to this heat capacity; we need to take another derivative of this energy with respect to the temperature.
+
+[00:29:25]
+[Lecturer]: Now, everything here depends on $\beta$, right? Everything here depends on $\beta$, so I prefer to work with $\beta$s, right? So
+$$C_V = \frac{dE}{dT} = \frac{dE}{d\beta} \frac{d\beta}{dT}.$$
+Okay, what is $\frac{d\beta}{dT}$? So it's $\frac{dE}{d\beta}$ times—$\frac{d\beta}{dT}$ is the derivative of $\frac{1}{k_B T}$ with respect to $T$, so it is $-\frac{1}{k_B T^2}$.
+
+[00:30:24]
+[Lecturer]: Okay, so let's compute what is $\frac{dE}{d\beta}$.
+$$\frac{dE}{d\beta} = \frac{d}{d\beta} \left(\frac{3}{2} \frac{V}{\pi^2 c^3} \hbar \int_0^{\omega_D} \frac{\omega^3}{e^{\beta \hbar \omega} - 1} \, d\omega\right).$$
+Okay, now look, it's again the same setting. We have $\frac{d}{d\beta}$. This is independent of $\beta$, $\omega_D$ is independent of $\beta$. I assume that everything is uniformly converging; that's why I can plug this derivative immediately inside the integral. So we have
+$$\frac{3}{2} \frac{V}{\pi^2 c^3} \hbar \int_0^{\omega_D} \frac{d}{d\beta}\left(\frac{1}{e^{\beta \hbar \omega} - 1}\right) \omega^3 \, d\omega.$$
+
+[00:31:44]
+[Lecturer]: Okay, so all the prefactors are the same: $\frac{3}{2} \frac{V \hbar}{\pi^2 c^3} \int_0^{\omega_D}$. Take the derivative of this guy. So it's $\frac{d}{d\beta}$. So what we have:
+$$\frac{1}{\left(e^{\beta \hbar \omega} - 1\right)^2}$$
+We have a $-1$ because it was one over something. The derivative of whatever stands inside is $e^{\beta \hbar \omega}$, multiplied by the inner derivative which is $\hbar \omega$, and all of this is multiplied by $\omega^3 \, d\omega$. Yuck.
+
+[00:32:37]
+[Lecturer]: Okay, so what we have here? Let's take everything which is independent of $\beta \hbar \omega$, blah blah blah. So we have $\frac{3}{2} \frac{V}{\pi^2 c^3} \hbar^2$. We have a minus, $-1$ from here, so minus. An integral from $0$ to $\omega_D$ of
+$$\frac{\omega^4 e^{\beta \hbar \omega}}{\left(e^{\beta \hbar \omega} - 1\right)^2} \, d\omega.$$
+
+[00:33:27]
+[Lecturer]: Okay, now it's not over yet. Not over yet, because this is just $\frac{dE}{d\beta}$. So this $\frac{dE}{d\beta}$ equals to this, and it equals to this.
+
+[00:33:57]
+[Lecturer]: So $C_V$ equals to—so we have minus from here, we have minus from here. Everything else, the prefactor stays the same. So we have
+$$C_V = \frac{3}{2} \frac{V}{\pi^2 c^3} \frac{\hbar^2}{k_B T^2} \int_0^{\omega_D} \frac{\omega^4 e^{\beta \hbar \omega}}{\left(e^{\beta \hbar \omega} - 1\right)^2} \, d\omega.$$
+
+[00:35:08]
+[Lecturer]: Hmm, not so nice, right? So it's not that we see explicitly from this guy what happens—remember, what do we know experimentally? We know experimentally what happens to high temperatures, and we know what happens to the low temperatures. There's some sort of universality that appears in almost all solids, happens. We don't see anything from here. Well, first of all, maybe because we have $T$ and $\beta$. So let's try and cancel out all of this.
+
+[00:35:45]
+[Lecturer]: So first of all, instead of writing $\beta$, I will write everything $\frac{\hbar \omega}{k_B T}$. Here I write $\frac{\hbar \omega}{k_B T}$. But it's still unhelpful, right? Still unhelpful, because of all those $T$-dependence inside the integral, and who knows what happens to them. So what I'm going to do, I'm going to change variables, right? I want to see something neat that happens inside. So I want to change variables, and I'm just calling $\frac{\hbar \omega}{k_B T} = u$, okay?
+
+[00:36:25]
+[Lecturer]: So if this is $u$, so $du = \frac{\hbar}{k_B T} d\omega$, $d\omega = \frac{k_B T}{\hbar} du$, okay? Now I'm going to substitute everything back to the integral. So we have
+$$C_V = \frac{3}{2} \frac{V \hbar^2}{\pi^2 c^3 k_B T^2}.$$
+Now, when $\omega$ is $0$, $u$ is $0$. When $\omega$ is $\omega_D$, $u$ is $\frac{\hbar \omega_D}{k_B T}$. Remember, $\omega_D$ is some constant number that depends on volume, depends on the number of particles, but it's independent of the temperature, so this is still nice.
+
+[00:37:25]
+[Lecturer]: Okay, what happens inside the integral? Okay, so instead of $\omega^4$, what we have? We have $\left(\frac{k_B T u}{\hbar}\right)^4$. What else? $e^u$. Denominator: it is $(e^u - 1)^2$. And instead of $d\omega$, we have $\frac{k_B T}{\hbar} du$.
+
+[00:38:24]
+[Lecturer]: Let's take everything out. Everything I mean by whatever is independent of $u$ is getting out of this integral. So we have
+$$C_V = \frac{3}{2} \frac{V}{\pi^2 c^3} \frac{\hbar^2}{k_B T^2} \cdot \frac{k_B^4 T^4 k_B T}{\hbar^4 \hbar} \int_0^{\frac{\hbar \omega_D}{k_B T}} \frac{u^4 e^u}{(e^u - 1)^2} \, du.$$
+
+[00:39:32]
+[Lecturer]: This is much, much, much, much nicer. So first of all, let's cancel out whatever we can. Okay, so there are a bunch of $T$s and a bunch of $k_B$s and a bunch of $\hbar$s squared. So the $\frac{3}{2}$ stays $\frac{3}{2}$. Nothing happens to $\frac{3}{2}$, it's a neat number.
+
+[00:40:14]
+[Lecturer]: So $\frac{3}{2} \frac{V}{\pi^2 c^3}$, it's still nice. Now, what we have: we have a lot of $k_B$s and we have a lot of $T$s and a lot of $\hbar$s. So $k_B$: in denominator, $k_B$ to the 1; numerator, $k_B^4$, $k_B^1$, so we have $k_B^5$ over $k_B^1$, right? So in total, what we have is $k_B^4$, okay? $T$: we have $T^4$, $T^5$, over $T^2$. So in total we have $T^3$, okay. What are we left with? $\hbar$: $\hbar^2$ over $\hbar^4 \cdot \hbar = \hbar^5$. So in total we have $\frac{1}{\hbar^3}$.
+
+[00:41:19]
+[Lecturer]: And an integral from $0$ to $\frac{\hbar \omega_D}{k_B T}$ of
+$$\frac{u^4 e^u}{(e^u - 1)^2} \, du.$$
+
+[00:41:39]
+[Lecturer]: Why I'm saying that it's a much neater integral than whatever we had here? Well, the prefactor—it is what it is, some power law, it's very neat, nice, simple, great. But all the $T$-dependence that we had inside the integral is now sitting in the upper limit. It's sitting in the upper limit. Now, we cannot solve this integral entirely, completely, and we don't want to, because we are only interested in two limits: we're interested in $T \to \infty$, and we're interested in $T \to 0$. That's it. That's the only, the only, the only way that we can solve it.
+
+[00:42:31]
+[Lecturer]: Okay, so first of all, the easiest way to look on this is to say: what happens in the $T \to 0$ limit? What happens? Because there's where Einstein theory broke. We started all this—what we're doing for 3 hours, in total 4 hours—is to say you need to do something in order to see what happens in the $T \to 0$ limit.
+
+[00:42:58]
+[Lecturer]: Okay, so what happens in the $T \to 0$ limit? We don't care about the prefactor, okay, for all. You look on this integral because this is the more complicated part, and you see, okay, so what is the $T$-dependence? The $T$-dependence is only in the upper limit of the integral. So what happens to $\frac{\hbar \omega_D}{k_B T}$ in the limit when $T \to 0$? [slip of the tongue on board: says infinity, means $T \to 0$] Where this guy goes? To infinity! Diverges, okay?
+
+[00:43:29]
+[Lecturer]: So in order to compute $C_V$, so
+$$C_V = \frac{3}{2} \frac{V}{\pi^2 c^3} \frac{k_B^4}{\hbar^3} T^3 \int_0^\infty \frac{u^4 e^u}{(e^u - 1)^2} \, du.$$
+What is this integral? We have an integral from $0$ to $\infty$ of $\frac{u^4 e^u}{(e^u - 1)^2} \, du$.
+
+[00:44:04]
+[Lecturer]: So it's somehow related to a zeta—Riemann zeta function—but we don't care, it's a number. It's a number which is independent from the temperature, it's independent from the volume, it's independent from everything. We call it a number $A$. If you really want, that's related to a zeta function at 5. We can compute it, if you really want we can compute it. But it doesn't matter, it will give you a number, some number. Who cares? Okay?
+
+[00:44:36]
+[Lecturer]: So what we obtained? We obtained that $C_V$ equals to, in the limit of $T \to 0$:
+$$C_V = \frac{3}{2} \frac{V}{\pi^2 c^3} \frac{k_B^4}{\hbar^3} A T^3.$$
+It's $T^3$! So this is a huge success. Remember how we started: we started $C_V$ as a function of $T$, and this is where the Einstein theory broke. The idea was that it goes up $T^3$. So what we managed to do is to exactly obtain this behavior.
+
+[00:45:29]
+[Lecturer]: You see, all there are different prefactors, huge number of different prefactors: the volume of the system, some number, $k_B$, $\hbar$, $c$, blah blah blah, numbers. But the $T^3$, it's rock solid. It's there, okay?
+
+[00:45:45]
+[Lecturer]: What happens to the other part? Well, we can say, "Well, you can use Einstein there." No, I don't want to use Einstein there. I want to use my theory—not mine, Debye's theory—to show that Debye's theory is superior because it should catch not just the low temperatures limit, but somehow catch the high temperature limit as well, and then I'm basically saying it describes everything. And those phonons' behaviors and the spectrum of the frequencies, this is the only thing that's responsible for the heat capacity and the total behavior in solids. We will continue this tomorrow. Thank you.

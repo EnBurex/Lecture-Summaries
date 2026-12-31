@@ -1,0 +1,891 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{15--17}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=0H04fzxYzHE}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 15–17: פונקציית החלוקה הקלאסית, פרדוקס גיבס, אנטרופיית שנון והצבר הגרנד-קאנוני}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlfifteen}{https://www.youtube.com/watch?v=0H04fzxYzHE}
+\newcommand{\urlsixteen}{https://www.youtube.com/watch?v=Y6rpIhKJh8o}
+\newcommand{\urlseventeen}{https://www.youtube.com/watch?v=SaLeIRwtkC8}
+\newcommand{\tsfifteen}[1]{\timestampfor{\urlfifteen}{L15}{#1}}
+\newcommand{\tssixteen}[1]{\timestampfor{\urlsixteen}{L16}{#1}}
+\newcommand{\tsseventeen}[1]{\timestampfor{\urlseventeen}{L17}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{פונקציית החלוקה הקלאסית, פרדוקס גיבס, אנטרופיית שנון והצבר הגרנד-קאנוני}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{פונקציית החלוקה הקלאסית ומשפט החלוקה השווה:} עבור חלקיק יחיד בעל המילטוניאן ריבועי $H = \frac{p_x^2+p_y^2+p_z^2}{2m} + Ax^2 + By^2 + Cz^2$, האינטגרל השש-ממדי על מרחב הפאזה $Z = \frac{1}{h^3}\int e^{-\beta H}\,d^3x\,d^3p$ מתפרק למכפלה של שישה אינטגרלים גאוסיים. כל דרגת חופש ריבועית במרחב הפאזה (קינטית או פוטנציאלית) תורמת באופן אוניברסלי $E_1 = \frac{1}{2}k_B T$ ו-$C_{V,1} = \frac{1}{2}k_B$, ללא תלות ב-$m, A, B, C$ או $h$ — מה שמסביר מדוע גבול הטמפרטורות הגבוהות של מוצק הוא $3Nk_B$ ולא $\frac{3}{2}Nk_B$.
+  \item \textbf{פרדוקס גיבס ופתרונו הקוונטי:} פקטוריזציה נאיבית $Z = Z_1^N$ לגז אידיאלי קלאסי בקופסה מניבה אנרגיה חופשית לא אקסטנסיבית $F = -\frac{N}{\beta}\ln\!\left[\frac{V}{h^3}\left(\frac{2\pi m}{\beta}\right)^{3/2}\right]$. חלוקה בפקטור $N!$ ושימוש בקירוב סטירלינג משחזרים אקסטנסיביות ($V \to V/N$), אך עומדים בסתירה ליכולת העקרונית לעקוב אחר מסלולי חלקיקים זהים במכניקה קלאסית. הפתרון נובע ממכניקת הקוונטים (אי-מובחנות והיעדר מסלולים): בגבול טמפרטורות גבוהות וריבוי מצבים (הזנחת אכלוס כפול), ספירת המצבים של פרמיונים, בוזונים וחלקיקים קלאסיים עם תיקון גיבס מתלכדת במדויק.
+  \item \textbf{אילוצים קשיחים בסטטיסטיקה קוונטית והאנטרופיה של בולצמן:} עקרון האיסור של פאולי יוצר צימוד קשיח השובר את הפקטוריזציה הקאנונית גם עבור פרמיונים ללא כוחות אינטראקציה, בדומה לאילוץ האנרגיה הקבועה בצבר המיקרו-קאנוני. גזירת האנטרופיה המיקרוסקופית מהתפשטות איזותרמית של גז אידיאלי ($\Delta S = N k_B \ln(V_2/V_1)$ מול $P_N(V_1)=(V_1/V_2)^N$) מבססת ללא טיעוני נפנוף ידיים את חוק בולצמן $S = k_B \ln \Omega$, ובהצבת הסתברות מיקרו-מצב אחידה $f_i = 1/\Omega$ את הצורה $S = -k_B \ln f_i$.
+  \item \textbf{אנטרופיית שנון ועקרון מקסימום האנטרופיה:} הכללת הביטוי $-k_B\ln f_i$ על-ידי מיצוע הסתברותי (חוק התוחלת השלמה) מניבה את \textbf{אנטרופיית שנון} $S = -k_B \sum_i f_i \ln f_i$, המאומתת ישירות הן בצבר המיקרו-קאנוני והן בצבר הקאנוני. מקסום $S$ באמצעות וריאציה $\delta S = -k_B \sum_i (\ln f_i + 1)\,\delta f_i$ וכופלי לגראנז' תחת אילוץ הנרמול משחזר את ההתפלגות המיקרו-קאנונית ($f_i = 1/\Omega$), ותחת אילוץ אנרגיה ממוצעת $\sum_i f_i E_i = E$ משחזר את התפלגות בולצמן הקאנונית ($f_i = e^{\beta F}e^{-\beta E_i}$).
+  \item \textbf{הצבר הגרנד-קאנוני והפוטנציאל $\Psi$:} שחרור אילוץ מספר החלקיקים הקבוע (החלפת $N$ קבוע במשתנה מצב $N_i$ עם ממוצע $\sum_i f_i N_i = N$) ומקסום אנטרופיית שנון תחת שלושה אילוצים מניבים את \textbf{הצבר הגרנד-קאנוני}:
+  $f_i = \frac{1}{\mathcal{Z}}e^{-\beta(E_i - \mu N_i)}$, $\mathcal{Z} = \sum_i e^{-\beta(E_i - \mu N_i)}$, ו-$\Psi = E - TS - \mu N = -\frac{1}{\beta}\ln\mathcal{Z}$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת רצף והיקף:} סיכום זה ממשיך ישירות מסיום מודל דיביי בהרצאה~15 (החל מן הדקה~\textenglish{00:23:55}), ומכסה את יתרת הרצאה~15 וכן את הרצאות~16 ו-17 במלואן — מהבנת גבול הטמפרטורות הגבוהות דרך פונקציית החלוקה הקלאסית ופרדוקס גיבס ועד לגזירת הצבר הגרנד-קאנוני מתוך עקרון מקסימום האנטרופיה. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~15 (\textenglish{L15}), בהרצאה~16 (\textenglish{L16}) או בהרצאה~17 (\textenglish{L17}).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.2pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+קואורדינטות מרחביות ורכיבי תנע של חלקיק קלאסי במרחב הפאזה השש-ממדי & $(x,y,z),\; (p_x,p_y,p_z)$ \\
+המילטוניאן קלאסי (סכום אנרגיה קינטית ואנרגיה פוטנציאלית) ומסת חלקיק & $H(x,y,z,p_x,p_y,p_z),\; m$ \\
+קבועי הפוטנציאל הריבועי ($U = Ax^2 + By^2 + Cz^2$) & $A,\; B,\; C$ \\
+קבוע פלאנק (יחידת השטח במרחב פאזה חד-ממדי; $h^3$ בשלושה ממדים) & $h$ \\
+טמפרטורה מוחלטת, קבוע בולצמן והטמפרטורה ההופכית $\beta = \frac{1}{k_B T}$ & $T,\; k_B,\; \beta$ \\
+פונקציית החלוקה הקאנונית (לחלקיק בודד ולמערכת שלמה) והגרנד-קאנונית & $Z_1,\; Z,\; \mathcal{Z}$ \\
+אנרגיה פנימית ממוצעת, קיבול חום בנפח קבוע, לחץ ונפח המערכת & $E,\; C_V,\; P,\; V$ \\
+מספר החלקיקים (קבוע בצבר הקאנוני; ממוצע $N = \sum_i f_i N_i$ בגרנד-קאנוני) & $N,\; N_i$ \\
+אנרגיית המיקרו-מצב $i$ והסתברותו (במערכת כולה); רמת אנרגיה חד-חלקיקית & $E_i,\; f_i,\; \epsilon_k$ \\
+מספר המיקרו-מצבים הנגישים במערכת ומספר המצבים החד-חלקיקיים הזמינים & $\Omega,\; M$ \\
+הסתברות מאקרו-מצב שבו $n$ חלקיקים (או כל $N$ החלקיקים) נמצאים בנפח $V_1$ & $P_n(V_1),\; P_N(V_1)$ \\
+אנטרופיה תרמודינמית, אנטרופיית בולצמן ($k_B\ln\Omega$) ואנטרופיית שנון ($-k_B\sum_i f_i\ln f_i$) & $S$ \\
+כופלי לגראנז' ראשוניים ($\lambda,\tilde{\lambda},\tilde{\tilde{\lambda}}$) וכופלים מנורמלים ($\lambda_j = -\lambda^{(j)}/k_B$) & $\lambda_1,\; \lambda_2,\; \lambda_3$ \\
+פוטנציאל כימי ($\mu = \left(\frac{\partial E}{\partial N}\right)_{S,V}$) & $\mu$ \\
+אנרגיית הלמהולץ החופשית ($F = E - TS$) והפוטנציאל הגרנד-קאנוני ($\Psi = E - TS - \mu N$) & $F,\; \Psi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: CLASSICAL PARTITION FUNCTION & EQUIPARTITION THEOREM
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{פונקציית החלוקה הקלאסית ומשפט החלוקה השווה}
+
+בסיום הדיון במודל דיביי התעוררה שאלה יסודית בנוגע לגבול הטמפרטורות הגבוהות של מוצקים: הן מודל איינשטיין והן מודל דיביי מתכנסים לערך אוניברסלי של קיבול חום $C_V = 3 N k_B$ (חוק דולונג–פטי), אף שהאנרגיה הקינטית התרמית של $N$ חלקיקים תלת-ממדיים, $E_{\mathrm{kin}} = 3N \cdot \frac{1}{2}k_B T = \frac{3}{2}Nk_B T$, מניבה מחצית בלבד מערך זה. פרק זה פותר את הפער בפקטור $2$ באופן יסודי באמצעות פונקציית החלוקה הקלאסית במרחב הפאזה וגזירת \textbf{משפט החלוקה השווה (\textenglish{Equipartition Theorem})}.
+
+\subsection[פונקציית החלוקה הקלאסית במרחב הפאזה]{פונקציית החלוקה הקלאסית במרחב הפאזה\tsfifteen{00:23:55}}
+
+בתיאור הקוונטי של הצבר הקאנוני מוגדרת פונקציית החלוקה כסכום על פני כל המצבים הבדידים של המערכת, $Z = \sum_i e^{-\beta E_i}$. כאשר עוברים למערכת קלאסית רציפה — למשל חלקיק יחיד הנע במרחב תלת-ממדי — מצבו הרגעי מתואר באמצעות נקודה ב\textbf{מרחב הפאזה (\textenglish{phase space})} השש-ממדי $(x, y, z, p_x, p_y, p_z)$, והאנרגיה נתונה על-ידי ההמילטוניאן $H(x, y, z, p_x, p_y, p_z)$. החלפת הסכום באינטגרל על פני כל מרחב הפאזה דורשת חלוקה בנפח תא אלמנטרי $h^3$ (כאשר $h$ הוא קבוע פלאנק) כדי שפונקציית החלוקה תהיה גודל חסר ממד המונה "מספר מצבים":
+\begin{equation}
+\label{eq:classical_Z_def}
+Z = \frac{1}{h^3} \int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty} e^{-\beta H(x,y,z,p_x,p_y,p_z)}\,dp_z\,dp_y\,dp_x\,dz\,dy\,dx.
+\end{equation}
+
+מן הבחינה המושגית, המעבר מן הסכום הבדיד אל האינטגרל הקלאסי~\eqref{eq:classical_Z_def} כרוך בעדינות פיזיקלית חשובה (איור~\ref{fig:phase_space_pendulum}): במכניקה קלאסית אין הגדרה טבעית ל"מצב בדיד" של מערכת. אם נתבונן במטוטלת מתמטית (או במתנד הרמוני חד-ממדי) במישור הפאזה $(x, p_x)$, המערכת מתקדמת ברציפות לאורך מסלול סגור שווה-אנרגיה, כך שבאופן פיזיקלי המסלול כולו מגדיר את מצב האנרגיה, ואילו נקודה יחידה במרחב הפאזה היא חסרת נפח. המידה $\frac{dx\,dp_x}{h}$ (ובשלושה ממדים $\frac{d^3x\,d^3p}{h^3}$) מחלקת את מרחב הפאזה למלבנים מיקרוסקופיים שכל אחד מהם נספר כמצב יחיד; המקור העמוק של סקאלת התא $h$ טמון בעקרון אי-הוודאות הקוונטי, אף שכפי שיתברר מיד, ערכו המספרי של $h$ כלל אינו משפיע על האנרגיה הפנימית או על קיבול החום הקלאסי.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Axes
+  \draw[->, thick, slate] (-2.6,0) -- (2.9,0) node[right, text=black] {$x$};
+  \draw[->, thick, slate] (0,-2.0) -- (0,2.2) node[above, text=black] {$p_x$};
+
+  % Phase-space closed orbit (harmonic oscillator / small-angle pendulum)
+  \draw[navy, very thick] (0,0) ellipse (1.95cm and 1.35cm);
+
+  % Direction arrows along the orbit (clockwise in (x, p_x))
+  \draw[->, navy, very thick] (0.05,1.35) -- (0.25,1.345);
+  \draw[->, navy, very thick] (1.95,0.05) -- (1.945,-0.15);
+  \draw[->, navy, very thick] (-0.05,-1.35) -- (-0.25,-1.345);
+  \draw[->, navy, very thick] (-1.95,-0.05) -- (-1.945,0.15);
+
+  % Microscopic phase-space cell of area h
+  \fill[ochre!25, draw=ochre, thick] (1.05,0.88) rectangle (1.58,1.28);
+  \fill[burgundy] (1.315,1.08) circle (1.8pt);
+
+  % Annotations
+  \node[text=ochre, font=\small, anchor=west] (celllbl) at (2.15,1.55) {\texthebrew{תא במרחב הפאזה בשטח $h$}};
+  \draw[->, ochre, thick, shorten >=3pt] (celllbl.west) -- (1.58,1.18);
+
+  \node[text=navy, font=\small, anchor=west] (orblbl) at (2.15,-1.10) {\texthebrew{מסלול שווה-אנרגיה $H(x,p_x)=E$}};
+  \draw[->, navy, thick, shorten >=3pt] (orblbl.west) -- (1.58,-0.80);
+\end{tikzpicture}
+\end{english}
+\caption{תיאור מרחב הפאזה החד-ממדי $(x, p_x)$ של מתנד הרמוני (או מטוטלת בזוויות קטנות): המערכת נעה עם כיוון השעון לאורך עקום סגור שווה-אנרגיה (כחול), בעוד שפונקציית החלוקה הקלאסית~\eqref{eq:classical_Z_def} מחלקת את הרצף לתאים מיקרוסקופיים בשטח $h$ (כתום) לצורך ספירת מצבים חסרת ממד.}
+\label{fig:phase_space_pendulum}
+\end{figure}
+
+\subsection[המילטוניאן ריבועי וחישוב $Z$ באמצעות אינטגרלים גאוסיים]{המילטוניאן ריבועי וחישוב $Z$ באמצעות אינטגרלים גאוסיים\tsfifteen{00:30:35}}
+
+המילטוניאן כללי של חלקיק יחיד מורכב מסכום האנרגיה הקינטית והאנרגיה הפוטנציאלית, $H = K + U$. האנרגיה הקינטית היא תמיד תבנית ריבועית מדויקת ברכיבי התנע, ללא כל קירוב:
+\begin{equation}
+\label{eq:kinetic_energy}
+K(p_x, p_y, p_z) = \frac{p_x^2}{2m} + \frac{p_y^2}{2m} + \frac{p_z^2}{2m}.
+\end{equation}
+לעומת זאת, עבור פוטנציאל כללי $U(x, y, z)$ לא ניתן לרוב להעריך את האינטגרל~\eqref{eq:classical_Z_def} אנליטית. בדומה לפיתוח ההרמוני במוצקים (מודל איינשטיין ומודל דיביי), נניח כי האנרגיה הפוטנציאלית סביב נקודת שיווי המשקל היא אף היא \textbf{ריבועית} בקואורדינטות (בקואורדינטות העצמיות המלוכסנות):
+\begin{equation}
+\label{eq:quadratic_hamiltonian}
+H(x,y,z,p_x,p_y,p_z) = \frac{p_x^2}{2m} + \frac{p_y^2}{2m} + \frac{p_z^2}{2m} + A x^2 + B y^2 + C z^2,
+\end{equation}
+כאשר $A, B, C > 0$ הם קבועים חיוביים שרירותיים (ואין חשיבות להכנסת גורם $\frac{1}{2}$ לפניהם, כפי שיתברר מיד).
+
+הצבת ההמילטוניאן~\eqref{eq:quadratic_hamiltonian} בפונקציית החלוקה~\eqref{eq:classical_Z_def} הופכת את האקספוננט של הסכום למכפלה של שישה אקספוננטים בלתי תלויים, ולכן האינטגרל השש-ממדי מתפרק למכפלה של שישה אינטגרלים גאוסיים חד-ממדיים:
+\begin{align}
+\label{eq:Z_six_gaussians}
+Z &= \left(\frac{1}{h^{1/2}}\int_{-\infty}^{\infty} e^{-\beta \frac{p_x^2}{2m}}\,dp_x\right)
+     \left(\frac{1}{h^{1/2}}\int_{-\infty}^{\infty} e^{-\beta \frac{p_y^2}{2m}}\,dp_y\right)
+     \left(\frac{1}{h^{1/2}}\int_{-\infty}^{\infty} e^{-\beta \frac{p_z^2}{2m}}\,dp_z\right) \nonumber\\
+  &\quad\times
+     \left(\frac{1}{h^{1/2}}\int_{-\infty}^{\infty} e^{-\beta A x^2}\,dx\right)
+     \left(\frac{1}{h^{1/2}}\int_{-\infty}^{\infty} e^{-\beta B y^2}\,dy\right)
+     \left(\frac{1}{h^{1/2}}\int_{-\infty}^{\infty} e^{-\beta C z^2}\,dz\right).
+\end{align}
+לצורך חישוב כל אחד מששת הגורמים נשתמש בזהות האינטגרל הגאוסי הסטנדרטית (המאומתת מיד מול נרמול ההתפלגות הנורמלית $\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx = 1$ עבור $\lambda = \frac{1}{2}$):
+\begin{equation}
+\label{eq:gaussian_integral}
+\int_{-\infty}^{\infty} e^{-\lambda z^2}\,dz = \sqrt{\frac{\pi}{\lambda}}, \qquad \lambda > 0.
+\end{equation}
+עבור רכיב תנע יחיד מתקיים $\lambda = \frac{\beta}{2m}$, ולכן כל אינטגרל תנע תורם $\frac{1}{h^{1/2}}\sqrt{\frac{2\pi m}{\beta}}$; בדומה, אינטגרלי הקואורדינטות תורמים $\frac{1}{h^{1/2}}\sqrt{\frac{\pi}{A\beta}}$, $\frac{1}{h^{1/2}}\sqrt{\frac{\pi}{B\beta}}$ ו-$\frac{1}{h^{1/2}}\sqrt{\frac{\pi}{C\beta}}$. איחוד כל ששת הגורמים מניב:
+\begin{equation}
+\label{eq:Z_quadratic_result}
+Z = \frac{1}{h^3} \left(\sqrt{2\pi m}\right)^3 \sqrt{\frac{\pi^3}{ABC}} \cdot \frac{1}{\beta^3}.
+\end{equation}
+
+כעת נחשב את הלוגריתם של פונקציית החלוקה, שכן האנרגיה הפנימית היא $E = -\frac{\partial}{\partial \beta}\ln Z$ וקיבול החום הוא $C_V = \frac{\partial E}{\partial T}$. פירוק הלוגריתם של~\eqref{eq:Z_quadratic_result} מפריד במדויק בין קבוע שאינו תלוי בטמפרטורה לבין התלות ב-$\beta$:
+\begin{equation}
+\label{eq:lnZ_quadratic}
+\ln Z = \underbrace{\ln\!\left(\frac{1}{h^3}\left(\sqrt{2\pi m}\right)^3 \sqrt{\frac{\pi^3}{ABC}}\right)}_{\hebmath{קבוע בלתי תלוי בטמפרטורה}} - 3\ln\beta.
+\end{equation}
+בעת הגזירה לפי $\beta$ נעלם האיבר הקבוע לחלוטין — ולכן המסה $m$, קבועי הקפיץ $A, B, C$ ואפילו גודל התא $h$ במרחב הפאזה אינם משפיעים כלל על האנרגיה הפנימית ועל קיבול החום:
+\begin{equation}
+\label{eq:E_CV_single_particle}
+E = -\frac{\partial}{\partial \beta}\ln Z = -\frac{\partial}{\partial \beta}\left(-3\ln\beta\right) = \frac{3}{\beta} = 3 k_B T
+\quad\Longrightarrow\quad
+C_V = \frac{\partial E}{\partial T} = 3 k_B.
+\end{equation}
+עבור מוצק תלת-ממדי המורכב מ-$N$ חלקיקים בלתי מצומדים (או $3N$ פונונים בלתי תלויים), הכפלת~\eqref{eq:E_CV_single_particle} ב-$N$ משחזרת במדויק את חוק דולונג–פטי: $E = 3 N k_B T$ ו-$C_V = 3 N k_B$.
+
+\subsection[תרומת דרגת חופש בודדת ומשפט החלוקה השווה]{תרומת דרגת חופש בודדת ומשפט החלוקה השווה\tsfifteen{00:45:35}}
+
+כדי לבודד את מקור המספר $3$ במשוואה~\eqref{eq:E_CV_single_particle}, נבחן גורם יחיד במכפלה~\eqref{eq:Z_six_gaussians} — דרגת חופש אחת בלבד במרחב הפאזה (קינטית או פוטנציאלית), למשל $Z_1 = \frac{1}{h^{1/2}}\sqrt{\frac{2\pi m}{\beta}}$. הלוגריתם שלה הוא:
+\begin{equation}
+\label{eq:lnZ1_single_dof}
+\ln Z_1 = \ln\!\left(\frac{1}{h^{1/2}}\sqrt{2\pi m}\,\beta^{-1/2}\right) = \ln\!\left(\frac{1}{h^{1/2}}\sqrt{2\pi m}\right) - \frac{1}{2}\ln\beta.
+\end{equation}
+גזירה לפי $\beta$ ולפי $T$ מעניקה את התרומה של אותה דרגת חופש בודדת לאנרגיה הממוצעת ולקיבול החום:
+\begin{equation}
+\label{eq:E1_CV1}
+E_1 = -\frac{\partial}{\partial \beta}\ln Z_1 = \frac{1}{2\beta} = \frac{1}{2}k_B T,
+\qquad
+C_{V,1} = \frac{\partial E_1}{\partial T} = \frac{1}{2}k_B.
+\end{equation}
+מכיוון שכל אחד מששת האינטגרלים הגאוסיים ב-\eqref{eq:Z_six_gaussians} מכיל $\beta^{-1/2}$, שלוש דרגות החופש של התנע ($p_x, p_y, p_z$) תורמות יחד $3 \times \frac{1}{2}k_B = \frac{3}{2}k_B$, ושלוש דרגות החופש המרחביות ($x, y, z$) באנרגיה הפוטנציאלית הריבועית תורמות עוד $3 \times \frac{1}{2}k_B = \frac{3}{2}k_B$, כך שסך הכול $C_V = \sum_{j=1}^{6} C_{V,j} = 6 \cdot \frac{1}{2}k_B = 3k_B$. זהו הפתרון המלא לפער בפקטור $2$ שעלה בסיום מודל דיביי: במרחב הפאזה יש להפריד בין דרגות החופש הקינטיות (רכיבי התנע) לדרגות החופש הפוטנציאליות (הקואורדינטות), וכל אחת מהן תורמת שווה בשווה לאנרגיה התרמית.
+
+\begin{defbox}[breakable=false]{משפט החלוקה השווה (\textenglish{Equipartition Theorem})}
+במערכת קלאסית בשיווי משקל תרמי בטמפרטורה $T$, כל דרגת חופש במרחב הפאזה המופיעה בהמילטוניאן כאיבר ריבועי בלתי תלוי (קינטי כגון $\frac{p_\alpha^2}{2m}$ או פוטנציאלי כגון $A x^2$) תורמת באופן אוניברסלי לאנרגיה הממוצעת ולקיבול החום, בהתאמה:
+\[
+\langle E_1 \rangle = \frac{1}{2} k_B T,
+\qquad
+C_{V,1} = \frac{1}{2} k_B.
+\]
+תוצאה זו אינה תלויה במקדם האיבר הריבועי (מסה, קבוע קפיץ) ואינה תלויה בקבוע הנרמול $h$, וקובעת את סקאלת האנרגיה התרמית $k_B T$ כמדד האופייני לתנודה תרמית של כל דרגת חופש קלאסית.
+\end{defbox}
+
+\begin{aibox}[breakable=false]{הכללה לאיבר חזקתי כללי $\alpha |q|^s$ ומגבלות המשפט}
+מדוע דווקא המקדם $\frac{1}{2}$ מופיע במשפט החלוקה השווה? נתבונן בדרגת חופש קלאסית כללית בעלת אנרגיה $\varepsilon(q) = \alpha |q|^s$ ($s > 0$, $\alpha > 0$) על תחום אינסופי $(-\infty, \infty)$. על-ידי החלפת המשתנה חסרת הממד $y = (\beta\alpha)^{1/s} q$, מקבלים:
+\[
+Z_1(\beta) = \frac{1}{h^{1/2}} \int_{-\infty}^{\infty} e^{-\beta \alpha |q|^s}\,dq
+= \frac{1}{h^{1/2}(\beta\alpha)^{1/s}} \int_{-\infty}^{\infty} e^{-|y|^s}\,dy
+= \mathrm{const}\cdot \beta^{-1/s}.
+\]
+מכאן נובע מיידית כי $\ln Z_1 = \mathrm{const} - \frac{1}{s}\ln\beta$, ולכן:
+\[
+\langle \alpha |q|^s \rangle = -\frac{\partial}{\partial \beta}\ln Z_1 = \frac{1}{s\beta} = \frac{k_B T}{s},
+\qquad
+C_{V,1} = \frac{k_B}{s}.
+\]
+עבור איבר ריבועי ($s = 2$) מתקבלת אפוא $\frac{1}{2}k_B T$, בעוד שעבור חלקיק אולטרה-יחסותי ($\varepsilon = c|p|$, $s = 1$) כל רכיב תנע תורם $k_B T$. בנוסף, תקפות המשפט מותנית בכך שתחום האינטגרציה הוא בלתי חסום (או שהאינטגרנד דועך זניחית על השפה) ובכך שהטמפרטורה גבוהה דייה להצדקת הקירוב הקלאסי ($k_B T \gg \hbar\omega$, כפי שראינו בהשוואה למודל דיביי).
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 2: IDEAL GAS & GIBBS PARADOX
+% ==============================================================================
+\clearpage
+\section{הגז האידיאלי הקלאסי ופרדוקס גיבס}
+
+לאחר הצלחתה של פונקציית החלוקה הקלאסית בהסברת משפט החלוקה השווה וחוק דולונג–פטי, נבחן את יישומה במערכת הפיזיקלית הפשוטה ביותר: גז אידיאלי של $N$ חלקיקים חסרי אינטראקציה בקופסה בנפח $V$. להפתעתנו, היישום הישיר חושף סתירה יסודית בעקרון האקסטנסיביות התרמודינמית — \textbf{פרדוקס גיבס (\textenglish{Gibbs Paradox})} — שפתרונו המלא מוליך במישרין אל מכניקת הקוונטים והסטטיסטיקה הקוונטית.
+
+\subsection[פונקציית החלוקה הנאיבית של גז אידיאלי וכשל האקסטנסיביות]{פונקציית החלוקה הנאיבית של גז אידיאלי וכשל האקסטנסיביות\tsfifteen{00:52:25}}
+
+נתבונן בגז אידיאלי בן $N$ חלקיקים זהים במסה $m$ הכלואים בתוך קופסה בנפח $V$. מכיוון שאין אינטראקציות בין החלקיקים, האנרגיה הפוטנציאלית בתוך הקופסה מתאפסת והאינטראקציה היחידה היא עם דפנות הקופסה, המבוטאת כתנאי שפה המגבילים את אינטגרציית המיקום לנפח $V$. מכיוון שהחלקיקים בלתי תלויים והאנרגיה הכוללת היא סכום האנרגיות הקינטיות שלהם, נחשב תחילה את פונקציית החלוקה של חלקיק יחיד $Z_1$:
+\begin{align}
+\label{eq:ideal_gas_Z1}
+Z_1 &= \frac{1}{h^3} \iiint_{V} dx\,dy\,dz \int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty} e^{-\beta\left(\frac{p_x^2}{2m} + \frac{p_y^2}{2m} + \frac{p_z^2}{2m}\right)}\,dp_x\,dp_y\,dp_z \nonumber\\
+    &= \frac{V}{h^3} \left(\int_{-\infty}^{\infty} e^{-\beta\frac{p_x^2}{2m}}\,dp_x\right)
+       \left(\int_{-\infty}^{\infty} e^{-\beta\frac{p_y^2}{2m}}\,dp_y\right)
+       \left(\int_{-\infty}^{\infty} e^{-\beta\frac{p_z^2}{2m}}\,dp_z\right)
+    = \frac{V}{h^3}\left(\frac{2\pi m}{\beta}\right)^{3/2}.
+\end{align}
+בהפעלה נאיבית של משפט הפקטוריזציה עבור $N$ חלקיקים בלתי תלויים וזהים, נקבל:
+\begin{equation}
+\label{eq:ideal_gas_Z_naive}
+Z_{\mathrm{naive}} = Z_1^N = \frac{V^N}{h^{3N}} \left(\frac{2\pi m}{\beta}\right)^{3N/2}.
+\end{equation}
+נחשב מכאן את האנרגיה החופשית של הלמהולץ, $F = -\frac{1}{\beta}\ln Z$:
+\begin{equation}
+\label{eq:ideal_gas_F_naive}
+F_{\mathrm{naive}} = -\frac{1}{\beta}\ln\!\left[\frac{V^N}{h^{3N}}\left(\frac{2\pi m}{\beta}\right)^{3N/2}\right]
+= -\frac{N}{\beta}\ln\!\left[\frac{V}{h^3}\left(\frac{2\pi m}{\beta}\right)^{3/2}\right].
+\end{equation}
+
+בחינת משוואה~\eqref{eq:ideal_gas_F_naive} חושפת כשל חמור בעקרון היסודי ביותר של התרמודינמיקה — \textbf{אקסטנסיביות (\textenglish{extensivity})}. אם מכפילים את גודל המערכת בפקטור $\lambda$ (למשל $\lambda = 2$), כך ש-$N \to \lambda N$ ו-$V \to \lambda V$ בטמפרטורה קבועה, הפוטנציאל התרמודינמי $F$ חייב לגדול בדיוק באותו פקטור: $F(\lambda N, \lambda V, T) = \lambda F(N, V, T)$. ואולם הצבת $(2N, 2V)$ ב-\eqref{eq:ideal_gas_F_naive} מניבה:
+\begin{equation}
+\label{eq:F_nonextensive}
+F_{\mathrm{naive}}(2N, 2V, T) = -\frac{2N}{\beta}\ln\!\left[\frac{2V}{h^3}\left(\frac{2\pi m}{\beta}\right)^{3/2}\right]
+= 2 F_{\mathrm{naive}}(N, V, T) - \frac{2N}{\beta}\ln 2 \neq 2 F_{\mathrm{naive}}(N, V, T).
+\end{equation}
+הופעת הנפח $V$ בתוך הלוגריתם ללא חלוקה ב-$N$ שוברת את האקסטנסיביות (וקבוע פלאנק $h$ אינו יכול לתקן זאת, שכן הוא קבוע אוניברסלי שאינו תלוי בגודל המערכת).
+
+\subsection[תיקון גיבס ($\frac{1}{N!}$), קירוב סטירלינג והפרדוקס הקלאסי]{תיקון גיבס ($\frac{1}{N!}$), קירוב סטירלינג והפרדוקס הקלאסי\tsfifteen{01:05:35}}
+
+כדי להשיב לאנרגיה החופשית את האקסטנסיביות, יש לדאוג לכך שבתוך הלוגריתם יופיע הגודל האינטנסיבי $V/N$ (הנפח הממוצע לחלקיק) במקום $V$. לשם כך אין די בהחדרת $N$ באופן שרירותי בסוף החישוב; יש לתקן את ההגדרה המושגית של פונקציית החלוקה עצמה. גיבס הציע לחלק את פונקציית החלוקה הנאיבית~\eqref{eq:ideal_gas_Z_naive} בפקטור $N!$:
+\begin{equation}
+\label{eq:ideal_gas_Z_gibbs}
+Z = \frac{1}{N!} Z_1^N = \frac{1}{N!}\,\frac{V^N}{h^{3N}}\left(\frac{2\pi m}{\beta}\right)^{3N/2}.
+\end{equation}
+נחשב מחדש את האנרגיה החופשית $F = -\frac{1}{\beta}\ln Z$ תוך שימוש ב\textbf{קירוב סטירלינג (\textenglish{Stirling's approximation})} עבור $N$ גדול, $\ln(N!) \approx N\ln N - N$:
+\begin{align}
+\label{eq:ideal_gas_F_gibbs}
+F &= -\frac{1}{\beta}\left[\ln\!\left(\frac{V^N}{h^{3N}}\left(\frac{2\pi m}{\beta}\right)^{3N/2}\right) - \ln(N!)\right] \nonumber\\
+  &\approx -\frac{1}{\beta}\left[N\ln\!\left(\frac{V}{h^3}\left(\frac{2\pi m}{\beta}\right)^{3/2}\right) - N\ln N + N\right] \nonumber\\
+  &= -\frac{N}{\beta}\left[\ln\!\left(\frac{V}{N h^3}\left(\frac{2\pi m}{\beta}\right)^{3/2}\right) + 1\right].
+\end{align}
+כעת האקסטנסיביות משוחזרת במלואה: תחת שינוי סקאלה $N \to \lambda N$ ו-$V \to \lambda V$, היחס $\frac{V}{N}$ נשמר אינווריאנטי, האיבר $+1$ אינו משתנה, ולכן $F(\lambda N, \lambda V, T) = \lambda F(N, V, T)$.
+
+\begin{aibox}[breakable=false]{גזירת משוואת המצב, האנרגיה ואנטרופיית סאקור–טטרודה מ-$F$}
+מתוך האנרגיה החופשית האקסטנסיבית~\eqref{eq:ideal_gas_F_gibbs} (כאשר $\beta^{-1} = k_B T$) ניתן לשחזר מיד את כל התרמודינמיקה של הגז האידיאלי:
+\begin{itemize}
+  \item \textbf{לחץ ומשוואת המצב:} $P = -\left(\frac{\partial F}{\partial V}\right)_{T,N} = \frac{N k_B T}{V} \iff PV = N k_B T$.
+  \item \textbf{אנרגיה פנימית וקיבול חום:} $E = -\left(\frac{\partial \ln Z}{\partial \beta}\right)_{V,N} = \frac{3}{2}N k_B T \implies C_V = \frac{3}{2}N k_B$ (תואם למשפט החלוקה השווה לשלוש דרגות חופש קינטיות לחלקיק).
+  \item \textbf{אנטרופיה (נוסחת סאקור–טטרודה):} $S = -\left(\frac{\partial F}{\partial T}\right)_{V,N} = N k_B\left[\ln\!\left(\frac{V}{N h^3}\left(2\pi m k_B T\right)^{3/2}\right) + \frac{5}{2}\right]$, שהיא אקסטנסיבית לחלוטין (ואילו ללא פקטור $1/N!$ הייתה מתקבלת עלייה לא פיזיקלית באנטרופיה בעת ערבוב שני גזים זהים).
+\end{itemize}
+\end{aibox}
+
+אולם ההצלחה המתמטית של החלוקה בפקטור $N!$ אינה פותרת את הבעיה הפיזיקלית, אלא מחדדת אותה ל\textbf{פרדוקס אמיתי}. הטיעון האינטואיטיבי של גיבס היה \textbf{ספירת יתר של תמורות חלקיקים זהים}: אם בתוך הקופסה נמצאים שני חלקיקים מובחנים (למשל אדום וכחול), החלפת מיקומיהם יוצרת מצב מיקרוסקופי חדש. לעומת זאת, אם כל $N$ החלקיקים זהים, החלפתם זו בזו אינה משנה את מצב המערכת, ולכן האינטגרל הקלאסי ספר כל תצורה $N!$ פעמים ויש לחלק בפקטור $N!$.
+
+הסתירה היא ש\textbf{במכניקה קלאסית טיעון זה אינו קביל}: גם כאשר שני חלקיקים זהים לחלוטין בכל תכונותיהם הפיזיקליות, ניתן לתייג אותם ברגע התחלתי ("חלקיק $1$" ו"חלקיק $2$") ולעקוב באופן רציף ומדויק אחר מסלוליהם הדטרמיניסטיים בזמן. אם כעבור זמן מה החליפו השניים מקומות, המערכת עברה לתצורה שונה הניתנת להבחנה חד-משמעית על-ידי מעקב אחר המסלולים. כך נוצר הפרדוקס: הפורמליזם הקלאסי \emph{חייב} לחלק בפקטור $N!$ כדי לקיים אקסטנסיביות, אך חוקי המכניקה הקלאסית מתירים מעקב אחר חלקיקים ולכן אוסרים להצדיק חלוקה זו.
+
+המוצא מן הפרדוקס חורג מן הפיזיקה הקלאסית ונעוץ ב\textbf{מכניקת הקוונטים}: על-פי עקרון אי-הוודאות ($\Delta x\,\Delta p \geq \hbar/2$), לחלקיקים קוונטיים \textbf{אין מסלולים מוגדרים}. גם אם נזהה ברגע נתון מיקום של שני חלקיקים זהים, כעבור פרק זמן אינפיניטסימלי פונקציות הגל שלהם מתפשטות וחופפות, ולא קיימת שום דרך עקרונית לדעת מיהו מי. חלקיקים זהים במכניקת הקוונטים הם אפוא \textbf{בלתי ניתנים להבחנה (\textenglish{indistinguishable})} באופן מהותי.
+
+\subsection[פתרון פרדוקס גיבס באמצעות סטטיסטיקה קוונטית]{פתרון פרדוקס גיבס באמצעות סטטיסטיקה קוונטית\tssixteen{00:03:01}}
+
+כדי לראות במדויק מדוע החלוקה בפקטור $N!$ פועלת היטב בתיאור הקלאסי — ומתי היא נשברת — נבחן מערכת פשוטה של \textbf{שני חלקיקים ($N=2$) ושני תאים (מצבים, $M=2$)} תחת שלוש סטטיסטיקות שונות (איור~\ref{fig:gibbs_two_boxes}):
+\begin{enumerate}
+  \item \textbf{נקודת מבט קלאסית (חלקיקים מובחנים $1, 2$):} ישנם $2^2 = 4$ מצבים: $(1|2)$, $(2|1)$, $(1,2|\varnothing)$ ו-$(\varnothing|1,2)$.
+  \item \textbf{בוזונים (קוונטיים בלתי מובחנים, ללא הגבלת אכלוס):} אין לחלקיקים תוויות, ולכן ישנם $3$ מצבים בלבד: $(\bullet|\bullet)$, $(\bullet\bullet|\varnothing)$ ו-$(\varnothing|\bullet\bullet)$.
+  \item \textbf{פרמיונים (קוונטיים בלתי מובחנים, תחת עקרון האיסור של פאולי):} שני חלקיקים אינם יכולים לאכלס אותו תא, ולכן קיים מצב $1$ בלבד: $(\bullet|\bullet)$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.80]
+  % Helper style for boxes
+  \tikzset{
+    p1/.style={circle, draw=navy, fill=navy!15, inner sep=1.1pt, font=\scriptsize\bfseries, text=navy},
+    p2/.style={circle, draw=burgundy, fill=burgundy!15, inner sep=1.1pt, font=\scriptsize\bfseries, text=burgundy},
+    pb/.style={circle, draw=navy, fill=navy!75, inner sep=2.0pt},
+    pf/.style={circle, draw=burgundy, fill=burgundy!75, inner sep=2.0pt}
+  }
+
+  % Column headers
+  \node[font=\small\bfseries, text=burgundy] at (0, 2.95) {\texthebrew{פרמיונים (קוונטי)}};
+  \node[font=\small\bfseries, text=slate] at (4.5, 2.95) {\texthebrew{קלאסי (מובחנים)}};
+  \node[font=\small\bfseries, text=navy] at (9.0, 2.95) {\texthebrew{בוזונים (קוונטי)}};
+
+  % --- FERMIONS (1 state) ---
+  \draw[slate!80, thick] (-0.95, 1.95) rectangle (0.95, 2.55);
+  \draw[slate!80, thick] (0, 1.95) -- (0, 2.55);
+  \node[pf] at (-0.47, 2.25) {};
+  \node[pf] at (0.47, 2.25) {};
+  \node[font=\footnotesize, text=burgundy] at (0, -0.45) {\texthebrew{מצב $1$}};
+  \node[font=\footnotesize, text=slate] at (0, -0.88) {\texthebrew{(גבול $T$ גבוה: $1$)}};
+
+  % --- CLASSICAL (4 states, bottom 2 crossed out at high T) ---
+  \draw[slate!80, thick] (3.55, 1.95) rectangle (5.45, 2.55);
+  \draw[slate!80, thick] (4.50, 1.95) -- (4.50, 2.55);
+  \node[p1] at (4.02, 2.25) {1};
+  \node[p2] at (4.98, 2.25) {2};
+
+  \draw[slate!80, thick] (3.55, 1.28) rectangle (5.45, 1.88);
+  \draw[slate!80, thick] (4.50, 1.28) -- (4.50, 1.88);
+  \node[p2] at (4.02, 1.58) {2};
+  \node[p1] at (4.98, 1.58) {1};
+
+  \draw[slate!80, thick] (3.55, 0.61) rectangle (5.45, 1.21);
+  \draw[slate!80, thick] (4.50, 0.61) -- (4.50, 1.21);
+  \node[p1] at (3.83, 0.91) {1};
+  \node[p2] at (4.22, 0.91) {2};
+
+  \draw[slate!80, thick] (3.55, -0.06) rectangle (5.45, 0.54);
+  \draw[slate!80, thick] (4.50, -0.06) -- (4.50, 0.54);
+  \node[p1] at (4.78, 0.24) {1};
+  \node[p2] at (5.17, 0.24) {2};
+
+  % Cross out bottom two classical states (double occupancy)
+  \draw[ochre, very thick] (3.45, -0.10) -- (5.55, 1.24);
+  \draw[ochre, very thick] (3.45, 1.24) -- (5.55, -0.10);
+
+  \node[font=\footnotesize, text=black] at (4.50, -0.45) {\texthebrew{$4$ מצבים; בגבול $T$ גבוה: $2$}};
+  \node[font=\footnotesize, text=ochre] at (4.50, -0.88) {\texthebrew{תיקון גיבס: $2/2! = 1$}};
+
+  % --- BOSONS (3 states, bottom 2 crossed out at high T) ---
+  \draw[slate!80, thick] (8.05, 1.95) rectangle (9.95, 2.55);
+  \draw[slate!80, thick] (9.00, 1.95) -- (9.00, 2.55);
+  \node[pb] at (8.52, 2.25) {};
+  \node[pb] at (9.48, 2.25) {};
+
+  \draw[slate!80, thick] (8.05, 1.28) rectangle (9.95, 1.88);
+  \draw[slate!80, thick] (9.00, 1.28) -- (9.00, 1.88);
+  \node[pb] at (8.36, 1.58) {};
+  \node[pb] at (8.68, 1.58) {};
+
+  \draw[slate!80, thick] (8.05, 0.61) rectangle (9.95, 1.21);
+  \draw[slate!80, thick] (9.00, 0.61) -- (9.00, 1.21);
+  \node[pb] at (9.32, 0.91) {};
+  \node[pb] at (9.64, 0.91) {};
+
+  % Cross out bottom two boson states
+  \draw[ochre, very thick] (7.95, 0.57) -- (10.05, 1.91);
+  \draw[ochre, very thick] (7.95, 1.91) -- (10.05, 0.57);
+
+  \node[font=\footnotesize, text=navy] at (9.00, -0.45) {\texthebrew{$3$ מצבים; בגבול $T$ גבוה: $1$}};
+  \node[font=\footnotesize, text=slate] at (9.00, -0.88) {\texthebrew{(אכלוס כפול זניח)}};
+\end{tikzpicture}
+\end{english}
+\caption{השוואת ספירת המצבים של שני חלקיקים בשני תאים: בטמפרטורות נמוכות שלוש הסטטיסטיקות נבדלות ($1$ לפרמיונים, $3$ לבוזונים, ו-$4/2!=2$ לתיקון גיבס). בגבול הטמפרטורות הגבוהות וריבוי המצבים ($M \gg N^2$), ההסתברות לשני חלקיקים באותו תא (השורות המחוקות בכתום) זניחה, ואז פרמיונים ($1$), בוזונים ($1$) וחלקיקים קלאסיים עם תיקון גיבס ($2/2! = 1$) מתלכדים בדיוק.}
+\label{fig:gibbs_two_boxes}
+\end{figure}
+
+במערכת קטנה של שני תאים בלבד, תיקון גיבס מניב $4/2! = 2$ — מספר שאינו מתאים לא לבוזונים ($3$) ולא לפרמיונים ($1$), וכביכול נראה כ"פשרה" שרירותית ביניהם. ואולם בטבע כל חלקיק הוא בוזון או פרמיון (בהתאם לסימטריית פונקציית הגל תחת החלפת חלקיקים). הפתרון האמיתי מתגלה במערכת גדולה בטמפרטורה גבוהה מספיק, שבה מספר המצבים האנרגטיים הנגישים $M$ גדול בהרבה ממספר החלקיקים ($M \gg N^2$): במשטר דליל זה, \textbf{ההסתברות ששני חלקיקים יאכלסו בדיוק אותו מצב חד-חלקיקי שואפת לאפס}. כאשר מזניחים את המצבים בעלי אכלוס כפול (המחוקים באיור~\ref{fig:gibbs_two_boxes}):
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item לפרמיונים נותר מצב $1$ (ממילא אכלוס כפול אסור).
+  \item לבוזונים נותר מצב אפקטיבי $1$ (המצבים עם שני חלקיקים באותו תא זניחים הסתברותית).
+  \item לחלקיקים קלאסיים מובחנים נותרים $2$ מצבים בלבד (התמורות של שני חלקיקים בתאים שונים), והפעלת תיקון גיבס מניבה $2/2! = 1$ — \textbf{זהה במדויק הן לבוזונים והן לפרמיונים}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.83\textwidth]{figures/fig_gibbs_dilute_limit.pdf}
+\end{english}
+\caption{התכנסות הסטטיסטיקות הקוונטיות אל הספירה הקלאסית עם תיקון גיבס בגבול ריבוי המצבים: (a) עבור $N=2$ חלקיקים ב-$M$ מצבים, היחסים $\Omega_{\mathrm{BE}}/\Omega_{\mathrm{G}} = 1 + \frac{1}{M}$ (כחול) ו-$\Omega_{\mathrm{FD}}/\Omega_{\mathrm{G}} = 1 - \frac{1}{M}$ (אדום מקווקו) נבדלים בחריפות ב-$M=2$ אך מתכנסים יחד ל-$1$ ככל ש-$M$ גדל. (b) ההסתברות ש-$N$ חלקיקים יאכלסו מצבים נפרדים זה מזה, $P_{\mathrm{distinct}} = \Omega_{\mathrm{FD}}/\Omega_{\mathrm{G}}$, שואפת ל-$1$ באופן אוניברסלי כאשר $M/N^2 \gg 1$ (מוצג עבור $N=2$ בכחול, $N=5$ בכתום קו-נקודה ו-$N=10$ באדום מקווקו).}
+\label{fig:gibbs_dilute_limit}
+\end{figure}
+
+התלכדות כמותית זו מודגמת באיור~\ref{fig:gibbs_dilute_limit}: עבור $N$ חלקיקים המתפלגים ב-$M$ מצבים, מספר המצבים הבוזוני הוא $\Omega_{\mathrm{BE}} = \binom{M+N-1}{N}$, מספר המצבים הפרמיוני הוא $\Omega_{\mathrm{FD}} = \binom{M}{N}$, והספירה הקלאסית עם תיקון גיבס היא $\Omega_{\mathrm{G}} = \frac{M^N}{N!}$. לכל $M$ מתקיים $\Omega_{\mathrm{FD}} < \Omega_{\mathrm{G}} < \Omega_{\mathrm{BE}}$, אך בגבול הדליל $M \gg N^2$ (טמפרטורות גבוהות דיין, שיכולות במקרים רבים להיות גם עשרות קלווין בהתאם לחומר) שני היחסים שואפים לאחדות:
+\begin{equation}
+\label{eq:dilute_convergence}
+\frac{\Omega_{\mathrm{FD}}}{\Omega_{\mathrm{G}}} = \prod_{j=0}^{N-1}\!\left(1 - \frac{j}{M}\right) \xrightarrow[M \gg N^2]{} 1,
+\qquad
+\frac{\Omega_{\mathrm{BE}}}{\Omega_{\mathrm{G}}} = \prod_{j=0}^{N-1}\!\left(1 + \frac{j}{M}\right) \xrightarrow[M \gg N^2]{} 1.
+\end{equation}
+מכאן נגזר גם גבול התקפות של הסטטיסטיקה הקלאסית: בטמפרטורות נמוכות (צפיפות גבוהה במרחב המצבים, $M \sim N$) אין עוד מקום לתיקון גיבס הקלאסי, ויש לטפל במפורש בסטטיסטיקה קוונטית (בוזונים מול פרמיונים).
+
+% ==============================================================================
+% CHAPTER 3: QUANTUM STATISTICS CONSTRAINTS & BOLTZMANN ENTROPY
+% ==============================================================================
+\clearpage
+\section{מעבר לסטטיסטיקה קוונטית והאנטרופיה של בולצמן}
+
+הבנת פתרונו הקוונטי של פרדוקס גיבס מעבירה אותנו במישרין אל תחום \textbf{הסטטיסטיקה הקוונטית (\textenglish{Quantum Statistics})}. פרק זה מציג תחילה את המכשול הטכני המהותי שבו נתקל הצבר הקאנוני מול חלקיקים קוונטיים — עקרון האיסור של פאולי כאילוץ קשיח השובר את הפקטוריזציה — ולאחר מכן מניח את היסוד לשיטה כללית לבניית צברים חדשים באמצעות גזירה ישירה של האנטרופיה המיקרוסקופית של בולצמן מתוך התפשטות גז אידיאלי.
+
+\subsection[עקרון האיסור של פאולי כאילוץ קשיח וכשל הפקטוריזציה הקאנונית]{עקרון האיסור של פאולי כאילוץ קשיח וכשל הפקטוריזציה הקאנונית\tssixteen{00:13:38}}
+
+נתבונן במערכת קוונטית פשוטה בעלת שלוש רמות אנרגיה חד-חלקיקיות $\epsilon_1 < \epsilon_2 < \epsilon_3$, שבה נתונים $N = 2$ \textbf{פרמיונים} בעלי אותו ספין (ללא כל כוחות אינטראקציה פיזיקליים ביניהם). כפי שממחיש איור~\ref{fig:pauli_three_levels}, ברגע שממקמים פרמיון אחד ברמת היסוד $\epsilon_1$, \textbf{עקרון האיסור של פאולי (\textenglish{Pauli Exclusion Principle})} אוסר באופן מוחלט להציב את הפרמיון השני באותה רמה, ומגביל אותו אך ורק ל-$\epsilon_2$ או ל-$\epsilon_3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.82, >=Stealth]
+  \draw[->, thick, slate] (0,0) -- (0,3.1) node[above, text=black] {$E$};
+
+  % Three energy levels
+  \draw[navy, thick] (-0.15,0.7) -- (3.8,0.7);
+  \node[left, text=black] at (-0.20,0.7) {$\epsilon_1$};
+  \draw[navy, thick] (-0.15,1.65) -- (3.8,1.65);
+  \node[left, text=black] at (-0.20,1.65) {$\epsilon_2$};
+  \draw[navy, thick] (-0.15,2.55) -- (3.8,2.55);
+  \node[left, text=black] at (-0.20,2.55) {$\epsilon_3$};
+
+  % Occupied fermion in epsilon_1 (spin up)
+  \draw[burgundy, very thick, fill=burgundy!18] (1.15,0.7) circle (0.24);
+  \draw[->, burgundy, very thick] (1.15,0.36) -- (1.15,1.12);
+  \node[below, font=\footnotesize, text=burgundy] at (1.15,0.28) {\texthebrew{חלקיק 1 (תפוס)}};
+
+  % Forbidden second particle in epsilon_1
+  \draw[slate, dashed, thick] (2.55,0.7) circle (0.24);
+  \draw[burgundy, very thick] (2.30,0.45) -- (2.80,0.95);
+  \draw[burgundy, very thick] (2.30,0.95) -- (2.80,0.45);
+  \node[right, font=\footnotesize, text=burgundy] at (3.95,0.7) {\texthebrew{אסור (עקרון פאולי)}};
+
+  % Allowed options for particle 2 in epsilon_2 or epsilon_3
+  \draw[navy, thick, dashed, fill=navy!10] (2.55,1.65) circle (0.24);
+  \draw[->, navy, thick] (2.55,1.35) -- (2.55,2.00);
+  \draw[navy, thick, dashed, fill=navy!10] (2.55,2.55) circle (0.24);
+  \draw[->, navy, thick] (2.55,2.25) -- (2.55,2.90);
+  \node[right, font=\footnotesize, text=navy] at (3.95,2.10) {\texthebrew{מצבים מותרים לחלקיק 2}};
+  \draw[navy, decorate, decoration={brace, amplitude=5pt}] (3.85,2.75) -- (3.85,1.45);
+\end{tikzpicture}
+\end{english}
+\caption{שני פרמיונים שווי-ספין במערכת בת שלוש רמות ($\epsilon_1, \epsilon_2, \epsilon_3$): אכלוס רמת היסוד $\epsilon_1$ על-ידי חלקיק אחד חוסם אותה לחלוטין בפני החלקיק השני (אדום) ומצמצם את המצבים המותרים לו ל-$\epsilon_2$ או $\epsilon_3$ בלבד (כחול). אילוץ קשיח זה שובר את אי-התלות בין החלקיקים ואת הפקטוריזציה הקאנונית.}
+\label{fig:pauli_three_levels}
+\end{figure}
+
+משמעות התופעה דרמטית: \textbf{גם בהיעדר כל כוח פיזיקלי בין הפרמיונים, עקרון פאולי מתפקד כאינטראקציה אפקטיבית חזקה לאינסוף} — אילוץ קומבינטורי קשיח שאוסר להפריד את המערכת לחלקיקים בלתי תלויים. במצב זה הפקטוריזציה הקאנונית ($Z \neq Z_1^N$ או $\frac{1}{N!}Z_1^N$) קורסת לחלוטין, ועבור מערכת מקרוסקופית מרובת רמות וחלקיקים חישוב ישיר בצבר הקאנוני תחת מספר חלקיקים קבוע $N$ הופך לבעיה קומבינטורית בלתי פתירה אנליטית.
+
+הפתרון האסטרטגי מקביל בדיוק למעבר שביצענו בעבר מן הצבר המיקרו-קאנוני אל הצבר הקאנוני:
+\begin{itemize}
+  \item בצבר המיקרו-קאנוני, אילוץ ה\textbf{אנרגיה הקבועה} יצר קומבינטוריקה בלתי אפשרית; עקפנו אותו על-ידי הרפיית האילוץ — המערכת הורשתה להחליף אנרגיה עם אמבט חום כך שרק האנרגיה ה\emph{ממוצעת} קבועה.
+  \item בצבר הקאנוני לסטטיסטיקה קוונטית, אילוץ \textbf{מספר החלקיקים הקבוע $N$} הוא שמחייב לזכור בכל רגע אילו רמות כבר תפוסות; נעקוף אותו על-ידי הרפיית שימור מספר החלקיקים — המערכת תוכל להחליף גם חלקיקים, כך שרק המספר ה\emph{ממוצע} שלהם קבוע.
+\end{itemize}
+במקום לפתח אד-הוק צבר יחיד לבעיה זו, נפתח כעת מנגנון כללי ואוניברסלי המבוסס על \textbf{האנטרופיה ועקרון מקסימום האנטרופיה}, שיאפשר לגזור כל צבר סטטיסטי תחת כל קבוצת אילוצים.
+
+\subsection[התפשטות איזותרמית של גז אידיאלי וגזירת האנטרופיה של בולצמן]{התפשטות איזותרמית של גז אידיאלי וגזירת האנטרופיה של בולצמן\tssixteen{00:24:25}}
+
+עד כה פגשנו את האנטרופיה $S$ בשני הקשרים נפרדים: ראשית כגודל תרמודינמי מופשט בחוק הראשון והשני של התרמודינמיקה ($dE = T\,dS - P\,dV$, עקרון מקסימום האנטרופיה וקעירות $S$), ושנית בנוסחת בולצמן לצבר המיקרו-קאנוני $S = k_B \ln \Omega$, שהוצגה בתחילה מטיעוני אקסטנסיביות בלבד. לודוויג בולצמן הראה כיצד לגזור נוסחה זו ישירות ומדויקת מתוך התפשטות של גז אידיאלי.
+
+נחלץ מן החוק הראשון $dE = T\,dS - P\,dV$ את הדיפרנציאל של האנטרופיה, ובעזרת $dE = C_V\,dT$ (עבור גז אידיאלי שבו $E = E(T)$ בלבד) נקבל:
+\begin{equation}
+\label{eq:dS_thermo}
+dS = \frac{1}{T}\,dE + \frac{P}{T}\,dV = \frac{C_V}{T}\,dT + \frac{P}{T}\,dV.
+\end{equation}
+נתבונן כעת במכל בנפח כולל $V_2$ שבו גז אידיאלי בן $N$ חלקיקים תחום תחילה במחיצה בחלק השמאלי שנפחו $V_1 < V_2$ (איור~\ref{fig:isothermal_expansion}). מסירים את המחיצה ומניחים לגז להתפשט באופן \textbf{איזותרמי} ($T = \mathrm{const}$, כלומר $dT = 0$) עד שהוא ממלא את הנפח $V_2$. בהצבת משוואת המצב של גז אידיאלי $P = \frac{N k_B T}{V}$ לתוך~\eqref{eq:dS_thermo} מתקבל:
+\begin{equation}
+\label{eq:dS_isothermal}
+dS = \frac{P}{T}\,dV = \frac{N k_B T}{V T}\,dV = N k_B \frac{dV}{V} = N k_B\,d(\ln V),
+\end{equation}
+ולאחר אינטגרציה מ-$V_1$ עד $V_2$ מתקבל הפרש האנטרופיה התרמודינמי:
+\begin{equation}
+\label{eq:deltaS_thermo}
+\Delta S = S(V_2) - S(V_1) = N k_B \ln V_2 - N k_B \ln V_1 = N k_B \ln\!\left(\frac{V_2}{V_1}\right) > 0.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.84, >=Stealth]
+  % Left box: initial state (particles in V_1, solid wall)
+  \draw[navy, very thick] (0,0) rectangle (4.2,2.1);
+  \draw[burgundy, very thick] (1.75,0) -- (1.75,2.1);
+  \foreach \x/\y in {0.35/0.45, 0.72/1.55, 1.25/0.85, 0.55/1.05, 1.40/1.70, 0.95/0.35, 1.15/1.30} {
+    \fill[navy] (\x,\y) circle (2.0pt);
+  }
+  \node[font=\small, text=burgundy] at (0.88, -0.35) {$V_1$};
+  \draw[slate, decorate, decoration={brace, mirror, amplitude=4pt}] (0,-0.62) -- (4.2,-0.62)
+    node[midway, below=4pt, font=\small, text=black] {$V_2$};
+  \node[above, font=\small\bfseries, text=navy] at (2.1,2.18) {\texthebrew{מצב התחלתי ($T=\mathrm{const}$)}};
+
+  % Transition arrow
+  \draw[->, very thick, ochre] (4.65,1.05) -- (6.15,1.05)
+    node[midway, above=3pt, font=\footnotesize, text=ochre] {\texthebrew{הסרת מחיצה}};
+
+  % Right box: final state (dashed partition, all V_2 accessible)
+  \draw[navy, very thick] (6.6,0) rectangle (10.8,2.1);
+  \draw[slate, dashed, thick] (8.35,0) -- (8.35,2.1);
+  \foreach \x/\y in {7.05/1.40, 7.80/0.60, 8.95/1.65, 9.65/0.95, 10.30/1.45, 8.65/0.38, 10.10/0.45} {
+    \fill[navy] (\x,\y) circle (2.0pt);
+  }
+  \node[font=\small, text=slate] at (7.48, -0.35) {$V_1$};
+  \draw[slate, decorate, decoration={brace, mirror, amplitude=4pt}] (6.6,-0.62) -- (10.8,-0.62)
+    node[midway, below=4pt, font=\small, text=black] {$V_2$};
+  \node[above, font=\small\bfseries, text=navy] at (8.7,2.18) {\texthebrew{מצב סופי: $P_N(V_1) = (V_1/V_2)^N$}};
+\end{tikzpicture}
+\end{english}
+\caption{ניסוי המחשבה של בולצמן להתפשטות איזותרמית של גז אידיאלי מ-$V_1$ ל-$V_2$: השוואת העלייה התרמודינמית באנטרופיה $\Delta S = N k_B \ln(V_2/V_1)$ עם ההסתברות ההומוגנית למצוא את כל $N$ החלקיקים הבלתי תלויים בתחום $V_1$ מניבה ישירות את הקשר $S = k_B \ln \Omega$.}
+\label{fig:isothermal_expansion}
+\end{figure}
+
+עתה נבחן את אותה מערכת מנקודת מבט \textbf{הסתברותית}: לאחר שהמחיצה הוסרה והגז ממלא באופן אחיד את הנפח הכולל $V_2$, מהי ההסתברות למצוא חלקיק יחיד בתוך תת-הנפח $V_1$? מהנחת ההומוגניות המרחבית:
+\begin{equation}
+\label{eq:prob_1_particle}
+P_1(V_1) = \frac{V_1}{V_2}.
+\end{equation}
+עבור שני חלקיקים בלתי תלויים (גז אידיאלי), ההסתברות ששניהם יימצאו ב-$V_1$ היא מכפלת ההסתברויות, $P_2(V_1) = \left(\frac{V_1}{V_2}\right)^2$, ובהכללה מיידית ל-$N$ חלקיקים בלתי תלויים:
+\begin{equation}
+\label{eq:prob_N_particles}
+P_N(V_1) = \left(\frac{V_1}{V_2}\right)^N,
+\qquad
+P_N(V_2) = 1.
+\end{equation}
+ניקח לוגריתם משתי ההסתברויות: $\ln P_N(V_1) = N\ln(V_1/V_2)$ ו-$\ln P_N(V_2) = 0$. הפרש הלוגריתמים בין המצב הסופי להתחלתי הוא אפוא:
+\begin{equation}
+\label{eq:lnP_diff}
+\ln P_N(V_2) - \ln P_N(V_1) = 0 - N\ln\!\left(\frac{V_1}{V_2}\right) = N\ln\!\left(\frac{V_2}{V_1}\right).
+\end{equation}
+השוואה ישירה בין התוצאה התרמודינמית~\eqref{eq:deltaS_thermo} לבין הזהות ההסתברותית~\eqref{eq:lnP_diff} קושרת את הפרש האנטרופיה ליחס ההסתברויות של שני המצבים המאקרוסקופיים:
+\begin{equation}
+\label{eq:deltaS_prob}
+\Delta S = S(V_2) - S(V_1) = k_B\left[\ln P_N(V_2) - \ln P_N(V_1)\right] = k_B \ln\!\left(\frac{P_N(V_2)}{P_N(V_1)}\right).
+\end{equation}
+מכיוון שהסתברות המאקרו-מצב $P_N(V)$ (שכל $N$ החלקיקים יושבים בנפח $V$ בטמפרטורה קבועה) פרופורציונית למספר המיקרו-מצבים הנגישים $\Omega(V)$ — כלומר $\frac{P_N(V_2)}{P_N(V_1)} = \frac{\Omega(V_2)}{\Omega(V_1)}$ — מתקבלת ללא כל טיעון היוריסטי \textbf{נוסחת האנטרופיה של בולצמן}, ובהצבת ההסתברות האחידה של מיקרו-מצב יחיד בצבר המיקרו-קאנוני ($f_i = \frac{1}{\Omega}$) מתקבלת גם צורתה ההסתברותית היסודית:
+\begin{equation}
+\label{eq:boltzmann_entropy}
+S = k_B \ln \Omega = k_B \ln\!\left(\frac{1}{f_i}\right) = -k_B \ln f_i.
+\end{equation}
+
+\begin{aibox}[breakable=false]{הבחנה חיונית בסימן: הסתברות מאקרו-מצב מול הסתברות מיקרו-מצב}
+חשוב להבחין בין שני תפקידי ההסתברות המופיעים בגזירה:
+\begin{itemize}
+  \item \textbf{הסתברות של מאקרו-מצב} $P_N(V) = \frac{\Omega(V)}{\Omega_{\mathrm{tot}}}$ (הסיכוי שהמערכת תקיים תכונה מאקרוסקופית כמו הימצאות כל החלקיקים ב-$V_1$): היא \emph{פרופורציונית ישרה} למספר המיקרו-מצבים $\Omega(V)$, ולכן ככל ש-$P_N(V)$ גדול יותר — האנטרופיה גדולה יותר, והיא נכנסת בסימן \textbf{חיובי}: $S(V_2) - S(V_1) = +k_B\ln\!\left[P_N(V_2)/P_N(V_1)\right] > 0$.
+  \item \textbf{הסתברות של מיקרו-מצב בודד} $f_i = \frac{1}{\Omega}$: היא \emph{הופכית} למספר המיקרו-מצבים $\Omega$, ולכן ככל שיש יותר מיקרו-מצבים זמינים ($S$ גדול יותר), ההסתברות למצוא את המערכת במיקרו-מצב מסוים $i$ קטנה יותר ($f_i \ll 1$), ומכאן הסימן ה\textbf{שלילי} בנוסחה $S = -k_B \ln f_i > 0$.
+\end{itemize}
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 4: SHANNON ENTROPY & MAXIMUM ENTROPY PRINCIPLE
+% ==============================================================================
+\clearpage
+\section{אנטרופיית שנון ועקרון מקסימום האנטרופיה}
+
+הצורה ההסתברותית $S = -k_B \ln f_i$ שקיבלנו עבור הצבר המיקרו-קאנוני פותחת שער להכללה עמוקה בהרבה: אם האנטרופיה של מערכת מאופיינת במלואה באמצעות התפלגות ההסתברויות $\{f_i\}$ של המיקרו-מצבים שלה, ניתן להפוך את סדר הלוגיקה — להניח נוסחה אוניברסלית לאנטרופיה ולהשתמש בחוק השני של התרמודינמיקה (\textbf{עקרון מקסימום האנטרופיה}) כדי \emph{לגזור} את ההתפלגות $\{f_i\}$ של כל צבר סטטיסטי.
+
+\subsection[מאנטרופיית בולצמן אל אנטרופיית שנון]{מאנטרופיית בולצמן אל אנטרופיית שנון\tsseventeen{00:00:00}}
+
+בצבר המיקרו-קאנוני האנרגיה קבועה וכל המצבים שווי-הסתברות ($f_i = 1/\Omega$), כך שהגודל $-k_B \ln f_i$ מקבל ערך יחיד וקבוע. ואולם בצבר הקאנוני (או בכל צבר כללי אחר), המערכת מצומדת לסביבה ויכולה להימצא במיקרו-מצבים בעלי אנרגיות שונות $E_i$ והסתברויות שונות $f_i$. מנקודת מבט הסתברותית, המעבר מן הצבר המיקרו-קאנוני לצבר הקאנוני הוא מעבר מהתניה על אנרגיה קבועה להסתברויות מותנות על פני כל האנרגיות האפשריות: בהינתן שהמערכת נמצאת במצב $i$, תרומת האנטרופיה המתאימה היא $-k_B \ln f_i$, ומכיוון שהמערכת מדלגת בין מצבים שונים בהתפלגות $\{f_i\}$, האנטרופיה המאקרוסקופית מתקבלת כממוצע על-פי \textbf{חוק התוחלת השלמה (\textenglish{Law of Total Expectation})}:
+\begin{equation}
+\label{eq:shannon_entropy}
+S = \sum_i f_i \left(-k_B \ln f_i\right) = -k_B \sum_i f_i \ln f_i.
+\end{equation}
+
+\begin{defbox}[breakable=false]{אנטרופיית שנון (\textenglish{Shannon / Gibbs--Shannon Entropy})}
+עבור כל צבר סטטיסטי בשיווי משקל המתואר על-ידי התפלגות ההסתברויות $\{f_i\}$ של מיקרו-מצבי המערכת כולה (תחת $\sum_i f_i = 1$), האנטרופיה נתונה באופן אוניברסלי על-ידי:
+\[
+S = -k_B \sum_i f_i \ln f_i.
+\]
+ביטוי זה הוא מושג הסתברותי-מתמטי כללי (המופיע גם בתורת המידע משנות ה-40 של המאה ה-20), והפיזיקה של כל צבר ספציפי מוכתבת אך ורק מן האילוצים הקובעים את ההתפלגות $\{f_i\}$.
+\end{defbox}
+
+לפני שנאמץ את~\eqref{eq:shannon_entropy} כעקרון יסוד כללי, נוודא ישירות שהיא משחזרת את שני הצברים שכבר ידועים לנו:
+\begin{enumerate}
+  \item \textbf{אימות בצבר המיקרו-קאנוני:} ההתפלגות אחידה, $f_i = \frac{1}{\Omega}$ לכל $i = 1, \dots, \Omega$. הצבה ב-\eqref{eq:shannon_entropy} נותנת מיד את חוק בולצמן:
+  \begin{equation}
+  \label{eq:shannon_check_micro}
+  S = -k_B \sum_{i=1}^{\Omega} \frac{1}{\Omega}\ln\!\left(\frac{1}{\Omega}\right)
+  = -k_B \frac{1}{\Omega}(-\ln\Omega)\sum_{i=1}^{\Omega} 1
+  = k_B \ln\Omega.
+  \end{equation}
+  \item \textbf{אימות בצבר הקאנוני:} ידועים לנו הקשר התרמודינמי $F = E - TS$, הקשר הסטטיסטי $F = -\frac{1}{\beta}\ln Z$, האנרגיה הממוצעת $E = \sum_i f_i E_i$ והתפלגות בולצמן $f_i = \frac{1}{Z}e^{-\beta E_i}$. נשווה את שני הביטויים ל-$F$:
+  \begin{equation}
+  \label{eq:canonical_S_step1}
+  -\frac{1}{\beta}\ln Z = \sum_i f_i E_i - TS
+  \quad\Longrightarrow\quad
+  S = \frac{1}{T}\sum_i f_i E_i + \frac{1}{\beta T}\ln Z
+  = \frac{1}{T}\sum_i f_i E_i + k_B \ln Z.
+  \end{equation}
+  נוציא גורם משותף $-k_B$, נשתמש בזהות הנרמול $\sum_i f_i = 1$ (כך ש-$\ln Z = \sum_i f_i \ln Z$), ונרשום $-\beta E_i = \ln\!\left(e^{-\beta E_i}\right)$:
+  \begin{align}
+  \label{eq:canonical_S_step2}
+  S &= -k_B\left(-\frac{1}{k_B T}\sum_i f_i E_i - \ln Z\right)
+     = -k_B\left(-\sum_i f_i \beta E_i - \sum_i f_i \ln Z\right) \nonumber\\
+    &= -k_B \sum_i f_i \left[\ln\!\left(e^{-\beta E_i}\right) - \ln Z\right]
+     = -k_B \sum_i f_i \ln\!\left(\frac{e^{-\beta E_i}}{Z}\right)
+     = -k_B \sum_i f_i \ln f_i.
+  \end{align}
+\end{enumerate}
+אנטרופיית שנון משחזרת אפוא במדויק הן את הצבר המיקרו-קאנוני והן את הצבר הקאנוני. איור~\ref{fig:shannon_entropy_two_state} מדגים עבור מערכת דו-רמתית את קעירותה החזקה של פונקציית שנון ואת אופן קביעת נקודת שיווי המשקל תחת אילוצים שונים.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.88\textwidth]{figures/fig_shannon_entropy_two_state.pdf}
+\end{english}
+\caption{אנטרופיית שנון ועקרון מקסימום האנטרופיה במערכת דו-רמתית ($E_1 = 0, E_2 = \Delta$): (a) האנטרופיה $S/k_B = -f_1\ln f_1 - f_2\ln f_2$ (כחול) היא פונקציה קעורה לחלוטין שערכה המרבי ($\ln 2$) מתקבל בהתפלגות האחידה המיקרו-קאנונית ($f_2 = 1/2$); הוספת אילוץ אנרגיה ממוצעת $E = f_2\Delta$ קובעת נקודת שיווי משקל קאנונית שבה השיפוע הוא $\frac{d(S/k_B)}{df_2} = \beta\Delta$ (קו משיק אדום מקווקו עבור $\beta\Delta = 1.5$). (b) התלות של הסתברויות האכלוס הקאנוניות $f_1$ (כחול) ו-$f_2$ (אדום מקווקו) בטמפרטורה המנורמלת $k_B T/\Delta$, המתכנסות ל-$1/2$ בגבול הטמפרטורות הגבוהות.}
+\label{fig:shannon_entropy_two_state}
+\end{figure}
+
+\subsection[שיטת כופלי לגראנז' וגזירת הצבר המיקרו-קאנוני]{שיטת כופלי לגראנז' וגזירת הצבר המיקרו-קאנוני\tsseventeen{00:19:53}}
+
+כעת נהפוך את נקודת המבט: בהינתן הביטוי המפורש $S = -k_B \sum_i f_i \ln f_i$ והחוק השני של התרמודינמיקה הקובע כי בשיווי משקל \textbf{האנטרופיה מקסימלית}, המשתנים הנעלמים שלנו הם ההסתברויות $\{f_i\}$ של מיקרו-מצבי המערכת כולה (בין אם הספקטרום בדיד ובין אם הוא רציף), והמטרה היא למצוא את $\{f_i\}$ הממקסמות את $S$ תחת האילוצים הנתונים.
+
+לצורך מציאת הקיצון של פונקציה מרובת משתנים נחשב את ה\textbf{ווריאציה הראשונה} $\delta S$ (השינוי האינפיניטסימלי באנטרופיה עקב שינויים קטנים $\delta f_i$ בכל ההסתברויות). מכיוון שווריאציה של סכום היא סכום הווריאציות, ומכלל המכפלה:
+\begin{equation}
+\label{eq:var_single_term}
+\delta\left(f_i \ln f_i\right) = (\ln f_i)\,\delta f_i + f_i\,\frac{\partial \ln f_i}{\partial f_i}\,\delta f_i
+= (\ln f_i)\,\delta f_i + f_i \cdot \frac{1}{f_i}\,\delta f_i
+= (\ln f_i + 1)\,\delta f_i,
+\end{equation}
+מתקבלת הווריאציה הכללית של אנטרופיית שנון:
+\begin{equation}
+\label{eq:deltaS_general}
+\delta S = -k_B \sum_i (\ln f_i + 1)\,\delta f_i.
+\end{equation}
+
+אין זה נכון להשוות את $\delta S$ לאפס באופן חופשי, משום שההסתברויות $\{f_i\}$ אינן בלתי תלויות — הן כפופות לכל הפחות ל\textbf{אילוץ הנרמול}:
+\begin{equation}
+\label{eq:constraint_norm}
+\sum_i f_i = 1
+\quad\Longrightarrow\quad
+\delta\!\left(\sum_i f_i\right) = \sum_i \delta f_i = 0.
+\end{equation}
+כדי למצוא קיצון תחת אילוצים משתמשים ב\textbf{שיטת כופלי לגראנז' (\textenglish{Lagrange Multipliers})}: מוסיפים למשוואת הווריאציה את האילוץ מוכפל בקבוע לא ידוע $\lambda$, ומרגע זה מותר להתייחס לכל הווריאציות $\delta f_i$ כבלתי תלויות ושרירותיות לחלוטין. בהוצאת $-k_B$ כגורם משותף ובהגדרת הכופל המנורמל $\lambda_1 \equiv -\frac{\lambda}{k_B}$ מתקבל:
+\begin{equation}
+\label{eq:micro_lagrange}
+\delta S - \lambda\,\delta\!\left(\sum_i f_i\right) = 0
+\;\Longrightarrow\;
+-k_B \sum_i (\ln f_i + 1)\,\delta f_i - \lambda \sum_i \delta f_i
+= -k_B \sum_i \left(\ln f_i + 1 - \lambda_1\right)\delta f_i = 0.
+\end{equation}
+מכיוון שהווריאציות $\delta f_i$ בלתי תלויות ושרירותיות, כל מקדם בסכום חייב להתאפס בנפרד לכל $i$:
+\begin{equation}
+\label{eq:micro_solution}
+\ln f_i + 1 - \lambda_1 = 0
+\quad\Longrightarrow\quad
+f_i = e^{\lambda_1 - 1} = \mathrm{const}.
+\end{equation}
+מהצבת התוצאה הקבועה באילוץ הנרמול $\sum_{i=1}^{\Omega} f_i = 1$ מתקבל מיד $f_i = \frac{1}{\Omega}$. כך שוחזר \textbf{הצבר המיקרו-קאנוני} (עקרון שוויון ההסתברויות) מתוך אילוץ הנרמול לבדו.
+
+\begin{aibox}[breakable=false]{הוכחה כי נקודת הקיצון היא אכן מקסימום גלובלי}
+שווריאציה ראשונה $\delta S = 0$ מבטיחה נקודת קיצון, אך כדי להבטיח שמדובר ב\emph{מקסימום} של האנטרופיה נבדוק את הווריאציה השנייה (מטריצת ההסיאן של $S$):
+\[
+\frac{\partial^2 S}{\partial f_i \partial f_j} = -k_B\,\frac{\delta_{ij}}{f_i}
+\quad\Longrightarrow\quad
+\delta^2 S = \frac{1}{2}\sum_{i,j}\frac{\partial^2 S}{\partial f_i \partial f_j}\,\delta f_i\,\delta f_j
+= -\frac{k_B}{2}\sum_i \frac{(\delta f_i)^2}{f_i} < 0
+\]
+לכל שינוי שאינו זהותית אפס (שכן $f_i > 0$ ו-$k_B > 0$). מכיוון שהאילוצים (נרמול, ממוצע אנרגיה, ממוצע מספר חלקיקים) הם כולם \textbf{ליניאריים} ב-$f_i$, תרומתם לווריאציה השנייה מתאפסת זהותית. לכן $S(\{f_i\})$ קעורה בחדות, וכל פתרון של משוואת כופלי לגראנז' הוא \textbf{מקסימום גלובלי יחיד}.
+\end{aibox}
+
+\subsection[גזירת הצבר הקאנוני מעקרון מקסימום האנטרופיה]{גזירת הצבר הקאנוני מעקרון מקסימום האנטרופיה\tsseventeen{00:35:09}}
+
+בצבר הקאנוני, המיקרו-מצבים מתאפיינים באנרגיות ידועות ונתונות $E_i$, והמערכת שומרת לא על אנרגיה מדויקת אלא על \textbf{אנרגיה ממוצעת} $E$. לפיכך, למקסום אנטרופיית שנון מצטרפים כעת \textbf{שני אילוצים}:
+\begin{equation}
+\label{eq:canonical_constraints}
+\sum_i f_i = 1,
+\qquad
+\sum_i f_i E_i = E.
+\end{equation}
+מאחר שהערכים $E_i$ הם נתוני המערכת הקבועים ורק ההסתברויות $f_i$ עוברות וריאציה, הווריאציה של האילוץ השני היא $\delta\!\left(\sum_i f_i E_i\right) = \sum_i E_i\,\delta f_i$. נכתוב את משוואת כופלי לגראנז' עם שני כופלים $\lambda, \tilde{\lambda}$, נוציא $-k_B$ ונגדיר את הכופלים המנורמלים $\lambda_1 \equiv -\frac{\lambda}{k_B}$ ו-$\lambda_2 \equiv -\frac{\tilde{\lambda}}{k_B}$:
+\begin{align}
+\label{eq:canonical_lagrange}
+0 &= \delta S - \lambda\,\delta\!\left(\sum_i f_i\right) - \tilde{\lambda}\,\delta\!\left(\sum_i f_i E_i\right)
+   = -k_B \sum_i \left(\ln f_i + 1 - \lambda_1 - \lambda_2 E_i\right)\delta f_i.
+\end{align}
+מאי-תלותן ושרירותיותן של הווריאציות $\delta f_i$ מתאפס כל איבר בסכום בנפרד, לכל $i$:
+\begin{equation}
+\label{eq:canonical_fi_raw}
+\ln f_i + 1 - \lambda_1 - \lambda_2 E_i = 0
+\quad\Longrightarrow\quad
+f_i = e^{\lambda_1 - 1}\,e^{\lambda_2 E_i}.
+\end{equation}
+
+כעת יש לזהות את משמעותם הפיזיקלית של הכופלים $\lambda_1$ ו-$\lambda_2$ באמצעות הקשר לתרמודינמיקה דרך האנטרופיה $S = -k_B \sum_i f_i \ln f_i$. לשם כך \textbf{מציבים את~\eqref{eq:canonical_fi_raw} בתוך הלוגריתם בלבד} ומשאירים את $f_i$ שלפניו כפי שהוא, כדי שניתן יהיה להחיל מיידית את שני האילוצים~\eqref{eq:canonical_constraints}:
+\begin{align}
+\label{eq:canonical_S_multipliers}
+S &= -k_B \sum_i f_i \ln\!\left(e^{\lambda_1 - 1}\,e^{\lambda_2 E_i}\right)
+   = -k_B \sum_i f_i \left(\lambda_1 - 1 + \lambda_2 E_i\right) \nonumber\\
+  &= -k_B(\lambda_1 - 1)\underbrace{\sum_i f_i}_{1} - k_B \lambda_2 \underbrace{\sum_i f_i E_i}_{E}
+   = -k_B(\lambda_1 - 1) - k_B \lambda_2 E.
+\end{align}
+מתוך הקשר התרמודינמי היסודי $\frac{\partial S}{\partial E} = \frac{1}{T}$ (בנפח קבוע) מזוהֶה מיד $\lambda_2$:
+\begin{equation}
+\label{eq:lambda2_identification}
+\frac{1}{T} = \frac{\partial S}{\partial E} = -k_B \lambda_2
+\quad\Longrightarrow\quad
+\lambda_2 = -\frac{1}{k_B T} = -\beta.
+\end{equation}
+נציב $\lambda_2 = -\frac{1}{k_B T}$ בחזרה לתוך~\eqref{eq:canonical_S_multipliers} ונכפול ב-$T$:
+\begin{equation}
+\label{eq:lambda1_identification}
+S = -k_B(\lambda_1 - 1) + \frac{E}{T}
+\;\Longrightarrow\;
+TS = -k_B T(\lambda_1 - 1) + E
+\;\Longrightarrow\;
+k_B T(\lambda_1 - 1) = E - TS = F,
+\end{equation}
+כאשר $F = E - TS$ היא \textbf{אנרגיית הלמהולץ החופשית} (התמרת לז'נדר של האנרגיה). לפיכך $\lambda_1 - 1 = \frac{F}{k_B T} = \beta F$, והצבה ב-\eqref{eq:canonical_fi_raw} מניבה את התפלגות בולצמן הקאנונית השלמה יחד עם הקשר לפונקציית החלוקה:
+\begin{equation}
+\label{eq:canonical_recovered}
+f_i = e^{\beta F} e^{-\beta E_i} = \frac{1}{Z} e^{-\beta E_i},
+\qquad
+Z = \sum_i e^{-\beta E_i},
+\qquad
+e^{\beta F} = \frac{1}{Z} \;\Longleftrightarrow\; F = -\frac{1}{\beta}\ln Z.
+\end{equation}
+בכך שוחזרה תורת הצבר הקאנוני במלואה ללא שום צורך בהנחת אמבט חום או בפיתוח טיילור — מתוך אנטרופיית שנון ושני אילוצים בלבד.
+
+% ==============================================================================
+% CHAPTER 5: GRAND CANONICAL ENSEMBLE & UNIVERSAL ENSEMBLE RECIPE
+% ==============================================================================
+\clearpage
+\section{הצבר הגרנד-קאנוני ואלגוריתם כללי לבניית צברים}
+
+כעת נפעיל את מכונת מקסימום האנטרופיה בדיוק למטרה שלשמה בנינו אותה: פתרון משבר האילוץ הקשיח בסטטיסטיקה קוונטית (עקרון פאולי תחת $N$ קבוע) באמצעות גזירת \textbf{הצבר הגרנד-קאנוני (\textenglish{Grand Canonical Ensemble})}, ולאחריה הכללת השיטה לאלגוריתם אוניברסלי לבניית כל צבר סטטיסטי.
+
+\subsection[שחרור אילוץ מספר החלקיקים וגזירת ההתפלגות הגרנד-קאנונית]{שחרור אילוץ מספר החלקיקים וגזירת ההתפלגות הגרנד-קאנונית\tsseventeen{00:51:50}}
+
+בצבר הקאנוני כל מיקרו-מצב $i$ הוגדר על-ידי האנרגיה שלו $E_i$ בעוד שמספר החלקיקים $N$ הוחזק קבוע בקשיחות. כדי להתגבר על המכשול הקומבינטורי של עקרון פאולי, נרשה מעתה למספר החלקיקים במערכת להשתנות ממצב למצב: כל מיקרו-מצב $i$ מאופיין על-ידי הזוג הידוע $(E_i, N_i)$, ומספר החלקיקים המאקרוסקופי $N$ הוא כעת \textbf{מספר החלקיקים הממוצע} בלבד. לפיכך פועלים על ההסתברויות הנעלמות $\{f_i\}$ \textbf{שלושה אילוצים}:
+\begin{equation}
+\label{eq:gc_constraints}
+\sum_i f_i = 1,
+\qquad
+\sum_i f_i E_i = E,
+\qquad
+\sum_i f_i N_i = N.
+\end{equation}
+
+בדומה ל-$E_i$, גם הערכים $N_i$ של כל מצב ידועים וקבועים, ולכן $\delta\!\left(\sum_i f_i N_i\right) = \sum_i N_i\,\delta f_i$. נרשום את משוואת כופלי לגראנז' עבור שלושת האילוצים עם כופלים $\lambda, \tilde{\lambda}, \tilde{\tilde{\lambda}}$:
+\begin{equation}
+\label{eq:gc_lagrange}
+\delta S - \lambda\,\delta\!\left(\sum_i f_i\right) - \tilde{\lambda}\,\delta\!\left(\sum_i f_i E_i\right) - \tilde{\tilde{\lambda}}\,\delta\!\left(\sum_i f_i N_i\right) = 0.
+\end{equation}
+הצבת $\delta S = -k_B \sum_i (\ln f_i + 1)\,\delta f_i$, הוצאת $-k_B$ והגדרת הכופלים המנורמלים $\lambda_1 \equiv -\frac{\lambda}{k_B}$, $\lambda_2 \equiv -\frac{\tilde{\lambda}}{k_B}$ ו-$\lambda_3 \equiv -\frac{\tilde{\tilde{\lambda}}}{k_B}$ מניבות:
+\begin{equation}
+\label{eq:gc_var_factored}
+-k_B \sum_i \left(\ln f_i + 1 - \lambda_1 - \lambda_2 E_i - \lambda_3 N_i\right)\delta f_i = 0.
+\end{equation}
+מאי-תלותן ושרירותיותן של הווריאציות $\delta f_i$ מתאפס כל איבר בנפרד לכל מיקרו-מצב $i$:
+\begin{equation}
+\label{eq:gc_fi_raw}
+\ln f_i + 1 - \lambda_1 - \lambda_2 E_i - \lambda_3 N_i = 0
+\quad\Longrightarrow\quad
+f_i = e^{\lambda_1 - 1}\,e^{\lambda_2 E_i}\,e^{\lambda_3 N_i}.
+\end{equation}
+
+\subsection[זיהוי כופלי לגראנז', הפוטנציאל הגרנד-קאנוני $\Psi$ ופונקציית החלוקה]{זיהוי כופלי לגראנז', הפוטנציאל הגרנד-קאנוני $\Psi$ ופונקציית החלוקה\tsseventeen{01:00:25}}
+
+כדי לקבוע את שלושת הכופלים $\lambda_1, \lambda_2, \lambda_3$, נציב שוב את הביטוי~\eqref{eq:gc_fi_raw} לתוך הלוגריתם בלבד בביטוי אנטרופיית שנון $S = -k_B \sum_i f_i \ln f_i$, ונפריד את הסכומים לשימוש מיידי בשלושת האילוצים~\eqref{eq:gc_constraints}:
+\begin{align}
+\label{eq:gc_S_multipliers}
+S &= -k_B \sum_i f_i \left[(\lambda_1 - 1) + \lambda_2 E_i + \lambda_3 N_i\right] \nonumber\\
+  &= -k_B(\lambda_1 - 1)\underbrace{\sum_i f_i}_{1}
+     - k_B\lambda_2 \underbrace{\sum_i f_i E_i}_{E}
+     - k_B\lambda_3 \underbrace{\sum_i f_i N_i}_{N} \nonumber\\
+  &= -k_B(\lambda_1 - 1) - k_B \lambda_2 E - k_B \lambda_3 N.
+\end{align}
+
+נזהה כעת את הכופלים בזה אחר זה מתוך היחסים התרמודינמיים:
+\begin{enumerate}
+  \item \textbf{זיהוי $\lambda_2$:} מגזירת~\eqref{eq:gc_S_multipliers} לפי $E$ (ב-$V, N$ קבועים) ושימוש ב-$\frac{\partial S}{\partial E} = \frac{1}{T}$ מתקבל:
+  \begin{equation}
+  \label{eq:gc_lambda2}
+  \frac{1}{T} = \frac{\partial S}{\partial E} = -k_B \lambda_2
+  \quad\Longrightarrow\quad
+  \lambda_2 = -\frac{1}{k_B T} = -\beta.
+  \end{equation}
+  \item \textbf{זיהוי $\lambda_3$:} נציב $-k_B\lambda_2 = \frac{1}{T}$ ב-\eqref{eq:gc_S_multipliers}, נכפול ב-$T$ ונבודד את האנרגיה $E$:
+  \begin{equation}
+  \label{eq:gc_E_isolated}
+  S = -k_B(\lambda_1 - 1) + \frac{E}{T} - k_B \lambda_3 N
+  \quad\Longrightarrow\quad
+  E = TS + k_B T(\lambda_1 - 1) + k_B T \lambda_3 N.
+  \end{equation}
+  גזירת $E$ לפי $N$ (ב-$S, V$ קבועים) והשוואה להגדרה התרמודינמית של ה\textbf{פוטנציאל הכימי (\textenglish{chemical potential})} $\mu = \frac{\partial E}{\partial N}$ נותנות:
+  \begin{equation}
+  \label{eq:gc_lambda3}
+  \mu = \frac{\partial E}{\partial N} = k_B T \lambda_3
+  \quad\Longrightarrow\quad
+  \lambda_3 = \frac{\mu}{k_B T} = \beta\mu.
+  \end{equation}
+  \item \textbf{זיהוי $\lambda_1 - 1$ והפוטנציאל הגרנד-קאנוני $\Psi$:} הצבת $\lambda_3 = \frac{\mu}{k_B T}$ בחזרה במשוואה~\eqref{eq:gc_E_isolated} מניבה:
+  \begin{equation}
+  \label{eq:gc_lambda1_psi}
+  E = TS + k_B T(\lambda_1 - 1) + \mu N
+  \quad\Longrightarrow\quad
+  k_B T(\lambda_1 - 1) = E - TS - \mu N \equiv \Psi.
+  \end{equation}
+  הגודל $\Psi = E - TS - \mu N$ הוא ה\textbf{פוטנציאל הגרנד-קאנוני (\textenglish{Grand Canonical Potential})} — התמרת לז'נדר כפולה של האנרגיה, המחליפה את המשתנים הטבעיים $(S, V, N)$ במשתנים $(T, V, \mu)$. מכאן $\lambda_1 - 1 = \beta\Psi$.
+\end{enumerate}
+
+הצבת שלושת הכופלים ($\lambda_1 - 1 = \beta\Psi$, $\lambda_2 = -\beta$, $\lambda_3 = \beta\mu$) במשוואה~\eqref{eq:gc_fi_raw} מסיימת את גזירת הצבר הגרנד-קאנוני:
+\begin{equation}
+\label{eq:gc_fi_final}
+f_i = e^{\beta\Psi} e^{-\beta E_i} e^{\beta\mu N_i} = e^{\beta\Psi} e^{-\beta(E_i - \mu N_i)}.
+\end{equation}
+הגדרת גורם הנרמול כפונקציית החלוקה הגרנד-קאנונית $\mathcal{Z} \equiv e^{-\beta\Psi}$ מבטיחה כי $\sum_i f_i = 1$ וקושרת במישרין בין המיקרוסקופיה לפוטנציאל המאקרוסקופי $\Psi$.
+
+\begin{defbox}[breakable=false]{הצבר הגרנד-קאנוני (\textenglish{Grand Canonical Ensemble})}
+במערכת המצויה בשיווי משקל תרמי וכימי בטמפרטורה $T$ ופוטנציאל כימי $\mu$ (אנרגיה ומספר חלקיקים משתנים ממצב למצב), ההסתברות של מיקרו-מצב $i$ בעל אנרגיה $E_i$ ומספר חלקיקים $N_i$ היא:
+\[
+f_i = \frac{1}{\mathcal{Z}} e^{-\beta(E_i - \mu N_i)},
+\qquad
+\mathcal{Z} = \sum_i e^{-\beta(E_i - \mu N_i)},
+\]
+והקשר אל הפוטנציאל התרמודינמי הטבעי של הצבר — הפוטנציאל הגרנד-קאנוני $\Psi = E - TS - \mu N$ — נתון על-ידי:
+\[
+\Psi = -\frac{1}{\beta}\ln\mathcal{Z} = -k_B T \ln\mathcal{Z}.
+\]
+\end{defbox}
+
+\begin{aibox}[breakable=false]{הצדקה ריגורוזית לגזירת $S$ תוך התייחסות לכופלי לגראנז' כקבועים (משפט המעטפת)}
+במשוואות~\eqref{eq:lambda2_identification}, \eqref{eq:gc_lambda2} ו-\eqref{eq:gc_lambda3} גזרנו את $S = -k_B(\lambda_1 - 1) - k_B\lambda_2 E - k_B\lambda_3 N$ לפי $E$ ולפי $N$ כאילו הכופלים $\lambda_1, \lambda_2, \lambda_3$ קבועים, אף שבפועל הם תלויים באופן סמוי ב-$E$ וב-$N$. מדוע תוצאה זו מדויקת לחלוטין ולא קירוב? ניקח דיפרנציאל מלא של אילוץ הנרמול $\sum_i f_i = \sum_i e^{\lambda_1 - 1 + \lambda_2 E_i + \lambda_3 N_i} = 1$ (ב-$V$ קבוע, כך ש-$E_i$ ו-$N_i$ קבועים):
+\[
+0 = d\!\left(\sum_i f_i\right) = \sum_i f_i \left(d\lambda_1 + E_i\,d\lambda_2 + N_i\,d\lambda_3\right)
+= d\lambda_1 + E\,d\lambda_2 + N\,d\lambda_3.
+\]
+כעת ניקח דיפרנציאל מלא של~\eqref{eq:gc_S_multipliers}:
+\[
+dS = -k_B\underbrace{\left(d\lambda_1 + E\,d\lambda_2 + N\,d\lambda_3\right)}_{=\,0} - k_B\lambda_2\,dE - k_B\lambda_3\,dN
+= -k_B\lambda_2\,dE - k_B\lambda_3\,dN.
+\]
+כל נגזרות הכופלים מתקזזות זהותית לאפס! השוואה לדיפרנציאל התרמודינמי המלא $dE = T\,dS - P\,dV + \mu\,dN$ (כלומר $dS = \frac{1}{T}dE + \frac{P}{T}dV - \frac{\mu}{T}dN$) מוכיחה מיידית ומדויקת כי $\lambda_2 = -\frac{1}{k_B T} = -\beta$ ו-$\lambda_3 = \frac{\mu}{k_B T} = \beta\mu$. כמו כן, מהתמרת לז'נדר $d\Psi = -S\,dT - P\,dV - N\,d\mu$ נגזרות מיידית כל הנגזרות התרמודינמיות של $\Psi(T,V,\mu)$, ובפרט:
+\[
+N = -\left(\frac{\partial \Psi}{\partial \mu}\right)_{T,V} = \frac{1}{\beta}\left(\frac{\partial \ln\mathcal{Z}}{\partial \mu}\right)_{T,V},
+\qquad
+S = -\left(\frac{\partial \Psi}{\partial T}\right)_{V,\mu},
+\qquad
+P = -\left(\frac{\partial \Psi}{\partial V}\right)_{T,\mu}.
+\]
+\end{aibox}
+
+\subsection[סיכום השוואתי: האלגוריתם האוניברסלי לבניית צברים סטטיסטיים]{סיכום השוואתי: האלגוריתם האוניברסלי לבניית צברים סטטיסטיים\tsseventeen{01:11:13}}
+
+גזירת שלושת הצברים היסודיים ממחישה עיקרון מאחד ורב-עוצמה: \textbf{אנטרופיית שנון $S = -k_B \sum_i f_i \ln f_i$ היא אבן היסוד שמתוכה נובעים כל הצברים והפוטנציאלים התרמודינמיים}. לכל צבר מתאימה באופן טבעי התמרת לז'נדר של האנרגיה (טבלה~\ref{tab:ensembles_comparison}), והקשר בינה לבין המיקרוסקופיה הוא תמיד דרך הלוגריתם של פונקציית החלוקה.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה מערכתית בין שלושת הצברים הסטטיסטיים הנגזרים מעקרון מקסימום אנטרופיית שנון.}
+\label{tab:ensembles_comparison}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{R{4.7cm} R{4.0cm} R{3.6cm} R{2.7cm}}
+\toprule
+\textbf{צבר גרנד-קאנוני} & \textbf{צבר קאנוני} & \textbf{צבר מיקרו-קאנוני} & \textbf{מאפיין} \\
+\midrule
+$(E_i, N_i)$ משתנים; $T, V, \mu$ קבועים & $E_i$ משתנה; $T, V, N$ קבועים & $E, V, N$ קבועים בקשיחות & \textbf{אפיון המצבים} \\
+$\sum_i f_i = 1$,\newline $\sum_i f_i E_i = E$,\newline $\sum_i f_i N_i = N$ & $\sum_i f_i = 1$,\newline $\sum_i f_i E_i = E$ & $\sum_i f_i = 1$ & \textbf{אילוצי מקסום} \\
+$\lambda_1 - 1 = \beta\Psi$,\newline $\lambda_2 = -\beta$, $\lambda_3 = \beta\mu$ & $\lambda_1 - 1 = \beta F$,\newline $\lambda_2 = -\beta$ & $\lambda_1 - 1 = -\ln\Omega$ & \textbf{כופלי לגראנז'} \\
+$f_i = \frac{1}{\mathcal{Z}} e^{-\beta(E_i - \mu N_i)}$ & $f_i = \frac{1}{Z} e^{-\beta E_i}$ & $f_i = \frac{1}{\Omega}$ & \textbf{התפלגות $f_i$} \\
+$\mathcal{Z} = \sum_i e^{-\beta(E_i - \mu N_i)}$ & $Z = \sum_i e^{-\beta E_i}$ & $\Omega = \sum_i 1$ & \textbf{פונקציית חלוקה} \\
+$\Psi = E - TS - \mu N$\newline $= -\frac{1}{\beta}\ln\mathcal{Z}$ & $F = E - TS$\newline $= -\frac{1}{\beta}\ln Z$ & $S = k_B \ln \Omega$ & \textbf{פוטנציאל טבעי} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+יתרונה המרכזי של השיטה הוא שהיא אינה מוגבלת לשלושת הצברים הקלאסיים בלבד: בכל מערכת שבה משתנה פיזיקלי נוסף אינו קבוע אלא נקבע בממוצע — למשל נפח משתנה $V_i$ (הצבר האיזוברי-איזותרמי בלחץ $P$ קבוע, המוביל לאנרגיית גיבס $G = E - TS + PV$) או מומנט מגנטי משתנה $M_i$ בשדה מגנטי חיצוני — האלגוריתם זהה לחלוטין. בהרצאות הבאות ניישם במישרין את הפורמליזם של הצבר הגרנד-קאנוני לגזים קוונטיים של פרמיונים ושל בוזונים, ונראה כיצד הסרת אילוץ ה-$N$ הקבוע מאפשרת לפרק את פונקציית החלוקה למכפלה על פני רמות האנרגיה החד-חלקיקיות ולהפיק את התפלגויות פרמי–דיראק ובוזה–איינשטיין.
+
+\begin{rulebox}[breakable=false]{האלגוריתם האוניברסלי לבניית כל צבר סטטיסטי}
+\begin{enumerate}
+  \item מנסחים את אילוצי הממוצעים המאקרוסקופיים $\sum_i f_i = 1$ ו-$\sum_i f_i X_i^{(k)} = X^{(k)}$ (כאשר $X_i^{(k)}$ הם גדלי המצב הידועים כגון $E_i, N_i, V_i, M_i$).
+  \item מאפסים את הווריאציה עם כופלי לגראנז': $\delta S - \sum_k \lambda^{(k)}\,\delta\!\left(\sum_i f_i X_i^{(k)}\right) = 0$ לקבלת הצורה האקספוננציאלית $f_i = \exp\!\left(\lambda_1 - 1 + \sum_k \lambda_k X_i^{(k)}\right)$.
+  \item מציבים את $f_i$ אך ורק בתוך הלוגריתם של $S = -k_B \sum_i f_i \ln f_i$, מנצלים את האילוצים, מזהים כל כופל $\lambda_k$ מנגזרת תרמודינמית מתאימה, ומקבלים את הפוטנציאל התרמודינמי הטבעי (התמרת לז'נדר) באמצעות $-\frac{1}{\beta}\ln Z_{\mathrm{ens}}$ (הלוגריתם של פונקציית החלוקה המתאימה).
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

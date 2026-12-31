@@ -1,0 +1,303 @@
+[00:22:43]
+[Lecturer]: All right. Um, so we are going to our next ensemble, which has a very nice name of a canonical ensemble. Okay. So the line of thought that I try to convince you is to say: if I have an observable and I want to compute its expectation value or its average, right, I have to go and sum up—right, so this is the definition of what expectation is, the ensemble average of $f_i$, right, and here I have $\Omega_i$. And for the energy—so this is a general observable, for the energy $\langle E \rangle$, our energy is summation over all the possible states of the system. Let's assume that we have states, and if we have a classical system, so for the classical system we can describe what the states are by separation in phase space, this is going to be $f_i E_i$. Great.
+
+[00:24:10]
+[Lecturer]: For the microcanonical ensemble, we try to find almost the simplest description. So I don't know what happens exactly. I'm using statistical assumptions about those guys over here. Some specific statistical assumptions about those guys. So microcanonical ensemble—the assumptions were $E$ uniform, or $f_i$ uniform, $E_i$ uniform.
+
+[00:24:58]
+[Lecturer]: If you think about stochastic or random variables, probably the easiest one to take on a scale is the uniform stochastic random variable. Of course, you have very specific cases like Bernoulli, which is the simplest one, but if you want to do something which is not two-state, you need to use uniform random variables. Great. Now, the next step, if you remember how probability class is being taught, is you say, "Okay, I have this specific stochastic random variable, and I'm going to use something else. I'm going to use not regular probability; I'm going to use conditional probability." Right?
+
+[00:25:40]
+[Lecturer]: So what is conditional probability? Think about the following system. If I have a dice, okay, and I roll it, so this is my microcanonical ensemble. I assume, well, there is a chance of $1/6$ for each specific state, right? Each specific state has a chance of $1/6$, and this is described by a random variable which is uniform. All the states—1 is $1/6$, 2 is $1/6$, 3 is $1/6$, 4 is $1/6$, and 5 is $1/6$, and if you're already doing it, and 6 is also $1/6$.
+
+[00:26:36]
+[Lecturer]: So those are the different states of my system, and they are completely uniform, okay? In what sense are they uniform? No, 2 is not 4, because maybe I betted on 4 and not on 2, but in terms of probabilities they are exactly the same, and I describe them in the same sense saying that all the energies are also the same.
+
+[00:26:58]
+[Lecturer]: But what can we do when talking about constraining random variables? Let's assume that instead of doing this with one dice, I'm doing it with two dice. So I have a green dice, and I have a black dice. And I roll them. And the constraint—saying the total sum equals 6, right? So the moment I roll those dice, first of all, not every outcome of the green dice is possible, right? Not every outcome is possible.
+
+[00:28:03]
+[Lecturer]: Why? Well, because if the outcome of the green dice is 1, the outcome of the black dice is going to be 5. If the outcome of the green dice is 2, the outcome of the black dice is going to be 4. And in total, I can count this: I can do this for 3, and I can do this for 4, and I can do this for 5, right?
+
+[00:28:42]
+[Lecturer]: So the moment that I have constraints inside the system, those constraints affect the values that I can observe for my system. So let's consider that beforehand my system was completely unconstrained; this is the simplest possible description. This is my dice, I roll it out, and the different states are described by simple random variables which are completely uniform. Now, if I'm constraining those guys to another dice, suddenly I see, well, you know what—so here is 3, I have a less number of outcomes that I can have, right? So it's 2, and it's going to be 1.
+
+[00:29:28]
+[Lecturer]: Okay, this is simple enough. But what will happen if I'll constrain it to another dice? So we have green, black, let's have a red. The moment that I constrain my system to two dice, one of them is black, one of them is red, first of all, the number of the outcomes that I can obtain is actually becoming smaller, right? But for each outcome of my dice, there are several outcomes for the combined system, which is black dice and red dice, right?
+
+[00:30:10]
+[Lecturer]: So when I'm looking at the outcome that I have 1—the sum is still 6. So when I have 1, right, what can happen to the black and red dice? Right? So if I have 1, we can have for the red dice 1, and for the black dice we can have 4, right? So this is one state. If I have 1 and the red dice has 2, the black dice has to have 3, right? Okay. I still have 1, and if for this guy I have 3, the black guy has to have 2. And the last one—promise this is the last one—if this guy has 4, the black guy has to have 1.
+
+[00:31:14]
+[Lecturer]: So I'm looking at the single outcome. This is my state now. Beforehand it was a single state; it had a specific probability. I conditioned on something, and I looked at a system which was combined of two dice, and suddenly the probability of 1 became what? Instead of $1/6$, it became $1/5$, because those are conditionally reasonable probabilities and homogeneous. Okay, I increase the system to which my blue dice is glued, right? And suddenly the number of states became different, and for each realization of my state, the other systems don't really have only one outcome, right? They have many different states.
+
+[00:32:08]
+[Lecturer]: So this is the idea that we're using in canonical ensembles. We look at the system, but instead of saying, "Oh, I have a very specific energy," I'm saying something a little bit different. I constrain it. So the idea is called heat bath, or reservoir, whatever, and it's to say the following. Beforehand, you had a system—you can call it a macroscopical system—and you defined its energy, and the energy was constant. And for all the different states that the system could occupy given this energy, all the different states had exactly the same energy.
+
+[00:32:59]
+[Lecturer]: All right. Now you're saying, so this is your system—let's make it green, nice color. So this is your system, like your green dice. You put it in contact with many other different systems: black dice, and red dice, etc., etc. So you have wonderful many different systems that are in contact with your system. Call this heat bath, or reservoir.
+
+[00:33:53]
+[Lecturer]: And you're saying the following thing: the total system is constrained to have a very specific energy, like over here, or over there, where I said "constraint: the total sum equals 6." So this is the global constraint that you're using, like in microcanonical ensemble, saying, "The energy is something." Over here I'm doing exactly the same thing. The energy not of my green dice is something—the energy of the whole system, which is my system plus reservoir, so $\text{total} = \text{system} + \text{reservoir}$.
+
+[00:34:35]
+[Lecturer]: I'm constraining the whole system to have a very specific energy. But the moment that I constrain the whole system to have a very specific energy, I'm allowing some exchange between my system and the heat reservoir. So my system can actually have different states: 1, and 2, and 3, and 4, and 5. Okay, so for example, if I have 4, there are fewer states for my green dice than if I have 1, right? So if I have fewer states, maybe the energy is smaller or the energy is larger.
+
+[00:35:27]
+[Lecturer]: The moment that I can have different values of my outcome, each value corresponds to different states of the heat reservoir. The moment that there are different states of the heat reservoir, maybe there are different probabilities for each state over here. So if beforehand I just said, "Well, each state has the same probability." What is the probability? Because it's homogeneous, it's just $1$ over the total number of states. Now it's different, right? Why is it different? It's different because for each state of the system, there are a different number of states for the reservoir, okay?
+
+[00:36:14]
+[Lecturer]: So what you do is the following: you say, "I constrain." What do you constrain? You constrain the total energy. So $E_{\text{total}}$ is your constraint. You assume that everything is homogeneous, and you ask the following question: what is $f_i$? Where $f_i$ is the probability of the system to be in state $i$.
+
+[00:37:01]
+[Lecturer]: So what you have to do—this is a single state, right? But for each single state of my green dice, there are many different states of the black and red, right? So, well, it's just constrained probability, conditional probability. It equals the number of states of the reservoir divided by the number of states of the total system: $\Omega_{\text{reservoir}} / \Omega_{\text{total}}$.
+
+[00:37:44]
+[Lecturer]: Now, the total system is constrained, so you have to compute the number of states of everything when your system is at $E_{\text{total}}$. You don't have a whole sample state for any given energy; $E_{\text{total}}$ is constrained. So what is the total number of states over all of this guy? I'm using a microcanonical description. The microcanonical description says, well, just count the number of states. Each of them has exactly the same probability. That's what I'm doing over here: I'm saying the probability of each state is $1 / \Omega(E_{\text{total}})$. How many states are there for a given specific state of my system? I have to go and compute the number of states for the reservoir. But if the total energy is $E_{\text{total}}$, what is the energy of the reservoir?
+
+[00:38:45]
+[Lecturer]: What do you say? So if this corresponds to state $i$, for state $i$ there is a specific energy—let's call it $E_i$. So if this is $E_{\text{total}}$ and this is $E_i$, then the energy of the reservoir is $E_{\text{total}} - E_i$. This is just a formula for conditional probability. I compute the total number of states; I'm looking at my system, which is a subspace of the total sample space, and saying, "Oh, I just need to count the total number of states of the reservoir that correspond to a specific given state of the system."
+
+[00:39:37]
+[Lecturer]: You can say, "Well, if here is one state, maybe in the heat bath there is also just one single state," but it's not true, as you've seen in this example. I constrain something, I look at a specific state—for example, I rolled out number 1—there are many different situations for the rolling of the black and the red dice. And this is just the conditional probability formula. That's it.
+
+[00:40:08]
+[Lecturer]: So what we've done in canonical ensemble is we're doing the following thing: instead of saying all the different states are exactly the same, I'm including this heat bath, making a contact of my system with the heat bath, and saying, "Well, a system can have different energies." So $E_i$ is energy at state $i$. So I'm looking at a very specific state with very specific energy. Great. But for this very specific state with very specific energy, due to the constraint, the heat reservoir can have many states. How do you find the probability? You assume this homogeneous assumption, and you say, "Well, I count the number of states for the reservoir and I divide it by the total number of states of the system." That's it. Great.
+
+[00:41:05]
+[Lecturer]: You see, we haven't used anything like in thermodynamics. We look at the macroscopic picture, we assume something very, very, very simple—we use, "Oh, this is a microcanonical ensemble, this is a slightly more complex ensemble, some additional conditions on the probabilities," and from here you start. In microcanonical ensemble, the next step after I decided all the states are equally probable is, "Oh, there is a path to thermodynamics." Right? So what is the path to thermodynamics? To use entropy.
+
+[00:41:50]
+[Lecturer]: We're going to use exactly the same idea in the following, because this is not enough—I don't want to count states. If you remember in probability, you start the class with counting different states, and at some point you learn different tricks, and you stop counting states. You do something else; you condition, you do a bunch of tricks. The same happens over here. I don't want to count the number of states here and the number of states there, because the number of states is enormous. I have to do something else.
+
+[00:42:20]
+[Lecturer]: So what do I actually do? I say, well, because all of this is described by microcanonical ensemble, right, I can use this description of the entropy: $S = k_B \ln \Omega$. Right? This still works. Why does it work? Because I started with microcanonical ensemble, and that's fine. All right. So instead of writing $S$ as a function of $\Omega$, I'm saying that $e^{S / k_B} = \Omega$. So instead of writing the probability in terms of the number of states, I want to write the probability in terms of entropies. Yes, question? No? Okay.
+
+[00:43:16]
+[Lecturer]: So what we obtain is that $f_i = \frac{e^{S_R(E_{\text{total}} - E_i) / k_B}}{e^{S_{\text{total}}(E_{\text{total}}) / k_B}}$. Now it's not global $S$, it's $S$ of the reservoir, okay, where you have to define an energy for a specific entropy: $E_{\text{total}} - E_i$, and we have $1 / k_B$ over here. In the denominator of this fraction, what we have is $e^{\frac{1}{k_B} S_{\text{total}}(E_{\text{total}})}$.
+
+[00:44:02]
+[Student]: How come the $\Omega(E_i)$ in the system doesn't matter?
+
+[00:44:08]
+[Lecturer]: Because it's not. How do you compute probability? So for the dice that I have, for example, what was the probability of getting 1? You have to count all the possible states in the whole system which are concerned only with the green—I'm sorry, the black dice and the red dice. So think about the example of three dice. In order to compute the probability of the green dice to get a specific number, you have to count the number of states of the black and red dice.
+
+[00:44:45]
+[Student]: But in our system, don't we want to increase the $\Omega$?
+
+[00:44:50]
+[Lecturer]: We can do a lot of things. But for this probabilistic question, is this okay? That's the question. And the answer is: if you want to calculate probability, you need to calculate the number of states that corresponds to this specific $E_i$, all right, and divide it by the total number of states. That's it. And this comes from the conditional probability formula. Right?
+
+[00:45:17]
+[Student]: The reservoir is also a microcanonical ensemble?
+
+[00:45:24]
+[Lecturer]: Yes. Everything here in total—so the total system is described by a microcanonical ensemble, yes.
+
+[00:45:33]
+[Student]: But the system itself is not a microcanonical ensemble?
+
+[00:45:37]
+[Lecturer]: What do you mean? So let's assume that you don't care about this guy and that guy. You look at everything and say, "I describe the whole thing using microcanonical ensemble." Okay? I take a system, I close it, and I assume that everything is homogeneous. Now I'm taking a part of this guy, and I'm focusing only on it. That's it. And out of this, magic happens. Right?
+
+[00:46:05]
+[Lecturer]: Okay, next step. So what do we do in our next step? First of all, let's look at $S_{\text{total}}(E_{\text{total}})$. What do we know about entropy of any system? What does it have to be? It has to be extensive, right? So we can write it down as the entropy of our system plus the entropy of the reservoir, right? Because we have two parts: the heat bath and the system. The entropy of everything is the entropy of the system and the entropy of the heat bath.
+
+[00:46:54]
+[Lecturer]: Okay. But—and here is the trick—where do I want to compute it? I pick up an energy, and I say, "Let's assume that I have an average energy $E$, and I want to compute the entropy of the system provided my system sits in a state where the energy is average." Okay? So if the energy of the system is $E$, the energy of the reservoir is $E_{\text{total}} - E$. So this is extensivity.
+
+[00:47:36]
+[Lecturer]: So we're starting to separate this guy. Let's do something about the reservoir itself. Again, why am I doing all those tricks? The formula that I just wrote is enough—you go and count states—but nobody really wants to count anything. It's hard, and physicists are not as lazy as mathematicians, but they're still lazy. Okay. So what do we do? We look at $S_{\text{reservoir}}(E_{\text{total}} - E_i)$, and I'm just saying that it is $S_{\text{reservoir}}$ of:
+
+[00:48:20]
+[Lecturer]: ...$E_{\text{total}} - E - (E - E_i)$.
+[Student]: Minus $E_i$ minus $E$.
+[Lecturer]: A minus $E_i$ minus $E$? What do I have here? Just a second. Ah, it's plus, it's plus! $+(E - E_i)$. Okay? So I subtracted and added $E$ inside the system. Okay. And now I'm doing a Taylor expansion.
+
+[00:49:00]
+[Lecturer]: So what happens in my Taylor expansion? $S_{\text{reservoir}}(E_{\text{total}} - E)$—why have I done it? Because you see, here I already have $S_{\text{reservoir}}(E_{\text{total}} - E)$, so I'm getting something in the denominator and in the numerator which should cancel out. Okay? And plus $\frac{\partial S_{\text{reservoir}}}{\partial E}$ (of whatever, $dE$, right?), and here I have $(E - E_i)$. Okay, and here I have $\frac{1}{2} \frac{\partial^2 S}{\partial E^2}$ something, plus $\frac{1}{3!} \frac{\partial^3 S}{\partial E^3}$, etc., etc., etc.
+
+[00:50:00]
+[Lecturer]: So first of all, let's look on this guy. What is this? What is $\frac{\partial S}{\partial E}$?
+[Student]: The temperature of the reservoir.
+[Lecturer]: But it's the temperature or it's one over?
+[Student]: One over.
+[Lecturer]: One over temperature. So it is $1/T$, one over the temperature. Okay. And here comes an assumption—a strong physical assumption. You can play with math, you say, "Oh, it's a conditional probability, I count states, etc., etc., etc." Physics has to enter somewhere hard. And this is the first strong physical assumption, okay? You say the reservoir has a constant temperature $T$. So whatever we do—so there is an exchange of the energies between the system and the reservoir—the temperature of the system is constant.
+
+[00:50:55]
+[Lecturer]: Usually you say, "Well, my heat bath is enormous, it's huge, it's wow, it's the size of the universe." Right? $T$ is constant. So any energy that comes inside is somehow absorbed and the temperature of the reservoir is not modified by anything, right? So this is a physical assumption. The moment that $T$ is constant, what happens to all those additional derivatives?
+[Student]: Zero.
+[Lecturer]: They cancel out. Why? Because $T$ is constant, right? So the first derivative is constant, and you take the next derivative, next derivative, next derivative—cancels out.
+
+[00:51:35]
+[Lecturer]: Okay. This is a very strong physical assumption. You can question it: does it happen actually? Okay? So there are two questions so far. One is that $T = \text{constant}$, and the other one: is there actually a specific energy $E$ that the system can have? Okay? I assumed that this $E$, which is the average energy of the system, right, the system can actually have it. So this is another assumption that we use.
+
+[00:52:05]
+[Lecturer]: All right, so if $T$ is constant—let's erase this, I don't really need it anymore—we obtain the following:
+$$S_{\text{reservoir}}(E_{\text{total}} - E_i) = S_{\text{reservoir}}(E_{\text{total}} - E) + \frac{1}{T}(E - E_i).$$
+Okay, so that's enough. Let's plug all that we have achieved so far in the formula.
+
+[00:52:45]
+[Lecturer]: So $f_i = \exp\left(\frac{1}{k_B}[\dots]\right)$. What do we have inside? So we have $S_{\text{reservoir}}(E_{\text{total}} - E_i)$, so instead of $S_{\text{reservoir}}(E_{\text{total}} - E_i)$, we put $S_{\text{reservoir}}(E_{\text{total}} - E)$...
+[Student]: It's $S_{\text{reservoir}}$ minus $E$, not minus $E_i$.
+[Lecturer]: Minus $E$, yes. Thank you. Thanks. Minus $E$ plus $\frac{1}{T}(E - E_i)$...
+
+[00:53:20]
+[Lecturer]: ...divided by $e^{\frac{1}{k_B} [S_{\text{system}}(E) + S_{\text{reservoir}}(E_{\text{total}} - E)]}$. What cancels out?
+[Student]: $S_{\text{reservoir}}$.
+[Lecturer]: $S_{\text{reservoir}}$, $S_{\text{reservoir}}$. Okay? And we are left with—so let's put everything in the numerator and don't look on the fraction—so we have $S$, um, what we have: $-\frac{1}{k_B} S_{\text{system}}(E)$, we have $-\frac{1}{T} E$—plus, thank you—and we have, ah, we have $k_B$ over here, we have $-\frac{1}{k_B T} E_i$.
+
+[00:55:00]
+[Lecturer]: So I want to write it down as $e^{-\frac{1}{k_B T} E_i}$, and here I have $e^{\frac{1}{k_B T}(E - T S_{\text{system}}(E))}$. And we have a very, very nice formula. What is this formula? If you want to calculate the probability of the system—it's connected somehow to a heat bath, your reservoir, the temperature of your reservoir is constant—the canonical ensemble tells you that
+$$f_i = e^{-\beta E_i} e^{\beta F},$$
+where $\beta = \frac{1}{k_B T}$. What is $F$? $F = E - TS$ is the Helmholtz free energy.
+
+[00:56:30]
+[Lecturer]: This is a very nice connection to thermodynamics. Why? Well, in order to calculate probabilities, you need only the energy of the specific state, and there you have the connection to your free energy of the system. Now if you say, "Well, Stas, it's a damn formula—there is a mixture of microscopical behavior, which is this $E_i$, and macroscopical behavior, thermodynamical function, which sits inside, and it's a bad mixture. What can I do?" And the answer is: well, you can use normalization. Remember probability! Probability says that
+$$\sum_i f_i = 1.$$
+[Student]: One.
+[Lecturer]: It's the second axiom of Kolmogorov for any probability that you can define, even for this probability. When you sum over all the possible outcomes of your experiment, the total sum has to be equal to one.
+
+[00:57:40]
+[Lecturer]: Okay? So what do we have? We have here the following thing. So what is $\sum_i f_i$? It is equal to $\sum_i e^{\beta F} e^{-\beta E_i}$. Take this guy outside of the sum. You have $e^{\beta F}$...
+
+[00:58:10]
+[Lecturer]: ...a summation of $i$, $e^{-\beta E_i}$. And all of this equals one. So what do we obtain over here? We obtain that
+$$e^{\beta F} = \frac{1}{\sum_i e^{-\beta E_i}}.$$
+So let's give a name to this sum:
+$$Z = \sum_i e^{-\beta E_i}.$$
+Call it $Z$, which is the partition function.
+
+[00:59:20]
+[Lecturer]: Okay? And now we can write down all what we discovered just using the microscopical properties of your system. What do you have to do? Say, well, if I have a system and I want to describe it using the canonical ensemble, what do I do? So first of all, after all of those—well, constraint, not constraint, condition, not condition, etc., etc.—there is a very nice outcome: $f_i$, probability to be in state $i$ with energy $E_i$, equals to
+$$f_i = \frac{1}{Z} e^{-\beta E_i}.$$
+$Z$ is your partition function over here.
+
+[01:00:35]
+[Lecturer]: Okay. How you make a connection between the microscopical world—because all what you have over here depends only on the microscopical assumptions, constructions of your system: $Z = \sum_i e^{-\beta E_i}$. Okay? So you can compute probabilities, you can compute the partition function. The moment that you computed the partition function using only the microscopical perspective and want to route to a macroscopical perspective, namely thermodynamics, you use this, right? So $e^{\beta F} = 1/Z$.
+
+[01:01:25]
+[Lecturer]: Let's take a log out of both sides. So $\log(e^{\beta F}) = \log(1/Z)$, right? And we obtain $-\log Z = \beta F$, and $F$—this is the free energy—equals to
+$$F = -\frac{1}{\beta} \log Z.$$
+
+[01:02:05]
+[Lecturer]: So now you have an algorithm, right? And it's different than the microcanonical ensemble algorithm, right? Why is it different? The main difference is: instead of counting the number of states—which is hard, to count states is actually really, really, really, really hard, because you do it for a constrained system, for a specific energy—here you don't care; the constraints disappear. You somehow smush those constraints in the possibility for the system to be not in a very specific state, with a very specific energy. The system can change its states, it can change its energy. The energy of the system is not conserved. Why? Because it can exchange energy with the heat bath.
+
+[01:02:50]
+[Lecturer]: So, but what do you obtain? You look on the system, you say, "I only need the different energetic spectrum of the system. The moment that I know the energetic spectrum of the system, I can compute probabilities. I can compute probabilities, well, I can compute the partition function."
+
+[01:03:00]
+[Lecturer]: "I can compute the partition function, I can compute the free energy function. I have the free energy function, well, whatever you want I can compute out of this free energy function. I can compute pressure, I can compute chemical potential, I can—whatever we have learned in thermodynamics introduction, you can obtain out of this free energy. That's it. You're done." Right? Of course, easier said than done, because you still need those guys, right? But it's much more easier than to count states.
+
+[01:03:40]
+[Lecturer]: Um, for example, if you want to compute the energy, right?
+[Student]: What is the $E_i$?
+[Lecturer]: What are the $E_i$'s? Exactly! What are the $E_i$'s? That will depend on your model. Provide me a model and I will find $E_i$.
+
+[01:04:00]
+[Lecturer]: If I want to compute $E$, right? So I can go from here, okay, I can go from here from the Legendre transform, or I can say: well, what is $E$? $E$ is the average energy, right? So it's the expectation value. If it's the expectation value, so I can use the definition that somebody taught me in Probability and Statistics for Physicists: it is a summation over $i$, $E_i f_i$, right? This is just a simple definition. The moment that I have it, it is $\sum_i E_i \frac{1}{Z} e^{-\beta E_i}$.
+
+[01:04:45]
+[Lecturer]: Okay, how do I compute it? I need a little bit more nicer expression. I can use this form, this is fine. This is more than fine. This is excellent. But if I want a closed formula that maybe somebody wants to memorize—I don't remember the formula, but let's develop it—so what do we do? We take $1/Z$ out, and here we have $\sum_i E_i e^{-\beta E_i}$.
+
+[01:05:15]
+[Lecturer]: Okay, I need to compute this sum. And this sum—this is a nice trick—we use the Feynman trick. Feynman trick! You know what's a Feynman trick? It's usually used for integrals. It's a very, very, very powerful technique to solve integrals, but also to solve summations. You take a derivative out of something—you represent whatever you're integrating on as a derivative with respect to some parameter. So I'm looking on this, I have $\frac{1}{Z} \sum_i E_i e^{-\beta E_i}$. I'm looking on this and saying: "Oh, if I take the derivative of this with respect to $\beta$, and I multiply it by minus, I will have $E_i$ over here, right?" So this is $-\frac{d}{d\beta} e^{-\beta E_i}$. Do you agree with me? Okay.
+
+[01:06:20]
+[Lecturer]: So, very nice. And this is the power of the Feynman trick. It's, well, yeah, you always can describe it as—it's sometimes not useful, but you describe it as some derivative. But the derivative is not with respect to some index or $E_i$; it is with respect to something that you can get out of the integral or get out of the sum over here. Okay? So I have $\frac{1}{Z} (-1) \frac{d}{d\beta}$—and all the mathematicians here, don't worry, the sum is converging homogeneously everywhere, so this is fine. I'm not breaking anything.
+[Student]: The sum is simply the partition function.
+[Lecturer]: Yeah, yeah, yeah, but why can you do this? This is a heavy mathematical question.
+[Student]: Because $\beta$ is not dependent on $i$.
+[Lecturer]: So it's because the sum is converging במידה שווה—I don't remember what's the English translation—$\sum_i e^{-\beta E_i}$. And the last term, this one, is just what we have over here: it's $Z$.
+
+[01:07:35]
+[Lecturer]: So what we obtain:
+$$\langle E \rangle = -\frac{1}{Z} \frac{dZ}{d\beta}.$$
+
+[01:07:40]
+[Lecturer]: ...of $Z$. If I want, I want to write it as minus $\frac{d}{d\beta}$ of $\log$ of $Z$. So this is a very nice closed formula: $E = -\frac{d}{d\beta}\log Z$. If you really want to memorize it—I never remember it, because this is enough. You want to compute energy? You have a formula, or you can use the definition of probability. You want to compute the free energy? You have a formula. Everything is nice and compact.
+
+[01:08:25]
+[Lecturer]: Um, so how we solve something using it? What we actually do? Because it's very nice that I can have closed-form formulas for the energy, for the probabilities, for the free energy. But the elephant in the room is the following object: what are my $E_i$'s? How do I compute them? So again, the question is: you need to compute the partition function. To understand anything, you need to compute the partition function $Z$.
+
+[01:09:10]
+[Lecturer]: If you want to solve anything using the canonical ensemble, you need to compute this object, which looks nice, but it's actually very, very, very hard to compute in most cases. And sometimes it's impossible, or in most cases it's actually impossible. So how still we can compute it? How still we can compute this guy? So there is only one way the physicists know—well, there are some actually, I'm not completely telling you the truth, there are specific situations that specific techniques are known—but 99% of the cases that we are capable of computing the partition function (and out of the partition function you can compute energy, free energy, whatever) is the following: if you have an ideal gas.
+
+[01:10:12]
+[Lecturer]: So I told you that physicists know how to solve only two problems: free particles and harmonic potential. Everywhere you go, eventually you will either say, "Oh, I have free particles," or "I have a harmonic potential." In analytical mechanics, have you seen Hamilton–Jacobi theory?
+[Student]: Yeah.
+[Lecturer]: So Hamilton–Jacobi eventually tells you that by some crazy geometrical deformations you can bring everything to either free particle or harmonic potential. The same case over here.
+
+[01:10:47]
+[Student]: What about the two-body problem?
+[Lecturer]: The two-body problem is eventually two problems, right? And one of them is going to be a free particle and the other one is going to be a harmonic potential in some crazy coordinates.
+[Student]: I feel like the two-body problem is basically for almost all... not a harmonic potential problem.
+[Lecturer]: It's just because you don't know how to find the right coordinates. Your problem, not mine. Okay? Find the right coordinates. That's what Hamilton–Jacobi tells us.
+
+[01:11:20]
+[Lecturer]: Now, the same goes over here. It's not true we don't know how to solve problems with interactions. We do know how to do it, especially if those interactions are limited. But the technique that we always use is in the spirit of the Hamilton–Jacobi. We say: we have a system with a lot of interactions around it, right? And this particle is interacting with that particle, as in real life, because real life is not ideal gas. But we say the following thing: let's describe all those different particles using a different set of coordinates, using a different description. And in this different description, those particles will look like as if they are not interacting.
+
+[01:12:08]
+[Lecturer]: So what we are going to do—well, I will describe to you how it's solved when particles are indeed not interacting. But what we are going to do from now on until the end of the class is to look on different systems using canonical ensemble, grand canonical ensemble, doesn't matter. Look on different systems and say: well, there are interactions, but if I'll stand on my head and I'll turn my right leg up and my left hand down, oh, those particles will look to me as if they're not interacting.
+
+[01:12:40]
+[Lecturer]: There are not my original particles, they're something else: quasiparticles. But those quasiparticles are not interacting between each other, and then I can use the technique for solving the partition function for non-interacting particles and obtain everything. So the goal is always to look on a system which is complicated. It's always complicated. Ideal gas is nothing; people know how to solve ideal gas for centuries, right? But the problem is always to look on a problem which is hard and somehow transform it to a problem which is easy. And this is what physicists do no matter in what field. They take hard problems, they stand on their head, they raise one hand up, and they say, "Oh, now it's easy." And this is what we are going to do.
+
+[01:13:29]
+[Lecturer]: I will describe to you the idea for a simple system of two particles that are not interacting. And next week I will describe to you the general mechanism.
+[Student]: Yes? When you said "we do this until the end of the class," you meant until the end of the course?
+[Lecturer]: So all we are going to do from now on, we're going to take hard problems and describe them as non-interacting particles. That's it. So if you know how to do it on your own, you're free to go.
+
+[01:14:03]
+[Lecturer]: But it's hard. So the number of hard problems that physicists can solve, it's really hard, because eventually the method—mathematical, analytical method... So you can take a very crazy system and you can push it inside a computer or produce a code and simulate it. It's okay and it's fine, but in order to solve it analytically, there are a very limited amount of methods that you can do. So there are beautiful physics that is concerned with high energies, etc., etc., but it's usually non-interacting. The moment that you have interactions, any system becomes almost unsolvable, very, very, very fast—unless you find a way to describe it as a bunch of harmonic particles, harmonic oscillators, or something like that.
+
+[01:14:49]
+[Lecturer]: So let's see the idea how to find or to obtain $Z$. And the idea is: let's look on a simple system. And you can ask me, "Wait, wait, wait, wait, Stas, you developed it for a macroscopical system, right? So you look on a system, you use extensivity, you have to use macroscopical systems." And you'll be correct. But let's for the sake of the argument look on a very simple system: I have two particles. They're absolutely not interacting, okay? And each of those particles—one is going to be red, and the other one is going to be green. Red, green—everybody is capable of separating red and green?
+
+[01:15:45]
+[Lecturer]: Let's assume that we have red and green particles. They are not interacting. The green particle has energy $E_{11}$ and $E_{12}$. The red particle—let me switch the colors—the red particle is going to have energies of $E_{21}$ and $E_{22}$. Those are the different energies of these two particles. They are absolutely not interacting.
+
+[01:16:37]
+[Lecturer]: When I have to compute the partition function $Z$, I sum up over all the possible states of my system, $e^{-\beta E_i}$. So what defines a state? A state is defined by the energy that is in this specific state. So for this simple system, what are the different states? We can say, all right: we'll take $E_{11}$ and $E_{21}$. We take $E_{11}$ and $E_{22}$.
+
+[01:17:30]
+[Lecturer]: We take $E_{12}$ and $E_{21}$, and we take $E_{12}$ and $E_{22}$. Those are the different configurations of the system. So in total we have one, two, three, four states. Each state, let's call it $i = 1$, $i = 2$, $i = 3$, and $i = 4$. The energy $E_1 = E_{11} + E_{21}$. The other state, state number 2, it is $E_2 = E_{11} + E_{22}$, etc. $E_3 = E_{12} + E_{21}$, and $E_4 = E_{12} + E_{22}$ [Lecturer misreads as $E_{21}$ on the board].
+
+[01:18:52]
+[Lecturer]: Now, according to this prescription, we have to do the following. We have to sum, right? So what we have: $e^{-\beta E_1} + e^{-\beta E_2} + e^{-\beta E_3} + e^{-\beta E_4}$. Very nice, very simple for this simple system. But we can reform this summation slightly differently. We can do the following trick. So this is $\sum_i e^{-\beta E_i}$.
+
+[01:19:50]
+[Lecturer]: Okay. So let's do this and say: well, actually, what is $E_i$? $E_i$ is combined—it is a sum of energies of two different particles. So I sum over $i$, $e^{-\beta (E_1 + E_2)}$. So look, we summed up over all the different realizations of $E_1, E_2, E_3, E_4$, but it's actually summing up over all the different realizations of $E_1$ and $E_2$.
+
+[01:20:40]
+[Lecturer]: Now, saying: okay, but you know what, I want to sum it a little bit differently. I don't want to go and write down all the possible realizations and then plug them inside. I first want to sum up over what? Over the realizations of $E_1$. So this sum is $\sum e^{-\beta E_1} \cdot e^{-\beta E_2}$, and I sum up over all the possible realizations of $E_1$ and $E_2$ in the different states $1, 2, 3, 4, 5$.
+
+[01:21:20]
+[Lecturer]: Now this sum, I can say: let's first sum over all the possible realizations of $E_1$ [meaning $E_2$ inside the parentheses]. So it equals to $e^{-\beta E_{11}}$ multiplied by all the possible realizations $\sum_i e^{-\beta E_{2i}}$, plus $e^{-\beta E_{12}}$ [Lecturer says $E_{21}$] multiplied by all the possible realizations $\sum_i e^{-\beta E_{2i}}$. Right? I can do this, I can re-sum. Instead of summing over everything together, I'm saying I'm summing up first over all the possible values of $E_1$, and well, I'll sum up over all the different values of $E_2$ later.
+
+[01:22:19]
+[Student]: So basically you're going to write a partition function for each particle?
+[Lecturer]: Ah, yes, yes. But wait, wait, wait. So, okay, this term is not that term, but this is exactly like this. So what I obtain, I obtain $(e^{-\beta E_{11}} + e^{-\beta E_{12}})$ [Lecturer says $E_{21}$] multiplied by the sum over $i$ of $e^{-\beta E_{2i}}$. I just have taken this part, which is exactly the same, which multiplies this term and that term.
+
+[01:23:12]
+[Lecturer]: And look what I've got. Instead of writing this as $E + E$, I'm writing it as $Z = \left(\sum_i e^{-\beta E_{1i}}\right) \left(\sum_j e^{-\beta E_{2j}}\right)$. It doesn't matter what's the index, so let's make it $j$. This is what I managed to achieve.
+
+[01:23:50]
+[Lecturer]: Now, well, yes, yes, mathematically correct, mathematically true. But if you look on two systems—so now we had a system that was combined of two particles. But let's assume that we have, instead of one big system, two systems. This is system 1, and this is system 2. The partition function of system 1 was $Z_1$—no, this is $Z_2$—$Z_2 = \sum_i e^{-\beta E_{2i}}$. This is $Z_2$ if we had just one single particle with two energies. The same applies to a system constructed of one single particle with two energies: $Z_1 = \sum_i e^{-\beta E_{1i}}$.
+
+[01:24:50]
+[Lecturer]: We have $Z_2$ and $Z_1$. So what we managed to obtain is that $Z$, the partition function of the total system combined from two particles, it is $Z_1 \cdot Z_2$. And this nice trick is called factorization.
+
+[01:25:20]
+[Student]: This trick only works if the systems are not coupled?
+[Lecturer]: Exactly. So I will generalize this trick. I will generalize this trick for any system combined of particles that are not interacting with each other. Any system that looks like an ideal gas, okay? Gas of harmonic oscillators, gas of whatever. If I have a system that's combined of many, many different particles that are not interacting between each other, this factorization trick can be performed. And what it means is that instead of computing a partition function of a huge system with a huge number of states—here it's four—I can go and compute partition functions of single particles, okay?
+
+[01:26:12]
+[Lecturer]: How exactly, what exactly, what I do—but this is the only trick that we know. We know how to compute partition functions of large systems just by performing these factorizations. If we don't know how to factorize, we are lost. How exactly we factorize, what we do in the general case, we'll all see it next week. Thank you.
+
+[01:26:38]
+[Students and Lecturer]: [Students packing up; end-of-lecture chatter and brief conversation in Hebrew]
+[Student]: סליחה, סטס? כן, שאלה...
+[Lecturer]: כן.
+[01:27:15]
+[Lecturer]: לא, אני חושב שאתם מתחילים מהרוב. תלוי מאיפה אתה מתחיל. אתה מתקרב ל... נכון? אתה רואה, תלוי מאיזה...

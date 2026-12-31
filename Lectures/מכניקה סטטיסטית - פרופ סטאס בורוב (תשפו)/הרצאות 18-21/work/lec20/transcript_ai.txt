@@ -1,0 +1,513 @@
+[00:00:00]
+[Lecturer]: We continue our discussion of the fermions, specifically the Fermi distribution. Okay? So Fermi distribution for us, this is the occupation fraction—occupation probability, I'm sorry—which was $\frac{1}{e^{\beta(\epsilon - \mu)} + 1}$.
+
+[00:00:35]
+[Lecturer]: Which also has a name of sigmoid function. And specifically, what's interesting: this is the occupation probability as a function of $\epsilon$. Here we have $\mu$, which we call Fermi energy or Fermi level. And we know, which is exactly $\frac{1}{2}$, and we know that this function has two specific limits.
+
+[00:01:10]
+[Lecturer]: So in the limit of very low temperatures, it's almost a step function. Okay, this is in the limit of low temperatures. In the limit of high temperatures, it is almost a flat function, which is a uniform distribution. Anywhere in between, it is a transition between those two limits.
+
+[00:01:49]
+[Lecturer]: Now, when we develop this, notice that it only depends on temperature, the chemical potential—which is the Fermi energy $\mu$—and those two limits are most important.
+
+[00:02:13]
+[Lecturer]: Why? Because what we know is in the limit of very low temperatures, the only levels—although we have three levels in our system, but we consider them as independent, so we can look on each level separately—and we say the level is going to be occupied, meaning full, if the energy is lower than the Fermi level. And it's going to be empty, so the probability is almost zero there, when the energy is higher than the Fermi level.
+
+[00:02:47]
+[Lecturer]: At high temperatures, I don't care about the energy at all, okay? And any level has exactly the same probability to be occupied, $\frac{1}{2}$. So it's either occupied, either not occupied—that's not enough, because the same situation holds everywhere—but the probability of being occupied is $\frac{1}{2}$, independent of the energy at all.
+
+[00:03:12]
+[Lecturer]: Now, what we can do and obtain with this Fermi level—so usually, usually we can say, well, the temperature, I have a control over the temperature. So $T$, the temperature, is something that I can control. I can heat up the system, I can set my thermometer. But how I control the Fermi level? Okay?
+
+[00:03:42]
+[Student]: ביטלת את ה-?
+[Lecturer]: No, no, no, it's fine, because it was in the denominator and it canceled out.
+
+[00:03:53]
+[Lecturer]: All right. Now, for the chemical potential $\mu$, the question is how I can control it, okay? Because, well, we studied till now many, many systems where we had some sort of a control over the temperature. How I control $\mu$?
+
+[00:04:12]
+[Lecturer]: And this is—or how we can even calculate $\mu$, right? Because I'm saying, well, we have different energetic levels, those $\epsilon$'s, there are different levels inside the system, right? So this is the energetic spectrum, energy, and we have different levels. I pick up a specific level, okay? This is my specific level, and the only thing, at least in the limit of low temperatures, I need to see if it's above or below the Fermi level.
+
+[00:04:50]
+[Lecturer]: If it's below the Fermi level, I'm saying well, it's going to be occupied, for low temperatures. If it's above, it's going to be empty, right? But can I control $\mu$, or at least how I can calculate $\mu$? Right?
+
+[00:05:05]
+[Lecturer]: So usually $\beta$ and $\mu$, as we know, those are the parameters, but the parameters I should control, right? The occupation probability, whether the specific levels are occupied or not, is an outcome. But $T$ and $\mu$ is my control over the system. So how can I control $T$ and $\mu$?
+
+[00:05:25]
+[Lecturer]: The problem is, it's really difficult to control the Fermi level. Temperature, I can heat it up. How I control $\mu$? And the answer is: well, since it's difficult to control $\mu$, we should control something else. And this something else: control over the average number of particles inside the system.
+
+[00:06:06]
+[Lecturer]: Now notice something funny. I decided to tell you—the development of this grand canonical potential—so all of this is grand canonical ensemble, I'm sorry. And all of this development for the grand canonical ensemble is that I don't have a constant energy and I don't have a constant number of particles. Now we hit a wall with $\mu$, because we don't know how to control it, and I'm suggesting to control the average number of particles.
+
+[00:06:45]
+[Lecturer]: But it's a little bit reasonable, right? So I'm saying, well, I don't know exactly how many particles are inside, but I can get a number of what is the average number of particles, okay? And by looking on this average number of particles, I can somehow maybe get a control over $\mu$. Okay? Because what is $\mu$? What is the chemical potential? Chemical potential is how much energy I have to pay in order to introduce new particles inside the system, okay?
+
+[00:07:17]
+[Lecturer]: Now, instead of saying I can control this specific energy, I would just say, well, I can control how many particles in total that could be inside the system. Okay? I can prevent from particles to coming in or getting out, and this is the way to control this average number.
+
+[00:07:34]
+[Lecturer]: So let's see how it works, how it works at least in the level of small temperatures, how it works this claim, how it actually gets me to understand what is the value of $\mu$. So I will be working in the limit of low temperatures, because in the limit of high temperatures, $\mu$ is irrelevant, right? Because the occupation probability is almost all $\frac{1}{2}$.
+
+[00:08:02]
+[Lecturer]: So we are working in the limit of low temperatures. In our system, again, we have $\epsilon_1$, and $\epsilon_2$, and $\epsilon_3$, okay? And I'm saying the following thing: I will calculate the average number of particles as a function of $\mu$.
+
+[00:08:36]
+[Lecturer]: Average number of particles as a function of $\mu$. It will get me some specific expression. And after I will get this expression, I will say, well, actually I know what $\langle N \rangle$ is, or I can control it somehow differently, and from this expression I will get the value of $\mu$, okay?
+
+[00:09:13]
+[Lecturer]: So instead of setting $\mu$ and seeing what happens inside the system, I obtain this number, and then I'm saying, I know what $\langle N \rangle$ is, and out of this equation I will get expression for $\mu$, okay? So this is what we're going to present now. Okay, so how to compute it? So let's start: what is $\langle N \rangle$?
+
+[00:09:42]
+[Lecturer]: So $\langle N \rangle$, it is what? The probability—we have to go over all the different levels. We have one, two, three different levels inside our system, okay? And we want to ask the following: so it is, it is what? So if I want to see what is the average number of particles in level $\epsilon_1$, what it's going to be?
+
+[00:10:12]
+[Lecturer]: The average number of particles at level with energy which is $\epsilon_1$. So I know it's either $0$ or $1$. Let's consider first the situation when I'm looking on particles with spin up, okay? So for this specific energetic state, okay, it's either one particle occupies it, or none particles are occupying it.
+
+[00:10:38]
+[Lecturer]: So it is $\langle n(\epsilon_1, \uparrow) \rangle$, it's going to be: $0$ multiplied by the probability that no particles are occupying it, which is $\frac{1}{e^{-\beta(\epsilon_1 - \mu)} + 1}$, okay? Plus $1$—a specific particle sitting there—multiplied by the probability it's actually occupied. What is the probability that it's occupied? $\frac{e^{-\beta(\epsilon_1 - \mu)}}{e^{-\beta(\epsilon_1 - \mu)} + 1}$.
+
+[00:11:29]
+[Lecturer]: So you obtain the expression: for a given specific state, the average number of particles there is what? Is just $1 \cdot \frac{1}{e^{\beta(\epsilon_1 - \mu)} + 1}$. So exactly this occupation probability that we plotted over here is also the average number of particles that is sitting in this specific state $\epsilon_1$ with spin up, okay?
+
+[00:12:03]
+[Lecturer]: The total average number of particles is what? I have just to sum over all the different states in the system. What are the different states? Energetic states: $\epsilon_1$ spin up, $\epsilon_1$ spin down, $\epsilon_2$ spin up, $\epsilon_2$ spin down, $\epsilon_3$ spin up, $\epsilon_3$ spin down.
+
+[00:12:28]
+[Lecturer]: So the total average number of particles is: $\langle n(\epsilon_1, \uparrow) \rangle + \langle n(\epsilon_1, \downarrow) \rangle + \langle n(\epsilon_2, \uparrow) \rangle + \langle n(\epsilon_2, \downarrow) \rangle + \langle n(\epsilon_3, \uparrow) \rangle + \langle n(\epsilon_3, \downarrow) \rangle$.
+
+[00:12:58]
+[Lecturer]: Each of those contributes according what I have written over here. The only thing that differs is the expression of the energy, right? It's independent of the spin, up and down, okay? This is our degeneracy. So we're getting:
+$$\frac{1}{1 + e^{\beta(\epsilon_1 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_2 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_3 - \mu)}}$$
+
+[00:13:40]
+[Student]: Times two?
+[Lecturer]: Sorry?
+[Student]: Times two.
+[Lecturer]: Times two. Okay, so we have $2$ over here, $2$ over here, and $2$ over here.
+
+[00:13:51]
+[Lecturer]: $\epsilon_1, \epsilon_2$, and $\epsilon_3$ are set. Those are the microscopic properties of our system, right? The only thing that it's not set, and this is the parameter, which is $\beta$ and $\mu$, $\beta$ and $\mu$, and $\beta$ and $\mu$. We are operating in the limit of small temperatures, okay? We are operating in the limit of small temperatures. So this is the average number of particles inside our system as a function of $\mu$.
+
+[00:14:30]
+[Lecturer]: Okay. This is the expression, okay? My parameters are $\beta$ and $\mu$, and I'm using them or modifying them in order to compute the average number of particles inside the system. Great. But this is not what I wanted to measure. I wanted to measure $\mu$. And the idea was: okay, control this $\mu$ by somehow describing the average number of particles.
+
+[00:15:01]
+[Lecturer]: Now although we said that the number of particles is not known, we can say the following: if we somehow know, we can control the system such that we know, at least on average, what is the number of particles, okay? We know what $\langle N(\mu) \rangle$ is. Right?
+
+[00:15:23]
+[Lecturer]: If I know that, at least in the limit of small temperatures, I set up $\langle N(\mu) \rangle$ to a specific number—let's choose this number to be $4$, okay? So I have a specific number for the average number of particles. I don't know where they are, okay? I know that now I've got an expression which reads as follows:
+$$4 = 2 \left( \frac{1}{1 + e^{\beta(\epsilon_1 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_2 - \mu)}} + \frac{1}{1 + e^{\beta(\epsilon_3 - \mu)}} \right)$$
+
+[00:16:14]
+[Lecturer]: And this is my equation. I assume that $T \to 0$, and somehow out of this equation I should obtain what? I should obtain $\mu$ over here, okay? This is the idea.
+
+[00:16:37]
+[Student]: Why did the four come from?
+[Lecturer]: I assumed that it's $4$, yeah. Otherwise I don't know how to solve it. So this is the expression. So I know how to control $\beta$, right, because it's just the control of temperature. But I don't know how to control $\mu$, and the only way that I can control $\mu$ is by measuring and also somehow modifying the average number of particles, okay? That's the only way.
+
+[00:17:01]
+[Lecturer]: In some sense, you can say as follows: well, we used the grand canonical ensemble in order to derive everything, to derive the probabilities. The moment that we have all those probabilities, we are saying, "Oh! Well, actually I don't need $\mu$ as a parameter. I can use $\langle N \rangle$ as a parameter, and then it will define what $\mu$ is." Okay? That's what I'm saying.
+
+[00:17:27]
+[Student]: [inaudible question about $T \to 0$]
+[Lecturer]: You are absolutely right. So the assumption of $T \to 0$, I haven't used it so far. The thing is, I don't know how to solve this equation for general $T$, okay? It's not a regular algebraic equation, so I need to obtain $\mu$ as a function of what? Of $\epsilon_1, \epsilon_2, \epsilon_3$, and $T$. I'm saying that I will use $T \to 0$ because this is probably the only limit where I can somehow solve this, okay? All right.
+
+[00:18:10]
+[Lecturer]: So how we are going to solve this then? Now, we are going to use this property—so notice we have here one, two, three, okay, three parts, but each of them, it's this Fermi distribution calculated at a specific $\epsilon$, right? This is the Fermi distribution calculated at $\epsilon_1$, this is the Fermi distribution calculated at $\epsilon_2$, and this is the Fermi distribution calculated at $\epsilon_3$.
+
+[00:18:46]
+[Lecturer]: Now, the thing about this Fermi distribution, $\frac{1}{1 + e^{-\beta(\epsilon - \mu)}}$ [written with minus sign, corrected below], at the limit of $T \to 0$, and only on this limit of $T \to 0$, as a function of $\epsilon$, you can assume this is a theta function.
+
+[00:19:14]
+[Lecturer]: Okay, this is a sigmoid function. It gets out $1$ if you're below $\mu$, and it gets out $2$—or I'm sorry, $0$—if you're above the Fermi level, okay?
+
+[00:19:30]
+[Lecturer]: Only in this limit, those sigmoid functions, these Fermi distributions, are operating like this. And this is why I want to take $T \to 0$, because when $T \to 0$, right, each of those will contribute as a step function and it's easier to operate. Because otherwise, I don't know how to solve or how to get out $\mu$ when the distribution looks like this.
+
+[00:19:59]
+[Student]: לא אמור להיות מינוס אבל...
+[Lecturer]: Where?
+[Student]: בביטוי ב-
+[Lecturer]: No. Ah, here?
+[Student]: כאילו זה לא פונקציה...
+[Lecturer]: Exactly, exactly, so there is no minus over here. Okay.
+
+[00:20:13]
+[Lecturer]: So what do we do? We have four particles, and we know the following thing: if we have all those four particles, they have to occupy—because of this theta function—they have to occupy the lowest energies, right? We are in the level of very small temperatures, and we have to occupy only the lowest states.
+
+[00:20:48]
+[Lecturer]: So if I plot my states, I know the following: I know that $\epsilon_1$ will have probably two particles, one with spin up, one with spin down. And $\epsilon_2$, right, will also have two particles, one with spin up and one with spin down. So this is the idea.
+
+[00:21:25]
+[Lecturer]: All right. So if this is indeed an idea, I can say $\mu$ has to be somewhere over here [between $\epsilon_2$ and $\epsilon_3$]. Where exactly—so this is $\epsilon_3$—where exactly I don't know, right?
+
+[00:21:50]
+[Lecturer]: Why this is true? Because if $\mu$ was below $\epsilon_1$, okay, according to this prescription of a theta function, the probability of $\epsilon_1$ to be occupied is $0$, okay? So I couldn't have four particles inside the system.
+
+[00:22:11]
+[Lecturer]: If the Fermi level was between $\epsilon_1$ and $\epsilon_2$, okay, again this reality could not happen. Why? Because the probability of having particles sitting at energetic level $\epsilon_2$, again according to this theta function, should be again $0$.
+
+[00:22:32]
+[Student]: For fermions.
+[Lecturer]: For fermions, only for fermions. We will deal with bosons later. Again, then this reality cannot happen, okay? So therefore I should push my Fermi level a little bit higher than $\epsilon_2$, but again, it shouldn't go above $\epsilon_3$. Why it shouldn't go above $\epsilon_3$? Well, because otherwise it's also going to be occupied, okay?
+
+[00:23:01]
+[Lecturer]: So the way to work with finding the Fermi level only in the limit of small temperatures works when you use this theta function representation. The moment that you cannot use this theta function representation, you're basically dead, okay?
+
+[00:23:22]
+[Lecturer]: Okay. So how do I know this? I know this by stating the following: we have $e^{\beta(\epsilon - \mu)} + 1$. So let's see what is the expression of this guy, okay, in the limit when $T \to 0$.
+
+[00:23:48]
+[Lecturer]: So first let's assume that $\epsilon - \mu > 0$, okay? And then we will assume that $\epsilon - \mu < 0$. So when $\epsilon - \mu > 0$, what I have here? I have an exponent of $\beta$. As $T \to 0$, $\beta \to \infty$, okay?
+
+[00:24:10]
+[Lecturer]: ...greater than zero, what I have here? I have an exponent of $\beta$. $T$ goes to zero, $\beta$ goes to infinity. Okay. So I have one over one plus an exponent of a very large number, okay? Very large number, multiplied by something positive. So in total, this is an exponent of a very large and positive number. Okay? So one here is absolutely negligible, right? So instead of $\frac{1}{e^{\beta(\epsilon - \mu)} + 1}$, I can write $e^{-\beta(\epsilon - \mu)}$.
+
+[00:24:50]
+[Lecturer]: This is the approximation. On the other hand, when $\epsilon - \mu$ is smaller than zero, okay, I have one over here, all right, but here I have an $\epsilon$—an exponent of $\beta$. $\beta$ goes to infinity multiplied by a negative number. Doesn't matter if this negative number is small or large, I have an exponent of a large negative number. Okay? So what happens when it's large and negative? Oh, I—it is zero, right? Is it exactly zero?
+
+[00:25:29]
+[Student]: No.
+[Lecturer]: No. What is—what is this?
+[Student]: You get the second order... first order... one plus...
+[Lecturer]: So it's a small number, okay? In total, it's a small number. So I can write it down as $1 - e^{\beta(\epsilon - \mu)}$.
+
+[00:25:55]
+[Lecturer]: Okay? So what I—how I obtained this guy: said that $\frac{1}{1 + x}$ approximately as $1 - x$ when $x$ goes to zero. Okay? So in one case, I have a very large number, so one is negligible, okay? In the other case, I have one plus very small number. I won't say it's just one. I will use something that includes this approximation that has $\epsilon$ and $\mu$ inside.
+
+[00:26:25]
+[Lecturer]: Okay, so what is my next step? My next step is to use this approximation inside this equation over here. So what do we have? We have—let's cancel four and two, so two, and here is two. So I have two equals—and let's go for each and single one of those, of those Fermi functions. So, let's focus on the first one. So we have $\frac{1}{1 + e^{\beta(\epsilon_1 - \mu)}}$, okay?
+
+[00:27:05]
+[Lecturer]: We use the approximation. We assume that the Fermi level is somewhere above $\epsilon_2$. So $\epsilon - \mu$ is smaller than zero. Therefore, for the first Fermi function, we write as $1 - e^{\beta(\epsilon_1 - \mu)}$. Okay, this is the first Fermi function. We go to the second one: plus $1$ minus—the same idea operates over here. We know that $\mu$ is, or we assume that $\mu$ is somewhere above $\epsilon_2$, okay? And if it's above $\epsilon_2$, then $\epsilon_2 - \mu$ is—is lower than zero, and we use this approximation. So it's again $1 - e^{\beta(\epsilon_2 - \mu)}$.
+
+[00:27:59]
+[Lecturer]: Okay. Now, we go to the third case. We go to the third case, and what happens over here? This is the situation where $\epsilon_3 - \mu$ is positive, so we use this approximation: plus $e^{-\beta(\epsilon_3 - \mu)}$.
+
+[00:28:22]
+[Lecturer]: Okay. So this supposed to be easier, right? Somehow. So let's see why it's a little bit easier.
+[Student]: Two and two.
+[Lecturer]: Two and two cancels out, right? So $+1 + 1 = 2$ cancels out, and we have $e^{\beta(\epsilon_1 - \mu)} + e^{\beta(\epsilon_2 - \mu)} = e^{-\beta(\epsilon_3 - \mu)}$.
+
+[00:29:00]
+[Lecturer]: And now I'm looking on this equation, and I made already huge number of approximations, okay? And I'm asking myself: is it solvable? So somehow, can I—or can I somehow—get $\mu$ out of this equation?
+[Student]: Yes.
+[Lecturer]: Are you sure?
+[Student]: Factoring out the power $\beta\epsilon$.
+
+[00:29:32]
+[Lecturer]: Okay. So the suggestion over here is $e^{\beta\epsilon}$, okay? Uh, what? So what is the suggestion? Take what? Take—
+[Student]: The $\mu$.
+[Lecturer]: Take the $\mu$ out?
+[Student]: Yeah.
+[Lecturer]: And what I'm getting?
+[Student]: בלגן.
+[Lecturer]: בלגן. So I'm getting $e^{-\beta\mu}$, right? $e^{-\beta\mu}$, multiplied by $(e^{\beta\epsilon_1} + e^{\beta\epsilon_2})$ equals to $e^{\beta\mu}$, right? Multiplied by what? $e^{-\beta\epsilon_3}$.
+
+[00:30:27]
+[Lecturer]: All right. So what we are getting is—let's multiply both sides by $e^{\beta\mu}$. Not a good marker. $e^{\beta\mu}$. Okay? So what we are getting is that on the right-hand side we have $e^{2\beta\mu}$. On the left-hand side—and multiplied by $e^{-\beta\epsilon_3}$. On the right-hand side we're getting $e^{\beta\epsilon_1} + e^{\beta\epsilon_2}$. Okay? Therefore, $e^{2\beta\mu} = (e^{\beta\epsilon_1} + e^{\beta\epsilon_2})$ divided by—
+[Student]: Multiplied.
+[Lecturer]: —multiplied to $e^{\beta\epsilon_3}$.
+
+[00:31:27]
+[Lecturer]: Okay? So let's take a log of the left-hand side, log of the right-hand side. So log of an exponent on the left-hand side gives us $2\beta\mu$ equals to a log of $(e^{\beta\epsilon_1} + e^{\beta\epsilon_2})$ multiplied by $e^{\beta\epsilon_3}$.
+
+[00:31:59]
+[Lecturer]: And here we obtain that $\mu = \frac{1}{2\beta} \ln\big((e^{\beta\epsilon_1} + e^{\beta\epsilon_2}) e^{\beta\epsilon_3}\big)$. It's not a very nice expression, okay? It only tells us: all right, so the temperature is not exactly zero, okay, it's very close to zero, and then you have some sort of a dependence which includes—notice that it includes all the energies, okay, and it includes all the temperatures: $\beta, \beta, \beta$.
+
+[00:32:48]
+[Lecturer]: Now, by $\epsilon_1, \epsilon_2$ you cannot control, but you can control temperature, and what it gives you—it gives you how exactly this level is modified between $\epsilon_2$ and $\epsilon_3$. The point of this exercise is that $\mu$ will depend on the number of particles, will depend on the temperature, it will depend on the microscopical structure of your system, and it's usually very hard to obtain. The calculation of the Fermi level, it's accessible only, only in the low temperatures limit, because only then you can convert those guys into something that you can operate with.
+
+[00:33:39]
+[Lecturer]: And even then, notice I could obtain something which was actually nice only due to the fact that I could cancel all the regular numbers, right? So if I had two and one and plus one, if it was not cancelable, okay, I couldn't have obtained this trick with $\beta\mu$.
+
+[00:34:00]
+[Lecturer]: So the solution usually obtained a not so nice, but some normal analytical form, only in the limit when $T$ goes to zero. Otherwise, you're stuck. Questions?
+[Student]: Can you operate in the limit of $T$ goes to infinity?
+[Lecturer]: Okay, so what happens when $T$ goes to infinity?
+[Student]: You may take the expansion to the—
+[Lecturer]: To the half.
+[Student]: No, to a linear approximation.
+[Lecturer]: To a linear approximation. So I can do it. But then it's not so interesting. And I will tell you exactly why, okay? Because in the limit of high temperatures, the knowledge of Fermi level is irrelevant, right? Because in the limit of high temperatures, this distribution is flat.
+
+[00:34:50]
+[Lecturer]: Okay. You don't care. You just basically don't care what it is. So the only thing when it matters is when you say, "Oh, some of them are occupied, some of them are not occupied," and this happens only in the limit of low temperatures. When everything can be occupied or unoccupied with exactly the same probability, you have a pure gas of non-interacting particles. You don't care about Fermi level, you don't care about anything. At least in this model, okay?
+
+[00:35:22]
+[Lecturer]: Okay. Um, any other questions? Yes.
+[Student]: הניחוש שלנו של הכמות הנמצאת של חלקיקים—חייבת להיות זוגית, יכולה להיות אי-זוגית? כאילו, איך אני מנחש?
+[Lecturer]: All right. So the question: how exactly I calculate, what, two, three, four? So I solved this problem at home, and I've seen that I can obtain something which is reasonable—not reasonable, but a closed-form expression—only for this specific case when I have four particles, all right, and I'm operating in the limit of low temperatures, okay?
+
+[00:35:56]
+[Lecturer]: There are very few examples where you can solve something analytically. Okay, that's it. So usually, okay, uh, you're not guessing. You will be provided a specific situation when things cancel out, and then you can obtain a closed-form solution. Otherwise, you're stuck, okay? Even if I'll try this with three particles, I'm going to be stuck. Okay? That's it.
+
+[00:36:22]
+[Lecturer]: So the whole point is, you can solve it somehow. There is always a solution. Usually you have to use computer to find the solution because it's a nonlinear equation, okay, and you have to use numerical methods. Sometimes you can solve it. But the thing is that you do not control $\mu$. You control the number of particles. That's it. That's the whole point. Okay? Yes.
+
+[00:36:46]
+[Student]: Shouldn't like the expected value of $N$ be not like a whole number?
+[Lecturer]: Why not?
+[Student]: Because we—
+[Lecturer]: So yes, so I could put here $3.75$, all right? Could I solve it then?
+[Student]: No.
+[Lecturer]: The answer is no, that's it. But you are right, I can put in whatever I want. I can put here whatever I want, okay? The only thing is that eventually whatever I'm putting over here will result in some crazy equation for $\mu$. That's it. Yes.
+
+[00:37:22]
+[Student]: אבל אם נניח היה לך $N = 3$, אז איך היית מחליט לאן לקחת את הפונקציה בשביל $\epsilon_2$? כאילו אם לקחת את הגבול שזה חיובי או שלילי?
+[Lecturer]: All right. So if I had three particles, okay? If I had three particles. So I know that the lowest energetic levels cannot get more than two.
+[Student]: למה הוא צריך להיות באותו מקום בכל מקרה?
+[Lecturer]: Okay, so therefore I still had to place another particle over here, okay, at $\epsilon_2$. And I know if it's occupied, probably the Fermi level is a little bit above. That's it.
+
+[00:38:04]
+[Lecturer]: It's a guesswork, okay? It's a guesswork. You sometimes have to guess over here. Uh, if you don't want to guess, well, solve this equation exactly and that's it.
+[Student]: גם אם זה קצת מעל $\epsilon_2$, זה לא אומר שכל $\epsilon_2$ צריך להיות מלא?
+[Lecturer]: Oh, so reasonable, right? But exactly at the limit when $T$ goes to zero—only in this limit when $T$ exactly is zero—we have a step function. When $T$... let's look on the function again, on our step function, because this is actually important.
+
+[00:38:46]
+[Lecturer]: So when I'm plotting the Fermi distribution as a function of $\epsilon$, and here is my $\mu$. Again, what is this? It is $\frac{1}{1 + e^{\beta(\epsilon - \mu)}}$. Now, it is a step function only when $T$—exact—when $\beta$ is approaching infinity, which is basically $T = 0$. Only in this limit you have something like this, okay?
+
+[00:39:24]
+[Lecturer]: In any other limit, $T$ is finite, okay? It's $0.00001\text{ K}$, right? What it will mean? It will mean that it goes as $1, 1, 1$, and then you have small deviations, right? You can say the deviations are unimportant, but maybe they are.
+
+[00:39:52]
+[Lecturer]: The thing is that the only thing that you care is this guy over here. Exactly at $\mu$, no matter what your $\beta$ is, exactly at $\mu$, you have one half. Okay. So you have deviations from one and deviations from zero only in a specific limit around this $\mu$, okay? And around this $\mu$, this function is decaying exponentially. So it's decaying exponentially towards zero, or it's approaching exponentially—it's like an inverse exponential decay—towards one. What is the decay of this function? The decay is always $k_B T$.
+
+[00:40:44]
+[Lecturer]: So what we can operate is that when your $\epsilon$ equals exactly $\mu$, if you're exactly at the Fermi level, right, the Fermi distribution is always one half. You shift a little bit, it goes a little bit down. You shift a little bit to the left, it goes a little bit up. But if you shift more than what? You shift your energy more than $k_B T$ to the right, or more than $k_B T$ to the left, your function will approach the other—either of the two limits: either one or zero.
+
+[00:41:24]
+[Lecturer]: So what you're saying is: well, the only thing that matters is the Fermi level and a region of order of $2 k_B T$ around it. Only in this limit of $2 k_B T$ something happens. If your energies are $\mu + 3 k_B T$, you're already at zero. If your energy is $\mu - 3 k_B T$, you're also already at zero [means one]. This is the only your dynamical range. And if your temperature is very, very, very small, you always have to only care about a small region around this $\mu$, okay?
+
+[00:42:05]
+[Lecturer]: So for fermions, due to this presence of a step function, you only care about $\mu$ and some region of order of $k_B T$ around it. Okay? Those are the energetic levels that are relevant. If you have very low energies, they're occupied. If you have very high energies, unoccupied, always. You look on the Fermi level, okay, and you look on $k_B T$ around it. That's it. This is why the high temperatures are not so important. Why? Because at high temperatures, when this $k_B T$ is huge, well, everything is half.
+
+[00:42:46]
+[Lecturer]: Any other questions before we solve something which is actually a little bit more physical and relevant? Yes.
+[Student]: We are dealing with the grand canonical ensemble...
+[Lecturer]: Yes.
+[Student]: ...where $N$ is varied.
+[Lecturer]: Exactly.
+[Student]: So you found $\mu$ and you're generally going to find $\mu$ as a function of $N$ and the energy levels, but $N$ is not fixed and the energy is for a state, but $\mu$—isn't it supposed to be...
+[Lecturer]: Other way around. Yes. You're absolutely right. The point is as follows: we developed everything, everything where we assumed that we have two parameters that we can control: $\beta$, which is the temperature,
+
+[00:43:40]
+[Lecturer]: and the chemical potential, right? The problem with this approach eventually is that we cannot control $\mu$. We can't. But—so we have all those beautiful mathematical expressions, right? We can solve those guys and some other examples as well. But eventually, right, you want to go to the experimentalist and tell him, "All right, I have this and this effect when temperature is $7\text{ K}$." He says, "Great, I can do a $7\text{ K}$." And you say, "Well, and the Fermi level in the system have to be $2.7 k_B T$." And then he says, "Well, what?"
+
+[00:44:24]
+[Lecturer]: And the answer is—it's a true conundrum, right? Because I cannot control $\mu$. It's usually something that is stuck in the system. But what I can control—there is a connection, right? Eventually there is a connection between the number of particles, the average number of particles, and $\mu$. If I set everything—I set the microscopical structure, so I set all the different energies inside my system—and I set the temperature, okay, there is a one-to-one correspondence between $\mu$ and $N$. And if I somehow can control $N$, this means that I control $\mu$, right? This is the idea.
+
+[00:45:02]
+[Student]: Is it the assumption... you assume that you can't control $N$?
+[Lecturer]: No, no. The assumption is that $\mu$, the moment that I have all the parameters set, it defines a specific behavior, it defines $N$, right? Now physically, I cannot control $\mu$, but I can decide what $N$ is, somehow, right? This means that $\mu$ have to be exactly such that $N$ is what I set.
+
+[00:45:34]
+[Lecturer]: So usually you take a system and you let it be, right? You say, "I have some specific $\beta$ and I have some specific $\mu$," and then the system, at equilibrium, will settle to a specific state. In this specific state there is going to be an average number of particles, like in my example, four. All right? If I'll take $\mu$ like this one and I set a very low temperature, I will get this situation. What I'm saying to you is: do the opposite. Do the opposite. Set temperature, set the number of particles such that it is exactly four, okay, and you will get this $\mu$.
+
+[00:46:14]
+[Lecturer]: Okay? So I'm switching the roles of what is the variable and what is the parameter. At the point that I have one correspondence, I don't care who's the variable and who's the parameter. I haven't broken anything. I developed a final equation using the notion that $\beta$ and $\mu$ are the parameters, okay? I set all the parameters except $\mu$, and I switch roles. I mathematically can do it and physically can do it; therefore it have to work. And it works.
+
+[00:46:49]
+[Lecturer]: Think about it, think about it. Okay. I want to continue. Think about it, okay? Okay, so... wow, we spent too much time on this. Uh, I want to solve something which is actually, actually a model that works, and I will explain why it works, called Fermi gas / liquid.
+
+[00:47:25]
+[Lecturer]: Um, and the idea is as follows. If you have a metal, okay, and in this metal there are electrons, and the conduction of those electrons are produced by the free electrons that sit inside this metal. The question is, okay, um, what is the behavior of such a system? Now usually we can say, well, the electrons they interact with each other, and they interact with the medium, etc., etc., etc.
+
+[00:47:56]
+[Lecturer]: But the idea of Fermi was to say: but what will happen in a system, okay, what will happen in the system where we—let's forget about the interactions. So let's throw out all the different interactions between the particles, which are electrons, right? We'll throw them out, and the only thing that we never cannot throw away is the Pauli exclusion principle. Okay? So I have free electrons: free, non-interacting...
+
+[00:48:20]
+[Lecturer]: So I have free electrons—free, non-interacting, quote unquote—why is it quote unquote? Because, well, the Pauli exclusion principle is still there—electrons. Now, basically, I'm assuming that each electron can have spin $+1/2$ and $-1/2$. Now this will introduce some degeneracy inside the system. Okay. Now, the electrons are absolutely free. So if they are absolutely free, the energy of each state—again, not electrons, not electrons, because the grand canonical perspective is: look on the levels. So the different levels in the system is $p^2 / 2m$. Okay?
+
+[00:49:25]
+[Lecturer]: So I have a continuum spectrum inside my system, okay? This is the energy, and it starts from zero and it goes up. And it's very, very, very, very dense. They're not interacting, so there is only kinetic energy, okay? There is only kinetic energy. And I know that this energy is provided to me by $\epsilon = p^2 / 2m$, so it is $\hbar^2 k^2 / 2m$. Right? $\hbar^2$.
+
+[00:50:17]
+[Lecturer]: Okay. So then all those different states—not electrons, all the different states—are not interacting, okay? And I can say that: let's pick up a specific $k$—this is my wave vector, okay? Let's pick up a specific state with a specific spin, okay? And we can write down for this specific state the partition function, the grand canonical partition function. Now each state, because those are fermions, can be either occupied or unoccupied, okay? And we already know this because we solved it for the previous problem, that the partition function is:
+$$Z_{k,s} = 1 + e^{-\beta \left(\frac{\hbar^2 k^2}{2m} - \mu\right)}$$
+This is the partition function for a specific state, for a specific state—meaning a specific energetic level—and this is the partition function of this specific energetic level. All the different levels are independent. Therefore...
+
+[00:51:49]
+[Lecturer]: Therefore, the $Z$ is what? The partition function is a multiplication of all possible $k$'s and all possible $s$, okay, of $Z_{k,s}$. Now, notice that the partition function depends on what? On $k$, but it's independent of $s$, right, like previously. Therefore, it is a multiplication of all possible $k$'s, okay, of:
+$$\left(1 + e^{-\beta \left(\frac{\hbar^2 k^2}{2m} - \mu\right)}\right)^2$$
+Why the power of $2$? Because of the $s$. This is our degeneracy. So this is the degeneracy, because $Z_{k, 1/2}$ and $Z_{k, -1/2}$ are exactly the same. So this is degeneracy.
+
+[00:52:58]
+[Lecturer]: Okay. Um, great. Now, if you want to compute something—this is the partition function, we have it. If you want to compute something—what I mean by something? Let's take the grand canonical potential. The grand canonical potential is $-1/\beta \log(Z)$. Okay?
+
+[00:53:23]
+[Lecturer]: So we have:
+$$-\frac{1}{\beta} \log\left(\prod_k \left(1 + e^{-\beta \left(\frac{\hbar^2 k^2}{2m} - \mu\right)}\right)^2\right)$$
+So finally, we have $-k_B T$, a sum over all possible $k$'s—from $0$ to infinity, basically—of what? Of $2$—we have $2$ over here—of a logarithm of $1 + e^{-\beta \left(\frac{\hbar^2 k^2}{2m} - \mu\right)}$.
+
+[00:54:25]
+[Lecturer]: Now, there is some specific problem. What is the problem? I don't know what $k$'s are possible and what $k$'s are not possible, etc., etc., etc. So how do you think I should compute this sum? The idea is, well, different $k$'s sit over here, are dense enough. So exactly as in the Debye model, I should take this summation over $k$ and translate it into integration over $k$. Over $k$, or over energies, but some sort of integration. So integration either over $k$, or over $\epsilon$. What is $\epsilon$? The possible energies that I have inside my system.
+
+[00:55:27]
+[Student]: Stas, why did the $1/\beta$ become $k_B T$?
+[Lecturer]: Because what is $\beta$? $1 / k_B T$. And I have $1/\beta$. Okay?
+
+[00:55:40]
+[Lecturer]: Okay. Here, if I want to make this transformation, I should have to remember $D(\omega)$—the density of states that I have inside my system. $D(\omega)\,d\omega$. Now, I don't want to operate exactly with $D(\omega)$, but we'll see it in a second. Now, what is this $D(\omega)$ over here?
+
+[00:56:14]
+[Lecturer]: So, when we're talking about this metal, right, we're talking about electrons that are sitting inside a box—okay, it can be a wire, whatever. We know that the volume of this box is $V$. Now, what we have done in the Debye model? In the Debye model, we said the following: eventually, the only thing that matters—and this is how the quantization came in—is that there are specific boundary conditions, right? And those specific boundary conditions impose specific density of states. So not all possible wave vectors can survive.
+
+[00:57:05]
+[Lecturer]: Now, the same happens here, right? Because what is an electronic state, or energetic state? It's some specific electron that lives inside a system. Now, the electron does not escape. So if the electron does not escape, we have to solve a Schrödinger equation inside volume $V$, inside a box. Now, what Schrödinger equation that has absolutely no potential inside the volume $V$, right, and the particles cannot escape outside—so think about an infinite potential on the edges—what it produces?
+[Student]: Sine and cosine.
+[Lecturer]: Sine and cosine. So it produces waves. The solution of the Schrödinger equation, okay, without any potential, is always $e$ to some power—basically sine and cosine. But it's not just some sine and cosine; those specific sine and cosines because of the boundary conditions. Because the boundary conditions, well, the electrons are not getting out freely outside of the box; they're locked inside, right?
+
+[00:58:10]
+[Lecturer]: So, as in Debye model, we looked on the different density that came up of the different sine and cosine which are just stable waves—non-decaying waves—that live inside a box. The same happens over here. So we can write down that $D(\omega)\,d\omega$ is the volume divided by $2\pi^2$—right, I don't remember exactly this expression—$2\pi^2$, $k^2\,dk\,d\omega$. Yes. Okay.
+
+[00:58:55]
+[Student]: Again, why are we looking at the Schrödinger equation?
+[Lecturer]: Electrons. Electrons described in quantum—they're fermions. So what kind of equation describes their motion?
+[Student]: Okay, so we moved from the potential, from the grand canonical potential?
+[Lecturer]: No, no, no, we haven't moved. We're still in the grand canonical potential. But you have to supply any physical problem with what is the physics. And physics is: well, I have this energetic spectrum, and I have particles, and I told you that they are fermions. Okay? The problem is I cannot solve $k$, okay, because I don't know exactly what $k$'s are possible or not. I'm assuming that they are dense enough, I'm going to this integral, and in the integral I know that all the different states are coming from solutions of Schrödinger equations that is described by sine and cosines.
+
+[00:59:55]
+[Lecturer]: Okay. So volume we know, $2$ we know, $\pi$ hopefully we know, $k^2\,dk$ and $d\omega$. So how we connect $k$ and $\epsilon$? So I know the following: $\epsilon = \hbar \omega$, this I know. And I also know that $\hbar^2 k^2 / 2m = \epsilon$. Okay? This means that the following: so I have to compute:
+$$2 \frac{V}{2\pi^2} k^2 \frac{dk}{d\epsilon} \frac{d\epsilon}{d\omega}$$
+So let's get $k$ out of here. Actually $k^2$:
+$$k^2 = \frac{2m\epsilon}{\hbar^2}$$
+Right? So we have $\frac{2m\epsilon}{\hbar^2}$. This is the $k^2$.
+
+[01:01:04]
+[Lecturer]: Now we have $dk/d\omega$. So I'm going to write it down as $\frac{dk}{d\epsilon} \frac{d\epsilon}{d\omega}$. Fine? Okay. So what is $d\epsilon/d\omega$?
+[Student]: $\hbar$.
+[Lecturer]: $\hbar$. What is $dk/d\epsilon$? So we know that $k^2 = 2m\epsilon / \hbar^2$. So $k$ is a square root of $2m\epsilon / \hbar^2$. All right. So $dk/d\epsilon$ is $\sqrt{2m/\hbar^2} \cdot \frac{1}{2} \cdot \frac{1}{\sqrt{\epsilon}}$. Okay.
+
+[01:02:06]
+[Lecturer]: Is it enough? Or we have forgotten something? This is the density multiplied by $d\omega$, so $d\omega$ over here, right? So in order to compute this guy, we also have to multiply it by what is $d\omega$. And $d\omega$: $d\epsilon = \hbar\,d\omega$. Okay, so now we know everything. Okay?
+
+[01:03:00]
+[Lecturer]: Everything—I mean by everything, all the different constituents of this sum. So what we have? We have that the grand canonical potential equals to $-2 k_B T$. Instead of a summation, we have an integral, okay? Wait a second, we will write down what are the lower and the upper limit of this integral. Now, after this, we have this guy. Now, we don't want to work in the $k$ space, we want to work in the $\epsilon$ space. Right? So what we have is a $\log(1 + e^{-\beta(\epsilon - \mu)})$, okay, multiplied by this—let's write it down in some other marker:
+$$\frac{V}{2\pi^2} \cdot \frac{2m\epsilon}{\hbar^2} \cdot \sqrt{\frac{2m}{\hbar^2}} \cdot \frac{1}{2} \cdot \frac{1}{\sqrt{\epsilon}}$$
+And instead of $d\omega$, we have $d\epsilon / \hbar$.
+
+[01:04:50]
+[Lecturer]: This is our grand canonical potential. Okay. So let's take everything that is not $\epsilon$-related out of here. So $\Psi$ equals to: we have $-2 k_B T$. This is still related. We have $V / (2\pi^2)$, this is $(2m/\hbar^2)$, $\sqrt{2m/\hbar^2}$, multiplied by $1/2$, multiplied by $1/\hbar$. And inside we have a logarithm of $1 + e^{-\beta(\epsilon - \mu)}$, okay, and finally, finally, finally, what we have?
+[Student]: Square root of $\epsilon$.
+[Lecturer]: Square root of $\epsilon\,d\epsilon$.
+
+[01:06:10]
+[Lecturer]: So the integral is not that bad, but we forgot something, and what we forgot? The limits! The limits, right? The limits. What are the limits? So it's kinetic energy, so kinetic energy cannot be smaller than $0$, right? Do we have an upper limit?
+[Student]: $\mu$?
+[Lecturer]: No, why $\mu$? So if you have a gas of particles inside a box, okay, they are fermions, which is okay, but eventually it's a gas of particles. Is there some limitation to the possible energies that can be to this gas?
+[Student]: They can't pass the speed of light, $c$.
+[Lecturer]: Forget about this. The speed of light is infinite, okay? Quantum mechanics here. Speed of light is infinite, okay, so infinity. In the Debye model, there was some specific constraint. The constraint came from what? From: well, this is a continuum, there are some limits over here. Here we don't have this constraint. So it's from $0$ to infinity.
+
+[01:07:25]
+[Lecturer]: Okay, so let's look at what are these different prefactors. What we cancel, can cancel. $2, 2, 2$—so it's still $k_B T$, $V$ is still the same, $\pi^2$ still the same, so we have $-k_B T V / (2\pi^2)$. This is fine.
+[Student]: You canceled it.
+[Lecturer]: What?
+[Student]: You canceled the $2, 2, 2$. There's another one.
+[Lecturer]: Ah, ah, ah, no, no, $1, 2, 3$, so one stays over there.
+[Student]: No, there's another one in the middle, in the brackets.
+[Lecturer]: No, no, I want to do with the brackets the following thing: I want to do with the brackets $(2m / \hbar^2)^{3/2} \cdot (1/\hbar)$. It's nicer!
+
+[01:08:25]
+[Lecturer]: Okay. All right. And here we have an integral from $0$ to infinity of $\log(1 + e^{-\beta(\epsilon - \mu)})\,\epsilon^{1/2}\,d\epsilon$.
+
+[01:09:05]
+[Lecturer]: Okay. Now, what we want to compute? Remember, the only interesting quantity somehow is the Fermi level, okay? Because in the limit of low temperatures at least, what we know is that all the states up to the Fermi level are going to be occupied, and all the states above the Fermi level are unoccupied. And in general, we have a $k_B T$ range around $\mu_F$—a little bit above, a little bit below—so anything that happens, happens around $\mu_F$, okay? So the first thing to compute is to compute $\mu_F$. If we know what $\mu_F$ is, we can understand what happens next.
+
+[01:09:57]
+[Lecturer]: So what is $\mu_F$ for this system? Again, the question comes right: no, $\mu_F$ is a parameter, how can you compute the parameter? I do again the switch that I told you about. I will compute the average number of particles, and then switch the role of what is a parameter and what is not a parameter, okay? So the idea is: let's compute the average number of particles.
+
+[01:10:35]
+[Lecturer]: What is $\langle N \rangle$? How we compute it? How $\langle N \rangle$ is related to the grand canonical potential? Do you remember?
+[Student]: Yes, $d\Psi/d\mu$.
+[Lecturer]: Okay, a derivative. So $\Psi = E - TS - \mu N$, okay? This means that $-\partial\Psi/\partial\mu = \langle N \rangle$. Because this is here an average. $N$ is not the exact number of particles; when we're looking on thermodynamics, $N$ is the average. $TS$ is the average, okay? So we have to take this guy and take a derivative out of it with respect to $\mu$. Let's see what happens.
+
+[01:11:36]
+[Student]: Why did the $\epsilon$ become $\sqrt{\epsilon}$ and not $1/\sqrt{\epsilon}$?
+[Student]: היה עוד $\epsilon$...
+[Lecturer]: There was another $\epsilon$—here, here, you have it here, yeah.
+
+[01:11:55]
+[Lecturer]: Okay. So what is $\partial\Psi/\partial\mu$ with a minus? So:
+$$\frac{\partial \Psi}{\partial \mu} = -\frac{k_B T V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \frac{1}{\hbar} \int_0^\infty \dots$$
+
+[01:12:30]
+[Lecturer]: ...uh, so the mathematicians close your eyes. I'm saying that the derivative of $\mu$ is just a derivative of whatever sits inside. Okay, so it's still an integral from $0$ to $\infty$. The derivative of the logarithm with respect to $\mu$ is:
+$$\frac{1}{1 + e^{-\beta(\epsilon - \mu)}}$$
+Okay? The inner derivative of this guy is $e^{-\beta(\epsilon - \mu)}$ multiplied by $\beta$, right? Just by $\beta$. Uh, multiplied by $\epsilon^{1/2} \, d\epsilon$.
+
+[01:13:20]
+[Student]: What about the second term because it's multiplication—
+[Lecturer]: Of what?
+[Student]: The $\ln$ is multiplied by $\epsilon^{1/2}$.
+[Lecturer]: One, one over, and then the inner derivative is just the exponent, and the inner derivative is just $\mu$.
+[Student]: Yeah, we do a derivative by $\mu$, not by $\epsilon$.
+[Lecturer]: Exactly. The derivative is with respect to $\mu$. Okay? Now we have a minus sign over here, so we have a plus sign over here, and this is $N$. Okay? Uh, $\beta$ and $\beta$ cancels out, so we have, uh, one over—well, we have $V$ somewhere, so we have $V$.
+
+[01:14:00]
+[Lecturer]: So:
+$$\frac{V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \frac{1}{\hbar} \int_0^\infty \frac{\epsilon^{1/2}}{e^{\beta(\epsilon - \mu)} + 1} \, d\epsilon$$
+And in a second you will realize why I write it exactly like this. Okay, so this is what we have to compute for any temperature. Okay, for absolutely any temperature. Right, this is the average number. But, but again, we want to operate in the limit of small temperatures, $T \to 0$. Okay?
+[Student]: Then it's time?
+[Lecturer]: Yes. Okay, so in the limit of $T \to 0$, what is this guy?
+
+[01:15:15]
+[Student]: Step function.
+[Lecturer]: It's a step function. It's a step function. This is the Fermi distribution. Okay. But I don't know how to solve exactly this integral, right? It's like before, I have some connection between $N$ and $\mu$, and it's difficult and I don't know exactly how to solve. In the limit of small temperatures I can somehow do some sort of a magic—it's not exactly magic—and the approximation always involves something that's about this step, uh, Fermi distribution.
+
+[01:15:55]
+[Lecturer]: Now I know, I know that it's a step function. So it is $1$ for any $\epsilon$ below $\mu_F$, and it's $0$ above $\mu_F$. So all of this is what? It is an integral between $0$ and $\mu_F$ of $\epsilon^{1/2}$ multiplied by $1 \, d\epsilon$. That's it. Okay.
+
+[01:16:35]
+[Lecturer]: Okay. So what we have, what we have over here—so let's solve it. So the solution of this guy is $\frac{2}{3} \epsilon^{3/2}$, right? Between $0$ and $\mu_F$, which is $\frac{2}{3} \mu_F^{3/2}$. Okay? So the average number of particles is:
+$$\frac{V}{2\pi^2} \left(\frac{2m}{\hbar^2}\right)^{3/2} \frac{1}{\hbar} \cdot \frac{2}{3} \mu_F^{3/2}$$
+
+[01:17:45]
+[Lecturer]: This is an explicit connection between the $\mu_F$ and the number of particles.
+[Student]: That's why we substitute for the Fermi distribution the step function and not just—
+[Lecturer]: So you want to approximate it. So what will happen, say, it's not exactly a step function, it's something plus something small. Okay? So this is the leading order, and you have corrections. Okay, you're right that you have corrections. Let's forget about those corrections for a while, okay? Because I want to make a point. There are corrections, you're right. Because it's not a step function, it's step function plus something. So I'm going to get a $\mu_F^{3/2}$ plus corrections. Those corrections have to go to zero as the temperature goes to zero, okay? But there are corrections. Okay.
+
+[01:18:40]
+[Lecturer]: But the point is, the point is that I can calculate $\mu_F$, okay, out of this equation. Now out of this equation, $\mu_F$—the leading order of $\mu_F$, there are small corrections as you said—$\mu_F$ is, uh, what we have over here:
+$$\mu_F = \left[ \frac{N}{V} \cdot 3 \hbar \pi^2 \left(\frac{2m}{\hbar^2}\right)^{-3/2} \right]^{2/3}$$
+This is our $\mu_F$. This is the $\mu_F$.
+
+[01:19:55]
+[Lecturer]: Now the general question is in this—again, we switch what we control. We want to compute $\mu_F$ and we control everything else. What is $N/V$? It's on the order of $10^{22}$. It's a big number, right? You have many, many, many, many free electrons in our gas. So $N/V$ is an extremely large number, okay? Well, we have the mass and the $\hbar$, etc., etc. The point is, the point is when we substitute everything, when we substitute everything inside, what we obtain is $\mu_F$, okay, it is some number—let's call it $A$—multiplied by $k_B$.
+
+[01:21:10]
+[Lecturer]: Why I say $k_B$? In order to set the units right, so it's energy. So $\mu_F$, $\mu_F$ tells me what is the energy of the system, but I want to write it down as some $T_{\text{effective}}$ multiplied by $k_B$. This $A$ is the effective temperature multiplied by $k_B$. Why I want to do this? Because all the particles are free, right? All the particles are free, and I can measure the energy by some specific $k_B T$. This is the average—I'm sorry, this is the average energy or kinetic energy of the system. Now when I measure this in these terms, $T_{\text{effective}}$ is on the order of $10^4$ or $10^5$ Kelvin. Okay?
+
+[01:22:20]
+[Lecturer]: So what you obtained is because $N/V$ is large, $\mu_F$ is also large, okay? In the limit of small, very small temperatures, $\mu_F$ is also large, okay? So now you can say, "So what? You calculate some specific $\mu_F$, we don't exactly understand what this chemical potential is, and you calculate it as extremely large. So what?" But this is very important. Because what happens even in this limit of small temperatures? What happens in the limit of very small temperatures: we know that all the states, all the energetic levels are occupied up to $\mu_F$, okay? And then you go a little bit above $\mu_F$, okay, or you go a little bit below $\mu_F$, and then there is some range where there are unoccupied states.
+
+[01:23:15]
+[Lecturer]: So if we plot the energy, okay, so here is $0$, and up there in the sky is $\mu_F$. So $\mu_F$ is on the order of $10^4$ or $10^5$ multiplied by $k_B$. So we know, we know, we know that all the energetic states are absolutely occupied. You don't care about what happens to the low energy states. They're occupied. So it's not that the electrons are piled up on top of each other, but when we're looking at the energetic spectrum, everything is occupied. Everything is occupied. And now only at the level of energies—free energies of what? Kinetic energies, all right?—when we're talking about $10^4 k_B$, there is some range when there are unoccupied states, okay?
+
+[01:24:15]
+[Lecturer]: Only in the range of—remember—$\mu_F \pm k_B T$, those are the energies which can be unoccupied and then occupied. So the dynamics happens only in this range, okay? Now $\mu_F$ is $10^4$, so we know that in the range of $10^4 \pm$ (or $10^5 \pm$) the temperature of the system multiplied by $k_B$, only here the system can go or some unoccupied energetic states or occupied energetic states.
+
+[01:25:15]
+[Lecturer]: Now why it's important? Why I pile up all the different states on top of each other? Because you remember what we started from. We started with, "Oh, let's assume that electrons are operating as if there are no interactions between them." Okay? We threw away all the different interactions that we had in the system, and we only saved the Pauli exclusion principle. And the Pauli exclusion principle tells us that, well, all the states are going to be occupied up high over there, and eventually, okay, you have some range where some dynamics happens.
+
+[01:25:55]
+[Lecturer]: Now you can say, "Stas, great, you solved the problem, but what about the interactions?" Okay? Some of the particles are going to be interacting with each other, right? It's great that you solved the gas. What happens when there are interactions between the particles? And the answer is: the interactions are not important. Due to this solution—so because what? So Pauli exclusion principle is stronger than any other interaction. So if I want to affect the system, I want an interaction that should be of the order of this $\mu_F$ that I have over here. All the different interactions between the different electrons are much, much, much, much, much, much lower than $\mu_F$, so they're ineffective.
+
+[01:26:45]
+[Lecturer]: The result over here for this fermion behavior is that Pauli exclusion principle piles up all the different particles up to a very, very high energetic level. If you want to include interactions, this won't matter anything because you have to operate on the level of $\mu_F$. So as long as your interactions are less important or smaller than $\mu_F$, you can throw out all the interactions. So as long as $N/V$ is very, very large, your $\mu_F$ is going to be also extremely large, okay, and the interactions are not important. Okay. Yes.
+
+[01:27:35]
+[Student]: Uh, what about high temperatures?
+[Lecturer]: High temperatures you don't care. So how high? This is your limit. If room temperature, right? So $10^5$ versus $273$, who is larger?
+[Student]: What about temperatures like $5{,}000$—
+[Lecturer]: Yeah, so when the moment that you're going to plasma temperatures, yes, something breaks down.
+[Student]: That's when you have a white dwarf.
+[Lecturer]: Yep, yeah, yeah, yeah. Everything breaks down when you have extremely high temperatures, okay? But you have to go—this is your limit, $10^4, 10^5$. Okay? Because only then you're operating on the level of the Pauli exclusion principle, and only then you can do something. Otherwise, well, it's a small addition of something at the $\mu_F$ level.
+
+[01:28:15]
+[Lecturer]: All right, so thank you all. This is it for today. I'm sorry that I'm taking another five minutes of your time.
+[Student]: כן.
+[Lecturer]: כן.
+[Student]: אמרת ש-$\mu_F \pm k_B T$ זה מה שאפשר... לא משנה מה שנשאר אחרי ש-
+[Lecturer]: תסתכל, תסתכל, תסתכל, זה ככה...

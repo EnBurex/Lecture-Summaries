@@ -1,0 +1,665 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{24--25}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=PtQJ6vKf7Kg}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 24–25: מערכות מגנטיות, מודל אייזינג, תורת השדה הממוצע ועקרון לנדאו}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urltwentyfour}{https://www.youtube.com/watch?v=PtQJ6vKf7Kg}
+\newcommand{\urltwentyfive}{https://www.youtube.com/watch?v=UnhYMbHWu60}
+\newcommand{\tstwentyfour}[1]{\timestampfor{\urltwentyfour}{L24}{#1}}
+\newcommand{\tstwentyfive}[1]{\timestampfor{\urltwentyfive}{L25}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{מערכות מגנטיות, מודל אייזינג, תורת השדה הממוצע ועקרון לנדאו}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{ממעבר בוזה–איינשטיין אל מעברי פאזה סדר–אי-סדר במגנטים:} בניגוד להתעבות בוזה–איינשטיין המתרחשת בגז אידיאלי ללא אינטראקציות, מעבר הפאזה הפאראמגנטי–פרומגנטי בטמפרטורת קירי $T_c = T_{\mathrm{Curie}}$ מונע לחלוטין על-ידי אינטראקציות בין ספינים. מתחת ל-$T_c$ מתפתחת באפס שדה חיצוני ($H = 0$) מגנטיזציה עצמית מתפצלת $\pm M(T)$ (מעבר רציף מסדר שני), ואילו הפעלת שדה מחזורי יוצרת \textbf{לולאת היסטרזיס} המעידה על תלות בהיסטוריה וזיכרון.
+  \item \textbf{שבירת סימטריה מפורשת לעומת ספונטנית והמילטוניאן אייזינג:} בשדה חיצוני $\mathbf{H}$ נשברת הסימטריה מפורשות דרך איבר זימן $-\mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \cdot \mathbf{H}$. לעומת זאת, באפס שדה ($H=0$) וב-$T < T_c$ בוחרת המערכת באופן ספונטני כיוון מועדף אחד בעקבות תנודות מיקרוסקופיות ראשוניות. \textbf{מודל אייזינג} ממדל תופעה זו על סריג קשיח באמצעות ההמילטוניאן $E = -\mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}\cdot\mathbf{H} - \frac{1}{2}\sum_{\mathbf{r}\neq\mathbf{r}'} J(|\mathbf{r}-\mathbf{r}'|)\,\mathbf{S}_{\mathbf{r}}\cdot\mathbf{S}_{\mathbf{r}'}$ עם ספינים חד-ציריים $\mathbf{S}_{\mathbf{r}} = \pm\hat{z}$.
+  \item \textbf{מודל אייזינג החופשי והמחסום בפני פקטוריזציה:} איבר הצימוד הדו-ליניארי $\mathbf{S}_{\mathbf{r}}\cdot\mathbf{S}_{\mathbf{r}'}$ מבטל את האי-תלות הסטטיסטית בין אתרי הסריג ומונע פקטוריזציה ישירה של פונקציית החלוקה $Z$. בהזנחת האינטראקציות ($J = 0$) מתקבל $Z = [2\cosh(\beta\mu_0 H)]^N$ ו-$\langle M_z \rangle = \mu_0 N \tanh(\beta\mu_0 H)$, המתאפס זהותית עבור $H = 0$ לכל $T > 0$ — הוכחה לכך שאין מעבר פאזה ללא אינטראקציות.
+  \item \textbf{תורת השדה הממוצע (\textenglish{Mean-Field Theory}):} כתיבת כל ספין כ-$\mathbf{S}_{\mathbf{r}} = \mathbf{m} + (\mathbf{S}_{\mathbf{r}} - \mathbf{m})$ והזנחת מתאמי תנודות מסדר שני $(\mathbf{S}_{\mathbf{r}}-\mathbf{m})\cdot(\mathbf{S}_{\mathbf{r}'}-\mathbf{m})$ מפרקות את ההמילטוניאן לאנרגיה אפקטיבית בלתי-מצומדת $E_{\mathrm{MF}} = \frac{1}{2}N\tilde{J} m^2 - (\mu_0\mathbf{H} + \tilde{J}\mathbf{m})\cdot\sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}$ עם $\tilde{J} = \sum_{\mathbf{r}'\neq\mathbf{r}} J(|\mathbf{r}-\mathbf{r}'|)$. פונקציית החלוקה מתפרקת מיד ל-$Z = e^{-\beta\frac{1}{2}N\tilde{J} m^2}[2\cosh(\beta(\mu_0 H + \tilde{J} m))]^N$.
+  \item \textbf{עקרון הווריאציה של לנדאו וטמפרטורת קירי:} מזעור האנרגיה החופשית לספין $f(m) = \frac{1}{2}\tilde{J} m^2 - \frac{1}{\beta}\ln[2\cosh(\beta(\mu_0 H + \tilde{J} m))]$ ביחס ל-$m$ באפס שדה מניב את משוואת העקביות העצמית $m = \tanh(\beta\tilde{J} m)$. ניתוח גרפי ובדיקת יציבות חושפים מעבר פאזה חד ב-$T_c = \tilde{J}/k_B$: מעל $T_c$ קיים מינימום יחיד ב-$m = 0$, ומתחת ל-$T_c$ הופכת הנקודה $m=0$ למקסימום לא-יציב ומתפצלים שני בורות מינימום סימטריים $\pm m^*(T)$ המתנהגים סמוך למעבר כ-$m^*(T) \approx \sqrt{3(1 - T/T_c)}$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת רצף וסימונים:} סיכום זה חותם את קורס המכניקה הסטטיסטית כהמשך ישיר לדיון בהתעבות בוזה–איינשטיין (הרצאות~21--23), ומכסה את הרצאות~24 ו-25 במלואן. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~24 (\textenglish{L24}) או בהרצאה~25 (\textenglish{L25}). לאורך המסמך נשמרת מוסכמה אחידה בין הספין חסר-הממדים $\mathbf{S}_{\mathbf{r}}$ למומנט המגנטי הכולל $\mathbf{M} = \mu_0 \sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}$, כך ש-$m = \langle S_{\mathbf{r},z}\rangle \in [-1,1]$ והמגנטיזציה הממוצעת היא $\langle M_z \rangle = \mu_0 N m$.
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.5pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+טמפרטורה, קבוע בולצמן וטמפרטורה הופכית $\beta = 1/(k_B T)$ & $T,\; k_B,\; \beta$ \\
+טמפרטורה קריטית / טמפרטורת קירי (במודל השדה הממוצע: $T_c = \tilde{J}/k_B$) & $T_c,\; T_{\mathrm{Curie}}$ \\
+וקטור הספין חסר-הממדים באתר הסריג $\mathbf{r}$ (במודל אייזינג: $\mathbf{S}_{\mathbf{r}} = \pm\hat{z}$) & $\mathbf{S}_{\mathbf{r}},\; S_{\mathbf{r},z}$ \\
+מומנט מגנטי יסודי לספין (כגון מגנטון בוהר) והמומנט המגנטי של ספין בודד $\boldsymbol{\mu}_s = \mu_0 \mathbf{S}_{\mathbf{r}}$ & $\mu_0,\; \boldsymbol{\mu}_s$ \\
+שדה מגנטי חיצוני (לאורך ציר $z$: $\mathbf{H} = H\hat{z}$) & $\mathbf{H},\; H$ \\
+המומנט המגנטי הכולל (מגנטיזציה) $\mathbf{M} = \mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}$ ורכיבו לאורך ציר $z$ & $\mathbf{M},\; M_z,\; \langle M_z \rangle$ \\
+קבוע הצימוד הזוגי בין ספינים במרחק $|\mathbf{r} - \mathbf{r}'|$ (פרומגנטי: $J > 0$, ועם $J(0) = 0$) & $J(|\mathbf{r} - \mathbf{r}'|),\; J_{ij}$ \\
+סכום הצימודים הכולל הפועל על אתר בודד בסריג גדול: $\tilde{J} = \sum_{\mathbf{r}'\neq\mathbf{r}} J(|\mathbf{r}-\mathbf{r}'|)$ & $\tilde{J}$ \\
+מספר האתרים (הספינים) הקבוע בסריג & $N$ \\
+פרמטר הסדר — הספין הממוצע לאתר $\mathbf{m} = \langle \mathbf{S}_{\mathbf{r}}\rangle = m\hat{z}$, ושורשיו הלא-טריוויאליים & $\mathbf{m},\; m,\; \pm m^*$ \\
+פונקציית החלוקה הקאנונית הכוללת ($Z = \sum e^{-\beta E} = \mathrm{Tr}\,e^{-\beta\hat{H}}$) והחד-אתרית & $Z,\; Z_1$ \\
+האנרגיה החופשית של הלמהולץ ($F = -\frac{1}{\beta}\ln Z$) והאנרגיה החופשית לספין ($f = F/N$) & $F,\; f(m)$ \\
+אורך הסיכוך האופייני בדעיכה מעריכית $e^{-r/\lambda}$ של אינטראקציות בסביבה מרובת-חלקיקים & $\lambda$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: ORDER-DISORDER PHASE TRANSITIONS & MAGNETIC SYSTEMS
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מעברי פאזה סדר–אי-סדר ומערכות מגנטיות}
+
+את פיתוח תורת הצברים והגזים הקוונטיים חתם הדיון ב\textbf{התעבות בוזה–איינשטיין (\textenglish{Bose--Einstein condensation})}, שחשף התנהגות חדה ובלתי-אנליטית בטמפרטורה קריטית $T_c$ גם בגז נטול אינטראקציות. פרק זה משתמש במעבר בוזה–איינשטיין כנקודת מוצא השוואתית למעבר אל הנושא המסכם של הקורס: \textbf{מעברי פאזה סדר–אי-סדר (\textenglish{order--disorder phase transitions})} במערכות מגנטיות, ובראשן המעבר הניסיוני מפאראמגנט לפרומגנט שגילה פייר קירי.
+
+\subsection[מן התעבות בוזה–איינשטיין אל מעברי פאזה מסדר שני]{מן התעבות בוזה–איינשטיין אל מעברי פאזה מסדר שני\tstwentyfour{00:00:00}}
+
+בניתוח גז הבוזונים האידיאלי התלת-ממדי בגבול התרמודינמי התקבלו שלוש חתימות אופייניות המרוכזות סביב טמפרטורה קריטית אחת $T_c$ (איור~\ref{fig:bec_vs_curie}, סעיפים~\textenglish{(a)} ו-\textenglish{(b)}):
+\begin{enumerate}
+  \item \textbf{קיבול החום $C_V(T)$:} מציג שיא מחודד הדומה לאות היוונית $\lambda$ (המכונה \textbf{מעבר $\lambda$}), שבו נגזרת קיבול החום קופצת ב-$T_c$.
+  \item \textbf{האנרגיה הפנימית $E(T)$:} רציפה לכל $T$, אך משנה את שיפועה בחדות בנקודה $T_c$ (בעוד שנגזרתה $C_V = \partial E/\partial T$ יוצרת את השיא המחודד).
+  \item \textbf{אכלוס מצב היסוד $\langle N_0 \rangle / \langle N \rangle$:} מתאפס זהותית לכל $T > T_c$, ועבור $T < T_c$ עולה ברציפות מ-$0$ אל $1$ כ-$1 - (T/T_c)^{3/2}$.
+\end{enumerate}
+
+מקורן המשותף של שלוש התופעות הוא שבגבול התרמודינמי, מתחת ל-$T_c$, חלק \emph{מאקרוסקופי} מכלל החלקיקים מצטבר במצב אנרגיה \emph{מיקרוסקופי} יחיד (מצב היסוד). בשגרה של מכניקה סטטיסטית תרומתו של מצב מיקרוסקופי בודד זניחה לחלוטין ורק הצטברות אינספור מצבים קובעת את ההתנהגות התרמודינמית; בהתעבות בוזה–איינשטיין, לעומת זאת, מצב יחיד תורם תרומה מאקרוסקופית בלתי-זניחה.
+
+תמונה זו מזכירה לכאורה את מעברי הפאזה התרמודינמיים שנידונו בראשית הקורס, אולם שני הבדלים מהותיים מפרידים ביניהם:
+\begin{itemize}
+  \item \textbf{סדר המעבר (רציפות לעומת קפיצה):} מעברי הפאזה הקלאסיים שנבחנו בתחילת הקורס (כגון התאדות או התכה) היו \textbf{מעברי פאזה מסדר ראשון}, שבהם גודל פיזיקלי מדיד — כגון הנפח או האנטרופיה — חווה קפיצה בדידה. כאן $\langle N_0 \rangle/\langle N \rangle$ אינו קופץ ב-$T_c$, אלא \emph{נגזרתו} ביחס לטמפרטורה חווה קפיצה; לפיכך מדובר בהתנהגות האופיינית ל\textbf{מעבר פאזה מסדר שני} (מעבר רציף).
+  \item \textbf{היעדר אינטראקציות:} במעברי פאזה רגילים של חומר דחוס, האינטראקציות הבין-חלקיקיות הן הכוח המניע של השינוי הקולקטיבי. לעומת זאת, בגז בוזה אידיאלי אין כלל אינטראקציות בין הבוזונים ואין עקרון איסור פאולי; המעבר נובע אך ורק מן הסטטיסטיקה הקוונטית וממבנה צפיפות המצבים ליד מצב היסוד.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=\textwidth]{figures/fig_bec_vs_curie.pdf}
+\end{english}
+\caption{השוואה כמותית בין התעבות בוזה–איינשטיין בגז אידיאלי תלת-ממדי לבין מעבר הפאזה המגנטי של קירי. \textenglish{(a)}~קיבול החום $C_V/(N k_B)$ של גז בוזה אידיאלי המציג שיא חד ב-$T = T_c$ ודעיכה אסימפטוטית אל הערך הקלאסי $3/2$. \textenglish{(b)}~שבר האכלוס במצב היסוד $\langle N_0 \rangle/\langle N \rangle = 1-(T/T_c)^{3/2}$ המתעורר ברציפות מתחת ל-$T_c$. \textenglish{(c)}~המגנטיזציה העצמית $M_z/(\mu_0 N)$ באפס שדה חיצוני ($H = 0$): מעל טמפרטורת קירי $T_c$ המערכת פאראמגנטית ($M_z = 0$, קו כתום), ומתחתיה מתפצלים שני ענפים פרומגנטיים סימטריים — חיובי (כחול רציף) ושלילי (אדום מרוסק).}
+\label{fig:bec_vs_curie}
+\end{figure}
+
+\subsection[פאראמגנטיות, פרומגנטיות וטמפרטורת קירי]{פאראמגנטיות, פרומגנטיות וטמפרטורת קירי\tstwentyfour{00:06:48}}
+
+התנהגות מתמטית דומה להפליא נצפתה ניסיונית הרבה לפני גילוי גז הבוזונים — במערכות מגנטיות, בניסוייו של \textbf{פייר קירי (\textenglish{Pierre Curie})}. באופן גס מבחינים בין שתי פאזות מגנטיות:
+\begin{itemize}
+  \item \textbf{פאראמגנט (\textenglish{paramagnet}):} חומר חסר מגנטיזציה פנימית בהיעדר שדה חיצוני; המערכת אינה מתנהגת כמגנט קבוע.
+  \item \textbf{פרומגנט (\textenglish{ferromagnet}):} חומר בעל \textbf{מגנטיזציה עצמית (\textenglish{spontaneous / self-magnetization})} בלתי-מתאפסת גם בהיעדר כל שדה מגנטי חיצוני ($H = 0$).
+\end{itemize}
+
+בניסוי קירי מודדים את המומנט המגנטי המאקרוסקופי $M$ של מתכת פרומגנטית כפונקציה של הטמפרטורה $T$ תוך שמירה קפדנית על \textbf{אפס שדה מגנטי חיצוני} ($H = 0$). בטמפרטורות גבוהות נמדד $M = 0$ בעקביות; אולם ברגע שהטמפרטורה יורדת מתחת לטמפרטורה אופיינית הנקראת \textbf{טמפרטורת קירי} $T_{\mathrm{Curie}}$ (שתסומן להלן $T_c$ באחידות עם שאר הקורס), מופיעה בבת-אחת ובאופן רציף מגנטיזציה עצמית שאינה אפס (איור~\ref{fig:bec_vs_curie}, סעיף~\textenglish{(c)}).
+
+תכונה מכרעת במעבר זה היא \textbf{ההתפצלות (\textenglish{bifurcation})}: אם מחממים את החומר מעל $T_c$ (כך שהמגנטיזציה מתאפסת), ממתינים לשיווי משקל ומקררים שוב אל מתחת ל-$T_c$, המערכת בוחרת לעיתים במגנטיזציה חיובית ($+M$) ולעיתים במגנטיזציה שלילית ($-M$), ללא העדפה קבועה מראש. הדמיון הגיאומטרי לעקומת $\langle N_0 \rangle/\langle N \rangle$ בהתעבות בוזה–איינשטיין בולט לעין, אך הפיזיקה שונה מן היסוד: בעוד שבהתעבות בוזה–איינשטיין אין אינטראקציות בין החלקיקים, בפרומגנט \textbf{האינטראקציות בין הספינים הן התנאי ההכרחי היחיד לקיומו של המעבר}.
+
+\subsection[תגובה לשדה חיצוני ולולאת היסטרזיס]{תגובה לשדה חיצוני ולולאת היסטרזיס\tstwentyfour{00:12:47}}
+
+הבדל ניסיוני דרמטי נוסף בין פאראמגנט לפרומגנט מתגלה כאשר מפעילים שדה מגנטי חיצוני $H$ ומבצעים סריקה מחזורית של עוצמתו וכיוונו, תוך מדידת המגנטיזציה $M(H)$ (איור~\ref{fig:hysteresis}):
+\begin{itemize}
+  \item \textbf{פאראמגנט ($T > T_c$):} בהגדלת $H$ מ-$0$ כלפי מעלה, הספינים נוטים להסתדר עם השדה והמגנטיזציה עולה בהדרגה עד ל\textbf{רוויה (\textenglish{saturation})} כאשר כמעט כל הספינים מיושרים. אם מקטינים כעת את $H$ חזרה כלפי מטה אל ערכים שליליים, עקומת $M(H)$ חוזרת בדיוק על \emph{אותו מסלול}, חוצה את הראשית $(H=0, M=0)$ ומגיעה לרוויה שלילית; הגדלה מחודשת של $H$ משחזרת שוב את אותו עקום בדיוק. ההתנהגות הפיכה לחלוטין ונטולת זיכרון של המצב ההתחלתי.
+  \item \textbf{פרומגנט ($T < T_c$):} המערכת מתחילה כבר ב-$H = 0$ ממגנטיזציה עצמית שונה מאפס (למשל $-M_r$). הגדלת $H$ מרימה את $M$ עד לחציית האפס והגעה לרוויה חיובית; אולם כאשר מקטינים כעת את $H$ חזרה אל $0$, המערכת אינה חוזרת על עקבותיה — היא נותרת עם מגנטיזציה שיורית חיובית $+M_r$ באפס שדה, ורק שדה שלילי מספיק חזק הופך את סימנה לעבר הרוויה השלילית. סגירת המחזור יוצרת מסלול סגור ומכוון המכונה \textbf{לולאת היסטרזיס (\textenglish{hysteresis loop})}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_hysteresis.pdf}
+\end{english}
+\caption{תגובת המגנטיזציה $M_z(H)$ לסריקה מחזורית של שדה חיצוני $H$. \textenglish{(a)}~בפאראמגנט ($T > T_c$) העקומה חד-ערכית והפיכה לחלוטין (החיצים הכחול והאדום נעים על אותו מסלול), כך ש-$M_z(0) = 0$ ללא תלות בהיסטוריה. \textenglish{(b)}~בפרומגנט ($T < T_c$) נפרדים ענף ההגדלה (כחול) וענף ההקטנה (אדום) ויוצרים \textbf{לולאת היסטרזיס} עם מגנטיזציה שיורית $\pm M_r$ ב-$H = 0$, המהווה חתימה מובהקת של זיכרון ותלות בהיסטוריה.}
+\label{fig:hysteresis}
+\end{figure}
+
+לולאת ההיסטרזיס מלמדת שפרומגנט ניחן ב\textbf{זיכרון (\textenglish{memory})}: ערך המגנטיזציה ברגע נתון תלוי בהיסטוריית השדה החיצוני ולא רק בערכו הרגעי. מכיוון שזיכרון והיסטוריה הם מאפיינים דינמיים התלויים בזמן (מחוץ לשיווי משקל מלא), עיקר הניתוח הסטטיסטי בקורס מתמקד בתופעת שיווי המשקל הסטטית — צמיחת המגנטיזציה העצמית באפס שדה מתחת לטמפרטורת קירי. טבלה~\ref{tab:bec_vs_mag} מסכמת את ההשוואה המושגית בין התופעות.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין התעבות בוזה–איינשטיין, פאראמגנט ופרומגנט במעבר פאזה רציף.}
+\label{tab:bec_vs_mag}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{4.05cm} R{4.05cm} R{4.05cm} R{2.65cm}}
+\toprule
+\textbf{פרומגנט ($T < T_c$)} & \textbf{פאראמגנט ($T > T_c$)} & \textbf{התעבות בוזה–איינשטיין} & \textbf{מאפיין} \\
+\midrule
+המגנטיזציה $M_z \neq 0$ (דו-ערכית $\pm M$) & מתאפס באפס שדה ($M_z = 0$) & שבר מצב היסוד $\langle N_0 \rangle / \langle N \rangle$ & פרמטר סדר \\
+חיוניות לחלוטין (צימוד ספין–ספין $J > 0$) & חלשות יחסית לאנרגיה התרמית $k_B T$ & נעדרות לחלוטין (גז אידיאלי) & תפקיד האינטראקציות \\
+שבירת סימטריה ספונטנית ($H = 0$) & סימטריה מלאה (נשברת רק ב-$H \neq 0$) & אכלוס מאקרוסקופי של מצב מיקרוסקופי & מנגנון פיזיקלי \\
+לולאת היסטרזיס ותלות בהיסטוריה & עקומה הפיכה וחד-ערכית ללא זיכרון & אין מקבילה ישירה בשדה מגנטי & תגובה לשדה $H$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 2: SPONTANEOUS SYMMETRY BREAKING & THE ISING MODEL
+% ==============================================================================
+\clearpage
+
+\section{שבירת סימטריה ספונטנית והמילטוניאן אייזינג}
+
+כדי להסביר מיקרוסקופית כיצד חומר נטול שדה חיצוני הופך לפתע למגנט מאקרוסקופי מתחת ל-$T_c$, יש להבחין תחילה באופן חד בין \textbf{סימטריה}, \textbf{שבירת סימטריה מפורשת} על-ידי שדה חיצוני, לבין \textbf{שבירת סימטריה ספונטנית}. לאחר מכן ננסח את המודל המיקרוסקופי היסודי המתאר תופעה זו — \textbf{מודל אייזינג (\textenglish{Ising model})} — ונזהה את המכשול המתמטי המרכזי בפתרונו.
+
+\subsection[תיאור מיקרוסקופי של ספינים, סימטריה ושבירת סימטריה מפורשת]{תיאור מיקרוסקופי של ספינים, סימטריה ושבירת סימטריה מפורשת\tstwentyfour{00:21:30}}
+
+בתיאור מיקרוסקופי מפושט של מוצק מגנטי, לכל אטום הממוקם באתר $\mathbf{r}$ יש אלקטרונים בקליפות פנימיות שספיניהם מתקזזים, ואלקטרונים בקליפות החיצוניות המקנים לאטום וקטור ספין אפקטיבי $\mathbf{S}_{\mathbf{r}}$ ומומנט מגנטי $\boldsymbol{\mu}_s = \mu_0 \mathbf{S}_{\mathbf{r}}$ (כאשר $\mu_0$ הוא סולם המומנט המגנטי היסודי, כגון מגנטון בוהר). המומנט המגנטי הכולל של המערכת הוא סכום המומנטים על כל האתרים, ורכיבו הסקלרי לאורך ציר מדידה נבחר $\hat{z}$ הוא:
+\begin{equation}
+\label{eq:total_magnetization_def}
+\mathbf{M} = \mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}},
+\qquad
+M_z = \mathbf{M} \cdot \hat{z}.
+\end{equation}
+
+בשל התנודות התרמיות משנה כל ספין $\mathbf{S}_{\mathbf{r}}$ את כיוונו באקראי לאורך הזמן, ולכן גם $M_z(t)$ הוא משתנה מקרי המבצע תנודות סביב ערכו הממוצע. במצב \textbf{הפאראמגנטי} ($H = 0$, $T > T_c$) אין במערכת שום כיוון מועדף במרחב: כל כיוון סיבוב שווה-מעמד לחלוטין. משום ש\textbf{הסימטריה נשמרת}, סכום הספינים מתקזז בממוצע ו-$M_z(t)$ מתנודד בתנודות קטנות סביב אפס: $\langle M_z \rangle = 0$ (איור~\ref{fig:symmetry_breaking}, לוח ימני).
+
+כאשר מפעילים \textbf{שדה מגנטי חיצוני} $\mathbf{H}$, מתווסף לאנרגיית כל ספין איבר אינטראקציה (אנרגיית זימן):
+\begin{equation}
+\label{eq:zeeman_single}
+E_s = -\boldsymbol{\mu}_s \cdot \mathbf{H} = -\mu_0 \mathbf{S}_{\mathbf{r}} \cdot \mathbf{H}.
+\end{equation}
+סימן המינוס משקף את העובדה שמצב שבו הספין מקביל לשדה $\mathbf{H}$ הוא בעל אנרגיה נמוכה יותר ולכן מועדף תרמודינמית. השדה החיצוני מכתיב כיוון מועדף במרחב ויוצר \textbf{שבירת סימטריה מפורשת (\textenglish{explicit symmetry breaking})}: אף שהספינים ממשיכים להתנודד תרמית וחלקם פונים לכיוונים אחרים, רובם נוטים בכיוון $\mathbf{H}$ ו-$M_z(t)$ מתנודד כעת סביב ערך ממוצע שונה מאפס $M_H \neq 0$ (איור~\ref{fig:symmetry_breaking}, לוח אמצעי). אם מפעילים את השדה ברגע מסוים, $M_z(t)$ קופץ מ-$0$ אל $M_H$ — אך שבירת הסימטריה כאן נכפתה \emph{מבחוץ}, והמערכת נותרת פאראמגנטית.
+
+\subsection[שבירת סימטריה ספונטנית ותפקיד האינטראקציות]{שבירת סימטריה ספונטנית ותפקיד האינטראקציות\tstwentyfour{00:30:20}}
+
+ב\textbf{פרומגנט} מתחת לטמפרטורת קירי ($T < T_c$) המצב מפתיע בהרבה: השדה החיצוני מאופס לחלוטין ($H = 0$), כך שבחוקי האנרגיה של המערכת אין כל כיוון מועדף. ובכל זאת, צפייה בספינים המיקרוסקופיים מגלה כי חלק מאקרוסקופי מהם מתארגן ומצביע יחדיו באותו כיוון במרחב — למעלה, למטה, או בכל כיוון אחר (איור~\ref{fig:symmetry_breaking}, לוח שמאלי). תופעה זו נקראת \textbf{שבירת סימטריה ספונטנית (\textenglish{spontaneous symmetry breaking})}.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.84, every node/.style={font=\small}]
+  % --- LEFT PANEL: Spontaneous Symmetry Breaking (Ferromagnet) ---
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\small\bfseries, text=navy] at (2.1, 3.85) {\texthebrew{שבירת סימטריה ספונטנית}};
+    \node[font=\footnotesize, text=slate] at (2.1, 3.42) {\texthebrew{פרומגנט}\;($T < T_c,\; H = 0$)};
+    % Spin box
+    \draw[navy, thick, rounded corners=2pt, fill=navybg!45] (0.5, 1.65) rectangle (3.7, 3.12);
+    \foreach \x/\y/\ang in {
+      0.95/1.92/86, 1.55/1.92/94, 2.15/1.92/88, 2.75/1.92/92, 3.30/1.92/84,
+      0.95/2.56/92, 1.55/2.56/86, 2.15/2.56/90, 2.75/2.56/250, 3.30/2.56/95%
+    }{
+      \draw[navy, thick, shortarrow] (\x,\y) -- ++(\ang:0.38);
+      \fill[navy] (\x,\y) circle (1.0pt);
+    }
+    % M_z(T) sketch below
+    \draw[slate, ->, >=Stealth] (0.85, 0.55) -- (3.85, 0.55) node[right, font=\footnotesize] {$T$};
+    \draw[slate, ->, >=Stealth] (0.85, -0.05) -- (0.85, 1.35) node[left, font=\footnotesize] {$M_z$};
+    \draw[slate, dashed] (2.45, 0.05) -- (2.45, 1.22);
+    \node[below, font=\scriptsize, text=slate] at (2.45, 0.05) {$T_c$};
+    \draw[navy, very thick] (0.85, 1.15) .. controls (1.75, 1.11) and (2.25, 0.88) .. (2.45, 0.55);
+    \draw[burgundy, thick, dashed] (0.85, -0.05) .. controls (1.75, -0.01) and (2.25, 0.22) .. (2.45, 0.55);
+    \draw[ochre, very thick] (2.45, 0.55) -- (3.65, 0.55);
+  \end{scope}
+
+  % --- MIDDLE PANEL: Explicit Symmetry Breaking (External Field) ---
+  \begin{scope}[shift={(5.4,0)}]
+    \node[font=\small\bfseries, text=burgundy] at (2.1, 3.85) {\texthebrew{שבירת סימטריה מפורשת}};
+    \node[font=\footnotesize, text=slate] at (2.1, 3.42) {\texthebrew{שדה חיצוני}\;($H \neq 0$)};
+    % Spin box + H arrow
+    \draw[burgundy, thick, rounded corners=2pt, fill=burgundybg!45] (0.45, 1.65) rectangle (3.50, 3.12);
+    \draw[burgundy, very thick, -{Stealth[length=5pt]}] (3.85, 1.80) -- (3.85, 3.00) node[midway, right, font=\footnotesize] {$\mathbf{H}$};
+    \foreach \x/\y/\ang in {
+      0.85/1.92/80, 1.45/1.92/105, 2.05/1.92/70, 2.65/1.92/95, 3.15/1.92/130,
+      0.85/2.56/115, 1.45/2.56/85, 2.05/2.56/220, 2.65/2.56/78, 3.15/2.56/92%
+    }{
+      \draw[burgundy, thick, shortarrow] (\x,\y) -- ++(\ang:0.37);
+      \fill[burgundy] (\x,\y) circle (1.0pt);
+    }
+    % M_z(t) fluctuating around M_H
+    \draw[slate, ->, >=Stealth] (0.75, 0.30) -- (3.85, 0.30) node[right, font=\footnotesize] {$t$};
+    \draw[slate, ->, >=Stealth] (0.75, -0.05) -- (0.75, 1.35) node[left, font=\footnotesize] {$M_z$};
+    \draw[burgundy, dashed, thin] (0.75, 0.90) -- (3.65, 0.90);
+    \node[left, font=\scriptsize, text=burgundy] at (0.72, 0.90) {$M_H$};
+    \node[left, font=\scriptsize, text=slate] at (0.72, 0.30) {$0$};
+    \draw[burgundy, thick] (0.78, 0.31) -- (1.15, 0.28) -- (1.35, 0.33) -- (1.50, 0.30)
+      -- (1.65, 0.90) -- (1.85, 0.85) -- (2.05, 0.94) -- (2.25, 0.87) -- (2.45, 0.93)
+      -- (2.65, 0.86) -- (2.85, 0.92) -- (3.05, 0.88) -- (3.25, 0.94) -- (3.55, 0.89);
+  \end{scope}
+
+  % --- RIGHT PANEL: Unbroken Symmetry (Paramagnet) ---
+  \begin{scope}[shift={(10.8,0)}]
+    \node[font=\small\bfseries, text=ochre] at (2.1, 3.85) {\texthebrew{סימטריה שמורה}};
+    \node[font=\footnotesize, text=slate] at (2.1, 3.42) {\texthebrew{פאראמגנט}\;($T > T_c,\; H = 0$)};
+    % Spin box
+    \draw[ochre, thick, rounded corners=2pt, fill=ochrebg!55] (0.5, 1.65) rectangle (3.7, 3.12);
+    \foreach \x/\y/\ang in {
+      0.95/1.92/25, 1.55/1.92/145, 2.15/1.92/260, 2.75/1.92/330, 3.30/1.92/75,
+      0.95/2.56/205, 1.55/2.56/50, 2.15/2.56/310, 2.75/2.56/120, 3.30/2.56/185%
+    }{
+      \draw[ochre, thick, shortarrow] (\x,\y) -- ++(\ang:0.35);
+      \fill[ochre] (\x,\y) circle (1.0pt);
+    }
+    % M_z(t) fluctuating around 0
+    \draw[slate, ->, >=Stealth] (0.85, 0.62) -- (3.85, 0.62) node[right, font=\footnotesize] {$t$};
+    \draw[slate, ->, >=Stealth] (0.85, -0.05) -- (0.85, 1.35) node[left, font=\footnotesize] {$M_z$};
+    \node[left, font=\scriptsize, text=slate] at (0.82, 0.62) {$0$};
+    \draw[ochre, thick] (0.88, 0.63) -- (1.10, 0.58) -- (1.30, 0.67) -- (1.50, 0.59)
+      -- (1.70, 0.66) -- (1.90, 0.57) -- (2.10, 0.65) -- (2.30, 0.60) -- (2.50, 0.68)
+      -- (2.70, 0.59) -- (2.90, 0.64) -- (3.10, 0.58) -- (3.30, 0.66) -- (3.60, 0.61);
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{שלושת מצבי הסימטריה במערכת ספינים. \textbf{מימין (כתום):} פאראמגנט ב-$H=0$ ו-$T > T_c$ — סימטריה מלאה, כיווני הספינים אקראיים ו-$M_z(t)$ מתנודד סביב אפס. \textbf{במרכז (אדום):} הפעלת שדה חיצוני $\mathbf{H}$ שוברת את הסימטריה מפורשות ומקפיצה את הממוצע אל $M_H \neq 0$. \textbf{משמאל (כחול):} פרומגנט ב-$H=0$ ו-$T < T_c$ — הספינים מתארגנים ספונטנית לאורך כיוון משותף אחד ומפתחים מגנטיזציה עצמית $\pm M(T)$.}
+\label{fig:symmetry_breaking}
+\end{figure}
+
+מדוע המערכת בוחרת דווקא בכיוון החיובי במחזור קירור אחד ובכיוון השלילי במחזור קירור אחר? במערכת מאקרוסקופית המגנטיזציה הרגעית אינה אפס מדויק לעולם, אלא חווה תנודות מיקרוסקופיות אקראיות סביב $0$. בדיוק ברגע שבו הטמפרטורה חוצה את $T_c$ מלמעלה למטה, אותה הטיה מיקרוסקופית רגעית משמשת כתנאי התחלה המוגבר לאורך כל המערכת ומכריע לאיזה מן הענפים הסימטריים תתכנס המגנטיזציה.
+
+המנגנון הפיזיקלי מאחורי ההתארגנות הקולקטיבית הוא \textbf{אינטראקציית ספין–ספין} בין אתרים שונים: עבור קבוע צימוד חיובי $J(\mathbf{r}-\mathbf{r}') > 0$, המכפלה $-\frac{1}{2}\sum_{\mathbf{r}'\neq\mathbf{r}} J(\mathbf{r}-\mathbf{r}')\,\mathbf{S}_{\mathbf{r}}\cdot\mathbf{S}_{\mathbf{r}'}$ מורידה את האנרגיה כאשר ספינים סמוכים מצביעים באותו כיוון. עם זאת, עצם קיומה של נטייה מקומית ליישור זוגי \emph{אינו} מסביר אוטומטית מדוע מתקבל סדר גלובלי: לכאורה ייתכן שאזור אחד יסתדר בכיוון מסוים ואזור אחר בכיוון הפוך, כך שבממוצע גלובלי הסימטריה תישמר. הופעתו של סדר ארוך-טווח המתפשט על פני המערכת כולה מתחת לטמפרטורה קריטית חדה היא תוצאה בלתי-טריוויאלית של התחרות בין אנרגיית האינטראקציה לבין האנטרופיה התרמית — וזו מהותו של מעבר הפאזה.
+
+\subsection[ניסוח מודל אייזינג, סיכוך והמחסום בפני פקטוריזציה]{ניסוח מודל אייזינג, סיכוך והמחסום בפני פקטוריזציה\tstwentyfive{00:00:00}}
+
+כדי לזקק את המהות הפיזיקלית של מעבר הפאזה מבלי להסתבך בפרטי המבנה האלקטרוני המלא של מתכת אמיתית, מאמצים גישה מודלית מינימלית: \textbf{מודל אייזינג (\textenglish{Ising model})}, שהוצע במקור על-ידי וילהלם לנץ ונחקר בעבודת הדוקטורט של תלמידו ארנסט אייזינג. המודל מניח ש-$N$ אטומים קבועים במקומם על גבי \textbf{סריג סטטי} (מיקומיהם $\mathbf{r}$ ומספרם $N$ אינם משתנים בזמן), ודרגות החופש היחידות במערכת הן כיווני הספינים $\mathbf{S}_{\mathbf{r}}$.
+
+אנרגיית האינטראקציה של ספין נתון באתר $i$ מורכבת מצימוד לשדה החיצוני ומצימוד לכל שאר הספינים $j \neq i$ דרך קבוע צימוד $J_{ij}$ התלוי במרחק הבין-אטומי $|\mathbf{r} - \mathbf{r}'|$. הנחה פיזיקלית מרכזית היא ש-$J(|\mathbf{r} - \mathbf{r}'|)$ דועך במהירות לאפס במרחקים גדולים. תופעה דומה מוכרת מאינטראקציות חשמליות בחומר מרובה-חלקיקים: אף שכוח קולון החופשי דועך לאט כחוק חזקה $\propto 1/r^2$, נוכחות שאר החלקיקים יוצרת \textbf{סיכוך (\textenglish{screening})} ההופך את האינטראקציה האפקטיבית לדעיכה מעריכית מהירה $\propto e^{-r/\lambda}/r^2$, הזניחה לכל $r \gg \lambda$.
+
+בסיכום האנרגיות על פני כל $N$ אתרי הסריג מתקבל ההמילטוניאן הכולל של מודל אייזינג, שבו מוכפל איבר הזוגות בפקטור $\frac{1}{2}$ כדי למנוע ספירה כפולה של כל זוג $(\mathbf{r}, \mathbf{r}')$:
+
+\begin{defbox}[breakable=false, top=3pt, bottom=3pt]{ההמילטוניאן ופונקציית החלוקה של מודל אייזינג}
+עבור $N$ ספינים באתרי סריג קבועים $\{\mathbf{r}\}$ בשדה חיצוני $\mathbf{H}$ ובטמפרטורה $T$ (צבר קאנוני), האנרגיה הכוללת היא:
+\begin{equation}
+\label{eq:ising_hamiltonian}
+E = \underbrace{-\mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \cdot \mathbf{H}}_{\hebmath{אינטראקציה עם השדה החיצוני}}
+    \;\underbrace{-\frac{1}{2} \sum_{\mathbf{r}} \sum_{\mathbf{r}' \neq \mathbf{r}} J(|\mathbf{r} - \mathbf{r}'|)\,\mathbf{S}_{\mathbf{r}} \cdot \mathbf{S}_{\mathbf{r}'}}_{\hebmath{אינטראקציית ספין–ספין}},
+\end{equation}
+כאשר $J(|\mathbf{r}-\mathbf{r}'|) > 0$ (פרומגנטי) ומוסכם $J(0) = 0$. במקרה החד-צירי, כל ספין מקבל שני מצבים בלבד ופונקציית החלוקה הקאנונית היא:
+\begin{equation}
+\label{eq:ising_spins}
+\mathbf{S}_{\mathbf{r}} = S_{\mathbf{r},z}\,\hat{z}\;\;(S_{\mathbf{r},z} \in \{+1, -1\}), \qquad \mathbf{H} = H\hat{z},
+\end{equation}
+\begin{equation}
+\label{eq:ising_partition}
+Z = \sum_{\mathrm{all\;states}} e^{-\beta E} = \sum_n \langle n | e^{-\beta\hat{H}} | n \rangle = \mathrm{Tr}\!\left(e^{-\beta\hat{H}}\right).
+\end{equation}
+\end{defbox}
+
+מדוע חישוב $Z$ במשוואה~\eqref{eq:ising_partition} קשה כל-כך? שיטת הפתרון האנליטית היחידה לאורך הקורס — \textbf{תורת הפקטוריזציה} — דורשת אדיטיביות ו\textbf{אי-תלות סטטיסטית} בין האיברים הנסכמים. אמנם כל ספין $\mathbf{S}_{\mathbf{r}}$ רשאי לקבל $\pm 1$ בנפרד, אך \textbf{איברי המכפלה $\mathbf{S}_{\mathbf{r}}\cdot\mathbf{S}_{\mathbf{r}'}$} גורמים לתרומת כל זוג להיתלות בו-זמנית בשני ספינים שונים (כגון $S_1 S_2$), וחוסמים פקטוריזציה ישירה.
+
+\begin{aibox}[breakable=false, top=3pt, bottom=3pt]{הבהרה: משמעות העקבה הקוונטית ומעמד הפתרונות המדויקים במודל אייזינג}
+הביטוי $Z = \mathrm{Tr}(e^{-\beta\hat{H}})$ במשוואה~\eqref{eq:ising_partition} בלתי-תלוי בבסיס ובבסיס העצמי של $\hat{H}$ מתלכד עם $\sum_n e^{-\beta E_n}$; אף שבדידות הספינים ($\pm 1$) שאובה ממכניקת הקוונטים, כל המשתנים $\mathbf{S}_{\mathbf{r}}$ מתחלפים ולכן הסטטיסטיקה קלאסית במהותה. עבור אינטראקציית שכנים קרובים: בממד $d=1$ אין מעבר פאזה ב-$T>0$; ב-$d=2$ קיים פתרון אנליטי מדויק של אונסגר (\textenglish{Onsager}, 1944) \emph{רק} ב-$H=0$; ואילו ב-$d=2$ עם $H\neq 0$ וב-$d=3$ אין פתרון אנליטי סגור — מה שמדגיש את נחיצות שיטות הקירוב.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 3: FREE ISING MODEL & MEAN-FIELD THEORY
+% ==============================================================================
+\clearpage
+
+\section{מודל אייזינג החופשי ותורת השדה הממוצע}
+
+האסטרטגיה להתמודדות עם איבר האינטראקציה הבלתי-ניתן לפקטוריזציה בנויה משני צעדים: תחילה נפתור באופן מדויק את הגבול נטול האינטראקציות ($J = 0$) — \textbf{מודל אייזינג החופשי} — ונאמת כי הוא אינו מייצר מעבר פאזה; לאחר מכן נציג את \textbf{תורת השדה הממוצע (\textenglish{Mean-Field Theory})}, המחליפה את הצימוד המדויק בין זוגות ספינים בשדה אפקטיבי אחיד ומחזירה את הבעיה בדיוק אל צורת המודל החופשי הניתן לפקטוריזציה.
+
+\subsection[מודל אייזינג ללא אינטראקציות]{מודל אייזינג ללא אינטראקציות ($J = 0$)\tstwentyfive{00:22:25}}
+
+נניח תחילה כי $J(|\mathbf{r} - \mathbf{r}'|) = 0$ לכל זוג אתרים. ההמילטוניאן~\eqref{eq:ising_hamiltonian} מצטמצם אז לסכום טהור על ספינים בלתי תלויים:
+\begin{equation}
+\label{eq:free_ising_energy}
+E_{\mathrm{free}} = -\mu_0 \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \cdot \mathbf{H} = -\mu_0 H \sum_{i=1}^{N} S_{\mathbf{r}_i, z}.
+\end{equation}
+מכיוון שאין כעת מכפלות צולבות בין ספינים שונים, פונקציית החלוקה מתפרקת למכפלה של $N$ פונקציות חלוקה חד-אתריות זהות, $Z = Z_1 Z_2 \cdots Z_N = Z_1^N$. עבור ספין יחיד $S_{\mathbf{r}_i,z} \in \{+1, -1\}$:
+\begin{equation}
+\label{eq:free_ising_Z1}
+Z_i = \sum_{S_{\mathbf{r}_i,z} = \pm 1} e^{\beta \mu_0 H S_{\mathbf{r}_i,z}} = e^{\beta\mu_0 H} + e^{-\beta\mu_0 H} = 2\cosh(\beta\mu_0 H).
+\end{equation}
+מכיוון ש-$Z_i$ אינה תלויה באינדקס האתר $i$, מתקבלות מיד פונקציית החלוקה הכוללת והאנרגיה החופשית של הלמהולץ:
+\begin{equation}
+\label{eq:free_ising_ZF}
+Z = \big[2\cosh(\beta\mu_0 H)\big]^N,
+\qquad
+F = -\frac{1}{\beta}\ln Z = -\frac{N}{\beta}\ln\!\big[2\cosh(\beta\mu_0 H)\big].
+\end{equation}
+
+כדי לבחון אם מתרחש מעבר פאזה, נחשב את המגנטיזציה הממוצעת $\langle \mathbf{M} \rangle = \langle \sum_{i=1}^N \mu_0 \mathbf{S}_{\mathbf{r}_i} \rangle$. מליניאריות התוחלת (תוחלת הסכום היא סכום התוחלות) ומזהות האתרים מתקבל $\langle \mathbf{M} \rangle = N \mu_0 \langle \mathbf{S}_{\mathbf{r}_1} \rangle$. עבור ספין יחיד, הסתברויות בולצמן הן $f(\pm 1) = e^{\pm\beta\mu_0 H} / [2\cosh(\beta\mu_0 H)]$, ולכן:
+\begin{equation}
+\label{eq:free_ising_spin_avg}
+\langle \mathbf{S}_{\mathbf{r}_i} \rangle = \hat{z}\,f(+1) - \hat{z}\,f(-1) = \hat{z}\,\frac{e^{\beta\mu_0 H} - e^{-\beta\mu_0 H}}{2\cosh(\beta\mu_0 H)} = \hat{z}\tanh(\beta\mu_0 H).
+\end{equation}
+מכאן נובעת המגנטיזציה הממוצעת לאורך ציר $z$ במודל אייזינג החופשי:
+\begin{equation}
+\label{eq:free_ising_M}
+\langle M_z \rangle = \mu_0 N \tanh(\beta\mu_0 H).
+\end{equation}
+
+\begin{aibox}[breakable=false]{גזירה חלופית של המגנטיזציה מתוך האנרגיה החופשית}
+ניתן לקבל את משוואה~\eqref{eq:free_ising_M} ישירות מן האנרגיה החופשית $F(T,H)$ במשוואה~\eqref{eq:free_ising_ZF} באמצעות גזירה ביחס לשדה החיצוני $H$ (המקבילה המגנטית לטריק פיינמן):
+\begin{equation*}
+\langle M_z \rangle = -\frac{\partial F}{\partial H} = \frac{1}{\beta}\frac{\partial \ln Z}{\partial H} = \frac{N}{\beta}\frac{2\sinh(\beta\mu_0 H)\cdot \beta\mu_0}{2\cosh(\beta\mu_0 H)} = \mu_0 N \tanh(\beta\mu_0 H).
+\end{equation*}
+כאשר $H \neq 0$, פונקציית $\tanh(\beta\mu_0 H)$ מתארת בדיוק את העקומה הפאראמגנטית ההפיכה והרוויה שבאיור~\ref{fig:hysteresis} (סעיף~\textenglish{(a)}).
+\end{aibox}
+
+בחינת משוואה~\eqref{eq:free_ising_M} באפס שדה חיצוני ($H = 0$) מניבה תוצאה חד-משמעית:
+\begin{equation}
+\label{eq:free_ising_zeroH}
+\left.\langle M_z \rangle\right|_{H=0} = \mu_0 N \tanh(0) = 0 \qquad \forall\, T > 0.
+\end{equation}
+אין כל טמפרטורה קריטית ואין שום מעבר פאזה: בהיעדר אינטראקציות, כל ספין מתנהג באופן עצמאי לחלוטין ואינו "חש" את כיווני שכניו. המסקנה הפיזיקלית ברורה: \textbf{ללא אינטראקציות לא תיתכן פרומגנטיות}; יחד עם זאת, נוסחאות~\eqref{eq:free_ising_ZF} ו-\eqref{eq:free_ising_M} ישמשו אבן בניין ישירה לפתרון המערכת המצומדת.
+
+\subsection[הנחת השדה הממוצע וליניאריזציית האינטראקציה]{הנחת השדה הממוצע וליניאריזציית האינטראקציה\tstwentyfive{00:37:30}}
+
+כדי לכלול את אינטראקציות הספין–ספין מבלי לאבד את יכולת הפקטוריזציה, מאמצים את \textbf{גישת השדה הממוצע (\textenglish{Mean-Field Theory})}. נתבונן בספין יחיד על גבי הסריג (איור~\ref{fig:mean_field_lattice}): גם בהיעדר שדה חיצוני ($H = 0$), הספין מרגיש את השפעת סביבתו הקרובה דרך הצימוד $J(|\mathbf{r}-\mathbf{r}'|)$, והשפעה קולקטיבית זו פועלת עליו כמעין "שדה אפקטיבי" המשרה בו ספין ממוצע $\mathbf{m}$. מאחר שבסריג גדול כל אתר רואה בממוצע סביבה זהה לחלוטין (מתוך סימטריית הזזה), מניחים שהספין הממוצע אחיד בכל המערכת:
+\begin{equation}
+\label{eq:mf_assumption_m}
+\langle \mathbf{S}_{\mathbf{r}} \rangle = \mathbf{m} = m\hat{z} \qquad \hebmath{לכל אתר}\;\mathbf{r}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  % Left: interacting lattice with mean-field neighborhoods
+  \begin{scope}[shift={(0,0)}]
+    \draw[slate!60, rounded corners=3pt, fill=navybg!30] (-0.4,-0.4) rectangle (5.2,3.4);
+    \foreach \x in {0,0.8,1.6,2.4,3.2,4.0,4.8}{
+      \foreach \y in {0,0.75,1.5,2.25,3.0}{
+        \fill[slate!55] (\x,\y) circle (1.2pt);
+      }
+    }
+    % Highlighted neighborhoods around three spins
+    \draw[ochre, thick, dashed, fill=ochrebg!50, fill opacity=0.45] (0.8,2.25) circle (0.68);
+    \draw[navy, thick, fill=navybg!80, fill opacity=0.55] (2.4,1.5) circle (0.72);
+    \draw[ochre, thick, dashed, fill=ochrebg!50, fill opacity=0.45] (4.0,1.5) circle (0.68);
+
+    % Spins inside and around
+    \foreach \x/\y/\dy in {0.8/2.05/0.40, 1.25/2.05/0.35, 2.4/1.30/0.44, 4.0/1.30/0.40, 1.6/1.32/0.36, 3.2/2.08/-0.36, 2.4/2.82/0.36, 3.2/0.58/0.36}{
+      \draw[navy, thick, shortarrow] (\x,\y) -- (\x,\y+\dy);
+    }
+    \node[lblbg=navy, font=\footnotesize\bfseries] at (2.40, 2.02) {$\mathbf{m}$};
+    \node[lblbg=ochre, font=\footnotesize] at (1.18, 2.66) {$\mathbf{m}$};
+    \node[lblbg=ochre, font=\footnotesize] at (4.38, 1.92) {$\mathbf{m}$};
+    \node[below, font=\footnotesize, text=navy] at (2.4, -0.52) {\texthebrew{סריג מצומד: כל אתר חש סביבה ממוצעת זהה}};
+  \end{scope}
+
+  % Transition arrow
+  \draw[burgundy, very thick, -{Stealth[length=6pt]}] (5.75, 1.5) -- (7.45, 1.5);
+  \node[above, font=\footnotesize\bfseries, text=burgundy] at (6.6, 1.62) {\texthebrew{שדה ממוצע}};
+  \node[below, font=\scriptsize, text=slate] at (6.6, 1.38) {$\delta\mathbf{S}_{\mathbf{r}}\cdot\delta\mathbf{S}_{\mathbf{r}'} \approx 0$};
+
+  % Right: decoupled single spin in effective field
+  \begin{scope}[shift={(8.1,0)}]
+    \draw[burgundy!60, rounded corners=3pt, fill=burgundybg!35] (0,-0.4) rectangle (4.5,3.4);
+    \foreach \x in {0.8, 2.25, 3.7}{
+      \draw[burgundy!50, thick, -{Stealth[length=4.5pt]}] (\x, 0.25) -- (\x, 2.85);
+    }
+    \draw[navy, very thick, -{Stealth[length=5.5pt]}] (2.25, 1.10) -- (2.25, 2.10);
+    \fill[navy] (2.25, 1.10) circle (2.2pt);
+    \node[lblbg=navy, font=\footnotesize\bfseries, right] at (2.38, 1.55) {$\mathbf{S}_{\mathbf{r}}$};
+    \node[lblbg=burgundy, font=\footnotesize\bfseries] at (2.25, 3.12) {$\mathbf{H}_{\mathrm{eff}} = \mathbf{H} + \frac{\tilde{J}}{\mu_0}\mathbf{m}$};
+    \node[below, font=\footnotesize, text=burgundy] at (2.25, -0.52) {\texthebrew{ספינים בלתי תלויים בשדה אפקטיבי}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{עקרון תורת השדה הממוצע. \textbf{משמאל:} כל ספין בסריג מוקף בשכנים היוצרים בממוצע אותה סביבה מגנטית המאופיינת בספין הממוצע האחיד $\mathbf{m}$. \textbf{מימין:} הזנחת מתאמי התנודות מסדר שני מחליפה את אינטראקציות הזוגות במודל אייזינג חופשי תחת שדה אפקטיבי $\mu_0\mathbf{H} + \tilde{J}\mathbf{m}$.}
+\label{fig:mean_field_lattice}
+\end{figure}
+
+בשלב זה ערכו של $\mathbf{m}$ עדיין בלתי ידוע; הוא ייקבע באופן עקבי-עצמית בהמשך. הטיפול האלגברי במכפלה $\mathbf{S}_{\mathbf{r}}\cdot\mathbf{S}_{\mathbf{r}'}$ מתחיל מן הזהות המדויקת של הוספת $\mathbf{m}$ והחסרתו:
+\begin{equation}
+\label{eq:spin_fluct_decomp}
+\mathbf{S}_{\mathbf{r}} = \mathbf{m} + (\mathbf{S}_{\mathbf{r}} - \mathbf{m}),
+\qquad
+\mathbf{S}_{\mathbf{r}'} = \mathbf{m} + (\mathbf{S}_{\mathbf{r}'} - \mathbf{m}),
+\end{equation}
+כאשר ההפרש $\delta\mathbf{S}_{\mathbf{r}} \equiv \mathbf{S}_{\mathbf{r}} - \mathbf{m}$ מייצג את \textbf{התנודה (\textenglish{fluctuation})} של הספין סביב ממוצעו. מכפלת שני הספינים היא אפוא זהותית:
+\begin{equation}
+\label{eq:spin_product_exact}
+\mathbf{S}_{\mathbf{r}} \cdot \mathbf{S}_{\mathbf{r}'}
+= \mathbf{m}\cdot\mathbf{m}
++ \mathbf{m}\cdot(\mathbf{S}_{\mathbf{r}'} - \mathbf{m})
++ (\mathbf{S}_{\mathbf{r}} - \mathbf{m})\cdot\mathbf{m}
++ \underbrace{(\mathbf{S}_{\mathbf{r}} - \mathbf{m})\cdot(\mathbf{S}_{\mathbf{r}'} - \mathbf{m})}_{\hebmath{סדר שני בתנודות}}.
+\end{equation}
+
+כאן נכנסת \textbf{הנחת הקירוב המרכזית של השדה הממוצע}: מניחים כי התנודות סביב הערך הממוצע קטנות, ולכן מזניחים את איבר הסדר השני (מכפלת שתי תנודות) ומשאירים רק את הסדר האפס והסדר הראשון בתנודות. פתיחת הסוגריים ואיסוף איברי $m^2$ מניבים:
+\begin{align}
+\mathbf{S}_{\mathbf{r}} \cdot \mathbf{S}_{\mathbf{r}'}
+&\approx m^2 + \mathbf{m}\cdot\mathbf{S}_{\mathbf{r}'} - m^2 + \mathbf{S}_{\mathbf{r}}\cdot\mathbf{m} - m^2 \nonumber\\
+&= -m^2 + \mathbf{m}\cdot\mathbf{S}_{\mathbf{r}'} + \mathbf{S}_{\mathbf{r}}\cdot\mathbf{m}.
+\label{eq:mf_linearization}
+\end{align}
+התוצאה~\eqref{eq:mf_linearization} ליניארית לחלוטין במשתני הספין $\mathbf{S}_{\mathbf{r}}$ ו-$\mathbf{S}_{\mathbf{r}'}$ — מכפלת הספינים המצומדת נעלמה ובמקומה הופיעו איברים חד-ספיניים בלבד בתוספת קבוע $-m^2$.
+
+\subsection[ההמילטוניאן האפקטיבי, פונקציית החלוקה ושאלת העקביות העצמית]{ההמילטוניאן האפקטיבי, פונקציית החלוקה ושאלת העקביות העצמית\tstwentyfive{00:48:20}}
+
+נציב את הקירוב~\eqref{eq:mf_linearization} לתוך איבר האינטראקציה בהמילטוניאן~\eqref{eq:ising_hamiltonian} ונפריד אותו לשלושה סכומים כפולים:
+\begin{align}
+\frac{1}{2}\sum_{\mathbf{r}}\sum_{\mathbf{r}'\neq\mathbf{r}} J(|\mathbf{r}-\mathbf{r}'|)\,\mathbf{S}_{\mathbf{r}}\cdot\mathbf{S}_{\mathbf{r}'}
+&\approx -\frac{m^2}{2}\sum_{\mathbf{r}}\sum_{\mathbf{r}'\neq\mathbf{r}} J(|\mathbf{r}-\mathbf{r}'|)
++ \frac{1}{2}\sum_{\mathbf{r}'}\mathbf{m}\cdot\mathbf{S}_{\mathbf{r}'}\sum_{\mathbf{r}\neq\mathbf{r}'} J(|\mathbf{r}-\mathbf{r}'|) \nonumber\\
+&\quad + \frac{1}{2}\sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}\cdot\mathbf{m}\sum_{\mathbf{r}'\neq\mathbf{r}} J(|\mathbf{r}-\mathbf{r}'|).
+\label{eq:mf_three_sums}
+\end{align}
+
+בסריג גדול מספיק (הזנחת השפעות שפה בגבול התרמודינמי), סכום הצימודים על פני כל השכנים של אתר נתון הוא קבוע שאינו תלוי באתר $\mathbf{r}$ — ובשל הסימטריה $|\mathbf{r}-\mathbf{r}'| = |\mathbf{r}'-\mathbf{r}|$, הסכום זהה בין שמסכמים על $\mathbf{r}'$ ובין שמסכמים על $\mathbf{r}$. נגדיר קבוע צימוד כולל זה:
+\begin{equation}
+\label{eq:Jtilde_def}
+\tilde{J} \equiv \sum_{\mathbf{r}'\neq\mathbf{r}} J(|\mathbf{r} - \mathbf{r}'|).
+\end{equation}
+למשל, במקרה הנפוץ של אינטראקציית שכנים קרובים בלבד בעוצמה $J$ בסריג בעל מספר קואורדינציה (מספר שכנים קרובים) $z$, מתקבל בפשטות $\tilde{J} = z J$.
+
+כעת שלושת הסכומים במשוואה~\eqref{eq:mf_three_sums} מצטמצמים באלגנטיות:
+\begin{itemize}
+  \item האיבר הראשון: $-\frac{m^2}{2}\sum_{\mathbf{r}} \tilde{J} = -\frac{1}{2} N \tilde{J} m^2$.
+  \item האיבר השני והשלישי: מאחר ש-$(\mathbf{r}')$ ו-$(\mathbf{r})$ הם אינדקסי סכימה מדומים המכסים את כל $N$ אתרי הסריג, שני האיברים שווים זה לזה בדיוק ($\frac{1}{2}\tilde{J}\mathbf{m}\cdot\sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}$ כל אחד), וסכומם הוא $\tilde{J}\mathbf{m}\cdot\sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}$.
+\end{itemize}
+
+הצבת התוצאה עם סימן המינוס החיצוני של איבר האינטראקציה בהמילטוניאן~\eqref{eq:ising_hamiltonian} נותנת את \textbf{ההמילטוניאן האפקטיבי של השדה הממוצע}:
+\begin{equation}
+\label{eq:mf_hamiltonian}
+E_{\mathrm{MF}} = \frac{1}{2} N \tilde{J} m^2 - \underbrace{\big(\mu_0 \mathbf{H} + \tilde{J}\mathbf{m}\big)}_{\hebmath{שדה אפקטיבי}} \cdot \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}.
+\end{equation}
+
+\begin{rulebox}[breakable=false]{הבחנה חיונית: משתנה מיקרוסקופי לעומת ממוצע צבר}
+אסור להחליף את הסכום $\sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}}$ בתוך ההמילטוניאן~\eqref{eq:mf_hamiltonian} ב-$N\mathbf{m}$! הספין $\mathbf{S}_{\mathbf{r}}$ הוא \emph{משתנה מיקרוסקופי מתנודד} המשתנה ממצב למצב בסכום פונקציית החלוקה, ואילו השוויון $\langle \sum_{\mathbf{r}} \mathbf{S}_{\mathbf{r}} \rangle = N\mathbf{m}$ מתקיים רק \emph{לאחר} לקיחת ממוצע הצבר. השארת $\sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}$ כדרגות חופש עצמאיות היא בדיוק מה שמאפשר לסכם על כל $2^N$ המצבים ולקבל את התרומה האנטרופית.
+\end{rulebox}
+
+השוואת~\eqref{eq:mf_hamiltonian} למודל אייזינג החופשי~\eqref{eq:free_ising_energy} חושפת תמונה שקופה לגמרי: פרט לקבוע האנרגטי $\frac{1}{2}N\tilde{J} m^2$ (המונע ספירה כפולה של אנרגיית השדה הממוצע), מדובר במודל אייזינג נטול אינטראקציות שבו הוחלף השדה החיצוני $\mu_0\mathbf{H}$ ב\textbf{שדה אפקטיבי} $\mu_0\mathbf{H} + \tilde{J}\mathbf{m}$. לכן ניתן להוציא את הקבוע מחוץ לסכום על המצבים ולפקטר את השאר באופן מיידי (עבור $\mathbf{H} = H\hat{z}$ ו-$\mathbf{m} = m\hat{z}$):
+\begin{align}
+Z &= \sum_{\mathrm{all\;states}} \exp\!\left[-\beta\left(\frac{1}{2}N\tilde{J} m^2 - (\mu_0\mathbf{H} + \tilde{J}\mathbf{m})\cdot\sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}\right)\right] \nonumber\\
+  &= e^{-\beta\frac{1}{2}N\tilde{J} m^2} \sum_{\mathrm{all\;states}} \exp\!\left[\beta(\mu_0\mathbf{H} + \tilde{J}\mathbf{m})\cdot\sum_{\mathbf{r}}\mathbf{S}_{\mathbf{r}}\right] \nonumber\\
+  &= e^{-\beta\frac{1}{2}N\tilde{J} m^2} \Big[2\cosh\!\big(\beta(\mu_0 H + \tilde{J} m)\big)\Big]^N.
+\label{eq:mf_Z}
+\end{align}
+
+באותו אופן ממש, מהחלפת $\mu_0 H \mapsto \mu_0 H + \tilde{J} m$ בתוצאת המודל החופשי~\eqref{eq:free_ising_M}, מתקבלת המגנטיזציה הממוצעת:
+\begin{equation}
+\label{eq:mf_M_prelim}
+\langle M_z \rangle = \mu_0 N \tanh\!\big(\beta(\mu_0 H + \tilde{J} m)\big).
+\end{equation}
+אמנם הצלחנו לחשב את $Z$ ואת $\langle M_z \rangle$, אך הביטוי עדיין תלוי בפרמטר $m$ שהכנסנו כהנחה שרירותית. דרך ישירה אחת לקבוע את $m$ היא לדרוש עקביות עצמית: מכיוון ש-$\langle M_z \rangle = \mu_0 N m$, חלוקת משוואה~\eqref{eq:mf_M_prelim} ב-$\mu_0 N$ מניבה משוואה סתומה עבור $m$:
+\begin{equation}
+\label{eq:mf_self_consistency_general}
+m = \tanh\!\big(\beta(\mu_0 H + \tilde{J} m)\big).
+\end{equation}
+אולם במקום להסתפק בדרישת עקביות אד-הוק זו, תורת לנדאו מעגנת את קביעת $m$ בעיקרון פיזיקלי כללי ועמוק בהרבה — \textbf{עקרון המינימום של האנרגיה החופשית} — המאפשר גם להכריע בין פתרונות מרובים ולהבחין בין מצבים יציבים ללא-יציבים.
+
+% ==============================================================================
+% CHAPTER 4: LANDAU THEORY, GRAPHICAL SOLUTION & PHASE TRANSITION
+% ==============================================================================
+\clearpage
+
+\section{תורת לנדאו: עקרון המינימום, פתרון גרפי ומעבר הפאזה}
+
+הפריצה המושגית של לב לנדאו (\textenglish{Lev Landau}) הייתה להתייחס לפרמטר הסדר $m$ לא רק כממוצע שיש לחשבו, אלא כמשתנה חופשי שהאנרגיה החופשית של המערכת היא פונקציה שלו. פרק זה מפתח את האנרגיה החופשית לספין $f(m)$, מיישם את עקרון הווריאציה של לנדאו, פותר את משוואת המצב בגרף ובניתוח יציבות, ומפיק לראשונה מתוך מודל מיקרוסקופי את טמפרטורת קירי ואת ההתפצלות הפרומגנטית.
+
+\subsection[האנרגיה החופשית לספין ועקרון הווריאציה של לנדאו]{האנרגיה החופשית לספין ועקרון הווריאציה של לנדאו\tstwentyfive{01:08:20}}
+
+מתוך פונקציית החלוקה של השדה הממוצע~\eqref{eq:mf_Z} נחשב את האנרגיה החופשית של הלמהולץ $F = -\frac{1}{\beta}\ln Z$:
+\begin{align}
+F &= -\frac{1}{\beta}\ln\!\left(e^{-\beta\frac{1}{2}N\tilde{J} m^2}\Big[2\cosh\!\big(\beta(\mu_0 H + \tilde{J} m)\big)\Big]^N\right) \nonumber\\
+  &= -\frac{1}{\beta}\left(-\beta\frac{1}{2}N\tilde{J} m^2 + N\ln\!\Big[2\cosh\!\big(\beta(\mu_0 H + \tilde{J} m)\big)\Big]\right).
+\label{eq:mf_F_total}
+\end{align}
+בחלוקה במספר החלקיקים $N$ מתקבלת \textbf{האנרגיה החופשית לספין} $f(m) \equiv F/N$, שהיא גודל אינטנסיבי התלוי בפרמטר הסדר $m$:
+
+\begin{defbox}[breakable=false]{האנרגיה החופשית לספין ועקרון הווריאציה של לנדאו}
+במסגרת קירוב השדה הממוצע, האנרגיה החופשית לספין כפונקציה של פרמטר הסדר $m$ היא:
+\begin{equation}
+\label{eq:landau_f_general}
+f(m) \equiv \frac{F}{N} = \frac{1}{2}\tilde{J} m^2 - \frac{1}{\beta}\ln\!\Big[2\cosh\!\big(\beta(\mu_0 H + \tilde{J} m)\big)\Big].
+\end{equation}
+\textbf{עקרון הווריאציה של לנדאו:} המערכת הפיזיקלית בשיווי משקל תרמי "בוחרת" את הערך של פרמטר הסדר $m$ המביא את האנרגיה החופשית $f(m)$ ל\textbf{מינימום גלובלי}:
+\begin{equation}
+\label{eq:landau_variational}
+\frac{\partial f}{\partial m} = 0,
+\qquad
+\frac{\partial^2 f}{\partial m^2} > 0.
+\end{equation}
+\end{defbox}
+
+עיקרון זה מהווה נקודת מפנה בפיזיקה הסטטיסטית ומאחד אותה עם עקרונות הווריאציה היסודיים ביתר ענפי הפיזיקה (כגון עקרון הפעולה המינימלית במכניקה אנליטית והגבול הקלאסי של מכניקת הקוונטים): כדי לתאר את שיווי המשקל של מערכת מורכבת, די לבנות אנרגיה חופשית אפקטיבית כפונקציה של פרמטר הסדר ולמצוא את נקודות המינימום שלה.
+
+נתמקד כעת במקרה המרכזי של \textbf{אפס שדה חיצוני} ($H = 0$), שבו מתרחשת שבירת הסימטריה הספונטנית. האנרגיה החופשית לספין מצטמצמת ל:
+\begin{equation}
+\label{eq:landau_f_H0}
+f(m) = \frac{1}{2}\tilde{J} m^2 - \frac{1}{\beta}\ln\!\big[2\cosh(\beta\tilde{J} m)\big].
+\end{equation}
+נגזור את~\eqref{eq:landau_f_H0} ביחס ל-$m$ ונשווה לאפס:
+\begin{equation}
+\label{eq:landau_df_dm}
+\frac{\partial f}{\partial m}
+= \tilde{J} m - \frac{1}{\beta}\,\frac{2\sinh(\beta\tilde{J} m)\cdot(\beta\tilde{J})}{2\cosh(\beta\tilde{J} m)}
+= \tilde{J}\big[m - \tanh(\beta\tilde{J} m)\big] = 0.
+\end{equation}
+מכיוון ש-$\tilde{J} > 0$, תנאי הסטציונריות משחזר בדיוק את משוואת העקביות העצמית באפס שדה:
+\begin{equation}
+\label{eq:mf_transcendental}
+m = \tanh(\beta\tilde{J} m).
+\end{equation}
+
+\subsection[פתרון גרפי, תנאי הביפורקציה וטמפרטורת קירי]{פתרון גרפי, תנאי הביפורקציה וטמפרטורת קירי\tstwentyfive{01:17:30}}
+
+משוואה~\eqref{eq:mf_transcendental} היא משוואה טרנסצנדנטית שאין לה פתרון אלגברי סגור, אך ניתן לנתח את כלל פתרונותיה באופן מדויק באמצעות \textbf{פתרון גרפי}: מחפשים את נקודות החיתוך של הישר $y = m$ עם העקומה $y = \tanh(\beta\tilde{J} m)$ (איור~\ref{fig:graphical_solution}).
+
+מאחר ש-$\tanh(0) = 0$, הראשית $m = 0$ היא תמיד פתרון של~\eqref{eq:mf_transcendental} בכל טמפרטורה. בנוסף, הפונקציה $\tanh(\beta\tilde{J} m)$ היא אי-זוגית, מונוטונית עולה, חסומה בין $-1$ ל-$+1$, וקעורה כלפי מטה לכל $m > 0$ (כלומר שיפועה מקסימלי בראשית ודועך מונוטונית עם $|m|$). לכן מספר נקודות החיתוך נקבע באופן מוחלט על-ידי השוואת שיפוע $\tanh(\beta\tilde{J} m)$ בראשית לשיפוע הישר $y = m$ (השווה ל-$1$):
+\begin{equation}
+\label{eq:tanh_origin_slope}
+\left.\frac{\partial}{\partial m}\tanh(\beta\tilde{J} m)\right|_{m=0}
+= \left.\frac{\beta\tilde{J}}{\cosh^2(\beta\tilde{J} m)}\right|_{m=0}
+= \beta\tilde{J}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_graphical_solution.pdf}
+\end{english}
+\caption{פתרון גרפי של משוואת העקביות העצמית $m = \tanh(\beta\tilde{J} m)$ באפס שדה ($H=0$). \textenglish{(a)}~בטמפרטורה גבוהה ($T > T_c$, כלומר $\beta\tilde{J} < 1$) שיפוע עקומת $\tanh(\beta\tilde{J} m)$ (כחול) בראשית קטן מ-$1$, ולכן קיימת נקודת חיתוך יחידה עם הישר $y=m$ (אפור מרוסק): $m = 0$. \textenglish{(b)}~בטמפרטורה נמוכה ($T < T_c$, כלומר $\beta\tilde{J} > 1$) השיפוע בראשית גדול מ-$1$, ונוצרים שלושה פתרונות: $m = 0$ (נקודה אדומה פתוחה — לא יציבה) ושני פתרונות סימטריים $\pm m^*$ (נקודות כחולות מלאות — יציבים).}
+\label{fig:graphical_solution}
+\end{figure}
+
+נבחין בין שני משטרים חדים:
+\begin{enumerate}
+  \item \textbf{משטר טמפרטורה גבוהה ($\beta\tilde{J} < 1$):} השיפוע בראשית קטן מ-$1$, ולכן העקומה $\tanh(\beta\tilde{J} m)$ נותרת מתחת לישר $y = m$ לכל $m > 0$ ומעליו לכל $m < 0$. הפתרון היחיד הוא $m = 0$ (איור~\ref{fig:graphical_solution}, סעיף~\textenglish{(a)}).
+  \item \textbf{משטר טמפרטורה נמוכה ($\beta\tilde{J} > 1$):} השיפוע בראשית גדול מ-$1$, כך שהעקומה מתרוממת מעל הישר סמוך לראשית, אך מכיוון שהיא חסומה ב-$\pm 1$ היא חייבת לחזור ולחצות את הישר $y = m$ בנקודה חיובית יחידה $+m^* \in (0,1)$, ומתוך אי-זוגיות גם בנקודה הסימטרית $-m^*$. בסך הכול מתקבלים שלושה פתרונות: $m \in \{-m^*, 0, +m^*\}$ (איור~\ref{fig:graphical_solution}, סעיף~\textenglish{(b)}).
+\end{enumerate}
+
+המעבר בין שני המשטרים מתרחש בדיוק בתנאי הסף $\beta\tilde{J} = 1$, כלומר $\tilde{J}/(k_B T) = 1$, הקובע את \textbf{טמפרטורת קירי} של מודל אייזינג בשדה ממוצע:
+\begin{equation}
+\label{eq:curie_temp_mf}
+T_c = \frac{\tilde{J}}{k_B} = \frac{1}{k_B}\sum_{\mathbf{r}'\neq\mathbf{r}} J(|\mathbf{r} - \mathbf{r}'|).
+\end{equation}
+כצפוי פיזיקלית, טמפרטורת המעבר פרופורציונית ישירות לעוצמת האינטראקציה הכוללת $\tilde{J}$: ככל שהצימוד בין הספינים חזק יותר, נדרשת אנרגיה תרמית $k_B T$ גבוהה יותר כדי לפרק את הסדר הפרומגנטי.
+
+\subsection[נוף האנרגיה החופשית, יציבות ושבירת סימטריה ספונטנית]{נוף האנרגיה החופשית, יציבות ושבירת סימטריה ספונטנית\tstwentyfive{01:22:20}}
+
+כאשר $T < T_c$ קיימים שלושה פתרונות למשוואה $\partial f/\partial m = 0$, ויש לקבוע אילו מהם מהווים מינימום יציב של האנרגיה החופשית ואיזה מהם הוא מקסימום לא-יציב. עקרון הווריאציה של לנדאו מכריע זאת מיידית באמצעות סימן הנגזרת השנייה של $f(m)$ וצורת נוף האנרגיה החופשית (איור~\ref{fig:landau_free_energy}, סעיף~\textenglish{(a)}):
+\begin{itemize}
+  \item \textbf{עבור $T > T_c$ ($\beta\tilde{J} < 1$):} העקומה $f(m)$ בעלת צורה קמורה דמוית פרבולה עם \textbf{בור מינימום יחיד} ב-$m = 0$. המערכת מאמצת בהכרח $m = 0$, ולכן $\langle M_z \rangle = 0$ (פאזה פאראמגנטית).
+  \item \textbf{עבור $T < T_c$ ($\beta\tilde{J} > 1$):} ב-$m = 0$ מתהפכת העקמומיות והנקודה הופכת ל\textbf{מקסימום מקומי לא-יציב}, בעוד שמשני צדדיה נפתחים \textbf{שני בורות מינימום גלובליים סימטריים} ב-$\pm m^*$ בעלי אותה אנרגיה חופשית בדיוק: $f(+m^*) = f(-m^*) < f(0)$.
+\end{itemize}
+
+אף ש-$m = 0$ עדיין מקיים $\partial f/\partial m = 0$ מתחת ל-$T_c$, המערכת \emph{אינה יכולה} להישאר בו: כל תנודה תרמית זעירה דוחפת את המערכת מראש הגבעה אל אחד משני העמקים היציבים $+m^*$ או $-m^*$. בחירת אחד משני העמקים — תוך הפרת סימטריית ההיפוך $m \leftrightarrow -m$ של ההמילטוניאן ושל $f(m)$ — היא הביטוי המתמטי המדויק של \textbf{שבירת הסימטריה הספונטנית}.
+
+\begin{aibox}[breakable=false]{ניתוח יציבות מדויק, פיתוח לנדאו לסדר רביעי והאקספוננט הקריטי}
+גזירה שנייה של האנרגיה החופשית לספין~\eqref{eq:landau_f_H0} מניבה:
+\begin{equation*}
+\frac{\partial^2 f}{\partial m^2} = \tilde{J}\!\left[1 - \frac{\beta\tilde{J}}{\cosh^2(\beta\tilde{J} m)}\right] = \tilde{J}\!\left[1 - \beta\tilde{J}\big(1 - \tanh^2(\beta\tilde{J} m)\big)\right].
+\end{equation*}
+בנקודה $m = 0$ מתקבל $\left.\frac{\partial^2 f}{\partial m^2}\right|_{m=0} = \tilde{J}(1 - \beta\tilde{J}) = \tilde{J}(1 - T_c/T)$, שסימנו חיובי לכל $T > T_c$ (מינימום) ושלילי לכל $T < T_c$ (מקסימום לא-יציב). בפתרונות הלא-טריוויאליים $\pm m^*$ מתקיים $\tanh(\beta\tilde{J} m^*) = m^*$, וניתן לוודא כי $\beta\tilde{J}(1 - (m^*)^2) < 1$ לכל $T < T_c$ (כלומר שיפוע $\tanh(\beta\tilde{J} m)$ בנקודות החיתוך $\pm m^*$ קטן מ-$1$), ולכן $\left.\frac{\partial^2 f}{\partial m^2}\right|_{\pm m^*} > 0$ — שני מינימומים יציבים.
+
+יתר על כן, עבור $m$ קטן (סמוך ל-$T_c$) ניתן לפתח את~\eqref{eq:landau_f_H0} בטור טיילור תוך שימוש ב-$\ln(\cosh x) = \frac{1}{2}x^2 - \frac{1}{12}x^4 + O(x^6)$:
+\begin{equation*}
+f(m) = \underbrace{-k_B T \ln 2}_{f(0)} + \frac{1}{2}\tilde{J}\!\left(1 - \frac{T_c}{T}\right) m^2 + \frac{1}{12}\tilde{J}\!\left(\frac{T_c}{T}\right)^3 m^4 + O(m^6).
+\end{equation*}
+הערך ההתחלתי $f(0) = -k_B T\ln 2 < 0$ מבטא בדיוק את תרומת האנטרופיה הפאראמגנטית הטהורה ($s_0 = k_B \ln 2$ לספין דו-מצבי). מזעור הפולינום הרביעי עבור $T \to T_c^-$ נותן את ההתנהגות הקריטית האוניברסלית של תורת השדה הממוצע:
+\begin{equation*}
+m^*(T) \approx \sqrt{3\!\left(1 - \frac{T}{T_c}\right)} \propto (T_c - T)^{1/2},
+\end{equation*}
+המאמתת רציפות של $M_z(T)$ ב-$T_c$ יחד עם שיפוע מתבדר (מעבר פאזה מסדר שני בעל אקספוננט קריטי $\beta_{\mathrm{crit}} = 1/2$).
+\end{aibox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_landau_free_energy.pdf}
+\end{english}
+\caption{נוף האנרגיה החופשית של לנדאו ועקומת המגנטיזציה הספונטנית במודל אייזינג בשדה ממוצע ($H = 0$). \textenglish{(a)}~הפרש האנרגיה החופשית המנורמל $[f(m) - f(0)]/\tilde{J}$ (כאשר $f(0) = -k_B T\ln 2$): עבור $T > T_c$ (כתום) קיים בור יחיד ב-$m = 0$; ב-$T = T_c$ (אדום מרוסק) התחתית שטוחה מסדר רביעי; ועבור $T < T_c$ (כחול) הופך $m=0$ למקסימום לא-יציב ונפתחים שני בורות מינימום גלובליים ב-$\pm m^*$. \textenglish{(b)}~המגנטיזציה הממוצעת לספין $\langle M_z \rangle/(\mu_0 N) = m$ כפונקציה של $T/T_c$: הענפים היציבים (כחול רציף), הענף הלא-יציב $m=0$ (אדום מרוסק) והאסימפטוטה הקריטית $\pm\sqrt{3(1-T/T_c)}$ (כתום מנוקד).}
+\label{fig:landau_free_energy}
+\end{figure}
+
+משוואת הענפים היציבים $\langle M_z \rangle = \pm\mu_0 N m^*(T)$ המוצגת באיור~\ref{fig:landau_free_energy} (סעיף~\textenglish{(b)}) משחזרת אפוא במלואה את דיאגרמת הביפורקציה הניסיונית של פייר קירי (איור~\ref{fig:bec_vs_curie}, סעיף~\textenglish{(c)}).
+
+\subsection[גבולות קירוב השדה הממוצע ומבט קדימה]{גבולות קירוב השדה הממוצע ומבט קדימה\tstwentyfive{01:29:41}}
+
+תורת השדה הממוצע וניסוח לנדאו מסבירים באופן שקוף ומאוחד את הופעתה של שבירת סימטריה ספונטנית, אך יש לזכור את גבולות ההנחות העומדות בבסיסם:
+\begin{itemize}
+  \item \textbf{אחידות מרחבית לעומת תחומי מגנטיזציה:} קירוב השדה הממוצע מניח כי פרמטר הסדר $m$ אחיד על פני המערכת כולה (ולכן אינו מאפשר לאזורים סמוכים לבחור באופן בלתי-תלוי בין $+m^*$ ל-$-m^*$). במציאות, תיאור של תנודות מרחביות ושל דפנות בין תחומים מגנטיים (\textenglish{domains}) דורש הרחבה של האנרגיה החופשית לשדה תלוי-מקום $m(\mathbf{r})$ עם איבר גרדיאנט $\propto |\nabla m|^2$ — זוהי \textbf{תורת גינזבורג–לנדאו (\textenglish{Ginzburg--Landau theory})}, המהווה את שער הכניסה לתורת השדות הסטטיסטית.
+  \item \textbf{רגישות לממד המרחב והזנחת התנודות:} הזנחת מתאמי התנודות $(\mathbf{S}_{\mathbf{r}}-\mathbf{m})\cdot(\mathbf{S}_{\mathbf{r}'}-\mathbf{m})$ מניבה תמיד טמפרטורה קריטית חיובית $T_c = \tilde{J}/k_B > 0$ בכל ממד — אפילו בממד אחד ($d=1$), שבו ידוע מן הפתרון המדויק כי התנודות הורסות את הסדר ואין כלל מעבר פאזה ב-$T > 0$. בממדים נמוכים ובסביבה הקרובה מאוד ל-$T_c$ מתאמי התנודות מתעצמים ומשנים את ערכי האקספוננטים הקריטיים; התיאור המדויק של משטר זה הוא עניינה של \textbf{תורת חבורת הרנורמליזציה (\textenglish{Renormalization Group})}.
+\end{itemize}
+
+לסיכום המהלך כולו, טבלה~\ref{tab:ising_summary} מרכזת את התוצאות המרכזיות עבור מודל אייזינג החופשי ושני המשטרים של קירוב השדה הממוצע.
+
+\begin{table}[htbp]
+\centering
+\caption{ריכוז תוצאות מודל אייזינג: המודל החופשי ($J=0$) לעומת שני המשטרים של תורת השדה הממוצע באפס שדה ($H=0$).}
+\label{tab:ising_summary}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{R{4.05cm} R{4.05cm} R{4.05cm} R{2.65cm}}
+\toprule
+\textbf{שדה ממוצע ($T < T_c$)} & \textbf{שדה ממוצע ($T > T_c$)} & \textbf{מודל חופשי ($J = 0$)} & \textbf{גודל / מאפיין} \\
+\midrule
+$\beta\tilde{J} > 1$ & $\beta\tilde{J} < 1$ & $\tilde{J} = 0$ & תנאי המשטר \\
+שלושה: $-m^*, 0, +m^*$ & יחיד: $m = 0$ & יחיד: $m = 0$ & פתרונות $m = \tanh(\beta\tilde{J}m)$ \\
+מקסימום לא-יציב ($\partial^2 f/\partial m^2 < 0$) & מינימום גלובלי ($\partial^2 f/\partial m^2 > 0$) & מינימום יחיד & מעמד $m = 0$ ב-$f(m)$ \\
+$\pm\mu_0 N m^*(T) \neq 0$ (פרומגנט) & $0$ (פאראמגנט) & $0$ לכל $T > 0$ & מגנטיזציה ב-$H = 0$ \\
+שבירת סימטריה ספונטנית & סימטריה שמורה & סימטריה שמורה & מצב הסימטריה \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rulebox}[breakable=false]{תמצית אלגוריתם השדה הממוצע ולנדאו}
+\begin{enumerate}
+  \item \textbf{ליניאריזציה:} מפרקים $\mathbf{S}_{\mathbf{r}} = \mathbf{m} + (\mathbf{S}_{\mathbf{r}} - \mathbf{m})$ ומזניחים את המכפלה הריבועית בתנודות כדי לקבל המילטוניאן בלתי-מצומד בשדה אפקטיבי $\mu_0\mathbf{H} + \tilde{J}\mathbf{m}$.
+  \item \textbf{פקטוריזציה ואנרגיה חופשית:} מחשבים את $Z(m)$ כמכפלה של $N$ גורמים זהים ומפיקים את האנרגיה החופשית לספין $f(m) = -\frac{1}{\beta N}\ln Z(m)$.
+  \item \textbf{עקרון הווריאציה:} דורשים $\frac{\partial f}{\partial m} = 0$ ו-$\frac{\partial^2 f}{\partial m^2} > 0$; שינוי סימן הנגזרת השנייה ב-$m = 0$ קובע את טמפרטורת המעבר $T_c = \tilde{J}/k_B$ ואת הופעת הפאזה המסודרת.
+\end{enumerate}
+\end{rulebox}
+
+\end{document}

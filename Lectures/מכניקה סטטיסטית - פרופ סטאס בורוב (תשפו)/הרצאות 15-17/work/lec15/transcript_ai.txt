@@ -1,0 +1,264 @@
+[00:23:55]
+[Lecturer]: ...is the classical partition function. Because if I'm talking about classical energies, I have to explain to you a little bit, although you have seen it in the class on thermodynamics, what is the classical partition function for the canonical ensemble. Okay. So what is that? Or: classical partition function. Now, when you treated this canonical ensemble classical partition function, you treated it as: we have a phase space, we have to integrate over all possible momenta, and we have to integrate over all possible positions, right?
+
+[00:24:55]
+[Lecturer]: And—I'm sorry—and you have to divide it by a specific point or specific area of your phase space. Why exactly do you divide it by the specific area of your phase space? Nobody really explained to you, okay? It's not really clear from the classical perspective, but it's there, okay? So this is the Gibbs—uh, not factorial—but this claim. So if I have a single particle, uh, I have three-dimensional space, so I have $1/h^3$, right? Uh, no, so it's $1/h^3$. And I have an integral from $-\infty$ to $\infty$, $-\infty$ to $\infty$, $-\infty$ to $\infty$—this is $x$, and $y$, and $z$, okay? And I have again $-\infty$ to $\infty$ over $p_x$, $-\infty$ to $\infty$ over $p_y$, sorry, $-\infty$ to $\infty$ over $p_z$.
+
+[00:25:55]
+[Lecturer]: And what I have here is $e^{-\beta H(x, y, z, p_x, p_y, p_z)}$, okay? And here I should have $dp_z \, dp_y \, dp_x \, dz \, dy \, dx$, okay? So this is the classical partition function. It's very long and much more uglier than the point—the, then, then whatever we have for quantum—describing in this class in the sums. But it's the same idea. You sum over all possible states. What are states now? Is you take your phase space, as been told you, and you divide it by small rectangles with the area of each $h^3$, okay? And that's it, so you count this guy, you divide it by $h^3$, and you obtain the partition function. Exactly why and how, it's not for today. Yes.
+
+[00:27:25]
+[Student]: How is it exactly different from the partition function we defined then?
+[Lecturer]: Why do you have this guy?
+[Student]: Oh, it's just to normalize—normalized measure.
+[Lecturer]: Why $h$?
+[Student]: Uh, we really just need a measure.
+[Lecturer]: Exactly. So you need a measure, and the question is why do you need a measure when you're looking on a continuous space?
+[Student]: We want to define a measure space, so we could count.
+[Lecturer]: So you have to—so the explanation is you have to count somehow... if I'm integrating, what's the problem with integration? And why do you—it gives you a number.
+[Student]: Units and normalization.
+[Lecturer]: What?
+[Student]: Units and normalization.
+[Lecturer]: To what? What exactly are those units?
+
+[00:28:15]
+[Lecturer]: What are exactly those units, and why is it a problem? The question is a little bit philosophical, so we'll leave it, but it's almost the same—the idea is the same. But when you look on states, you don't need anything, you just count states of the system. But for continuous and classical systems, it's hard to describe what is a state. There is nothing like a state for a classical system, right? When I'm looking on a behavior, for example, $p_x$ and this is $x$, and I have a mathematical pendulum, okay? It will look like this, okay? So it goes from one point to another, okay?
+
+[00:29:00]
+[Lecturer]: And when I'm saying, "What is the state of the system?" What is the state? So you think a point is a state, not some microscopical area inside the phase space. So this transition is a little bit sloppy. It's a little bit sloppy. Why? Because in the first place, in the first place, okay, in the first place, you don't really have states in classical perspective. It's not a state. Nothing is a state of a system. If you want to talk about states, this whole contour is a state. This specific point is not exactly a state.
+
+[00:29:45]
+[Lecturer]: But let it be for a second. So, but this is our classical partition function, which is a summation—which is an integration—of $e^{-\beta H}$. You have to integrate over all your $p_x$'s, all your $p_y$'s, etc., etc., etc.
+[Student]: You don't really need to count $dz \, dy \, dx$ because we assume in our model that all the energy is kinetic...
+[Lecturer]: I haven't told you yet. Wait a second. It's not about our model anymore; it's about a general perspective of what a classical partition function is, okay? What a classical partition function is.
+
+[00:30:35]
+[Lecturer]: Now, let me look on a specific, okay, a specific way where we—how we treated this guy. So first of all, first of all, what is the perspective of Hamiltonian? How the Hamiltonian looks like?
+[Student]: The kinetic energy...
+[Lecturer]: The kinetic energy plus potential energy, right? Okay. Now kinetic energy is always the same: $\frac{p_x^2}{2m} + \frac{p_y^2}{2m} + \frac{p_z^2}{2m}$, right? Okay. Now, what about the potential energy? Now the potential energy—the thing is, the moment that the potential energy becomes complicated, usually you cannot do the math, right? So there are not a lot of integrals, for the methods that you know so far, there are not a lot of integrals that you can solve for a general $U(x, y, z)$, okay?
+
+[00:31:45]
+[Lecturer]: So we have to be a little bit more specific of what $U(x, y, z)$ is in order to be able to solve this damn partition function, right? The moment that there are some crazy $U(x, y, z)$, well, you don't. Don't do it, basically. So the physical assumption, as usual, is to take something simple, but something that is still physical. And the assumption is, well, let's—it's like the Einstein idea, right? Let's take what? Harmonic oscillators, right? So everything eventually is some sort of harmonic oscillator. In string theory everything is harmonic—it's always the same idea. Physicists are damn people, we can think about harmonic oscillator and that's it, and modifications of it.
+
+[00:32:25]
+[Lecturer]: So everything is harmonic oscillator. Yes. Uh, actually you can prove it. Okay, so what would you do? What you do, you look on this and you say, well, it is $ax^2 + b$—not $\beta$—$+ by^2 + cz^2$, okay? Why do you do this? Because you can solve it, and because everything is almost harmonic oscillator. So, but the idea is, let's look on the system where we have a kinetic energy—the kinetic energy is always quadratic in $p_x, p_y$, and $p_z$. It's always quadratic, so there are absolutely no assumptions. But we also assume that the other part, okay, the potential energy, is also quadratic, okay? This is our assumption. So the statement is: you have such and such amount of degrees of freedom, and each degree of freedom has a quadratic contribution into your partition function, okay?
+
+[00:33:40]
+[Lecturer]: Now, so what happens if I have this guy? Let's write down all this long mess. So we have:
+$\frac{1}{h^3}$ ($h$, not $\hbar$, $h^3$) of an integral, an integral, an integral, an integral, an integral, an integral of $e^{-\beta \left(\frac{p_x^2}{2m} + \frac{p_y^2}{2m} + \frac{p_z^2}{2m} + ax^2 + by^2 + cz^2\right)} dp_x \dots dx$. Yes?
+[Student]: No, I thought it would be easier to write half, like...
+[Lecturer]: Half?
+[Student]: Half $a$...
+[Lecturer]: Uh, it doesn't matter. I will explain to you in a second why nothing matters over here.
+[Student]: It's a...
+[Lecturer]: What?
+[Student]: Gaussian.
+[Lecturer]: Exactly! I have a bunch of Gaussian integrals.
+
+[00:34:45]
+[Lecturer]: Now, let's look on the integral of this form. It's always from $-\infty$ to $\infty$, okay? So what I have here? So I have $\int_{-\infty}^{\infty} \frac{1}{h^{1/2}} e^{-\beta p_x^2 / (2m)} dp_x$. Yeah, yeah, yeah, $1/2$. Okay, so this is one integral. I also have $\frac{1}{h^{1/2}} \int_{-\infty}^{\infty} e^{-\beta p_y^2 / (2m)} dp_y$. I have also an integral—they're all independent, right?—$\int_{-\infty}^{\infty} \frac{1}{h^{1/2}} e^{-\beta p_z^2 / (2m)} dp_z$, an integral $\frac{1}{h^{1/2}} \int_{-\infty}^{\infty} e^{-\beta a x^2} dx$, an integral $\frac{1}{h^{1/2}} \int_{-\infty}^{\infty} e^{-\beta b y^2} dy$, an integral $\frac{1}{h^{1/2}} \int_{-\infty}^{\infty} e^{-\beta c z^2} dz$, okay?
+
+[00:36:05]
+[Lecturer]: So I have a multiplication, I have a six-fold integral. The moment that I wrote down this form as a quadratic form, this nasty integral is just a multiplication of six very nice integrals. Why are they nice integrals? Because they are Gaussian! And you've seen at least twice what is a Gaussian integral, right? So I by myself proved to whoever took this statistics class, right, how exactly to solve this integral. I won't solve it again to you, but I'll just use the formula. Now, if you really want I can prove it to you, but it will take me five minutes. So let's look on an integral of $\int_{-\infty}^{\infty} e^{-\lambda z^2} dz$, okay? So this is the Gaussian integral. What's the solution of this Gaussian integral?
+[Student]: It's $\sqrt{\pi / \lambda}$.
+[Lecturer]: Square root of $\pi$ over $\lambda$, okay? Yeah?
+[Student]: Yeah, yeah.
+[Lecturer]: Maybe we're wrong, but uh...
+[Student]: [chuckles]
+[Lecturer]: Ah, it's fine.
+
+[00:37:35]
+[Lecturer]: You can always check yourself, right? Because you know that $\int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}} e^{-x^2/2} dx$ has to be equal to what?
+[Student]: One.
+[Lecturer]: One. You can check if this works. Why is it equal to one?
+[Student]: Because this is the normal distribution.
+[Lecturer]: Exactly. So it is the density of the normal distribution, and the integral over the density from $-\infty$ to $\infty$ has to give you one—the probability that something will happen has to be one, okay? The second most important phrase from the probability class.
+
+[00:38:30]
+[Lecturer]: Okay, so we are using this formula for all the six integrals—one, two, three, four, five, six, seven—no, six. And so what we have? Each of the integrals—so let's solve the first one, and then it will be clear what happens to everybody else. So we have $\frac{1}{h^{1/2}} \int_{-\infty}^{\infty} e^{-\beta p_x^2 / (2m)} dp_x$, okay? If you're taking an integral over $p_x$, or $p_y$, or $p_z$, $x, y, z$ doesn't matter; it's your integration variable. So according to this formula over here, we have $\frac{1}{h^{1/2}}$, and this integral contributes $\sqrt{\frac{2\pi m}{\beta}}$, okay?
+
+[00:39:35]
+[Lecturer]: Okay, so we're using now this formula for whatever integrals we have over here, okay? So:
+$Z = \frac{1}{h^{1/2}} \sqrt{\frac{2\pi m}{\beta}} \cdot \frac{1}{h^{1/2}} \sqrt{\frac{2\pi m}{\beta}} \cdot \frac{1}{h^{1/2}} \sqrt{\frac{2\pi m}{\beta}} \cdot \frac{1}{h^{1/2}} \sqrt{\frac{\pi}{a\beta}} \cdot \frac{1}{h^{1/2}} \sqrt{\frac{\pi}{b\beta}} \cdot \frac{1}{h^{1/2}} \sqrt{\frac{\pi}{c\beta}}$. Okay.
+
+[00:40:35]
+[Lecturer]: Now, what we do next? Remember that the universal behavior for high temperatures was obtained for... for what? For the energy, right? So we have to compute somehow the energy, okay? Now, in order to compute the energy, we don't need $Z$. What do we need?
+[Student]: $\ln Z$.
+[Lecturer]: $\ln Z$. So the logarithm of the partition function is—well, you have a lot of stuff inside, right? You have a lot of stuff inside, but the only thing that we care, the only thing that we care, because $U$ or $E$, it's $-\frac{\partial}{\partial \beta} \ln Z$, and afterwards $C_V$ is going to be $\frac{\partial E}{\partial T}$, okay? So—yeah, yeah, yeah—so the only thing that you care about is $T$ and $\beta$, and everything else, everything else should be absolutely unimportant, right? So we have $\beta, \beta, \beta, \beta, \beta, \beta$, and everything else, well, you don't care, right? You don't care.
+
+[00:42:00]
+[Lecturer]: So $\ln Z$: it's a bunch of constants, huge bunch of constants. Uh, if you want me to write it down, I will write it down. It's $\ln \left[ \frac{1}{h^{3/2}} (\sqrt{2\pi m})^3 \cdot \frac{1}{h^{3/2}} \sqrt{\frac{1}{abc}} \cdot \left(\frac{1}{\beta}\right)^3 \right]$.
+[Student]: Where is $\sqrt{\pi}$?
+[Lecturer]: Where? Where?
+[Student]: Ah, here?
+[Lecturer]: Yes, so $\pi^3$... oh, $\sqrt{\pi^3}$. Okay. Do I care about this? I don't care, because it's a $\ln$ of $\frac{1}{h^3}$ (without $\hbar$), $h^3$, of $\sqrt{2\pi...}$
+
+[00:43:15]
+[Lecturer]: ...because it's a $\log$ of $\frac{1}{h^3}$—without $a$ bar—$h^3$ of $\sqrt{2\pi} m$ to the third, $\sqrt{\pi^3 abc}$, okay? Minus $3 \log \beta$. Right?
+
+[00:43:45]
+[Student]: Yeah, but it's really don't matter.
+[Lecturer]: Yeah, so all this constant—
+[Student]: Vanishes in the end.
+[Lecturer]: It vanishes! When you take $E = -\frac{d}{d\beta} \log Z$, right? It's $-\frac{d}{d\beta}$ of $-3 \log \beta$, which gives you $3 \frac{1}{\beta}$. Right? So it is what? $3$ multiplied by $k_B T$. Okay, and now the last part: $C_V = \frac{dE}{dT} = 3 k_B$.
+
+[00:44:35]
+[Lecturer]: So you take one single particle, and this single particle has kinetic energy, and for their potential energy you have quadratic representation. And the classical theory tells you, well, it doesn't matter what your $m$ is, it doesn't matter what $a$ and $b$ and $c$—it doesn't matter if you divided or haven't divided by any $h$ over here and what exactly this $h$ that you're taking over there, right? All of this is completely irrelevant, because the moment you start to divide and take derivatives, all those constants, you don't care about them. Okay? And the specific heat is just $3 k_B T$ [means $3 k_B$].
+
+[00:45:35]
+[Lecturer]: Okay. Now... so we had, think about where it came from. It came from the presence of $\beta$ for each degree of motion, for the kinetic energy and the potential energy. So you see $\beta$ came from here, $\beta$ came from here, $\beta$ came from here, $\beta$ came from here, $\beta$ came from here, and $\beta$ came from here. Now let's take the contribution not of everybody together that gave us this $3$ number, but let's look at the contribution of each single degree of motion—kinetic or potential energy. Okay?
+
+[00:46:20]
+[Lecturer]: So we have, for example, $Z_1$, okay? And it's a multiplication. $Z_1$, it is, well, whatever, let's call it $\frac{1}{h^{1/2}} \sqrt{\frac{2\pi m}{\beta}}$. Okay? Now, $\log Z_1$ is going to give you what? A $\log$ of $\frac{1}{h^{1/2}} \sqrt{2\pi m}$ multiplied by $\beta^{-1/2}$. Which is a $\log$ of $\frac{1}{h^{1/2}} \sqrt{2\pi m} - \frac{1}{2}$, right? $-\frac{1}{2} \log \beta$.
+
+[00:47:10]
+[Lecturer]: Okay. The next step is, all right, so $E_1$, the contribution, the average energy just to this one specific degree of motion is what? $E_1$ is what? $-\frac{d}{d\beta}$ of $\log Z_1$, which is—you don't care about this part, it's independent of $\beta$, you only care about that part. And what it gives you? It is minus—or plus—$\frac{1}{2} \frac{1}{\beta}$. It is $\frac{1}{2} k_B T$. Remember that $\frac{1}{2}$? That's where the half came from. Where the half came from? From the Gaussian representation, or for the quadratic part of the energy. Okay? So if you have quadratic parts of the energies, each of those quadratic parts, according to what we've seen here, will contribute your $\frac{1}{2} k_B T$.
+
+[00:48:15]
+[Lecturer]: Okay. So this is going to be $E_1$ will give you $\frac{1}{2} k_B T$, and $C_{V1} = \frac{dE_1}{dT}$, it will contribute $\frac{1}{2} k_B$. So this will give you $\frac{1}{2} k_B$, this will give you $\frac{1}{2} k_B$, this will give you $\frac{1}{2} k_B$, etc., for this and that and that. So the average energy, it's always $\frac{1}{2} k_B T$ as long as this energy is represented by some quadratic form. Doesn't matter if it's a kinetic energy, it doesn't matter if it's a potential energy. So anything that you have and it behaves as quadratic something, okay, produces this $\frac{1}{2} k_B$.
+
+[00:49:05]
+[Lecturer]: So we have in total six, okay? So $C_V = C_{V1} + C_{V2} + C_{V3} + C_{V4} + C_{V5} + C_{V6}$, which is $6 \times \frac{1}{2} k_B$, which is exactly $3 k_B$. So the general statement that I proved over here is called Equipartition theorem.
+
+[00:49:35]
+[Student]: Yeah, but this is like you assume...
+[Lecturer]: I'm not assuming anything. I'm saying if the classical representation is correct for the partition function, each degree of freedom—equipartition theorem: each degree of freedom that is represented by quadratic form of the energy gives $\frac{1}{2} k_B$ for the specific heat capacity.
+
+[00:50:50]
+[Lecturer]: So even it's more than that, it's also the average energy, right? We know that the moment that our energy is just quadratic, the average energy is $\frac{1}{2} k_B T$. This is why it's always some sort of a scale in thermodynamics, in physical chemistry, if you heard something—you always talk about "oh, it's $k_B T$, $k_B T$". Why $k_B T$? This is your scale. This is approximate—not approximately—this is your kinetic energy. How fast this thing is jiggling around, on average is $\frac{1}{2} k_B T$. Okay?
+
+[00:51:30]
+[Lecturer]: This is why the Einstein model, the Debye model, and any model that will describe solids, which for high enough temperatures are just particles that are somehow rotating and don't care about each other, all those models will have to give exactly this result: that the specific heat capacity, it converges to a constant, and this constant is $k_B$ multiplied by the number of the degrees of freedom that you have. Okay? And when I'm talking about the degree of freedom, I'm making a separation between the degree of freedom that gives rise to kinetic energy and the degree of freedom that gives rise to potential energy, because I'm looking at the degrees of freedom in my phase space, right? Not just $x$, $y$, and $z$, because in my phase space it's $x, y, z, p_x, p_y, p_z$. Those are different degrees of freedom.
+
+[00:52:25]
+[Lecturer]: Okay. Very nice. Very, very nice. This is why now we understand completely the Debye model, but it's not only the Debye model, a lot of other questions as well. Um, but if you're already treating this classical partition function, are there problems with the partition function? Right? So if I'll take the partition function of an ideal gas... right?
+
+[00:53:05]
+[Lecturer]: This is Gibbs paradox. What is the Gibbs paradox? Oh great, we devised a machine—this partition function—that describes to us everything. The moment that you calculate the partition function, you know exactly by taking the appropriate derivatives what is the pressure, what is the average energy, what the average magnetization, whatever you want to know about your system, you take from some derivative with respect to some conjugated variable, voila! There are many different variables, many different derivatives that you can take, but the original quantity that you have to compute is the partition function. Okay?
+
+[00:53:55]
+[Lecturer]: So the simplest problem to try and solve is ideal gas in a box. Right? So we take particles. The particles are sitting inside this box somehow, right? They're sitting inside this box, $V$ volume of the box. And all the particles—it's ideal gas, meaning they are not interacting. The only interaction is with the wall of the box, and they cannot escape the box. Okay? They do not hit each other, there are absolutely no interactions. It's the simplest possible thing that you can imagine.
+
+[00:54:50]
+[Lecturer]: Okay. So let's see if this partition function that we just written a couple of minutes ago and you've developed it in the class on thermodynamics, will it work, or how to work for this case, right? So what is $Z$? So we have integration from $-\infty$ to $\infty$ over $p_x$, $-\infty$ to $\infty$ over $p_y$, $-\infty$ to $\infty$ over $p_z$. We have $\frac{1}{h^3}$, okay? And we have an integration of $x, y, z$ such that—an integration over volume of the system. Volume of the system.
+
+[00:55:45]
+[Lecturer]: And here we have $e^{-\beta \left(\frac{p_x^2}{2m} + \frac{p_y^2}{2m} + \frac{p_z^2}{2m}\right)}$. We absolutely have no interactions between the particles, so we have only kinetic energy. And the interaction with the walls is described as what? As boundary conditions: the particles cannot escape the volume, this box. So we have $dx \, dy \, dz \, dp_x \, dp_y \, dp_z$. So what I described over here, I've taken one particle, this one, and I have written the partition function of this specific particle. Right?
+
+[00:56:40]
+[Lecturer]: Now why I'm troubling myself in writing the partition function of one specific particle? Because if they are independent and the total energy is just the sum of the energies of all the different particles, right? So I'm going to use the factorization. I will compute the partition function of one of the guys, okay, and then multiply it, because all these $Z_1, Z_2, Z_3, Z_4, Z_5$ are going to be exactly the same, right? All the particles are identical.
+
+[00:57:15]
+[Lecturer]: Okay, so what happens in this integral over here? Let's see. So integration $dx \, dy \, dz$ is integration over the volume, so we have the volume of the system divided by $h^3$. An integration from $-\infty$ to $\infty$ of $e^{-\beta p_x^2 / (2m)} \, dp_x$, an integral from $-\infty$ to $\infty$ of $e^{-\beta p_y^2 / (2m)} \, dp_y$, and we have an integral from $-\infty$ to $\infty$ of $e^{-\beta p_z^2 / (2m)} \, dp_z$.
+
+[00:57:55]
+[Lecturer]: Okay? Great! Why? Because we know that all those are just Gaussian integrals, and they're exactly the same, right? And we use the formula that we have written a couple of minutes ago on the board to have $\frac{V}{h^3}$, and the integral of this guy is what? $\sqrt{\frac{2\pi m}{\beta}} \sqrt{\frac{2\pi m}{\beta}} \sqrt{\frac{2\pi m}{\beta}}$.
+
+[00:58:40]
+[Lecturer]: Great. Yes?
+[Student]: [Inaudible]
+[Lecturer]: No, no, no interactions! So they are confined to the box, so this is why here you integrate just over the volume. That's it.
+
+[00:58:55]
+[Lecturer]: Okay, so you have $Z$, right, $Z_1$. Now you do the following thing. What is $Z$? According to what we've learned before, it is just $Z_1^N$. Right? Okay. So it's $Z_1^N$. We know this. So it is simply $\frac{V^N}{h^{3N}}$, and here we have $\left(\frac{2\pi m}{\beta}\right)^{N/2}$... this is our partition function.
+
+[00:59:55]
+[Lecturer]: Okay. Um, great, so if you want to compute anything, oh let's write down the free energy and we're done.
+[Student]: $3N$, no? $3N$...
+[Lecturer]: $3N$. So...
+[Student]: No, the $\frac{2\pi m}{\beta}$ is supposed to be $3N$.
+[Lecturer]: $3N$. Yes. Okay, thanks. Thanks.
+
+[01:00:15]
+[Lecturer]: So what we have: $F = -\frac{1}{\beta} \log Z$. Right? We've seen it many, many times already. Okay, so it's $-\frac{1}{\beta} \log$ of what? $\log$ of $\frac{V^N}{h^{3N}}$, okay? And here we have $\left(\frac{2\pi m}{\beta}\right)^{3N/2}$. Okay? And I would like to write it down as $F = -\frac{N}{\beta} \log\left(\frac{V}{h^3} \left(\frac{2\pi m}{\beta}\right)^{3/2}\right)$.
+
+[01:01:10]
+[Lecturer]: We write it down—or Gibbs writes it down—and then he starts to scream: "This is wrong!" What is wrong here? Why, when Gibbs looks at this formula, he says "very bad formula, very bad Gibbs, very bad partition function"?
+
+[01:01:35]
+[Student]: The energy supposedly decreases with respect to...
+[Lecturer]: It's free energy. It's fine, it's fine. What was our first assumption, first assumption in the first lecture? First assumption. I started this semester with a single assumption. What was it?
+[Student]: Extensivity.
+[Lecturer]: Extensivity! Extensivity! Right? So if I increase my system by the size of $2$, will the free energy grow by a factor of $2$?
+
+[01:02:15]
+[Lecturer]: I have to put $2N$ particles, and I have to put the volume to increase it also by $2$. If I increase my volume by $2$, okay, will this also contribute to the extensivity of $F$?
+[Student]: No.
+[Lecturer]: No! The moment that I have this logarithm that sits inside—or this volume that sits inside the logarithm, and it's not divided by $N$, not divided by anything, okay? This means that $F$ is...
+
+[01:02:35]
+[Lecturer]: ...that sits inside, or this volume, that sits inside the logarithm. And it's not divided by $N$, not divided by anything, okay? This means that $F$ is not extensive. $F$ is NOT extensive. $F$ is not extensive. It's a huge problem! Our first—I will take your comment in a second. The first assumption was everything has to be extensive. We worked out very hard, Bina works very hard, we described to you these partition functions, we tried to solve the simplest problem, and it goes wrong. Okay? Yes.
+
+[01:03:15]
+[Student]: Won't we have to also increase $h$ to the third power...
+[Lecturer]: No! No, no, no. What is $h$? As you told me, it's just a normalization constant, right? You told me that.
+[Student]: Yes, but it is specific to the system.
+[Lecturer]: No. So what? It's a constant. It cannot be specific to a system. Moreover, you're claiming it has to be specific to the number of particles and the volume, and etc. Nah. What Professor Gibbs—I think he was a professor—uh, done in order to solve it. Whatever, whatever any good physicist will do, right? So what's the problem? If you look on this—and it's always worked like that. Just don't try to do it in an exam.
+
+[01:04:05]
+[Student]: But why isn't it extensive?
+[Lecturer]: Increase everything by two. The number of particles is increased by two, increase the volume by two. Does $F$—
+[Student]: You need to divide the volume by $N$.
+[Lecturer]: Oh, really, really good. So when I look on my formula, and I look on my formula, this is my formula:
+$F = -\frac{N}{\beta} \log\left(\frac{V}{h^3} \left(\frac{2\pi m}{\beta}\right)^{3/2}\right)$.
+Okay? It's not extensive. This factor is fine.
+
+[01:04:50]
+[Lecturer]: When I increase $N$ by two, I have a factor of two over here. But the moment that I increase $N$ by two, I also have to increase the volume by two, and here I have, well, additional two—a $\log 2$. $\log 2$ is not two. Sometimes it is, but for us it's not, okay? So if I increase the volume by two, the system is not increasing by a factor of two. So somehow I have to cancel this. And what you're proposing is exactly what Gibbs suggested. We need to modify something such that, such that $V$ will be divided by $N$, okay?
+
+[01:05:35]
+[Lecturer]: This is somehow what we need to introduce into the system, that this $N$ will appear here. So what can we do in order to do this? So Gibbs looked on it, and he had a wonderful idea. He knew, he knew that this should be the right solution. It's always like that. When you have a hard problem and you have a physical intuition, you try to tailor your solution such that it will fit your intuition, because the space of all possible solutions and all possible ways to attack a problem is infinite. So you have to choose, and Gibbs knew how to choose because he knew that this $N$ should appear over there.
+
+[01:06:15]
+[Lecturer]: So what Gibbs done, he said: "I know how to plug this $N$ inside. It's not that I have to plug it at this stage—this is bad, right? So you have a final formula and you say, 'Oh, I have to divide $V$ by $N$.' You have to modify something more conceptual." And the thing is, where this $N$ can come from? So Gibbs looked on this, said, "Well, if I have this..." So let's look on this original expression: $Z$ was $Z_1^N$. Gibbs said, "Well, let's play with this expression, okay? This expression. Let's introduce something like $\frac{1}{N!}$." What it gives us? The introduction of this $\frac{1}{N!}$.
+
+[01:07:05]
+[Lecturer]: So let's do again all the math that we have inside by introducing this $N!$. So if this is this, so we have $F = -\frac{1}{\beta} \log Z$, which is $-\frac{1}{\beta} \log$ of whatever we have, which is this part:
+$V^N \left(\frac{2\pi m}{\beta}\right)^{3N/2} \frac{1}{h^{3N}} \frac{1}{N!}$.
+Okay.
+
+[01:07:45]
+[Lecturer]: So we split it: we have $-\frac{1}{\beta} \left[ \log\left(\frac{V^N}{h^{3N}} \left(\frac{2\pi m}{\beta}\right)^{3N/2}\right) - \log(N!) \right]$. Okay. Now, if $N$ is not two or three—if it's actually four, we can, or even three, we can use the Stirling approximation for $N!$, right? So what is the Stirling approximation? Stirling.
+
+[01:08:25]
+[Lecturer]: So what Stirling tells us: it's $-\frac{1}{\beta} \left[ \log\left(\frac{V^N}{h^{3N}} \left(\frac{2\pi m}{\beta}\right)^{3N/2}\right) - N\log N + N \right]$. Okay. So if we do this, if we do this, so what we obtain mathematically—only mathematically. Remember, the goal is that somehow $V$ will be divided by $N$.
+
+[01:09:10]
+[Lecturer]: So first of all, we take all the $N$'s from here out. This $N$, this $N$, and this $N$, we take it out. Okay? And we obtain that the free energy is $-\frac{1}{\beta} \left[ N \log\left(\frac{V}{h^3} \left(\frac{2\pi m}{\beta}\right)^{3/2}\right) - N\log N + N \right]$. Let's take $N$ out, so we have $-\frac{N}{\beta} \left[ \log\left(\frac{V}{N} \frac{1}{h^3} \left(\frac{2\pi m}{\beta}\right)^{3/2}\right) + 1 \right]$.
+
+[01:10:05]
+[Lecturer]: So, well, the goal was achieved, right? So we have $V / N$. So any increase of the volume by a factor $\lambda$ will be canceled out by an increase of the number of particles by the same factor $\lambda$. So this will cancel out, it does not affect the $1$. So if we increase the size of the system by a factor $\lambda$, the free energy will also be increased by a factor $\lambda$, right? So if $N \to \lambda N$, $V \to \lambda V$, we observe that $F \to \lambda F$. This is extensivity.
+
+[01:10:55]
+[Lecturer]: Okay? So mathematically, and only mathematically, Gibbs understands that you have to introduce this prefactor $\frac{1}{N!}$. The question is why. The question is—so you solve the problem, you solve the math, the math is correct, everything fits, right? The question is, why have you done it? So the idea of Gibbs was: "Oh, this is right. We talk about an ideal gas. The particles, the particles are identical."
+
+[01:11:35]
+[Lecturer]: So what do I mean by identical particles? Let's assume that we have particle red and particle blue, okay? So those two particles—the positions of those two particles—it's a state of the system, okay? Now, now, if I switch them, I'll plot a blue particle and a red particle. So this was my box, my original... This was my original box, and I switched red and blue particles.
+
+[01:12:25]
+[Lecturer]: Right, so when I switch red and blue particles, so now I have red and I have blue. You can tell me: "Stas, it's a different state of the system, because this is blue and this is red, and this is red and this is blue, so it's a different state of the system." But, okay, but if you had two red particles—the particles are not identical. So if you have two red particles, one over here, another one over there, and they are somehow switched, right? So this is not two different states of the system, it's exactly the same state. Okay?
+
+[01:13:15]
+[Lecturer]: So the idea is, "Oh, I have to divide by some $N!$ because I count the total number of states inside my system." Remember, $Z$ comes from summation of the total number of states. So I overcounted. How I overcounted? All the different switchings of all the different particles between themselves, okay? It's overcounting, because all the particles are identical to each other. So when you switch them, you counted this as different states, right here, but no, no, no! It was forbidden—this is exactly the same state. This is why I have to divide by $N!$.
+
+[01:14:00]
+[Lecturer]: It sounds reasonable, right? But it does not work in classical physics. It does not work in classical physics. Even if all the particles are identical, okay? I can say the following thing: I still can identify different particles. Although they are identical, I can call this guy Sasha and this guy Masha, okay? And I can follow them. Okay? I start with a specific position when Sasha is on the right, Masha is on the left, they are doing something, and now Sasha is on the left and Masha is on the right, okay?
+
+[01:14:50]
+[Lecturer]: This is a different state because I followed them. I knew this was one configuration, and I somehow followed them, and this is another configuration. Now, if I cannot count this state—I can follow the different particles—if I am not allowed by Gibbs to count this state, so I don't understand something. Right? I started from a specific state, the system evolved, and it reached a different state, right? But Gibbs says, "No, it's the same state." "But I followed them! I know this is Sasha and this is Masha!" "No, they're identical, you cannot call them Sasha and Masha." "Well, okay, whatever names you want—not Sasha and Masha, Igor and Shmigor, it doesn't matter, okay? It absolutely doesn't matter how I call them. I can know this is particle 1, this is particle 2." Gibbs says, "No, you cannot." Because if you can call them and you can identify them—this is particle number 1, this is particle number 2—then you can discriminate between different states, because you start from one and you reach the other one, so those are different states. And Gibbs says, "No, you can't."
+
+[01:15:50]
+[Lecturer]: So the paradox, paradox—and this is truly a paradox—you have to divide by $N!$. You don't know why, but it works mathematically, so you have to, okay? Otherwise your formalism is simply wrong. You have to divide by $N!$. You describe or you justify this division by $N!$ by saying, "Oh, I have identical particles, and those identical particles, if I switch them, it's the same state." But at the same moment you can say, "But in classical physics I know who they are, so I can switch them and I can always discriminate between the states." And Gibbs says, "You cannot." The paradox is: you're working on a classical system, you're looking on identical particles, you can always identify them, you can always say at each point of time who is who, because you can follow the trajectories, and you're still not allowed to do that. So this word "not allowed"—this is the paradox, because if you can do that, you cannot justify the division by $N!$. So the paradox is: you have to divide it, but the paradox is still there.
+
+[01:17:15]
+[Lecturer]: You're in a classical system, you experimentally can follow each single particle inside your box, but you're not allowed to do that, okay? And the realization of the Gibbs paradox actually—so it was a paradox. Think about it: you have a theory, the theory works great. No matter what you try to compute, almost no matter what you try to compute, it gives you fantastic results, like for the heat capacity, okay? But inside this theory, there is a hidden problem. You have to do something that you do not really understand why you're doing so, that you're not allowed to do it according to the nature of the system. And where are you familiar with a system where you're not allowed to follow single particles? In what system, or in what reality, we are not allowed or we simply cannot follow single particles? Quantum mechanics!
+
+[01:18:10]
+[Lecturer]: In quantum mechanics, the thing is, the moment that I know—I can call them Masha and Sasha or whatever, right?—and if I know explicitly what their positions are and who they are, I don't know anything about the positions in the next epsilon time. I absolutely have no idea where they moved. So in quantum mechanics, there are no trajectories, right? I cannot simply follow a single trajectory. There is—you don't know the multiplication of $\Delta x$ by $\Delta p$, right? It has to be greater than something. So in quantum mechanics, it is indeed not allowed—it's not just not allowed, it's the law of physics. You really don't know who is who. You can call them at some specific moment of time who is Sasha and who is Masha, but at the next moment of time you don't know who is who, right?
+
+[01:19:00]
+[Lecturer]: So the Gibbs paradox is something that comes even in the classical description, but something that comes from the quantum statistics of single particles, okay? Why and how? And you already know that in quantum statistics, there are two different types of particles: there are fermions, there are bosons, each of which you have to count differently. So how it's related to the $N!$ and resolution of the Gibbs paradox, we will see next week. Thank you all. Happy Hanukkah!
+
+[01:19:35]
+[Student]: תודה רבה, חג שמח.
+[Lecturer]: חג שמח.

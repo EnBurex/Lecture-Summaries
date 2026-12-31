@@ -1,0 +1,203 @@
+[00:00:00]
+[Lecturer]: Last lecture, we started—or finished actually, not started—the case of Fermi gas, or Fermi liquid, and the main idea that is important to remember about Fermi gas is as follows. Since we have many particles in our system, we have a box $V$, and the amount of particles $N$ is very large, eventually it causes the following effect. If we look at the energetic spectrum $\epsilon$, even in the case when there are absolutely no interactions between the different particles—so the only interaction that we have is the Pauli exclusion principle, but it is extremely strong, this type of interaction—all the particles are piling up one on top of each other.
+
+[00:01:05]
+[Lecturer]: They will pile up up to approximately $\mu_F$. Okay? Up to approximately $\mu_F$. Because of what? Remember this sigmoid function, or Fermi distribution, that the occupation fraction $f$ as a function of $\epsilon$ always, always looks like this. And here is $\mu_F$, and it's approximately $1/2$—not approximately, it's exactly $1/2$. So the only part of the energetic spectrum which is not fully occupied and not fully empty is in the vicinity of $\mu_F$. Okay?
+
+[00:02:00]
+[Lecturer]: Now, how large is this region? This region is about $k_B T$ to the right and $k_B T$ to the left. Okay? Why? Because we have in $f = \frac{1}{e^{\beta(\epsilon - \mu)} + 1}$. This is the probability, and it converges to $1$ with a rate of $1/k_B T$. So how much you have to move around $\mu_F$ in order to converge to $1$ is dictated by $\beta$. How much you have to move upward in the energetic spectrum in order to get to $0$ is defined by $\beta$. So this is $k_B T$ to the right, $k_B T$ to the left.
+
+[00:02:50]
+[Lecturer]: Now, $\mu_F$ in our specifics—in our specifics, what we calculated—$\mu_F$ for this gas was approximately $k_B \cdot 10^5$. Okay? Approximately. Okay, so we take a low temperature, or room temperature, or whatever temperature we like, as long as it's not a plasma temperature, as was mentioned. And we ask: okay, where is the region that, only due to the Pauli exclusion principle—you don't even include any other interactions—where is the region where some sort of dynamics can happen? What I mean by dynamics: some of the states can be occupied and then are going to be unoccupied, and some of the states were occupied and then will become unoccupied, and vice versa.
+
+[00:03:48]
+[Lecturer]: It's only this region, right? It's only this region. Now $\mu_F$ is $10^5$. The temperature, even if you take room temperature—don't go and take the extremely low temperature, right? Take room temperature. At room temperature, the energy of room temperature, this $k_B T$, is of order $k_B \cdot 10^2$. Okay? $200$, $10^2$, $3 \cdot 10^2$, it doesn't matter. So this region where something can happen is extremely narrow when compared to $\mu_F$, okay? Because if you take $k_B \cdot 10^2$ divided by $\mu_F$, what you obtain is $10^{-3}$. Okay? So $10^{-3}$ is the relative width of this region where something can happen—occupied become unoccupied, unoccupied become occupied—anything that you can affect sits over here.
+
+[00:05:00]
+[Lecturer]: It not only sits over here; in order to affect it, you have to modify somehow the $\mu_F$. So basically, you have to apply extremely high interactions in order to modify something. You have to apply interactions on the order of $\mu_F$, because this is where something happens, right, in order to modify something.
+
+[00:05:30]
+[Lecturer]: Basically, the idea is: due to the Pauli exclusion principle, the particles pile up on top of each other, and since we have a large number of particles in our system—okay, this is why $\mu_F$ becomes extremely large—they pile up very, very, very high in the energetic spectrum. And then you say: well, if I want to include interactions, the interactions have to be on the order of $\mu_F$ in order to do something, and those are extremely, extremely, extremely, extremely large interactions that you don't have. Okay? This is why this very simple picture of a gas—a gaseous system—is actually very convenient and very applicable. Why? Because you need extremely large interactions.
+
+[00:06:15]
+[Lecturer]: Where does it fail? It fails when your temperature is extremely, extremely high—when your temperature is not room temperature, not $10^2$, it's actually $10^5$, $10^4$, right? Then the applications are starting to fail. Or when you have extremely large interactions—but well, you don't really have—or your $\mu_F$ is not so high. Okay. Why was the $\mu_F$ in our system extremely high? It was just due to the large number of particles. Okay? They have to pile up due to the Pauli exclusion principle, and since we have a large $N$, $\mu_F$ becomes extremely large.
+
+[00:07:01]
+[Lecturer]: So if you're looking at a system—not a macroscopic system, but a system of a few particles—this idea won't apply. Right. But as long as you have a macroscopic system with many, many, many, many particles, okay, the Fermi gas perspective always works.
+
+[00:07:22]
+[Lecturer]: Now you can ask me: "Stas, no! No, no, no, no, no. You got it wrong." Why did you get it wrong? Well, you have particles, right? You have particles that are sitting over here. They don't have extremely large energy. All the energies that you are talking about are kinetic energy, so yes, there are particles that are extremely hot, right, they're in this vicinity of $\mu_F$. Yes, they are extremely hot, you cannot affect those particles. I understand this, right? If you have an extremely hot particle with extremely high velocity, it's really, really hard to modify its energy, because its kinetic energy is extremely high.
+
+[00:08:09]
+[Lecturer]: But I also have particles that are sitting where? That are sitting at the bottom of the spectrum. There—so here is zero, okay—there are many, many particles around zero. They have almost zero kinetic energy. What is the problem that I will affect those particles, only those particles? There is no problem, I will affect them. The answer is: you can't. It's quantum mechanics. Okay? And in quantum mechanics, you cannot pick a single particle and say, "Oh, I'm looking at this guy." You can't do it. The Pauli—all the nature of quantum mechanics—won't allow you this. Because if you somehow manage to pick a particle, right, what will happen to its velocity in the next second? By the Heisenberg uncertainty principle?
+
+[00:09:05]
+[Student]: It will go to zero.
+[Lecturer]: No.
+[Student]: Not zero, but infinity.
+[Lecturer]: Infinity! It will diverge, right? So you won't pick a single particle. And due to the Pauli exclusion principle, in what you develop, this exact state will immediately be occupied by somebody else. Immediately. So quantum mechanics—the nature of quantum mechanics and quantum particles—forbids you from picking up specific particles. And if you cannot pick specific particles, all those states are always protected and they are always occupied, so you cannot affect the system. Right? So it is Pauli—all the nature of quantum mechanics. In a classical system, it won't work, because in a classical system you say, "Oh, I see this guy, it's extremely slow, it has a lower kinetic energy, I will affect this, I will include interactions, and the interactions will affect those slow guys." In quantum mechanics, you can't.
+
+[00:09:50]
+[Lecturer]: Why can't you? Heisenberg uncertainty principle. Okay. Why is it always occupied? Because of the temperature and the statistical laws that we displayed. Why are there no several particles sitting at the bottom? Well, because of the Pauli exclusion principle. Okay? So this is the idea and the picture that I want you to remember about the Fermi [gas], that particles are piling up on top of each other, and they're piling up through the roof. Okay.
+
+[00:10:25]
+[Lecturer]: All right. So this is it for the fermions. We will go now to the bosons, and bosons and Bose gas. Okay, great. Now we will do almost everything in a very similar perspective for bosons. Let's start with the simple system of three states, and then eventually we will go to something which looks like Fermi gas, but always with bosons. Yes?
+
+[00:11:07]
+[Student]: Um, about the problem with picking a single particle: what happens in the case where our states are extremely sparse along the phase space, and thus we can pick a general area of the state that—
+[Lecturer]: Can you pick a single particle? The problem is picking a single particle.
+[Student]: Not with $100\%$ probability, but with high enough probability such that—
+[Lecturer]: What will happen to the particle that you pick?
+[Student]: Um, assuming we—
+[Lecturer]: What will happen according to the Heisenberg uncertainty principle?
+[Student]: No, we won't pick it for sure; we would pick a general area of the state—
+[Lecturer]: So that area of the state is not picking a single particle who's sitting there.
+[Student]: Yes, but assuming the states are very sparse along the phase space, then even picking a general area would assure us with high probability that we pick the—
+
+[00:12:04]
+[Lecturer]: Think about what you're trying to do. You're trying to affect specific particles along this line. Now you're saying, "No, no, no, it's not specific particles, it's specific energies," right? Okay. You're trying to affect specific energies that will do something to this energetic space. Okay, so what will happen? Those states have to be occupied. The only thing that you will do, you will do something to your spectrum, and that's it. Still, still, due to this perspective over here, okay, the particles have to occupy all those states up to $\mu_F$. So if you're not modifying $\mu_F$, yes, you somehow modify the separation of the states over here. Is it important? No! The only thing that will happen is, well, yes, the structure of the energetic spectrum will be a little bit modified over here, okay, but still all the dynamics is around $\mu_F$. So if you modify something over here on the spectrum around zero, it won't affect all the particles that can jump around around $\mu_F$.
+
+[00:13:14]
+[Student]: Oh, okay.
+[Lecturer]: That's it. Right? So the thing is, you can affect the spectrum, not single particles. But if you're affecting the spectrum, well, you're saying, "Oh, this is a forbidden state, nobody is sitting over here." I don't care, because I still have a piling up of particles up to $\mu_F$. That's it. Okay? Other questions?
+
+[00:13:36]
+[Lecturer]: All right. So let's go to the bosons. And what do we know about bosons? Well, for bosons we have that the spin is not a regular number—oh, the other way around, a natural number. Um, and the Pauli exclusion principle does not apply. Remember, all the Pauli exclusion principle comes from the symmetries of the Schrödinger equations; we don't really care. The only thing we know is the following: that if we have $\epsilon_1$ and $\epsilon_2$ and $\epsilon_3$, okay, we can fill up $\epsilon_1$ up to the roof. Okay? So we can put here one particle, and another particle, and a third particle, and it's not a forbidden state. Even if we put here another two particles, it's still not a forbidden state. Right? That's the big difference. The Pauli exclusion principle says one particle per given energetic state, or state of the system, where the spin enters as the definition for the state. For bosons, you don't care. Okay?
+
+[00:14:57]
+[Lecturer]: But the perspective of the grand canonical ensemble still holds. Right? Idea: we look only at different energetic states and treat them as independent entities. Okay? That's the idea. This is what we have done for the fermions; the same thing we're going to do for the bosons. Our ideas are simple; it's the application of the ideas that sometimes becomes difficult mathematically.
+
+[00:15:52]
+[Lecturer]: All right, so what happens? Let's look at the $\epsilon_1$ specific state, okay, and we think that the spin is up. Okay? And we are looking at what? We're looking at the partition function of this specific state. Okay? What happens over here?
+
+[00:16:18]
+[Lecturer]: So we know that we have to sum up over what? Over all possible states or values that the energy has for this specific state and the number of particles that we have for this specific energetic state. Okay? And we have to sum over all of them. So summation over all possible values of energy and number of particles. Okay, so here we have $e^{-\beta (E_i - \mu N_i)}$. Right? This is how we define the partition function of a specific energetic state.
+
+[00:17:23]
+[Lecturer]: Now what are the different energies and what are the different numbers of particles? So the energy of the state—the only thing that we know—is how many particles are inside multiplied by $\epsilon_1$, right? If there are $0$ particles, the energetic contribution is $0$. If there is $1$ particle, the contribution is $\epsilon_1$. If there are $2$ particles, the energetic contribution is $2\epsilon_1$, etc., etc. So all of this is simply a summation: $n$ goes from $0$ to $\infty$—we don't have a limitation on the number of particles that can sit inside a given energetic state; those are bosons—of $e^{-\beta(\epsilon_1 n - \mu n)}$. Right? Yep.
+
+[00:18:19]
+[Lecturer]: Okay, so let's sum this up. What is this? Let's write it a little bit differently: $n$ goes from $0$ to $\infty$. Sorry?
+[Student]: טור הנדסי אינסופי [infinite geometric series].
+[Lecturer]: Okay, geometric series! $\left(e^{-\beta(\epsilon_1 - \mu)}\right)^n$. Okay, so we have a specific prefactor to the power of $n$. So it's: when $n = 0$, it's just $1$, divided by $1$ minus—and what is the multiplier? $e^{-\beta(\epsilon_1 - \mu)}$.
+
+[00:19:15]
+[Lecturer]: Not good. [Drops marker / board mishap.]
+[Student]: תביא מים? [Should I bring water?]
+[Lecturer]: No, no, no. This probably... Okay.
+
+[00:19:40]
+[Lecturer]: So let's write it down: $\mathcal{Z}(\epsilon_1, \uparrow) = \frac{1}{1 - e^{-\beta(\epsilon_1 - \mu)}}$. Okay. What is—
+[Student]: Does the sign $\epsilon_1$ up, does it matter here, like the up?
+[Lecturer]: So think about it as just I have spins: spin $+1$ and $-1$.
+[Student]: It doesn't really matter that it's—
+[Lecturer]: Exactly, exactly. It's the degeneracy that will enter.
+[Student]: So the energy is the same for $\uparrow$ and $\downarrow$.
+[Lecturer]: Yep, yep, yep. So for example, if I will include a specific magnetic field, it will matter. But for us, for now, it's not.
+[Student]: Okay.
+[Lecturer]: It's only the degeneracy—the spin up and down, for me, it's only the degeneracy of the spins per given state. So the only thing I'm saying is, okay, $\epsilon_1$ is the energy, but I can have bosons with $+1$ for example, and I have bosons with $-1$.
+[Student]: Yeah.
+[Lecturer]: That's it. Yes?
+
+[00:20:47]
+[Student]: Capital $N_i$ would be the number of spin-up bosons occupying energy level $\epsilon_i$?
+[Lecturer]: Exactly, exactly, exactly! Because the state of this energy is defined by the energy and the number of particles that are sitting there, for the grand canonical ensemble. You always need two parameters to define a general state in the grand canonical perspective: the energy and the number of particles, because neither of them is constant. Other questions?
+
+[00:21:23]
+[Lecturer]: Okay, so this is just for one single state. What happens to $\mathcal{Z}$, the grand canonical partition function for everybody? It is just $\mathcal{Z}(\epsilon_1, \uparrow) \mathcal{Z}(\epsilon_1, \downarrow) \mathcal{Z}(\epsilon_2, \uparrow) \mathcal{Z}(\epsilon_2, \downarrow) \mathcal{Z}(\epsilon_3, \uparrow) \mathcal{Z}(\epsilon_3, \downarrow)$. Right? Because, because, because—independent! Okay. The independence means factorization in the language of partition functions, or factorization in the language of probabilities.
+
+[00:22:18]
+[Lecturer]: So we have these guys. Now, does it matter if I have $\epsilon_1$ or $\epsilon_2$ or $\epsilon_3$?
+[Student]: No.
+[Lecturer]: Oh, it actually does, because I forgot here $\epsilon_1$. So the functions are the same.
+[Student]: The function is the same.
+[Lecturer]: Yeah, the only thing that's different is $\epsilon_1$, yes. So what I have is:
+$$\mathcal{Z} = \left(\frac{1}{1 - e^{-\beta(\epsilon_1 - \mu)}}\right)^2 \left(\frac{1}{1 - e^{-\beta(\epsilon_2 - \mu)}}\right)^2 \left(\frac{1}{1 - e^{-\beta(\epsilon_3 - \mu)}}\right)^2.$$
+So in general—
+[Student]: For each spin.
+[Lecturer]: For each state! The $2$ is because I have only up and down; I have $+1$ and $-1$.
+[Student]: Yeah.
+[Lecturer]: Okay, so I can write it down in general terms as:
+$$\mathcal{Z} = \left(\frac{1}{1 - e^{-\beta(\epsilon_1 - \mu)}} \cdot \frac{1}{1 - e^{-\beta(\epsilon_2 - \mu)}} \cdot \frac{1}{1 - e^{-\beta(\epsilon_3 - \mu)}}\right)^2.$$
+And this is the degeneracy. Degeneracy. "Di-ge-ne-ra-cy." Not good, right? "Degeneracy"? E! I-ge-ne-re-cy? No, I think it's E.
+[Student]: E, E instead of Y?
+[Lecturer]: Yeah. Okay.
+
+[Lecturer]: Okay. Okay. Great. Uh, now. What will happen if instead of just spins $+1$ and $-1$, I would say I have $0, +1, +2, +3, -1, -2, -3$? Okay? It will modify only the degeneracy over here. Okay? So the degeneracy, if we have a degeneracy, per each state enters as the power, or the multiplications, of different partition functions. Okay? That's it.
+
+[00:25:00]
+[Lecturer]: So the degeneracy will always enter in this form. Why? Again, I will just multiply each of the partition functions for each specific state with each specific value of spin; it will enter as a multiplication over here. The energy is the same, therefore it will enter just as the power inside here. Uh, great. Now, let's look now... in the fermions, we could say the state is occupied or unoccupied, because there is also only $0$ or $1$. Here, the situation is different, because it's not that the state can be occupied or unoccupied; the average number of particles can be more than one. It can be $2$, and $3$, and $4$, and $5$, and $6$, and $7$, et cetera, et cetera, et cetera.
+
+[00:25:55]
+[Lecturer]: So fermions: the largest number of particles is $1$. Okay? Bosons: a different story. So let's compute the average number of particles for the lowest energetic level, $\epsilon_1$, with spin up. Okay? So I want to compute $\langle n_{1\uparrow} \rangle$. Okay? How do I do that? Now, we can have the same story as we had before: we have to sum up over all the possible states of all the different representations of all the different energetic states. But we don't have to do that, right? Because we have shown that the moment that I have factorization due to independence, I can treat each state, each energetic state, independently of any other energetic state, and look only on the partition function of this specific state.
+
+[00:27:00]
+[Lecturer]: And that's it. Only the partition function of this specific state, this is the only thing that matters to me. Okay, so how do I compute it? Now, there are two ways. The one is the original, using the definition. It is a summation of $n$ goes from $0$ to $\infty$, $n$, the probability of the energetic state $\epsilon_1$ with spin up to have $n$ particles. Okay? This is the expectation value. So what do we have? It is a summation $n$ goes from $0$ to $\infty$, $n$, multiplied... What is this probability? It is the Boltzmann factor, which is $e^{-\beta (\epsilon_1 n - \mu n)}$, divided by $\mathcal{Z}_1$, this guy, $\mathcal{Z}_1$ or $\mathcal{Z}_{\epsilon_1}$. $\mathcal{Z}_{\epsilon_1}$.
+
+[00:28:15]
+[Student]: $\mathcal{Z}_{\epsilon_1}$ or $\mathcal{Z}_{\epsilon_1\uparrow}$?
+[Lecturer]: Does it matter?
+[Student]: Because you have the power...
+[Lecturer]: Because of the degeneracy, yeah, okay. But it actually doesn't matter, because up or down will produce exactly the same partition function. Okay. Okay, so how do I do that? Let's take this guy out. I have $\frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \sum_{n=0}^{\infty} n e^{-\beta (\epsilon_1 - \mu) n}$.
+[Student]: You differentiate it.
+[Lecturer]: How do you call it? A trick of whom?
+[Student]: Feynman trick!
+[Lecturer]: This is a Feynman trick, okay? This is a Feynman trick.
+[Student]: [Inaudible Hebrew remark]
+[Lecturer]: Yes, I know.
+
+[00:29:06]
+[Lecturer]: So let's call all of this $A$. So what we have is $\frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \sum_{n=0}^{\infty} n e^{-A n}$. Okay. Now, we notice that this guy is minus the differential of this guy. Mainly, $\frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \sum_{n=0}^{\infty} \left(-\frac{d}{dA}\right)$... So we did this trick in the canonical ensemble, but there, there was only $\beta$, so we had to derive with respect to $\beta$. Okay? Now we don't have $\beta$, we have something else, right? And we did it for the average energy; here it's the average number of particles, so we have to take a derivative with respect to something else.
+
+[00:30:05]
+[Lecturer]: Uh, $\frac{d}{dA}$ of $e^{-A n}$. We take everything out, so we have $-\frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}} \frac{d}{dA} \sum_{n=0}^{\infty} e^{-A n}$. Okay, so what is this? This is minus... so this is $-\frac{1}{\mathcal{Z}_{\epsilon_1\uparrow}}$, but this guy... well, this is the summation of what? Of just the exponent. So we have $\frac{d}{dA}$ of $\mathcal{Z}_{\epsilon_1\uparrow}$.
+
+[00:31:15]
+[Lecturer]: Right? So we have $-\frac{d}{dA} \log(\mathcal{Z}_{\epsilon_1\uparrow})$. And notice that in $\mathcal{Z}_{\epsilon_1\uparrow}$, we are writing $A$ as $\beta (\epsilon_1 - \mu)$. Let's write it down: so $\beta (\epsilon_1 - \mu) = A$. Okay. So what is this guy? Uh, it is equal to $-\frac{d}{dA} \log\left(\frac{1}{1 - e^{-A}}\right)$. Uh, okay. So it is $\frac{d}{dA} \log(1 - e^{-A})$, right? So it is $\frac{1}{1 - e^{-A}} \cdot e^{-A}$.
+
+[00:32:40]
+[Lecturer]: Now, we know that $\beta (\epsilon_1 - \mu) = A$, right? So we obtain that $\langle n_{\epsilon_1\uparrow} \rangle = \frac{e^{-\beta(\epsilon_1 - \mu)}}{1 - e^{-\beta(\epsilon_1 - \mu)}}$. Hooray, hooray, hooray. This also has a name, of Bose distribution. As the occupation probability for the fermions was named as Fermi distribution, and it had these properties of sigmoid function that led us to the $\mu_F$, et cetera, et cetera, this is the expression for a single state, right, for the bosons.
+
+[00:33:54]
+[Lecturer]: Now, I don't really care if it's $\epsilon_1$ up, $\epsilon_2$ down, $\epsilon_3$ sideways. The energy enters over here, so this is the average number of particles no matter what the spin is, right? Because we have a degeneracy and we don't have any magnetic fields that will break the degeneracy. So the general result for any, any, any value of the energetic state is $\frac{1}{e^{\beta(\epsilon - \mu)} - 1}$. Right? So the only thing that I did, I'm taking this to the denominator.
+
+[00:34:55]
+[Lecturer]: Okay. This is bosons. What was the result for fermions? You remember?
+[Student]: Plus one.
+[Lecturer]: Plus one. That's the only difference. The only difference: $\langle n_\epsilon \rangle = \frac{1}{e^{\beta(\epsilon - \mu)} + 1}$. Okay. So this had interesting properties about what? It had interesting properties about the $\mu_F$, okay, and the Pauli exclusion principle was applied, et cetera, et cetera, et cetera. What's the interesting physics that we can spot in this expression? What interesting can happen?
+[Student]: It can go to infinity.
+[Lecturer]: Exactly.
+
+[00:35:58]
+[Lecturer]: $\langle n_\epsilon \rangle$ for bosons, the average number of particles for a given state, $\frac{1}{e^{\beta(\epsilon - \mu)} - 1}$, it diverges when $\mu \to \epsilon$.
+[Student]: Or at very high temperature?
+[Lecturer]: Uh, or for very high temperatures. Now, this is for any $\epsilon$. Now, also what we know—so it can diverge, this is good. Something else that we see from this about this $\mu$: is it positive, negative?
+[Student]: Um, it has to be negative, I think. Otherwise the summation...
+[Lecturer]: Why? Why has it to be negative?
+[Student]: Otherwise the summation won't converge at all.
+[Lecturer]: Okay, forget about the summation for a second, just look on the expression. Look on the expression. So what happens if $\mu$ is approaching to $\epsilon$, but from above?
+[Student]: It'll be negative.
+[Lecturer]: It will be negative. Right? So if for any... or you find a specific energetic state $\epsilon$ where $\mu$ is above $\epsilon$, okay—so when $\mu > \epsilon$, $\langle n_\epsilon \rangle < 0$.
+
+[00:37:50]
+[Lecturer]: Right? So you see this? If this is a negative number, $e$ to the power $\beta$ is always positive, $e$ to the power of some negative number is smaller than $1$, so we have a smaller than $1$ number over here minus $1$, the whole thing is smaller than $0$ [says "1"], and it can't be true. Why can't it be true? Related to the summation, right, but why can't it be true? It's the average number of particles! Particles are $0, 1, 2, 3$; there is no such thing as minus two particles. Okay? There are fractional dimensions; sometimes we can say we have fractional particles, but nobody says that we have minus particles. Okay. It's not related to antimatter, not related to dark energy, nothing. It's just a limitation of what is $\mu$ for a system of bosons. That's it.
+
+[00:38:48]
+[Lecturer]: All right? So...
+[Student]: $\mu$ must be smaller...
+[Lecturer]: $\mu$, for any $\epsilon$ of your energetic spectrum, $\mu$ has to be smaller. Specifically, specifically: $\mu$ has to be smaller than the ground state energy. Otherwise something bad happens: the number of particles will explode, et cetera, et cetera, et cetera.
+
+[00:39:40]
+[Lecturer]: So the idea, simple physical idea, was as follows: for fermions, this function eventually led us to the following perspective: particles will pile up on top of each other, and this is where they create the fermion gas, and this is why we can look on particles as non-interacting free gas particles—although maybe they have some interactions, we don't care, because the only thing that happens is near $\mu_F$, so it's up, up, up. This explosion over here leads us, for bosons, to the following question: can we obtain... so we probably want to obtain something like this, piling up, because this piling up happens because $\mu$ becomes extremely, extremely large. This piling up happens because $\mu$ is very, very, very, very large. Okay?
+
+[00:40:45]
+[Lecturer]: But here $\mu$ has to be always smaller than the ground state energy. Now, if our ground state energy is something around zero, $\mu$ is always negative. Question is—and this is what we will show—can for bosons, if this is the energy, we obtain not a piling up of particles upwards...
+[Student]: No, down they cannot go. At zero.
+[Lecturer]: ...but at zero, everything at zero. Okay? Can we have something like this? And what it means, and where it comes from. Because we can have a divergence of the number of particles, but the particles cannot diverge, right? We have an experiment and there is a given number of particles. Well, there are some fluctuations, but the number of particles cannot exceed a given number. Never. So what this actually means?
+
+[00:41:45]
+[Lecturer]: Okay? What it means that the particles may be piling up, and we'll see that for bosons, instead of $\mu_F$ and piling up, we obtain something that is called Bose-Einstein condensation. And this Bose-Einstein condensation has extremely huge implications to many different specific fields, like superconductivity, et cetera, et cetera, et cetera. So, uh, that's it for today, and tomorrow be ready for algebra holocaust to arrive: we have to compute a lot of integrals, a lot of integrals. See you all tomorrow with a lot of integrals.
+
+[00:42:35]
+[Student]: שלום. מה המצב?
+[Student]: סבבה. אה... הבנתי... [background chatter in Hebrew as class disperses, inaudible in parts] ...עכשיו יש לי דוח מעבדה להגיש...

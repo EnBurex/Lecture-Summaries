@@ -1,0 +1,321 @@
+[00:00:00]
+[Lecturer]: We continue the lecture, or the ideas that we started to develop yesterday, and those ideas are related to the entropy, and what is exactly this entropy? $S$ — entropy. And what we managed to show using Boltzmann formalism is that $S$ was $k_B \log$ the number of states in the system, $\Omega$, for microcanonical ensemble. So we haven't used any hand-waving arguments; we did it explicitly for the ideal gas, and it will work for any system where the degrees of motion are not correlated.
+
+[00:00:45]
+[Lecturer]: Now, it was actually not what we obtained, but we obtained a formula that was $-k_B \log$ of $f_i$, where $f_i$ was the probability of a specific state. Right? Now, the thing is that for microcanonical ensemble, $f_i$ is simply $1/\Omega$, because all the states are equally probable, so the distribution is homogeneous. Therefore, this is the formula that comes out from what we developed. Great. So it works for microcanonical ensemble — very nice, very great.
+
+[00:01:20]
+[Lecturer]: But most of the stuff that we do is not microcanonical ensemble. Moreover, we used microcanonical ensemble for one example, or maybe two, and afterwards it was a cornerstone for building the terminology for canonical ensemble and everything else. So, great to have a formula for microcanonical ensemble, but we need to develop something much more applicable. Why? Because for microcanonical ensemble, there are tons of constraints, all the problems become very fast untreatable — absolutely untreatable; the combinatorics becomes very complicated. Therefore, we turn to canonical representation.
+
+[00:02:05]
+[Lecturer]: Even for canonical representation — yes, that's what we stated yesterday — there is a problem. What's the problem for the canonical representation? When we treat quantum particles where the Pauli exclusion is always present, the interaction between the particles can never be neglected. The interactions are extremely strong, okay, and they serve effectively as constraints, right? So if I have a specific particle which is a fermion with a given spin sitting in a specific state, I know that no other particle can occupy this state. That's it. Okay?
+
+[00:02:45]
+[Lecturer]: So, again, some sort of combinatorics needs to be used in order to solve problems with quantum particles. Again, we don't want to do this; we don't want to develop complicated combinatorial tools. So what we are going to do is to somehow expand — as we expanded microcanonical ensemble to canonical ensemble — we're going to expand canonical ensemble to something else. For this purpose, we're going to use the entropy. Okay? So this is why we developed this thing over here.
+
+[00:03:20]
+[Lecturer]: Now the next question is, so okay, great, so this is microcanonical. Microcanonical. What happens for canonical ensemble?
+[Student]: What's your probability?
+[Lecturer]: So, the question is what is my probability, somehow. But the only thing that I do know for canonical ensemble is that, well, $dE = T\,dS - P\,dV$. Okay? I know some other things, like for example that the free energy is $F = E - TS$. Well, this is the thermodynamics part. Thermodynamics. Okay.
+
+[00:04:15]
+[Lecturer]: Now, I also know that the probabilities $f_i$ are $\frac{1}{Z} e^{-\beta E_i}$, where $Z$ is the partition function, $\sum_i e^{-\beta E_i}$. I know this. So maybe I can go from this perspective to obtaining the entropy, which sits over here, okay, using those probabilities. So somehow to connect the probabilities to the entropy. And now, before we do that, let me remind you how exactly we developed the microcanonical ensemble. There is an idea that follows everything that we do in statistical physics.
+
+[00:05:00]
+[Lecturer]: And the idea is: microcanonical ensemble is the simplest possible probabilities there are. Everything is uniform. You have a state, you have an energy — this is your state, okay? All the other states, all the states that are present, are equally probable. Okay? That was the idea when we developed microcanonical ensemble and the entropy. Okay?
+
+[00:05:25]
+[Lecturer]: But what we have done when we went from the microcanonical perspective to the canonical perspective? We said the following: well, you have different states, because you take your system and you couple it to a heat bath — to your reservoir, right? Now, for any given energy, now your system can exchange energy with this reservoir. For any given energy, the system behaves as if it was microcanonical. The thing is it can change states going from one energy to another, but for each given energy, it is exactly microcanonical ensemble, right? And the whole system is the microcanonical ensemble as well.
+
+[00:06:10]
+[Lecturer]: So what we actually did, using the probabilistic language, we conditioned on the different possible energies of the system, right? So for microcanonical ensemble, we fixed one specific energy and we said, "Okay, now we're going to work only with this energy, and we will describe it with microcanonical ensemble." For canonical ensemble, we said no, we condition on the possible energies of your system and the possible states of the whole world — of the whole system: your system and the heat bath. Okay? So the transition from microcanonical ensemble to canonical ensemble is as going from regular probabilities to conditional probabilities. Okay?
+
+[00:06:58]
+[Lecturer]: So, if $S = -k_B \log f_i$ for a specific representation, of a specific, okay, of a specific value of the probability for a given state, right — what will happen if we can actually have different states? If we can actually have not a very specific energy, but many other energies. For each of the energy, if we know exactly what the energy is, we constrain the energy, okay? We condition on the value of the energy, then the entropy is provided by this value.
+
+[00:07:40]
+[Lecturer]: Okay. Now what I suggest is: what is the total entropy? Sometimes the energy is $A$, and sometimes the energy is $B$, and sometimes the energy is $C$. The entropy that we count, okay, or the entropy that we calculate, has to be some sort of average entropy of the system, right? Why? Because the energy of the system is some sort of average energy of the system. The energy is not constant. So the entropy is not constant; it jumps from one state to another. For each state, it will have this value.
+
+[00:08:20]
+[Lecturer]: So, what is the law that you've been taught in a class on probabilities, from going from a single-value function to an expectation, or an average, when this specific value can actually have different states?
+[Student]: Sum over value times probability.
+[Lecturer]: There is a name: law of total expectation. Which actually comes from the law of total probability.
+
+[00:09:05]
+[Lecturer]: Okay, so $S$ will be a summation over $i$: $f_i$ — the probability to be in each single state — times $(-k_B \log f_i)$. Right? For a given state, I know what the entropy is; it's just this guy over here. But I have many different states, so I have to average over all of them, and according to the law of total expectation, okay, this average is just this guy. This is when you go from conditional probabilities to regular probabilities, or vice versa. So, $S$, for our purposes, is $-k_B \sum_i$
+
+[00:09:50]
+[Lecturer]: $f_i \log f_i$. Right. And we can claim, or generalize, and state: this has to be the entropy no matter what your ensemble is. Okay? Because the ensemble defines the different probabilities $f_i$. You use canonical ensemble, it's something specific. You have microcanonical ensemble, it's something else. You use many other ensembles, the $f_i$'s are going to be different. But the claim is: for each and single ensemble that you can define and find, the entropy is going to be represented by this formula over here. And this entropy has a name — it's called the Shannon entropy.
+
+[00:10:55]
+[Lecturer]: So, we're going to the 1940s already. Okay, so long, long time after Boltzmann. So, first of all, let's see if it actually works. We have two examples — microcanonical and canonical — and let's see if this Shannon entropy actually gives us the true and correct result, okay, for canonical and microcanonical ensembles. Questions? There was a question over here, yes.
+
+[00:11:25]
+[Student]: I wanted to ask, didn't we derive the expression for the microcanonical entropy only for ideal gas at constant temperatures?
+[Lecturer]: Yes, yes, yes. Everything that we do is going to be for constant temperature. When the temperature is not constant, the system cannot reach equilibrium. Okay? And Boltzmann claimed — okay, this was a general claim — that as long as your system is described by microcanonical representation, this $S = k_B \log \Omega$ is going to reappear again and again and again. You use exactly the same formalism, because everything is independent and you just multiply it. I can explain it later maybe, okay?
+
+[00:12:15]
+[Lecturer]: All right, so let's see if this formula works for microcanonical ensemble and canonical ensemble.
+[Student]: What is...
+[Lecturer]: Sorry?
+[Student]: Never mind.
+[Lecturer]: What is what?
+[Student]: You just wrote it on the board.
+[Lecturer]: This? $f_i$.
+[Student]: $f_i$.
+[Lecturer]: Wait a second, wait a second. So for microcanonical, the situation is very, very simple, okay? $f_i$ is just $1/\Omega$. Okay? So you put it inside over here. So $S = -k_B \sum_i \frac{1}{\Omega} \log\left(\frac{1}{\Omega}\right)$. Okay? So you take everything out and you have $-k_B \frac{1}{\Omega} (-\log \Omega) \sum_{i=1}^{\Omega} 1$. Okay? So you obtain $k_B \log \Omega$. Very simple, very nice, works for microcanonical ensemble.
+
+[00:13:25]
+[Lecturer]: Okay, now we're going to canonical ensemble. And we want to see whether this Shannon entropy will work as well. Okay, so what we do: we do not assume, first of all, what is $S$. We're going to derive it by using the probabilities that we already know. Okay? So what happens over there? So first of all, we have $F = E - TS$. Okay, this is one. And also we know that $F = -\frac{1}{\beta} \log Z$. Okay? And moreover, $E$ is what? A summation over $i$, $f_i E_i$, right? $E$ is the expectation value — the average energy. Okay, this is what we measure in thermodynamical quantities, the average energy. So we have to sum up over all the possible states, multiply the value of the energy at this state by the probability of being in this state. Okay, so let's
+
+[00:14:40]
+[Lecturer]: plug everything inside over here. So what we have: we have $-\frac{1}{\beta} \log Z = \sum_i f_i E_i - TS$. Okay? Now, let's single out the $S$. So $S = \frac{1}{T} \sum_i f_i E_i + \frac{1}{\beta T} \log Z$. Right? So I just written what $\beta$ is: $\beta = 1/(k_B T)$, and we have $1/\beta = k_B T$, etc., etc.
+
+[00:15:55]
+[Lecturer]: Okay. So I know that somehow $S$ should be of the form $-k_B$ multiplied by something. So I do it in the following way: I write $S = -k_B$, so what I'm left with is $-\frac{1}{k_B T} \sum_i f_i E_i$ — and here I have minus...
+[Student]: $\log Z$.
+[Lecturer]: Minus $\log Z$. Okay. So $-k_B$ stays outside. Now, $\log Z$, I can use the following thing. So I know that a summation over $i$ of $f_i$ is what?
+[Student]: One.
+[Lecturer]: Is one. Okay?
+
+[00:17:05]
+[Lecturer]: So I'm going to use this as $-\sum_i f_i \beta E_i - \sum_i f_i \log Z$. Okay. So this summation of $f_i$ is just simply one, so nothing really happened. All right, so I'm still writing it as $-k_B$ of: here I have a summation of $i$, $f_i$, and I write this down as a $\log$ of $-\beta E_i$... can I do that? Ah, no, sorry — $\log$ of an exponent of $-\beta E_i$. Okay? So instead of writing $-\beta E_i$, I'm writing it as a logarithm of an exponent of $-\beta E_i$. Here I have $-\sum_i f_i \log Z$. Okay.
+
+[00:18:10]
+[Lecturer]: Then I just put this logarithm inside, so I have $-k_B \sum_i f_i \left[\log\left(e^{-\beta E_i}\right) - \log Z\right]$. One, two, three. Now, it is $-k_B \sum_i f_i \log\left(\frac{e^{-\beta E_i}}{Z}\right)$. Right? But what is $\frac{e^{-\beta E_i}}{Z}$?
+[Student]: $f_i$.
+[Lecturer]: It's $f_i$. We obtain $-k_B \sum_i f_i \log f_i$. And this is the Shannon entropy. Okay?
+
+[00:19:15]
+[Lecturer]: So the formula works for two specific ensembles, okay? Now we generalize, and we will say it will actually have to work for any possible situation. Okay. And the idea is why it works
+
+[00:19:20]
+[Lecturer]: ...generalized, and we will say it will actually have to work for any possible situation, okay? And the idea is why it works for any possible situation: because you always can dissect your system under different specific constraints, and eventually you will reach a microcanonical perspective of Boltzmann, and then you just average over it. That's it. So this Shannon entropy always has to work.
+
+[00:19:53]
+[Lecturer]: Okay. Now let's switch gears. So if the Shannon entropy is the formula always, for any kind of situation, okay, no matter what $f_i$'s are, I can do the following trick. I'm saying, well, instead of using the probabilities as I'm done here to find—well, it is indeed the entropy—I will do the other way around. I will develop everything the other way around. I will say: I will start with my entropy, right?
+
+[00:20:26]
+[Lecturer]: I know something, which is the second law of thermodynamics. The second law of thermodynamics tells me that the entropy has to be maximal. Okay? So I'm going to use this principle: one is an explicit formula for $S$ for any system in equilibrium; two, I will use the maximum principle in order to find what the $f_i$'s are. Okay? So I am not interested in finding what the entropy is—I know what the entropy is. I'm interested in finding what are the different $f_i$'s are. Okay?
+
+[00:21:00]
+[Lecturer]: So the goal now is what we know: that $S = -k_B \sum_i f_i \log f_i$—I'm sorry—a summation of $i$, $f_i \log(f_i)$. $S$ has to be maximal. What we want to find: find $f_i$. Okay. Yes?
+
+[00:21:40]
+[Student]: אתה יכול לחזור? לא הבנתי מה המשמעות הפיזיקלית של $f_i$, כלומר מה זה $f_i$?
+[Lecturer]: $f_i$—so the question is what are the physical meaning of $f_i$? $f_i$ is the probability of a state that I called it $i$. Okay? $f_i$ is the probability. It's a mathematical probability of finding the system in a very specific state—the whole system, not a single particle, the whole system, okay?
+
+[00:22:05]
+[Lecturer]: All right. So how we're going to do this and what we're going to use in order to find the maximum? So it's always—since high school—in order to find maximum, you have to take derivatives, right? There is no other way. Have to do, take some sort of derivatives, and that's what we're going to do. But we have a function of many, many, many, many, many variables, so we're going to use a fancy word: variation. Yes? Question? There was a question? Yes.
+
+[00:22:36]
+[Student]: אה... $f_i$ חייב להיות בדיד?
+[Lecturer]: No. $f_i$ does not have to be discrete; it depends on whatever the spectrum of your system is. So you should ask a different question. $f_i$—it's already that I identified a state and I called it $i$, and I am asking now for the probability. You're asking if my spectrum is discrete or continuous, right? If I have a continuous spectrum or discrete spectrum, for example for the energies, therefore my states are going to be continuous or discrete. But $f_i$ is not discrete or continuous. $f_i$ is a probability. I found the probability, okay, and that's the probability. The outcomes—the energy—can be continuous or discrete, not $f_i$. The probability density function can be continuous or discrete. Okay. Yes?
+
+[00:23:34]
+[Student]: You have also the condition—to maximize $f_i \ln f_i$, you have also the condition that the sum of $f_i$ has to be $1$, right?
+[Lecturer]: Oh, yeah, yeah. We will do it in a second. Okay. That is exactly the way we are going to do it. All right. So we have to find the maximum of $-k_B \sum_i f_i \log f_i$. I know that if I take a derivative with respect to all the possible values of $f_i$'s, it has to be zero, right? So I will call it $\delta$ of this equals to zero.
+
+[00:24:20]
+[Lecturer]: What I mean by $\delta$? I'm taking a derivative with respect to all the different $f_i$'s, right? So if you want, I can call it simply as a variation. So what I mean by variation? By variation I mean: so this $\delta$ is taking a derivative. A derivative of a sum is always a sum of derivatives, so I have $-k_B \delta\left(\sum_i f_i \log f_i\right)$. Okay? And since it's a simple sum and I have to take derivative with respect to all the possible $f_i$'s, it is $-k_B \sum_i \delta(f_i \log f_i)$. Okay?
+
+[00:25:15]
+[Lecturer]: And what is the variation of any specific $f_i \log f_i$? It's just to take the derivative of this guy, right? So what is $\delta(f_i \log f_i)$? Okay, it is like a multiplication, right? I'm taking a derivative of a multiplication. So it is $\log(f_i) \delta f_i + f_i \frac{d\log(f_i)}{df_i} \delta f_i$, right? So it is $\log(f_i) \delta f_i + f_i \frac{1}{f_i} \delta f_i$, which is $(\log(f_i) + 1) \delta f_i$. Okay?
+
+[00:26:19]
+[Lecturer]: So now we know this guy. Therefore the variation, okay, the variation of the entropy when I modify slightly all the possible variables—now again, what are my variables? The unknowns. What are my unknowns? The probabilities, okay? I'm searching a specific solution such that the entropy is going to be maximal, okay, and I modify all the possible variables that I have inside my system, and the variables are probabilities.
+
+[00:26:56]
+[Lecturer]: Okay. So what we obtain is that $\delta S = -k_B \sum_i (\log(f_i) + 1) \delta f_i$. Okay. Okay, so is this it? And what you told us: it is not. Okay, it's not enough to say, well, let's compare this to zero, as I have done over here, and solve it. Why it's not? Because there are constraints, right? There are constraints in the system; specifically, specifically, I know that $\sum_i f_i = 1$.
+
+[00:27:49]
+[Lecturer]: I cannot just take any $f_i$ that I like, right? I cannot find a solution of this equation and say, well, this is the solution. No, any solution that I will find has to satisfy a constraint such that the sum over all the probabilities has to be equal to $1$. Okay, so what is the technique to find minima or maxima when we have constraints?
+[Student]: Lagrange multipliers.
+[Lecturer]: Lagrange multipliers, right? Lagrange multipliers. We have Legendre, we have Lagrange. Let's see who else we are going to have.
+
+[00:28:38]
+[Lecturer]: Okay, so for Lagrange multipliers, we are not saying $\delta S = 0$, okay? We are saying that $\delta S - \lambda$—where we don't really know yet what $\lambda$ is; this is the Lagrange multiplier—$\delta\left(\sum_i f_i\right) = 0$.
+
+[00:29:03]
+[Lecturer]: That's what Lagrange told us. The moment that you have constraints and you want to solve the minimum-maximum problem, you have to introduce this constraint into your equation by using some specific multiplier which is $\lambda$—we will find exactly what $\lambda$ is later—and this is the equation that you have to solve. Okay? So this is the equation for extremum; we will assume that the entropy's extremum is actually maximal. If you really want to work, you need to go to the second variation as well.
+
+[00:29:41]
+[Lecturer]: Okay, so this is what we have to write. So for this guy, what is $\delta\left(\sum_i f_i\right)$? Let's write it down. So $\delta\left(\sum_i f_i\right) = \sum_i \delta f_i$. If you modify, you modify each of the variables somehow, okay? So it's a sum of all the variations of single variables.
+
+[00:30:13]
+[Lecturer]: Great. So the equation that we have to solve—at least for now, we have absolutely no other constraints, right?—is that $\delta S - \lambda \delta\left(\sum_i f_i\right) = 0$. $\delta S$ we know what it is: it is $-k_B \sum_i (\log(f_i) + 1) \delta f_i - \lambda \sum_i \delta f_i = 0$.
+
+[00:30:48]
+[Lecturer]: Now you plug everything inside, so you have $-k_B \sum_i (\log(f_i) + 1 - \lambda_1) \delta f_i = 0$, and notice that $\lambda_1 = -\lambda / k_B$.
+[Student]: It's not minus $\lambda$?
+[Lecturer]: Yeah... it's plus? No, it's minus.
+[Student]: No, but one line before you said $-k_B$ minus...
+[Lecturer]: So $-k_B$ minus, I'm taking $-k_B$ out, so there has to be a plus over here, right? And I'm writing this with minus, so the minus has to be over here.
+[Student]: אה, חשבתי שאתה...
+[Lecturer]: Yeah, yeah. It's just a constant so I don't care. It's just a constant so I don't really care.
+
+[00:32:01]
+[Lecturer]: Okay. Why this equation is wonderful and helpful and we can solve it? So remember we introduced Lagrange multipliers. Why we had to introduce the Lagrange multipliers? The moment that you introduce this constraint as a multiplier, you treat all the different variables of your system as independent variables, right? This is the purpose of Lagrange multipliers. The problem with solving this variation is that $f_i$'s somehow depend on each other, okay? But the smart Lagrange found that when you include these multipliers inside, you can treat them as if they're independent, okay?
+
+[00:32:47]
+[Lecturer]: So when you look on this sum and you say all the $f_i$'s are independent, okay, so what we have: we have a sum—we don't care about this $k_B$ over here—we have a sum of something multiplied by $\delta f_i$ equals to zero. $\delta f_i$ is whatever I like. For each $f_i$, I can take $\delta f_i$ to be arbitrary, okay? Absolutely arbitrary. So, and all the different $\delta f_i$'s are completely independent from each other. So under those conditions, there is one single solution, okay? And the solution is that this sum is a sum of independent structures, let's call them like that, but the independence of $\delta f_i$'s tells us that for each and single $i$, $\log(f_i) + 1 - \lambda_1 = 0$. Okay? That's it.
+
+[00:33:50]
+[Lecturer]: For each and every $i$ that we have inside the system. So what do we have over here?
+[Student]: [Inaudible remark]
+[Lecturer]: Yeah, exactly. So what we obtain is that $\log(f_i) = \lambda_1 - 1$, $f_i = e^{\lambda_1 - 1}$.
+
+[00:34:20]
+[Lecturer]: So all the $f_i$'s are exactly equal. This is the microcanonical ensemble, right? For the microcanonical ensemble, the only thing that you assume—well, the only constraint is that the system, or the total probability, has to give you $1$. Okay? And under those constraints and no other constraints whatsoever, you obtain that all the probabilities are exactly equal to each other, right?
+
+[00:34:49]
+[Lecturer]: So what we obtain is the microcanonical perspective using Shannon entropy, okay? We maximized Shannon entropy using only one single constraint, right? And this provides us with this answer that all the states have to be equally probable.
+
+[00:35:09]
+[Lecturer]: Okay. Going forward. This is the microcanonical perspective. What happens with canonical perspective? Microcanonical... canonical. What happens in canonical perspective? Canonical perspective. So first of all, we know that we have $\delta S$, which is $-k_B \sum_i (\log(f_i) + 1) \delta f_i$, okay? We have the constraint of microcanonical ensemble, which is $\sum_i f_i = 1$, okay? And we also have something else.
+
+[00:36:14]
+[Lecturer]: What is this something else we have? We don't have energy. We usually have average energy. If you remember how we developed the canonical perspective, canonical ensemble, at some point I said: there is an average energy, let's plug it inside. We had the Taylor expansion, etc., etc., but we used something. We used that $E$—your average energy, okay—is $\sum_i f_i E_i$. There are different energetic states, okay? Each state is provided with a different energy—in microcanonical ensemble it's not like that, okay—and we know that the average energy is equal to this $E$ over here. So instead of using one constraint, we are now using two constraints.
+
+[00:37:05]
+[Lecturer]: Okay. Now how will this work? Okay, I'm going to write $\delta S - \lambda \delta\left(\sum_i f_i\right) - \hat{\lambda} \delta\left(\sum_i f_i E_i\right) = 0$. The maximization of the entropy comes from the variation of the entropy; the first constraint, the first Lagrange multiplier; the second constraint, the second Lagrange multiplier. Right?
+
+[00:38:04]
+[Lecturer]: Great. Now we know what $\delta S$ is—it's the same value as the same formula that we have over here. We know what $\delta\left(\sum_i f_i\right)$ is: $\delta\left(\sum_i f_i\right) = \sum_i \delta f_i$. And $\delta\left(\sum_i f_i E_i\right)$—it's very simple. Why? Because we say we take a system, and we know what are the different energies that this system can get, okay? So $E_i$'s are constant. The only thing that we don't know are what are the different probabilities. Okay? So it's just a variation of a sum...
+
+[00:38:40]
+[Lecturer]: ...can get. Okay? So $E_i$'s are constant. The only thing that we don't know what are the different probabilities. Okay? So it's just a variation of a sum. So you have a sum $\delta (f_i E_i)$. Okay? Now, since $E_i$'s are constants, this is simply $\sum_i E_i \delta f_i$. We plug it inside this equation.
+
+[00:39:18]
+[Lecturer]: And we obtain the following: we have $-k_B$ on the outside, it's always the same. We have a summation over $i$: $(\ln f_i + 1 - \lambda_1 - \lambda_2 E_i) \delta f_i = 0$. There is some constant that comes from the first constraint; there is a constant multiplied by $E_i$ that comes from the second constraint. And now we have to solve this equation.
+
+[00:39:58]
+[Lecturer]: Now, again the same story as for microcanonical perspective. Well, we have a summation of something, but those $\delta f_i$'s are absolutely independent and they're absolutely arbitrary. Okay? Absolutely independent, absolutely arbitrary; therefore, all the prefactors have to be equal to zero. So for any $i$: $\ln f_i + 1 - \lambda_1 - \lambda_2 E_i = 0$. $\ln f_i = \lambda_1 - 1 + \lambda_2 E_i$. Right? So $f_i = e^{\lambda_1 - 1} e^{\lambda_2 E_i}$. Right?
+
+[00:40:55]
+[Lecturer]: Okay. So, well, we have an exponent of an energy, great! Right? So something like that appears in the canonical perspective, but still, well, we don't know what that $\lambda_2$ is, what is this $\lambda_1 - 1$, etc., etc., etc. We don't know them. Okay, so let's find what is $\lambda_2$ and $\lambda_1$. Now, as usual for the Lagrange multipliers, you have to introduce something. So what do you introduce? What do you know? You know something about the entropy, right? So we maximized our entropy, so we know somehow something about the entropy. So what is the entropy? $-k_B \sum_i f_i \ln f_i$.
+
+[00:41:55]
+[Student]: You know the units maybe of the $\lambda$?
+[Lecturer]: Oh, so well, units does not help you anymore because you need a specific expression. I agree with you that the units of $\lambda_2$ have to be such that the units of the energy will cancel out. So you know this, for sure. Right? Because it has to be an exponent of a pure number, not a Kelvins or whatever. Okay, but we also know something else: we know the connection to thermodynamics. It's always the connection, there is always an interplay. We go from microscopical description to macroscopical description by constructing functions like the entropy, and then we know something about whatever happens inside. Okay.
+
+[00:42:43]
+[Lecturer]: Uh, great. So what happens over here? So first of all, let's take this $f_i$ and bring it inside. Okay. So what happens? So we have $S = -k_B \sum_i f_i \dots$ I leave this $f_i$ as it is, and I'm using for $\ln f_i$, I'm writing it as $\ln(e^{\lambda_1 - 1} e^{\lambda_2 E_i})$. Okay? So nothing wrong with that, okay? There might be a question: "Stas, why are you using this expression for $f_i$ in the log and not for the $f_i$ itself?" And this will be clear in a second. Well, the answer is: because it works.
+
+[00:43:42]
+[Lecturer]: Okay. Now, so we take the log of an exponent. So $S = -k_B \sum_i f_i$, and what we have inside? So the log of this exponent is what? Is $\lambda_1 - 1 + \lambda_2 E_i$. Okay. So what we have is $S = -k_B \sum_i f_i (\lambda_1 - 1) - k_B \lambda_2 \sum_i f_i E_i$.
+
+[00:44:31]
+[Lecturer]: You remember the constraint! There was a constraint. What was the constraint? That $\sum_i f_i E_i = E$. In order to uncouple the representation of the solution from the Lagrange multipliers, we have somehow to put the constraint back inside the equation. Okay? So this is why I left $f_i$ in order for it to multiply $E_i$, because then I can introduce the total energy. So I have $S = -k_B$, okay, here I have the constraint that $\sum_i f_i = 1$, so it is $(\lambda_1 - 1)$, and here I have $-k_B \lambda_2 E$.
+
+[00:45:29]
+[Lecturer]: Is this good enough in order to find what is $\lambda_1$ and $\lambda_2$ and etc., etc.? So what do we know? What is $\frac{\partial S}{\partial E}$?
+[Student]: $T$?
+[Lecturer]: Almost.
+[Student]: $1/T$.
+[Lecturer]: $1/T$. Okay. So it's $1/T$. All right. So now, this is why those thermodynamical relations that we studied at the beginning of this class, course, and what you studied previously with Dina, Bina—they are very important. Okay. The $\frac{\partial S}{\partial E}$ is $1/T$, so we have $1/T = \dots$ This is not connected to the energy, this is some constant, right? $-1$ is a constant, $k_B$ is a constant, okay? And the derivative of $-k_B \lambda_2 E$ is $-k_B \lambda_2$. Okay? Out of this, we obtain that $\lambda_2 = -\frac{1}{k_B T}$, which is $-\beta$.
+
+[00:46:40]
+[Lecturer]: Okay? So we found out the following: that $f_i = e^{\lambda_1 - 1} e^{-\beta E_i}$. All right. So this is $\lambda_2$ we found. What about $\lambda_1 - 1$ or $\lambda_1$? So what we have? $S = -k_B (\lambda_1 - 1) - k_B \lambda_2$ is what? It is $-\frac{1}{k_B T}$, multiplied by $E$. Okay. So $S = -k_B (\lambda_1 - 1)$—$k_B, k_B$ [cancels]—$+ \frac{E}{T}$. Okay.
+
+[00:48:05]
+[Lecturer]: Let's multiply everything by $T$, and we have $ST = -k_B T (\lambda_1 - 1) + E$. So we have $k_B T (\lambda_1 - 1) = E - TS$. What is $E - TS$?
+[Student]: $F$.
+[Lecturer]: $F$. So $\lambda_1 - 1 = \frac{1}{k_B T} F$, $\lambda_1 - 1 = \beta F$.
+
+[00:48:58]
+[Lecturer]: So $\lambda_1 - 1$, or the exponent of $\lambda_1 - 1$, is some sort of normalization factor. But it's more than just a normalization factor; it always also tells us: hey, so the canonical perspective is somehow related to the free energy. Okay? So in total, we obtain that $f_i = e^{\beta F} e^{-\beta E_i}$. We usually write this down in what form? $\frac{1}{Z} e^{-\beta E_i}$, right? So $e^{\beta F} = \frac{1}{Z}$, or $F = -\frac{1}{\beta} \ln Z$. Everything checks out.
+
+[00:50:02]
+[Lecturer]: So indeed, the maximization of the energy [entropy] by using only two constraints, only two constraints, provides us what we obtained before by using this coupling to heat bath, etc., etc., using Taylor expansion, computing something using the derivatives of the entropies, etc., etc., etc. You don't need this, right? The only thing that you need is this formula. The Shannon entropy provides you everything that you need to know. The only thing in addition is: well, give me your constraints. Tell me what are the constraints that you want to use inside your system. Right?
+
+[00:50:50]
+[Lecturer]: So for the microcanonical ensemble, absolutely no constraints, right? The only thing that we needed to use is that the total probability has to be equal to $1$, which is obvious. All right. Now, you want to use additional constraints, something "oh, I have different energies." All right, if you have different energies, you have a specific average energy. Great, you have this average energy; use this as a constraint for maximization, and you obtain the canonical perspective. Okay.
+
+[00:51:20]
+[Lecturer]: So we have an algorithm. You want to develop a new ensemble—not microcanonical ensemble, not canonical ensemble, *your* ensemble, okay? Give me your constraint. Provide to me the additional constraints that you want to use, all right? And I will develop for you the probabilities and the representation that you need to use, right?
+
+[00:51:50]
+[Lecturer]: Now, we're going backwards. Why we started all of this? So this is nice, right? Very nice, although maybe you're a little bit confused with all those variations, this little bit of algebra that we've done over here. But what was the purpose? Right? What was the purpose of developing new ensembles? Right? We lived very well with the canonical ensemble, okay? And because Stas told us to, it's not a good cause. So why we're doing this? And the answer is: because we started to treat quantum particles. The moment that we started to treat quantum particles, we ran into a problem. The problem: Pauli exclusion principle. Two particles which are identical cannot occupy the same state, okay? The interaction is too strong; we cannot break those interactions; we cannot calculate anything by using the canonical perspective. So the idea was: let's do something else, right?
+
+[00:52:57]
+[Lecturer]: And what we're going to do is to say the following: when energy was constant, the idea was let's allow for different energies to be inside the system, right? This is why we, you know, we overcame this problem of specific energy and microcanonical ensemble. The energy can be whatever you like. Okay? Just compute the possible energies—אתה מפריע לי חבר—you can compute different energies, and for those specific energies, well, use the canonical perspective.
+
+[00:53:46]
+[Lecturer]: Now, here the constant number of particles in the system, that's the problem, right? So if I have three levels and I have exactly two particles, I have to solve the combinatorial problem using in my head always this constraint: well, two particles cannot occupy the same state, two particles cannot occupy the same state. But if we let the number of particles vary, okay? If we let the number of particles in the system vary, probably this Pauli exclusion principle won't be a problem anymore, okay? As the constant energy was not a problem when we treated—I'm sorry, when we treated canonical ensemble—the same is going to happen over here.
+
+[00:54:31]
+[Lecturer]: So instead of constant $N$, we're going to variable $N_i$. So the number of particles is actually going to be dependent on the state. Previously, previously I defined $E_i$ defines a state; this was in the canonical ensemble. I want to develop an ensemble for which $E_i$ and $N_i$ define a state. And it's going to be the grand canonical ensemble.
+
+[00:55:29]
+[Lecturer]: So how do we derive this representation? We use the maximization of the entropy. So again, what do we know? We know that $S = -k_B \sum_i f_i \ln f_i$ always holds for any system, even not physical systems. The same entropy is used in computer algorithms, for example, because the idea is not physical; the idea is mathematical, a probabilistic idea.
+
+[00:56:17]
+[Lecturer]: You take this entropy, you compute $\delta S$, which is $-k_B \sum_i (\ln f_i + 1) \delta f_i$. Now, the $f_i$'s are somehow correlated, because we know, first of all, $\sum_i f_i = 1$. We know that $\sum_i f_i E_i = E$. And we know that $\sum_i f_i N_i$ equals to what?
+[Student]: $N$.
+[Lecturer]: $N$. $N$ now is not the exact number of particles that you have inside the system. This is the average number of particles. The average number of particles. The problem was the exact number of particles that we care about all the time. So we let the system have any number of particles that you want.
+
+[00:57:20]
+[Lecturer]: Okay, let's see how it works out. So remember, $f_i$ are unknowns. $E_i$'s: known. $N_i$: known. $f_i$: unknown. Okay. So we again use the Lagrange multipliers. We have $\delta S - \lambda \delta \sum_i f_i - \lambda_{\text{whatever}} \delta \sum_i f_i E_i \dots$
+
+[00:58:00]
+[Lecturer]: $-\lambda$ whatever, $\delta \sum_i f_i E_i - \hat{\hat{\lambda}} \delta \sum_i N_i f_i = 0$. Okay. So what happens? So we again, we have $-k_B$ on the outside, so we don't care about this. Inside we have $\sum_i (\ln f_i + 1)$ — this comes from the $\delta S$.
+
+[00:58:42]
+[Lecturer]: The first constraint contributes $-\lambda_1$, as in the two previous examples. The second constraint contributes $-\lambda_2 E_i$, as in the previous example, because $E_i$ are known and for us they are constant, we do not vary them. The third constraint contributes $-\lambda_3$. Okay, $N_i$ are known, therefore $\delta \left(\sum_i f_i N_i\right) = \sum_i N_i \delta f_i$. So it's $-\lambda_3 N_i$, like this, $\delta f_i = 0$.
+
+[00:59:42]
+[Lecturer]: $\delta f_i$ are absolutely arbitrary, therefore — and all the $f_i$ are independent in this perspective. So therefore, for each and every $i$: $\ln f_i + 1 - \lambda_1 - \lambda_2 E_i - \lambda_3 N_i = 0$. So the solution is $f_i = e^{\lambda_1 - 1} e^{\lambda_2 E_i} e^{\lambda_3 N_i}$.
+
+[01:00:25]
+[Lecturer]: All right. Hooray, hooray. Now, it's not enough again — we need to find all the Lagrange multipliers: $\lambda_1, \lambda_2, \lambda_3$. How we do it? We again know the connection to the macroscopics only due to the entropy: $S = -k_B \sum_i f_i \ln f_i$. Okay? Now, the constraints are $\sum_i f_i = 1$, $\sum_i f_i E_i = E$, $\sum_i f_i N_i = N$. Therefore, we keep this $f_i$ as it is, and we substitute this newly found expression for $f_i$ only in the logarithm.
+
+[01:01:25]
+[Lecturer]: Okay. So what happens? $S = -k_B \sum_i f_i$ and we have here $(\lambda_1 - 1) + \lambda_2 E_i + \lambda_3 N_i$. Okay, let's separate everything. So we have $-k_B (\lambda_1 - 1) \sum_i f_i$ — this is the first constraint. $-k_B \lambda_2 \sum_i f_i E_i$ — this is the second constraint. $-k_B \lambda_3 \sum_i f_i N_i$ — this is the third constraint. First constraint, second constraint, and third constraint.
+
+[01:02:34]
+[Lecturer]: Okay. So here we go, we have $S = -k_B (\lambda_1 - 1) - k_B \lambda_2 E - k_B \lambda_3 N$.
+
+[01:02:53]
+[Lecturer]: Okay. So let's use the same trick for $\lambda_2$. We know that $\frac{dS}{dE} = \frac{1}{T}$. When we take the derivative of $S$ with respect to $dE$, we don't care about this term, we don't care about that term, so it also equals to $-k_B \lambda_2$. Therefore, $\lambda_2 = -\frac{1}{k_B T} = -\beta$. All right, so this is the second Lagrange multiplier.
+
+[01:03:38]
+[Lecturer]: So let's — we found what $\lambda_2$ is, let's plug it inside and see what is left. So now, $S = -k_B (\lambda_1 - 1)$. Instead of $-k_B \lambda_2$, so what we write? It is $-(-\beta)$, so it's $+\frac{1}{T} E$, right? Over here, because $-k_B \lambda_2 = \frac{1}{T}$. And we have $-k_B \lambda_3 N$.
+
+[01:04:28]
+[Lecturer]: Now I want to single out $E$, so I have $TS = -k_B T (\lambda_1 - 1) + E - k_B T \lambda_3 N$. $E = TS + k_B T (\lambda_1 - 1) + k_B T \lambda_3 N$. I want to obtain $\lambda_3$, so I also know something. If I take a derivative of $E$ with respect to $N$, only this term will survive; this will disappear, and this will disappear. So I know that if I take $\frac{dE}{dN}$, what I am left with is $k_B T \lambda_3$.
+
+[01:05:35]
+[Lecturer]: What else I know? What is the derivative of $dE$ with respect to $dN$?
+[Student]: Chemical potential.
+[Lecturer]: $\mu$. Chemical potential, $\mu$. So we obtain that $\lambda_3 = \frac{\mu}{k_B T} = \beta \mu$. Okay, so we found $\lambda_2$, we found $\lambda_3$.
+
+[01:06:05]
+[Lecturer]: So let's see what we are left with. So we have $E = TS + k_B T (\lambda_1 - 1) + k_B T \cdot \frac{\mu}{k_B T} N$, right? Okay. So this cancels out. So we have $(\lambda_1 - 1) k_B T = E - TS - \mu N$.
+
+[01:07:15]
+[Lecturer]: Do you remember, so when we take $E - TS$, this is a Legendre transformation, and this is what? $E - TS$ equals to the free energy, okay? This is the free energy. And this was associated with the canonical ensemble, right? Here, the $\lambda_1 - 1$. Here we have $E - TS - \mu N$.
+
+[01:07:41]
+[Lecturer]: This is free energy. This is, we call it by $\Psi$, and this is the grand canonical potential. It's a Legendre transformation of the energy, okay? So this is what we also seen before. It's just the modification of what are the natural variables of our thermodynamical potential. So instead of looking on the energy, we're looking on something where instead of $S$ we have $T$, and instead of $N$ we have $\mu$, okay? So this is grand canonical potential.
+
+[01:08:26]
+[Lecturer]: Overall, what we have: $f_i = e^{\lambda_1 - 1} e^{\lambda_2 E_i} e^{\lambda_3 N_i}$. Okay. So $f_i$ — let's plug everything inside. $\lambda_1 - 1$: it is $e^{\beta \Psi}$. Multiplied by $e^{\lambda_2 E_i}$: $\lambda_2$ is $-\beta$, so it is $-\beta E_i$. Multiplied by $e$ — and instead of $\lambda_3$, what we have for $\lambda_3$? It is $\beta \mu N_i$. Okay. So we write down the final expression for the grand canonical ensemble.
+
+[01:09:44]
+[Lecturer]: Grand canonical ensemble. We know that the energies are not constant, the number of particles are also not constant. The probabilities are defined by specific energy and specific number of particles, okay? So now $f_i = e^{\beta \Psi} e^{-\beta (E_i - \mu N_i)}$. And if I want to write it down, instead of $e^{\beta \Psi}$, I want to write it down as $f_i = \frac{1}{Z} e^{-\beta (E_i - \mu N_i)}$, okay? So what this $Z$ will be? So first of all, this $Z$ is just a normalization factor, so $Z$ is the partition function: $Z = \sum_i e^{-\beta (E_i - \mu N_i)}$. Okay? So if you want to describe this formalism by using only the probabilities and $E_i$s and $N_i$s, we have this formula — this is the $Z$. But we also know that this prefactor, this $\frac{1}{Z}$, is $e^{\beta \Psi}$.
+
+[01:11:13]
+[Lecturer]: So this is the connection to thermodynamical potentials. We know that $e^{\beta \Psi} = \frac{1}{Z}$, therefore $\Psi = -\frac{1}{\beta} \ln Z$. This is it. So for each ensemble, there is a natural thermodynamical potential. What is this natural thermodynamical potential? It's some sort of Legendre transformation of the energy, okay? We want to work on the canonical ensemble, you have to use the Helmholtz free energy $E - TS$. You want to work on grand canonical ensemble, you have to use $\Psi$, which is $E - TS - \mu N$. And therefore, this is your connection between microscopical world and macroscopical world. You know all the probabilities, you know all the $f_i$s, you compute the partition function — you compute the partition function, you know what is the grand canonical potential. You want to compute anything else, you take the specific derivative of this grand canonical potential with respect to something, right? The same way as it worked for canonical ensemble, right?
+
+[01:12:30]
+[Lecturer]: And why it's exactly the same? Due to the Boltzmann — not Boltzmann, it's Shannon entropy: $S$ is always $-k_B \sum_i f_i \ln f_i$. So this is the cornerstone. Everything else is just comes out of this like a fountain. You just need to know what exactly your constraints are, and that's it.
+
+[01:12:58]
+[Lecturer]: Um, for example, I can think of another ensemble, right? So here I assumed: "Oh, my energies are not constant, my number of particles might not be constant." What will happen if my volume is not constant? What will happen if my magnetic moment is not constant? I can work or invent as many possible constraints as I like, and the way of obtaining the proper probability and the proper potential is by doing exactly what we've done already twice today.
+
+[01:13:37]
+[Lecturer]: Okay, so um, we have 10 minutes. You know what? I won't start the quantum stuff right now, but what we are going to do next — and I need more than 10 minutes, so this is why I won't start — what we are going to do next is to apply this formalism, specifically the grand canonical ensemble, to quantum gases, right? Because there was the problem of Pauli exclusion principle. And how exactly it works out, we will see next week. Thank you all.
+
+[01:14:15]
+[Student]: [Inaudible / background conversation in Hebrew as students pack up:] ...עקרון האיסור של פאולי... בגלל שאפשר לשמור על ה...

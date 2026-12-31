@@ -1,0 +1,685 @@
+\documentclass[11pt,a4paper,leqno]{article}
+\newcommand{\coursename}{מכניקה סטטיסטית}
+\newcommand{\lecturelabel}{הרצאות \textenglish{9--10}}
+\newcommand{\lectureurl}{https://www.youtube.com/watch?v=5MTij1nRwEc}
+\newcommand{\pdftitletext}{מכניקה סטטיסטית — הרצאות 9–10: הצבר הקאנוני, פונקציית החלוקה ותורת הפקטוריזציה}
+\newcommand{\pdfauthortext}{פרופ' סטאס בורוב}
+\input{lecture_preamble.tex}
+
+% Multi-lecture clickable timestamps using shared \timestampfor macro
+\newcommand{\urlnine}{https://www.youtube.com/watch?v=5MTij1nRwEc}
+\newcommand{\urlten}{https://www.youtube.com/watch?v=HQ-h0eg6Fzo}
+\newcommand{\tsnine}[1]{\timestampfor{\urlnine}{L9}{#1}}
+\newcommand{\tsten}[1]{\timestampfor{\urlten}{L10}{#1}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: COVER HEADER + LECTURES AT A GLANCE
+% ==============================================================================
+\makelectureheader[פרופ' סטאס בורוב \textenglish{|} תשפ"ו]{הצבר הקאנוני, פונקציית החלוקה ותורת הפקטוריזציה}
+
+\begin{glancebox}[title=ההרצאות במבט חטוף]
+\begin{itemize}
+  \item \textbf{מן ההסתברות המותנית אל אמבט החום:} במקום לכפות על המערכת אילוץ אנרגיה קשיח ($E = \mathrm{const}$ בצבר המיקרו-קאנוני), מצמידים את המערכת ל\textbf{מאגר חום (\textenglish{heat bath / reservoir})} גדול ושומרים קבועה רק את האנרגיה הכוללת $E_{\mathrm{tot}}$. כשם שבזריקת שלוש קוביות תחת אילוץ סכום קבוע ההסתברות המותנית של קוביית המערכת נעשית לא אחידה, כך ב\textbf{צבר הקאנוני} הסתברות האכלוס של מצב $i$ בעל אנרגיה $E_i$ נקבעת על-ידי יחס מספר מצבי המאגר: $f_i = \Omega_R(E_{\mathrm{tot}} - E_i) / \Omega_{\mathrm{tot}}(E_{\mathrm{tot}})$.
+  \item \textbf{התפלגות בולצמן ופונקציית החלוקה:} שימוש בנוסחת בולצמן $\Omega = e^{S/k_B}$, באקסטנסיביות האנטרופיה $S_{\mathrm{tot}}(E_{\mathrm{tot}}) = S_{\mathrm{sys}}(E) + S_R(E_{\mathrm{tot}} - E)$ ובפיתוח טיילור של $S_R(E_{\mathrm{tot}} - E_i)$ תחת ההנחה הפיזיקלית שטמפרטורת המאגר קבועה ($T = \mathrm{const}$) מניבים את \textbf{התפלגות בולצמן} ואת \textbf{פונקציית החלוקה}: $f_i = \frac{1}{Z}e^{-\beta E_i}$ כאשר $Z = \sum_i e^{-\beta E_i}$ ו-$\beta = \frac{1}{k_B T}$.
+  \item \textbf{הגשר אל התרמודינמיקה וטריק פיינמן:} מנרמול ההסתברויות ($\sum_i f_i = 1$) ומהופעת האנרגיה החופשית של הלמהולץ $F = E - TS$ מתקבל הקשר היסודי $F = -\frac{1}{\beta}\ln Z = -k_B T \ln Z$, שממנו נגזרים כל הגדלים התרמודינמיים. בפרט, באמצעות גזירה תחת סימן הסכום (\textbf{טריק פיינמן}) מתקבלת נוסחה סגורה לאנרגיה הממוצעת: $\langle E \rangle = -\frac{1}{Z}\frac{\partial Z}{\partial\beta} = -\frac{\partial\ln Z}{\partial\beta}$.
+  \item \textbf{תורת הפקטוריזציה וייצוג הגז האידיאלי:} חישוב ישיר של $Z$ על פני מרחב מצבים רב-חלקיקי הוא לרוב בלתי אפשרי. כאשר ניתן לייצג את המערכת כ"גז אידיאלי" של חלקיקים (או קוואזי-חלקיקים) המקיימים \textbf{אדיטיביות} ($E_i = \sum_{j=1}^{N} E_{(j)}^{(i)}$) ו\textbf{אי-תלות סטטיסטית}, פונקציית החלוקה מתפרקת למכפלה של פונקציות חלוקה חד-חלקיקיות: $Z = \prod_{j=1}^{N} Z_j$, ועבור חלקיקים בעלי תכונות זהות $Z = Z_1^N$.
+  \item \textbf{האלגוריתם הקאנוני ויתרון ההרחבה:} האלגוריתם הקאנוני (קיבוע $T$, ייצוג אדיטיבי ובלתי תלוי, חישוב $Z_j$ ומכפלתם) פותר את מודל שתי הרמות $\{0,\epsilon\}$ בשורות ספורות בלבד — $Z = (1 + e^{-\beta\epsilon})^N$ ו-$F = -\frac{N}{\beta}\ln(1 + e^{-\beta\epsilon})$ — ללא קומבינטוריקה או קירוב סטירלינג, ומתרחב ללא מאמץ למערכות רב-רמתיות כגון $\{0, \epsilon_1, \epsilon_2\}$ עם $Z_1 = 1 + e^{-\beta\epsilon_1} + e^{-\beta\epsilon_2}$.
+\end{itemize}
+\end{glancebox}
+
+\vfill
+{\small\color{black}
+\textbf{הערת רצף וסימונים:} סיכום זה ממשיך ישירות את חטיבת המכניקה הסטטיסטית מן הנקודה שבה הסתיים הדיון בצבר המיקרו-קאנוני (הרצאות~7--9), ומכסה את חלקה השני של הרצאה~9 (מן הדקה~\textenglish{00:22:43} עד סופה) ואת הרצאה~10 במלואה. הקישורים האפורים בראשי הסעיפים מפנים למועד המדויק בהרצאה~9 (\textenglish{L9}) או בהרצאה~10 (\textenglish{L10}). לאורך המסמך אומצה מוסכמת האינדקסים האחידה $E_{(j)}^{(i)}$ (אינדקס תחתון בסוגריים לזהות החלקיק ואינדקס עליון בסוגריים למצב).
+}
+
+% ==============================================================================
+% PAGE 2: TABLE OF CONTENTS + NOTATION TABLE
+% ==============================================================================
+\clearpage
+\thispagestyle{plain}
+{\setlength{\cftbeforesecskip}{2.2pt}\setlength{\cftbeforesubsecskip}{0.5pt}%
+\renewcommand{\cftsecfont}{\small\bfseries}%
+\renewcommand{\cftsubsecfont}{\footnotesize}%
+\renewcommand{\cftsecpagefont}{\small\bfseries}%
+\renewcommand{\cftsubsecpagefont}{\footnotesize}%
+\tableofcontents}
+
+\vspace{0.7em}
+\section*{טבלת סימונים ומוסכמות}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{R{11.4cm} R{4.4cm}}
+\toprule
+\textbf{משמעות והערות} & \textbf{סימון} \\
+\midrule
+גודל פיזיקלי מדיד, ערכו במצב המיקרוסקופי $i$ ותוחלתו (ממוצע הצבר) & $O,\; O_i,\; \langle O \rangle$ \\
+הסתברות המערכת לאכלס את המצב המיקרוסקופי $i$ & $f_i$ \\
+אנרגיית המצב המיקרוסקופי $i$ של המערכת והאנרגיה הממוצעת של המערכת & $E_i,\; E = \langle E \rangle$ \\
+האנרגיה הכוללת הקבועה של המערכת ומאגר החום יחד ($E_{\mathrm{tot}} = E_{\mathrm{sys}} + E_R$) & $E_{\mathrm{tot}}$ \\
+מספר המצבים הנגישים ואנטרופיית בולצמן של המערכת, המאגר והמערכת הכוללת & $\Omega_R,\; \Omega_{\mathrm{tot}};\; S_{\mathrm{sys}},\; S_R,\; S_{\mathrm{tot}}$ \\
+טמפרטורת מאגר החום הקבועה, קבוע בולצמן והטמפרטורה ההופכית $\beta = \frac{1}{k_B T}$ & $T,\; k_B,\; \beta$ \\
+האנרגיה החופשית של הלמהולץ ($F = E - TS = -\frac{1}{\beta}\ln Z$) & $F$ \\
+פונקציית החלוקה הקאנונית של המערכת הכוללת ($Z = \sum_i e^{-\beta E_i}$) & $Z$ \\
+אנרגיית חלקיק מספר $j$ כאשר המערכת (או החלקיק) במצב $i$ & $E_{(j)}^{(i)}$ \\
+אנרגיית כל שאר החלקיקים פרט לחלקיק הראשון ופונקציית החלוקה שלהם & $E_{\mathrm{E.E}}^{(i)},\; Z_{\mathrm{E.E}}$ \\
+פונקציית החלוקה החד-חלקיקית של חלקיק $j$ ($Z_j = \sum_r e^{-\beta E_{(j)}^{(r)}}$) & $Z_j$ \\
+מספר החלקיקים הכולל ורמות האנרגיה הבדידות במודל שתי ושלוש הרמות & $N,\; \epsilon,\; \epsilon_1,\; \epsilon_2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==============================================================================
+% CHAPTER 1: FROM CONDITIONAL PROBABILITY TO THE CANONICAL ENSEMBLE
+% ==============================================================================
+\clearpage
+\pagestyle{fancy}
+
+\section{מן ההסתברות המותנית אל הצבר הקאנוני ואמבט החום}
+
+הצבר המיקרו-קאנוני, שנבנה בהרצאות הקודמות על בסיס ההיפותזה הארגודית והנחת האחידות על פני כל המצבים בעלי אנרגיה קבועה $E$, מספק מסגרת מושגית יסודית אך מתגלה כמסורבלת מאוד בחישובים מעשיים. אפילו במערכת פשוטה של חלקיקים בלתי תלויים בעלי שלוש רמות אנרגיה, אילוץ האנרגיה הקשיח הופך את ספירת המצבים $\Omega(E)$ לבעיה קומבינטורית מורכבת. פרק זה מציג את המוטיבציה ההסתברותית והפיזיקלית למעבר אל \textbf{הצבר הקאנוני (\textenglish{canonical ensemble})}: החלפת אילוץ האנרגיה הקשיח של המערכת במגע תרמי עם \textbf{מאגר חום (\textenglish{reservoir})}, וניסוח הסתברויות המצבים באמצעות הסתברות מותנית ואנטרופיית בולצמן.
+
+\subsection[תוחלת של מדידים ומגבלת הצבר המיקרו-קאנוני]{תוחלת של מדידים ומגבלת הצבר המיקרו-קאנוני\tsnine{00:22:43}}
+
+המטרה החישובית המרכזית של המכניקה הסטטיסטית היא לקבוע את ערך התוחלת (ממוצע הצבר) של כל גודל פיזיקלי מדיד $O$. כאשר למערכת קיימים מצבים מיקרוסקופיים בדידים (ובמכניקה קלאסית — תאים קטנים במרחב הפאזה) המאופיינים באינדקס $i$, בערך המדיד $O_i$ ובהסתברות האכלוס $f_i$, התוחלת נתונה על-ידי:
+\begin{equation}
+\label{eq:observable_expectation}
+\langle O \rangle = \sum_i f_i\, O_i,
+\qquad
+E = \langle E \rangle = \sum_i f_i\, E_i.
+\end{equation}
+מכיוון שהתפתחותה המיקרוסקופית המדויקת של מערכת בת $N \sim 10^{23}$ חלקיקים אינה ניתנת לפתרון, נדרשות הנחות סטטיסטיות על ההתפלגות $\{f_i\}$. ב\textbf{צבר המיקרו-קאנוני} נבחרה ההנחה הסטטיסטית הפשוטה ביותר: האנרגיה קבועה ומדויקת ($E_i = E$ לכל המצבים הנגישים), וההתפלגות היא אחידה לחלוטין ($f_i = 1/\Omega$). אולם כפי שראינו בדיון במודל הרב-רמתי, האילוץ הקשיח $E = \mathrm{const}$ מטיל על המרכיבים אילוץ קומבינטורי קשה במיוחד.
+
+בתורת ההסתברות, הצעד הטבעי לאחר חקירת משתנים מקריים בלתי מאולצים בעלי התפלגות אחידה הוא מעבר ל\textbf{הסתברות מותנית (\textenglish{conditional probability})}: בחינת תת-מערכת המהווה חלק ממערכת גדולה יותר הנתונה תחת אילוץ גלובלי. זהו בדיוק הרעיון העומד ביסוד הצבר הקאנוני.
+
+\subsection[אנלוגיית הקוביות: הסתברות מותנית תחת אילוץ]{אנלוגיית הקוביות: הסתברות מותנית תחת אילוץ\tsnine{00:25:40}}
+
+כדי להבין כיצד אילוץ גלובלי על מערכת מורחבת מוליד התפלגות \emph{לא אחידה} בתת-מערכת, נתבונן בשלושה ניסויי קוביות הוגנות הממחישים את המעבר מהצבר המיקרו-קאנוני לצבר הקאנוני (טבלה~\ref{tab:dice_analogy} ואיור~\ref{fig:dice_conditional}, סעיף~\textenglish{(a)}):
+
+\begin{enumerate}
+  \item \textbf{קובייה אחת בלתי מאולצת (אנלוגיה לצבר המיקרו-קאנוני):} לקובייה בודדת (קוביית המערכת) שישה מצבים $n_1 \in \{1,2,3,4,5,6\}$, ובהיעדר אילוץ ההתפלגות אחידה: $f(n_1) = 1/6$ לכל תוצאה.
+  \item \textbf{שתי קוביות תחת אילוץ סכום $n_1 + n_2 = 6$:} נצמיד לקוביית המערכת ($n_1$) קובייה שנייה ($n_2$) ונדרוש שהסכום הכולל יהיה שווה ל-$6$. כעת האילוץ הגלובלי מצמצם את קבוצת המצבים הנגישים למערכת: התוצאה $n_1 = 6$ נפסלת (כי $n_2 \ge 1$), ונותרים חמישה זוגות אפשריים בלבד: $(1,5), (2,4), (3,3), (4,2), (5,1)$. לכל תוצאה מותרת של $n_1 \in \{1,\dots,5\}$ מתאים בדיוק מצב יחיד של הקובייה השנייה, ולכן ההסתברות המותנית נותרת אחידה על פני המצבים המותרים: $f(n_1) = 1/5$.
+  \item \textbf{שלוש קוביות תחת אילוץ סכום $n_1 + n_2 + n_3 = 6$:} נרחיב את "הסביבה" לשתי קוביות נוספות ($n_2, n_3$) תחת אותו אילוץ גלובלי. כעת המצבים המותרים של קוביית המערכת הם $n_1 \in \{1,2,3,4\}$ בלבד, \textbf{ובנוסף} לכל תוצאה של $n_1$ מתאים \emph{מספר שונה} של מצבים מיקרוסקופיים של שתי קוביות הסביבה:
+  \begin{itemize}
+    \item עבור $n_1 = 1$ (נדרש $n_2 + n_3 = 5$): ארבעה מצבי סביבה — $(1,4), (2,3), (3,2), (4,1)$.
+    \item עבור $n_1 = 2$ (נדרש $n_2 + n_3 = 4$): שלושה מצבי סביבה — $(1,3), (2,2), (3,1)$.
+    \item עבור $n_1 = 3$ (נדרש $n_2 + n_3 = 3$): שני מצבי סביבה — $(1,2), (2,1)$.
+    \item עבור $n_1 = 4$ (נדרש $n_2 + n_3 = 2$): מצב סביבה יחיד — $(1,1)$.
+  \end{itemize}
+\end{enumerate}
+
+בסך הכול קיימים $\Omega_{\mathrm{tot}} = 4 + 3 + 2 + 1 = 10$ מצבים מיקרוסקופיים שווי-הסתברות של שלוש הקוביות המקיימים את האילוץ. אף שההנחה הבסיסית על המערכת הכוללת היא אחידות מיקרו-קאנונית ($1/10$ לכל שלשה), ההסתברות המותנית של קוביית המערכת נעשית \textbf{לא אחידה}: $f(1) = 4/10$, $f(2) = 3/10$, $f(3) = 2/10$, ו-$f(4) = 1/10$. תוצאות נמוכות יותר של המערכת מותירות "תקציב" גדול יותר לסביבה, מאפשרות לה מספר גדול יותר של מימושים מיקרוסקופיים, ולכן מסתברות הרבה יותר. כאשר מרחיבים את הסביבה למאגר בן $K \gg 1$ קוביות, תלות זו במספר מצבי המאגר מתכנסת בדיוק לדעיכה מעריכית מסוג בולצמן (איור~\ref{fig:dice_conditional}, סעיף~\textenglish{(b)}).
+
+\begin{table}[htbp]
+\centering
+\caption{אנלוגיית הקוביות: השפעת גודל הסביבה תחת אילוץ גלובלי $E_{\mathrm{tot}} = 6$ על התפלגות קוביית המערכת $n_1$.}
+\label{tab:dice_analogy}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{R{4.8cm} R{3.9cm} R{3.1cm} R{3.0cm}}
+\toprule
+\textbf{אופי ההתפלגות של $n_1$} & \textbf{הסתברות מותנית $f(n_1)$} & \textbf{תוצאות מותרות} & \textbf{המערכת המאולצת} \\
+\midrule
+אחידה (אנלוגיה מיקרו-קאנונית) & $f(n_1) = 1/6$ & $\{1,2,3,4,5,6\}$ & \textbf{קובייה אחת} \newline (ללא אילוץ) \\
+אחידה על תחום מצומצם (מצב סביבה יחיד לכל $n_1$) & $f(n_1) = 1/5$ & $\{1,2,3,4,5\}$ & \textbf{2 קוביות} \newline ($n_1 + n_2 = 6$) \\
+לא אחידה — פרופורציונית לריבוי מצבי הסביבה $\Omega_R(6 - n_1)$ & $f(n_1) = \dfrac{5 - n_1}{10}$ & $\{1,2,3,4\}$ & \textbf{3 קוביות} \newline ($n_1 + n_2 + n_3 = 6$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_dice_conditional.pdf}
+\end{english}
+\caption{מעבר מהתפלגות אחידה להתפלגות בולצמן באמצעות הסתברות מותנית באנלוגיית הקוביות. (סעיף~\textenglish{(a)}) השוואה בין שלושת המקרים: קובייה בודדת (אפור, $1/6$), שתי קוביות בסכום~$6$ (כתום, $1/5$) ושלוש קוביות בסכום~$6$ (כחול, התפלגות לא אחידה $\frac{4}{10}, \frac{3}{10}, \frac{2}{10}, \frac{1}{10}$). (סעיף~\textenglish{(b)}) כאשר מגדילים את מאגר הקוביות ל-$K=20$ (סכום כולל $42$, ממוצע $2$ לקובייה — כחול), ההתפלגות המותנית $f(n_1)$ מתכנסת באופן מרשים לדעיכה המעריכית של בולצמן $\propto e^{-\beta n_1}$ (אדום מנוקד), בניגוד לדעיכה הליניארית של מאגר קטן בן $K=2$ קוביות (כתום מקווקו).}
+\label{fig:dice_conditional}
+\end{figure}
+
+\subsection[מערכת במגע תרמי עם מאגר חום והנוסחה האנטרופית]{מערכת במגע תרמי עם מאגר חום והנוסחה האנטרופית\tsnine{00:32:08}}
+
+נתרגם עתה את אנלוגיית הקוביות לשפה הפיזיקלית של \textbf{הצבר הקאנוני}. במקום לבודד את המערכת שלנו באנרגיה קבועה, אנו מציבים אותה במגע תרמי עם מערכת ענקית המכונה \textbf{מאגר חום} או \textbf{אמבט חום (\textenglish{heat bath})}, כך שהמערכת הכוללת (\textenglish{total = system + reservoir}) היא מבודדת לחלוטין (איור~\ref{fig:heat_bath_schematic}).
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.95, transform shape]
+  % --- Panel (a): Microcanonical Ensemble ---
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (2.1, 3.35) {$\mathrm{(a)}$ \texthebrew{הצבר המיקרו-קאנוני}};
+    % Thick isolated outer wall
+    \draw[navy, line width=1.8pt, fill=navybg] (0.3, 0.45) rectangle (3.9, 2.95);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (0.12, 0.27) rectangle (4.08, 0.45);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (0.12, 2.95) rectangle (4.08, 3.13);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (0.12, 0.45) rectangle (0.3, 2.95);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (3.9, 0.45) rectangle (4.08, 2.95);
+    \node[navy, font=\bfseries] at (2.1, 2.25) {\texthebrew{מערכת מבודדת}};
+    \node[burgundy, font=\small] at (2.1, 1.55) {$E = \mathrm{const}$};
+    \node[slate, font=\footnotesize] at (2.1, 0.95) {$f_i = \dfrac{1}{\Omega(E)}$};
+    \node[slate, font=\footnotesize, align=center] at (2.1, -0.25) {\texthebrew{אין חילופי אנרגיה עם הסביבה}};
+  \end{scope}
+
+  % --- Panel (b): Canonical Ensemble (System + Heat Bath) ---
+  \begin{scope}[shift={(6.2,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (3.2, 3.35) {$\mathrm{(b)}$ \texthebrew{הצבר הקאנוני (מערכת + מאגר חום)}};
+    % Isolated total boundary
+    \draw[navy, line width=1.8pt, fill=ochrebg] (0.2, 0.45) rectangle (6.2, 2.95);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (0.02, 0.27) rectangle (6.38, 0.45);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (0.02, 2.95) rectangle (6.38, 3.13);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (0.02, 0.45) rectangle (0.2, 2.95);
+    \draw[slate!65, pattern=north east lines, pattern color=slate!35] (6.2, 0.45) rectangle (6.38, 2.95);
+
+    % System box inside reservoir (diathermal / dashed wall)
+    \draw[navy, thick, dashed, fill=navybg] (0.65, 1.05) rectangle (2.65, 2.55);
+    \node[navy, font=\bfseries] at (1.65, 2.15) {\texthebrew{המערכת}};
+    \node[black, font=\footnotesize] at (1.65, 1.65) {\texthebrew{מצב $i$}};
+    \node[navy, font=\footnotesize] at (1.65, 1.28) {$E_i \neq \mathrm{const}$};
+
+    % Bidirectional energy exchange arrows
+    \draw[->, burgundy, thick] (2.72, 1.98) -- (3.55, 1.98);
+    \draw[<-, burgundy, thick] (2.72, 1.62) -- (3.55, 1.62);
+    \node[burgundy, font=\scriptsize, align=center] at (3.14, 2.38) {\texthebrew{חילופי}\\\texthebrew{אנרגיה}};
+
+    % Reservoir text
+    \node[ochre!90!black, font=\bfseries] at (4.85, 2.35) {\texthebrew{מאגר חום}};
+    \node[burgundy, font=\small] at (4.85, 1.82) {$T = \mathrm{const}$};
+    \node[black, font=\footnotesize] at (4.85, 1.28) {$E_R = E_{\mathrm{tot}} - E_i$};
+    \node[slate, font=\footnotesize] at (3.2, 0.68) {$E_{\mathrm{tot}} = E_i + E_R = \mathrm{const}$};
+
+    \node[slate, font=\footnotesize, align=center] at (3.2, -0.25) {\texthebrew{המערכת הכוללת מבודדת ומתוארת מיקרו-קאנונית}};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{השוואה מושגית בין שני הצברים. (סעיף~\textenglish{(a)}) בצבר המיקרו-קאנוני המערכת מבודדת לחלוטין ($E = \mathrm{const}$) וכל המצבים שווי-הסתברות. (סעיף~\textenglish{(b)}) בצבר הקאנוני המערכת מצומדת למאגר חום בטמפרטורה קבועה $T$ ומחליפה עמו אנרגיה (קיר דיאתרמי מקווקו), בעוד המערכת המשולבת מבודדת באנרגיה כוללת קבועה $E_{\mathrm{tot}}$.}
+\label{fig:heat_bath_schematic}
+\end{figure}
+
+ההנחה היסודית היא כי \textbf{המערכת הכוללת} (מערכת + מאגר חום) מתוארת על-ידי הצבר המיקרו-קאנוני באנרגיה כוללת קבועה $E_{\mathrm{tot}}$: לכל אחד מ-$\Omega_{\mathrm{tot}}(E_{\mathrm{tot}})$ המצבים המיקרוסקופיים של המערכת הכוללת יש הסתברות אחידה $1/\Omega_{\mathrm{tot}}(E_{\mathrm{tot}})$. כעת נתמקד במצב מיקרוסקופי ספציפי יחיד $i$ של המערכת, שאנרגייתו $E_i$. עקב שימור האנרגיה הכוללת, אנרגיית המאגר חייבת להיות $E_R = E_{\mathrm{tot}} - E_i$. מספר המצבים של המערכת הכוללת שבהם המערכת נמצאת בדיוק במצב $i$ שווה לפיכך למספר המצבים הנגישים למאגר באנרגיה זו, כלומר $1 \times \Omega_R(E_{\mathrm{tot}} - E_i)$. על-פי נוסחת ההסתברות המותנית, ההסתברות $f_i$ למצוא את המערכת במצב המיקרוסקופי $i$ היא:
+\begin{equation}
+\label{eq:canonical_cond_prob}
+f_i = \frac{\Omega_R(E_{\mathrm{tot}} - E_i)}{\Omega_{\mathrm{tot}}(E_{\mathrm{tot}})}.
+\end{equation}
+
+בשלב זה חשוב להבהיר מדוע במונה של~\eqref{eq:canonical_cond_prob} לא מופיע גורם $\Omega_{\mathrm{sys}}(E_i)$: המשתנה $f_i$ הוא ההסתברות של \emph{מצב מיקרוסקופי יחיד} $i$ (ולא ההסתברות של רמת האנרגיה המנוונת $E_i$ כולה), בדיוק כשם שבאנלוגיית שלוש הקוביות תוצאה בודדת של קוביית המערכת ($n_1 = 1$) תרמה גורם $1$ כפול מספר המצבים של שתי קוביות הסביבה.
+
+אף שמשוואה~\eqref{eq:canonical_cond_prob} מדויקת, חישוב ישיר של $\Omega_R$ ו-$\Omega_{\mathrm{tot}}$ יחזיר אותנו לבעיית הספירה הקומבינטורית שרצינו להימנע ממנה. הדרך לעקוף את הספירה עוברת דרך הגשר שכבר בנינו בצבר המיקרו-קאנוני — \textbf{נוסחת בולצמן לאנטרופיה}:
+\begin{equation}
+\label{eq:boltzmann_inversion}
+S = k_B \ln \Omega \quad \Longleftrightarrow \quad \Omega = e^{S / k_B}.
+\end{equation}
+מאחר שהמערכת הכוללת והמאגר מתוארים מיקרו-קאנונית, מותר להמיר את מספרי המצבים במונה ובמכנה של~\eqref{eq:canonical_cond_prob} באנטרופיות המתאימות:
+\begin{equation}
+\label{eq:fi_entropy_ratio}
+f_i = \frac{\exp\!\left[\dfrac{1}{k_B}\, S_R(E_{\mathrm{tot}} - E_i)\right]}{\exp\!\left[\dfrac{1}{k_B}\, S_{\mathrm{tot}}(E_{\mathrm{tot}})\right]}.
+\end{equation}
+בפרק הבא נפתח את~\eqref{eq:fi_entropy_ratio} באמצעות אקסטנסיביות האנטרופיה ופיתוח טיילור כדי לחלץ את ההסתברות הקאנונית המפורשת מבלי לספור ולו מצב אחד של המאגר.
+
+% ==============================================================================
+% CHAPTER 2: BOLTZMANN DISTRIBUTION, PARTITION FUNCTION & THERMODYNAMICS
+% ==============================================================================
+\clearpage
+
+\section{התפלגות בולצמן, פונקציית החלוקה והגשר אל התרמודינמיקה}
+
+משוואה~\eqref{eq:fi_entropy_ratio} עדיין תלויה בתכונות המפורטות של מאגר החום ($S_R$ ו-$S_{\mathrm{tot}}$). כדי לבודד את התיאור של המערכת עצמה ולהעלים את מאגר החום מן הנוסחה הסופית, יש להכניס הנחה פיזיקלית חזקה על אופיו של אמבט החום. פרק זה גוזר מתוך הנחה זו את \textbf{התפלגות בולצמן}, מגדיר את \textbf{פונקציית החלוקה $Z$}, מבסס את הקשר המרכזי אל \textbf{האנרגיה החופשית של הלמהולץ $F$}, ומראה כיצד לחשב את האנרגיה הממוצעת באמצעות \textbf{טריק פיינמן}.
+
+\subsection[אקסטנסיביות, פיתוח טיילור וגזירת התפלגות בולצמן]{אקסטנסיביות, פיתוח טיילור וגזירת התפלגות בולצמן\tsnine{00:46:05}}
+
+נבצע שני צעדים משלימים במכנה ובמונה של~\eqref{eq:fi_entropy_ratio}:
+
+\paragraph{צעד א' — פירוק המכנה על-פי אקסטנסיביות האנטרופיה:}
+המערכת הכוללת מורכבת משתי תת-מערכות (המערכת ומאגר החום). יהי $E = \langle E \rangle$ הערך הממוצע של אנרגיית המערכת בשיווי משקל. אם נניח כי המערכת המאקרוסקופית יכולה להימצא במצב תרמודינמי המאופיין באנרגיה הממוצעת $E$ (כלומר $E$ היא אנרגיה בת-מימוש של המערכת), אזי אנרגיית המאגר המתאימה לה היא $E_{\mathrm{tot}} - E$. מתוך \textbf{אקסטנסיביות האנטרופיה} נקבל עבור המכנה:
+\begin{equation}
+\label{eq:S_tot_extensive}
+S_{\mathrm{tot}}(E_{\mathrm{tot}}) = S_{\mathrm{sys}}(E) + S_R(E_{\mathrm{tot}} - E).
+\end{equation}
+
+\paragraph{צעד ב' — פיתוח טיילור של אנטרופיית המאגר במונה:}
+כדי שגורם האנטרופיה הבלתי ידוע של המאגר, $S_R(E_{\mathrm{tot}} - E)$, יופיע הן במונה והן במכנה ויצטמצם, נוסיף ונחסר את האנרגיה הממוצעת $E$ בתוך הארגומנט של $S_R$:
+\begin{equation}
+\label{eq:S_R_rewrite}
+S_R(E_{\mathrm{tot}} - E_i) = S_R\!\Bigl((E_{\mathrm{tot}} - E) + (E - E_i)\Bigr).
+\end{equation}
+נפתח את~\eqref{eq:S_R_rewrite} לטור טיילור סביב הנקודה $E_R = E_{\mathrm{tot}} - E$ בחזקות של הפרש האנרגיה $\Delta E_R = E - E_i$:
+\begin{equation}
+\label{eq:S_R_taylor}
+\begin{aligned}
+S_R(E_{\mathrm{tot}} - E_i) &= S_R(E_{\mathrm{tot}} - E)
++ \left.\frac{\partial S_R}{\partial E_R}\right|_{E_{\mathrm{tot}}-E}\!(E - E_i) \\
+&\quad + \frac{1}{2}\left.\frac{\partial^2 S_R}{\partial E_R^2}\right|_{E_{\mathrm{tot}}-E}\!(E - E_i)^2
++ \frac{1}{3!}\left.\frac{\partial^3 S_R}{\partial E_R^3}\right|_{E_{\mathrm{tot}}-E}\!(E - E_i)^3 + \cdots
+\end{aligned}
+\end{equation}
+
+מן ההגדרה התרמודינמית של הטמפרטורה ידוע כי הנגזרת הראשונה של אנטרופיית המאגר לפי אנרגיית המאגר היא בדיוק ההופכי של טמפרטורת המאגר:
+\begin{equation}
+\label{eq:inv_temp_res}
+\left.\frac{\partial S_R}{\partial E_R}\right|_{E_{\mathrm{tot}}-E} = \frac{1}{T}.
+\end{equation}
+כאן נכנסת \textbf{ההנחה הפיזיקלית החזקה} של הצבר הקאנוני: מאגר החום הוא עצום בגודלו ביחס למערכת, ולכן \textbf{טמפרטורת המאגר $T$ קבועה} ואינה משתנה בעקבות חילופי האנרגיה עם המערכת. כיוון שהנגזרת הראשונה $\frac{\partial S_R}{\partial E_R} = \frac{1}{T}$ קבועה, כל הנגזרות הגבוהות יותר ($\frac{\partial^2 S_R}{\partial E_R^2}, \frac{\partial^3 S_R}{\partial E_R^3}, \dots$) מתאפסות! פיתוח טיילור נקטע אפוא באופן מדויק בסדר הראשון:
+\begin{equation}
+\label{eq:S_R_linear}
+S_R(E_{\mathrm{tot}} - E_i) = S_R(E_{\mathrm{tot}} - E) + \frac{1}{T}(E - E_i).
+\end{equation}
+
+\begin{aibox}[breakable=false]{מדוע נגזרות מסדר גבוה זניחות עבור מאגר אינסופי?}
+ניתן לכמת את ההנחה $T = \mathrm{const}$ באמצעות קיבול החום $C_R = \frac{\partial E_R}{\partial T}$ של מאגר החום. מגזירה שנייה של אנטרופיית המאגר לפי האנרגיה מקבלים:
+\[
+\frac{\partial^2 S_R}{\partial E_R^2}
+= \frac{\partial}{\partial E_R}\!\left(\frac{1}{T}\right)
+= -\frac{1}{T^2}\,\frac{\partial T}{\partial E_R}
+= -\frac{1}{T^2 C_R}.
+\]
+מכיוון שקיבול החום של המאגר אקסטנסיבי וגדל כמספר חלקיקיו ($C_R \propto N_R \to \infty$), מתקיים $\frac{\partial^2 S_R}{\partial E_R^2} = \mathcal{O}(1/N_R) \to 0$. לכן עבור תנודות אנרגיה סופיות של המערכת, האיבר הריבועי $\frac{(E - E_i)^2}{2 T^2 C_R}$ והאיברים הגבוהים יותר זניחים לחלוטין בגבול מאגר אינסופי ($N_R \gg N$).
+\end{aibox}
+
+נציב את~\eqref{eq:S_tot_extensive} ואת~\eqref{eq:S_R_linear} בחזרה בביטוי~\eqref{eq:fi_entropy_ratio} עבור $f_i$:
+\begin{align}
+\label{eq:fi_derivation}
+f_i &= \frac{\exp\!\left[\dfrac{1}{k_B}\!\left(\cancel{S_R(E_{\mathrm{tot}} - E)} + \dfrac{1}{T}(E - E_i)\right)\right]}
+{\exp\!\left[\dfrac{1}{k_B}\!\left(S_{\mathrm{sys}}(E) + \cancel{S_R(E_{\mathrm{tot}} - E)}\right)\right]} \nonumber \\[4pt]
+&= \exp\!\left(-\frac{1}{k_B}\,S_{\mathrm{sys}}(E) + \frac{1}{k_B T}\,E - \frac{1}{k_B T}\,E_i\right) \nonumber \\[4pt]
+&= \exp\!\left(\frac{1}{k_B T}\bigl[E - T S_{\mathrm{sys}}(E)\bigr]\right)\, \exp\!\left(-\frac{1}{k_B T}\,E_i\right).
+\end{align}
+אנטרופיית המאגר $S_R(E_{\mathrm{tot}} - E)$ הצטמצמה לחלוטין! בביטוי שבסוגריים המרובעים אנו מזהים מיד את \textbf{האנרגיה החופשית של הלמהולץ (\textenglish{Helmholtz free energy})} מתוך התרמודינמיקה הקלאסית:
+\begin{equation}
+\label{eq:helmholtz_def}
+F = E - T S_{\mathrm{sys}}(E).
+\end{equation}
+נגדיר את פרמטר \textbf{הטמפרטורה ההופכית} $\beta \equiv \frac{1}{k_B T}$. בכתיב זה מקבלת~\eqref{eq:fi_derivation} צורה קומפקטית להפליא:
+\begin{equation}
+\label{eq:fi_with_F}
+f_i = e^{\beta F}\, e^{-\beta E_i}.
+\end{equation}
+
+\subsection[נרמול ההתפלגות, פונקציית החלוקה והאנרגיה החופשית]{נרמול ההתפלגות, פונקציית החלוקה והאנרגיה החופשית\tsnine{00:56:30}}
+
+לכאורה, משוואה~\eqref{eq:fi_with_F} מערבבת בין שתי רמות תיאור: הגודל המיקרוסקופי $E_i$ והפוטנציאל התרמודינמי המאקרוסקופי $F$ שערכו טרם ידוע לנו. את המכשול פותרים מיידית באמצעות האקסיומה השנייה של קולמוגורוב בתורת ההסתברות — \textbf{תנאי הנרמול} של ההתפלגות:
+\begin{equation}
+\label{eq:normalization_step}
+1 = \sum_i f_i = \sum_i e^{\beta F} e^{-\beta E_i} = e^{\beta F} \sum_i e^{-\beta E_i},
+\end{equation}
+שכן $e^{\beta F}$ אינו תלוי באינדקס המצב $i$ ולכן יוצא מחוץ לסכום. מכאן מתקבל:
+\begin{equation}
+\label{eq:ebetaF_Z}
+e^{\beta F} = \frac{1}{\sum_i e^{-\beta E_i}} \equiv \frac{1}{Z},
+\qquad \hebmath{כאשר} \qquad
+Z \equiv \sum_i e^{-\beta E_i}.
+\end{equation}
+הסכום $Z$ מכונה \textbf{פונקציית החלוקה (\textenglish{partition function})}. היא נקבעת באופן מלא אך ורק מן המבנה המיקרוסקופי של המערכת (קבוצת האנרגיות $\{E_i\}$ של כל המצבים המיקרוסקופיים) ומן הטמפרטורה ההופכית $\beta$. לקיחת לוגריתם טבעי של שני אגפי $e^{\beta F} = 1/Z$ נותנת $\beta F = -\ln Z$, ומכאן הגשר המרכזי בין המכניקה הסטטיסטית לבין התרמודינמיקה.
+
+\begin{defbox}[breakable=false]{הצבר הקאנוני: התפלגות בולצמן, פונקציית החלוקה והאנרגיה החופשית}
+עבור מערכת במגע תרמי עם מאגר חום בטמפרטורה קבועה $T$ ($\beta = \frac{1}{k_B T}$):
+\begin{enumerate}
+  \item \textbf{פונקציית החלוקה (\textenglish{Partition Function}):}
+  \begin{equation}
+  \label{eq:Z_def}
+  Z(\beta) = \sum_i e^{-\beta E_i},
+  \end{equation}
+  כאשר הסכימה היא על פני \emph{כל המצבים המיקרוסקופיים} $i$ של המערכת (כולל ריבוי/ניוון).
+  \item \textbf{התפלגות בולצמן (\textenglish{Boltzmann Distribution}):} ההסתברות לאכלס את המצב המיקרוסקופי $i$ בעל אנרגיה $E_i$ היא:
+  \begin{equation}
+  \label{eq:boltzmann_dist}
+  f_i = \frac{1}{Z}\, e^{-\beta E_i}.
+  \end{equation}
+  \item \textbf{הגשר לתרמודינמיקה — האנרגיה החופשית של הלמהולץ:}
+  \begin{equation}
+  \label{eq:F_from_Z}
+  F = -\frac{1}{\beta}\ln Z = -k_B T \ln Z.
+  \end{equation}
+\end{enumerate}
+\end{defbox}
+
+חשיבותן של משוואות~\eqref{eq:Z_def}--\eqref{eq:F_from_Z} עצומה: בצבר הקאנוני אילוץ האנרגיה הקשיח נעלם — האנרגיה של המערכת אינה נשמרת אלא מתנודדת סביב הממוצע עקב חילופי חום עם המאגר בטמפרטורה $T$ קבועה. מרגע שידוע הספקטרום המיקרוסקופי $\{E_i\}$ ומחושבת פונקציית החלוקה $Z$, מתקבלת מיד האנרגיה החופשית $F(T,V,N)$, וממנה ניתן להפיק את כל הגדלים התרמודינמיים המאקרוסקופיים — אנטרופיה ($S = -\partial F/\partial T$), לחץ ($P = -\partial F/\partial V$), פוטנציאל כימי ($\mu = \partial F/\partial N$) וקיבול חום — בגזירות ישירות בלבד.
+
+\subsection[חישוב האנרגיה הממוצעת באמצעות טריק פיינמן]{חישוב האנרגיה הממוצעת באמצעות טריק פיינמן\tsnine{01:03:40}}
+
+כדוגמה ראשונה ומרכזית לחילוץ גדלים פיזיקליים מתוך $Z$, נחשב את האנרגיה הממוצעת $E = \langle E \rangle$ ישירות מהגדרת התוחלת~\eqref{eq:observable_expectation} ומהתפלגות בולצמן~\eqref{eq:boltzmann_dist}:
+\begin{equation}
+\label{eq:E_avg_start}
+E = \langle E \rangle = \sum_i E_i f_i = \sum_i E_i\,\frac{1}{Z}\,e^{-\beta E_i} = \frac{1}{Z}\sum_i E_i\, e^{-\beta E_i}.
+\end{equation}
+כדי להביע את הסכום $\sum_i E_i e^{-\beta E_i}$ באמצעות $Z$ עצמה, נשתמש ב\textbf{טריק פיינמן (\textenglish{Feynman trick})} — ייצוג גורם בתוך סכום (או אינטגרל) כנגזרת לפי פרמטר חיצוני ($\beta$) שאינו תלוי באינדקס הסכימה $i$. מתקיימת הזהות:
+\begin{equation}
+\label{eq:feynman_identity}
+E_i\, e^{-\beta E_i} = -\frac{\partial}{\partial\beta}\!\left(e^{-\beta E_i}\right).
+\end{equation}
+בהנחה שהטור מתכנס במידה שווה (\textenglish{uniform convergence}), מותר להחליף את סדר הגזירה והסכימה ולהוציא את האופרטור $-\frac{\partial}{\partial\beta}$ אל מחוץ לסכום:
+\begin{align}
+\label{eq:E_feynman_deriv}
+\langle E \rangle &= \frac{1}{Z}\sum_i \left(-\frac{\partial}{\partial\beta} e^{-\beta E_i}\right)
+= -\frac{1}{Z}\,\frac{\partial}{\partial\beta}\!\left(\sum_i e^{-\beta E_i}\right) \nonumber \\[4pt]
+&= -\frac{1}{Z}\,\frac{\partial Z}{\partial\beta}
+= -\frac{\partial}{\partial\beta}\ln Z.
+\end{align}
+תוצאה קומפקטית זו מסכמת את העוצמה של פונקציית החלוקה: מרגע שחישבנו את $\ln Z(\beta)$, גזירה אחת לפי $\beta$ מניבה מיד את האנרגיה הפנימית הממוצעת של המערכת.
+
+\begin{aibox}[breakable=false]{עקביות תרמודינמית והרחבת טריק פיינמן לתנודות האנרגיה}
+נוסחת האנרגיה~\eqref{eq:E_feynman_deriv} תואמת באופן מדויק את הקשרים התרמודינמיים של האנרגיה החופשית $F = E - TS$ עם $S = -\left(\frac{\partial F}{\partial T}\right)_{V,N}$:
+\[
+E = F + TS = F - T\frac{\partial F}{\partial T}
+= \frac{\partial(\beta F)}{\partial\beta}
+= \frac{\partial(-\ln Z)}{\partial\beta}
+= -\frac{\partial\ln Z}{\partial\beta},
+\]
+שכן לפי כלל השרשרת $\frac{\partial(\beta F)}{\partial\beta} = F + \beta\frac{\partial F}{\partial T}\frac{dT}{d\beta} = F + \frac{1}{k_B T}\frac{\partial F}{\partial T}(-k_B T^2) = F - T\frac{\partial F}{\partial T}$.
+
+בנוסף, יישום חוזר של אותו טריק פיינמן (גזירה שנייה לפי $\beta$) נותן את \textbf{שונות האנרגיה} בצבר הקאנוני:
+\[
+\frac{\partial^2 \ln Z}{\partial \beta^2}
+= \frac{\partial}{\partial\beta}\!\left(\frac{1}{Z}\frac{\partial Z}{\partial\beta}\right)
+= \frac{1}{Z}\frac{\partial^2 Z}{\partial\beta^2} - \left(\frac{1}{Z}\frac{\partial Z}{\partial\beta}\right)^{\!2}
+= \langle E^2 \rangle - \langle E \rangle^2 = \langle (\Delta E)^2 \rangle.
+\]
+ומאחר ש-$\langle E \rangle = -\frac{\partial\ln Z}{\partial\beta}$, מתקבלת זהות התנודות--קיבול החום:
+\[
+\langle (\Delta E)^2 \rangle = -\frac{\partial \langle E \rangle}{\partial\beta} = k_B T^2\,\frac{\partial \langle E \rangle}{\partial T} = k_B T^2 C_V.
+\]
+מאחר ש-$C_V \propto N$ ו-$\langle E \rangle \propto N$, התנודה היחסית דועכת כ-$\frac{\sqrt{\langle (\Delta E)^2 \rangle}}{\langle E \rangle} \propto \frac{1}{\sqrt{N}} \xrightarrow{N\to\infty} 0$, מה שמסביר מדוע בגבול התרמודינמי הצבר הקאנוני והמיקרו-קאנוני שקולים.
+\end{aibox}
+
+% ==============================================================================
+% CHAPTER 3: FACTORIZATION OF THE PARTITION FUNCTION
+% ==============================================================================
+\clearpage
+
+\section{פקטוריזציה של פונקציית החלוקה וייצוג הגז האידיאלי}
+
+הנוסחאות~\eqref{eq:Z_def}--\eqref{eq:E_feynman_deriv} ממקדות את כל בעיית המכניקה הסטטיסטית באובייקט אחד בלבד: חישוב פונקציית החלוקה $Z = \sum_i e^{-\beta E_i}$. אולם עבור מערכת בת $N \sim 10^{23}$ חלקיקים, מספר המצבים המיקרוסקופיים גדל באופן מעריכי ב-$N$, ולכן סכימה ישירה של $Z$ היא בלתי אפשרית ברוב המוחלט של הבעיות. פרק זה מציג את הכלי האנליטי המרכזי לחישוב פונקציות חלוקה — \textbf{תורת הפקטוריזציה (\textenglish{factorization})} — תחילה בדוגמת שני חלקיקים ולאחר מכן בהוכחה כללית עבור $N$ חלקיקים.
+
+\subsection[מערכות עם אינטראקציות וקוואזי-חלקיקים]{מערכות עם אינטראקציות וקוואזי-חלקיקים\tsnine{01:08:25}}
+
+בפיזיקה האנליטית כמעט כל פתרון מדויק מתנקז לשני מודלים יסודיים בלבד: \textbf{חלקיקים חופשיים} ו\textbf{מתנדים הרמוניים}. ברוח תורת המילטון--יעקובי במכניקה האנליטית — שבה מחפשים טרנספורמציות קואורדינטות המביאות מערכת מורכבת לצורה של חלקיקים חופשיים או מתנדים — גם במכניקה הסטטיסטית האסטרטגיה המרכזית לטיפול במערכת עם אינטראקציות היא למצוא קואורדינטות חדשות או עירורים אפקטיביים (\textbf{קוואזי-חלקיקים}, כגון פונונים במוצק) שבהם המערכת נראית כאוסף של ישויות \emph{נטולות אינטראקציה}. למעט טכניקות מתקדמות יותר כגון חבורת הרנורמליזציה (\textenglish{renormalization group}), \textbf{פקטוריזציה של $Z$} היא הכלי המרכזי שעליו נשען חישוב פונקציית החלוקה.
+
+\subsection[דוגמת מבוא: שני חלקיקים בלתי תלויים]{דוגמת מבוא: שני חלקיקים בלתי תלויים\tsnine{01:14:49}}
+
+כדי לראות את מנגנון הפקטוריזציה בצורה מוחשית, נתבונן במערכת פשוטה של \textbf{שני חלקיקים ברי-הבחנה ונטולי אינטראקציה}: חלקיק~$1$ (כחול) בעל שתי רמות אנרגיה $\{E_{(1)}^{(1)}, E_{(1)}^{(2)}\}$, וחלקיק~$2$ (אדום) בעל שתי רמות אנרגיה $\{E_{(2)}^{(1)}, E_{(2)}^{(2)}\}$ (איור~\ref{fig:factorization_schematic}, סעיף~\textenglish{(a)}). למערכת המשולבת יש $2 \times 2 = 4$ מצבים מיקרוסקופיים:
+\begin{align}
+\label{eq:two_particle_states}
+i=1:\quad &\bigl(E_{(1)}^{(1)},\, E_{(2)}^{(1)}\bigr) \;\longrightarrow\; E_1 = E_{(1)}^{(1)} + E_{(2)}^{(1)}, &
+i=2:\quad &\bigl(E_{(1)}^{(1)},\, E_{(2)}^{(2)}\bigr) \;\longrightarrow\; E_2 = E_{(1)}^{(1)} + E_{(2)}^{(2)}, \nonumber \\
+i=3:\quad &\bigl(E_{(1)}^{(2)},\, E_{(2)}^{(1)}\bigr) \;\longrightarrow\; E_3 = E_{(1)}^{(2)} + E_{(2)}^{(1)}, &
+i=4:\quad &\bigl(E_{(1)}^{(2)},\, E_{(2)}^{(2)}\bigr) \;\longrightarrow\; E_4 = E_{(1)}^{(2)} + E_{(2)}^{(2)}.
+\end{align}
+נרשום את פונקציית החלוקה הכוללת $Z = \sum_{i=1}^{4} e^{-\beta E_i}$ ונארגן מחדש את האיברים לפי מצבי חלקיק~$1$:
+\begin{align}
+\label{eq:two_particle_factorization}
+Z &= e^{-\beta\left(E_{(1)}^{(1)} + E_{(2)}^{(1)}\right)}
+   + e^{-\beta\left(E_{(1)}^{(1)} + E_{(2)}^{(2)}\right)}
+   + e^{-\beta\left(E_{(1)}^{(2)} + E_{(2)}^{(1)}\right)}
+   + e^{-\beta\left(E_{(1)}^{(2)} + E_{(2)}^{(2)}\right)} \nonumber \\[4pt]
+  &= e^{-\beta E_{(1)}^{(1)}}\!\left(e^{-\beta E_{(2)}^{(1)}} + e^{-\beta E_{(2)}^{(2)}}\right)
+   + e^{-\beta E_{(1)}^{(2)}}\!\left(e^{-\beta E_{(2)}^{(1)}} + e^{-\beta E_{(2)}^{(2)}}\right) \nonumber \\[4pt]
+  &= \left(e^{-\beta E_{(1)}^{(1)}} + e^{-\beta E_{(1)}^{(2)}}\right)\!\left(e^{-\beta E_{(2)}^{(1)}} + e^{-\beta E_{(2)}^{(2)}}\right)
+   = \left(\sum_{r=1}^{2} e^{-\beta E_{(1)}^{(r)}}\right)\!\left(\sum_{s=1}^{2} e^{-\beta E_{(2)}^{(s)}}\right)
+   = Z_1 \cdot Z_2.
+\end{align}
+כאן $Z_1 = \sum_r e^{-\beta E_{(1)}^{(r)}}$ היא פונקציית החלוקה של חלקיק~$1$ אילו היה מערכת בפני עצמה, ו-$Z_2 = \sum_s e^{-\beta E_{(2)}^{(s)}}$ היא פונקציית החלוקה של חלקיק~$2$ לבדו. פונקציית החלוקה של המערכת המשולבת התפרקה אפוא למכפלת פונקציות החלוקה של תת-המערכות.
+
+\subsection[שתי הנחות הפקטוריזציה וייצוג הגז האידיאלי]{שתי הנחות הפקטוריזציה וייצוג הגז האידיאלי\tsten{00:04:30}}
+
+כדי להכליל את הפקטוריזציה למערכת כללית בת $N$ חלקיקים, ננסח תחילה במדויק את שני התנאים המגדירים את \textbf{ייצוג הגז האידיאלי (\textenglish{ideal gas representation})}:
+\begin{enumerate}
+  \item \textbf{אדיטיביות (\textenglish{Additivity}):} אנרגיית המערכת בכל מצב מיקרוסקופי $i$ ניתנת לכתיבה כסכום אנרגיותיהם של $N$ חלקיקים (או קוואזי-חלקיקים) בודדים, ללא איברי צימוד מעורבים (כגון מכפלות בין אנרגיות של חלקיקים שונים):
+  \begin{equation}
+  \label{eq:additivity}
+  E_i = E_{(1)}^{(i)} + E_{(2)}^{(i)} + E_{(3)}^{(i)} + \cdots + E_{(N)}^{(i)} = \sum_{j=1}^{N} E_{(j)}^{(i)},
+  \end{equation}
+  כאשר האינדקס התחתון בסוגריים $(j)$ מציין את \textbf{זהות החלקיק} ($j = 1,\dots,N$), והאינדקס העליון בסוגריים $(i)$ מציין את \textbf{מצב המערכת}.
+  \item \textbf{אי-תלות (\textenglish{Independence}):} כל האנרגיות $E_{(j)}^{(i)}$ של חלקיקים שונים הן בלתי תלויות זו בזו — כלומר, ערך האנרגיה של חלקיק $j$ יכול לקבל כל ערך בספקטרום המותר שלו ללא כל תלות בערכי האנרגיה של שאר החלקיקים $k \neq j$.
+\end{enumerate}
+הקושי העמוק במכניקה הסטטיסטית אינו בביצוע הפקטוריזציה עצמה, אלא במציאת ייצוג הקואורדינטות שבו שתי ההנחות הללו מתקיימות.
+
+\subsection[הוכחה כללית ל-N חלקיקים: וקטור מצב, ניוון ופירוק רקורסיבי]{הוכחה כללית ל-$N$ חלקיקים: וקטור מצב, ניוון ופירוק רקורסיבי\tsten{00:11:40}}
+
+נכליל כעת את הפקטוריזציה למערכת של $N$ חלקיקים המקיימת את הנחות האדיטיביות~\eqref{eq:additivity} ואי-התלות. ראשית נחדד מהו \textbf{מצב מיקרוסקופי} של המערכת: המצב $i$ אינו נקבע רק על-ידי המספר הסקלרי $E_i$, אלא מוגדר על-ידי \textbf{וקטור האנרגיות המלא} של כל החלקיקים:
+\begin{equation}
+\label{eq:state_vector}
+\text{\textenglish{State }} i \;\longleftrightarrow\; \Bigl\{E_{(1)}^{(i)},\; E_{(2)}^{(i)},\; E_{(3)}^{(i)},\; \dots,\; E_{(N)}^{(i)}\Bigr\},
+\qquad E_i = \sum_{j=1}^{N} E_{(j)}^{(i)}.
+\end{equation}
+הבחנה זו מסבירה באופן מיידי את מקור ה\textbf{ניוון (\textenglish{degeneracy})}: ייתכנו שני וקטורים שונים (למשל החלפת ערכי האנרגיה של חלקיק~$1$ וחלקיק~$2$) המניבים את אותו סכום אנרגיה כולל ($E_{i_1} = E_{i_2}$). בפונקציית החלוקה $Z = \sum_i e^{-\beta E_i}$ אנו סוכמים על פני \emph{כל וקטורי המצב השונים}, כך שכל מימוש נספר כאיבר נפרד.
+
+כדי להוכיח את משפט הפקטוריזציה, נפצל את המערכת לשני חלקים: \textbf{חלקיק מספר~$1$}, ו\textbf{כל שאר החלקיקים} (\mbox{\textenglish{Everything Else}}, ונסמן ב-$\mathrm{E.E}$):
+\begin{equation}
+\label{eq:EE_split}
+E_i = E_{(1)}^{(i)} + E_{\mathrm{E.E}}^{(i)},
+\qquad
+E_{\mathrm{E.E}}^{(i)} \equiv \sum_{j=2}^{N} E_{(j)}^{(i)}.
+\end{equation}
+בזכות הנחת \textbf{אי-התלות}, כל מצב אפשרי של חלקיק~$1$ (נסמנו באינדקס $r$) יכול להופיע בצוותא עם כל מצב אפשרי של שאר $N-1$ החלקיקים (נסמנו באינדקס $s$). לכן הסכימה הכוללת על כל מצבי המערכת מתפצלת לסכום כפול בלתי תלוי:
+\begin{align}
+\label{eq:factorization_step1}
+Z &= \sum_{\substack{\hebmath{כל מצבי}\\\mathrm{E.E}\;(s)}} \;
+     \sum_{\substack{\hebmath{כל מצבי}\\\hebmath{חלקיק}\;1\;(r)}}
+     e^{-\beta\!\left(E_{(1)}^{(r)} + E_{\mathrm{E.E}}^{(s)}\right)} \nonumber \\[4pt]
+  &= \sum_{s \in \mathrm{E.E}} \left(
+     e^{-\beta E_{(1)}^{(1)}} e^{-\beta E_{\mathrm{E.E}}^{(s)}}
+   + e^{-\beta E_{(1)}^{(2)}} e^{-\beta E_{\mathrm{E.E}}^{(s)}}
+   + e^{-\beta E_{(1)}^{(3)}} e^{-\beta E_{\mathrm{E.E}}^{(s)}} + \cdots \right).
+\end{align}
+מכיוון שבתוך הסוגריים המצב $s$ של שאר החלקיקים קבוע, הגורם $e^{-\beta E_{\mathrm{E.E}}^{(s)}}$ משותף לכל האיברים ויוצא מחוץ לסכום הפנימי:
+\begin{equation}
+\label{eq:factorization_step2}
+Z = \sum_{s \in \mathrm{E.E}} e^{-\beta E_{\mathrm{E.E}}^{(s)}}
+    \underbrace{\left(\sum_{r} e^{-\beta E_{(1)}^{(r)}}\right)}_{Z_1}.
+\end{equation}
+הסכום בסוגריים הוא פונקציית החלוקה החד-חלקיקית $Z_1$ של חלקיק~$1$. שוב בזכות הנחת אי-התלות, טווח הערכים האפשריים של $E_{(1)}^{(r)}$ אינו תלוי במצב $s$ של שאר החלקיקים, ולכן $Z_1$ הוא קבוע ביחס לסכימה החיצונית וניתן להוציאו החוצה:
+\begin{equation}
+\label{eq:Z_Z1_ZEE}
+Z = Z_1 \cdot \sum_{s \in \mathrm{E.E}} e^{-\beta E_{\mathrm{E.E}}^{(s)}} = Z_1 \cdot Z_{\mathrm{E.E}}.
+\end{equation}
+
+כעת חוזרים על אותו צעד בדיוק (\textbf{קילוף רקורסיבי}) עבור $Z_{\mathrm{E.E}}$, שווקטור המצב שלה הוא $\bigl\{E_{(2)}^{(s)}, E_{(3)}^{(s)}, \dots, E_{(N)}^{(s)}\bigr\}$: מפרידים את חלקיק~$2$ מכל השאר ומקבלים $Z_{\mathrm{E.E}} = Z_2 \cdot Z_{\mathrm{E.E.E}}$, וכך הלאה עד לחלקיק ה-$N$ (איור~\ref{fig:factorization_schematic}, סעיף~\textenglish{(b)}). בסיום הרקורסיה מתקבל \textbf{משפט הפקטוריזציה}:
+
+\begin{defbox}[breakable=false]{משפט הפקטוריזציה של פונקציית החלוקה}
+אם אנרגיית המערכת היא \textbf{אדיטיבית} ($E_i = \sum_{j=1}^{N} E_{(j)}^{(i)}$) ואנרגיות החלקיקים \textbf{בלתי תלויות סטטיסטית} זו בזו, אזי פונקציית החלוקה הכוללת מתפרקת למכפלת פונקציות החלוקה החד-חלקיקיות:
+\begin{equation}
+\label{eq:factorization_theorem}
+Z = Z_1 \cdot Z_2 \cdot Z_3 \cdots Z_N = \prod_{j=1}^{N} Z_j,
+\qquad \hebmath{כאשר} \qquad
+Z_j = \sum_{r} e^{-\beta E_{(j)}^{(r)}}.
+\end{equation}
+בפרט, כאשר כל $N$ החלקיקים הם בעלי תכונות וספקטרום אנרגיה זהים ($Z_1 = Z_2 = \cdots = Z_N$):
+\begin{equation}
+\label{eq:Z_identical_power}
+Z = \bigl(Z_1\bigr)^N,
+\qquad
+F = -\frac{N}{\beta}\ln Z_1 = -N k_B T \ln Z_1.
+\end{equation}
+\end{defbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.89, transform shape]
+  % --- Panel (a): Two-particle state tree ---
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (2.45, 3.35) {$\mathrm{(a)}$ \texthebrew{שני חלקיקים בלתי תלויים}};
+    % Particle 1 (navy)
+    \fill[navy] (0.55, 2.08) circle (3.2pt);
+    \node[navy, font=\footnotesize\bfseries, left] at (0.40, 2.08) {\texthebrew{חלקיק $1$}};
+    \draw[->, navy, thick] (0.66, 2.16) -- (1.42, 2.68) node[right, font=\footnotesize] {$E_{(1)}^{(1)}$};
+    \draw[->, navy, thick] (0.66, 2.00) -- (1.42, 1.48) node[right, font=\footnotesize] {$E_{(1)}^{(2)}$};
+    \node[navy, font=\footnotesize, fill=navybg, draw=navy!50, rounded corners=2pt, inner sep=3pt] at (1.05, 0.72) {$Z_1 = \sum_r e^{-\beta E_{(1)}^{(r)}}$};
+
+    % Particle 2 (burgundy)
+    \fill[burgundy] (4.35, 2.08) circle (3.2pt);
+    \node[burgundy, font=\footnotesize\bfseries, right] at (4.50, 2.08) {\texthebrew{חלקיק $2$}};
+    \draw[->, burgundy, thick] (4.24, 2.16) -- (3.48, 2.68) node[left, font=\footnotesize] {$E_{(2)}^{(1)}$};
+    \draw[->, burgundy, thick] (4.24, 2.00) -- (3.48, 1.48) node[left, font=\footnotesize] {$E_{(2)}^{(2)}$};
+    \node[burgundy, font=\footnotesize, fill=burgundybg, draw=burgundy!50, rounded corners=2pt, inner sep=3pt] at (3.85, 0.72) {$Z_2 = \sum_s e^{-\beta E_{(2)}^{(s)}}$};
+
+    % Result badge
+    \node[black, font=\small\bfseries, fill=ochrebg, draw=ochre, rounded corners=2pt, inner sep=4pt] at (2.45, -0.18) {$Z = Z_1 \cdot Z_2$ \;\texthebrew{(ארבעה מצבים)}};
+  \end{scope}
+
+  % --- Panel (b): Recursive N-particle peeling ---
+  \begin{scope}[shift={(6.65,0)}]
+    \node[anchor=south, navy, font=\small\bfseries] at (3.35, 3.35) {$\mathrm{(b)}$ \texthebrew{פירוק רקורסיבי ל-$N$ חלקיקים}};
+
+    % Top box: full vector
+    \node[draw=navy, thick, fill=navybg, rounded corners=2pt, inner sep=4.5pt, font=\footnotesize] (vec) at (3.35, 2.65)
+      {$E_i = \bigl(\,E_{(1)}^{(i)},\; E_{(2)}^{(i)},\; E_{(3)}^{(i)},\; \dots,\; E_{(N)}^{(i)}\,\bigr)$};
+
+    % First split
+    \node[draw=navy, thick, fill=white, rounded corners=2pt, inner sep=4pt, font=\footnotesize] (z1) at (0.95, 1.50) {$Z_1$};
+    \node[draw=ochre, thick, fill=ochrebg, rounded corners=2pt, inner sep=4pt, font=\footnotesize] (zee) at (4.15, 1.50) {$Z_{\mathrm{E.E}}$ \;($2,\dots,N$)};
+
+    \draw[->, navy, thick] (1.85, 2.30) -- (z1.north);
+    \draw[->, ochre, thick] (3.85, 2.30) -- (zee.north);
+    \node[slate, font=\small\bfseries] at (2.10, 1.50) {$\times$};
+
+    % Second split
+    \node[draw=navy, thick, fill=white, rounded corners=2pt, inner sep=4pt, font=\footnotesize] (z2) at (2.65, 0.55) {$Z_2$};
+    \node[draw=burgundy, thick, fill=burgundybg, rounded corners=2pt, inner sep=4pt, font=\footnotesize] (zeee) at (5.15, 0.55) {$Z_{\mathrm{E.E.E}}$ \;($3,\dots,N$)};
+    \draw[->, navy, thick] (3.55, 1.15) -- (z2.north);
+    \draw[->, burgundy, thick] (4.70, 1.15) -- (zeee.north);
+    \node[slate, font=\small\bfseries] at (3.48, 0.55) {$\times$};
+
+    % Final product
+    \node[navy, font=\small\bfseries, fill=navybg, draw=navy, rounded corners=2pt, inner sep=4pt] at (3.35, -0.32)
+      {$Z = Z_1 \cdot Z_2 \cdots Z_N \;\;\xrightarrow{\;\text{\texthebrew{זהים}}\;}\;\; Z = \bigl(Z_1\bigr)^N$};
+  \end{scope}
+\end{tikzpicture}
+\end{english}
+\caption{המחשה גרפית של פקטוריזציית פונקציית החלוקה. (סעיף~\textenglish{(a)}) במערכת בת שני חלקיקים בלתי תלויים, ארבעת המצבים המשולבים מתארגנים כמכפלת שני סכומים חד-חלקיקיים $Z = Z_1 Z_2$. (סעיף~\textenglish{(b)}) במקרה הכללי של $N$ חלקיקים, בידוד חלקיק~$1$ משאר החלקיקים ($\mathrm{E.E}$) מניב $Z = Z_1 Z_{\mathrm{E.E}}$, וחזרה רקורסיבית מפרקת את $Z$ למכפלת $N$ גורמים חד-חלקיקיים.}
+\label{fig:factorization_schematic}
+\end{figure}
+
+\subsection[משמעות הפירוק החד-חלקיקי וחלקיקים זהים]{משמעות הפירוק החד-חלקיקי וחלקיקים זהים\tsten{00:31:10}}
+
+משפט הפקטוריזציה~\eqref{eq:factorization_theorem} מעלה שאלה מושגית עמוקה: גזירת הצבר הקאנוני בפרק~2 נשענה על \emph{מערכת מאקרוסקופית} שבה האנטרופיה אקסטנסיבית והטמפרטורה מוגדרת היטב. אם כן, כיצד ייתכן שאנו מרשים לעצמנו להשתמש בפונקציית חלוקה $Z_1$ של \textbf{חלקיק בודד} — אובייקט מיקרוסקופי מובהק?
+
+התשובה טמונה באלגברה המדויקת של~\eqref{eq:factorization_step1}--\eqref{eq:Z_Z1_ZEE}: לא הפרנו שום הנחה תרמודינמית! אנו עדיין מפעילים את הפורמליזם הקאנוני על \emph{המערכת המאקרוסקופית הכוללת} בת $N \sim 10^{23}$ החלקיקים, והפירוק $Z = \prod_j Z_j$ הוא זהות מתמטית מדויקת הנובעת מאדיטיביות האנרגיה ומאי-התלות בין החלקיקים. בזכות אי-התלות בלבד, ניתן לחשב את התרומה של כל חלקיק לחוד ואז להרכיב חזרה את $Z$ המאקרוסקופית (וגם הפוך — ניתן לחשוב על חלקיק בודד בגז אידיאלי כנתון במגע עם שאר החלקיקים ואמבט החום). בלעדי אי-התלות, הפירוק קורס.
+
+\paragraph{הערה על זהות חלקיקים ופרדוקס גיבס:}
+בנוסחה~\eqref{eq:Z_identical_power} הנחנו שהחלקיקים בעלי תכונות זהות אך \emph{ברי-הבחנה} (למשל, חלקיקים ממוקמים באתרים קבועים או ממוספרים $1,\dots,N$). כאשר עוסקים בחלקיקים קלאסיים או קוונטיים \textbf{בלתי ניתנים להבחנה (\textenglish{indistinguishable})} הנעים בחופשיות בנפח $V$, מתגלה בעיית ספירת יתר המוכרת כ\textbf{פרדוקס גיבס (\textenglish{Gibbs paradox})} ומצריכה תיקון של חלוקה בפקטור $N!$. בשלב זה של הפיתוח אנו דוחים את הדיון באי-הבחנה ובפרדוקס גיבס להרצאות הבאות, ומשתמשים בביטוי $Z = Z_1^N$ ישירות עבור מערכות של חלקיקים ברי-הבחנה.
+
+% ==============================================================================
+% CHAPTER 4: CANONICAL ALGORITHM & DISCRETE LEVEL MODELS
+% ==============================================================================
+\clearpage
+
+\section{האלגוריתם הקאנוני ויישום למודלים בדידים (שתי ושלוש רמות)}
+
+כעת משהשלמנו את הפיתוח התיאורטי של הצבר הקאנוני ומשפט הפקטוריזציה, ניתן לרכז את השיטה לכדי \textbf{אלגוריתם עבודה שיטתי} הדומה במבנהו לאלגוריתם המיקרו-קאנוני, אך פשוט וגמיש ממנו לאין שיעור. בפרק זה ננסח את ששת שלבי האלגוריתם, נשווה בין שני הצברים, ונפתור מחדש את מודל שתי הרמות ואת הכללתו למודל שלוש הרמות.
+
+\subsection[אלגוריתם הפתרון בצבר הקאנוני והשוואה לצבר המיקרו-קאנוני]{אלגוריתם הפתרון בצבר הקאנוני והשוואה לצבר המיקרו-קאנוני\tsten{00:35:05}}
+
+בהינתן מערכת פיזיקלית הניתנת לתיאור בייצוג הגז האידיאלי, חישוב כל תכונותיה התרמודינמיות בצבר הקאנוני מתבצע בשישה צעדים מסודרים.
+
+\begin{rulebox}[breakable=false]{אלגוריתם הפתרון בצבר הקאנוני}
+\begin{enumerate}
+  \item \textbf{קיבוע הטמפרטורה:} קובעים טמפרטורה קבועה $T$ (כלומר $\beta = \frac{1}{k_B T}$ קבוע; את התלות ב-$T$ ניתן לחקור לאחר מכן כפרמטר).
+  \item \textbf{ייצוג אדיטיבי של האנרגיה:} רושמים את האנרגיה הכוללת של כל מצב $i$ כסכום אנרגיות של חלקיקים (או קוואזי-חלקיקים): $E_i = E_{(1)}^{(i)} + E_{(2)}^{(i)} + \cdots + E_{(N)}^{(i)}$.
+  \item \textbf{וידוא אי-תלות:} מוודאים כי האנרגיות $E_{(j)}$ ו-$E_{(k)}$ של כל שני חלקיקים שונים ($j \neq k$) בלתי תלויות זו בזו.
+  \item \textbf{חישוב פונקציות חלוקה חד-חלקיקיות:} לכל חלקיק $j = 1,\dots,N$ מחשבים את פונקציית החלוקה שלו: $Z_j = \sum_r e^{-\beta E_{(j)}^{(r)}}$.
+  \item \textbf{הרכבת פונקציית החלוקה הכוללת:} מכפילים את כל הגורמים: $Z = \prod_{j=1}^{N} Z_j$ (ועבור חלקיקים בעלי ספקטרום זהה: $Z = Z_1^N$).
+  \item \textbf{חילוץ התרמודינמיקה (סיום):} מרגע ש-$Z$ ידועה, הבעיה פתורה — מחשבים את האנרגיה החופשית $F = -\frac{1}{\beta}\ln Z$, האנרגיה הממוצעת $\langle E \rangle = -\frac{\partial\ln Z}{\partial\beta}$, וכל נגזרת תרמודינמית מבוקשת.
+\end{enumerate}
+\end{rulebox}
+
+טבלה~\ref{tab:micro_vs_canonical} מסכמת את ההבדלים המבניים והחישוביים בין הצבר המיקרו-קאנוני (הרצאות~7--9) לבין הצבר הקאנוני.
+
+\begin{table}[htbp]
+\centering
+\caption{השוואה בין הצבר המיקרו-קאנוני לצבר הקאנוני.}
+\label{tab:micro_vs_canonical}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{R{5.2cm} R{5.1cm} R{4.6cm}}
+\toprule
+\textbf{הצבר הקאנוני} & \textbf{הצבר המיקרו-קאנוני} & \textbf{מאפיין} \\
+\midrule
+מערכת במגע תרמי עם מאגר חום ($T = \mathrm{const}$) & מערכת מבודדת לחלוטין ($E = \mathrm{const}$) & \textbf{הגדרה פיזיקלית ואילוץ} \\
+מתנודדת עקב חילופי חום עם המאגר & קבועה ומדויקת לכל מצב נגיש & \textbf{אנרגיית המערכת} \\
+בולצמנית: $f_i = \dfrac{1}{Z}e^{-\beta E_i}$ & אחידה: $f_i = \dfrac{1}{\Omega(E)}$ & \textbf{הסתברות מצב $i$} \\
+פונקציית החלוקה $Z = \sum_i e^{-\beta E_i}$ & מספר המצבים הנגישים $\Omega(E)$ & \textbf{הגודל המיקרוסקופי המרכזי} \\
+אנרגיה חופשית $F = -k_B T \ln Z$ & אנטרופיה $S = k_B \ln \Omega(E)$ & \textbf{הגשר לתרמודינמיקה} \\
+גבוהה מאוד — פקטוריזציה $Z = \prod_j Z_j$ ללא קומבינטוריקה & מוגבלת — קומבינטוריקה קשה והיפוך $S(E)\to E(T)$ & \textbf{ישימות למערכות רב-רמתיות} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection[פתרון מודל שתי הרמות והשוואה לשיטה המיקרו-קאנונית]{פתרון מודל שתי הרמות והשוואה לשיטה המיקרו-קאנונית\tsten{00:38:55}}
+
+נבחן את כוחו של האלגוריתם הקאנוני על אותה מערכת בדיוק שנפתרה במאמץ קומבינטורי ניכר בהרצאות~8--9: תיבה ובה $N$ חלקיקים ברי-הבחנה ובלתי תלויים, שלכל אחד מהם שתי רמות אנרגיה בלבד — $\{0, \epsilon\}$. נפעיל את ששת שלבי האלגוריתם בזה אחר זה:
+
+\begin{enumerate}
+  \item מקבעים טמפרטורה $T$ ($\beta = \frac{1}{k_B T}$).
+  \item מאחר שאין אינטראקציות, האנרגיה אדיטיבית: $E_i = E_{(1)}^{(i)} + E_{(2)}^{(i)} + \cdots + E_{(N)}^{(i)}$, כאשר כל $E_{(j)}^{(i)} \in \{0, \epsilon\}$.
+  \item החלקיקים בלתי תלויים מעצם הגדרת המודל.
+  \item לכל חלקיק $j$ קיימים שני מצבים בלבד ($0$ ו-$\epsilon$), ולכן פונקציית החלוקה החד-חלקיקית שלו היא:
+  \begin{equation}
+  \label{eq:Z1_two_state}
+  Z_j = e^{-\beta \cdot 0} + e^{-\beta \epsilon} = 1 + e^{-\beta \epsilon}.
+  \end{equation}
+  \item כל החלקיקים בעלי אותו ספקטרום ($Z_1 = Z_2 = \cdots = Z_N$), ולכן פונקציית החלוקה הכוללת היא:
+  \begin{equation}
+  \label{eq:Z_two_state}
+  Z = \bigl(Z_1\bigr)^N = \bigl(1 + e^{-\beta\epsilon}\bigr)^N.
+  \end{equation}
+  \item האנרגיה החופשית של הלמהולץ מתקבלת מיד מ-\eqref{eq:F_from_Z}:
+  \begin{equation}
+  \label{eq:F_two_state}
+  F = -\frac{1}{\beta}\ln Z = -\frac{N}{\beta}\ln\!\bigl(1 + e^{-\beta\epsilon}\bigr)
+    = -N k_B T \ln\!\bigl(1 + e^{-\epsilon/(k_B T)}\bigr).
+  \end{equation}
+\end{enumerate}
+
+בכך הושלם הפתרון המלא של המודל בשורות ספורות בלבד — ללא מקדמים בינומיים, ללא קירוב סטירלינג וללא צורך בהיפוך אלגברי של הקשר $T(E)$ ל-$E(T)$.
+
+\begin{aibox}[breakable=false]{שחזור מדויק של האנרגיה, קיבול החום והאנטרופיה מתוך $Z$}
+נבדוק שהביטוי הקאנוני~\eqref{eq:Z_two_state}--\eqref{eq:F_two_state} משחזר באופן מדויק את כל התוצאות שהושגו בשיטה המיקרו-קאנונית (הרצאות~8--9):
+\begin{itemize}
+  \item \textbf{האנרגיה הממוצעת} לפי טריק פיינמן~\eqref{eq:E_feynman_deriv}:
+  \[
+  \langle E \rangle = -\frac{\partial}{\partial\beta}\Bigl[N\ln\!\bigl(1 + e^{-\beta\epsilon}\bigr)\Bigr]
+  = -N\,\frac{-\epsilon\,e^{-\beta\epsilon}}{1 + e^{-\beta\epsilon}}
+  = \frac{N\epsilon\,e^{-\beta\epsilon}}{1 + e^{-\beta\epsilon}}
+  = \frac{N\epsilon}{e^{\epsilon/(k_B T)} + 1}.
+  \]
+  \item \textbf{קיבול החום (אנומליית שוטקי):} גזירת $\langle E \rangle$ לפי $T$ מניבה מיד $C(T) = \frac{N\epsilon^2}{k_B T^2}\frac{e^{\epsilon/(k_B T)}}{(e^{\epsilon/(k_B T)}+1)^2}$, בעל השיא האופייני ב-$k_B T^*/\epsilon \approx 0.417$.
+  \item \textbf{האנטרופיה:} מגזירת האנרגיה החופשית $S = -\frac{\partial F}{\partial T}$ מקבלים:
+  \[
+  S(T) = N k_B \ln\!\bigl(1 + e^{-\beta\epsilon}\bigr) + \frac{N\epsilon}{T}\,\frac{e^{-\beta\epsilon}}{1 + e^{-\beta\epsilon}},
+  \]
+  שאכן מתאפסת ב-$T \to 0$ (כמצופה ממצב יסוד יחיד) ושואפת ל-$N k_B \ln 2$ ב-$T \to \infty$ (כל $2^N$ המצבים שווי-הסתברות), ואף שווה זהותית לביטוי $S(E,N)$ שהתקבל בעזרת קירוב סטירלינג כאשר מציבים $x = \frac{\langle E \rangle}{N\epsilon} = \frac{1}{e^{\beta\epsilon}+1}$.
+\end{itemize}
+\end{aibox}
+
+\subsection[הכללה למודל שלוש רמות ומערכות רב-רמתיות]{הכללה למודל שלוש רמות ומערכות רב-רמתיות\tsten{00:43:15}}
+
+היתרון המכריע של הצבר הקאנוני בולט עוד יותר כאשר מרחיבים את הספקטרום החד-חלקיקי משתי רמות לשלוש רמות אנרגיה $\{0, \epsilon_1, \epsilon_2\}$ (או לכל מספר סופי או אינסופי של רמות). בצבר המיקרו-קאנוני, הוספת רמה שלישית אחת בלבד הורסת את הקשר החד-ערכי בין $E$ למספרי האכלוס ומאלצת לסכם מקדמים מולטינומיים מסורבלים תחת האילוץ $n_1\epsilon_1 + n_2\epsilon_2 = E$.
+
+לעומת זאת, בצבר הקאנוני רמת הקושי אינה משתנה כלל: פשוט מוסיפים איבר בולצמני נוסף אל פונקציית החלוקה החד-חלקיקית:
+\begin{equation}
+\label{eq:three_state_canonical}
+Z_1 = e^{-\beta\cdot 0} + e^{-\beta\epsilon_1} + e^{-\beta\epsilon_2} = 1 + e^{-\beta\epsilon_1} + e^{-\beta\epsilon_2},
+\end{equation}
+ומקבלים מיד את פונקציית החלוקה הכוללת, את האנרגיה החופשית, את האנרגיה הממוצעת ואת הסתברויות האכלוס החד-חלקיקיות $f_0 = \frac{1}{Z_1}$, $f_1 = \frac{e^{-\beta\epsilon_1}}{Z_1}$, ו-$f_2 = \frac{e^{-\beta\epsilon_2}}{Z_1}$:
+\begin{equation}
+\label{eq:three_state_thermo}
+Z = \bigl(1 + e^{-\beta\epsilon_1} + e^{-\beta\epsilon_2}\bigr)^N,
+\qquad
+F = -\frac{N}{\beta}\ln\!\bigl(1 + e^{-\beta\epsilon_1} + e^{-\beta\epsilon_2}\bigr),
+\qquad
+\langle E \rangle = N\,\frac{\epsilon_1 e^{-\beta\epsilon_1} + \epsilon_2 e^{-\beta\epsilon_2}}{1 + e^{-\beta\epsilon_1} + e^{-\beta\epsilon_2}}.
+\end{equation}
+
+איור~\ref{fig:canonical_two_three_level} מדגים את ההתנהגות התרמודינמית המתקבלת ישירות מתוך~\eqref{eq:F_two_state} ו-\eqref{eq:three_state_thermo} עבור מודל שתי רמות $\{0, \epsilon_1\}$ מול מודל שלוש רמות $\{0, \epsilon_1, 5\epsilon_1\}$. בסעיף~\textenglish{(a)} רואים כי האנרגיה הממוצעת לחלקיק עולה בחדות באזורי העירור התרמי ומתכנסת בגבול $T \to \infty$ לממוצע האריתמטי של הספקטרום ($\frac{1}{2}\epsilon_1$ בשתי רמות ו-$\frac{0+\epsilon_1+5\epsilon_1}{3} = 2\epsilon_1$ בשלוש רמות), בעוד האנרגיה החופשית $F/(N\epsilon_1)$ יורדת מונוטונית וכמעט ליניארית בטמפרטורות גבוהות (כ-$-k_B T \ln 2$ מול $-k_B T \ln 3$, בהתאם לאנטרופיית הרוויה). בסעיף~\textenglish{(b)} ניכרת הפעלת האכלוס ההדרגתית של שלוש הרמות: בטמפרטורות נמוכות המערכת קפואה במצב היסוד ($f_0 \approx 1$), בהמשך מתעוררת הרמה $\epsilon_1$ (אף ש-$f_1$ עוברת מעט מעל $1/3$ לפני עירור $\epsilon_2$), ורק כאשר $k_B T \sim 5\epsilon_1$ מתאכלסת גם הרמה העליונה עד לאיזון שווה $f_0, f_1, f_2 \to 1/3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{english}
+\includegraphics[width=0.96\textwidth]{figures/fig_canonical_two_three_level.pdf}
+\end{english}
+\caption{התנהגות תרמודינמית של מודל שתי רמות $\{0,\epsilon_1\}$ ומודל שלוש רמות $\{0,\epsilon_1,5\epsilon_1\}$ בצבר הקאנוני. (סעיף~\textenglish{(a)}) האנרגיה הממוצעת לחלקיק $\langle E \rangle/(N\epsilon_1)$ (קווים רציפים) והאנרגיה החופשית של הלמהולץ $F/(N\epsilon_1)$ (קווים מקווקווים) עבור שתי רמות (כחול) ושלוש רמות (אדום); הקווים המנוקדים האופקיים מציינים את גבולות הרוויה $\frac{1}{2}$ ו-$2$ ב-$T \to \infty$. (סעיף~\textenglish{(b)}) הסתברויות האכלוס של בולצמן $f_0$ (כחול), $f_1$ (כתום) ו-$f_2$ (אדום) במודל שלוש הרמות, המתכנסות כולן בגבול הטמפרטורות הגבוהות לאכלוס אחיד של $1/3$ (אפור מנוקד).}
+\label{fig:canonical_two_three_level}
+\end{figure}
+
+\end{document}
